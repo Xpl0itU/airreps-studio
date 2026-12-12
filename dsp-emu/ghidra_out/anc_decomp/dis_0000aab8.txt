@@ -1,0 +1,28 @@
+0000aab8  entry a1,0x30
+0000aabb  l32r a2,0x0000aaa8
+0000aabe  l32r a3,0x0000aaac
+0000aac1  movi.n a11,0x0
+0000aac3  l32i a10,a2,0x78
+0000aac6  l32i.n a2,a3,0x0
+0000aac8  movi.n a12,0x0
+0000aaca  beqz.n a10,0x0000aaf6
+0000aacc  bltz a2,0x0000aaec
+0000aacf  movi.n a2,0x0
+0000aad1  addi.n a11,a1,0xc
+0000aad3  s32i.n a2,a1,0xc
+0000aad5  l32r a8,0x0000aab0
+0000aad8  callx8 a8
+0000aadb  l32i.n a2,a1,0xc
+0000aadd  beqz.n a2,0x0000aaf6
+0000aadf  l32r a8,0x0000aab4
+0000aae2  callx8 a8
+0000aae5  retw.n
+0000aaec  movi.n a13,0x0
+0000aaee  l32r a8,0x0000aae8
+0000aaf1  callx8 a8
+0000aaf4  beqz.n a10,0x0000ab00
+0000aaf6  retw.n
+0000ab00  l32r a10,0x0000aaf8
+0000ab03  l32r a8,0x0000aafc
+0000ab06  callx8 a8
+0000ab09  retw.n

@@ -1,0 +1,9 @@
+0002b120  entry a1,0x20
+0002b123  movi.n a4,0x4c
+0002b125  l32r a15,0x0002b118
+0002b128  mul16s a2,a2,a4
+0002b12b  mov.n a11,a3
+0002b12d  add.n a10,a2,a15
+0002b12f  l32r a8,0x0002b11c
+0002b132  callx8 a8
+0002b135  retw.n

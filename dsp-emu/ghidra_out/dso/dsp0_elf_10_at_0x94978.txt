@@ -1,0 +1,31 @@
+program=dsp0_elf_10_at_0x94978.so lang=Xtensa:LE:32:default base=00010000
+FUNC 00010068 _DT_INIT size=21 bytes=36810081
+FUNC 00010080 FUN_00010080 size=48 bytes=36410021
+FUNC 000100b4 FUN_000100b4 size=22 bytes=36410021
+FUNC 000100cc entry size=57 bytes=36410031
+FUNC 00010108 FUN_00010108 size=8 bytes=36410021
+FUNC 00010110 FUN_00010110 size=8 bytes=36410022
+FUNC 00010118 FUN_00010118 size=3 bytes=3641004d
+FUNC 000101b4 FUN_000101b4 size=3 bytes=36410004
+FUNC 000101f8 FUN_000101f8 size=3 bytes=36610004
+FUNC 0001028c FUN_0001028c size=25 bytes=36c100ad
+FUNC 00010320 FUN_00010320 size=25 bytes=36c100ad
+FUNC 000103b4 FUN_000103b4 size=8 bytes=36410022
+FUNC 000103bc FUN_000103bc size=8 bytes=36410022
+FUNC 000103c4 FUN_000103c4 size=82 bytes=36410016
+FUNC 00010524 FUN_00010524 size=30 bytes=36410031
+FUNC 00010544 _DT_FINI size=13 bytes=36810081
+TOTAL_FUNCS 16
+BLOCK .text 00010000-00010550 size=1361 exec=true
+BLOCK .dynamic 00010554-000105fb size=168 exec=false
+BLOCK .rela.got 00010620-00010787 size=360 exec=false
+BLOCK .eh_frame 000107d0-000107d3 size=4 exec=false
+BLOCK .ctors 000107d4-000107db size=8 exec=false
+BLOCK .dtors 000107dc-000107e3 size=8 exec=false
+BLOCK .data 000107f0-0001087b size=140 exec=false
+BLOCK .bss 0001087c-0001087f size=4 exec=false
+BLOCK .comment .comment::00000000-.comment::00000027 size=40 exec=false
+BLOCK .shstrtab .shstrtab::00000000-.shstrtab::0000004f size=80 exec=false
+BLOCK _elfHeader _elfHeader::00000000-_elfHeader::00000033 size=52 exec=false
+BLOCK _elfProgramHeaders _elfProgramHeaders::00000000-_elfProgramHeaders::0000005f size=96 exec=false
+BLOCK _elfSectionHeaders _elfSectionHeaders::00000000-_elfSectionHeaders::000001b7 size=440 exec=false

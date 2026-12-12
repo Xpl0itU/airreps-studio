@@ -20,6 +20,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from anc_lab import environments as env_mod
+from anc_lab import transients as trans_mod
 from anc_lab.model import (
     SR, OCTAVE_CENTERS, ANC_MODEL_CURVE, DEEP_LF_CURVE, PEQ_PRESET_CURVE,
     MAX_BAND_BOOST_DB, OUTPUT_CEILING_DBFS,
@@ -147,6 +148,11 @@ def run(out_dir):
                          f"change {-red:+.2f} dB >= -1 dB (no amplification)",
                    red >= -1.0)
         results["environments"][name] = env_res
+
+    # Transient leakage cases (timing-model §7.3): leading-edge leak vs
+    # chain latency and frame size, at the lab's model fidelity.
+    print("transient cases: latency/leakage model")
+    results["transients"] = trans_mod.run_transient_checks(record)
 
     results["assertions"] = assertions
     n_pass = sum(1 for a in assertions if a["pass"])

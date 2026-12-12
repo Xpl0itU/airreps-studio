@@ -1,0 +1,19 @@
+0002b148  entry a1,0x20
+0002b14b  movi.n a4,0x4c
+0002b14d  l32r a15,0x0002b138
+0002b150  mul16s a2,a2,a4
+0002b153  mov.n a11,a3
+0002b155  add.n a2,a2,a15
+0002b157  mov.n a10,a2
+0002b159  l32r a8,0x0002b140
+0002b15c  callx8 a8
+0002b15f  memw
+0002b162  l32r a4,0x0002b13c
+0002b165  mov.n a10,a2
+0002b167  mov.n a11,a3
+0002b169  l32i.n a4,a4,0x0
+0002b16b  beqz.n a4,0x0002b16f
+0002b16d  retw.n
+0002b16f  l32r a8,0x0002b144
+0002b172  callx8 a8
+0002b175  retw.n

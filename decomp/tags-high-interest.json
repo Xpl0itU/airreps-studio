@@ -1,0 +1,680 @@
+{
+ "reason": "Double-connection bug reproduces on iOS AND Android (maintainer, 2026-12-12): AACP/Apple-specific layer ruled out as primary cause; defect sits in common BT Classic link/role machinery or bud-to-bud RHO handover. These subsystems are HIGH-INTEREST: decompilation priority in later tranches.",
+ "method": "String-cluster evidence (log/assert/symbol strings in the CM4 app segment) -> literal-pool referencing code locations -> containing census function (census-s865.json, extents are lower bounds so a referencing function may be the nearest preceding entry). Mapping: VA = 0x081CA000 + (fileoff - 0xA8000), verified by literal hits.",
+ "subsystems": {
+  "bt-connection-manager": [
+   {
+    "address": "0x81fd750",
+    "size": 56,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8201284",
+    "size": 410,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x820145c",
+    "size": 218,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82016fc",
+    "size": 1558,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82651f4",
+    "size": 224,
+    "confidence": "confirmed",
+    "name": null
+   },
+   {
+    "address": "0x827127c",
+    "size": 462,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827161c",
+    "size": 92,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827167c",
+    "size": 110,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8271b04",
+    "size": 422,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8272070",
+    "size": 124,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8272404",
+    "size": 206,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8272764",
+    "size": 298,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82728c4",
+    "size": 186,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8272e54",
+    "size": 2376,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8273894",
+    "size": 384,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8273b50",
+    "size": 96,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8273cdc",
+    "size": 84,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8273e20",
+    "size": 96,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8273e94",
+    "size": 1214,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8274398",
+    "size": 38,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82743c4",
+    "size": 420,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8274788",
+    "size": 598,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8274f34",
+    "size": 80,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827502c",
+    "size": 44,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82750e0",
+    "size": 58,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8275d80",
+    "size": 308,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82772e0",
+    "size": 172,
+    "confidence": "heuristic",
+    "name": null
+   },
+   {
+    "address": "0x827761c",
+    "size": 176,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8277b4c",
+    "size": 148,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8277e0c",
+    "size": 82,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827801c",
+    "size": 226,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827891a",
+    "size": 42,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82789a0",
+    "size": 222,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8279140",
+    "size": 86,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827928c",
+    "size": 448,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8338862",
+    "size": 2604,
+    "confidence": "probable",
+    "name": null
+   }
+  ],
+  "rho-role-switch": [
+   {
+    "address": "0x81fa390",
+    "size": 86,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x81fa608",
+    "size": 96,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x81fab14",
+    "size": 672,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82016fc",
+    "size": 1558,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82644f0",
+    "size": 194,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x826df18",
+    "size": 104,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x826e2a8",
+    "size": 68,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x826e2f8",
+    "size": 528,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8270a28",
+    "size": 70,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82789a0",
+    "size": 222,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8279140",
+    "size": 86,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827928c",
+    "size": 448,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827cbd8",
+    "size": 72,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827cd28",
+    "size": 114,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827cdac",
+    "size": 146,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x827ce58",
+    "size": 220,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8282e60",
+    "size": 176,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x828d568",
+    "size": 230,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x829271c",
+    "size": 112,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82ca248",
+    "size": 382,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82ca640",
+    "size": 698,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82ca914",
+    "size": 360,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82dad6c",
+    "size": 840,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82db0b4",
+    "size": 320,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82db53c",
+    "size": 184,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82dbc14",
+    "size": 1470,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82dc204",
+    "size": 100,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x830e876",
+    "size": 32,
+    "confidence": "probable",
+    "name": null
+   }
+  ],
+  "aws-mce-bud-link": [
+   {
+    "address": "0x8201284",
+    "size": 410,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x820cc20",
+    "size": 282,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x820cdbc",
+    "size": 3828,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82512ac",
+    "size": 228,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295158",
+    "size": 522,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82953b0",
+    "size": 52,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82953fc",
+    "size": 46,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295454",
+    "size": 50,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x829548c",
+    "size": 26,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82954b4",
+    "size": 26,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82954dc",
+    "size": 66,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x829552c",
+    "size": 148,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82955e0",
+    "size": 168,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82956ac",
+    "size": 102,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295798",
+    "size": 444,
+    "confidence": "confirmed",
+    "name": null
+   },
+   {
+    "address": "0x8295a78",
+    "size": 188,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295b50",
+    "size": 158,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295c10",
+    "size": 312,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295d64",
+    "size": 124,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8295e70",
+    "size": 54,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8296038",
+    "size": 294,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8296290",
+    "size": 144,
+    "confidence": "confirmed",
+    "name": null
+   },
+   {
+    "address": "0x82963c0",
+    "size": 48,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82966b8",
+    "size": 136,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8296754",
+    "size": 52,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x830f8ec",
+    "size": 26,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8338862",
+    "size": 2604,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8340524",
+    "size": 120,
+    "confidence": "probable",
+    "name": null
+   }
+  ],
+  "profile-sequencing": [
+   {
+    "address": "0x820cc20",
+    "size": 282,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x820cdbc",
+    "size": 3828,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82111b0",
+    "size": 22,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82115cc",
+    "size": 160,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x828937c",
+    "size": 18,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x828bc24",
+    "size": 34,
+    "confidence": "heuristic",
+    "name": null
+   },
+   {
+    "address": "0x828bc80",
+    "size": 48,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x828be3c",
+    "size": 68,
+    "confidence": "heuristic",
+    "name": null
+   },
+   {
+    "address": "0x828be94",
+    "size": 48,
+    "confidence": "heuristic",
+    "name": null
+   },
+   {
+    "address": "0x828d724",
+    "size": 72,
+    "confidence": "confirmed",
+    "name": null
+   },
+   {
+    "address": "0x828d7dc",
+    "size": 36,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8291a60",
+    "size": 14,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8291f68",
+    "size": 134,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x829271c",
+    "size": 112,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8293718",
+    "size": 278,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82d5528",
+    "size": 26,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x82d5550",
+    "size": 26,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8310d2c",
+    "size": 1928,
+    "confidence": "probable",
+    "name": null
+   },
+   {
+    "address": "0x8338862",
+    "size": 2604,
+    "confidence": "probable",
+    "name": null
+   }
+  ]
+ }
+}
