@@ -38,11 +38,7 @@ from unicorn.arm_const import (
     UC_ARM_REG_SP,
 )
 
-BASE = 0x08122000
-NVDM_START = 0x23D000
-ROFS_START = 0x25D000
-BOUNDS = (0x000000, 0x0A8000, NVDM_START, ROFS_START, 0x28F000)
-VERSION_TAG = b'V310.1.705.59.ULTRA'
+from build_pro2_705_ultra import BASE, BOUNDS, NVDM_START, ROFS_START, VERSION_TAG
 
 UPGRADED_ROFS_IDS = {
     0x00f2,  # YFY_NT_Connect_or_InEar.mp3
@@ -484,7 +480,7 @@ def verify(before, after):
     mp3_count, upgraded_stats = verify_rofs_audio(before, after)
 
     print(
-        f'VERIFIED V310.1.705.59.ULTRA:\n'
+        f'VERIFIED {VERSION_TAG.decode()}:\n'
         f'  - DSP mover0: 100% bit-identical ({BOUNDS[1]:,} B)\n'
         f'  - CM4 mover1: {len(diff_bytes)} bytes changed across 7 exact verified ranges (0xFC04 unlocked)\n'
         f'  - AACP 0x0002: 100% stock (capId 0x24=1, 0x25=1, 0x19=1 restored; 0x36 absent)\n'

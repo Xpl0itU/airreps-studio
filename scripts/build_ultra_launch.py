@@ -21,8 +21,8 @@ Verified patches over stock V310.1.865.10 (all addresses verified from 865.10 di
      -1 st down on 0x32 / ROFS 0x0109, min 0x33 and max 0x34 preserved for A2DP 0..127 and HFP 0..15).
   5. All 4 Bluetooth default name occurrences ("cc ultimate") updated to "AirPods Pro"
      (rodata 0x831788c + NVDM 3901/F202/F203 with recalculated checksums).
-  6. Consistent firmware version "V310.1.865.10.ULTRA" in both TLV 0x0013 and NVDM 0xFC06
-     so AirReps Studio and RACE 0x1C07 identify the build cleanly as S865 ULTRA.
+  6. Consistent firmware version "V310.1.865.10.ULTRA.v1.4.1" in both TLV 0x0013 and NVDM 0xFC06
+     so AirReps Studio and RACE 0x1C07 identify the build cleanly as S865 ULTRA v1.4.1.
   7. 14 AirPods Pro ROFS audio upgrades: 10 level-matched 48 kHz mono chimes + deep max/min
      volume clicks + directional +1 st up / -1 st down clicks, with Airoha-safe leading/trailing
      silence framing and smooth quarter-sine fade-outs (prevents DAC ramp-up and EOF truncation
@@ -50,7 +50,7 @@ ROFS_START = 0x265000
 BOUNDS = (0x000000, 0x0A8000, NVDM_START, ROFS_START, 0x297000)
 
 STOCK_865_10_SHA = '47e72be03d235be7607bf3ec632df9a8120a7c6a1815623709a33dbfcad44615'
-VERSION_TAG = b'V310.1.865.10.ULTRA'  # 19 bytes; fits 28-byte TLV 0x0013 & 0xFC06 buffer
+VERSION_TAG = b'V310.1.865.10.ULTRA.v1.4.2'  # 26 bytes + NUL = 27 <= 28-byte TLV 0x0013 & 0xFC06 buffer
 
 
 def digest(data):
@@ -158,6 +158,7 @@ def patch_nvdm_names_and_version(raw):
 
     changed = set()
     checked = 0
+    sectors_parsed = []
     for sec_idx, sector in enumerate(range(NVDM_START, ROFS_START, 4096)):
         require(raw[sector:sector + 4] == b'NVDM', f'Bad NVDM sector {sec_idx}')
         parsed = []
@@ -191,20 +192,34 @@ def patch_nvdm_names_and_version(raw):
             pos = data_end + 2
         require(all(b == 0xff for b in raw[pos:sector + 4096]),
                 f'Non-FF trailing bytes in NVDM sector {sec_idx}')
+        sectors_parsed.append(parsed)
 
+    last_active = max(i for i, recs in enumerate(sectors_parsed) if recs)
+    overflow = []
+    for sec_idx, sector in enumerate(range(NVDM_START, ROFS_START, 4096)):
+        parsed = sectors_parsed[sec_idx]
+        if sec_idx == last_active and overflow:
+            parsed = parsed + overflow
+            overflow = []
         rebuilt = bytearray(b'\xff' * 4096)
         rebuilt[:12] = raw[sector:sector + 12]
         cursor = 12
         for hdr, names, payload in parsed:
+            rec_len = 20 + len(names) + len(payload) + 2
+            if cursor + rec_len > 4096:
+                require(sec_idx < last_active, f'NVDM sector {sec_idx} overflow ({cursor + rec_len} > 4096)')
+                overflow.append((hdr, names, payload))
+                continue
+            hdr[1] = sec_idx
             struct.pack_into('<H', hdr, 4, cursor - 12)
             struct.pack_into('<H', hdr, 8, len(payload))
             rec = bytes(hdr) + names + payload
             ck = checksum(rec)
             end = cursor + len(rec) + 2
-            require(end <= 4096, f'NVDM sector {sec_idx} overflow ({end} > 4096)')
             rebuilt[cursor:end] = rec + ck
             cursor = end
         raw[sector:sector + 4096] = rebuilt
+    require(not overflow, f'Unplaced NVDM overflow records: {len(overflow)}')
 
     require(
         checked == 320

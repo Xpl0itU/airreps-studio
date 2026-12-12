@@ -364,7 +364,7 @@ def verify(before, after):
     mp3_count, upgraded_stats = verify_rofs_audio(before, after)
 
     print(
-        f'VERIFIED V310.1.865.10.ULTRA:\n'
+        f'VERIFIED {VERSION_TAG.decode()}:\n'
         f'  - DSP mover0: 100% bit-identical ({BOUNDS[1]:,} B)\n'
         f'  - CM4 mover1: {len(diff_bytes)} bytes changed across 7 exact verified ranges (0xFC04 unlocked)\n'
         f'  - AACP 0x0002: 100% stock (capId 0x24=1, 0x25=1, 0x19=1 restored; 0x36 absent)\n'
