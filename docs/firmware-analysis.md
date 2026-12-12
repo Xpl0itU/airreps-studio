@@ -201,3 +201,45 @@ Downloaded packages (saved in `~/workspace/airreps/firmware/` as `*_host-stock_f
 | V310.1.605.27_host-stock_fota.bin | 1,680,416 | `a7f2fe024271b0df3f1f760646da9ad94a3ea207690155368405ba96432dc0d8` | V310.1.605.27.CC | AB1571AM_Earbuds / earbuds_ref_design | **New to the corpus** (S605, not bundled in Studio); compression type 2, same mover structure (bootloader 0xA8000-ish region, CM4 app, NVDM 0x20000, ROFS 0x32000) |
 
 Conclusions: (1) There is no separate "stock vs community" AB157x firmware on this host — the FlyCC server serves exactly the CC packages Studio already bundles, so **stock V7TB (S865) and stock V5.3TB (S705) firmware is now provenance-verified in hand**, not just inferred. (2) The host serves single dual-bud `_fota.bin` packages for AB157x (manifest-driven), not AirFirmwareDL-style per-side `*_FotaPackage.bin` files — that per-side layout is an AB1562-era pattern. (3) Remaining blockers for V7TB/V5.3TB are unchanged: payloads are still AES-CBC+LZMA with the key/IV unavailable (§10.1), so decryption/disassembly/CPU execution still needs the key or a RACE 0x0403 hardware dump.
+
+
+### D. AB1562 backup corpus — PARSED (2026-12-12, supersedes §B and blocker §10.6)
+
+Parsed after the maintainer's fresh explicit go-ahead for the AirFirmwareDL clone. All 12 backup packages were hashed, verified, header-parsed, and fully unpacked; copies now live in `~/workspace/airreps/firmware/` under the filenames below (binaries stay outside this repo). **All 12 whole-file SHA-256 values match `checksums.json` exactly (12/12 MATCH, case-insensitive — the JSON is lower-case for V5.2 TB and upper-case for V1E/V4.9 TB), and also match each folder's own `checksums.txt`.**
+
+| File (corpus copy) | Size (B) | Whole-file SHA-256 | Header SHA-256 (= SHA-256 of `file[0x100:]`, valid in all 12) |
+|---|---|---|---|
+| V5.2TB_V310.6.505.133_left_FotaPackage.bin | 1388218 | `bef44919a4be5f48d7b47471ba8721744fa9e432d908fd6ddb486bb7b727b7e1` | `7de196b96541e9e1358376ca2759a3bcbef312ec9a40a32ee75b98d78674fb9a` |
+| V5.2TB_V310.6.505.133_right_FotaPackage.bin | 1388218 | `58f10a319ffd2ae18a064698f462b74c5eb885015278f75c4093bce2e73f3d02` | `0d63212d0d4b5c7e3cb6b19bc04b8f04d740a454dea2f108430ee72f6a717828` |
+| V5.2TB_V310.6.505.135_left_FotaPackage.bin | 1388220 | `1426357e22b49c9767bc8361cd34bd328bfa229ed668f2333422e7ed5d4ea62d` | `a51d6a9946b2639255827360f11e15ddd2f1873c6746e82163d3d0553e8887f0` |
+| V5.2TB_V310.6.505.135_right_FotaPackage.bin | 1388220 | `a28883c58ffbe739087e43267849bef42c4c7f11ea17e56f0c1badf128cc6a6e` | `17fac2cd3fc206695f6043ba5114eb685617e4fec9d422c6e3c578e64646208d` |
+| V5.2TB_V310.6.505.152_left_FotaPackage.bin | 1388931 | `07cd588e073fcf3e97ef4f7f1fa045b237c6fc828118fc49f3fc6d67fbd4cb8e` | `7142221d6428117cc655390cef208d2c4a6e8ee5407ada80890b11b214c17604` |
+| V5.2TB_V310.6.505.152_right_FotaPackage.bin | 1388931 | `690732980cc30201d041c738187986b0a55408fbd822621c5ed35b667a67c695` | `85049c3a7968b8b4d6ae129ad60d72a3218f5b6cd883541b0fc13ed898527237` |
+| V5.2TB_V310.6.505.153_left_FotaPackage.bin | 1388928 | `0210e4ad47a913e187178d3d13f1b137a22201cf02ee880ce0f269c8c7eae748` | `94fd2fc99d760fb420d2e294fdda04a428ee8cdd0b750efff70ffbcbeadf121d` |
+| V5.2TB_V310.6.505.153_right_FotaPackage.bin | 1388928 | `ec7d0057f093958df0792d30f2c88c5adb987badc0c54981c85c4f11e4feec6a` | `0bc419f2e06ca4507aed7807b5e1086fbd124798dc47414a7d776c7d9598350c` |
+| V4.9TB_V31.6.305.162_left_FotaPackage.bin | 1373201 | `4781193dd399278df583d220c5804e5985961370425eed3d339c5c613ba4546f` | `cf72ccb5ec5066a16239ac68bc1081bce977d4e6ec5d6ab64549b7695711df0c` |
+| V4.9TB_V31.6.305.162_right_FotaPackage.bin | 1373201 | `7cdeff75c420316646c67fe9fad6f5f3e365a1791a55241e351924f411d78bda` | `5fda2c4ef25eb203f471570407ec3a9912d319b771670aeab225b07bc1e7d448` |
+| V1E_V31.6.45.144_left_FotaPackage.bin | 1370475 | `4ea303f5c10572d2c3347a8e8f5488cb753fd40a411deafeff3513645d735c85` | `4a851fed96eb56ed29f6dc72a98c7db6cf4722533256a0a920e4cf98c6a6e452` |
+| V1E_V31.6.45.144_right_FotaPackage.bin | 1370475 | `9ac3ff19db8c52dfc1fbef5601fa60b760005774e077498f92b68ff855dcf5e0` | `c1dc56ed1ead78f6996770059ab51ced208433353f54a71fc4cbb75facbbee6a` |
+
+#### Header format: same family as AB1571AM, older/simpler variant
+
+Same overall format as §2 — **not** a different layout: header SHA-256 at `0x00` over `file[0x100:]` validates for all 12; `0x20–0xFF` is 0xFF padding; TLV block at `0x100` ends at `0x1EE` followed by 0xFF padding to `0x1000`; payload descriptor at `0x106` is again `[0x1000][fileSize − 0x1000]`; payload starts at `0x1000`. Differences vs the AB1571AM packages:
+
+| Aspect | AB1562 (these 12) | AB1571AM (§1–2) |
+|---|---|---|
+| TLVs present | Only `0x0011` (10 B), `0x0013` (28 B), `0x0012` (52 B), `0x0014` (132 B) | Those four **plus** `0x0020` chip, `0x0021` board, `0x00F0` NVDM flag |
+| Compression byte (`0x0011[0]`) | **1 = LZMA only** | 2 = LZMA+AES |
+| Version TLV `0x0013` | Literal placeholder string `version_string` + 0x00/0xFF padding in **every** file — the real version exists only in the filename | Real version string (e.g. `V310.1.865.10.CC`) |
+| Chip/board identity | Not in the header at all (filename + unpacked segment 0 only) | TLVs `0x0020`/`0x0021` |
+| Packaging | One package **per side** (`_left_`/`_right_FotaPackage.bin`) | One dual-bud package |
+| Movers (4, all files) | `[src,len,dst]`: `[0x1000,0x1000,0x14000]`, `[0x2000,~0x14A000–0x14E000,0x15000]`, `[~0x14C000–0x150000,0xB000,0x19B000]`, `[~0x157000–0x15B000,0x9C000,0x1A6000]`; unpacked total `0x1F2000` (S45) – `0x1F6000` (S505 152/153) | `[0x1000,0xA8000,0x14000]`, `[…,~0x195000+,0x1CA000]`, `[…,0x20000,0x408000]` (NVDM), `[…,0x32000,0x46F000]` (ROFS); total `0x297000` |
+| Unpacked segments | Seg 0 (0x1000): header/config block containing `<project>_cc ultra` and the chip+side string (below). Seg 1 (~0x14x000): main application. Seg 2 (0xB000): role not identified. Seg 3 (0x9C000): **ROFS** (magic `ROFS` confirmed) | Seg 0 bootloader 0xA8000, seg 1 CM4 app, seg 2 NVDM, seg 3 ROFS |
+
+#### Encryption / plaintext: AB1562 payloads are NOT AES-encrypted — plaintext is recoverable today
+
+Compression type 1 means the payload is a plain LZMA1 stream (standard ALONE header `5D 00 40 00 00 …`, lc=3/lp=0/pb=2, dict 0x4000 — same encoder settings as the AB157 packer, minus AES). **Every one of the 12 payloads decompresses cleanly with a stock LZMA decoder**, the unpacked length equals the mover-table total exactly, and **all 48 segment SHA-256 checks (12 files × 4 movers) match TLV `0x0014`** — the unpack is proven correct, not approximate. Packed-payload entropy is ~8.000 bits/byte (expected for LZMA output; the packed files contain no plaintext strings — zero key-term hits in the packed body). The unpacked images are full of plaintext, e.g. from S505 V310.6.505.153: `S505_cc ultra`, `AB1562AE_ENC+_L`, `AB1562E_SDK_`, `AIROHA-AB156X`, `PRODUCT_TYPE:AB1562AE` (plus the whole AB156x product-type table), `APP_RACE_FOTA`, `RACE_CMD`, build timestamps `(2024/06/18 9:59:32` and `[pikachu_lib_vern]Tue Oct 3 19:37:49 CST 2023`, an Apple plist blob, and ROFS assets such as `EN_Bluetooth_Mode.mp3`. **Consequence: blocker §10.1 (AES key/IV) does not apply to the AB1562 generation** — these images can be disassembled and used for CPU-emulation development right now; the key is only needed for AB1571AM.
+
+#### Left vs Right: same build, exactly ONE byte of plaintext difference
+
+The packed L/R files look completely different (91.8–99.6 % of payload bytes differ, different header SHAs) — but that is an artefact of compression, not content. Unpacked, each L/R pair is **byte-identical except for exactly 1 byte**: the side letter in the chip string in segment 0 — `AB1562AE_ENC+_L` vs `AB1562AE_ENC+_R` (V1E: `AB1562E_ENC+_L/R`) at unpacked offset `0x82B` (V1E: `0x82A`, its project string is shorter). That single early byte changes segment 0's SHA-256 (hence the header SHA and TLV `0x0014[0]` — the only 32 bytes that differ in the whole TLV block), and because it sits ~2 KiB into the LZMA stream, the compressed output diverges from that point on. Segments 1–3 are byte-identical within every pair (their TLV `0x0014` digests match L=R). So per-side packages are a packaging formality: one build, one side byte. (Cross-version note: S505 segment 3/ROFS digest `1e31f278…` is identical across all four S505 versions, and segment 1 is shared between 133 and 135.)
