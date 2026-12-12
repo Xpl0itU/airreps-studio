@@ -267,13 +267,13 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s705-705.59-ultra",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA (AirPods Pro Chimes + Directional Volume Click + Popup Fix)",
+    version: "V310.1.705.59.ULTRA (AirPods Pro Chimes + Directional Clicks + Live Translation Cap + Popup Fix)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers untouched while upgrading 14 chimes to 48 kHz AirPods Pro tones, adding directional up/down volume clicks, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
-    sha256: "0b0af489c5905c3f1fd1d3514c2b39b96dc791ba02d734d95c7a3a7e3e2c43cb",
+      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers untouched while upgrading 14 chimes to 48 kHz AirPods Pro tones, adding directional up/down volume clicks, enabling Apple's AACP 0x36 Live Translation HQ transport capability, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
+    sha256: "dd001233f3a3521588d98e9d272d826f9f6c11e135f4afd80eb58eb7bf5b3deb",
     bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
@@ -292,6 +292,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Pro 2 V5.3 TB (S705) native",
       "AirPods Pro 48 kHz chimes",
       "Directional up/down volume clicks",
+      "AACP 0x36 Live Translation cap",
       "Default name fixed (AirPods Pro)",
       "Popup defaults ON",
     ],
@@ -305,8 +306,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         ],
       },
       {
-        title: "iPhone & Identity",
+        title: "iPhone, Live Translation & Identity",
         items: [
+          "Enabled Apple AACP capability 0x36 (farFieldUplinkModernCapability / PersonalHQTranslatorTransport) alongside 0x24 & 0x25 in the 0x0002 capability packet.",
           "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations.",
           "iOS popup defaults ON on fresh/reset buds while preserving the FlyCC/Studio toggle.",
         ],
@@ -341,13 +343,13 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s865-865.10-ultra",
     modelId: "pro3-v7-tb",
-    version: "V310.1.865.10.ULTRA (Popup + AirPods Pro Chimes + Volume Click)",
+    version: "V310.1.865.10.ULTRA (Popup + Directional Clicks + Live Translation Cap + AirPods Pro Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "The firmware these buds deserve: official 865.10 with the popup restore patch, a genuine-sounding AirPods Pro chime set at 48 kHz replacing the crunchy 32 kbps stock tones, and a deep AirPods-style volume click.",
-    sha256: "e0d462bad165bbe4322a975311887e2a336498eda4b916526abaedb722fbdd1c",
+      "The firmware these buds deserve: official 865.10 with popup restored (default ON), 48 kHz AirPods Pro chimes, directional up/down volume clicks, Apple's AACP 0x36 Live Translation HQ transport capability enabled, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
+    sha256: "205e0e995a81cf289556539abdb7f9e05fb1394a8c1bf5fd997a12c6249ad7ec",
     bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
@@ -363,37 +365,36 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3" },
     ],
     features: [
-      "AirPods Pro chime set",
-      "Deep volume click",
-      "Popup toggle restored",
+      "AirPods Pro 48 kHz chimes",
+      "Directional up/down volume clicks",
+      "AACP 0x36 Live Translation cap",
+      "Popup restored & defaults ON",
+      "Default name fixed (AirPods Pro)",
       "No idle hiss",
-      "Both buds in one pass",
     ],
     releaseNotes: [
       {
         title: "Sound",
         items: [
           "New chime set that sounds like real AirPods Pro: connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error and Find My.",
-          "Every chime re-encoded at 48 kHz / 64–96 kbps (stock is 32 kbps) and level-matched to the stock loudness, so nothing is suddenly louder.",
-          "Leading and trailing silence trimmed, so chimes fire the moment you insert a bud or switch modes.",
-          "No more digital buzz or hiss in silence: the background noise heard on 865.8 when nothing is playing is gone.",
-          "New deep volume click on stem swipes, closer to real AirPods Pro: a neutral click while adjusting, a slightly higher click at max volume and a lower one at min.",
+          "Every chime re-encoded at 48 kHz / 64–96 kbps (stock is 32 kbps) and level-matched to stock loudness, with leading/trailing silence trimmed.",
+          "No more digital buzz or hiss in silence (fixed from 865.8).",
+          "Directional stem volume clicks: +1 semitone going up, -1 semitone going down, with distinct max and min clicks.",
         ],
       },
       {
-        title: "iPhone",
+        title: "iPhone, Live Translation & Identity",
         items: [
-          "Popup card restored on iOS 26 (12-byte patch at 0x263B0C; NVKEY 0xFC04 check).",
+          "Enabled Apple AACP capability 0x36 (farFieldUplinkModernCapability / PersonalHQTranslatorTransport) alongside 0x24 & 0x25 in the 0x0002 capability packet.",
+          "Popup card restored on iOS 26/27 (12-byte patch at 0x263B0C) and defaults ON on fresh/reset buds.",
+          "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, and tagged version as V310.1.865.10.ULTRA.",
         ],
       },
       {
         title: "Install",
         items: [
-          "Installs on both buds in one go (~9 min): Studio writes the first bud, then writes the second bud through the first, the same relay update FlyCC uses.",
-          "Fixes updates that finished but never installed: the second bud used to stay empty, fail its check and silently refuse the install.",
-          "Both buds are read back and SHA-256 verified before install; lost writes are repaired automatically, and Studio won't install unless both buds pass.",
-          "Buds reboot into the new firmware on their own within seconds. No case reset needed.",
-          "Name and serial are remembered before the update; if the buds come back as \"cc ultimate\", Studio offers a one-tap restore.",
+          "Installs on both buds in one go (~9 min) with dual-bud SHA-256 verification and automatic commit & reboot.",
+          "Targets S865 (AirPods Pro 3 V7 TB) only — cross-model flashing onto S705 is blocked.",
         ],
       },
     ],
