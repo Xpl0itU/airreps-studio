@@ -34,6 +34,8 @@ import { useSession, errorMessage } from "../session";
 import {
   asFotaFrame,
   checkFotaProjectMatch,
+  classifyAirohaChipFamily,
+  flashSingleFota,
   flashTwsFota,
   getFlyccFotaUrls,
   isCatalogEntryCompatible,
@@ -41,6 +43,7 @@ import {
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
+import { flashHr1562TwsFota } from "../lib/hrFota";
 import { rememberIdentity } from "../lib/identityGuard";
 import {
   COMMUNITY_FIRMWARES,
@@ -54,6 +57,7 @@ import type { FirmwareVerificationResult } from "../lib/yfy";
 import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
 import { ChipBadge, ModelIcon } from "../components/Chipset";
 import { HuilianFotaCard } from "../components/HuilianFotaCard";
+import { HrFotaCard } from "../components/HrFotaCard";
 import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
 import { copyText, cx, formatBytes, hex32 } from "../util";
@@ -264,8 +268,8 @@ export function FirmwareTab() {
   const busy = flash.phase === "flashing" || flash.phase === "committing";
   const locked = busy || flash.phase === "staged";
   useEffect(() => {
-    if (!huilian) setFotaLock(locked);
-  }, [huilian, locked, setFotaLock]);
+    if (!huilian && !hr) setFotaLock(locked);
+  }, [huilian, hr, locked, setFotaLock]);
   useEffect(() => () => setFotaLock(false), [setFotaLock]);
   // Link dropped while staged: the commit closure is dead, so release the lock with a clear message.
   const sessionId = session?.id ?? null;
@@ -483,7 +487,20 @@ export function FirmwareTab() {
       )}
     </>
   );
-  const chipOk = Boolean(pkg?.isAB1571Compatible);
+  const deviceChipHint = info
+    ? [info.sdkVersion ?? "", ...info.buildInfo].join(" ")
+    : "";
+  const deviceChipFamily = classifyAirohaChipFamily(deviceChipHint);
+  const isDeviceAb1562 = deviceChipFamily === "AB1562";
+  const chipOk = isDeviceAb1562
+    ? Boolean(
+        pkg &&
+          (pkg.chipFamily === "AB1562" ||
+            (pkg.chipFamily === "unknown" && pkg.isAirohaFotaCompatible)),
+      )
+    : isMaxHeadset
+      ? Boolean(pkg?.isAirohaFotaCompatible)
+      : Boolean(pkg?.isAB1571Compatible);
   const projectMatch = pkg
     ? checkFotaProjectMatch(info?.firmwareVersion, pkg.version)
     : null;
@@ -496,8 +513,7 @@ export function FirmwareTab() {
       : false);
   const allOk =
     Boolean(yfy) &&
-    !isMaxHeadset &&
-    linked &&
+    (isMaxHeadset || linked) &&
     batteryOk &&
     chipOk &&
     projectOk &&
@@ -505,7 +521,7 @@ export function FirmwareTab() {
     catalogOk;
 
   /**
-   * FlyCC FotaStage_06_Cancel: 0x1C03 [7, 3 = TWS, reason] (StopReason: 0 cancel, 1 fail).
+   * FlyCC FotaStage_06_Cancel: 0x1C03 [7, 1 = Single / 3 = TWS, reason] (StopReason: 0 cancel, 1 fail).
    * Leaves the buds' FOTA transaction so the next attempt starts clean.
    */
   const sendCancel = async (reason: 0 | 1) => {
@@ -515,7 +531,7 @@ export function FirmwareTab() {
         asFotaFrame(
           buildRaceFrame(
             RACE_CMD.FOTA_STOP,
-            new Uint8Array([0x07, 0x03, reason]),
+            new Uint8Array([0x07, isMaxHeadset ? 0x01 : 0x03, reason]),
           ),
         ),
         (f) => f.cmd === RACE_CMD.FOTA_STOP && f.type !== 0x5a,
@@ -540,33 +556,54 @@ export function FirmwareTab() {
     // remember them so the Identity tab can offer a one-click restore.
     rememberIdentity(yfy.info.bluetoothName ?? null, yfy.info.serial ?? null);
     try {
-      const { commit } = await flashTwsFota(
-        yfy.race,
-        data,
-        yfy.info.batteryAgent,
-        yfy.info.batteryPartner,
-        {
-          signal: ctrl.signal,
-          minBatteryPercent: MIN_BATTERY,
-          expectedDeviceVersion: yfy.info.firmwareVersion,
-          onProgress: (p) => {
-            last = p;
-            setFlash((prev) =>
-              prev.phase === "flashing" || prev.phase === "committing"
-                ? { ...prev, progress: p }
-                : prev,
-            );
-          },
+      const flashOpts = {
+        signal: ctrl.signal,
+        minBatteryPercent: MIN_BATTERY,
+        expectedDeviceVersion: yfy.info.firmwareVersion,
+        onProgress: (p: FotaProgress) => {
+          last = p;
+          setFlash((prev) =>
+            prev.phase === "flashing" || prev.phase === "committing"
+              ? { ...prev, progress: p }
+              : prev,
+          );
         },
-      );
-      // Commit & reboot immediately after dual-bud integrity passes so the earbuds'
+      };
+      const { commit } = isMaxHeadset
+        ? await flashSingleFota(
+            yfy.race,
+            data,
+            yfy.info.batteryAgent ?? yfy.info.batteryLeft,
+            { ...flashOpts, allowNonAB1571: true },
+          )
+        : isDeviceAb1562 && yfy.info.peer
+          ? await flashHr1562TwsFota(
+              yfy.race,
+              data,
+              data,
+              yfy.info.peer,
+              {
+                signal: ctrl.signal,
+                onProgress: flashOpts.onProgress,
+              },
+            )
+          : await flashTwsFota(
+              yfy.race,
+              data,
+              yfy.info.batteryAgent,
+              yfy.info.batteryPartner,
+              flashOpts,
+            );
+      // Commit & reboot immediately after integrity passes so the earbuds'
       // FOTA transaction never times out waiting for a second manual button click.
       setFlash({
         phase: "committing",
         progress: last ?? {
           stage: "committing",
           percent: 98,
-          message: "Verified on both buds — committing and rebooting automatically…",
+          message: isMaxHeadset
+            ? "Verified on headset — committing and rebooting automatically…"
+            : "Verified on both buds — committing and rebooting automatically…",
         },
       });
       await commit();
@@ -575,14 +612,17 @@ export function FirmwareTab() {
         progress: {
           stage: "complete",
           percent: 100,
-          message:
-            "Firmware installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
+          message: isMaxHeadset
+            ? "Firmware installed and rebooting. Wait ~15 seconds for the headset to reconnect."
+            : "Firmware installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
         },
       });
       toast({
         tone: "success",
         title: "Firmware installed",
-        body: "Both buds verified and rebooting into the new firmware.",
+        body: isMaxHeadset
+          ? "Headset verified and rebooting into the new firmware."
+          : "Both buds verified and rebooting into the new firmware.",
       });
     } catch (e) {
       const cancelled = ctrl.signal.aborted;
@@ -1260,36 +1300,10 @@ export function FirmwareTab() {
         </Card>
       </div>
 
-      {/* HR (BullSuper) firmware notice */}
+      {/* HR (BullSuper) Dual-Bud FOTA */}
       {hr && (
         <div ref={flashRef} className="scroll-mt-24">
-          <Card
-            icon={ShieldAlert}
-            eyebrow="HR · BullSuper"
-            title="Firmware flashing not supported for HR yet"
-          >
-            <div className="notice notice-warn">
-              <TriangleAlert size={17} className="mt-0.5 flex-none" />
-              <div className="space-y-1.5 text-[13px] leading-relaxed">
-                <div className="font-medium text-ink">
-                  Your HR (BullSuper) earbuds are connected cleanly, but in-browser
-                  flashing is for TigerBuilder (FlyCC) and Huilian only.
-                </div>
-                <p>
-                  Even though HR models use Airoha silicon, BullSuper uses a
-                  different firmware layout and OTA protocol than TigerBuilder
-                  (FlyCC). Flashing a TigerBuilder <code className="font-mono">.bin</code>{" "}
-                  onto an HR pair would brick it, so the FOTA flasher is disabled
-                  for your safety.
-                </p>
-                <p className="text-ink-2">
-                  Use the <strong>BullSuper</strong> Android app for HR firmware
-                  updates — all Controls, EQ presets, and Identity tools work
-                  directly here in AirReps Studio.
-                </p>
-              </div>
-            </div>
-          </Card>
+          <HrFotaCard />
         </div>
       )}
 
@@ -1298,7 +1312,13 @@ export function FirmwareTab() {
       <div ref={flashRef} className="scroll-mt-24">
         <Card
           icon={HardDriveDownload}
-          eyebrow="Dual-bud TWS FOTA"
+          eyebrow={
+            isMaxHeadset
+              ? "Single-unit FOTA (AirPods Max)"
+              : isDeviceAb1562
+                ? "Dual-bud AB1562 TWS FOTA"
+                : "Dual-bud TWS FOTA"
+          }
           title="Update firmware"
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
@@ -1602,11 +1622,11 @@ export function FirmwareTab() {
               <div className="eyebrow mb-1">2 · Pre-flight</div>
               <ul className="divide-y divide-line">
                 <CheckItem
-                  ok={Boolean(yfy) && !isMaxHeadset && linked}
+                  ok={Boolean(yfy) && (isMaxHeadset || linked)}
                   waiting={!session}
                   title={
                     isMaxHeadset
-                      ? "Single-unit headset (AirPods Max)"
+                      ? "Single-unit headset ready (AirPods Max)"
                       : "Both buds out of the case & linked"
                   }
                   detail={
@@ -1615,7 +1635,7 @@ export function FirmwareTab() {
                       : !yfy
                         ? "Needs a TigerBuilder (FlyCC) connection."
                         : isMaxHeadset
-                          ? "AirPods Max uses single-unit FOTA, which isn’t supported in AirReps Studio yet — use FlyCC for Max firmware updates."
+                          ? "Single-unit Airoha FOTA mode active."
                           : linked
                             ? "Partner relay is up."
                             : "Partner bud isn’t answering."
@@ -1634,7 +1654,13 @@ export function FirmwareTab() {
                 <CheckItem
                   ok={chipOk}
                   waiting={!pkg}
-                  title="Target chip matches (AB1571)"
+                  title={
+                    isDeviceAb1562
+                      ? "Target chip matches (AB1562)"
+                      : isMaxHeadset
+                        ? "Target chip matches (Airoha FOTA)"
+                        : "Target chip matches (AB1571)"
+                  }
                   detail={
                     pkg
                       ? (pkg.targetChip ?? "No chip tag in package")
@@ -1696,7 +1722,9 @@ export function FirmwareTab() {
                   disabled={!allOk || !ack}
                   onClick={() => void startFlash()}
                 >
-                  Flash &amp; reboot both buds
+                  {isMaxHeadset
+                    ? "Flash & reboot headset"
+                    : "Flash & reboot both buds"}
                 </Button>
               )}
 

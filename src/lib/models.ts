@@ -141,10 +141,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: true,
       ancControls: true,
       stemRemap: true,
-      fota: false,
+      fota: true,
       findMe: true,
       liveTranslationNote:
-        "YFY 0x2100 toggles, EMP multipoint, stem remapper, and 10-band EQ work over RACE. AB1562AE FOTA is gated read-only for safety.",
+        "Full FlyCC parity: YFY 0x2100 toggles, EMP multipoint, stem remapper, 10-band EQ, and AB1562AE dual-bud FOTA over RACE.",
     },
   },
   {
@@ -164,10 +164,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: false,
       ancControls: true,
       stemRemap: true,
-      fota: false,
+      fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full BullSuper AT-over-SPP parity: ANC & Transparency strength, built-in EQ presets, stem remapper + 4-mode ANC cycle, per-bud press sensitivity, Game Mode, Voice Wake, iOS popup, Head Gestures, and Case/L/R serials.",
+        "Full BullSuper parity: ANC & Transparency strength, built-in EQ presets, stem remapper + 4-mode ANC cycle, per-bud press sensitivity, Game Mode, Voice Wake, iOS popup, Head Gestures, Case/L/R serials, and dual-bud L+R Airoha RACE FOTA with identity backup/restore.",
     },
   },
   {
@@ -187,10 +187,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: true,
       ancControls: true,
       stemRemap: true,
-      fota: false,
+      fota: true,
       findMe: true,
       liveTranslationNote:
-        "Full FlyCC YFY settings, ANC (V3 TB), EMP multipoint, stem remapper, and 10-band parametric EQ.",
+        "Full FlyCC YFY settings, ANC (V3 TB), EMP multipoint, stem remapper, 10-band parametric EQ, and AB1571AM / AB1562E dual-bud FOTA.",
     },
   },
   {
@@ -233,10 +233,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: true,
       ancControls: true,
       stemRemap: false,
-      fota: false,
+      fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full FlyCC YFY AirPods Max support: ANC, Digital Crown direction (setting 24), ANC button cycle (setting 25), Headset Style (setting 27), EMP multipoint, and 10-band EQ.",
+        "Full FlyCC YFY AirPods Max support: ANC, Digital Crown direction (setting 24), ANC button cycle (setting 25), Headset Style (setting 27), EMP multipoint, 10-band EQ, and single-unit Airoha FOTA.",
     },
   },
 ];
