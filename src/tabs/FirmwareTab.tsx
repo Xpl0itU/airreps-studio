@@ -229,6 +229,7 @@ export function FirmwareTab() {
 
   const yfy = session?.chipset === "yfy" ? session : null;
   const huilian = session?.chipset === "huilian" ? session : null;
+  const hr = session?.chipset === "hr" ? session : null;
   const info = yfy?.info ?? null;
   const view = session ? describeSession(session) : null;
   const urls = info?.firmwareVersion
@@ -736,6 +737,25 @@ export function FirmwareTab() {
                     <dt>Protocol</dt>
                     <dd>StarFun 0xC0 · SPP 0x1101</dd>
                   </>
+                ) : hr ? (
+                  <>
+                    <dt>Chip</dt>
+                    <dd>{hr.info.chipModel}</dd>
+                    {hr.info.hardwareVersion && (
+                      <>
+                        <dt>Hardware</dt>
+                        <dd>{hr.info.hardwareVersion}</dd>
+                      </>
+                    )}
+                    {hr.info.otaVersion && (
+                      <>
+                        <dt>OTA version</dt>
+                        <dd>{hr.info.otaVersion}</dd>
+                      </>
+                    )}
+                    <dt>Protocol</dt>
+                    <dd>BullSuper AT · SPP 0x1101</dd>
+                  </>
                 ) : (
                   <>
                     <dt>Project</dt>
@@ -1231,8 +1251,41 @@ export function FirmwareTab() {
         </Card>
       </div>
 
+      {/* HR (BullSuper) firmware notice */}
+      {hr && (
+        <div ref={flashRef} className="scroll-mt-24">
+          <Card
+            icon={ShieldAlert}
+            eyebrow="HR · BullSuper"
+            title="Firmware flashing not supported for HR yet"
+          >
+            <div className="notice notice-warn">
+              <TriangleAlert size={17} className="mt-0.5 flex-none" />
+              <div className="space-y-1.5 text-[13px] leading-relaxed">
+                <div className="font-medium text-ink">
+                  Your HR (BullSuper) earbuds are connected cleanly, but in-browser
+                  flashing is for TigerBuilder (FlyCC) and Huilian only.
+                </div>
+                <p>
+                  Even though HR models use Airoha silicon, BullSuper uses a
+                  different firmware layout and OTA protocol than TigerBuilder
+                  (FlyCC). Flashing a TigerBuilder <code className="font-mono">.bin</code>{" "}
+                  onto an HR pair would brick it, so the FOTA flasher is disabled
+                  for your safety.
+                </p>
+                <p className="text-ink-2">
+                  Use the <strong>BullSuper</strong> Android app for HR firmware
+                  updates — all Controls, EQ presets, and Identity tools work
+                  directly here in AirReps Studio.
+                </p>
+              </div>
+            </div>
+          </Card>
+        </div>
+      )}
+
       {/* Flash workflow (Airoha / TigerBuilder) */}
-      {!huilian && (
+      {!huilian && !hr && (
       <div ref={flashRef} className="scroll-mt-24">
         <Card
           icon={HardDriveDownload}
@@ -1550,8 +1603,8 @@ export function FirmwareTab() {
                   detail={
                     !session
                       ? "Connect first."
-                      : huilian
-                        ? "Needs a TigerBuilder / Airoha connection."
+                      : !yfy
+                        ? "Needs a TigerBuilder (FlyCC) connection."
                         : isMaxHeadset
                           ? "AirPods Max uses single-unit FOTA, which isn’t supported in AirReps Studio yet — use FlyCC for Max firmware updates."
                           : linked
