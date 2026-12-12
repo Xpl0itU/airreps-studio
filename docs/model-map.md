@@ -84,6 +84,11 @@ sequence: the shared board string proves only that it is an AB1571AM earbud
 project. Identifying it needs a real S605 device, a FlyCC device-info capture,
 or a seller/community source naming it.
 
+**Lead (2026-12-12, from the maintainer — unconfirmed):** S605 might be a
+Gen 2 / Gen 1 model (standard AirPods, non-Pro). Recorded as a hypothesis to
+test against a device-info capture or seller source, NOT as an identification:
+the retail model stays UNKNOWN above until a source confirms it.
+
 ### AirPods 4 — V3 TB / V2 TB — retail CONFIRMED, projects UNKNOWN
 AirReps: V3 TB = Airoha 1571AM ("best overall" AirPods 4), V2 TB = Airoha
 1563E, both FlyCC(/CloudCC). Studio has one combined entry `airpods4-v3-tb`
