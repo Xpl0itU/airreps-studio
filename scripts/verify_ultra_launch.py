@@ -117,20 +117,20 @@ def simulate_popup_and_version(raw, nvdm_records):
                 f'Bad return from {addr:#x}')
         return cpu.reg_read(UC_ARM_REG_R0)
 
-    # 1. Verify FC04 Apple-mode gate (0x8263b0c)
-    for fc04_val, expect_apple in ((None, 0), (b'\x00', 0), (b'\x7a', 1)):
+    # 1. Verify FC04 Apple-mode gate (0x8263b0c) is unconditionally unlocked on ULTRA
+    for fc04_val in (None, b'\x00', b'\x7a'):
         nvstore.clear()
         if fc04_val is not None:
             nvstore[0xfc04] = fc04_val
         reset_caches()
-        require(call(0x8263b0c) == expect_apple, f'0x8263b0c mismatch for FC04={fc04_val!r}')
-        require(call(0x8263b0c) == expect_apple, f'0x8263b0c cached mismatch for FC04={fc04_val!r}')
+        require(call(0x8263b0c) == 1, f'0x8263b0c must return 1 for FC04={fc04_val!r}')
+        require(call(0x8263b0c) == 1, f'0x8263b0c cached must return 1 for FC04={fc04_val!r}')
 
-    # 2. Fresh/reset bud (FC04=0x7A, FB03 absent): popup MUST default ON regardless of call order
+    # 2. Fresh/reset bud (BOTH FC04 and FB03 absent, matching post-Mover-2 NVDM wipe):
+    #    popup MUST default ON regardless of call order
     nvstore.clear()
-    nvstore[0xfc04] = b'\x7a'
     reset_caches()
-    require(call(0x825cdb4) == 1, 'Expected popup ON when FB03 missing (cdb4 first)')
+    require(call(0x825cdb4) == 1, 'Expected popup ON when FC04 & FB03 missing (cdb4 first)')
     require(cpu.mem_read(fb03_cache, 1) == b'\x00', 'Expected cached POPUP_OFF=0')
     require(call(0x825b978) == 0, 'Expected GET_SETTINGS[3] POPUP_OFF=0')
     require(call(0x825ce28) == 0, 'Expected conditional=0 when FB03 missing')
@@ -167,11 +167,17 @@ def simulate_popup_and_version(raw, nvdm_records):
     call(0x825ce80, 0)
     require(nvstore.get(0xfb03) == b'\x00' and call(0x825cdb4) == 1, 'Toggle ON failed')
 
-    # Non-Apple bud (FC04=0x00) stays popup OFF even when FB03 is missing or 0
-    nvstore.clear()
-    nvstore[0xfc04] = b'\x00'
-    reset_caches()
-    require(call(0x825cdb4) == 0, 'Non-Apple bud must stay popup OFF')
+    # Stock FlyCC bud with FC04=0x00 or missing STILL gets popup ON & working toggle on ULTRA
+    for fc04_val in (None, b'\x00'):
+        nvstore.clear()
+        if fc04_val is not None:
+            nvstore[0xfc04] = fc04_val
+        reset_caches()
+        require(call(0x825cdb4) == 1, f'ULTRA popup must default ON for FC04={fc04_val!r}')
+        call(0x825ce80, 1)
+        require(nvstore.get(0xfb03) == b'\x01' and call(0x825cdb4) == 0, 'Toggle OFF failed without FC04')
+        call(0x825ce80, 0)
+        require(nvstore.get(0xfb03) == b'\x00' and call(0x825cdb4) == 1, 'Toggle ON failed without FC04')
 
     # 4. Firmware version getter 0x823a03c(buf, 0x1c, 1) reading NVDM 0xFC06
     nvstore.clear()
@@ -209,8 +215,17 @@ def verify(before, after):
             require(new_nv[k] == old_val, f'Unrelated NVDM key changed: {k!r}')
     require(after.count(b'cc ultimate') == 0, 'Old name still present')
 
-    # 3. Popup state matrix + version getter emulation.
+    # 3. Popup state matrix + version getter emulation + AACP 0x0002 capId 0x36 check.
     simulate_popup_and_version(after, new_nv)
+    pkt_off = 0x0830ae32 - BASE
+    slot_off = 0x0830ae8c - BASE
+    old_pkt = before[pkt_off:pkt_off + 100]
+    new_pkt = after[pkt_off:pkt_off + 100]
+    require(before[slot_off:slot_off + 2] == b'\x19\x01' and after[slot_off:slot_off + 2] == b'\x36\x01',
+            'AACP 0x0002 capId 0x19 -> 0x36 patch missing')
+    require(old_pkt[:slot_off - pkt_off] == new_pkt[:slot_off - pkt_off]
+            and old_pkt[slot_off - pkt_off + 1:] == new_pkt[slot_off - pkt_off + 1:],
+            'Unexpected diff inside AACP 0x0002 capabilities packet')
 
     # 4. All 35 ROFS files and both prompt tables.
     old_files, new_files = [

@@ -141,7 +141,7 @@ export class WebSerialTransport implements ByteTransport {
     const info = port.getInfo?.();
     const svc = info?.bluetoothServiceClassId ?? "none";
     throw new Error(
-      `${base} (service: ${svc})\nMake sure both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone. On macOS, if Bluetooth was restarted or a tab dropped, fully quit (⌘Q) and reopen your browser.`,
+      `${base} (service: ${svc})\nMake sure both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone. On macOS, if Bluetooth was restarted or a tab dropped, fully quit (⌘Q) and reopen your browser. Note: some older AB1562AE models (like Pro 2 V5.2 TB) share RFCOMM channel 1 with Headset_HS, which macOS locks — use Windows, Linux, or FlyCC on Android for those units.`,
     );
   }
 
@@ -740,8 +740,18 @@ export class DemoTransport implements ByteTransport {
       return;
     }
 
+    if (cmd === RACE_CMD.FOTA_TWS_QUERY_STATE) {
+      this.emit(
+        buildRaceFrame(
+          cmd,
+          new Uint8Array([0x00, 0x11, 0x03, 0x11, 0x03]),
+          RACE_TYPE_INDICATION,
+        ),
+      );
+      return;
+    }
+
     if (
-      cmd === RACE_CMD.FOTA_TWS_QUERY_STATE ||
       cmd === RACE_CMD.FOTA_QUERY_TRANSMIT_INTERVAL ||
       cmd === RACE_CMD.FOTA_START ||
       cmd === RACE_CMD.FOTA_TWS_START_TRANSACTION ||

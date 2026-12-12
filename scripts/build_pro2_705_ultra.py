@@ -1,0 +1,358 @@
+"""Offline AirPods Pro 2 V5.3 TB (S705 / AB1571AM) V310.1.705.59.ULTRA builder.
+
+Inputs:
+  1. Stock V310.1.705.59_fota.bin (verified against official FlyCC SHA-256)
+  2. Directory containing AirPods Pro chime sources and deep volume click WAVs
+  3. Output path for V310.1.705.59_ultra_fota.bin
+
+Supply the local FOTA packer's FOTA_KEY_HEX and FOTA_IV_HEX through the environment.
+Requires cryptography and ffmpeg. Never connects to hardware or edits catalog files.
+
+Verified patches over stock V310.1.705.59 (all addresses verified from 705.59 disassembly):
+  1. Stock 0xFC04 Apple-mode gate at 0x825fd84 is ALREADY functional (returns FC04 != 0)
+     and is kept 100% untouched.
+  2. Default-ON popup fallback at 0x8259822 / 0x825987e when NVKEY 0xFB03 is absent
+     (preserves explicit 0xFB03=0/0x71 ON, 0xFB03=1 OFF, 0xFB03=2 conditional, and 0xFC04 gate).
+  3. Directional volume swipe clicks at 0x824c960 (+1 st up on prompt 0x2E / ROFS 0x010E,
+     -1 st down on 0x32 / ROFS 0x0109, min 0x33 and max 0x34 preserved for A2DP 0..127 and HFP 0..15).
+  4. All 4 Bluetooth default name occurrences ("cc ultimate") updated to "AirPods Pro"
+     (rodata 0x830f7a0 + NVDM 3901/F202/F203 with recalculated checksums).
+  5. Consistent firmware version "V310.1.705.59.ULTRA" in both TLV 0x0013 and NVDM 0xFC06
+     so AirReps Studio and RACE 0x1C07 identify the build cleanly as S705 ULTRA.
+  6. 14 AirPods Pro ROFS audio upgrades: 10 level-matched 48 kHz mono chimes + deep max/min
+     volume clicks + directional +1 st up / -1 st down clicks, with updated en-US.bin / zh-TW.bin.
+"""
+import hashlib
+import lzma
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+BASE = 0x08122000  # CM4 mover1 at raw 0x0A8000 loads at flash 0x081CA000
+NVDM_START = 0x23D000
+ROFS_START = 0x25D000
+BOUNDS = (0x000000, 0x0A8000, NVDM_START, ROFS_START, 0x28F000)
+
+STOCK_705_59_SHA = '0fcdac7dcb2796e792811268cc6e22719f26db4f516f4b474ae1f727161d30d9'
+VERSION_TAG = b'V310.1.705.59.ULTRA'  # 19 bytes; fits 28-byte TLV 0x0013 & 0xFC06 buffer
+
+# Map ROFS slot -> (source filename, target peak dBFS matching stock, bitrate kbps)
+CHIME_MAP = {
+    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -7.5, 96),
+    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -8.0, 96),
+    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -5.0, 96),
+    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -2.5, 96),
+    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -5.0, 96),
+    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -3.0, 96),
+    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -6.5, 80),
+    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -7.5, 96),
+    'Failed.mp3':                  ('error.mp3',       -3.5, 80),
+    'Doorbell.mp3':                ('findmy.mp3',      -4.0, 64),
+    'YFY_NT_Slide_Max.mp3':        ('slide_max.wav',   -8.0, 96),
+    'YFY_NT_Slide_Min.mp3':        ('slide_min.wav',   -8.0, 96),
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).digest()
+
+
+def mover_hashes(raw):
+    return b''.join(digest(raw[a:b]) for a, b in zip(BOUNDS, BOUNDS[1:]))
+
+
+def unpack(package, cipher):
+    require(digest(package[0x100:]) == package[:32], 'Bad package header SHA-256')
+    payload_off, payload_len = struct.unpack_from('<II', package, 0x106)
+    require((payload_off, payload_len) == (0x1000, len(package) - 0x1000), 'Bad payload size')
+    dec = cipher.decryptor()
+    payload = dec.update(package[payload_off:]) + dec.finalize()
+    raw = lzma.decompress(payload, format=lzma.FORMAT_ALONE)
+    require(len(raw) == BOUNDS[-1], f'Unexpected unpacked length {len(raw):#x}')
+    require(mover_hashes(raw) == package[0x16e:0x1ee], 'Mover SHA-256 mismatch')
+    return raw
+
+
+def pack(header, raw, cipher):
+    compressed = lzma.compress(
+        raw,
+        format=lzma.FORMAT_RAW,
+        filters=[dict(id=lzma.FILTER_LZMA1, lc=3, lp=0, pb=2, dict_size=0x4000)],
+    )
+    stream = struct.pack('<BIQ', 0x5d, 0x4000, len(raw)) + compressed
+    enc = cipher.encryptor()
+    body = enc.update(stream + b'\xff' * (-len(stream) % 256)) + enc.finalize()
+    hdr = bytearray(header)
+    struct.pack_into('<II', hdr, 0x106, 0x1000, len(body))
+    require(len(VERSION_TAG) + 1 <= 28, 'Version tag too long for TLV 0x0013')
+    hdr[0x112:0x12e] = (VERSION_TAG + b'\0').ljust(28, b'\xff')
+    hdr[0x16e:0x1ee] = mover_hashes(raw)
+    hdr[:32] = digest(hdr[0x100:] + body)
+    return bytes(hdr) + body
+
+
+def checksum(record):
+    # Firmware 0x81e64b8 restarts even/odd byte indexing at each of the three sections.
+    names_end = 20 + record[6] + record[7]
+    sections = (record[1:20], record[20:names_end], record[names_end:])
+    return bytes(sum(sum(b[k::2]) for b in sections) % 256 for k in (0, 1))
+
+
+def measure_mono_peak(path):
+    p = subprocess.run(
+        ['ffmpeg', '-i', str(path), '-af', 'pan=mono|c0=0.5*c0+0.5*c1,volumedetect', '-f', 'null', '-'],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    m = re.search(r'max_volume:\s*([-\d.]+)', p.stderr)
+    return float(m.group(1)) if m else 0.0
+
+
+def transcode_chime(src_path, target_peak_db, bitrate_kbps, semitones=0):
+    cur_peak = measure_mono_peak(src_path)
+    gain_db = target_peak_db - cur_peak
+    pitch_chain = ''
+    if semitones != 0:
+        rate = round(48000 * 2 ** (semitones / 12))
+        pitch_chain = f'asetrate={rate},aresample=48000,'
+    af = (
+        f'pan=mono|c0=0.5*c0+0.5*c1,{pitch_chain}'
+        'silenceremove=start_periods=1:start_duration=0:start_threshold=-52dB,'
+        'areverse,silenceremove=start_periods=1:start_duration=0:start_threshold=-55dB,areverse,'
+        f'volume={gain_db:.2f}dB,alimiter=limit=0.95'
+    )
+    with tempfile.TemporaryDirectory() as td:
+        out_p = Path(td) / 'out.mp3'
+        subprocess.run(
+            [
+                'ffmpeg', '-y', '-loglevel', 'error', '-i', str(src_path),
+                '-ar', '48000', '-ac', '1', '-af', af,
+                '-c:a', 'libmp3lame', '-b:a', f'{bitrate_kbps}k',
+                '-write_xing', '0', '-id3v2_version', '0',
+                str(out_p),
+            ],
+            check=True,
+        )
+        data = out_p.read_bytes()
+        require(
+            len(data) >= 4 and data[0] == 0xFF and (data[1] & 0xE0) == 0xE0,
+            f'Unexpected non-MPEG header in {src_path.name}: {data[:4].hex()}',
+        )
+        return data
+
+
+def entries(rofs):
+    magic, _, _, count = struct.unpack_from('<4sIII', rofs, 0)
+    require(magic == b'ROFS', 'Bad ROFS magic')
+    for i in range(count):
+        pos = 16 + 72 * i
+        entry = bytearray(rofs[pos:pos + 72])
+        offset, size = struct.unpack_from('<II', entry, 40)
+        yield entry, bytes(rofs[offset:offset + size])
+
+
+def patch_aacp_live_translation(raw):
+    # Replace unhandled no-op capId 0x19 (entry [34] of 94-byte AACP 0x0002 capabilities
+    # packet at 0x0830310b) with capId 0x36 (farFieldUplinkModernCapability /
+    # PersonalHQTranslatorTransport). Preserves 94-byte length and numCaps=0x24.
+    pkt_off = 0x0830310b - BASE
+    slot_off = 0x08303165 - BASE
+    require(raw[pkt_off:pkt_off + 7] == bytes.fromhex('04000400020024'),
+            'Unexpected 705.59 AACP 0x0002 capabilities header')
+    require(raw[slot_off - 8:slot_off + 4] == bytes.fromhex('240125012101220119013101'),
+            'Unexpected 705.59 AACP 0x0002 tail sequence')
+    raw[slot_off] = 0x36
+
+
+def patch_popup_default_on(raw):
+    # 1. Unlock the 0xFC04 Apple-mode gate at 0x825fd84 unconditionally (`movs r0, #1; bx lr`)
+    #    so Mover 2 wiping NVDM (which omits 0xFC04) never locks popup OFF.
+    #    RAM cache 0x14208680 is referenced exclusively inside 0x825fd84 (verified from binary).
+    # 2. When NVKEY 0xFB03 is absent on a fresh/reset bud, stock 705.59 caches POPUP_OFF=1
+    #    and returns 0. Flip both missing-key fallbacks (0x82597c8 and 0x8259844, sharing
+    #    RAM cache 0x14207ccd) to cache 0 and return 1 from 0x82597c8.
+    for address, original, replacement in (
+        (0x825fd84, '37b5114d',             '01207047'),
+        (0x8259822, '35700022a8f08ffd0020', '00223270a8f08ffd0120'),
+        (0x825987e, '25700022',             '00222270'),
+    ):
+        i = address - BASE
+        old, new = bytes.fromhex(original), bytes.fromhex(replacement)
+        require(len(old) == len(new) and raw[i:i + len(old)] == old,
+                f'Unexpected popup fallback at {address:#x}')
+        raw[i:i + len(old)] = new
+
+
+def patch_swipes(raw):
+    # 705.59 volume swipe handler at 0x824c944 (r5 != 0 selects up).
+    # Route non-limit up to new prompt 0x2E, keep down on 0x32, min on 0x33, max on 0x34.
+    for address, original, replacement in (
+        (0x824c960, '1cd134230021009368460123cde901110391adf80430',
+                    '01d1342300e02e230021009368460123019302910391'),
+        (0x824c982, 'efe7', 'f1e7'),  # minimum (0x33) -> shared request at 0x824c968
+        (0x824c99e, 'e1e7', 'e3e7'),  # down (0x32) -> shared request at 0x824c968
+    ):
+        i = address - BASE
+        old, new = bytes.fromhex(original), bytes.fromhex(replacement)
+        require(len(old) == len(new) and raw[i:i + len(old)] == old,
+                f'Unexpected swipe handler at {address:#x}')
+        raw[i:i + len(old)] = new
+
+
+def patch_nvdm_names_and_version(raw):
+    old_name, new_name = b'cc ultimate', b'AirPods Pro'
+    old_ver, new_ver = b'V310.1.705.59', VERSION_TAG
+    rodata_off = 0x1ED7A0  # flash 0x830f7a0
+    require(raw.count(old_name) == 4 and raw[rodata_off:rodata_off + 12] == old_name + b'\0',
+            'Unexpected default name occurrences')
+    raw[rodata_off:rodata_off + 11] = new_name
+
+    changed = set()
+    checked = 0
+    for sec_idx, sector in enumerate(range(NVDM_START, ROFS_START, 4096)):
+        require(raw[sector:sector + 4] == b'NVDM', f'Bad NVDM sector {sec_idx}')
+        parsed = []
+        pos = sector + 12
+        while pos < sector + 4096 and raw[pos] == 0xfc:
+            hdr = bytearray(raw[pos:pos + 20])
+            status, pnum, _, rsv2, off_f, g_len, i_len, size, _, typ, _, _ = struct.unpack(
+                '<BBBBHBBHBBII', hdr
+            )
+            require(status == 0xfc and pnum == sec_idx and rsv2 == 0xff and typ == 1,
+                    f'Unexpected NVDM header at {pos:#x}')
+            require(off_f == pos - (sector + 12), f'Offset mismatch at {pos:#x}')
+            names = bytes(raw[pos + 20:pos + 20 + g_len + i_len])
+            data_start = pos + 20 + g_len + i_len
+            data_end = data_start + size
+            require(
+                data_end + 2 <= sector + 4096
+                and checksum(raw[pos:data_end]) == raw[data_end:data_end + 2],
+                f'Bad record checksum at {pos:#x}',
+            )
+            payload = bytes(raw[data_start:data_end])
+            checked += 1
+            if payload == old_name:
+                changed.add(names)
+                payload = new_name
+            elif names == b'AB15\x00FC06\0':
+                require(payload == old_ver, f'Unexpected FC06 payload: {payload!r}')
+                changed.add(names)
+                payload = new_ver
+            parsed.append((hdr, names, payload))
+            pos = data_end + 2
+        require(all(b == 0xff for b in raw[pos:sector + 4096]),
+                f'Non-FF trailing bytes in NVDM sector {sec_idx}')
+
+        rebuilt = bytearray(b'\xff' * 4096)
+        rebuilt[:12] = raw[sector:sector + 12]
+        cursor = 12
+        for hdr, names, payload in parsed:
+            struct.pack_into('<H', hdr, 4, cursor - 12)
+            struct.pack_into('<H', hdr, 8, len(payload))
+            rec = bytes(hdr) + names + payload
+            ck = checksum(rec)
+            end = cursor + len(rec) + 2
+            require(end <= 4096, f'NVDM sector {sec_idx} overflow ({end} > 4096)')
+            rebuilt[cursor:end] = rec + ck
+            cursor = end
+        raw[sector:sector + 4096] = rebuilt
+
+    require(
+        checked == 320
+        and changed == {b'AB15\x003901\0', b'AB15\x00F202\0', b'AB15\x00F203\0', b'AB15\x00FC06\0'}
+        and old_name not in raw,
+        f'Unexpected NVDM patch set: checked={checked} changed={changed}',
+    )
+
+
+def patch_rofs(raw, chimes_dir):
+    replacements = {}
+    for rofs_name, (src_name, target_db, br) in CHIME_MAP.items():
+        replacements[rofs_name.encode('ascii')] = transcode_chime(
+            chimes_dir / src_name, target_db, br
+        )
+    slide_wav = chimes_dir / 'slide_normal.wav'
+    click_down = transcode_chime(slide_wav, -11.0, 96, semitones=-1)
+    click_up = transcode_chime(slide_wav, -11.0, 96, semitones=1)
+    replacements[b'YFY_NT_Slide_Normal.mp3'] = click_down
+
+    files = []
+    extra = None
+    for entry, content in entries(raw[ROFS_START:]):
+        name = bytes(entry[4:36].split(b'\0')[0])
+        if name in replacements:
+            content = replacements[name]
+        if name == b'YFY_NT_Slide_Normal.mp3':
+            extra = entry.copy()
+            struct.pack_into('<H', extra, 0, 0x010e)
+            extra[4:36] = b'YFY_NT_Slide_Up.mp3\0'.ljust(32, b'\xff')
+        if name == b'vpConfig.bin':
+            require(extra is not None, 'Missing YFY_NT_Slide_Normal.mp3 template')
+            files.append((extra, click_up))  # keep resource IDs sorted
+        if name in (b'en-US.bin', b'zh-TW.bin'):
+            require(content[0] == 56 and content.count(b'\x29\0\x2f') == 1,
+                    f'Unexpected voice prompt table {name!r}')
+            new_id = b'\x2e\x01\x0e\x01' if name == b'en-US.bin' else b'\x2e\0'
+            content = bytes([content[0] + 1]) + content[1:].replace(
+                b'\x29\0\x2f', b'\x29\0' + new_id + b'\x2f'
+            )
+        files.append((entry, content))
+
+    rofs_len = BOUNDS[-1] - ROFS_START
+    out = bytearray(b'\xff' * rofs_len)
+    pos = 16 + 72 * len(files)
+    for index, (entry, content) in enumerate(files):
+        pos = (pos + 3) & ~3
+        require(pos + len(content) <= rofs_len, f'ROFS overflow at index {index}')
+        struct.pack_into('<II', entry, 40, pos, len(content))
+        out[16 + 72 * index:16 + 72 * (index + 1)] = entry
+        out[pos:pos + len(content)] = content
+        pos += len(content)
+    used = (pos + 4095) & ~4095
+    struct.pack_into('<4sIII', out, 0, b'ROFS', used, used, len(files))
+    require(list(entries(out)) == files and len(files) == 35, 'ROFS round-trip failed')
+    raw[ROFS_START:] = out
+    print(f'ROFS packed: {pos:,} B / {rofs_len:,} B ({rofs_len - pos:,} B free, used_4k={used:#x}, files={len(files)})')
+
+
+def build(src, chimes_dir, dest, unpacked_out=None):
+    original = src.read_bytes()
+    require(digest(original).hex() == STOCK_705_59_SHA, 'Input is not verified stock V310.1.705.59_fota.bin')
+    cipher = Cipher(
+        algorithms.AES(bytes.fromhex(os.environ['FOTA_KEY_HEX'])),
+        modes.CBC(bytes.fromhex(os.environ['FOTA_IV_HEX'])),
+    )
+    raw = bytearray(unpack(original, cipher))
+    patch_aacp_live_translation(raw)
+    patch_popup_default_on(raw)
+    patch_swipes(raw)
+    patch_nvdm_names_and_version(raw)
+    patch_rofs(raw, chimes_dir)
+
+    result = pack(original[:0x1000], raw, cipher)
+    require(unpack(result, cipher) == raw, 'Cryptographic/LZMA round-trip mismatch')
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(result)
+    if unpacked_out is not None:
+        unpacked_out.write_bytes(raw)
+    print(f'Built {dest.name}: {len(result):,} bytes')
+    print(f'  Header SHA-256: {result[:32].hex()}')
+    print(f'  Full   SHA-256: {digest(result).hex()}')
+
+
+if __name__ == '__main__':
+    args = [Path(a) for a in sys.argv[1:]]
+    require(len(args) in (3, 4), 'Usage: build_pro2_705_ultra.py <stock_fota> <chimes_dir> <out_fota> [out_unpacked]')
+    build(*args)

@@ -273,8 +273,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     recommended: true,
     notes:
       "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers untouched while upgrading 14 chimes to 48 kHz AirPods Pro tones, adding directional up/down volume clicks, enabling Apple's AACP 0x36 Live Translation HQ transport capability, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
-    sha256: "dd001233f3a3521588d98e9d272d826f9f6c11e135f4afd80eb58eb7bf5b3deb",
-    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=dd001233",
+    sha256: "7596c0890a29c30e6cfe846b0c3fdb1888cafc16eaf2dbd38822de3c87d32c02",
+    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=7596c089",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },
@@ -310,7 +310,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         items: [
           "Enabled Apple AACP capability 0x36 (farFieldUplinkModernCapability / PersonalHQTranslatorTransport) alongside 0x24 & 0x25 in the 0x0002 capability packet.",
           "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations.",
-          "iOS popup defaults ON on fresh/reset buds while preserving the FlyCC/Studio toggle.",
+          "Popup card unlocked unconditionally (0xFC04 gate bypassed so NVDM resets never lock popup off) and defaults ON while preserving the FlyCC/Studio toggle.",
         ],
       },
       {
@@ -349,8 +349,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     recommended: true,
     notes:
       "The firmware these buds deserve: official 865.10 with popup restored (default ON), 48 kHz AirPods Pro chimes, directional up/down volume clicks, Apple's AACP 0x36 Live Translation HQ transport capability enabled, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
-    sha256: "205e0e995a81cf289556539abdb7f9e05fb1394a8c1bf5fd997a12c6249ad7ec",
-    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=205e0e99",
+    sha256: "673e0d99297a773c01ce7ef1ead1a0252168cada751497fdf9e2fa035b788859",
+    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=673e0d99",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },
@@ -386,7 +386,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "iPhone, Live Translation & Identity",
         items: [
           "Enabled Apple AACP capability 0x36 (farFieldUplinkModernCapability / PersonalHQTranslatorTransport) alongside 0x24 & 0x25 in the 0x0002 capability packet.",
-          "Popup card restored on iOS 26/27 (12-byte patch at 0x263B0C) and defaults ON on fresh/reset buds.",
+          "Popup card unlocked unconditionally on all stock FlyCC V7 TB units (0xFC04 gate bypassed + 0xFB03 default ON) while preserving the FlyCC/Studio toggle.",
           "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, and tagged version as V310.1.865.10.ULTRA.",
         ],
       },
@@ -406,12 +406,12 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     notes:
-      "Minimal 12-byte patch on top of official 865.10: restores the NVKEY 0xFC04 == 0x7A popup check at 0x263B0C while keeping stock chimes untouched.",
-    sha256: "340d45e1445f44c7f8537672da9949fe87525f98564338346bb95bf0b878247f",
-    bundledUrl: "./firmware/V310.1.865.10_popup_patched_fota.bin",
+      "Minimal patch on top of official 865.10: unlocks the iOS popup unconditionally (0xFC04 gate bypassed + default ON), fixes the \"cc ultimate\" default name to \"AirPods Pro\", tags NVDM 0xFC06 as V310.1.865.10.PATCH, and keeps stock chimes untouched.",
+    sha256: "38793ed3141774f75d27fd039815ceca15a1539c0a24161f38970a4d51b44f99",
+    bundledUrl: "./firmware/V310.1.865.10_popup_patched_fota.bin?v=38793ed3",
     features: [
-      "Minimal 12-byte patch",
-      "Popup toggle restored",
+      "Unconditional popup unlock",
+      "Default name fixed (AirPods Pro)",
       "Stock ROFS chimes",
     ],
   },
@@ -422,9 +422,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     notes:
-      "Fun 8-bit retro arcade sound pack (coin connect, power-up ANC, retro disconnect) with popup restored.",
-    sha256: "f9fed47ecb69d2b93a9e52e6a720b143e81b9d8251a19b9e782211c18e5d98cd",
-    bundledUrl: "./firmware/V310.1.865.10_arcade_fota.bin",
+      "Fun 8-bit retro arcade sound pack (coin connect, power-up ANC, retro disconnect) with unconditional popup unlock, default name fixed to \"AirPods Pro\", and NVDM 0xFC06 tagged as V310.1.865.10.ARCADE.",
+    sha256: "1f5ba9c5954fcf07886fbdeceb82b477767630ce07a52792c7494c4ae1d13ae6",
+    bundledUrl: "./firmware/V310.1.865.10_arcade_fota.bin?v=1f5ba9c5",
     chimePreviews: [
       {
         label: "Coin Connect",
@@ -435,7 +435,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Low Battery", url: "./chimes/arcade/YFY_NT_Low_Bat.mp3" },
     ],
     features: [
-      "Popup toggle restored",
+      "Unconditional popup unlock",
+      "Default name fixed (AirPods Pro)",
       "Retro 8-bit sound pack",
       "Audition before flashing",
     ],

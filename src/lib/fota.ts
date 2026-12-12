@@ -678,15 +678,19 @@ export async function flashTwsFota(
     await new Promise((r) => setTimeout(r, 500));
   }
   try {
-    // FlyCC continues regardless of this status (FotaStage_00_Start always completes).
+    // FlyCC FotaStage_00_Start: enable 0x15 FOTA head before sending 0x1C08, and fall back
+    // to 0x05 only if the earbuds answer with a non-zero status.
     fotaStarted = true;
-    await step(
+    const startResp = await step(
       "FOTA start",
       RACE_CMD.FOTA_START,
       new Uint8Array([0x03, FOTA_MODE_ACTIVE]),
       RACE_TYPE_INDICATION,
       5000,
     );
+    if (startResp.payload.length > 0 && startResp.payload[0] !== 0) {
+      fotaStarted = false;
+    }
   } catch (e) {
     if (signal?.aborted) throw e;
   }
@@ -1218,16 +1222,35 @@ export async function flashTwsFota(
     );
   }
   await writeState(0x0311);
+  // FlyCC AirohaFotaMgr1568.handleTwsQueriedStates: both agent and partner must report
+  // state 0x0311 (785) before TwsCommit (0x1C11) will arm the bootloader upgrade flag.
+  let queryStateResp: RaceFrame | null = null;
   try {
-    await step(
+    queryStateResp = await step(
       "Query TWS state",
       RACE_CMD.FOTA_TWS_QUERY_STATE,
       undefined,
       RACE_TYPE_INDICATION,
       3000,
     );
-  } catch {
-    // informational only
+  } catch (e) {
+    if (signal?.aborted) throw e;
+  }
+  if (
+    queryStateResp &&
+    queryStateResp.payload.length >= 5 &&
+    queryStateResp.payload[0] === 0
+  ) {
+    const agentState =
+      queryStateResp.payload[1] | (queryStateResp.payload[2] << 8);
+    const partnerState =
+      queryStateResp.payload[3] | (queryStateResp.payload[4] << 8);
+    if (agentState !== 0x0311 || partnerState !== 0x0311) {
+      throw new Error(
+        `Earbuds did not latch FOTA ready state before commit (agent 0x${agentState.toString(16)}, partner 0x${partnerState.toString(16)}, expected 0x311/0x311). ` +
+          "Nothing was committed — put both buds in the case for 5 s, reconnect, and retry.",
+      );
+    }
   }
 
   onProgress({

@@ -57,13 +57,32 @@ def pack(header, raw, cipher):
     return bytes(hdr) + body
 
 
+def patch_aacp_live_translation(raw):
+    # Replace unhandled no-op capId 0x19 (entry [34] of 100-byte AACP 0x0002 capabilities
+    # packet at 0x0830ae32) with capId 0x36 (farFieldUplinkModernCapability /
+    # PersonalHQTranslatorTransport). Preserves 100-byte length and numCaps=0x27.
+    pkt_off = 0x0830ae32 - BASE
+    slot_off = 0x0830ae8c - BASE
+    require(raw[pkt_off:pkt_off + 7] == bytes.fromhex('04000400020027'),
+            'Unexpected AACP 0x0002 capabilities header')
+    require(raw[slot_off - 8:slot_off + 2] == bytes.fromhex('24012501210122011901'),
+            'Unexpected AACP 0x0002 entry[30..34] sequence')
+    raw[slot_off] = 0x36
+
+
 def patch_popup_default_on(raw):
-    # When NVKEY 0xFB03 is absent on a fresh/reset bud, stock 865.10 caches POPUP_OFF=1
-    # and returns 0 (popup disabled). Flip both missing-key fallbacks (0x825cdb4 and
-    # 0x825ce28, which share RAM cache 0x14207d1d) to cache 0 and return 1 from 0x825cdb4.
+    # 1. Unlock the 0xFC04 Apple-mode gate at 0x8263b0c unconditionally (`movs r0, #1; bx lr`).
+    #    Mover 2 overwrites NVDM at 0x408000 without 0xFC04, and stock FlyCC 865.10 buds
+    #    often lack 0xFC04=0x7A — leaving 0x8263b0c gated caused popup to stay locked OFF and
+    #    made Studio report "earbuds ignored the popup write" even after flashing ULTRA.
+    #    RAM cache 0x142082f0 is referenced exclusively inside 0x8263b0c (verified from binary).
+    # 2. When NVKEY 0xFB03 is absent on a fresh/reset bud, stock 865.10 caches POPUP_OFF=1
+    #    and returns 0 (popup disabled). Flip both missing-key fallbacks (0x825cdb4 and
+    #    0x825ce28, which share RAM cache 0x14207d1d) to cache 0 and return 1 from 0x825cdb4.
     for address, original, replacement in (
+        (0x8263b0c, '73b5114c',             '01207047'),
         (0x825ce06, '2e700022acf029fa0020', '00222a70acf029fa0120'),
-        (0x825ce62, '25700022', '00222270'),
+        (0x825ce62, '25700022',             '00222270'),
     ):
         i = address - BASE
         old, new = bytes.fromhex(original), bytes.fromhex(replacement)
@@ -143,15 +162,16 @@ def build(src, wav, dest):
     cipher = Cipher(algorithms.AES(bytes.fromhex(os.environ['FOTA_KEY_HEX'])),
                     modes.CBC(bytes.fromhex(os.environ['FOTA_IV_HEX'])))
     raw = bytearray(unpack(original, cipher))
+    patch_aacp_live_translation(raw)
     patch_popup_default_on(raw)
     patch_nvdm_names_and_version(raw)
     patch_swipes(raw)
     patch_audio(raw, click(wav, 1), click(wav, -1))
     result = pack(original[:4096], raw, cipher)
     require(unpack(result, cipher) == raw, 'Mismatch after packaging')
-    with dest.open('xb') as f:
-        f.write(result)
-    print(f'{len(result)} bytes, SHA-256 {digest(result).hex()}')
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(result)
+    print(f'{len(result)} bytes, header SHA-256 {result[:32].hex()}, full SHA-256 {digest(result).hex()}')
 
 
 if __name__ == '__main__':

@@ -583,6 +583,32 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     ).rejects.toThrow(/second bud rejected its staged firmware \(status 0x1\)/i);
     await race.close();
   });
+
+  it("verifies all bundled FOTA binaries match their catalog SHA-256, project, and version tag", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { COMMUNITY_FIRMWARES } = await import("./models");
+    const expectedSuffix: Record<string, RegExp> = {
+      "s865-865.10-ultra": /\.ULTRA$/,
+      "s705-705.59-ultra": /\.ULTRA$/,
+      "s865-865.10-arcade": /\.ARCADE$/,
+      "s865-865.10-patched": /\.PATCH$/,
+      "s865-865.10-official": /\.CC$/,
+      "s705-705.59-official": /\.CC$/,
+    };
+    for (const [id, suffix] of Object.entries(expectedSuffix)) {
+      const entry = COMMUNITY_FIRMWARES.find((f) => f.id === id);
+      expect(entry?.bundledUrl).toBeTruthy();
+      const rel = entry!.bundledUrl!.split("?")[0].replace(/^\.\//, "");
+      const full = path.resolve(process.cwd(), "public", rel);
+      const parsed = await parseFotaPackage(new Uint8Array(fs.readFileSync(full)));
+      expect(parsed.sha256Valid).toBe(true);
+      expect(parsed.isAB1571Compatible).toBe(true);
+      expect(parsed.headerSha256).toBe(entry!.sha256);
+      expect(parsed.targetProject).toBe(id.startsWith("s865") ? "S865" : "S705");
+      expect(parsed.version).toMatch(suffix);
+    }
+  });
 });
 
 describe("Huilian (StarFun) protocol & LFSR crypto", () => {
