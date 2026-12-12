@@ -321,19 +321,19 @@ export function EqTab() {
             <div className="notice notice-info mb-4">
               <span>
                 {session?.chipset === "hr"
-                  ? "Live 10-band DSP EQ is available on TigerBuilder / Airoha (RACE) and Huilian units."
-                  : "Design freely without earbuds. Connect your earbuds to hear it live and save it."}
+                  ? "Custom 10-band EQ is available on TigerBuilder and Huilian earbuds."
+                  : "Design freely without earbuds. Connect your earbuds to preview and save it."}
               </span>
             </div>
           )}
           <div className="flex items-center gap-3.5 py-1">
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] font-medium">Live preview</div>
+              <div className="text-[14px] font-medium">Auto-preview as you drag</div>
               <div className="text-[12.5px] text-ink-3">
-                Sends every change to the DSP while music plays. Not saved to flash.
+                Hear slider changes right away while music plays (temporary until you save).
               </div>
             </div>
-            <Switch label="Live preview" checked={live} disabled={!connected} onChange={setLive} />
+            <Switch label="Auto-preview as you drag" checked={live} disabled={!connected} onChange={setLive} />
           </div>
           <Button
             variant="primary"
@@ -343,16 +343,16 @@ export function EqTab() {
             loading={pending.peqApply && !live}
             onClick={() => void applyLive(false)}
           >
-            Apply Live to Earbuds
+            Preview on Earbuds (Temporary)
           </Button>
 
           {huilian ? (
             <>
               <div className="divider my-5" />
               <HuilianEqPresetPicker />
-              <div className="eyebrow mb-2.5">Huilian sound preset · command 0x66</div>
+              <div className="eyebrow mb-2.5">Built-in sound preset</div>
               <Segmented
-                label="Huilian sound preset"
+                label="Built-in sound preset"
                 options={HUILIAN_AUDIO_PRESETS.map((p) => ({ value: p.code, label: p.label }))}
                 value={hlPreset}
                 pending={pending.hlPreset}
@@ -369,18 +369,17 @@ export function EqTab() {
                 }
               />
               <p className="mt-2 text-[12px] text-ink-3">
-                StarFun’s built-in sound stages. The live custom curve above layers on top until the
-                earbuds reboot.
+                Switches the earbuds’ built-in sound profile. A live preview curve stays on top until you put the buds back in the case.
               </p>
             </>
           ) : (
           <>
           <div className="divider my-5" />
 
-          <div className="eyebrow mb-2.5">Save to earbud flash (both buds)</div>
+          <div className="eyebrow mb-2.5">Save permanently (stays after putting buds in case)</div>
           <div className="flex flex-wrap gap-2">
             <Segmented
-              label="Custom EQ slot"
+              label="Saved custom EQ slot"
               className="min-w-[260px] flex-1"
               options={SLOT_OPTIONS}
               value={slot}
@@ -393,25 +392,25 @@ export function EqTab() {
               onClick={() =>
                 void act("peqSave", (s) => asYfy(s).peq.saveCustomSlot(slot, bands), {
                   errorTitle: "Save failed",
-                  success: (ok) => (ok ? `Saved to slot ${slot} on both buds` : null),
+                  success: (ok) => (ok ? `Saved permanently to Slot ${slot} on both buds` : null),
                 }).then((ok) => {
                   if (ok === false) toast({ tone: "warning", title: "Earbuds rejected the slot write" });
                 })
               }
             >
-              Save
+              Save to Buds
             </Button>
           </div>
 
           {connected && hwCount > 0 && (
             <>
               <div className="divider my-5" />
-              <div className="eyebrow mb-2.5">Built-in hardware EQ · setting 10</div>
+              <div className="eyebrow mb-2.5">Built-in EQ preset</div>
               <Segmented
                 label="Built-in EQ preset"
                 options={Array.from({ length: hwCount }, (_, i) => ({
                   value: i,
-                  label: i === 0 ? "Default" : `${i}`,
+                  label: i === 0 ? "Default" : `Preset ${i}`,
                 }))}
                 value={hwIndex}
                 pending={pending.hwEq}
@@ -422,8 +421,7 @@ export function EqTab() {
                 }
               />
               <p className="mt-2 text-[12px] text-ink-3">
-                Switches the EQ preset stored in firmware. The live curve above overrides it until
-                the earbuds reboot.
+                Switches between the earbuds’ built-in factory sound profiles (Default = stock tuning). Any temporary preview above overrides it until the buds go back in the case.
               </p>
             </>
           )}

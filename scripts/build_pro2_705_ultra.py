@@ -54,21 +54,22 @@ VERSION_TAG = b'V310.1.705.59.ULTRA'  # 19 bytes; fits 28-byte TLV 0x0013 & 0xFC
 # )
 # Leading silence clears Airoha AB1571AM DAC unmute / AWS prompt sync startup
 # (stock Connect=115ms, Disconnect=140ms, ANC/status=57-368ms, Slide=48-87ms).
-# Smooth quarter-sine fade-outs + 65-100ms trailing zero-coded MP3 frames prevent
-# abrupt mid-decay cutoffs and DSP MP3 EOF truncation (stock tail=45-200ms).
+# Convex cubic (`cub`) fade-outs glide naturally into the noise floor (-75 dB -> -inf)
+# instead of dropping abruptly at EOF, and 65-140ms trailing zero-coded MP3 frames
+# prevent DSP MP3 EOF truncation (stock tail=45-200ms).
 CHIME_MAP = {
-    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -7.5, 80,  48,  727, 2, 65, 90, 100),
-    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -8.0, 80,  75,  712, 5, 65, 90, 100),
-    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -5.0, 64, 182, 1038, 2, 35, 65,  80),
-    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -2.5, 64, 116,  949, 4, 35, 65,  80),
-    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -5.0, 64,  15, 1166, 5, 50, 65,  80),
-    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -3.0, 64,  80,  860, 4, 55, 65,  80),
-    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -6.5, 64, 120, 1090, 2, 40, 65,  80),
-    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -7.5, 64,  65,  330, 2, 15, 65,  80),
-    'Failed.mp3':                  ('error.mp3',       -3.5, 64, 165,  615, 8, 30, 65,  80),
-    'Doorbell.mp3':                ('findmy.mp3',      -5.0, 64,  90, 1330, 2, 15, 65,  80),
-    'YFY_NT_Slide_Max.mp3':        ('slide_max.wav',   -8.0, 80,   0,   90, 0, 20, 40,  65),
-    'YFY_NT_Slide_Min.mp3':        ('slide_min.wav',   -8.0, 80,   0,   90, 0, 20, 40,  65),
+    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -7.5, 80,  48,  727, 4, 220, 90, 140),
+    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -8.0, 80,  75,  712, 5, 220, 90, 140),
+    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -5.0, 64, 182, 1038, 2, 100, 65,  90),
+    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -2.5, 64, 116,  949, 4, 100, 65,  90),
+    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -5.0, 64,  15, 1166, 5, 160, 65, 100),
+    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -3.0, 64,  80,  860, 4, 160, 65, 100),
+    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -6.5, 64, 120, 1090, 2, 120, 65,  90),
+    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -7.5, 64,  65,  330, 2,  25, 65,  80),
+    'Failed.mp3':                  ('error.mp3',       -3.5, 64, 165,  615, 8,  60, 65,  80),
+    'Doorbell.mp3':                ('findmy.mp3',      -5.0, 64,  90, 1330, 2,  35, 65,  80),
+    'YFY_NT_Slide_Max.mp3':        ('slide_max.wav',   -8.0, 80,   0,   90, 0,  25, 40,  65),
+    'YFY_NT_Slide_Min.mp3':        ('slide_min.wav',   -8.0, 80,   0,   90, 0,  25, 40,  65),
 }
 
 
@@ -162,10 +163,10 @@ def transcode_chime(
         'asetpts=PTS-STARTPTS',
     ]
     if fade_in_ms > 0:
-        filters.append(f'afade=t=in:st=0:d={fade_in_ms / 1000:.3f}:curve=qsin')
+        filters.append(f'afade=t=in:st=0:d={fade_in_ms / 1000:.3f}:curve=hsin')
     if fade_out_ms > 0:
         fade_out_st = (dur_ms - fade_out_ms) / 1000
-        filters.append(f'afade=t=out:st={fade_out_st:.3f}:d={fade_out_ms / 1000:.3f}:curve=qsin')
+        filters.append(f'afade=t=out:st={fade_out_st:.3f}:d={fade_out_ms / 1000:.3f}:curve=cub')
     if semitones != 0:
         rate = round(48000 * 2 ** (semitones / 12))
         filters.extend([f'asetrate={rate}', 'aresample=48000'])

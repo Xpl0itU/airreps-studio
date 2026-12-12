@@ -71,9 +71,18 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Resolve the AirReps model from the firmware project (e.g. V310.1.865.8 → S865). */
-export function resolveModel(firmwareVersion: string | null): AirRepsModelSpec | null {
+/** Resolve the AirReps model from the firmware project (e.g. V310.1.865.8 → S865) or headset capabilities. */
+export function resolveModel(
+  firmwareVersion: string | null,
+  opts?: { isAirPodsMax?: boolean },
+): AirRepsModelSpec | null {
+  if (opts?.isAirPodsMax) {
+    return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
+  }
   if (!firmwareVersion) return null;
+  if (/(?:^|[._\s-])(?:H20|H25|H230)(?:$|[._\s-])|\b152\.\d+\.230\./i.test(firmwareVersion)) {
+    return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
+  }
   const urls = getFlyccFotaUrls(firmwareVersion);
   if (!urls) return null;
   return SUPPORTED_MODELS.find((m) => m.yfyProject === urls.project) ?? null;
