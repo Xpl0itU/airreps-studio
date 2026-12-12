@@ -19,13 +19,13 @@
   },
   "0x081ca180": {
    "address": 136094080,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
    "confidence": "confirmed",
    "decompiled": true,
-   "detail": "-Os: byte-identical",
+   "detail": "harness.py scatter_copy_asm: byte-identical (16/16)",
    "evidence": [
     "call_target",
     "known"
@@ -33,12 +33,12 @@
    "leaf": true,
    "name": "scatter_copy",
    "size": 16,
-   "source": "scatter_copy.S",
+   "source": "src/startup/scatter_copy.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ca190": {
    "address": 136094096,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -51,7 +51,7 @@
    "leaf": true,
    "name": "scatter_zero",
    "size": 12,
-   "source": "func_081ca190.S",
+   "source": "src/startup/startup.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ca1a8": {
@@ -84,7 +84,7 @@
   },
   "0x081ca424": {
    "address": 136094756,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 3,
    "calls": [],
@@ -97,7 +97,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_081ca424.S",
+   "source": "src/startup/startup.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ca42e": {
@@ -115,7 +115,7 @@
   },
   "0x081ca444": {
    "address": 136094788,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -128,7 +128,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_081ca444.S",
+   "source": "src/startup/startup.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ca44e": {
@@ -146,7 +146,7 @@
   },
   "0x081ca468": {
    "address": 136094824,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -158,7 +158,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_081ca468.S",
+   "source": "src/startup/startup.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ca49a": {
@@ -424,7 +424,7 @@
   },
   "0x081cad0c": {
    "address": 136097036,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -436,7 +436,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_081cad0c.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cad98": {
@@ -506,7 +506,7 @@
   },
   "0x081cb170": {
    "address": 136098160,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -520,12 +520,12 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_081cb170.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cb184": {
    "address": 136098180,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -539,7 +539,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_081cb184.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cb1a0": {
@@ -1036,7 +1036,7 @@
   },
   "0x081cc0c6": {
    "address": 136102086,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1048,7 +1048,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_081cc0c6.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc0d4": {
@@ -1081,7 +1081,7 @@
   },
   "0x081cc1ca": {
    "address": 136102346,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1093,12 +1093,12 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_081cc1ca.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc1d4": {
    "address": 136102356,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1110,12 +1110,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_081cc1d4.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc1e6": {
    "address": 136102374,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1127,12 +1127,12 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_081cc1e6.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc200": {
    "address": 136102400,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1144,7 +1144,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_081cc200.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc21c": {
@@ -1163,7 +1163,7 @@
   },
   "0x081cc228": {
    "address": 136102440,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1175,12 +1175,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081cc228.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc234": {
    "address": 136102452,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1192,7 +1192,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081cc234.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc23c": {
@@ -1239,7 +1239,7 @@
   },
   "0x081cc344": {
    "address": 136102724,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1251,12 +1251,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_081cc344.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc354": {
    "address": 136102740,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -1268,7 +1268,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081cc354.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cc358": {
@@ -1834,7 +1834,7 @@
   },
   "0x081ccebc": {
    "address": 136105660,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 6,
    "calls": [],
@@ -1847,7 +1847,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_081ccebc.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cced4": {
@@ -2058,7 +2058,7 @@
   },
   "0x081cd37e": {
    "address": 136106878,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 8,
    "calls": [],
@@ -2072,7 +2072,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_081cd37e.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cd39c": {
@@ -2091,7 +2091,7 @@
   },
   "0x081cd3d0": {
    "address": 136106960,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -2103,7 +2103,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_081cd3d0.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cd3e4": {
@@ -2570,7 +2570,7 @@
   },
   "0x081ce834": {
    "address": 136112180,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -2584,7 +2584,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081ce834.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ce838": {
@@ -2911,7 +2911,7 @@
   },
   "0x081cee8c": {
    "address": 136113804,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -2923,7 +2923,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_081cee8c.S",
+   "source": "src/unassigned/cluster_081c8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081cef04": {
@@ -3935,7 +3935,7 @@
   },
   "0x081d035c": {
    "address": 136119132,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -3947,12 +3947,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081d035c.S",
+   "source": "src/unassigned/cluster_081d0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081d0362": {
    "address": 136119138,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -3964,7 +3964,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081d0362.S",
+   "source": "src/unassigned/cluster_081d0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081d0368": {
@@ -6478,7 +6478,7 @@
   },
   "0x081d4bb8": {
    "address": 136137656,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -6490,7 +6490,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_081d4bb8.S",
+   "source": "src/unassigned/cluster_081d0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081d4bc8": {
@@ -9259,7 +9259,7 @@
   },
   "0x081da740": {
    "address": 136161088,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -9272,7 +9272,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_081da740.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081da754": {
@@ -9308,7 +9308,7 @@
   },
   "0x081da7c6": {
    "address": 136161222,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -9320,12 +9320,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_081da7c6.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081da7dc": {
    "address": 136161244,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -9338,7 +9338,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_081da7dc.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081da7fc": {
@@ -10165,7 +10165,7 @@
   },
   "0x081dbb10": {
    "address": 136166160,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -10177,7 +10177,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_081dbb10.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081dbb20": {
@@ -12409,7 +12409,7 @@
   },
   "0x081df340": {
    "address": 136180544,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -12421,7 +12421,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081df340.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081df344": {
@@ -12511,7 +12511,7 @@
   },
   "0x081df5c0": {
    "address": 136181184,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -12523,7 +12523,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_081df5c0.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081df5cc": {
@@ -12541,7 +12541,7 @@
   },
   "0x081df5ce": {
    "address": 136181198,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -12553,7 +12553,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_081df5ce.S",
+   "source": "src/unassigned/cluster_081d8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081df5e0": {
@@ -14001,7 +14001,7 @@
   },
   "0x081e309c": {
    "address": 136196252,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14013,12 +14013,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_081e309c.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e30ac": {
    "address": 136196268,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14030,12 +14030,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_081e30ac.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e30bc": {
    "address": 136196284,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -14047,7 +14047,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_081e30bc.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e30e4": {
@@ -14303,7 +14303,7 @@
   },
   "0x081e3964": {
    "address": 136198500,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14315,7 +14315,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e3964.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e3968": {
@@ -14648,7 +14648,7 @@
   },
   "0x081e4488": {
    "address": 136201352,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14661,12 +14661,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e4488.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e448c": {
    "address": 136201356,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14678,7 +14678,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e448c.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e4490": {
@@ -14698,7 +14698,7 @@
   },
   "0x081e44b0": {
    "address": 136201392,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14710,12 +14710,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e44b0.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e44b4": {
    "address": 136201396,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14727,7 +14727,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e44b4.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e44c0": {
@@ -14745,7 +14745,7 @@
   },
   "0x081e4570": {
    "address": 136201584,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14757,7 +14757,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e4570.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e4574": {
@@ -14801,7 +14801,7 @@
   },
   "0x081e4588": {
    "address": 136201608,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14813,12 +14813,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e4588.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e458c": {
    "address": 136201612,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14830,7 +14830,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e458c.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e45a4": {
@@ -14923,7 +14923,7 @@
   },
   "0x081e479c": {
    "address": 136202140,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -14937,7 +14937,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081e479c.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e47b4": {
@@ -14983,7 +14983,7 @@
   },
   "0x081e4800": {
    "address": 136202240,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -14995,7 +14995,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_081e4800.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e481a": {
@@ -15078,7 +15078,7 @@
   },
   "0x081e48e6": {
    "address": 136202470,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15090,12 +15090,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_081e48e6.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e48ee": {
    "address": 136202478,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15107,12 +15107,12 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_081e48ee.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e48f8": {
    "address": 136202488,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15124,7 +15124,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_081e48f8.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e4920": {
@@ -15159,7 +15159,7 @@
   },
   "0x081e4960": {
    "address": 136202592,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15171,7 +15171,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e4960.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e4964": {
@@ -15244,7 +15244,7 @@
   },
   "0x081e4ab8": {
    "address": 136202936,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -15256,7 +15256,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081e4ab8.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e4abe": {
@@ -16785,6 +16785,7 @@
   },
   "0x081e64c0": {
    "address": 136209600,
+   "attempts": 1,
    "byte_compare": "FAIL",
    "caller_count": 1,
    "calls": [],
@@ -16799,7 +16800,7 @@
    "semantic": "PASS",
    "semantic_cases": 320,
    "size": 66,
-   "source": "nvdm_cksum.c",
+   "source": "src/nvdm/nvdm_cksum.c",
    "tier": "semantically-verified-only"
   },
   "0x081e6504": {
@@ -16894,7 +16895,7 @@
   },
   "0x081e68e0": {
    "address": 136210656,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -16907,7 +16908,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_081e68e0.S",
+   "source": "src/unassigned/cluster_081e0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e6900": {
@@ -17946,7 +17947,7 @@
   },
   "0x081e934c": {
    "address": 136221516,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17958,12 +17959,12 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_081e934c.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e936a": {
    "address": 136221546,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17975,12 +17976,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081e936a.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e9370": {
    "address": 136221552,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17992,12 +17993,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081e9370.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e9376": {
    "address": 136221558,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -18009,12 +18010,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_081e9376.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e937e": {
    "address": 136221566,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -18026,7 +18027,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081e937e.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e9384": {
@@ -18076,7 +18077,7 @@
   },
   "0x081e9540": {
    "address": 136222016,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -18088,7 +18089,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e9540.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e9544": {
@@ -18322,7 +18323,7 @@
   },
   "0x081e998a": {
    "address": 136223114,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -18334,7 +18335,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_081e998a.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e9998": {
@@ -18479,7 +18480,7 @@
   },
   "0x081e9f08": {
    "address": 136224520,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -18491,7 +18492,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081e9f08.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081e9f0c": {
@@ -18942,7 +18943,7 @@
   },
   "0x081eae90": {
    "address": 136228496,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -18954,7 +18955,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081eae90.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081eae94": {
@@ -20076,7 +20077,7 @@
   },
   "0x081ecc76": {
    "address": 136236150,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20089,7 +20090,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_081ecc76.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ecc94": {
@@ -20216,7 +20217,7 @@
   },
   "0x081ece56": {
    "address": 136236630,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20228,7 +20229,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_081ece56.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ece62": {
@@ -20263,7 +20264,7 @@
   },
   "0x081ece72": {
    "address": 136236658,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20276,7 +20277,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081ece72.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ece78": {
@@ -20354,7 +20355,7 @@
   },
   "0x081ed034": {
    "address": 136237108,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20366,7 +20367,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_081ed034.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ed042": {
@@ -20402,7 +20403,7 @@
   },
   "0x081ed064": {
    "address": 136237156,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20414,12 +20415,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081ed064.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ed06a": {
    "address": 136237162,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20432,7 +20433,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_081ed06a.S",
+   "source": "src/unassigned/cluster_081e8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081ed070": {
@@ -24164,7 +24165,7 @@
   },
   "0x081f4e84": {
    "address": 136269444,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -24176,7 +24177,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081f4e84.S",
+   "source": "src/unassigned/cluster_081f0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081f4e94": {
@@ -25311,7 +25312,7 @@
   },
   "0x081f6c78": {
    "address": 136277112,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -25323,12 +25324,12 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_081f6c78.S",
+   "source": "src/unassigned/cluster_081f0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081f6c96": {
    "address": 136277142,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -25340,7 +25341,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_081f6c96.S",
+   "source": "src/unassigned/cluster_081f0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081f6ca0": {
@@ -25547,7 +25548,7 @@
   },
   "0x081f70b0": {
    "address": 136278192,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -25559,7 +25560,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_081f70b0.S",
+   "source": "src/unassigned/cluster_081f0000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081f70b8": {
@@ -27067,7 +27068,7 @@
   },
   "0x081f99ae": {
    "address": 136288686,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -27079,7 +27080,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081f99ae.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081f9a10": {
@@ -27704,7 +27705,7 @@
   },
   "0x081fae88": {
    "address": 136294024,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -27716,12 +27717,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fae88.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fae8c": {
    "address": 136294028,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -27734,7 +27735,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fae8c.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fae90": {
@@ -27887,7 +27888,7 @@
   },
   "0x081fb2ec": {
    "address": 136295148,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27899,12 +27900,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_081fb2ec.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fb302": {
    "address": 136295170,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27917,12 +27918,12 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_081fb302.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fb320": {
    "address": 136295200,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27934,7 +27935,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_081fb320.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fb334": {
@@ -27952,7 +27953,7 @@
   },
   "0x081fb374": {
    "address": 136295284,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27964,7 +27965,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_081fb374.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fb38c": {
@@ -27998,7 +27999,7 @@
   },
   "0x081fb3e8": {
    "address": 136295400,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -28010,7 +28011,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_081fb3e8.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fb402": {
@@ -29149,7 +29150,7 @@
   },
   "0x081fce88": {
    "address": 136302216,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -29161,7 +29162,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fce88.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fce8c": {
@@ -29361,7 +29362,7 @@
   },
   "0x081fd168": {
    "address": 136302952,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29373,7 +29374,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fd168.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fd16c": {
@@ -29589,7 +29590,7 @@
   },
   "0x081fd2b0": {
    "address": 136303280,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29601,7 +29602,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fd2b0.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fd2c0": {
@@ -29667,7 +29668,7 @@
   },
   "0x081fd30a": {
    "address": 136303370,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29680,12 +29681,12 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_081fd30a.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fd314": {
    "address": 136303380,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29697,7 +29698,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fd314.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fd318": {
@@ -30440,7 +30441,7 @@
   },
   "0x081fdb2e": {
    "address": 136305454,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -30453,7 +30454,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fdb2e.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fdb34": {
@@ -30996,7 +30997,7 @@
   },
   "0x081fea68": {
    "address": 136309352,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -31008,7 +31009,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081fea68.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081fea6c": {
@@ -31040,7 +31041,7 @@
   },
   "0x081feb4c": {
    "address": 136309580,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -31052,7 +31053,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081feb4c.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081feb50": {
@@ -31102,7 +31103,7 @@
   },
   "0x081febf0": {
    "address": 136309744,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -31114,7 +31115,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_081febf0.S",
+   "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x081febf4": {
@@ -32479,7 +32480,7 @@
   },
   "0x0820265c": {
    "address": 136324700,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32491,7 +32492,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0820265c.S",
+   "source": "src/unassigned/cluster_08200000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08202668": {
@@ -32662,7 +32663,7 @@
   },
   "0x08202d5a": {
    "address": 136326490,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32674,7 +32675,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08202d5a.S",
+   "source": "src/unassigned/cluster_08200000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08202d5e": {
@@ -32922,7 +32923,7 @@
   },
   "0x08203004": {
    "address": 136327172,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32934,7 +32935,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08203004.S",
+   "source": "src/unassigned/cluster_08200000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08203008": {
@@ -32952,7 +32953,7 @@
   },
   "0x0820300a": {
    "address": 136327178,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32964,7 +32965,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0820300a.S",
+   "source": "src/unassigned/cluster_08200000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0820300e": {
@@ -33553,7 +33554,7 @@
   },
   "0x08203e40": {
    "address": 136330816,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -33565,7 +33566,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08203e40.S",
+   "source": "src/unassigned/cluster_08200000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08203e44": {
@@ -34428,7 +34429,7 @@
   },
   "0x082060ec": {
    "address": 136339692,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -34440,7 +34441,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082060ec.S",
+   "source": "src/unassigned/cluster_08200000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082060f0": {
@@ -37025,7 +37026,7 @@
   },
   "0x0820c1ae": {
    "address": 136364462,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -37037,7 +37038,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0820c1ae.S",
+   "source": "src/unassigned/cluster_08208000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0820c1c4": {
@@ -37200,7 +37201,7 @@
   },
   "0x0820c266": {
    "address": 136364646,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -37212,7 +37213,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0820c266.S",
+   "source": "src/unassigned/cluster_08208000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0820c27c": {
@@ -38267,7 +38268,7 @@
   },
   "0x0820e5f0": {
    "address": 136373744,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -38279,7 +38280,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0820e5f0.S",
+   "source": "src/unassigned/cluster_08208000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0820e604": {
@@ -41047,7 +41048,7 @@
   },
   "0x0821338c": {
    "address": 136393612,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -41059,7 +41060,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_0821338c.S",
+   "source": "src/unassigned/cluster_08210000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08213398": {
@@ -42659,7 +42660,7 @@
   },
   "0x08217088": {
    "address": 136409224,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -42671,7 +42672,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08217088.S",
+   "source": "src/unassigned/cluster_08210000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08217126": {
@@ -43125,7 +43126,7 @@
   },
   "0x082184f8": {
    "address": 136414456,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -43137,12 +43138,12 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_082184f8.S",
+   "source": "src/unassigned/cluster_08218000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08218500": {
    "address": 136414464,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -43154,7 +43155,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08218500.S",
+   "source": "src/unassigned/cluster_08218000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08218508": {
@@ -51336,7 +51337,7 @@
   },
   "0x0822b4a8": {
    "address": 136492200,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -51348,7 +51349,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0822b4a8.S",
+   "source": "src/unassigned/cluster_08228000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0822b4ac": {
@@ -52405,7 +52406,7 @@
   },
   "0x0822e704": {
    "address": 136505092,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -52417,7 +52418,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_0822e704.S",
+   "source": "src/unassigned/cluster_08228000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0822e720": {
@@ -52664,7 +52665,7 @@
   },
   "0x08230b68": {
    "address": 136514408,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -52676,7 +52677,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08230b68.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08230b6e": {
@@ -52839,7 +52840,7 @@
   },
   "0x082313de": {
    "address": 136516574,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -52851,7 +52852,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082313de.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082313e4": {
@@ -52987,7 +52988,7 @@
   },
   "0x08231964": {
    "address": 136517988,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -52999,7 +53000,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_08231964.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823197c": {
@@ -53323,7 +53324,7 @@
   },
   "0x082331d8": {
    "address": 136524248,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -53335,7 +53336,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_082331d8.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082331e6": {
@@ -53590,7 +53591,7 @@
   },
   "0x082336dc": {
    "address": 136525532,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -53602,7 +53603,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082336dc.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082336e8": {
@@ -54314,7 +54315,7 @@
   },
   "0x082358fc": {
    "address": 136534268,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -54326,7 +54327,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082358fc.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235900": {
@@ -54570,7 +54571,7 @@
   },
   "0x08235c6c": {
    "address": 136535148,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54583,12 +54584,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08235c6c.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235c7e": {
    "address": 136535166,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54600,12 +54601,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08235c7e.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235c82": {
    "address": 136535170,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54617,7 +54618,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08235c82.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235c86": {
@@ -54635,7 +54636,7 @@
   },
   "0x08235ca8": {
    "address": 136535208,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54647,12 +54648,12 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_08235ca8.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235cc0": {
    "address": 136535232,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54664,12 +54665,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08235cc0.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235cd2": {
    "address": 136535250,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54681,12 +54682,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235cd2.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235cd8": {
    "address": 136535256,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54698,12 +54699,12 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08235cd8.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235ce2": {
    "address": 136535266,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54715,12 +54716,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08235ce2.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235cf4": {
    "address": 136535284,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54732,12 +54733,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08235cf4.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d06": {
    "address": 136535302,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54749,12 +54750,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_08235d06.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d16": {
    "address": 136535318,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54766,12 +54767,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d16.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d1c": {
    "address": 136535324,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54783,12 +54784,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d1c.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d22": {
    "address": 136535330,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54800,12 +54801,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d22.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d28": {
    "address": 136535336,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54817,12 +54818,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d28.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d2e": {
    "address": 136535342,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54834,12 +54835,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d2e.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d34": {
    "address": 136535348,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54851,7 +54852,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d34.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d3c": {
@@ -54869,7 +54870,7 @@
   },
   "0x08235d54": {
    "address": 136535380,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54881,12 +54882,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d54.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d5a": {
    "address": 136535386,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54898,12 +54899,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235d5a.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d60": {
    "address": 136535392,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54915,12 +54916,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08235d60.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d64": {
    "address": 136535396,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54932,7 +54933,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08235d64.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235d70": {
@@ -54997,7 +54998,7 @@
   },
   "0x08235ed0": {
    "address": 136535760,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55009,12 +55010,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08235ed0.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235ed6": {
    "address": 136535766,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55026,7 +55027,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08235ed6.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08235ee2": {
@@ -55417,7 +55418,7 @@
   },
   "0x0823691c": {
    "address": 136538396,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55429,12 +55430,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0823691c.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08236922": {
    "address": 136538402,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55446,7 +55447,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08236922.S",
+   "source": "src/unassigned/cluster_08230000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08236928": {
@@ -56221,7 +56222,7 @@
   },
   "0x08238184": {
    "address": 136544644,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56233,12 +56234,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08238184.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823818a": {
    "address": 136544650,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56250,12 +56251,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_0823818a.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823819c": {
    "address": 136544668,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56267,12 +56268,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0823819c.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082381a0": {
    "address": 136544672,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56284,7 +56285,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082381a0.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082381a4": {
@@ -56714,7 +56715,7 @@
   },
   "0x08238e90": {
    "address": 136547984,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56726,7 +56727,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08238e90.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08238e9c": {
@@ -56909,7 +56910,7 @@
   },
   "0x08239278": {
    "address": 136548984,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56921,12 +56922,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_08239278.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08239288": {
    "address": 136549000,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56938,7 +56939,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08239288.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823929c": {
@@ -56959,7 +56960,7 @@
   },
   "0x08239344": {
    "address": 136549188,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56971,7 +56972,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08239344.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08239348": {
@@ -59351,7 +59352,7 @@
   },
   "0x0823d970": {
    "address": 136567152,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -59363,7 +59364,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0823d970.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823d980": {
@@ -60335,7 +60336,7 @@
   },
   "0x0823fca8": {
    "address": 136576168,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -60347,12 +60348,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0823fca8.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823fcae": {
    "address": 136576174,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -60364,12 +60365,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0823fcae.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823fcb2": {
    "address": 136576178,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -60381,7 +60382,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0823fcb2.S",
+   "source": "src/unassigned/cluster_08238000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0823fcbc": {
@@ -61873,7 +61874,7 @@
   },
   "0x082423f8": {
    "address": 136586232,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -61886,7 +61887,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082423f8.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082423fc": {
@@ -63330,7 +63331,7 @@
   },
   "0x08244428": {
    "address": 136594472,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63342,7 +63343,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08244428.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0824443c": {
@@ -63534,7 +63535,7 @@
   },
   "0x08244de4": {
    "address": 136596964,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63546,7 +63547,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08244de4.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08244df8": {
@@ -63703,7 +63704,7 @@
   },
   "0x08245274": {
    "address": 136598132,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -63715,7 +63716,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08245274.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08245278": {
@@ -63828,7 +63829,7 @@
   },
   "0x082454c8": {
    "address": 136598728,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63841,7 +63842,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_082454c8.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082454dc": {
@@ -63876,7 +63877,7 @@
   },
   "0x082455ba": {
    "address": 136598970,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -63888,7 +63889,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082455ba.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082455be": {
@@ -64216,7 +64217,7 @@
   },
   "0x08246628": {
    "address": 136603176,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -64228,7 +64229,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08246628.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0824662c": {
@@ -64536,7 +64537,7 @@
   },
   "0x08246f78": {
    "address": 136605560,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -64548,12 +64549,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08246f78.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08246f7c": {
    "address": 136605564,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -64565,7 +64566,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08246f7c.S",
+   "source": "src/unassigned/cluster_08240000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08246f80": {
@@ -66086,7 +66087,7 @@
   },
   "0x08249f20": {
    "address": 136617760,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -66098,7 +66099,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08249f20.S",
+   "source": "src/unassigned/cluster_08248000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08249f2a": {
@@ -67714,7 +67715,7 @@
   },
   "0x0824ea74": {
    "address": 136637044,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -67726,7 +67727,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0824ea74.S",
+   "source": "src/unassigned/cluster_08248000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0824ea80": {
@@ -67870,7 +67871,7 @@
   },
   "0x0824ef98": {
    "address": 136638360,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -67882,7 +67883,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0824ef98.S",
+   "source": "src/unassigned/cluster_08248000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0824efa4": {
@@ -68408,7 +68409,7 @@
   },
   "0x082505ac": {
    "address": 136644012,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -68420,7 +68421,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_082505ac.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082505b8": {
@@ -68903,7 +68904,7 @@
   },
   "0x08251a5c": {
    "address": 136649308,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -68916,7 +68917,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08251a5c.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08251a68": {
@@ -69174,7 +69175,7 @@
   },
   "0x082522b4": {
    "address": 136651444,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -69186,7 +69187,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_082522b4.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082522c0": {
@@ -69257,7 +69258,7 @@
   },
   "0x08252500": {
    "address": 136652032,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -69270,7 +69271,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08252500.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0825250c": {
@@ -69368,7 +69369,7 @@
   },
   "0x0825262c": {
    "address": 136652332,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -69380,7 +69381,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0825262c.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08252710": {
@@ -70043,7 +70044,7 @@
   },
   "0x08253972": {
    "address": 136657266,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -70056,12 +70057,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08253972.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08253976": {
    "address": 136657270,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -70074,7 +70075,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08253976.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0825397a": {
@@ -70967,7 +70968,7 @@
   },
   "0x08255758": {
    "address": 136664920,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -70979,7 +70980,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08255758.S",
+   "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0825576c": {
@@ -73052,7 +73053,7 @@
   },
   "0x08258f30": {
    "address": 136679216,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -73064,7 +73065,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08258f30.S",
+   "source": "src/unassigned/cluster_08258000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08259404": {
@@ -74853,7 +74854,7 @@
   },
   "0x0825b8f8": {
    "address": 136689912,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -74865,7 +74866,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_0825b8f8.S",
+   "source": "src/unassigned/cluster_08258000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0825b916": {
@@ -75378,7 +75379,7 @@
   },
   "0x0825c4bc": {
    "address": 136692924,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -75390,7 +75391,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_0825c4bc.S",
+   "source": "src/unassigned/cluster_08258000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0825c4d4": {
@@ -78041,7 +78042,7 @@
   },
   "0x08260404": {
    "address": 136709124,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -78053,7 +78054,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08260404.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08260410": {
@@ -81042,7 +81043,7 @@
   },
   "0x082655a0": {
    "address": 136730016,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81054,7 +81055,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082655a0.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082655a4": {
@@ -81134,7 +81135,7 @@
   },
   "0x08265644": {
    "address": 136730180,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81146,12 +81147,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08265644.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265648": {
    "address": 136730184,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81163,12 +81164,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08265648.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826564c": {
    "address": 136730188,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81180,12 +81181,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0826564c.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265650": {
    "address": 136730192,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81197,12 +81198,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08265650.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265654": {
    "address": 136730196,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81214,7 +81215,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08265654.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265658": {
@@ -81418,7 +81419,7 @@
   },
   "0x08265bb0": {
    "address": 136731568,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81430,12 +81431,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08265bb0.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265bb4": {
    "address": 136731572,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81447,7 +81448,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08265bb4.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265bc0": {
@@ -81536,7 +81537,7 @@
   },
   "0x08265ce0": {
    "address": 136731872,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -81548,7 +81549,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08265ce0.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08265ce4": {
@@ -82073,7 +82074,7 @@
   },
   "0x082669e4": {
    "address": 136735204,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -82085,7 +82086,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_082669e4.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082669ec": {
@@ -82339,7 +82340,7 @@
   },
   "0x08267054": {
    "address": 136736852,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -82351,7 +82352,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08267054.S",
+   "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08267060": {
@@ -83600,7 +83601,7 @@
   },
   "0x0826b9cc": {
    "address": 136755660,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -83612,12 +83613,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0826b9cc.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826b9d4": {
    "address": 136755668,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -83630,7 +83631,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0826b9d4.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826b9e4": {
@@ -83666,7 +83667,7 @@
   },
   "0x0826ba2a": {
    "address": 136755754,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -83678,12 +83679,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0826ba2a.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826ba2e": {
    "address": 136755758,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -83695,7 +83696,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0826ba2e.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826ba32": {
@@ -83784,7 +83785,7 @@
   },
   "0x0826bba8": {
    "address": 136756136,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -83797,7 +83798,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0826bba8.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826bbac": {
@@ -84518,7 +84519,7 @@
   },
   "0x0826e548": {
    "address": 136766792,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -84530,7 +84531,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0826e548.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826e54c": {
@@ -84655,7 +84656,7 @@
   },
   "0x0826e90c": {
    "address": 136767756,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -84667,7 +84668,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0826e90c.S",
+   "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0826e914": {
@@ -86151,7 +86152,7 @@
   },
   "0x08271178": {
    "address": 136778104,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -86163,7 +86164,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08271178.S",
+   "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827117c": {
@@ -87472,7 +87473,7 @@
   },
   "0x08274ed0": {
    "address": 136793808,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -87484,12 +87485,12 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08274ed0.S",
+   "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08274edc": {
    "address": 136793820,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -87501,12 +87502,12 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08274edc.S",
+   "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08274eea": {
    "address": 136793834,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -87518,7 +87519,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08274eea.S",
+   "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08274ef8": {
@@ -87588,7 +87589,7 @@
   },
   "0x08275000": {
    "address": 136794112,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -87600,7 +87601,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08275000.S",
+   "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08275004": {
@@ -87855,7 +87856,7 @@
   },
   "0x08275394": {
    "address": 136795028,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -87867,7 +87868,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08275394.S",
+   "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827539c": {
@@ -89821,7 +89822,7 @@
   },
   "0x0827898c": {
    "address": 136808844,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -89833,7 +89834,7 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_0827898c.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082789a0": {
@@ -90096,7 +90097,7 @@
   },
   "0x0827946c": {
    "address": 136811628,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90108,7 +90109,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0827946c.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08279482": {
@@ -90198,7 +90199,7 @@
   },
   "0x082798b4": {
    "address": 136812724,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -90210,7 +90211,7 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_082798b4.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082798c6": {
@@ -90391,7 +90392,7 @@
   },
   "0x08279c94": {
    "address": 136813716,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90403,7 +90404,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_08279c94.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08279cb0": {
@@ -90488,7 +90489,7 @@
   },
   "0x08279e8c": {
    "address": 136814220,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -90500,12 +90501,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08279e8c.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08279e9e": {
    "address": 136814238,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90517,7 +90518,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08279e9e.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08279ea2": {
@@ -90933,7 +90934,7 @@
   },
   "0x0827a868": {
    "address": 136816744,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90945,7 +90946,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_0827a868.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827a87c": {
@@ -91509,7 +91510,7 @@
   },
   "0x0827bd10": {
    "address": 136822032,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -91522,7 +91523,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0827bd10.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827bd1a": {
@@ -91788,7 +91789,7 @@
   },
   "0x0827c5ae": {
    "address": 136824238,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -91800,7 +91801,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_0827c5ae.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827c604": {
@@ -91900,7 +91901,7 @@
   },
   "0x0827c834": {
    "address": 136824884,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -91912,7 +91913,7 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_0827c834.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827c848": {
@@ -92000,7 +92001,7 @@
   },
   "0x0827c8b0": {
    "address": 136825008,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -92012,7 +92013,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0827c8b0.S",
+   "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0827c8b4": {
@@ -93562,7 +93563,7 @@
   },
   "0x0828196c": {
    "address": 136845676,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93574,7 +93575,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0828196c.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281970": {
@@ -93785,7 +93786,7 @@
   },
   "0x08281a7a": {
    "address": 136845946,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93797,12 +93798,12 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08281a7a.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281a86": {
    "address": 136845958,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93814,7 +93815,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08281a86.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281a9a": {
@@ -93834,7 +93835,7 @@
   },
   "0x08281aa8": {
    "address": 136845992,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93846,7 +93847,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_08281aa8.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281ac4": {
@@ -93885,7 +93886,7 @@
   },
   "0x08281b34": {
    "address": 136846132,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93898,12 +93899,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_08281b34.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281b4c": {
    "address": 136846156,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93916,7 +93917,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08281b4c.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281b58": {
@@ -94093,7 +94094,7 @@
   },
   "0x08281ea4": {
    "address": 136847012,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94107,7 +94108,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_08281ea4.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281eba": {
@@ -94126,7 +94127,7 @@
   },
   "0x08281ee0": {
    "address": 136847072,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94138,12 +94139,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_08281ee0.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281ee8": {
    "address": 136847080,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94155,7 +94156,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08281ee8.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281ef2": {
@@ -94187,7 +94188,7 @@
   },
   "0x08281f50": {
    "address": 136847184,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94199,7 +94200,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08281f50.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08281f64": {
@@ -94531,7 +94532,7 @@
   },
   "0x08282b40": {
    "address": 136850240,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94543,7 +94544,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08282b40.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08282b50": {
@@ -94908,7 +94909,7 @@
   },
   "0x08283292": {
    "address": 136852114,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94920,12 +94921,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08283292.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08283296": {
    "address": 136852118,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94937,12 +94938,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08283296.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828329a": {
    "address": 136852122,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94955,12 +94956,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0828329a.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828329e": {
    "address": 136852126,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94972,12 +94973,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0828329e.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832a2": {
    "address": 136852130,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94989,12 +94990,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832a2.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832a6": {
    "address": 136852134,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95006,12 +95007,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832a6.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832aa": {
    "address": 136852138,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95023,12 +95024,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832aa.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832ae": {
    "address": 136852142,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95040,12 +95041,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832ae.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832b2": {
    "address": 136852146,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95057,12 +95058,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832b2.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832b6": {
    "address": 136852150,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95074,12 +95075,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832b6.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832ba": {
    "address": 136852154,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95091,12 +95092,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832ba.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832be": {
    "address": 136852158,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95108,7 +95109,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082832be.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082832c4": {
@@ -95727,7 +95728,7 @@
   },
   "0x08284138": {
    "address": 136855864,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -95739,7 +95740,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08284138.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08284142": {
@@ -95924,7 +95925,7 @@
   },
   "0x082853b0": {
    "address": 136860592,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95936,12 +95937,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082853b0.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082853b6": {
    "address": 136860598,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95953,7 +95954,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082853b6.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082853bc": {
@@ -96159,7 +96160,7 @@
   },
   "0x08285804": {
    "address": 136861700,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -96171,12 +96172,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08285804.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08285808": {
    "address": 136861704,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -96188,7 +96189,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08285808.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828580c": {
@@ -97380,7 +97381,7 @@
   },
   "0x08287c7e": {
    "address": 136871038,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -97392,7 +97393,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08287c7e.S",
+   "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08287cb0": {
@@ -98649,7 +98650,7 @@
   },
   "0x0828a434": {
    "address": 136881204,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -98661,7 +98662,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0828a434.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828a4e4": {
@@ -99925,7 +99926,7 @@
   },
   "0x0828bd68": {
    "address": 136887656,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -99937,7 +99938,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_0828bd68.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828bd9c": {
@@ -100053,7 +100054,7 @@
   },
   "0x0828bf78": {
    "address": 136888184,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -100065,7 +100066,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0828bf78.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828bf80": {
@@ -100557,7 +100558,7 @@
   },
   "0x0828ca04": {
    "address": 136890884,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -100569,7 +100570,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0828ca04.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828ca18": {
@@ -101591,7 +101592,7 @@
   },
   "0x0828e73a": {
    "address": 136898362,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101603,7 +101604,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0828e73a.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828e74a": {
@@ -101635,7 +101636,7 @@
   },
   "0x0828e7c0": {
    "address": 136898496,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101647,7 +101648,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_0828e7c0.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828e7d4": {
@@ -101746,7 +101747,7 @@
   },
   "0x0828e9a0": {
    "address": 136898976,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101758,7 +101759,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0828e9a0.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828e9a4": {
@@ -101778,7 +101779,7 @@
   },
   "0x0828e9c8": {
    "address": 136899016,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101790,7 +101791,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0828e9c8.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828e9cc": {
@@ -101848,7 +101849,7 @@
   },
   "0x0828ea78": {
    "address": 136899192,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101860,7 +101861,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0828ea78.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828ea88": {
@@ -102097,7 +102098,7 @@
   },
   "0x0828f146": {
    "address": 136900934,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102110,12 +102111,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0828f146.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828f14e": {
    "address": 136900942,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102127,7 +102128,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0828f14e.S",
+   "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0828f154": {
@@ -102845,7 +102846,7 @@
   },
   "0x08290f44": {
    "address": 136908612,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102857,7 +102858,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08290f44.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08290f52": {
@@ -102915,7 +102916,7 @@
   },
   "0x08291404": {
    "address": 136909828,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102927,12 +102928,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08291404.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08291408": {
    "address": 136909832,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102944,7 +102945,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08291408.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829140c": {
@@ -103162,7 +103163,7 @@
   },
   "0x082917cc": {
    "address": 136910796,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103174,7 +103175,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082917cc.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082917ec": {
@@ -103222,7 +103223,7 @@
   },
   "0x08291984": {
    "address": 136911236,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103234,7 +103235,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_08291984.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082919a0": {
@@ -103257,7 +103258,7 @@
   },
   "0x08291a60": {
    "address": 136911456,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103269,7 +103270,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08291a60.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08291bec": {
@@ -104421,7 +104422,7 @@
   },
   "0x082950e8": {
    "address": 136925416,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -104433,7 +104434,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_082950e8.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082950f2": {
@@ -105048,7 +105049,7 @@
   },
   "0x082961ce": {
    "address": 136929742,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105060,12 +105061,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961ce.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961d2": {
    "address": 136929746,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105077,12 +105078,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961d2.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961d6": {
    "address": 136929750,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105095,12 +105096,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961d6.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961da": {
    "address": 136929754,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105112,12 +105113,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961da.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961de": {
    "address": 136929758,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105129,12 +105130,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961de.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961e2": {
    "address": 136929762,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105146,12 +105147,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961e2.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961e6": {
    "address": 136929766,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105163,12 +105164,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961e6.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961ea": {
    "address": 136929770,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105180,12 +105181,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961ea.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961ee": {
    "address": 136929774,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105197,12 +105198,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961ee.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961f2": {
    "address": 136929778,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105214,12 +105215,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961f2.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961f6": {
    "address": 136929782,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105231,12 +105232,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961f6.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961fa": {
    "address": 136929786,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105248,12 +105249,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961fa.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082961fe": {
    "address": 136929790,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105265,12 +105266,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082961fe.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08296202": {
    "address": 136929794,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105282,12 +105283,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08296202.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08296206": {
    "address": 136929798,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105299,12 +105300,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08296206.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829620a": {
    "address": 136929802,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105316,12 +105317,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0829620a.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829620e": {
    "address": 136929806,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105333,12 +105334,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0829620e.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08296212": {
    "address": 136929810,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105350,7 +105351,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08296212.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08296218": {
@@ -105878,7 +105879,7 @@
   },
   "0x08296bbc": {
    "address": 136932284,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105890,7 +105891,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08296bbc.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08296bc0": {
@@ -105997,7 +105998,7 @@
   },
   "0x08296f04": {
    "address": 136933124,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106010,7 +106011,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08296f04.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08296f08": {
@@ -106170,7 +106171,7 @@
   },
   "0x08297288": {
    "address": 136934024,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106183,12 +106184,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08297288.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829728c": {
    "address": 136934028,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106201,12 +106202,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0829728c.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08297290": {
    "address": 136934032,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106218,7 +106219,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08297290.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08297294": {
@@ -106291,7 +106292,7 @@
   },
   "0x082972c4": {
    "address": 136934084,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106303,12 +106304,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972c4.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972c8": {
    "address": 136934088,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106320,12 +106321,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972c8.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972cc": {
    "address": 136934092,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106337,7 +106338,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972cc.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972d0": {
@@ -106355,7 +106356,7 @@
   },
   "0x082972d2": {
    "address": 136934098,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106368,7 +106369,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972d2.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972d6": {
@@ -106386,7 +106387,7 @@
   },
   "0x082972d8": {
    "address": 136934104,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106399,12 +106400,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972d8.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972dc": {
    "address": 136934108,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106417,12 +106418,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972dc.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972e0": {
    "address": 136934112,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106434,7 +106435,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972e0.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972e4": {
@@ -106491,7 +106492,7 @@
   },
   "0x082972ec": {
    "address": 136934124,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106503,7 +106504,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972ec.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972f0": {
@@ -106521,7 +106522,7 @@
   },
   "0x082972f2": {
    "address": 136934130,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106533,7 +106534,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082972f2.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082972f6": {
@@ -106960,7 +106961,7 @@
   },
   "0x08297ea4": {
    "address": 136937124,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106972,7 +106973,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08297ea4.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08297ea8": {
@@ -106990,7 +106991,7 @@
   },
   "0x08297eb0": {
    "address": 136937136,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -107002,7 +107003,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08297eb0.S",
+   "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08297eb4": {
@@ -107585,7 +107586,7 @@
   },
   "0x08298d5a": {
    "address": 136940890,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -107597,7 +107598,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08298d5a.S",
+   "source": "src/unassigned/cluster_08298000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08298d60": {
@@ -108240,7 +108241,7 @@
   },
   "0x0829b5ce": {
    "address": 136951246,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -108253,12 +108254,12 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0829b5ce.S",
+   "source": "src/unassigned/cluster_08298000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829b5d8": {
    "address": 136951256,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -108271,12 +108272,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0829b5d8.S",
+   "source": "src/unassigned/cluster_08298000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829b5de": {
    "address": 136951262,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -108288,7 +108289,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_0829b5de.S",
+   "source": "src/unassigned/cluster_08298000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0829b5fc": {
@@ -113215,7 +113216,7 @@
   },
   "0x082a35e4": {
    "address": 136984036,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -113228,7 +113229,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_082a35e4.S",
+   "source": "src/bt/dm2l/dm2l_event.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082a35fc": {
@@ -113259,7 +113260,7 @@
   },
   "0x082a3794": {
    "address": 136984468,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -113271,7 +113272,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082a3794.S",
+   "source": "src/bt/dm2l/dm2l_event.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082a3798": {
@@ -116184,7 +116185,7 @@
   },
   "0x082a8124": {
    "address": 137003300,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -116196,7 +116197,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_082a8124.S",
+   "source": "src/bt/dm2l/hci_cmd_evt.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082a813c": {
@@ -117918,7 +117919,7 @@
   },
   "0x082abd52": {
    "address": 137018706,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -117930,12 +117931,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_082abd52.S",
+   "source": "src/bt/dm2l/hci_cmd_evt.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082abd62": {
    "address": 137018722,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -117947,7 +117948,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082abd62.S",
+   "source": "src/bt/dm2l/hci_cmd_evt.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082abd66": {
@@ -118745,7 +118746,7 @@
   },
   "0x082ac82c": {
    "address": 137021484,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -118757,7 +118758,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082ac82c.S",
+   "source": "src/bt/dm2l/hci_cmd_evt.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082ac880": {
@@ -119429,7 +119430,7 @@
   },
   "0x082aeac8": {
    "address": 137030344,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -119441,7 +119442,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082aeac8.S",
+   "source": "src/bt/dm2l/hci_vcmd_vevt.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082aeae2": {
@@ -120359,7 +120360,7 @@
   },
   "0x082b02d4": {
    "address": 137036500,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -120371,7 +120372,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_082b02d4.S",
+   "source": "src/bt/dm2l/ll.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082b02f0": {
@@ -122635,7 +122636,7 @@
   },
   "0x082b4748": {
    "address": 137054024,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -122647,7 +122648,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_082b4748.S",
+   "source": "src/bt/dm2l/ll.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082b475c": {
@@ -123101,7 +123102,7 @@
   },
   "0x082b5480": {
    "address": 137057408,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -123113,7 +123114,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_082b5480.S",
+   "source": "src/bt/dm2l/ll.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082b549e": {
@@ -123503,7 +123504,7 @@
   },
   "0x082b5f34": {
    "address": 137060148,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -123515,7 +123516,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082b5f34.S",
+   "source": "src/bt/dm2l/ll.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082b5f4e": {
@@ -124302,7 +124303,7 @@
   },
   "0x082b7c30": {
    "address": 137067568,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -124314,7 +124315,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_082b7c30.S",
+   "source": "src/bt/dm2l/ll.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082b7c4c": {
@@ -125006,7 +125007,7 @@
   },
   "0x082b9878": {
    "address": 137074808,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -125018,7 +125019,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082b9878.S",
+   "source": "src/bt/dm2l/ll.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082b9894": {
@@ -125894,7 +125895,7 @@
   },
   "0x082bb808": {
    "address": 137082888,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -125906,7 +125907,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082bb808.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082bb810": {
@@ -128058,7 +128059,7 @@
   },
   "0x082c076a": {
    "address": 137103210,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -128070,7 +128071,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082c076a.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082c07ac": {
@@ -128379,7 +128380,7 @@
   },
   "0x082c0baa": {
    "address": 137104298,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -128391,7 +128392,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082c0baa.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082c0bec": {
@@ -129029,7 +129030,7 @@
   },
   "0x082c376c": {
    "address": 137115500,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -129042,7 +129043,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_082c376c.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082c3780": {
@@ -131322,7 +131323,7 @@
   },
   "0x082cc06c": {
    "address": 137150572,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -131334,7 +131335,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_082cc06c.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082cc082": {
@@ -131420,7 +131421,7 @@
   },
   "0x082cc2b8": {
    "address": 137151160,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -131432,7 +131433,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_082cc2b8.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082cc2c8": {
@@ -132450,7 +132451,7 @@
   },
   "0x082cf654": {
    "address": 137164372,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -132463,7 +132464,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082cf654.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082cf658": {
@@ -132520,7 +132521,7 @@
   },
   "0x082cf6ec": {
    "address": 137164524,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -132532,7 +132533,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_082cf6ec.S",
+   "source": "src/bt/dm2l/lm.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082cf6f8": {
@@ -134259,7 +134260,7 @@
   },
   "0x082d259e": {
    "address": 137176478,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134271,7 +134272,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_082d259e.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d25b6": {
@@ -134302,7 +134303,7 @@
   },
   "0x082d2604": {
    "address": 137176580,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134314,7 +134315,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082d2604.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d261e": {
@@ -134711,7 +134712,7 @@
   },
   "0x082d2e0c": {
    "address": 137178636,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134724,7 +134725,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_082d2e0c.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d2e18": {
@@ -134807,7 +134808,7 @@
   },
   "0x082d2f80": {
    "address": 137179008,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134819,7 +134820,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082d2f80.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d2f9c": {
@@ -134918,7 +134919,7 @@
   },
   "0x082d3114": {
    "address": 137179412,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134930,12 +134931,12 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082d3114.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d3134": {
    "address": 137179444,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134947,7 +134948,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_082d3134.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d3142": {
@@ -134998,7 +134999,7 @@
   },
   "0x082d32a0": {
    "address": 137179808,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -135010,7 +135011,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082d32a0.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d32bc": {
@@ -135288,7 +135289,7 @@
   },
   "0x082d3a9c": {
    "address": 137181852,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135300,12 +135301,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082d3a9c.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d3aa0": {
    "address": 137181856,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135317,12 +135318,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082d3aa0.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d3aa4": {
    "address": 137181860,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135334,7 +135335,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_082d3aa4.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d3aae": {
@@ -135386,7 +135387,7 @@
   },
   "0x082d3df0": {
    "address": 137182704,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -135398,7 +135399,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_082d3df0.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d3e10": {
@@ -135759,7 +135760,7 @@
   },
   "0x082d4834": {
    "address": 137185332,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135771,12 +135772,12 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_082d4834.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d4838": {
    "address": 137185336,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135788,12 +135789,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_082d4838.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d483c": {
    "address": 137185340,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135805,7 +135806,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082d483c.S",
+   "source": "src/bt/dm2l/dm2l_core.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d487c": {
@@ -136296,7 +136297,7 @@
   },
   "0x082d5124": {
    "address": 137187620,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -136308,7 +136309,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082d5124.S",
+   "source": "src/bt/lc/lc_082d.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d5128": {
@@ -136497,7 +136498,7 @@
   },
   "0x082d55d0": {
    "address": 137188816,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -136510,7 +136511,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_082d55d0.S",
+   "source": "src/bt/lc/lc_082d.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d55e8": {
@@ -136559,7 +136560,7 @@
   },
   "0x082d57ec": {
    "address": 137189356,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -136571,7 +136572,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082d57ec.S",
+   "source": "src/bt/lc/lc_082d.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d57f4": {
@@ -137135,7 +137136,7 @@
   },
   "0x082d7c08": {
    "address": 137198600,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -137147,7 +137148,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_082d7c08.S",
+   "source": "src/bt/lc/lc_082d.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082d7c18": {
@@ -140787,7 +140788,7 @@
   },
   "0x082e4706": {
    "address": 137250566,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -140799,7 +140800,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082e4706.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e4720": {
@@ -141236,7 +141237,7 @@
   },
   "0x082e5fd8": {
    "address": 137256920,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -141248,7 +141249,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_082e5fd8.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e5fe8": {
@@ -141287,7 +141288,7 @@
   },
   "0x082e6088": {
    "address": 137257096,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141299,7 +141300,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_082e6088.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e6098": {
@@ -141482,7 +141483,7 @@
   },
   "0x082e6582": {
    "address": 137258370,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141494,7 +141495,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_082e6582.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e6588": {
@@ -141557,7 +141558,7 @@
   },
   "0x082e660c": {
    "address": 137258508,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141570,7 +141571,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_082e660c.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e6628": {
@@ -141860,7 +141861,7 @@
   },
   "0x082e6e00": {
    "address": 137260544,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141872,7 +141873,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_082e6e00.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e6e0c": {
@@ -141958,7 +141959,7 @@
   },
   "0x082e8368": {
    "address": 137266024,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141970,7 +141971,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082e8368.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e8370": {
@@ -142037,7 +142038,7 @@
   },
   "0x082e8ab2": {
    "address": 137267890,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142049,12 +142050,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_082e8ab2.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e8ac8": {
    "address": 137267912,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142066,7 +142067,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_082e8ac8.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e8ade": {
@@ -142127,7 +142128,7 @@
   },
   "0x082e8bb0": {
    "address": 137268144,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142139,7 +142140,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082e8bb0.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082e8bb6": {
@@ -142657,7 +142658,7 @@
   },
   "0x082ec3ac": {
    "address": 137282476,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142669,7 +142670,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_082ec3ac.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082ec3b8": {
@@ -142702,7 +142703,7 @@
   },
   "0x082ec7dc": {
    "address": 137283548,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142714,7 +142715,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_082ec7dc.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082ec7f4": {
@@ -142831,7 +142832,7 @@
   },
   "0x082ed6ae": {
    "address": 137287342,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142843,7 +142844,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_082ed6ae.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082ed6cc": {
@@ -143109,7 +143110,7 @@
   },
   "0x082ee9d8": {
    "address": 137292248,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -143121,7 +143122,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_082ee9d8.S",
+   "source": "src/bt/lc/lc_082e.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082ee9f8": {
@@ -143634,7 +143635,7 @@
   },
   "0x082f7846": {
    "address": 137328710,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -143646,7 +143647,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_082f7846.S",
+   "source": "src/bt/lc/lc_082f.S",
    "tier": "byte-identical-recompiled"
   },
   "0x082f784c": {
@@ -145648,7 +145649,7 @@
   },
   "0x08302b78": {
    "address": 137374584,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145660,7 +145661,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_08302b78.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08302b92": {
@@ -145678,7 +145679,7 @@
   },
   "0x08302bc0": {
    "address": 137374656,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145690,12 +145691,12 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08302bc0.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08302be8": {
    "address": 137374696,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145707,7 +145708,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08302be8.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08302bec": {
@@ -145951,7 +145952,7 @@
   },
   "0x08303ab0": {
    "address": 137378480,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145963,7 +145964,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08303ab0.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08303ac0": {
@@ -146096,7 +146097,7 @@
   },
   "0x083046e8": {
    "address": 137381608,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146108,7 +146109,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_083046e8.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083046f0": {
@@ -146157,7 +146158,7 @@
   },
   "0x08305330": {
    "address": 137384752,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146169,12 +146170,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08305330.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08305344": {
    "address": 137384772,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146186,7 +146187,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08305344.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08305348": {
@@ -146220,7 +146221,7 @@
   },
   "0x0830547c": {
    "address": 137385084,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -146232,7 +146233,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0830547c.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08305484": {
@@ -146286,7 +146287,7 @@
   },
   "0x083056a8": {
    "address": 137385640,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -146300,7 +146301,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_083056a8.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083056c4": {
@@ -146615,7 +146616,7 @@
   },
   "0x083063e0": {
    "address": 137389024,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -146627,12 +146628,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_083063e0.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083063e4": {
    "address": 137389028,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146645,12 +146646,12 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_083063e4.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083063fe": {
    "address": 137389054,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -146664,7 +146665,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_083063fe.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830640e": {
@@ -147615,7 +147616,7 @@
   },
   "0x08308b80": {
    "address": 137399168,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -147627,7 +147628,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_08308b80.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08308ba0": {
@@ -152487,7 +152488,7 @@
   },
   "0x0830ac14": {
    "address": 137407508,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152499,7 +152500,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0830ac14.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830acd4": {
@@ -152517,7 +152518,7 @@
   },
   "0x0830acfa": {
    "address": 137407738,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152529,7 +152530,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0830acfa.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830ad10": {
@@ -152547,7 +152548,7 @@
   },
   "0x0830ad1a": {
    "address": 137407770,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152559,7 +152560,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_0830ad1a.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830add6": {
@@ -152954,7 +152955,7 @@
   },
   "0x0830c498": {
    "address": 137413784,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152966,12 +152967,12 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_0830c498.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830c4a0": {
    "address": 137413792,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152983,12 +152984,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0830c4a0.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830c4ae": {
    "address": 137413806,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153001,7 +153002,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0830c4ae.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830c976": {
@@ -153344,7 +153345,7 @@
   },
   "0x0830e48c": {
    "address": 137421964,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153356,7 +153357,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0830e48c.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830e53c": {
@@ -153699,7 +153700,7 @@
   },
   "0x0830e848": {
    "address": 137422920,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153711,12 +153712,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0830e848.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830e856": {
    "address": 137422934,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153728,7 +153729,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0830e856.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830e85c": {
@@ -154292,7 +154293,7 @@
   },
   "0x0830f6f0": {
    "address": 137426672,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -154304,12 +154305,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0830f6f0.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830f7a4": {
    "address": 137426852,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -154321,7 +154322,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0830f7a4.S",
+   "source": "src/bt/lc/lc_0830.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0830f7b0": {
@@ -155223,7 +155224,7 @@
   },
   "0x083101f6": {
    "address": 137429494,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -155235,7 +155236,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_083101f6.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083104b8": {
@@ -156501,7 +156502,7 @@
   },
   "0x083117ec": {
    "address": 137435116,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -156513,7 +156514,7 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_083117ec.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08311802": {
@@ -160735,7 +160736,7 @@
   },
   "0x08315c2e": {
    "address": 137452590,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -160747,7 +160748,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08315c2e.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08315da4": {
@@ -161324,7 +161325,7 @@
   },
   "0x083175be": {
    "address": 137459134,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161336,7 +161337,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_083175be.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08317620": {
@@ -161614,7 +161615,7 @@
   },
   "0x083179e6": {
    "address": 137460198,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161626,7 +161627,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_083179e6.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08317fda": {
@@ -161761,7 +161762,7 @@
   },
   "0x08318558": {
    "address": 137463128,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161773,7 +161774,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08318558.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08318974": {
@@ -161843,7 +161844,7 @@
   },
   "0x08318dcc": {
    "address": 137465292,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161855,7 +161856,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08318dcc.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08319082": {
@@ -161915,7 +161916,7 @@
   },
   "0x08319d32": {
    "address": 137469234,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161927,7 +161928,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08319d32.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08319dc6": {
@@ -161984,7 +161985,7 @@
   },
   "0x0831a2be": {
    "address": 137470654,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161996,7 +161997,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0831a2be.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0831a90c": {
@@ -162084,7 +162085,7 @@
   },
   "0x0831b23e": {
    "address": 137474622,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162096,7 +162097,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0831b23e.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0831b894": {
@@ -162114,7 +162115,7 @@
   },
   "0x0831bbaa": {
    "address": 137477034,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162126,12 +162127,12 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_0831bbaa.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0831bc3e": {
    "address": 137477182,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162143,12 +162144,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0831bc3e.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0831c2c4": {
    "address": 137478852,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162160,7 +162161,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_0831c2c4.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0831c3a0": {
@@ -162347,7 +162348,7 @@
   },
   "0x0831f040": {
    "address": 137490496,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162359,7 +162360,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0831f040.S",
+   "source": "src/bt/lc/lc_0831.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0831f06a": {
@@ -162494,7 +162495,7 @@
   },
   "0x08320bae": {
    "address": 137497518,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162506,7 +162507,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08320bae.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08320d56": {
@@ -162563,7 +162564,7 @@
   },
   "0x0832121a": {
    "address": 137499162,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162575,7 +162576,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0832121a.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083216aa": {
@@ -163061,7 +163062,7 @@
   },
   "0x08322304": {
    "address": 137503492,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163073,12 +163074,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08322304.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08322306": {
    "address": 137503494,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163090,7 +163091,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08322306.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08322308": {
@@ -163258,7 +163259,7 @@
   },
   "0x083241f8": {
    "address": 137511416,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163270,7 +163271,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_083241f8.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08324208": {
@@ -163405,7 +163406,7 @@
   },
   "0x0832925a": {
    "address": 137531994,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163417,7 +163418,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_0832925a.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08329266": {
@@ -167102,7 +167103,7 @@
   },
   "0x0832c318": {
    "address": 137544472,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -167114,7 +167115,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_0832c318.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0832c388": {
@@ -167600,7 +167601,7 @@
   },
   "0x0832cf10": {
    "address": 137547536,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -167612,7 +167613,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0832cf10.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0832d054": {
@@ -168722,7 +168723,7 @@
   },
   "0x0832e538": {
    "address": 137553208,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -168734,7 +168735,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0832e538.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0832e65c": {
@@ -169194,7 +169195,7 @@
   },
   "0x0832f6c0": {
    "address": 137557696,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169206,7 +169207,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0832f6c0.S",
+   "source": "src/bt/lc/lc_0832.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0832f950": {
@@ -169691,7 +169692,7 @@
   },
   "0x08330a98": {
    "address": 137562776,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169703,7 +169704,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08330a98.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08330e7e": {
@@ -169955,7 +169956,7 @@
   },
   "0x08333834": {
    "address": 137574452,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169967,7 +169968,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08333834.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08333e68": {
@@ -169998,7 +169999,7 @@
   },
   "0x08334fea": {
    "address": 137580522,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -170010,7 +170011,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_08334fea.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833522c": {
@@ -170869,7 +170870,7 @@
   },
   "0x0833a2ea": {
    "address": 137601770,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -170881,7 +170882,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0833a2ea.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833a338": {
@@ -170958,7 +170959,7 @@
   },
   "0x0833a4be": {
    "address": 137602238,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -170970,7 +170971,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_0833a4be.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833a4c8": {
@@ -172614,7 +172615,7 @@
   },
   "0x0833d9bc": {
    "address": 137615804,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -172626,12 +172627,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0833d9bc.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833d9d2": {
    "address": 137615826,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -172644,12 +172645,12 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0833d9d2.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833d9d8": {
    "address": 137615832,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -172661,7 +172662,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0833d9d8.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833d9ee": {
@@ -173565,7 +173566,7 @@
   },
   "0x0833edd2": {
    "address": 137620946,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -173578,7 +173579,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0833edd2.S",
+   "source": "src/bt/lc/lc_0833.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0833edd8": {
@@ -175463,7 +175464,7 @@
   },
   "0x08340384": {
    "address": 137626500,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175475,7 +175476,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_08340384.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083403f2": {
@@ -175545,7 +175546,7 @@
   },
   "0x08340850": {
    "address": 137627728,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175557,7 +175558,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08340850.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08340b6c": {
@@ -175692,7 +175693,7 @@
   },
   "0x083411fe": {
    "address": 137630206,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175704,7 +175705,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_083411fe.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341446": {
@@ -175787,7 +175788,7 @@
   },
   "0x08341b74": {
    "address": 137632628,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175799,7 +175800,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08341b74.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341c5c": {
@@ -176025,7 +176026,7 @@
   },
   "0x08341e0e": {
    "address": 137633294,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176037,12 +176038,12 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_08341e0e.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341e10": {
    "address": 137633296,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176054,12 +176055,12 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_08341e10.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341e12": {
    "address": 137633298,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176071,12 +176072,12 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_08341e12.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341e14": {
    "address": 137633300,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176088,12 +176089,12 @@
    "leaf": true,
    "name": null,
    "size": 24,
-   "source": "func_08341e14.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341e16": {
    "address": 137633302,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176105,7 +176106,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_08341e16.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08341fc8": {
@@ -176162,7 +176163,7 @@
   },
   "0x083421e4": {
    "address": 137634276,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176174,12 +176175,12 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_083421e4.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083421fc": {
    "address": 137634300,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176191,7 +176192,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_083421fc.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08342202": {
@@ -176265,7 +176266,7 @@
   },
   "0x08342928": {
    "address": 137636136,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176277,7 +176278,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08342928.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08342948": {
@@ -176726,7 +176727,7 @@
   },
   "0x08343128": {
    "address": 137638184,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176738,12 +176739,12 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_08343128.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0834312a": {
    "address": 137638186,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176755,7 +176756,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_0834312a.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08343148": {
@@ -176777,7 +176778,7 @@
   },
   "0x083431a0": {
    "address": 137638304,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -176790,7 +176791,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_083431a0.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083431b0": {
@@ -176829,7 +176830,7 @@
   },
   "0x08343214": {
    "address": 137638420,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -176841,7 +176842,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08343214.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08343218": {
@@ -176898,7 +176899,7 @@
   },
   "0x0834328e": {
    "address": 137638542,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -176911,7 +176912,7 @@
    "leaf": true,
    "name": null,
    "size": 16,
-   "source": "func_0834328e.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083432a0": {
@@ -177847,7 +177848,7 @@
   },
   "0x0834580c": {
    "address": 137648140,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -177859,7 +177860,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_0834580c.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08345810": {
@@ -178576,7 +178577,7 @@
   },
   "0x08345ca0": {
    "address": 137649312,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -178588,7 +178589,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_08345ca0.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08345cbc": {
@@ -179165,7 +179166,7 @@
   },
   "0x08346df4": {
    "address": 137653748,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -179178,12 +179179,12 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_08346df4.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08346dfc": {
    "address": 137653756,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -179195,7 +179196,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_08346dfc.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08346e0c": {
@@ -179460,7 +179461,7 @@
   },
   "0x083475ec": {
    "address": 137655788,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -179473,7 +179474,7 @@
    "leaf": true,
    "name": null,
    "size": 28,
-   "source": "func_083475ec.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08347608": {
@@ -179792,7 +179793,7 @@
   },
   "0x08347d26": {
    "address": 137657638,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -179804,7 +179805,7 @@
    "leaf": true,
    "name": null,
    "size": 10,
-   "source": "func_08347d26.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08347d5c": {
@@ -180324,7 +180325,7 @@
   },
   "0x0834aa1a": {
    "address": 137669146,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -180338,7 +180339,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_0834aa1a.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0834aa28": {
@@ -180371,7 +180372,7 @@
   },
   "0x0834aa88": {
    "address": 137669256,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -180384,7 +180385,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_0834aa88.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0834aa9c": {
@@ -180655,7 +180656,7 @@
   },
   "0x0834b5c0": {
    "address": 137672128,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -180667,7 +180668,7 @@
    "leaf": true,
    "name": null,
    "size": 30,
-   "source": "func_0834b5c0.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0834b5e0": {
@@ -181606,7 +181607,7 @@
   },
   "0x0834fa94": {
    "address": 137689748,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -181618,7 +181619,7 @@
    "leaf": true,
    "name": null,
    "size": 6,
-   "source": "func_0834fa94.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0834fa9a": {
@@ -181636,7 +181637,7 @@
   },
   "0x0834faee": {
    "address": 137689838,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -181648,7 +181649,7 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_0834faee.S",
+   "source": "src/bt/lc/lc_0834.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0834fb00": {
@@ -185428,7 +185429,7 @@
   },
   "0x0835b028": {
    "address": 137736232,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -185440,7 +185441,7 @@
    "leaf": true,
    "name": null,
    "size": 14,
-   "source": "func_0835b028.S",
+   "source": "src/bt/lc/lc_0835.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0835b036": {
@@ -185787,7 +185788,7 @@
   },
   "0x0835bec2": {
    "address": 137739970,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -185800,7 +185801,7 @@
    "leaf": true,
    "name": null,
    "size": 26,
-   "source": "func_0835bec2.S",
+   "source": "src/bt/lc/lc_0835.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0835bedc": {
@@ -186799,7 +186800,7 @@
   },
   "0x0835eab4": {
    "address": 137751220,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -186812,7 +186813,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_0835eab4.S",
+   "source": "src/bt/lc/lc_0835.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0835eabc": {
@@ -187986,7 +187987,7 @@
   },
   "0x083611d8": {
    "address": 137761240,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -187998,12 +187999,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_083611d8.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083611ee": {
    "address": 137761262,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188015,7 +188016,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_083611ee.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083611f4": {
@@ -188033,7 +188034,7 @@
   },
   "0x08361208": {
    "address": 137761288,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188046,12 +188047,12 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_08361208.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0836121a": {
    "address": 137761306,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188064,12 +188065,12 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_0836121a.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08361230": {
    "address": 137761328,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188082,7 +188083,7 @@
    "leaf": true,
    "name": null,
    "size": 22,
-   "source": "func_08361230.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08361248": {
@@ -189330,7 +189331,7 @@
   },
   "0x08362888": {
    "address": 137767048,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -189342,7 +189343,7 @@
    "leaf": true,
    "name": null,
    "size": 4,
-   "source": "func_08362888.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083628a0": {
@@ -189512,7 +189513,7 @@
   },
   "0x08362d34": {
    "address": 137768244,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -189524,7 +189525,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08362d34.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08362d40": {
@@ -190564,7 +190565,7 @@
   },
   "0x08364974": {
    "address": 137775476,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -190576,7 +190577,7 @@
    "leaf": true,
    "name": null,
    "size": 20,
-   "source": "func_08364974.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08364988": {
@@ -190675,7 +190676,7 @@
   },
   "0x08364cc4": {
    "address": 137776324,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -190688,7 +190689,7 @@
    "leaf": true,
    "name": null,
    "size": 8,
-   "source": "func_08364cc4.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x08364d08": {
@@ -190863,7 +190864,7 @@
   },
   "0x083653dc": {
    "address": 137778140,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -190875,7 +190876,7 @@
    "leaf": true,
    "name": null,
    "size": 18,
-   "source": "func_083653dc.S",
+   "source": "src/bt/lc/lc_0836.S",
    "tier": "byte-identical-recompiled"
   },
   "0x083653f0": {
@@ -190923,7 +190924,7 @@
   },
   "0x08365890": {
    "address": 137779344,
-   "attempts": 3,
+   "attempts": 5,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -190935,7 +190936,7 @@
    "leaf": true,
    "name": null,
    "size": 12,
-   "source": "func_08365890.S",
+   "source": "src/unassigned/cluster_08360000.S",
    "tier": "byte-identical-recompiled"
   },
   "0x0836589c": {
@@ -193345,6 +193346,6 @@
  "generated_by": "tools/pipeline.py",
  "image": "unpacked_V310.1.865.10_fota.bin.raw",
  "segment_base": 136093696,
- "updated": "2026-12-12T23:22:12+00:00",
+ "updated": "2026-12-12T23:49:43+00:00",
  "version": 1
 }

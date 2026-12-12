@@ -32,6 +32,17 @@ the emulator's numbers never override the caps.
 
 **Amendment (2026-12-13, maintainer directive): the baseline is
 ULTRA, not stock.** All changes are made on top of the ULTRA builds.
+
+**Clarification (2026-12-13, maintainer, same night): "work upon
+ULTRA" means ULTRA's changes are ported into our own native
+system.** The destination is the recompiled source tree carrying
+ULTRA behaviour as ordinary native code — not a binary patch layer
+on top of stock/ULTRA packages. The `build_ultra.py` port layer is
+the verified specification and the transitional build path, never
+the end state. First landing under this clarification (Task R):
+the three §2.5 code patches now exist as native source forms with
+whole-span byte proof, and the data ports have native homes —
+`decomp/ultra-native/` (see §2.5's updated status and §4, M5).
 The complete ULTRA-vs-stock delta is catalogued in
 `docs/ultra-delta-catalogue.md` (zero unexplained ranges, both
 models) and is implemented as a toggleable port layer in
@@ -323,6 +334,18 @@ re-applied as a binary patch.
   displaced AT+ENVDM/AT+EVIB handlers get a real decision at that
   point: restore them (the space conflict disappears once placement
   is ours) or keep the stub deliberately.
+- **Native-integration specification (Task R, 2026-12-13):**
+  `decomp/ultra-native/magicpairing-native-integration.md` is the
+  site-by-site checklist M3/M5 execute: all 9 patch sites (6 branch
+  hooks, 1 literal-pool pointer, 2 ATCI entries) mapped to their
+  ordinary source constructs, the trampoline retirements, and the
+  AT-handler decision — **restore** the stock AT+ENVDM/AT+EVIB
+  handlers (the stub was a space accident of the patch form, not
+  an ULTRA feature; keeping them dead would need a deliberate
+  maintainer decision instead). Verification gates for the landing:
+  the Unicorn harness battery against the natively-built module
+  plus the TS reference model, and a declared-list confinement
+  audit replacing the MagicPairing envelope.
 - **Effort: M** once M3 exists (the C is done, the harness is done;
   the work is linkage + hook-site conversion). **Depends on:** M3;
   the AACP-path functions reaching editable tier.
@@ -411,6 +434,28 @@ envelope and every other segment byte-identical. What the table
 below still describes — the *native-source* form of each port
 inside the recompiled segment — remains M3 work; the port layer is
 the specification those source edits must reproduce.
+
+**Native-form status (Task R, 2026-12-13): the three code patches
+have landed as native source.** `decomp/ultra-native/` holds, per
+model: the containing functions' stock forms — promoted to
+byte-identical tier via a VMA-linked extension of the asm-exact
+route (the batch pipeline's object-only path cannot express
+non-leaf functions with external calls and literal pools; the four
+S865 promotions take the ledger to 445 byte-identical) — and their
+native ULTRA forms, written as ordinary source with the behaviour
+in them (the gate as the constant-true getter; the popup fallback
+as the natural cache-0/return-1 default; the swipe routing as a
+labelled prompt dispatch). Byte proof: each native form assembles
+to the shipped ULTRA bytes over the function's whole span, in both
+ULTRA generations and against both build paths (patch-layer builds
+and the from-source ultra150 packages) — 38/38 checks in
+`decomp/ultra-native/tools/verify_ultra_native.py --full`. The
+data ports have native homes in the same directory: the ROFS asset
+set as build inputs with a manifest (`data/rofs/`), the NVDM name/
+version defaults as builder data (`data/nvdm-defaults.json`). What
+remains for M5 is the *landing* of these forms in the recompiled
+segment once M3 exists — the forms themselves, and their proofs,
+are done.
 
 | Feature | Current form | Source-level form | Class |
 |---|---|---|---|
@@ -793,7 +838,7 @@ Milestones in dependency order. (Decomp phases 1 and emulator phase
 | M2 | AC6 evaluation experiment: build the semantically-verified C candidates with an Arm Compiler 6 evaluation licence; settle 5-vs-6 + point release | Semantically-verified C set (exists: NVDM checksum + growing) | Whether CM4 production editing is C or stays asm-exact (§1.1) |
 | M3 | **ULTRA-equivalent whole-segment CM4 build**: census-generated link map + residue assembly; a no-op change round-trips byte-identical through build → repack → Gate R, where "identical" means the shipped ULTRA segments (stock segments with the §2.5/§2.1 port layer at no-op as the intermediate check). The patch-layer form of this reproduction already exists and is byte-proven (`scripts/ultra/build_ultra.py`); M3 is its recompiled-source form | M1 (enough of the segment at byte-identical tier), §1.2 assembler | The loop itself; §2.1, §2.5 ports |
 | M4 | NVDM defaults-builder + ROFS assembler folded into the build | M3's segment assembler | §2.5 data ports, §2.6 defaults |
-| M5 | Patch ports land as native source: MagicPairing native (§2.1), ULTRA features (§2.5), F4/F10 with any-device P1–P6 (§2.3), case D3 (§2.4). *(The patch/port layer itself landed 2026-12-13 — `scripts/ultra/build_ultra.py` + `docs/ultra-delta-catalogue.md`; M5 is now only the native-source landing.)* | M3 (M4 for data items) | A fork firmware that is *source*, not patches on the ULTRA baseline |
+| M5 | Patch ports land as native source: MagicPairing native (§2.1), ULTRA features (§2.5), F4/F10 with any-device P1–P6 (§2.3), case D3 (§2.4). *(The patch/port layer itself landed 2026-12-13 — `scripts/ultra/build_ultra.py` + `docs/ultra-delta-catalogue.md`; M5 is now only the native-source landing.)* **Starting point (Task R):** the §2.5 code patches' native forms and byte proofs, the data ports' native homes, and the MagicPairing integration checklist are done and live in `decomp/ultra-native/` — M5 executes that checklist and lands those forms; it does not re-derive them | M3 (M4 for data items) | A fork firmware that is *source*, not patches on the ULTRA baseline |
 | M6 | DSP census (§3.7) → Route E base core → AE tranches (§3.8) | Census tooling (proven); DSP endpoint contract (exists) | Audio bridge Phase 2; DSP-side testing; D1/D2's DSP-adjacent questions if any |
 | M7 | **First original fix shipped through the full loop** — the double-connection fix, developed per §2.7 (or F7, if the tranches land it sooner — whichever reaches a provable fix first) | M1 high-interest tranches, M3, M5's harness extensions | Proof the loop produces original work, not just ports |
 | M8 | DSP asm-exact edit path (assembler decision from the census fingerprint) + first DSP source change through the loop (an ANC-path change judged by the Phase-2 bridge: attenuation + deadline + transient leak, inside the safety caps) | M6, assembler route | DSP modifications with the same discipline as CM4 |
