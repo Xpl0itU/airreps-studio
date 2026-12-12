@@ -10,14 +10,19 @@ asm-exact route exists). This file is only about presentation.
 
 Readability never wins over the match. Concretely:
 
-- **Asm-exact leaves (`src/*.S`)**: comments and alias symbols only.
-  Instruction sequences are never restructured for elegance. An extra
-  label at an existing address emits no bytes; anything else must be
-  assumed to change bytes until the pipeline proves otherwise.
+- **Asm-exact leaves (`src/<module>/*.S`)**: comments and alias
+  symbols only. Instruction sequences are never restructured for
+  elegance. An extra label at an existing address emits no bytes;
+  anything else must be assumed to change bytes until the pipeline
+  proves otherwise.
 - **Readable C (`decompiled/`, DSP Ghidra exports)**: renames and
   comments only, unless a per-function Unicorn semantic-equivalence
   run passes for the changed function. Rename/comment-only edits are
-  proven mechanically (below), not eyeballed.
+  proven mechanically (below), not eyeballed. A body restructured
+  into source-shaped C is adopted only on a semantic PASS from
+  `tools/verify_c_cleanup.py`; INCONCLUSIVE never counts, and a
+  FAIL reverts the rewrite (both outcomes happened in Task Q and
+  are recorded in the affected files).
 - After any cleanup pass, re-run the full verification and report
   before/after counts. A cleanup that changes a count is reverted,
   not explained away.
@@ -30,6 +35,11 @@ python3 decomp/tools/pipeline.py
 
 # CM4 semantic ground truth for the C checksum candidate (expect 320/320)
 python3 decomp/tools/test_checksum_semantics.py
+
+# Restructured readable-C bodies (expect PASS for every adopted file;
+# run with the decomp-tools venv python, which has unicorn)
+~/workspace/airreps/decomp-tools/venv/bin/python \
+  decomp/tools/verify_c_cleanup.py --all-cleaned
 
 # Rename-only proof for one cleaned C file (token streams must match
 # modulo the rename map)
@@ -67,10 +77,15 @@ Rules:
   `arith_<op>_<operands>`, `field_shuffle`, `leaf_<mnemonic-sequence>`
   (fallback). Types are `u8/u16/u32/u64/s8/s16` as loaded/stored.
 - The machine-readable registry is `decomp/names.json`
-  (address → name, confidence, evidence, source file). The `.S` file
-  keeps its `func_<addrhex>.S` filename (the pipeline finds candidates
-  by address) and carries the descriptive name as an alias symbol at
-  the same address plus the header block.
+  (address → name, confidence, evidence, source file, module,
+  attribution grade). Since the Task Q restructure the `.S` leaves
+  live merged in per-module files under `src/<module>/`; the
+  pipeline finds candidates through the manifest `src/modules.json`
+  (addr → file + section symbol), each function keeps its own
+  `.text.func_<addrhex>` section, and the descriptive name is the
+  primary label with `func_<addrhex>` kept as a secondary label at
+  the same address. Module attribution itself is graded separately
+  (known / evidence / locality / unassigned) — see MODULES.md.
 
 ### Variables (readable C)
 
@@ -120,8 +135,9 @@ speculation stated as fact; unknowns are written as unknowns.
 
 ## File headers
 
-Asm-exact leaf (generated files get this from `gen_asm.py` +
-`readability_cleanup.py`):
+Asm-exact leaf (the per-function comment block inside its module
+file; shape originally from `gen_asm.py` + `readability_cleanup.py`,
+merged by `tools/restructure.py`):
 
 ```
 /*
@@ -143,8 +159,12 @@ byte-verified) and the rename scheme used in the file.
 
 ## Formatting
 
-- One function per file (existing layout); filenames stay
-  address-based where tooling looks them up by address.
+- Source layout (since Task Q): per-module files under
+  `src/<module>/` (module map: MODULES.md); one function per
+  *section* inside them. `decompiled/` mirrors the same module
+  split, one function per file, address-based filenames (tooling
+  looks those up by address). Shared definitions live once in
+  `src/include/` with their evidence cited.
 - Comments are `/* ... */` blocks in both `.S` and `.C`; keep them
   concise and factual — a header per function, inline comments only
   where a line is non-obvious (loop heads, predicated blocks,
@@ -157,6 +177,10 @@ byte-verified) and the rename scheme used in the file.
 Later tranches apply this guide at generation time, not afterwards:
 `gen_asm.py` already emits the header shape above (with a
 `[confidence: pattern]` placeholder the tranche author upgrades when
-evidence exists), and any new Ghidra export batch should be run
-through `cleanup_c_readability.py` (extended with its name table)
-before it is committed.
+evidence exists) and stages candidates as flat `func_<addr>.S`
+files; before the verdict run, the tranche merges each candidate
+into its module file (attribution per MODULES.md) and adds its
+`src/modules.json` entry — the pipeline only verdicts what the
+manifest names. Any new Ghidra export batch should be run through
+`cleanup_c_readability.py` (extended with its name table) before it
+is committed, and filed into its `decompiled/<module>/` directory.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Semantic (not byte) verification of decomp/src/nvdm_cksum.c.
+"""Semantic (not byte) verification of decomp/src/nvdm/nvdm_cksum.c.
 
 Compiles the candidate C for the HOST, then runs it over every NVDM
 record in the real S865 image, chaining the three record sections
@@ -34,7 +34,7 @@ def main() -> int:
     lib_path = DECOMP / "build" / "libnvdm_cksum_host.so"
     (DECOMP / "build").mkdir(exist_ok=True)
     subprocess.run(["cc", "-shared", "-fPIC", "-O2",
-                    str(DECOMP / "src" / "nvdm_cksum.c"), "-o", str(lib_path)],
+                    str(DECOMP / "src" / "nvdm" / "nvdm_cksum.c"), "-o", str(lib_path)],
                    check=True)
     lib = ctypes.CDLL(str(lib_path))
     lib.nvdm_cksum_section.restype = ctypes.c_uint16

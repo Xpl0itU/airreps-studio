@@ -7,7 +7,10 @@ segment into a reusable Ghidra project under decomp-tools/tmp (no
 auto-analysis — DecompileList.java creates functions on demand, which
 keeps this fast and avoids full-segment analysis), and writes
 decompiled/<addr>.c per function. Re-runnable; existing .c files are
-kept unless --force.
+kept unless --force. (Since the Task Q restructure the exports live
+in decompiled/<module>/<addr>.c — existence checks below search
+recursively; a NEW export still lands flat and is then filed into
+its module dir per decomp/MODULES.md.)
 
 Usage: ghidra_decompile.py [--limit N] [--force] [--addresses FILE]
 """
@@ -54,7 +57,7 @@ def main() -> int:
                 picked.append(f["address"])
         addrs = picked[:args.limit]
 
-    todo = [a for a in addrs if args.force or not (DECOMPILED / f"{a:08x}.c").exists()]
+    todo = [a for a in addrs if args.force or not any(DECOMPILED.rglob(f"{a:08x}.c"))]
     if not todo:
         print("nothing to do (all requested .c files exist)")
         return 0
@@ -81,7 +84,7 @@ def main() -> int:
     idx = DECOMPILED / "index.txt"
     if idx.exists():
         print(idx.read_text())
-    return 0 if any((DECOMPILED / f"{a:08x}.c").exists() for a in todo) else 1
+    return 0 if any(any(DECOMPILED.rglob(f"{a:08x}.c")) for a in todo) else 1
 
 
 if __name__ == "__main__":

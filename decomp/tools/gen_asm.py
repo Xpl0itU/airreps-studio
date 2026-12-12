@@ -5,7 +5,11 @@ For each selected census entry (leaf, no literal pool, smallest first):
 disassemble the original bytes with capstone, render GNU-as source
 (reconstructing IT blocks and .w width suffixes), assemble with the
 pipeline's toolchain path, and byte-compare. Only byte-identical
-candidates are promoted into decomp/src/ as func_<addr>.S; failures
+candidates are promoted into decomp/src/ as func_<addr>.S (a flat
+staging name — since the Task Q restructure, tools/restructure.py's
+manifest in src/modules.json is the layout of record, and a new
+tranche is merged into its module file before the pipeline run that
+verdicts it); failures
 are reported with the first differing offset or the assembler error.
 This is a generator for the tranche workflow — the ledger verdicts
 still come from tools/pipeline.py, which re-verifies every promoted

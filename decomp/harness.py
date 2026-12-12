@@ -39,11 +39,12 @@ CPU_FLAGS = ["-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft",
              "-fno-builtin", "-ffunction-sections", "-fdata-sections",
              "-nostdlib", "-Wall"]
 
-# name -> (flash address, length in bytes, source file, function symbol)
+# name -> (flash address, length in bytes, source file relative to
+# src/ in the restructured module tree, function symbol)
 TARGETS = {
-    "scatter_copy": (0x081CA180, 0x10, "scatter_copy.c", "scatter_copy"),
-    "scatter_copy_asm": (0x081CA180, 0x10, "scatter_copy.S", "scatter_copy"),
-    "nvdm_cksum_section": (0x081E64C0, 0x42, "nvdm_cksum.c", "nvdm_cksum_section"),
+    "scatter_copy": (0x081CA180, 0x10, "startup/scatter_copy.c", "scatter_copy"),
+    "scatter_copy_asm": (0x081CA180, 0x10, "startup/scatter_copy.S", "scatter_copy"),
+    "nvdm_cksum_section": (0x081E64C0, 0x42, "nvdm/nvdm_cksum.c", "nvdm_cksum_section"),
 }
 OPT_LEVELS = ["-Os", "-O2", "-O1", "-O0"]
 

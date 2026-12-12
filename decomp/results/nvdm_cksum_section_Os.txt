@@ -1,4 +1,4 @@
-target nvdm_cksum_section @ flash 0x081E64C0, 66 bytes, source nvdm_cksum.c, opt -Os
+target nvdm_cksum_section @ flash 0x081E64C0, 66 bytes, source nvdm/nvdm_cksum.c, opt -Os
 FAIL
 orig (66 B): f7b50025adf80600c3b22e46000a2c46944209db0eb18df807000db18df80630bdf8060003b0f0bd0f5d14f0010f17bfc019db19c0b2012604bfdbb201250134e6e7
 cand (38 B): 30b5c3b20024000a944202db43ea002030bd0d5d14f0010f15bf40195b19c0b2dbb20134f0e7

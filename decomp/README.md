@@ -36,8 +36,10 @@ track that means, without exception:
 | Path | What |
 |---|---|
 | `s865-app-map.md` | Static map of the S865 CM4 app segment: entry, startup/scatter table, identified functions, compiler fingerprint verdict |
+| `MODULES.md` | Module map: which original module each restructured function is attributed to, the evidence and the grade (known/evidence/locality/unassigned) |
 | `harness.py` | Byte-match harness: extract original bytes → compile candidate → compare, writing verdicts to `results/` |
-| `src/` | Candidate reimplementations (`.c` and `.S`), one function per file |
+| `src/` | Candidate reimplementations in a module source tree (`startup/`, `nvdm/`, `bt/dm2l/`, `bt/lc/`, `unassigned/`, shared headers in `include/`); `src/modules.json` is the manifest the pipeline resolves candidates through — see MODULES.md |
+| `tools/restructure.py` | The Task Q migration that built the module tree + manifest from the flat layout (one-shot; refuses to re-run) |
 | `tools/analyze_s865.py` | Capstone analysis of the app segment (reset path, helpers, checksum + CRC identification, boundary scan) |
 | `tools/test_checksum_semantics.py` | Semantic ground-truth test: host-compiled C vs every real NVDM record in the image |
 | `results/` | Per-target harness verdicts (PASS/FAIL + byte diffs) |

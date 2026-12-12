@@ -1,4 +1,4 @@
-target scatter_copy @ flash 0x081CA180, 16 bytes, source scatter_copy.c, opt -Os
+target scatter_copy @ flash 0x081CA180, 16 bytes, source startup/scatter_copy.c, opt -Os
 FAIL
 orig (16 B): 9a423ebf51f8040b42f8040bf8e77047
 cand (16 B): 9a4200d3704751f8040b42f8040bf7e7

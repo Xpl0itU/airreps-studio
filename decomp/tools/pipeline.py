@@ -3,10 +3,13 @@
 
 Loop per census entry (decomp/census-s865.json):
   1. extract the ORIGINAL bytes from the verified plaintext image;
-  2. if a candidate reimplementation exists in decomp/src/
-     (naming: <name>_<addrhex>.S/.c, func_<addrhex>.S/.c, or the
-     registered harness targets), compile it with the arm-none-eabi
-     flags from harness.py and BYTE-COMPARE;
+  2. if a candidate reimplementation exists in decomp/src/ —
+     resolved through the module manifest decomp/src/modules.json
+     (addr -> module file + section symbol; written by
+     tools/restructure.py), falling back to the legacy flat naming
+     (<name>_<addrhex>.S/.c, func_<addrhex>.S/.c anywhere under
+     src/) — compile it with the arm-none-eabi flags from harness.py
+     and BYTE-COMPARE;
   3. if byte-compare fails or is unavailable and the function is a
      leaf, run a Unicorn SEMANTIC-equivalence check modelled on
      scripts/magicpairing/unicorn_harness.py: original and candidate
@@ -60,15 +63,18 @@ CC = str(TC_BIN / "arm-none-eabi-gcc") if (TC_BIN / "arm-none-eabi-gcc").exists(
 OBJCOPY = str(TC_BIN / "arm-none-eabi-objcopy") if (TC_BIN / "arm-none-eabi-objcopy").exists() else "arm-none-eabi-objcopy"
 CPU_FLAGS = ["-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft",
              "-fno-builtin", "-ffunction-sections", "-fdata-sections",
-             "-nostdlib", "-Wall"]
+             "-nostdlib", "-Wall",
+             # shared equates (src/include/regs.inc) for asm candidates;
+             # an -I path cannot change emitted bytes
+             "-I", str(SRC / "include")]
 OPT_LEVELS = ["-Os", "-O2", "-O1", "-O0"]
 
 # Registered harness targets (pre-pipeline, proven): addr -> dict
 REGISTERED = {
-    0x081CA180: {"name": "scatter_copy", "source": "scatter_copy.S", "symbol": "scatter_copy",
+    0x081CA180: {"name": "scatter_copy", "source": "src/startup/scatter_copy.S", "symbol": "scatter_copy",
                  "size": 0x10, "byte_compare": "PASS",
                  "detail": "harness.py scatter_copy_asm: byte-identical (16/16)"},
-    0x081E64C0: {"name": "nvdm_cksum_section", "source": "nvdm_cksum.c", "symbol": "nvdm_cksum_section",
+    0x081E64C0: {"name": "nvdm_cksum_section", "source": "src/nvdm/nvdm_cksum.c", "symbol": "nvdm_cksum_section",
                  "size": 0x42, "byte_compare": "FAIL",
                  "semantic": "PASS", "semantic_cases": 320,
                  "detail": "byte-compare FAIL at all opt levels (GCC != ARM Compiler codegen); "
@@ -104,28 +110,47 @@ def tier_of(row):
     return "identified/bounded"
 
 
+MANIFEST_PATH = SRC / "modules.json"
+_manifest = None
+
+
+def load_manifest():
+    global _manifest
+    if _manifest is None:
+        _manifest = (json.loads(MANIFEST_PATH.read_text())
+                     if MANIFEST_PATH.exists() else {"functions": {}})
+    return _manifest
+
+
 def find_candidate(addr, name):
-    """Locate a candidate source file for a census entry in src/."""
+    """Locate a candidate for a census entry: (path, section symbol).
+
+    The module manifest (src/modules.json, written by
+    tools/restructure.py) is authoritative: it maps the address to
+    the per-module file holding the function and the section symbol
+    to extract. The legacy flat-layout glob is the fallback for
+    staging files a future tranche has not merged yet."""
+    ent = load_manifest()["functions"].get(f"0x{addr:08x}")
+    if ent:
+        return SRC / ent["file"], ent["symbol"]
     pats = []
     if name:
         pats += [f"{name}.S", f"{name}.c", f"{name}_*.S", f"{name}_*.c"]
     pats += [f"func_{addr:08x}.S", f"func_{addr:08x}.c",
              f"func_{addr:x}.S", f"func_{addr:x}.c"]
     for p in pats:
-        hits = sorted(SRC.glob(p))
+        hits = sorted(SRC.rglob(p))
         if hits:
-            return hits[0]
+            return hits[0], hits[0].stem
     return None
-
-
-def symbol_of(src: Path):
-    return src.stem
 
 
 def compile_candidate(src: Path, symbol: str, opt: str):
     BUILD.mkdir(parents=True, exist_ok=True)
-    obj = BUILD / f"{src.stem}_{opt[1:]}.o"
-    out = BUILD / f"{src.stem}_{opt[1:]}.bin"
+    # keyed by symbol as well as file: a per-module file holds many
+    # functions, each extracted from its own section
+    obj = BUILD / f"{src.stem}_{symbol}_{opt[1:]}.o"
+    out = BUILD / f"{src.stem}_{symbol}_{opt[1:]}.bin"
     cmd = [CC, *CPU_FLAGS, "-c", str(src), "-o", str(obj)]
     if src.suffix == ".c":
         cmd.insert(2, opt)
@@ -310,7 +335,7 @@ def main() -> int:
             if reg.get("semantic"):
                 row["semantic"] = reg["semantic"]
                 row["semantic_cases"] = reg["semantic_cases"]
-        if args.decompile and (DECOMPILED / f"{f['address']:08x}.c").exists():
+        if args.decompile and any(DECOMPILED.rglob(f"{f['address']:08x}.c")):
             row["decompiled"] = True
         row["tier"] = tier_of(row)
     led["updated"] = now()
@@ -334,16 +359,16 @@ def main() -> int:
         addr = f["address"]
         key = f"0x{addr:08x}"
         row = rows[key]
-        src = find_candidate(addr, f.get("name"))
-        if src is None:
+        found = find_candidate(addr, f.get("name"))
+        if found is None:
             stats["no_candidate"] += 1
             continue
+        src, symbol = found
         stats["attempted"] += 1
         row["attempts"] = row.get("attempts", 0) + 1
-        row["source"] = src.name
+        row["source"] = str(src.relative_to(DECOMP))
         eff_size = REGISTERED.get(addr, {}).get("size", f["size"])
         orig = image[addr - FLASH_OF_RAW0: addr - FLASH_OF_RAW0 + eff_size]
-        symbol = symbol_of(src)
         opts = ["-Os"] if src.suffix == ".S" else OPT_LEVELS
         best = None
         for opt in opts:

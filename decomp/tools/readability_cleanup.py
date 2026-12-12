@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Readability cleanup for the asm-exact leaf set (decomp/src/func_*.S).
 
+NOTE (Task Q restructure): the flat func_<addr>.S layout this tool
+was written for no longer exists — the leaves now live merged in
+per-module files under decomp/src/<module>/ (see
+tools/restructure.py, decomp/MODULES.md). This tool is kept for the
+record; do not run it against the merged tree. New readability work
+follows decomp/STYLE.md at generation time.
+
 For every promoted leaf file this tool:
   * classifies the function's instruction pattern from its own source
     text (loads/stores/returns/loops/arithmetic on AAPCS registers),

@@ -8,7 +8,12 @@ and the counting method. The maintainer's rule governs every tier:
 a function counts as *matching* only when the harness proves it;
 anything less is labelled with the weaker tier it actually reached.
 
-Phase 1 completed 2026-12-12.
+Phase 1 completed 2026-12-12. Restructure (Task Q) completed
+2026-12-13: the flat per-function layout became a module source
+tree (see `MODULES.md`); all counts below are unchanged by it —
+the pipeline re-verified the restructured tree at byte PASS
+441 / FAIL 0 with **zero ledger verdict changes** (byte/semantic/
+tier compared row-by-row against the pre-restructure snapshot).
 
 ## CM4 bud app (S865 stock, segment 1,691,648 B)
 
@@ -63,8 +68,35 @@ original bytes → compile candidate from `src/` (harness flags) →
 byte-compare → optional Unicorn semantic equivalence (`--semantic`;
 faults/no-return are INCONCLUSIVE, never passes) → idempotent
 update of `ledger.json` + re-rendered `ledger-summary.md`.
+Candidates are resolved through the module manifest
+`src/modules.json` (addr → module file + section symbol, written by
+`tools/restructure.py`); each asm function keeps its own
+`.text.func_<addr>` section inside its per-module file, so the
+byte-compare is the same check as in the flat layout.
 `tools/ghidra_decompile.py` folds Ghidra decompile exports into the
 ledger. Smoke-tested: corrupted candidates are correctly not passed.
+
+### Restructure (Task Q, 2026-12-13)
+
+- **Module tree**: `src/{startup,nvdm,bt/dm2l,bt/lc,unassigned}/` +
+  recovered shared headers in `src/include/` (NVDM/NVKEY/RACE/CCNI/
+  MagicPairing layouts + asm equates, each evidence-cited);
+  `decompiled/` split by the same modules. Attribution grades:
+  known 3, evidence 3, locality 158, unassigned 290 of 454 mapped
+  functions — method and full map in `MODULES.md`. Caller evidence
+  was measured and rejected as a primary signal (see MODULES.md §1).
+- **Readable-C body cleanup**: of the 24 Ghidra views, 11 bodies
+  were candidates for source-shaped restructuring (self-contained,
+  no callees/globals). 9 were rewritten and **proven** by the
+  Unicorn semantic check against the original bytes
+  (`tools/verify_c_cleanup.py`, all PASS on re-run); 2 attempts
+  were reverted on the gate (0x0826B9D4 INCONCLUSIVE — the original
+  faults on all synthetic inputs; 0x082A35E4 FAIL — the original
+  leaves r0 = arg1+3, unrecorded by its void Ghidra signature) and
+  keep their Ghidra shape with the reason recorded in-file. The
+  remaining 13 keep their Ghidra shape with a per-file structure
+  note (unproven callees/absolute globals, Ghidra-unrecovered
+  control flow, or bad-data extents).
 
 ### High-interest tags
 
@@ -95,7 +127,10 @@ construction this phase: XCC is proprietary/absent (see
 `TOOLCHAIN.md`). Semantically-verified is 0 because there is **no
 execution route**: Unicorn 2.1.4 has no Xtensa arch and capstone
 5.0.7 has no Xtensa backend (a capstone-6 feature) — Ghidra carried
-all DSP disassembly/decompilation.
+all DSP disassembly/decompilation. (Task Q: the 11 ANC Ghidra
+views each gained a structure note recording exactly this — no
+equivalence proof route exists, so their bodies keep the Ghidra
+shape; cleanup there remains rename/comment-only.)
 
 ### ANC path (decompiled set)
 
