@@ -473,14 +473,30 @@ export function FirmwareTab() {
           },
         },
       );
+      // Commit & reboot immediately after dual-bud integrity passes so the earbuds'
+      // FOTA transaction never times out waiting for a second manual button click.
       setFlash({
-        phase: "staged",
-        commit,
+        phase: "committing",
         progress: last ?? {
-          stage: "ready-to-commit",
+          stage: "committing",
           percent: 98,
-          message: "Ready to commit.",
+          message: "Verified on both buds — committing and rebooting automatically…",
         },
+      });
+      await commit();
+      setFlash({
+        phase: "done",
+        progress: {
+          stage: "complete",
+          percent: 100,
+          message:
+            "Firmware installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
+        },
+      });
+      toast({
+        tone: "success",
+        title: "Firmware installed",
+        body: "Both buds verified and rebooting into the new firmware.",
       });
     } catch (e) {
       const cancelled = ctrl.signal.aborted;

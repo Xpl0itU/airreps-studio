@@ -1192,7 +1192,9 @@ export async function flashTwsFota(
           ) {
             done(
               new Error(
-                `Commit rejected by the earbuds (status 0x${f.payload[0].toString(16)}).`,
+                f.payload[0] === 1
+                  ? "Commit rejected by the earbuds (status 0x1 — the FOTA session timed out or a bud lost sync). Your earbuds are still safe on their previous firmware; click Flash again to resume and commit."
+                  : `Commit rejected by the earbuds (status 0x${f.payload[0].toString(16)}). Your previous firmware is untouched.`,
               ),
             );
             return;
