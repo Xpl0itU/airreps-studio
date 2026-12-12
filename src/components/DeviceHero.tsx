@@ -65,18 +65,28 @@ export function DeviceHero() {
     pending,
     setModelsOpen,
     refreshBattery,
+    patchHrInfo,
     setQcOpen,
     fotaLock,
   } = useSession();
   const [chiming, setChiming] = useState(false);
   const stopTimer = useRef<number | null>(null);
   const sessionId = session?.id ?? null;
+  const sessionIdRef = useRef<number | null>(sessionId);
+  sessionIdRef.current = sessionId;
+  const [nonYfyUpdatedAt, setNonYfyUpdatedAt] = useState<number>(0);
+
   const batteryStamp =
-    session?.chipset === "yfy" ? session.info.batteryUpdatedAt : 0;
+    session?.chipset === "yfy"
+      ? session.info.batteryUpdatedAt
+      : nonYfyUpdatedAt;
   const now = useNow(30_000, batteryStamp > 0);
 
   useEffect(() => {
     setChiming(false);
+    setNonYfyUpdatedAt(
+      session && session.chipset !== "yfy" ? session.connectedAt : 0,
+    );
     if (stopTimer.current !== null) {
       window.clearTimeout(stopTimer.current);
       stopTimer.current = null;
@@ -87,6 +97,7 @@ export function DeviceHero() {
         stopTimer.current = null;
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
 
   if (!session) return null;
@@ -96,20 +107,32 @@ export function DeviceHero() {
     session.chipset === "yfy" && view.model?.capabilities.findMe !== false;
   const unpatched = session.chipset === "yfy" && session.info.isUnpatched86510;
 
-  const stopChime = async () => {
+  const stopChime = async (expectedSessionId = sessionId) => {
     if (stopTimer.current !== null) window.clearTimeout(stopTimer.current);
     stopTimer.current = null;
-    setChiming(false);
-    await act("findme", (s) => asYfy(s).yfy.triggerFindMe(false), {
-      errorTitle: "Couldn’t stop chime",
-    });
+    if (sessionIdRef.current !== expectedSessionId) {
+      setChiming(false);
+      return;
+    }
+    const ok = await act(
+      "findme",
+      async (s) => {
+        await asYfy(s).yfy.triggerFindMe(false);
+        return true;
+      },
+      { errorTitle: "Couldn’t stop chime" },
+    );
+    if (ok || sessionIdRef.current !== expectedSessionId) {
+      setChiming(false);
+    }
   };
 
   const toggleChime = async () => {
     if (chiming) {
-      await stopChime();
+      await stopChime(sessionId);
       return;
     }
+    const activeId = sessionId;
     const ok = await act(
       "findme",
       async (s) => {
@@ -118,19 +141,58 @@ export function DeviceHero() {
       },
       { errorTitle: "Find My Buds failed" },
     );
-    if (ok) {
+    if (ok && sessionIdRef.current === activeId) {
       setChiming(true);
-      stopTimer.current = window.setTimeout(() => void stopChime(), FIND_ME_MS);
+      stopTimer.current = window.setTimeout(
+        () => void stopChime(activeId),
+        FIND_ME_MS,
+      );
+    }
+  };
+
+  const handleRefreshBattery = async () => {
+    const activeId = sessionId;
+    if (session.chipset === "hr") {
+      const res = await act(
+        "battery",
+        (s) => {
+          if (s.chipset !== "hr")
+            throw new Error("Device changed during refresh.");
+          return s.hr.refreshBattery();
+        },
+        { errorTitle: "Battery read failed" },
+      );
+      if (res && sessionIdRef.current === activeId) {
+        patchHrInfo({
+          batteryLeft: res.left,
+          batteryRight: res.right,
+          batteryCase: res.case,
+          batteryCharging: res.charging,
+          leftConnected: res.left !== null,
+          rightConnected: res.right !== null,
+        });
+        setNonYfyUpdatedAt(Date.now());
+      }
+      return;
+    }
+    await refreshBattery();
+    if (sessionIdRef.current === activeId && session.chipset !== "yfy") {
+      setNonYfyUpdatedAt(Date.now());
     }
   };
 
   const b = view.battery;
   const yfyInfo = session.chipset === "yfy" ? session.info : null;
-  const charging = yfyInfo?.batteryCharging ?? {
-    left: null,
-    right: null,
-    case: null,
-  };
+  const charging =
+    session.chipset === "yfy"
+      ? session.info.batteryCharging
+      : session.chipset === "hr"
+        ? session.info.batteryCharging
+        : {
+            left: session.info.leftCharging ?? null,
+            right: session.info.rightCharging ?? null,
+            case: session.info.caseCharging ?? null,
+          };
   const rings: Array<{
     label: string;
     value: number | null;
@@ -158,13 +220,25 @@ export function DeviceHero() {
           : []),
       ];
 
-  // Freshness (YFY only: other chipsets don't timestamp their readings).
-  const updatedAt = yfyInfo?.batteryUpdatedAt ?? 0;
+  // Freshness: YFY reports passive + check timestamps; Huilian & HR track connect/refresh time.
+  const hasAnyBattery =
+    b.left !== null ||
+    b.right !== null ||
+    b.case !== null ||
+    b.primary !== null ||
+    b.partner !== null;
+  const updatedAt = yfyInfo
+    ? yfyInfo.batteryUpdatedAt
+    : hasAnyBattery
+      ? nonYfyUpdatedAt
+      : 0;
   const source: BatterySource | null = yfyInfo
     ? updatedAt > 0
       ? yfyInfo.batterySource
       : "unavailable"
-    : null;
+    : hasAnyBattery
+      ? "check"
+      : "unavailable";
   const age = updatedAt > 0 ? Math.max(0, now - updatedAt) : null;
   const stale = age !== null && age >= BATTERY_STALE_MS;
   const fresh = age !== null && age < BATTERY_FRESH_MS;
@@ -183,7 +257,17 @@ export function DeviceHero() {
       ? Math.abs(b.left - b.right)
       : 0;
   const showGap = gap >= LR_GAP_POINTS;
-  const showBatteryMeta = source !== null || low.length > 0 || showGap;
+  const showBatteryMeta =
+    source !== null || Boolean(pending.battery) || low.length > 0 || showGap;
+
+  const sourceHint =
+    source === null
+      ? ""
+      : source === "check" && session.chipset === "hr"
+        ? "Read via BullSuper AT+CC (left, right, case and charging)."
+        : source === "check" && session.chipset === "huilian"
+          ? "Read via StarFun command 0x09 (left, right and case)."
+          : SOURCE_HINT[source];
 
   return (
     <section className="card rise isolate overflow-hidden">
@@ -312,8 +396,8 @@ export function DeviceHero() {
                   )}
                   title={
                     updatedAt > 0
-                      ? `${SOURCE_HINT[source]} Read at ${new Date(updatedAt).toLocaleTimeString()}.`
-                      : SOURCE_HINT[source]
+                      ? `${sourceHint} Read at ${new Date(updatedAt).toLocaleTimeString()}.`
+                      : sourceHint
                   }
                 >
                   <span
@@ -392,6 +476,12 @@ export function DeviceHero() {
               variant={chiming ? "primary" : "secondary"}
               icon={BellRing}
               loading={pending.findme}
+              disabled={fotaLock}
+              title={
+                fotaLock
+                  ? "Finish or cancel the firmware update first"
+                  : undefined
+              }
               onClick={() => void toggleChime()}
             >
               {chiming ? "Stop chime" : "Find My Buds"}
@@ -410,9 +500,14 @@ export function DeviceHero() {
             variant="ghost"
             icon={RefreshCw}
             loading={pending.battery}
-            onClick={() => void refreshBattery()}
+            disabled={fotaLock}
+            onClick={() => void handleRefreshBattery()}
             aria-label="Refresh battery"
-            title="Refresh battery"
+            title={
+              fotaLock
+                ? "Finish or cancel the firmware update first"
+                : "Refresh battery"
+            }
             className="!px-2.5"
           />
           <Button

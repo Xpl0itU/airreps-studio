@@ -3,6 +3,7 @@ import { CircleCheck, Copy, Fingerprint, History, IdCard, Lock, Share2, Tag, Tri
 import { clearIdentity, identityDrift, loadIdentity } from "../lib/identityGuard";
 import { asHl, asHr, asYfy, useSession, type HrSession, type HuilianSession, type Session, type YfySession } from "../session";
 import { SERIAL_MAX_LEN, YFY_NVKEY } from "../lib/yfy";
+import { HR_SERIAL_MAX_LEN } from "../lib/hr";
 import { Button, Card } from "../components/ui";
 import { ProductRender } from "../components/Earbuds";
 import { ChipBadge, ChipLogo } from "../components/Chipset";
@@ -11,6 +12,20 @@ import { copyText, cx, hex16 } from "../util";
 
 const NAME_MAX = 32;
 const PRINTABLE = /^[\x20-\x7e]*$/;
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARS = /[\x00-\x1f\x7f]/;
+
+function serialValidationError(raw: string, maxLen: number): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed.length) return null;
+  if (!PRINTABLE.test(trimmed)) {
+    return "Use printable ASCII characters only (no accented letters or emoji).";
+  }
+  if (trimmed.length > maxLen) {
+    return `Too long: maximum ${maxLen} characters.`;
+  }
+  return null;
+}
 
 function decode(bytes: Uint8Array | null | undefined): string {
   if (!bytes) return "";
@@ -108,7 +123,7 @@ function PassportCard({ session }: { session: Session }) {
           <dd>
             {b.hasLR
               ? `L ${pct(b.left)} · R ${pct(b.right)} · Case ${pct(b.case)}`
-              : `Primary ${pct(b.primary)} · Partner ${pct(b.partner)}`}
+              : `Primary ${pct(b.primary)} · Partner ${pct(b.partner)}${b.case !== null ? ` · Case ${pct(b.case)}` : ""}`}
           </dd>
         </dl>
       </div>
@@ -131,6 +146,7 @@ function NameCard({
   mismatch = false,
   altName = null,
   verified = false,
+  resetKey,
 }: {
   current: string | null;
   onSave: (name: string) => Promise<boolean>;
@@ -144,20 +160,27 @@ function NameCard({
   altName?: string | null;
   /** A successful save was confirmed by reading the name back. */
   verified?: boolean;
+  /** Reset local saved feedback when switching sessions. */
+  resetKey?: string | number;
 }) {
   const [name, setName] = useState(current ?? "");
   const [savedName, setSavedName] = useState<string | null>(null);
   useEffect(() => {
     setName(current ?? "");
   }, [current]);
+  useEffect(() => {
+    setSavedName(null);
+  }, [resetKey]);
   const trimmed = name.trim();
   const used = limitUnit === "bytes" ? utf8Length(trimmed) : trimmed.length;
-  const invalid = trimmed.length === 0 || used > NAME_MAX;
+  const hasControlChars = CONTROL_CHARS.test(trimmed);
+  const invalid = trimmed.length === 0 || used > NAME_MAX || hasControlChars;
   const sameAsStored = trimmed === current;
   const blocked = invalid || (sameAsStored && !mismatch);
   const reapply = sameAsStored && mismatch;
 
   const save = async () => {
+    if (blocked || pending) return;
     const ok = await onSave(trimmed);
     setSavedName(ok ? trimmed : null);
   };
@@ -203,14 +226,22 @@ function NameCard({
             setSavedName(null);
           }}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && !blocked) void save();
+            if (e.key === "Enter" && !blocked && !pending) void save();
           }}
         />
         <Button variant="primary" loading={pending} disabled={blocked} onClick={() => void save()}>
           {reapply ? "Reapply" : "Rename"}
         </Button>
       </div>
-      {savedName !== null && !mismatch ? (
+      {hasControlChars ? (
+        <p className="mt-2 text-[12.5px] text-bad">
+          Bluetooth name cannot contain line breaks or control characters.
+        </p>
+      ) : used > NAME_MAX ? (
+        <p className="mt-2 text-[12.5px] text-bad">
+          Name exceeds the {NAME_MAX}-{limitUnit === "bytes" ? "byte" : "character"} limit.
+        </p>
+      ) : savedName !== null && !mismatch ? (
         <div className="notice notice-ok mt-4">
           <CircleCheck size={17} className="mt-0.5 flex-none" />
           <span>
@@ -290,7 +321,8 @@ function YfyIdentity({ session }: { session: YfySession }) {
     setRestoreOffer(null);
   };
   const trimmed = serial.trim();
-  const serialInvalid = trimmed.length > SERIAL_MAX_LEN || !PRINTABLE.test(serial) ? true : trimmed.length === 0;
+  const serialError = serialValidationError(serial, SERIAL_MAX_LEN);
+  const serialInvalid = trimmed.length === 0 || serialError !== null;
   const serialUnchanged = trimmed === (info.serial ?? "");
 
   const writeSerial = async () => {
@@ -384,7 +416,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
               setSerialResult(null);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !serialInvalid && !serialUnchanged) void writeSerial();
+              if (e.key === "Enter" && !serialInvalid && !serialUnchanged && !pending.serial) void writeSerial();
             }}
           />
           <Button
@@ -396,10 +428,14 @@ function YfyIdentity({ session }: { session: YfySession }) {
             Write
           </Button>
         </div>
-        <p className="mt-2 text-[12.5px] text-ink-3">
-          Printable ASCII, up to {SERIAL_MAX_LEN} characters. Written to both buds over the partner relay, then
-          read back to confirm.
-        </p>
+        {serialError ? (
+          <p className="mt-2 text-[12.5px] text-bad">{serialError}</p>
+        ) : (
+          <p className="mt-2 text-[12.5px] text-ink-3">
+            Printable ASCII, up to {SERIAL_MAX_LEN} characters. Written to both buds over the partner relay, then
+            read back to confirm.
+          </p>
+        )}
 
         {serialResult && (
           <div className="notice notice-ok mt-4">
@@ -444,6 +480,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
           mismatch={info.nameMismatch === true}
           altName={info.bluetoothName}
           verified
+          resetKey={session.id}
         />
       </div>
     </div>
@@ -519,6 +556,7 @@ function HuilianIdentity({ session }: { session: HuilianSession }) {
           onSave={saveName}
           pending={pending.hlName}
           eyebrow="StarFun · command 0x64"
+          resetKey={session.id}
         />
       </div>
     </div>
@@ -530,15 +568,18 @@ function HuilianIdentity({ session }: { session: HuilianSession }) {
 /* ------------------------------------------------------------------ */
 
 function HrIdentity({ session }: { session: HrSession }) {
-  const { act, patchHrInfo, pending } = useSession();
+  const { act, patchHrInfo, pending, toast } = useSession();
   const { info } = session;
   const [sn, setSn] = useState(info.serial);
   const [snL, setSnL] = useState(info.serialLeft);
   const [snR, setSnR] = useState(info.serialRight);
-  const [savedTag, setSavedTag] = useState<string | null>(null);
+  const [savedNotice, setSavedNotice] = useState<{
+    tone: "ok" | "warn";
+    text: string;
+  } | null>(null);
 
   useEffect(() => {
-    setSavedTag(null);
+    setSavedNotice(null);
   }, [session.id]);
 
   useEffect(() => {
@@ -547,45 +588,88 @@ function HrIdentity({ session }: { session: HrSession }) {
     setSnR(info.serialRight);
   }, [session.id, info.serial, info.serialLeft, info.serialRight]);
 
-  const valid = (v: string) => v.trim().length > 0 && v.trim().length <= SERIAL_MAX_LEN && PRINTABLE.test(v);
+  const snErr = serialValidationError(sn, HR_SERIAL_MAX_LEN);
+  const snLErr = serialValidationError(snL, HR_SERIAL_MAX_LEN);
+  const snRErr = serialValidationError(snR, HR_SERIAL_MAX_LEN);
+  const valid = (v: string) =>
+    v.trim().length > 0 && serialValidationError(v, HR_SERIAL_MAX_LEN) === null;
+
+  const finishSerialWrite = (
+    label: string,
+    requested: string,
+    readback: string,
+  ) => {
+    if (readback === requested) {
+      setSavedNotice({
+        tone: "ok",
+        text: `${label} verified on read-back: ${readback}. Re-pair on iOS to refresh the displayed serial.`,
+      });
+    } else {
+      setSavedNotice({
+        tone: "warn",
+        text: `${label} read back as ${readback} instead of ${requested}. Check that both buds are out of the case and try again.`,
+      });
+    }
+  };
 
   const writeCaseSn = async () => {
-    const res = await act("hrSn", (s) => asHr(s).hr.setSerial(sn.trim()), { errorTitle: "Case serial write failed" });
+    const requested = sn.trim();
+    const res = await act("hrSn", (s) => asHr(s).hr.setSerial(requested), {
+      errorTitle: "Case serial write failed",
+    });
     if (res) {
       patchHrInfo({ serial: res });
-      setSavedTag(`Case serial updated: ${res}`);
+      finishSerialWrite("Case serial", requested, res);
     }
   };
   const writeLeftSn = async () => {
-    const res = await act("hrSnL", (s) => asHr(s).hr.setSerialLeft(snL.trim()), { errorTitle: "Left serial write failed" });
+    const requested = snL.trim();
+    const res = await act("hrSnL", (s) => asHr(s).hr.setSerialLeft(requested), {
+      errorTitle: "Left serial write failed",
+    });
     if (res) {
       patchHrInfo({ serialLeft: res });
-      setSavedTag(`Left bud serial updated: ${res}`);
+      finishSerialWrite("Left bud serial", requested, res);
     }
   };
   const writeRightSn = async () => {
-    const res = await act("hrSnR", (s) => asHr(s).hr.setSerialRight(snR.trim()), { errorTitle: "Right serial write failed" });
+    const requested = snR.trim();
+    const res = await act("hrSnR", (s) => asHr(s).hr.setSerialRight(requested), {
+      errorTitle: "Right serial write failed",
+    });
     if (res) {
       patchHrInfo({ serialRight: res });
-      setSavedTag(`Right bud serial updated: ${res}`);
+      finishSerialWrite("Right bud serial", requested, res);
     }
   };
 
   const saveName = async (name: string) => {
-    const ok = await act(
+    const confirmed = await act(
       "hrName",
-      async (s) => {
-        await asHr(s).hr.setBluetoothName(name);
-        return true;
-      },
-      { errorTitle: "Rename failed" }
+      (s) => asHr(s).hr.setBluetoothName(name),
+      { errorTitle: "Rename failed" },
     );
-    if (ok) {
-      patchHrInfo({ bluetoothName: name });
-      return true;
+    if (!confirmed) return false;
+    patchHrInfo({ bluetoothName: confirmed });
+    if (confirmed !== name) {
+      toast({
+        tone: "warning",
+        title: "Earbuds read back a different name",
+        body: `Stored name is “${confirmed}”.`,
+      });
+      return false;
     }
-    return false;
+    return true;
   };
+
+  const devInfoRows: Array<{ label: string; value: string | null; tag: string }> = [
+    { label: "Product model", value: info.productModel, tag: "PRO=" },
+    { label: "Manufacturer", value: info.manufacturer, tag: "MANU=" },
+    { label: "Earbud hardware", value: info.hardwareVersion, tag: "HD=" },
+    { label: "Case hardware", value: info.caseHardwareVersion, tag: "CHGHD=" },
+    { label: "Case firmware", value: info.caseSoftwareVersion, tag: "CHGSF=" },
+    { label: "OTA version", value: info.otaVersion, tag: "VER=" },
+  ].filter((r) => Boolean(r.value));
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -595,101 +679,155 @@ function HrIdentity({ session }: { session: HrSession }) {
             <div className="eyebrow mb-2">Current case serial</div>
             <div className="font-mono text-[24px] leading-none tracking-[0.04em] break-all">{info.serial || "—"}</div>
           </div>
-          {info.serial && <CopyButton label="Serial" value={info.serial} />}
+          {info.serial && <CopyButton label="Case serial" value={info.serial} />}
         </div>
 
         <div className="grid gap-4">
           <div>
             <label htmlFor="hr-sn" className="mb-1.5 flex items-center justify-between text-[13px]">
               <span className="font-medium text-ink-2">Case serial (AT+SN=)</span>
-              <span className="font-mono text-[12px] text-ink-3">{sn.trim().length}/{SERIAL_MAX_LEN}</span>
+              <span
+                className={cx(
+                  "font-mono text-[12px] tabular-nums",
+                  sn.trim().length > HR_SERIAL_MAX_LEN ? "text-bad" : "text-ink-3",
+                )}
+              >
+                {sn.trim().length}/{HR_SERIAL_MAX_LEN}
+              </span>
             </label>
             <div className="flex gap-2">
               <input
                 id="hr-sn"
                 className="input font-mono tracking-[0.04em]"
                 value={sn}
-                maxLength={SERIAL_MAX_LEN}
+                maxLength={HR_SERIAL_MAX_LEN + 4}
                 spellCheck={false}
                 autoComplete="off"
                 aria-invalid={sn.length > 0 && !valid(sn)}
                 onChange={(e) => {
                   setSn(e.target.value.toUpperCase());
-                  setSavedTag(null);
+                  setSavedNotice(null);
                 }}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && valid(sn) && sn.trim() !== info.serial) void writeCaseSn();
+                  if (e.key === "Enter" && valid(sn) && sn.trim() !== info.serial && !pending.hrSn) void writeCaseSn();
                 }}
               />
               <Button variant="primary" loading={pending.hrSn} disabled={!valid(sn) || sn.trim() === info.serial} onClick={() => void writeCaseSn()}>
                 Write
               </Button>
             </div>
+            {snErr && <p className="mt-1.5 text-[12px] text-bad">{snErr}</p>}
           </div>
 
           <div>
             <label htmlFor="hr-snl" className="mb-1.5 flex items-center justify-between text-[13px]">
-              <span className="font-medium text-ink-2">Left bud serial (AT+SNL=)</span>
-              <span className="font-mono text-[12px] text-ink-3">{snL.trim().length}/{SERIAL_MAX_LEN}</span>
+              <span className="flex items-center gap-1.5 font-medium text-ink-2">
+                Left bud serial (AT+SNL=)
+                {info.serialLeft && <CopyButton label="Left serial" value={info.serialLeft} />}
+              </span>
+              <span
+                className={cx(
+                  "font-mono text-[12px] tabular-nums",
+                  snL.trim().length > HR_SERIAL_MAX_LEN ? "text-bad" : "text-ink-3",
+                )}
+              >
+                {snL.trim().length}/{HR_SERIAL_MAX_LEN}
+              </span>
             </label>
             <div className="flex gap-2">
               <input
                 id="hr-snl"
                 className="input font-mono tracking-[0.04em]"
                 value={snL}
-                maxLength={SERIAL_MAX_LEN}
+                maxLength={HR_SERIAL_MAX_LEN + 4}
                 spellCheck={false}
                 autoComplete="off"
                 aria-invalid={snL.length > 0 && !valid(snL)}
                 onChange={(e) => {
                   setSnL(e.target.value.toUpperCase());
-                  setSavedTag(null);
+                  setSavedNotice(null);
                 }}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && valid(snL) && snL.trim() !== info.serialLeft) void writeLeftSn();
+                  if (e.key === "Enter" && valid(snL) && snL.trim() !== info.serialLeft && !pending.hrSnL) void writeLeftSn();
                 }}
               />
               <Button variant="secondary" loading={pending.hrSnL} disabled={!valid(snL) || snL.trim() === info.serialLeft} onClick={() => void writeLeftSn()}>
                 Write
               </Button>
             </div>
+            {snLErr && <p className="mt-1.5 text-[12px] text-bad">{snLErr}</p>}
           </div>
 
           <div>
             <label htmlFor="hr-snr" className="mb-1.5 flex items-center justify-between text-[13px]">
-              <span className="font-medium text-ink-2">Right bud serial (AT+SNR=)</span>
-              <span className="font-mono text-[12px] text-ink-3">{snR.trim().length}/{SERIAL_MAX_LEN}</span>
+              <span className="flex items-center gap-1.5 font-medium text-ink-2">
+                Right bud serial (AT+SNR=)
+                {info.serialRight && <CopyButton label="Right serial" value={info.serialRight} />}
+              </span>
+              <span
+                className={cx(
+                  "font-mono text-[12px] tabular-nums",
+                  snR.trim().length > HR_SERIAL_MAX_LEN ? "text-bad" : "text-ink-3",
+                )}
+              >
+                {snR.trim().length}/{HR_SERIAL_MAX_LEN}
+              </span>
             </label>
             <div className="flex gap-2">
               <input
                 id="hr-snr"
                 className="input font-mono tracking-[0.04em]"
                 value={snR}
-                maxLength={SERIAL_MAX_LEN}
+                maxLength={HR_SERIAL_MAX_LEN + 4}
                 spellCheck={false}
                 autoComplete="off"
                 aria-invalid={snR.length > 0 && !valid(snR)}
                 onChange={(e) => {
                   setSnR(e.target.value.toUpperCase());
-                  setSavedTag(null);
+                  setSavedNotice(null);
                 }}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && valid(snR) && snR.trim() !== info.serialRight) void writeRightSn();
+                  if (e.key === "Enter" && valid(snR) && snR.trim() !== info.serialRight && !pending.hrSnR) void writeRightSn();
                 }}
               />
               <Button variant="secondary" loading={pending.hrSnR} disabled={!valid(snR) || snR.trim() === info.serialRight} onClick={() => void writeRightSn()}>
                 Write
               </Button>
             </div>
+            {snRErr && <p className="mt-1.5 text-[12px] text-bad">{snRErr}</p>}
           </div>
         </div>
 
-        {savedTag && (
-          <div className="notice notice-ok mt-4">
-            <CircleCheck size={17} className="mt-0.5 flex-none" />
-            <span>{savedTag}. Re-pair on iOS to refresh the displayed serial.</span>
+        <p className="mt-3 text-[12.5px] text-ink-3">
+          Printable ASCII, up to {HR_SERIAL_MAX_LEN} characters. Each serial is read back after writing to confirm.
+        </p>
+
+        {savedNotice && (
+          <div className={cx("notice mt-4", savedNotice.tone === "ok" ? "notice-ok" : "notice-warn")}>
+            {savedNotice.tone === "ok" ? (
+              <CircleCheck size={17} className="mt-0.5 flex-none" />
+            ) : (
+              <TriangleAlert size={17} className="mt-0.5 flex-none" />
+            )}
+            <span>{savedNotice.text}</span>
           </div>
         )}
+
+        {devInfoRows.length > 0 && (
+          <div className="mt-5 divide-y divide-line border-t border-line">
+            {devInfoRows.map((row) => (
+              <ReadOnlyRow key={row.tag} label={row.label} value={row.value} tag={row.tag} />
+            ))}
+          </div>
+        )}
+
+        <div className="notice notice-warn mt-5">
+          <TriangleAlert size={17} className="mt-0.5 flex-none" />
+          <span>
+            Write down your original case serial before changing it:{" "}
+            <span className="font-mono">{info.serial || "—"}</span>
+          </span>
+        </div>
       </Card>
 
       <div className="grid content-start gap-6">
@@ -699,6 +837,8 @@ function HrIdentity({ session }: { session: HrSession }) {
           onSave={saveName}
           pending={pending.hrName}
           eyebrow="BullSuper AT · AT+CA="
+          verified
+          resetKey={session.id}
         />
       </div>
     </div>

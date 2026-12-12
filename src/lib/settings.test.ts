@@ -1,11 +1,32 @@
-import { describe, expect, it } from "vitest";
-import { RaceClient } from "./race";
+import { describe, expect, it, vi } from "vitest";
+import { RACE_CMD, RaceClient, fromHex, toHex } from "./race";
 import { DemoTransport } from "./transport";
 import {
+  ANC_BUTTON_LABELS,
+  ANC_SCENE_7X_LABELS,
+  ANC_SCENE_LABELS,
+  DIGITAL_CROWN_LABELS,
+  END_CALL_LABELS,
+  IN_EAR_SENSITIVITY_DEFAULT,
+  MAX2_COLOR_LABELS,
+  MAX_COLOR_LABELS,
+  PRESS_SENSITIVITY_DEFAULT,
+  YFY_PROJECT_MAX_1MIC,
+  YFY_PROJECT_MAX_2MIC,
+  YFY_SETTING_ID,
   YfyDevice,
+  buildFindMeFrame,
   buildLegacyConfigFrame,
+  parseYfyCheckDevice,
+  parseYfyGyroCalEvent,
+  parseYfySettings,
   parseYfyStatusEvent,
 } from "./yfy";
+import {
+  CUSTOM_PEQ_COEF_NVKEY_BASE,
+  PeqController,
+  createDefaultBands,
+} from "./peq";
 
 describe("YFY extended settings (FlyCC SettingFragment)", () => {
   it("reads and writes press timing, wind sensitivity, ANC filter, touch-when-worn and gesture direction", async () => {
@@ -47,7 +68,235 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     await race.close();
   });
 
-  it("parses unsolicited 0x0D ANC and game mode notifications and builds legacy 0x0B frames", () => {
+  it("reads, writes, and resets Call Control (26), In-Ear Sensitivity L/R (31/32), Press Sensitivity (17/18), Left/Right Adapt (35), and standard toggles", async () => {
+    const race = new RaceClient(new DemoTransport("865.8"));
+    const dev = new YfyDevice(race);
+    const { settings } = await dev.handshakeAndRead();
+
+    expect(settings.endCallSupported).toBe(true);
+    expect(settings.endCall).toBe(0);
+    expect(settings.inEarSensitivitySupported).toBe(true);
+    expect(settings.inEarSensitivityL).toBe(40);
+    expect(settings.inEarSensitivityR).toBe(40);
+    // Demo is not an AirPods Max unit — no ghost Max controls.
+    expect(settings.isAirPodsMax).toBe(false);
+    expect(settings.digitalCrownSupported).toBe(false);
+    expect(settings.ancButtonSupported).toBe(false);
+    expect(settings.maxColorSupported).toBe(false);
+
+    // Setting 26: End Call (0 = Press Once, 1 = Press Twice)
+    let s = await dev.setEndCall(1);
+    expect(s.endCall).toBe(1);
+    expect(s.raw[YFY_SETTING_ID.END_CALL]).toBe(1);
+    s = await dev.setEndCall(0);
+    expect(s.endCall).toBe(0);
+
+    // Settings 31 & 32: In-Ear Detection Sensitivity L/R + reset to 40%
+    s = await dev.setInEarSensitivity("L", 72);
+    expect(s.inEarSensitivityL).toBe(72);
+    expect(s.raw[YFY_SETTING_ID.IN_EAR_SENSITIVITY_L]).toBe(72);
+    s = await dev.setInEarSensitivity("R", 120); // clamped to 100
+    expect(s.inEarSensitivityR).toBe(100);
+    s = await dev.resetInEarSensitivity("both");
+    expect(s.inEarSensitivityL).toBe(IN_EAR_SENSITIVITY_DEFAULT);
+    expect(s.inEarSensitivityR).toBe(IN_EAR_SENSITIVITY_DEFAULT);
+
+    // Settings 17 & 18: Press Sensitivity L/R + reset to 75%
+    s = await dev.setPressSensitivity("L", 30);
+    s = await dev.setPressSensitivity("R", 90);
+    expect(s.pressSensitivityL).toBe(30);
+    expect(s.pressSensitivityR).toBe(90);
+    s = await dev.resetPressSensitivity("both");
+    expect(s.pressSensitivityL).toBe(PRESS_SENSITIVITY_DEFAULT);
+    expect(s.pressSensitivityR).toBe(PRESS_SENSITIVITY_DEFAULT);
+
+    // Setting 35: Left/Right Ear Adapt (bit 0 = enable, bit 1 = non-Chinese voice prompt)
+    s = await dev.setLeftRightAdapt(true, true);
+    expect(s.leftRightAdapt).toBe(true);
+    expect(s.raw[YFY_SETTING_ID.LEFT_RIGHT_ADAPT]).toBe(0x03);
+    s = await dev.setLeftRightAdapt(false, true);
+    expect(s.leftRightAdapt).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.LEFT_RIGHT_ADAPT]).toBe(0x02);
+    s = await dev.setLeftRightAdapt(true, false);
+    expect(s.leftRightAdapt).toBe(true);
+    expect(s.raw[YFY_SETTING_ID.LEFT_RIGHT_ADAPT]).toBe(0x01);
+
+    // Standard 0/1 vs 1/2 toggle semantics verified against SettingFragment.java
+    s = await dev.setInEarDetection(false);
+    expect(s.inEarDetection).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.IN_EAR_DETECTION]).toBe(0);
+    s = await dev.setHeySiri(true);
+    expect(s.heySiri).toBe(true);
+    expect(s.raw[YFY_SETTING_ID.HEY_SIRI]).toBe(1);
+    s = await dev.setGameMode(true);
+    expect(s.gameMode).toBe(true);
+    expect(s.raw[YFY_SETTING_ID.GAME_MODE]).toBe(1);
+    s = await dev.setWindNoiseReduction(false);
+    expect(s.windNoiseReduction).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.WIND_NOISE]).toBe(0);
+    s = await dev.setCaseChime(false);
+    expect(s.caseChime).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.CASE_CHIME]).toBe(0);
+    s = await dev.setAdaptiveAnc(false);
+    expect(s.adaptiveAnc).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.ADAPTIVE_ANC]).toBe(0);
+    s = await dev.setVividTransparency(false);
+    expect(s.vividTransparency).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.VIVID_TRANSPARENCY]).toBe(0);
+    // Conversation Awareness uses 1 = ON, 2 = OFF (SettingFragment.java:827-835)
+    s = await dev.setConversationAwareness(false);
+    expect(s.conversationAwareness).toBe(false);
+    expect(s.raw[YFY_SETTING_ID.CONVERSATION_AWARENESS]).toBe(2);
+    s = await dev.setConversationAwareness(true);
+    expect(s.conversationAwareness).toBe(true);
+    expect(s.raw[YFY_SETTING_ID.CONVERSATION_AWARENESS]).toBe(1);
+
+    // AirPods Max direct setting writes (24, 25, 27)
+    s = await dev.setDigitalCrown(1);
+    expect(s.digitalCrown).toBe(1);
+    expect(s.raw[YFY_SETTING_ID.DIGITAL_CROWN]).toBe(1);
+    s = await dev.setAncButton(3);
+    expect(s.ancButton).toBe(3);
+    expect(s.raw[YFY_SETTING_ID.ANC_BUTTON]).toBe(3);
+    s = await dev.setMaxColor(4);
+    expect(s.raw[YFY_SETTING_ID.MAX_COLOR]).toBe(4);
+
+    await race.close();
+  });
+
+  it("decodes CHECK_DEVICE (0x09) capability bitmasks and suppresses unsupported 0xFF ghost controls", () => {
+    // S705 (0x91 / -111): flags1 = 0xFD (siri, battery, game, 5tap, wind, bit6=1 hides inEar!, newProto)
+    // flags2 = 0x05 (pressSens=1, pressTiming=0, emp=1, windSens=0)
+    const s705Chk = new Uint8Array([
+      0x09, 0x91, 0xfd, 0x00, 0x00, 33, 0x02, 0x05, 0x00, 80, 82, 70, 0x05,
+    ]);
+    const caps = parseYfyCheckDevice(s705Chk)!;
+    expect(caps).toMatchObject({
+      projectId: 0x91,
+      chipModel: 33,
+      caseVersion: 2,
+      hasExtendedFlags: true,
+      useNewProtocol: true,
+      isAirPodsMax: false,
+      isAb157xAncScene: true,
+      heySiri: true,
+      batterySupported: true,
+      gameMode: true,
+      fiveTap: true,
+      windNoise: true,
+      inEarDetection: false, // bit 6 set hides In-Ear Detection
+      pressSensitivity: true,
+      pressTiming: false,
+      emp: true,
+      windSensitivity: false,
+    });
+
+    // S32 (projectId=50): FlyCC hides Wind Noise even when flags1 bit 5 is set.
+    const s32Caps = parseYfyCheckDevice(
+      new Uint8Array([0x09, 50, 0xa0, 0, 0, 2, 0, 0]),
+    )!;
+    expect(s32Caps.windNoise).toBe(false);
+
+    // Real V7 TB Pro 3 0x0A settings capture with 0xFF unsupported sentinels
+    const v7Raw = fromHex(
+      "0a010000020102020101500001010101014b4b2001000101000000ffffff01ffff0200ffff0000",
+    );
+    const parsed = parseYfySettings(v7Raw, caps)!;
+    expect(parsed.inEarDetectionSupported).toBe(false); // hidden by CHECK_DEVICE bit 6
+    expect(parsed.pressSensitivitySupported).toBe(true);
+    expect(parsed.pressTimingSupported).toBe(false); // hidden by flags2 bit 1 = 0
+    expect(parsed.windSensitivitySupported).toBe(false); // hidden by flags2 bit 3 = 0
+    expect(parsed.empModeSupported).toBe(true); // flags2 bit 2 = 1 and byte 21 = 0
+    expect(parsed.empSwitchSupported).toBe(false); // byte 36 = 0xFF
+    expect(parsed.endCallSupported).toBe(true); // byte 26 = 0x00
+    expect(parsed.endCall).toBe(0);
+    expect(parsed.digitalCrownSupported).toBe(false); // byte 24 = 0x00, NOT AirPods Max
+    expect(parsed.ancButtonSupported).toBe(false); // byte 25 = 0x00, NOT AirPods Max
+    expect(parsed.maxColorSupported).toBe(false); // byte 27 = 0xFF
+    expect(parsed.adaptiveAncSupported).toBe(false); // byte 28 = 0xFF
+    expect(parsed.vividTransparencySupported).toBe(false); // byte 29 = 0xFF
+    expect(parsed.touchWhileWornSupported).toBe(true); // byte 30 = 0x01
+    expect(parsed.inEarSensitivitySupported).toBe(false); // bytes 31/32 = 0xFF
+    expect(parsed.conversationAwarenessSupported).toBe(true); // byte 33 = 0x02
+    expect(parsed.conversationAwareness).toBe(false);
+    expect(parsed.headGesturesSupported).toBe(true); // byte 34 = 0x00
+    expect(parsed.leftRightAdaptSupported).toBe(false); // byte 35 = 0xFF
+    expect(parsed.headTrackingSupported).toBe(true); // byte 20 = 0x01
+
+    // Head tracking byte 20 === 0 hides head tracking (SettingFragment.java:4466)
+    const noHt = v7Raw.slice();
+    noHt[YFY_SETTING_ID.SPATIAL_HEAD_TRACKING] = 0;
+    noHt[YFY_SETTING_ID.CONVERSATION_AWARENESS] = 0xff;
+    noHt[YFY_SETTING_ID.HEAD_GESTURES] = 0xff;
+    noHt[YFY_SETTING_ID.END_CALL] = 0xff;
+    const parsedNoHt = parseYfySettings(noHt)!;
+    expect(parsedNoHt.headTrackingSupported).toBe(false);
+    expect(parsedNoHt.conversationAwarenessSupported).toBe(false);
+    expect(parsedNoHt.headGesturesSupported).toBe(false);
+    expect(parsedNoHt.endCallSupported).toBe(false);
+  });
+
+  it("exposes AirPods Max Crown (24), ANC button (25), Color (27), and single head-detection slider on H20/H25", () => {
+    const h20Caps = parseYfyCheckDevice(
+      new Uint8Array([0x09, YFY_PROJECT_MAX_1MIC, 0x89, 0, 0, 5, 1, 0x40]),
+    )!;
+    expect(h20Caps.isAirPodsMax).toBe(true);
+    expect(h20Caps.maxColorIsGen2).toBe(true);
+
+    const h25Caps = parseYfyCheckDevice(
+      new Uint8Array([0x09, YFY_PROJECT_MAX_2MIC, 0x89, 0, 0, 5, 1, 0x00]),
+    )!;
+    expect(h25Caps.isAirPodsMax).toBe(true);
+    expect(h25Caps.maxColorIsGen2).toBe(false);
+
+    const maxSettings = new Uint8Array(38).fill(0xff);
+    maxSettings[0] = 0x0a;
+    maxSettings[1] = 1;
+    maxSettings[3] = 0;
+    maxSettings[9] = 2;
+    maxSettings[24] = 1; // Front to Back
+    maxSettings[25] = 2; // ANC / Transparency
+    maxSettings[27] = 7; // Blue 2 (Max Gen 2)
+    maxSettings[31] = 55; // single head-detection sensor (32 stays 0xFF)
+
+    const sH20 = parseYfySettings(maxSettings, h20Caps)!;
+    expect(sH20.isAirPodsMax).toBe(true);
+    expect(sH20.digitalCrownSupported).toBe(true);
+    expect(sH20.digitalCrown).toBe(1);
+    expect(sH20.ancButtonSupported).toBe(true);
+    expect(sH20.ancButton).toBe(2);
+    expect(sH20.maxColorSupported).toBe(true);
+    expect(sH20.maxColorIsGen2).toBe(true);
+    expect(sH20.maxColor).toBe(7);
+    expect(sH20.inEarSensitivitySupported).toBe(true);
+    expect(sH20.inEarSensitivityL).toBe(55);
+
+    // H25 hides Headset Style even if byte 27 != 0xFF (SettingFragment.java:4516).
+    const sH25 = parseYfySettings(maxSettings, h25Caps)!;
+    expect(sH25.digitalCrownSupported).toBe(true);
+    expect(sH25.ancButtonSupported).toBe(true);
+    expect(sH25.maxColorSupported).toBe(false);
+    expect(sH25.maxColor).toBe(0); // out-of-range for 5-color Gen 1 clamps to 0
+
+    // Verify FlyCC label tables match arrays.xml / strings.xml
+    expect(END_CALL_LABELS).toEqual(["Press Once", "Press Twice"]);
+    expect(DIGITAL_CROWN_LABELS).toEqual(["Back to Front", "Front to Back"]);
+    expect(ANC_BUTTON_LABELS).toHaveLength(4);
+    expect(MAX_COLOR_LABELS).toHaveLength(5);
+    expect(MAX2_COLOR_LABELS).toHaveLength(10);
+    expect(ANC_SCENE_LABELS[2]).toBe("Indoor");
+    expect(ANC_SCENE_7X_LABELS[2]).toBe("Original");
+  });
+
+  it("builds verified RACE_FIND_ME (0x2C01) frames matching MmiStageFindMe & AB158xDeviceControl", () => {
+    // [05 5A 05 00 01 2C] + [blink, ring, target(0=L, 1=R, 2=both)]
+    expect(toHex(buildFindMeFrame(true, "both", false))).toBe("055a0500012c000102");
+    expect(toHex(buildFindMeFrame(false, "both", false))).toBe("055a0500012c000002");
+    expect(toHex(buildFindMeFrame(true, "left", false))).toBe("055a0500012c000100");
+    expect(toHex(buildFindMeFrame(true, "right", true))).toBe("055a0500012c010101");
+  });
+
+  it("parses unsolicited 0x0D ANC, game mode, EMP, legacy combined, and gyro calibration notifications + builds legacy 0x0B frames", () => {
     expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x08, 2]))).toEqual({
       ancMode: "anc",
     });
@@ -60,7 +309,29 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x07, 1]))).toEqual({
       gameMode: true,
     });
-    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x09, 1]))).toBeNull();
+    // 0x0D subtype 0x09 = EMP multipoint switch update (1=ON, 2=OFF, SettingFragment.java:4888)
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x09, 1]))).toEqual({
+      empEnabled: true,
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x09, 2]))).toEqual({
+      empEnabled: false,
+    });
+    // Legacy combined battery + status push (payload[6]=ANC, payload[7]=gameMode)
+    expect(
+      parseYfyStatusEvent(new Uint8Array([0x0d, 0x00, 80, 82, 70, 5, 3, 1])),
+    ).toEqual({ ancMode: "transparency", gameMode: true });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x0f, 1]))).toBeNull();
+
+    // Gyro calibration result event (0x0D subtype 0x02: hi nibble L, lo nibble R)
+    expect(parseYfyGyroCalEvent(new Uint8Array([0x0d, 0x02, 0x12]))).toEqual({
+      left: "pass",
+      right: "fail",
+    });
+    expect(parseYfyGyroCalEvent(new Uint8Array([0x0d, 0x02, 0x03]))).toEqual({
+      left: "none",
+      right: "disconnected",
+    });
+    expect(parseYfyGyroCalEvent(new Uint8Array([0x0d, 0x08, 0x02]))).toBeNull();
 
     const base = new Uint8Array(38);
     base[0] = 0x0a;
@@ -69,5 +340,24 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     // 6-byte RACE header + payload starting with 0x0B and byte 9 updated to 2
     expect(frame[6]).toBe(0x0b);
     expect(frame[6 + 9]).toBe(2);
+  });
+
+  it("saves PEQ custom slots 1..4 to exact FlyCC NVKEYs 0xF27C..0xF27F on agent & peer", async () => {
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    const peq = new PeqController(race);
+    const writeSpy = vi.spyOn(race, "writeNvkey");
+    const relaySpy = vi.spyOn(race, "relayFrame");
+
+    const bands = createDefaultBands();
+    expect(await peq.saveCustomSlot(1, bands)).toBe(true);
+    expect(await peq.saveCustomSlot(4, bands)).toBe(true);
+
+    expect(writeSpy.mock.calls[0][0]).toBe(CUSTOM_PEQ_COEF_NVKEY_BASE); // 0xF27C
+    expect(writeSpy.mock.calls[1][0]).toBe(CUSTOM_PEQ_COEF_NVKEY_BASE + 3); // 0xF27F
+    expect(
+      relaySpy.mock.calls.filter((c) => c[2] === RACE_CMD.NVKEY_WRITE),
+    ).toHaveLength(2);
+    await race.close();
   });
 });

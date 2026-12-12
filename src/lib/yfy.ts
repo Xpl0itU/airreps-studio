@@ -29,10 +29,18 @@ export const YFY_SETTING_ID = {
   IN_EAR_DETECTION: 1,
   HEY_SIRI: 2,
   POPUP_OFF: 3,
+  DOUBLE_TAP_L: 4,
+  DOUBLE_TAP_R: 5,
+  PRESS_SENSOR_L: 6,
+  PRESS_SENSOR_R: 7,
   ANC_FILTER: 8,
   ANC_MODE: 9,
   EQ_PRESET: 10,
   GAME_MODE: 11,
+  TRIPLE_TAP_L: 12,
+  TRIPLE_TAP_R: 13,
+  FIVE_TAP_L: 14,
+  FIVE_TAP_R: 15,
   WIND_NOISE: 16,
   PRESS_SENSITIVITY_L: 17,
   PRESS_SENSITIVITY_R: 18,
@@ -41,27 +49,106 @@ export const YFY_SETTING_ID = {
   EMP_MODE: 21,
   WIND_NOISE_SENSITIVITY: 22,
   CASE_CHIME: 23,
+  DIGITAL_CROWN: 24,
+  ANC_BUTTON: 25,
+  END_CALL: 26,
+  MAX_COLOR: 27,
   ADAPTIVE_ANC: 28,
   VIVID_TRANSPARENCY: 29,
   TOUCH_WHILE_WORN: 30,
+  IN_EAR_SENSITIVITY_L: 31,
+  IN_EAR_SENSITIVITY_R: 32,
   CONVERSATION_AWARENESS: 33,
   HEAD_GESTURES: 34,
   LEFT_RIGHT_ADAPT: 35,
   EMP_MULTIPOINT: 36,
+  /** FlyCC YfyGlobalConfig.SETTING_CUSTOM_EQ_COUNT (37). */
   EXTENDED_FLAGS: 37,
   /** Actions, not stored settings (FlyCC gyroCalibrationBt / gyroCalibrationSynchronize). */
   GYRO_CALIBRATE: 100,
   GYRO_SYNC: 101,
 } as const;
 
+/** FlyCC default reset targets (SettingFragment.java: press=75%, in-ear=40%). */
+export const PRESS_SENSITIVITY_DEFAULT = 75;
+export const IN_EAR_SENSITIVITY_DEFAULT = 40;
+
+/** FlyCC project IDs that represent AirPods Max (over-ear) units. */
+export const YFY_PROJECT_MAX_1MIC = 0x80; // H20 (-128)
+export const YFY_PROJECT_MAX_2MIC = 0x81; // H25 (-127)
+
 /** FlyCC press_speed_select / press_longpress_select / wind_noise_sensitivity_select. */
 export const PRESS_SPEED_LABELS = ["Faster", "Medium", "Slower"] as const;
 export const HOLD_DURATION_LABELS = ["Shorter", "Medium", "Longer"] as const;
 export const WIND_SENSITIVITY_LABELS = ["Low", "Medium", "High"] as const;
+/** FlyCC end_call_select ("Click" / "Double click") + strings endCallType1/2 ("Press Once" / "Press Twice"). */
+export const END_CALL_LABELS = ["Press Once", "Press Twice"] as const;
+/** FlyCC digital_crown_select (setting 24, AirPods Max). */
+export const DIGITAL_CROWN_LABELS = ["Back to Front", "Front to Back"] as const;
+/** FlyCC anc_button_select (setting 25, AirPods Max). */
+export const ANC_BUTTON_LABELS = [
+  "ANC / Off",
+  "Transparency / Off",
+  "ANC / Transparency",
+  "ANC / Off / Transparency",
+] as const;
+/** FlyCC max_color_select (setting 27, AirPods Max Gen 1). */
+export const MAX_COLOR_LABELS = [
+  "Black",
+  "White",
+  "Green",
+  "Blue",
+  "Pink",
+] as const;
+/** FlyCC max2_color_select (setting 27, AirPods Max Gen 2 when CHECK_DEVICE flags2 bit 6 is set). */
+export const MAX2_COLOR_LABELS = [
+  "Black",
+  "White",
+  "Green",
+  "Blue",
+  "Pink",
+  "Midnight",
+  "Starlight",
+  "Blue 2",
+  "Orange",
+  "Purple",
+] as const;
+/** FlyCC PressSensor_Control_Pro2 (settings 6 & 7 on S705/S605/S62). */
+export const PRESS_SENSOR_PRO2_LABELS = [
+  "Voice Control",
+  "ANC / Transparency",
+  "ANC / Off / Transparency",
+  "Off / Transparency / Adaptive",
+  "Off / Adaptive / ANC",
+  "Transparency / Adaptive / ANC",
+  "Off / Transparency",
+  "Off / Adaptive",
+  "Off / ANC",
+  "Transparency / Adaptive",
+  "Adaptive / ANC",
+  "Off / Transparency / Adaptive / ANC",
+] as const;
+/**
+ * Legacy export kept for backwards compatibility.
+ * Note: FlyCC SettingFragment.java uses ANC_Select / ANC_7X_Select for setting 8
+ * (see ANC_SCENE_LABELS / ANC_SCENE_7X_LABELS), not Airoha UT's ANC_Filter_Control.
+ */
 export const ANC_FILTER_LABELS: Record<number, string> = {
   1: "Hybrid",
   2: "Feedforward",
   3: "Feedback",
+};
+/** FlyCC R.array.ANC_Select (setting 8 on AB1562x projects). */
+export const ANC_SCENE_LABELS: Record<number, string> = {
+  1: "Traffic",
+  2: "Indoor",
+  3: "Meditation",
+};
+/** FlyCC R.array.ANC_7X_Select (setting 8 on AB157x projects S705 / S605). */
+export const ANC_SCENE_7X_LABELS: Record<number, string> = {
+  1: "Traffic",
+  2: "Original",
+  3: "Meditation",
 };
 
 export const YFY_NVKEY = {
@@ -82,12 +169,56 @@ export const SERIAL_MAX_LEN = 30;
 export type AncMode = "off" | "anc" | "transparency" | "adaptive";
 export type HeadTrackingMode = "off" | "head-tracked" | "fixed";
 export type EmpSwitchMode = "smart" | "normal";
+export type EndCallMode = 0 | 1;
+export type DigitalCrownDirection = 0 | 1;
+export type AncButtonMode = 0 | 1 | 2 | 3;
+export type FindMeTarget = "left" | "right" | "both";
+export type GyroCalStatus = "none" | "pass" | "fail" | "disconnected";
+
+/**
+ * Capability flags parsed from YFY `0x2100/0x09` (`CHECK_DEVICE`) response.
+ * Byte offsets verified against FlyCC `SettingFragment.YfyCheckDeviceListener`
+ * (where `bArr[6 + i] === payload[i]`):
+ *   payload[1] (`bArr[7]`): project ID
+ *   payload[2] (`bArr[8]`): flags1 bitmask
+ *   payload[5] (`bArr[11]`): chipset model code
+ *   payload[6] (`bArr[12]`): case firmware major version
+ *   payload[7] (`bArr[13]`): flags2 bitmask
+ */
+export interface YfyCapabilities {
+  projectId: number;
+  chipModel: number;
+  caseVersion: number;
+  flags1: number;
+  flags2: number;
+  /** True when CHECK_DEVICE populated projectId or flags2 (vs minimal stubbed frames). */
+  hasExtendedFlags: boolean;
+  useNewProtocol: boolean;
+  isAirPodsMax: boolean;
+  /** True on S705 (-111 / 0x91) and S605 (-110 / 0x92), which use ANC_7X_Select. */
+  isAb157xAncScene: boolean;
+  heySiri: boolean;
+  batterySupported: boolean;
+  gameMode: boolean;
+  fiveTap: boolean;
+  windNoise: boolean;
+  /** Inverted bit 6 of flags1: bit set hides In-Ear Detection in FlyCC. */
+  inEarDetection: boolean;
+  pressSensitivity: boolean;
+  pressTiming: boolean;
+  emp: boolean;
+  windSensitivity: boolean;
+  flyccPopup: boolean;
+  maxColorIsGen2: boolean;
+}
 
 export interface YfySettings {
   raw: Uint8Array;
   popupEnabled: boolean; // true = popup ON (flag 0), false = suppressed (flag 1)
   inEarDetection: boolean;
+  inEarDetectionSupported: boolean;
   heySiri: boolean;
+  heySiriSupported: boolean;
   doubleTapL: number;
   doubleTapR: number;
   pressL: number;
@@ -96,29 +227,57 @@ export interface YfySettings {
   tripleTapR: number;
   fiveTapL: number;
   fiveTapR: number;
+  fiveTapSupported: boolean;
   ancMode: AncMode;
   ancFilter: number;
   eqPresetIndex: number;
   eqPresetCount: number;
   gameMode: boolean;
+  gameModeSupported: boolean;
   windNoiseReduction: boolean;
+  windNoiseSupported: boolean;
   pressSensitivityL: number;
   pressSensitivityR: number;
+  pressSensitivitySupported: boolean;
   headTracking: HeadTrackingMode;
+  headTrackingSupported: boolean;
   empEnabled: boolean | null;
   empSwitchSupported: boolean;
   empModeSupported: boolean;
   empMode: EmpSwitchMode;
   caseChime: boolean;
+  caseChimeSupported: boolean;
+  /** Setting 24 (AirPods Max): 0 = Back to Front, 1 = Front to Back. */
+  digitalCrown: DigitalCrownDirection;
+  digitalCrownSupported: boolean;
+  /** Setting 25 (AirPods Max): 0..3 ANC button cycle mode. */
+  ancButton: AncButtonMode;
+  ancButtonSupported: boolean;
+  /** Setting 26 (Call Control): 0 = Press Once (Click), 1 = Press Twice (Double click). */
+  endCall: EndCallMode;
+  endCallSupported: boolean;
+  /** Setting 27 (AirPods Max): headset style/color index. */
+  maxColor: number;
+  maxColorSupported: boolean;
+  maxColorIsGen2: boolean;
+  isAirPodsMax: boolean;
   adaptiveAnc: boolean;
   adaptiveAncSupported: boolean;
   vividTransparency: boolean;
   vividTransparencySupported: boolean;
+  /** Settings 31 & 32: In-Ear Detection sensitivity L/R (0–100%, default reset 40%). */
+  inEarSensitivityL: number;
+  inEarSensitivityR: number;
+  inEarSensitivitySupported: boolean;
   conversationAwareness: boolean;
+  conversationAwarenessSupported: boolean;
   headGestures: boolean;
+  headGesturesSupported: boolean;
   headGesturesRaw: number;
   leftRightAdapt: boolean;
   leftRightAdaptSupported: boolean;
+  /** Setting 37: FlyCC SETTING_CUSTOM_EQ_COUNT. */
+  customEqCount: number;
   extendedFlagsRaw: number;
   /** Setting 19: low nibble press speed (0–2), high nibble press-and-hold duration (0–2). */
   pressSpeed: number;
@@ -190,11 +349,45 @@ export function encodeAncMode(mode: AncMode): number {
         : 1;
 }
 
+export function parseYfyCheckDevice(payload: Uint8Array): YfyCapabilities | null {
+  if (payload.length < 3 || payload[0] !== YFY_SUB.CHECK_DEVICE) return null;
+  const projectId = payload[1];
+  const flags1 = payload[2];
+  const chipModel = payload.length > 5 ? payload[5] : 0;
+  const caseVersion = payload.length > 6 ? (payload[6] === 0 ? 1 : payload[6]) : 1;
+  const flags2 = payload.length > 7 ? payload[7] : 0;
+  // Every real FlyCC project ID is non-zero; projectId===0 && flags2===0 indicates a minimal stub.
+  const hasExtendedFlags = payload.length > 7 && (projectId !== 0 || flags2 !== 0);
+  return {
+    projectId,
+    chipModel,
+    caseVersion,
+    flags1,
+    flags2,
+    hasExtendedFlags,
+    useNewProtocol: (flags1 & 0x80) === 0x80,
+    isAirPodsMax: projectId === YFY_PROJECT_MAX_1MIC || projectId === YFY_PROJECT_MAX_2MIC,
+    isAb157xAncScene: projectId === 0x91 || projectId === 0x92,
+    heySiri: (flags1 & 0x01) === 0x01,
+    batterySupported: (flags1 & 0x04) === 0x04,
+    gameMode: (flags1 & 0x08) === 0x08,
+    fiveTap: (flags1 & 0x10) === 0x10,
+    windNoise: (flags1 & 0x20) === 0x20 && projectId !== 50,
+    inEarDetection: (flags1 & 0x40) === 0,
+    pressSensitivity: (flags2 & 0x01) === 0x01,
+    pressTiming: (flags2 & 0x02) === 0x02,
+    emp: (flags2 & 0x04) === 0x04,
+    windSensitivity: (flags2 & 0x08) === 0x08,
+    flyccPopup: (flags2 & 0x10) === 0x10,
+    maxColorIsGen2: (flags2 & 0x40) === 0x40,
+  };
+}
+
 export function parseYfyStatusEvent(
   payload: Uint8Array,
-): Partial<Pick<YfySettings, "ancMode" | "gameMode">> | null {
+): Partial<Pick<YfySettings, "ancMode" | "gameMode" | "empEnabled">> | null {
   if (payload.length < 3 || payload[0] !== YFY_SUB.STATUS) return null;
-  // Verified from FlyCC SettingFragment.ab157x_handle_0x0D:
+  // Verified from FlyCC SettingFragment.UpdateOtherPacketListener:
   // bArr[6]=0x0D (payload[0]), bArr[7]=type (payload[1]), bArr[8]=value (payload[2]).
   if (payload[1] === 0x08 && payload[2] >= 1 && payload[2] <= 4) {
     return { ancMode: decodeAncMode(payload[2]) };
@@ -202,7 +395,57 @@ export function parseYfyStatusEvent(
   if (payload[1] === 0x07 && (payload[2] === 0 || payload[2] === 1)) {
     return { gameMode: payload[2] === 1 };
   }
+  if (payload[1] === 0x09 && (payload[2] === 1 || payload[2] === 2)) {
+    return { empEnabled: payload[2] === 1 };
+  }
+  // Legacy combined battery/status 0x0D push (SettingFragment.java:4895-4919):
+  // bArr[12] (payload[6]) = ANC mode 1..4, bArr[13] (payload[7]) = game mode 0..1.
+  if ((payload[1] === 0x00 || payload[1] === 0x05) && payload.length > 6) {
+    const patch: Partial<Pick<YfySettings, "ancMode" | "gameMode">> = {};
+    if (payload[6] >= 1 && payload[6] <= 4) {
+      patch.ancMode = decodeAncMode(payload[6]);
+    }
+    if (payload.length > 7 && (payload[7] === 0 || payload[7] === 1)) {
+      patch.gameMode = payload[7] === 1;
+    }
+    return Object.keys(patch).length > 0 ? patch : null;
+  }
   return null;
+}
+
+function decodeGyroCalNibble(n: number): GyroCalStatus {
+  if (n === 1) return "pass";
+  if (n === 2) return "fail";
+  if (n === 3) return "disconnected";
+  return "none";
+}
+
+/** Parse unsolicited 0x2100/0x0D subtype 0x02 gyro calibration status (SettingFragment.java:4850-4868). */
+export function parseYfyGyroCalEvent(
+  payload: Uint8Array,
+): { left: GyroCalStatus; right: GyroCalStatus } | null {
+  if (payload.length < 3 || payload[0] !== YFY_SUB.STATUS || payload[1] !== 0x02) {
+    return null;
+  }
+  return {
+    left: decodeGyroCalNibble((payload[2] >> 4) & 0x0f),
+    right: decodeGyroCalNibble(payload[2] & 0x0f),
+  };
+}
+
+/** Build a verified `RACE_FIND_ME` (0x2C01) frame matching `MmiStageFindMe.java` & `AB158xDeviceControl.java`. */
+export function buildFindMeFrame(
+  enable: boolean,
+  target: FindMeTarget = "both",
+  blink = false,
+): Uint8Array {
+  const targetByte = target === "left" ? 0 : target === "right" ? 1 : 2;
+  const payload = new Uint8Array([
+    blink ? 1 : 0,
+    enable ? 1 : 0,
+    targetByte,
+  ]);
+  return buildRaceFrame(0x2c01, payload);
 }
 
 export function buildLegacyConfigFrame(
@@ -244,16 +487,22 @@ function supports(buf: Uint8Array, idx: number): boolean {
   return buf.length > idx && buf[idx] !== 0xff;
 }
 
-function pressTiming(buf: Uint8Array) {
+function pressTiming(buf: Uint8Array, capabilities?: YfyCapabilities | null) {
   const v = byteAt(buf, YFY_SETTING_ID.PRESS_TIMING, 0x11);
+  const rawSupported = supports(buf, YFY_SETTING_ID.PRESS_TIMING);
   return {
     pressSpeed: Math.min(2, v & 0x0f),
     holdDuration: Math.min(2, v >> 4),
-    pressTimingSupported: supports(buf, YFY_SETTING_ID.PRESS_TIMING),
+    pressTimingSupported: capabilities?.hasExtendedFlags
+      ? capabilities.pressTiming && rawSupported
+      : rawSupported,
   };
 }
 
-export function parseYfySettings(payload: Uint8Array): YfySettings | null {
+export function parseYfySettings(
+  payload: Uint8Array,
+  capabilities?: YfyCapabilities | null,
+): YfySettings | null {
   if (payload.length < 10 || payload[0] !== YFY_SUB.GET_SETTINGS) {
     return null;
   }
@@ -265,6 +514,11 @@ export function parseYfySettings(payload: Uint8Array): YfySettings | null {
   const ancCode = byteAt(payload, YFY_SETTING_ID.ANC_MODE, 1);
   const ancMode: AncMode = decodeAncMode(ancCode);
 
+  // FlyCC SettingFragment.java:4466 hides head tracking when payload[20] === 0 or absent/0xFF.
+  const htRaw = payload.length > YFY_SETTING_ID.SPATIAL_HEAD_TRACKING
+    ? payload[YFY_SETTING_ID.SPATIAL_HEAD_TRACKING]
+    : 0;
+  const headTrackingSupported = htRaw !== 0 && htRaw !== 0xff;
   const htCode = byteAt(payload, YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, 1);
   const headTracking: HeadTrackingMode =
     htCode === 2 ? "head-tracked" : htCode === 3 ? "fixed" : "off";
@@ -277,13 +531,43 @@ export function parseYfySettings(payload: Uint8Array): YfySettings | null {
   const empStart = payload[YFY_SETTING_ID.EMP_MULTIPOINT];
   const empSwitchSupported = empStart === 1 || empStart === 2;
   const empModeByte = payload[YFY_SETTING_ID.EMP_MODE];
+  const empModeRawSupported = empModeByte === 0 || empModeByte === 1;
+  const empModeSupported = capabilities?.hasExtendedFlags
+    ? capabilities.emp && empModeRawSupported
+    : empModeRawSupported;
   const convByte = byteAt(payload, YFY_SETTING_ID.CONVERSATION_AWARENESS, 2);
+
+  const isAirPodsMax = Boolean(capabilities?.isAirPodsMax);
+  const inEarSensRawL = supports(payload, YFY_SETTING_ID.IN_EAR_SENSITIVITY_L);
+  const inEarSensRawR = supports(payload, YFY_SETTING_ID.IN_EAR_SENSITIVITY_R);
+  const inEarSensitivitySupported = isAirPodsMax
+    ? inEarSensRawL
+    : inEarSensRawL && inEarSensRawR;
+
+  const pressSensRaw =
+    supports(payload, YFY_SETTING_ID.PRESS_SENSITIVITY_L) &&
+    supports(payload, YFY_SETTING_ID.PRESS_SENSITIVITY_R);
+  const windSensRaw = supports(payload, YFY_SETTING_ID.WIND_NOISE_SENSITIVITY);
+
+  const maxColorIsGen2 = Boolean(capabilities?.maxColorIsGen2);
+  const maxColorLimit = maxColorIsGen2
+    ? MAX2_COLOR_LABELS.length - 1
+    : MAX_COLOR_LABELS.length - 1;
+  const maxColorRaw = byteAt(payload, YFY_SETTING_ID.MAX_COLOR, 0);
+
+  const customEqCount = byteAt(payload, YFY_SETTING_ID.EXTENDED_FLAGS, 0);
 
   return {
     raw: payload.slice(),
     popupEnabled: popupFlag === 0,
     inEarDetection: byteAt(payload, YFY_SETTING_ID.IN_EAR_DETECTION) === 1,
+    inEarDetectionSupported: capabilities
+      ? capabilities.inEarDetection && supports(payload, YFY_SETTING_ID.IN_EAR_DETECTION)
+      : supports(payload, YFY_SETTING_ID.IN_EAR_DETECTION),
     heySiri: byteAt(payload, YFY_SETTING_ID.HEY_SIRI) === 1,
+    heySiriSupported: capabilities
+      ? capabilities.heySiri && supports(payload, YFY_SETTING_ID.HEY_SIRI)
+      : supports(payload, YFY_SETTING_ID.HEY_SIRI),
     doubleTapL: byteAt(payload, 4, 2),
     doubleTapR: byteAt(payload, 5, 1),
     pressL: byteAt(payload, 6, 2),
@@ -292,6 +576,9 @@ export function parseYfySettings(payload: Uint8Array): YfySettings | null {
     tripleTapR: byteAt(payload, 13, 1),
     fiveTapL: byteAt(payload, 14, 1),
     fiveTapR: byteAt(payload, 15, 1),
+    fiveTapSupported: capabilities
+      ? capabilities.fiveTap && supports(payload, 14) && supports(payload, 15)
+      : supports(payload, 14) && supports(payload, 15),
     ancMode,
     ancFilter: Math.max(
       1,
@@ -300,35 +587,75 @@ export function parseYfySettings(payload: Uint8Array): YfySettings | null {
     eqPresetIndex,
     eqPresetCount,
     gameMode: byteAt(payload, YFY_SETTING_ID.GAME_MODE) === 1,
+    gameModeSupported: capabilities
+      ? capabilities.gameMode && supports(payload, YFY_SETTING_ID.GAME_MODE)
+      : supports(payload, YFY_SETTING_ID.GAME_MODE),
     windNoiseReduction: byteAt(payload, YFY_SETTING_ID.WIND_NOISE) === 1,
-    pressSensitivityL: byteAt(payload, YFY_SETTING_ID.PRESS_SENSITIVITY_L, 75),
-    pressSensitivityR: byteAt(payload, YFY_SETTING_ID.PRESS_SENSITIVITY_R, 75),
+    windNoiseSupported: capabilities
+      ? capabilities.windNoise && supports(payload, YFY_SETTING_ID.WIND_NOISE)
+      : supports(payload, YFY_SETTING_ID.WIND_NOISE),
+    pressSensitivityL: byteAt(
+      payload,
+      YFY_SETTING_ID.PRESS_SENSITIVITY_L,
+      PRESS_SENSITIVITY_DEFAULT,
+    ),
+    pressSensitivityR: byteAt(
+      payload,
+      YFY_SETTING_ID.PRESS_SENSITIVITY_R,
+      PRESS_SENSITIVITY_DEFAULT,
+    ),
+    pressSensitivitySupported: capabilities?.hasExtendedFlags
+      ? capabilities.pressSensitivity && pressSensRaw
+      : pressSensRaw,
     headTracking,
+    headTrackingSupported,
     empEnabled: empSwitchSupported ? empStart === 1 : null,
     empSwitchSupported,
-    empModeSupported: empModeByte === 0 || empModeByte === 1,
+    empModeSupported,
     empMode: empModeByte === 1 ? "normal" : "smart",
     caseChime: byteAt(payload, YFY_SETTING_ID.CASE_CHIME) === 1,
-    adaptiveAnc: byteAt(payload, YFY_SETTING_ID.ADAPTIVE_ANC) === 1,
-    adaptiveAncSupported:
-      payload.length > YFY_SETTING_ID.ADAPTIVE_ANC &&
-      payload[YFY_SETTING_ID.ADAPTIVE_ANC] !== 0xff,
-    vividTransparency: byteAt(payload, YFY_SETTING_ID.VIVID_TRANSPARENCY) === 1,
-    vividTransparencySupported:
-      payload.length > YFY_SETTING_ID.VIVID_TRANSPARENCY &&
-      payload[YFY_SETTING_ID.VIVID_TRANSPARENCY] !== 0xff,
+    caseChimeSupported: supports(payload, YFY_SETTING_ID.CASE_CHIME),
+    digitalCrown: (byteAt(payload, YFY_SETTING_ID.DIGITAL_CROWN, 0) === 1 ? 1 : 0) as DigitalCrownDirection,
+    digitalCrownSupported: isAirPodsMax && supports(payload, YFY_SETTING_ID.DIGITAL_CROWN),
+    ancButton: Math.min(3, byteAt(payload, YFY_SETTING_ID.ANC_BUTTON, 0)) as AncButtonMode,
+    ancButtonSupported: isAirPodsMax && supports(payload, YFY_SETTING_ID.ANC_BUTTON),
+    endCall: (byteAt(payload, YFY_SETTING_ID.END_CALL, 0) === 1 ? 1 : 0) as EndCallMode,
+    endCallSupported: supports(payload, YFY_SETTING_ID.END_CALL),
+    maxColor: maxColorRaw > maxColorLimit ? 0 : maxColorRaw,
+    maxColorSupported:
+      supports(payload, YFY_SETTING_ID.MAX_COLOR) &&
+      capabilities?.projectId !== YFY_PROJECT_MAX_2MIC,
+    maxColorIsGen2,
+    isAirPodsMax,
+    // FlyCC SettingFragment.java:4534/4549 checks != 0 (not strictly === 1).
+    adaptiveAnc: byteAt(payload, YFY_SETTING_ID.ADAPTIVE_ANC) !== 0,
+    adaptiveAncSupported: supports(payload, YFY_SETTING_ID.ADAPTIVE_ANC),
+    vividTransparency: byteAt(payload, YFY_SETTING_ID.VIVID_TRANSPARENCY) !== 0,
+    vividTransparencySupported: supports(payload, YFY_SETTING_ID.VIVID_TRANSPARENCY),
+    inEarSensitivityL: Math.min(
+      100,
+      byteAt(payload, YFY_SETTING_ID.IN_EAR_SENSITIVITY_L, IN_EAR_SENSITIVITY_DEFAULT),
+    ),
+    inEarSensitivityR: Math.min(
+      100,
+      byteAt(payload, YFY_SETTING_ID.IN_EAR_SENSITIVITY_R, IN_EAR_SENSITIVITY_DEFAULT),
+    ),
+    inEarSensitivitySupported,
     conversationAwareness: convByte === 1,
+    conversationAwarenessSupported: supports(payload, YFY_SETTING_ID.CONVERSATION_AWARENESS),
     headGestures: (headGesturesRaw & 0x10) === 0x10,
+    headGesturesSupported: supports(payload, YFY_SETTING_ID.HEAD_GESTURES),
     headGesturesRaw,
     leftRightAdapt:
       (byteAt(payload, YFY_SETTING_ID.LEFT_RIGHT_ADAPT) & 1) === 1,
-    leftRightAdaptSupported:
-      payload.length > YFY_SETTING_ID.LEFT_RIGHT_ADAPT &&
-      payload[YFY_SETTING_ID.LEFT_RIGHT_ADAPT] !== 0xff,
-    extendedFlagsRaw: byteAt(payload, YFY_SETTING_ID.EXTENDED_FLAGS, 0),
-    ...pressTiming(payload),
+    leftRightAdaptSupported: supports(payload, YFY_SETTING_ID.LEFT_RIGHT_ADAPT),
+    customEqCount,
+    extendedFlagsRaw: customEqCount,
+    ...pressTiming(payload, capabilities),
     windSensitivity: Math.min(2, byteAt(payload, YFY_SETTING_ID.WIND_NOISE_SENSITIVITY, 1)),
-    windSensitivitySupported: supports(payload, YFY_SETTING_ID.WIND_NOISE_SENSITIVITY),
+    windSensitivitySupported: capabilities?.hasExtendedFlags
+      ? capabilities.windSensitivity && windSensRaw
+      : windSensRaw,
     touchWhileWorn: byteAt(payload, YFY_SETTING_ID.TOUCH_WHILE_WORN) === 1,
     touchWhileWornSupported: supports(payload, YFY_SETTING_ID.TOUCH_WHILE_WORN),
     headGestureAcceptShake: (headGesturesRaw & 0x0f) === 1,
@@ -361,11 +688,16 @@ export class YfyDevice {
   /** FlyCC SettingFragment: USE_NEW_PROTOCAL = (checkDevice[2] & 0x80) === 0x80. */
   private useNewProtocol = true;
   private lastRawSettings: Uint8Array | null = null;
+  private _capabilities: YfyCapabilities | null = null;
 
   constructor(public readonly race: RaceClient) {}
 
   get isVerifiedYfy(): boolean {
     return this.verifiedYfy;
+  }
+
+  get capabilities(): YfyCapabilities | null {
+    return this._capabilities;
   }
 
   /**
@@ -461,7 +793,7 @@ export class YfyDevice {
           f.payload[0] === YFY_SUB.GET_SETTINGS,
         2000,
       );
-      const parsed = parseYfySettings(resp.payload);
+      const parsed = parseYfySettings(resp.payload, this._capabilities);
       if (parsed) this.lastRawSettings = parsed.raw.slice();
       return parsed;
     } catch {
@@ -473,8 +805,10 @@ export class YfyDevice {
     try {
       const chk = await this.race.request(buildCheckDeviceFrame(),
         (f) => f.cmd === RACE_CMD.YFY_VENDOR && f.payload[0] === YFY_SUB.CHECK_DEVICE, 1500);
-      if (chk.payload.length >= 3) {
-        this.useNewProtocol = (chk.payload[2] & 0x80) === 0x80;
+      const caps = parseYfyCheckDevice(chk.payload);
+      if (caps) {
+        this._capabilities = caps;
+        this.useNewProtocol = caps.useNewProtocol;
       }
       return parseYfyBattery(chk.payload);
     } catch {
@@ -499,14 +833,27 @@ export class YfyDevice {
     });
   }
 
-  /** Listen for unsolicited 0x2100/0x0D status notifications (ANC mode, game mode). */
+  /** Listen for unsolicited 0x2100/0x0D status notifications (ANC mode, game mode, EMP). */
   onStatus(
-    callback: (patch: Partial<Pick<YfySettings, "ancMode" | "gameMode">>) => void,
+    callback: (
+      patch: Partial<Pick<YfySettings, "ancMode" | "gameMode" | "empEnabled">>,
+    ) => void,
   ): () => void {
     return this.race.onFrame((frame) => {
       if (frame.cmd !== RACE_CMD.YFY_VENDOR) return;
       const patch = parseYfyStatusEvent(frame.payload);
       if (patch) callback(patch);
+    });
+  }
+
+  /** Listen for unsolicited 0x2100/0x0D subtype 0x02 gyro calibration status events. */
+  onGyroCalibration(
+    callback: (status: { left: GyroCalStatus; right: GyroCalStatus }) => void,
+  ): () => void {
+    return this.race.onFrame((frame) => {
+      if (frame.cmd !== RACE_CMD.YFY_VENDOR) return;
+      const status = parseYfyGyroCalEvent(frame.payload);
+      if (status) callback(status);
     });
   }
 
@@ -694,10 +1041,111 @@ export class YfyDevice {
   }
 
   async setConversationAwareness(enabled: boolean): Promise<YfySettings> {
+    // Verified from FlyCC SettingFragment.java:827-835: 1 = ON, 2 = OFF.
     return this.setSetting(
       YFY_SETTING_ID.CONVERSATION_AWARENESS,
       enabled ? 1 : 2,
     );
+  }
+
+  async setInEarDetection(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.IN_EAR_DETECTION, enabled ? 1 : 0);
+  }
+
+  async setHeySiri(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.HEY_SIRI, enabled ? 1 : 0);
+  }
+
+  async setGameMode(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.GAME_MODE, enabled ? 1 : 0);
+  }
+
+  async setWindNoiseReduction(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.WIND_NOISE, enabled ? 1 : 0);
+  }
+
+  async setCaseChime(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.CASE_CHIME, enabled ? 1 : 0);
+  }
+
+  async setAdaptiveAnc(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.ADAPTIVE_ANC, enabled ? 1 : 0);
+  }
+
+  async setVividTransparency(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.VIVID_TRANSPARENCY, enabled ? 1 : 0);
+  }
+
+  /** Setting 17 (L) / 18 (R): Stem squeeze sensitivity (0–100%, FlyCC default reset 75%). */
+  async setPressSensitivity(side: "L" | "R", percent: number): Promise<YfySettings> {
+    const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    const id =
+      side === "L"
+        ? YFY_SETTING_ID.PRESS_SENSITIVITY_L
+        : YFY_SETTING_ID.PRESS_SENSITIVITY_R;
+    return this.setSetting(id, clamped);
+  }
+
+  async resetPressSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
+    if (side === "both") {
+      await this.setPressSensitivity("L", PRESS_SENSITIVITY_DEFAULT);
+      return this.setPressSensitivity("R", PRESS_SENSITIVITY_DEFAULT);
+    }
+    return this.setPressSensitivity(side, PRESS_SENSITIVITY_DEFAULT);
+  }
+
+  /** Setting 31 (L) / 32 (R): In-Ear Detection sensitivity (0–100%, FlyCC default reset 40%). */
+  async setInEarSensitivity(side: "L" | "R", percent: number): Promise<YfySettings> {
+    const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    const id =
+      side === "L"
+        ? YFY_SETTING_ID.IN_EAR_SENSITIVITY_L
+        : YFY_SETTING_ID.IN_EAR_SENSITIVITY_R;
+    return this.setSetting(id, clamped);
+  }
+
+  async resetInEarSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
+    if (side === "both") {
+      await this.setInEarSensitivity("L", IN_EAR_SENSITIVITY_DEFAULT);
+      return this.setInEarSensitivity("R", IN_EAR_SENSITIVITY_DEFAULT);
+    }
+    return this.setInEarSensitivity(side, IN_EAR_SENSITIVITY_DEFAULT);
+  }
+
+  /** Setting 26 (Call Control): 0 = Press Once (Click), 1 = Press Twice (Double click). */
+  async setEndCall(mode: EndCallMode): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.END_CALL, mode === 1 ? 1 : 0);
+  }
+
+  /** Setting 24 (AirPods Max): 0 = Back to Front, 1 = Front to Back. */
+  async setDigitalCrown(direction: DigitalCrownDirection): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.DIGITAL_CROWN, direction === 1 ? 1 : 0);
+  }
+
+  /** Setting 25 (AirPods Max): 0..3 ANC button cycle mode. */
+  async setAncButton(mode: AncButtonMode): Promise<YfySettings> {
+    const clamped = Math.max(0, Math.min(3, Math.round(mode)));
+    return this.setSetting(YFY_SETTING_ID.ANC_BUTTON, clamped);
+  }
+
+  /** Setting 27 (AirPods Max): Headset color / theme index. */
+  async setMaxColor(index: number): Promise<YfySettings> {
+    const max = this._capabilities?.maxColorIsGen2
+      ? MAX2_COLOR_LABELS.length - 1
+      : MAX_COLOR_LABELS.length - 1;
+    const clamped = Math.max(0, Math.min(max, Math.round(index)));
+    return this.setSetting(YFY_SETTING_ID.MAX_COLOR, clamped);
+  }
+
+  /**
+   * Setting 35 (Left/Right Ear Adapt):
+   * Verified from FlyCC SettingFragment.java:760-775:
+   *   bit 0 (0x01) = enabled (1) / disabled (0)
+   *   bit 1 (0x02) = non-Chinese voice prompt flag (set when !isChinese()).
+   */
+  async setLeftRightAdapt(enabled: boolean, englishPrompt = true): Promise<YfySettings> {
+    const val = (enabled ? 1 : 0) | (englishPrompt ? 2 : 0);
+    return this.setSetting(YFY_SETTING_ID.LEFT_RIGHT_ADAPT, val);
   }
 
   async setEqPreset(index: number): Promise<YfySettings> {
@@ -782,11 +1230,18 @@ export class YfyDevice {
     return true;
   }
 
-  /** Trigger the Find My Earbuds alert chime (`RACE_FIND_ME = 0x2C01`: [blink, ring, target=2 both]). */
-  async triggerFindMe(enable: boolean): Promise<void> {
+  /**
+   * Trigger the Find My Earbuds alert chime (`RACE_FIND_ME = 0x2C01`: [blink, ring, target]).
+   * Target mapping verified from FlyCC `AB158xDeviceControl.doSetFindMyBuds` & `MmiStageFindMe`:
+   *   0 = left, 1 = right, 2 = both.
+   */
+  async triggerFindMe(
+    enable: boolean,
+    target: FindMeTarget = "both",
+    blink = false,
+  ): Promise<void> {
     this.assertVerified();
-    const payload = new Uint8Array([0, enable ? 1 : 0, 2]);
-    await this.race.sendRaw(buildRaceFrame(0x2c01, payload));
+    await this.race.sendRaw(buildFindMeFrame(enable, target, blink));
   }
 
   /** Read both copies before writing. Older models may lack optional name records. */

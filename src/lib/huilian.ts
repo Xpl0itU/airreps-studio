@@ -38,10 +38,105 @@ export interface HuilianDeviceInfo {
   batteryCase: number | null;
   leftConnected: boolean;
   rightConnected: boolean;
+  leftCharging?: boolean;
+  rightCharging?: boolean;
+  caseCharging?: boolean;
   supportsAnc: boolean;
   supportsAdaptive: boolean;
   supportsSpatial: boolean;
   supportsEq: boolean;
+}
+
+export interface HuilianBatterySnapshot {
+  batteryLeft: number | null;
+  batteryRight: number | null;
+  batteryCase: number | null;
+  leftConnected: boolean;
+  rightConnected: boolean;
+  leftCharging: boolean;
+  rightCharging: boolean;
+  caseCharging: boolean;
+}
+
+export interface HuilianExtraInfo {
+  deviceId: string | null;
+  product: string | null;
+  productionDate: string | null;
+  otaSupported: boolean | null;
+  versionMismatch: boolean | null;
+  singleBudOnly: boolean | null;
+  inOtaMode: boolean | null;
+  dualStatusRaw: number | null;
+}
+
+/**
+ * Decode a single StarFun `C0 09` battery byte (`HomeActivity2.setBatteryInfo` & `Config.java`):
+ * - `0xFF` (255) = disconnected (`null`)
+ * - `0x7F` (127) = unknown (`null`)
+ * - `128..254` (`0x80` bit set) = charging, percentage = `raw - 128`
+ * - `0..100` = discharging percentage
+ */
+export function decodeHuilianBatteryByte(raw: number | undefined): {
+  percent: number | null;
+  charging: boolean;
+  connected: boolean;
+} {
+  if (raw === undefined || raw === 0xff || raw === 0x7f) {
+    return { percent: null, charging: false, connected: false };
+  }
+  if (raw >= 0x80 && raw < 0xff) {
+    const pct = raw - 0x80;
+    return {
+      percent: pct <= 100 ? pct : 100,
+      charging: true,
+      connected: true,
+    };
+  }
+  if (raw <= 100) {
+    return { percent: raw, charging: false, connected: true };
+  }
+  return { percent: null, charging: false, connected: false };
+}
+
+/** Decode `C0 09` 3-byte payload `[right, left, case]` into normalized battery & charging state. */
+export function decodeHuilianBatteryPayload(
+  payload: Uint8Array | null,
+): HuilianBatterySnapshot {
+  const right = decodeHuilianBatteryByte(
+    payload && payload.length >= 3 ? payload[0] : 0xff,
+  );
+  const left = decodeHuilianBatteryByte(
+    payload && payload.length >= 3 ? payload[1] : 0xff,
+  );
+  const box = decodeHuilianBatteryByte(
+    payload && payload.length >= 3 ? payload[2] : 0xff,
+  );
+  return {
+    batteryLeft: left.percent,
+    batteryRight: right.percent,
+    batteryCase: box.percent,
+    leftConnected: left.connected,
+    rightConnected: right.connected,
+    leftCharging: left.charging,
+    rightCharging: right.charging,
+    caseCharging: box.charging,
+  };
+}
+
+/** Human-readable product type label for `C0 08` (`BtBusinessManager.java:584-634`). */
+export function huilianProductTypeName(code: string): string {
+  switch (code.toUpperCase()) {
+    case "02":
+      return "AirPods 2 (TWS Gen 2)";
+    case "03":
+      return "AirPods Pro (TWS Pro)";
+    case "04":
+      return "AirPods 3 (TWS Gen 3)";
+    case "0A":
+      return "YP3";
+    default:
+      return code ? `Type 0x${code.toUpperCase()}` : "Unknown";
+  }
 }
 
 export interface HuilianSettings {
@@ -75,6 +170,28 @@ export const HUILIAN_LONG_PRESS_OPTIONS = [
   { code: "03", label: "Spatial Audio / Low Latency" },
 ] as const;
 
+/** Context-aware long-press labels matching StarFun's 4 device-capability arrays (`HomeActivity2.java:3084-3177`). */
+export function getHuilianLongPressOptions(
+  supportsAdaptive: boolean,
+  supportsSpatial: boolean,
+): Array<{ code: "01" | "02" | "03"; label: string }> {
+  return [
+    { code: "01", label: "Voice Assistant" },
+    {
+      code: "02",
+      label: supportsAdaptive
+        ? "Noise Control (Wind / Transparency / Adaptive / ANC)"
+        : "Noise Control (Wind / ANC / Transparency)",
+    },
+    {
+      code: "03",
+      label: supportsSpatial
+        ? "Spatial Audio (Off / Head Tracked / Fixed / Low Latency)"
+        : "Low Latency Mode",
+    },
+  ];
+}
+
 export const HUILIAN_AUDIO_PRESETS = [
   { code: 1, label: "Near Field Surround" },
   { code: 2, label: "Clear Melodies" },
@@ -91,9 +208,226 @@ export const HUILIAN_EQ_PRESET_NAMES: Record<number, string> = {
 };
 export const HUILIAN_EQ_CUSTOM_ID = 170;
 
+/** StarFun `Eq2ItemType` parameter codes used in `C0 92`, `C0 A3`, and `SLEQ` `.eq2` flash data. */
+export const HUILIAN_EQ_PARAM_TYPE = {
+  FREQ: 0,
+  Q: 1,
+  GAIN: 2,
+  FILTER_TYPE: 3,
+  INPUT_VOLUME: 221, // 0xDD pre-gain (-12..+12 dB)
+  ENABLE: 252, // 0xFC (1.0 = enabled, 0.0 = disabled)
+} as const;
+
+/** StarFun `Eq2ItemType` biquad filter type codes (param type `3`). */
+export const HUILIAN_EQ_FILTER_TYPE = {
+  LOW_SHELF: 0,
+  PEAKING: 1,
+  HIGH_SHELF: 2,
+  LOW_PASS: 3,
+  BAND_PASS: 4,
+  HIGH_PASS: 5,
+} as const;
+
 export interface HuilianEqPresets {
   ids: number[]; // includes 170 (Custom) last, like the vendor app
   current: number;
+}
+
+export interface HuilianCustomEqBand {
+  freq: number;
+  gain: number;
+  q: number;
+  enabled: boolean;
+  type?: "lowshelf" | "peaking" | "highshelf" | number;
+}
+
+export interface HuilianCustomEqCapabilities {
+  freqCount: number;
+  paramTypes: number[];
+  supportsPreGain: boolean;
+  supportsFilterType: boolean;
+}
+
+export interface HuilianCustomEqConfig {
+  preGain: number;
+  bands: HuilianCustomEqBand[];
+}
+
+function encodeHuilianFilterType(
+  t: HuilianCustomEqBand["type"],
+): number {
+  if (typeof t === "number" && Number.isFinite(t)) return t;
+  if (t === "lowshelf") return HUILIAN_EQ_FILTER_TYPE.LOW_SHELF;
+  if (t === "highshelf") return HUILIAN_EQ_FILTER_TYPE.HIGH_SHELF;
+  return HUILIAN_EQ_FILTER_TYPE.PEAKING;
+}
+
+function decodeHuilianFilterType(
+  code: number,
+): "lowshelf" | "peaking" | "highshelf" | number {
+  if (code === HUILIAN_EQ_FILTER_TYPE.LOW_SHELF) return "lowshelf";
+  if (code === HUILIAN_EQ_FILTER_TYPE.PEAKING) return "peaking";
+  if (code === HUILIAN_EQ_FILTER_TYPE.HIGH_SHELF) return "highshelf";
+  return code;
+}
+
+const DEFAULT_CUSTOM_EQ_FREQS = [
+  32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000,
+];
+
+/**
+ * Encode a Huilian custom EQ config into StarFun's exact `SLEQ` `.eq2` binary container
+ * (verified byte-for-byte against `libuparser-lib.so` `buildEq2DataBuffer` and `demo.eq2`).
+ */
+export function buildSleqBuffer(
+  config: HuilianCustomEqConfig,
+  paramTypes?: number[],
+): Uint8Array {
+  const allow = (type: number) =>
+    !paramTypes || paramTypes.length === 0 || paramTypes.includes(type);
+  const items: Array<{ type: number; idx: number; val: number }> = [];
+  if (allow(HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME)) {
+    const preGain = Math.max(-12, Math.min(12, config.preGain || 0));
+    items.push({ type: HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME, idx: 0, val: preGain });
+  }
+  config.bands.forEach((b, idx) => {
+    if (allow(HUILIAN_EQ_PARAM_TYPE.FREQ)) {
+      items.push({ type: HUILIAN_EQ_PARAM_TYPE.FREQ, idx, val: b.freq });
+    }
+    if (allow(HUILIAN_EQ_PARAM_TYPE.GAIN)) {
+      items.push({
+        type: HUILIAN_EQ_PARAM_TYPE.GAIN,
+        idx,
+        val: Math.max(-12, Math.min(12, b.gain)),
+      });
+    }
+    if (allow(HUILIAN_EQ_PARAM_TYPE.Q)) {
+      items.push({ type: HUILIAN_EQ_PARAM_TYPE.Q, idx, val: b.q });
+    }
+    if (allow(HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE)) {
+      items.push({
+        type: HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE,
+        idx,
+        val: encodeHuilianFilterType(b.type),
+      });
+    }
+    if (allow(HUILIAN_EQ_PARAM_TYPE.ENABLE)) {
+      items.push({
+        type: HUILIAN_EQ_PARAM_TYPE.ENABLE,
+        idx,
+        val: b.enabled ? 1 : 0,
+      });
+    }
+  });
+
+  const groupCount = 1;
+  const headerLen = 10 + 2 * groupCount; // 12 bytes covered by headerCrc
+  const dataOffset = 14 + 2 * groupCount; // 16 bytes (no extra metadata)
+  const out = new Uint8Array(dataOffset + items.length * 8);
+  const dv = new DataView(out.buffer);
+
+  // Magic "SLEQ"
+  out[0] = 0x53;
+  out[1] = 0x4c;
+  out[2] = 0x45;
+  out[3] = 0x51;
+  out[4] = 0x02; // version 2
+  out[5] = groupCount;
+  dv.setUint16(6, 0, true);
+  dv.setUint16(8, dataOffset, true);
+  dv.setUint16(10, items.length, true);
+
+  let pos = dataOffset;
+  for (const it of items) {
+    out[pos++] = 0; // pageId = PID_MUSIC (0)
+    out[pos++] = it.type & 0xff;
+    out[pos++] = it.idx & 0xff;
+    out[pos++] = 0;
+    dv.setFloat32(pos, it.val, true);
+    pos += 4;
+  }
+
+  const headerCrc = crc16Ccitt(0xffff, out.subarray(0, headerLen));
+  const dataCrc = crc16Ccitt(0xffff, out.subarray(dataOffset));
+  dv.setUint16(headerLen, headerCrc, true);
+  dv.setUint16(headerLen + 2, dataCrc, true);
+  return out;
+}
+
+/**
+ * Parse a StarFun `SLEQ` `.eq2` binary buffer returned by `C0 93` + `C0 94`
+ * (verifying both CRC-16/CCITT checksums and extracting music EQ page 0).
+ */
+export function parseSleqBuffer(bytes: Uint8Array): HuilianCustomEqConfig | null {
+  if (bytes.length < 16) return null;
+  if (
+    bytes[0] !== 0x53 ||
+    bytes[1] !== 0x4c ||
+    bytes[2] !== 0x45 ||
+    bytes[3] !== 0x51
+  ) {
+    return null;
+  }
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const groupCount = bytes[5];
+  if (groupCount < 1) return null;
+  const headerLen = 10 + 2 * groupCount;
+  if (bytes.length < headerLen + 4) return null;
+  const dataOffset = dv.getUint16(8, true);
+  if (dataOffset < headerLen + 4 || dataOffset > bytes.length) return null;
+
+  const expectedHeaderCrc = dv.getUint16(headerLen, true);
+  const expectedDataCrc = dv.getUint16(headerLen + 2, true);
+  const calcHeaderCrc = crc16Ccitt(0xffff, bytes.subarray(0, headerLen));
+  const calcDataCrc = crc16Ccitt(0xffff, bytes.subarray(dataOffset));
+  if (calcHeaderCrc !== expectedHeaderCrc || calcDataCrc !== expectedDataCrc) {
+    return null;
+  }
+
+  let preGain = 0;
+  const bandMap = new Map<number, HuilianCustomEqBand>();
+  const ensureBand = (idx: number): HuilianCustomEqBand => {
+    let b = bandMap.get(idx);
+    if (!b) {
+      b = {
+        freq: DEFAULT_CUSTOM_EQ_FREQS[idx] ?? 1000,
+        gain: 0,
+        q: 1.4,
+        enabled: true,
+        type: "peaking",
+      };
+      bandMap.set(idx, b);
+    }
+    return b;
+  };
+
+  for (let pos = dataOffset; pos + 8 <= bytes.length; pos += 8) {
+    const pageId = bytes[pos];
+    if (pageId !== 0) continue; // PID_MUSIC only
+    const paramType = bytes[pos + 1];
+    const itemIdx = bytes[pos + 2];
+    const val = dv.getFloat32(pos + 4, true);
+    if (!Number.isFinite(val)) continue;
+    if (paramType === HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME) {
+      preGain = val;
+    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.FREQ) {
+      ensureBand(itemIdx).freq = Math.round(val);
+    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.Q) {
+      ensureBand(itemIdx).q = val;
+    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.GAIN) {
+      ensureBand(itemIdx).gain = val;
+    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE) {
+      ensureBand(itemIdx).type = decodeHuilianFilterType(Math.round(val));
+    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.ENABLE) {
+      ensureBand(itemIdx).enabled = val !== 0;
+    }
+  }
+
+  const bands = Array.from(bandMap.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([, b]) => b);
+
+  return { preGain, bands };
 }
 
 /**
@@ -374,11 +708,146 @@ export interface HuilianLogEntry {
   hex: string;
 }
 
+export type HuilianEvent =
+  | ({ type: "battery" } & HuilianBatterySnapshot)
+  | { type: "inEarStatus"; bothInEar: boolean }
+  | { type: "noiseMode"; mode: HuilianNoiseMode }
+  | { type: "spatialMode"; mode: HuilianSpatialMode }
+  | { type: "settings"; patch: Partial<HuilianSettings> }
+  | { type: "raw"; cmd: number; payload: Uint8Array };
+
+function decodeNoiseModeByte(code: number): HuilianNoiseMode {
+  if (code === 0x01) return "anc";
+  if (code === 0x02) return "transparency";
+  if (code === 0x03) return "adaptive";
+  return "wind";
+}
+
+function decodeSpatialModeByte(code: number): HuilianSpatialMode {
+  if (code === 0x02) return "head-tracked";
+  if (code === 0x01) return "fixed";
+  return "off";
+}
+
+/** Decode a complete `0xC0` response/push frame into a typed `HuilianEvent`. */
+export function decodeHuilianEvent(frame: Uint8Array): HuilianEvent | null {
+  if (frame.length < 3 || frame[0] !== 0xc0) return null;
+  const cmd = frame[1];
+  const payload = frame.subarray(3, Math.min(frame.length, 3 + frame[2]));
+  if (cmd === 0x09 && payload.length >= 3) {
+    return { type: "battery", ...decodeHuilianBatteryPayload(payload) };
+  }
+  if (cmd === 0x0a && payload.length >= 1) {
+    return { type: "inEarStatus", bothInEar: payload[0] === 0x01 };
+  }
+  if (cmd === 0x59 && payload.length >= 1) {
+    return { type: "noiseMode", mode: decodeNoiseModeByte(payload[0]) };
+  }
+  if (cmd === 0x58 && payload.length >= 1) {
+    return { type: "spatialMode", mode: decodeSpatialModeByte(payload[0]) };
+  }
+  if (payload.length >= 1) {
+    const b = payload[0];
+    const hex2 = b.toString(16).padStart(2, "0").toUpperCase();
+    if (cmd === 0x50) return { type: "settings", patch: { popupEnabled: b === 0x01 } };
+    if (cmd === 0x52) return { type: "settings", patch: { voiceWake: b !== 0x00 } };
+    if (cmd === 0x55) return { type: "settings", patch: { inEarDetection: b !== 0x00 } };
+    if (cmd === 0x56) return { type: "settings", patch: { audioPreset: b || 1 } };
+    if (cmd === 0x57) return { type: "settings", patch: { gameMode: b !== 0x00 } };
+    if (cmd === 0x5a) return { type: "settings", patch: { longPressLeft: hex2 } };
+    if (cmd === 0x5b) return { type: "settings", patch: { longPressRight: hex2 } };
+    if (cmd === 0x5c) return { type: "settings", patch: { doubleTapLeft: hex2 } };
+    if (cmd === 0x5d) return { type: "settings", patch: { doubleTapRight: hex2 } };
+    if (cmd === 0x75) return { type: "settings", patch: { personalizedVolume: b === 0x01 } };
+    if (cmd === 0x76) return { type: "settings", patch: { conversationAwareness: b === 0x01 } };
+    if (cmd === 0x77) return { type: "settings", patch: { loudSoundReduction: b === 0x01 } };
+  }
+  return { type: "raw", cmd, payload };
+}
+
+/**
+ * Reassembles fragmented or coalesced `0xC0` SPP frames while cleanly skipping
+ * interleaved `55 AA` OTA frames and leading noise bytes.
+ */
+export class HuilianStreamParser {
+  private buf = new Uint8Array(0);
+
+  reset(): void {
+    this.buf = new Uint8Array(0);
+  }
+
+  feed(chunk: Uint8Array): Uint8Array[] {
+    if (chunk.length === 0) return [];
+    const merged = new Uint8Array(this.buf.length + chunk.length);
+    merged.set(this.buf, 0);
+    merged.set(chunk, this.buf.length);
+    this.buf = merged;
+
+    const frames: Uint8Array[] = [];
+    while (this.buf.length > 0) {
+      // Skip interleaved 55 AA OTA frames cleanly so HuilianOtaStreamParser handles them.
+      if (this.buf[0] === 0x55) {
+        if (this.buf.length < 2) break;
+        if (this.buf[1] === 0xaa) {
+          if (this.buf.length < 5) break;
+          const otaLen = 6 + this.buf[4];
+          if (this.buf.length < otaLen) break;
+          this.buf = this.buf.slice(otaLen);
+          continue;
+        }
+      }
+
+      if (this.buf[0] !== 0xc0) {
+        let next = -1;
+        for (let i = 1; i < this.buf.length; i++) {
+          if (this.buf[i] === 0xc0 || this.buf[i] === 0x55) {
+            next = i;
+            break;
+          }
+        }
+        if (next === -1) {
+          this.buf = new Uint8Array(0);
+          break;
+        }
+        this.buf = this.buf.slice(next);
+        continue;
+      }
+
+      if (this.buf.length < 3) break;
+      const cmd = this.buf[1];
+      let frameLen: number;
+      if (cmd === 0x83) {
+        // C0 83 <addr LE32> <len LE32> <data...> (SettingMoreActivity.java:1559)
+        if (this.buf.length < 10) break;
+        const dv = new DataView(
+          this.buf.buffer,
+          this.buf.byteOffset,
+          this.buf.byteLength,
+        );
+        const dataLen = dv.getUint32(6, true);
+        if (dataLen > 4096) {
+          this.buf = this.buf.slice(1);
+          continue;
+        }
+        frameLen = 10 + dataLen;
+      } else {
+        frameLen = 3 + this.buf[2];
+      }
+
+      if (this.buf.length < frameLen) break;
+      frames.push(this.buf.slice(0, frameLen));
+      this.buf = this.buf.slice(frameLen);
+    }
+    return frames;
+  }
+}
+
 /**
  * High-level Huilian `0xC0` protocol client.
  */
 export class HuilianClient {
   private unsubData: () => void;
+  private parser = new HuilianStreamParser();
   private waiters: Array<{
     cmdByte: number;
     resolve: (data: Uint8Array) => void;
@@ -386,6 +855,7 @@ export class HuilianClient {
     timer: ReturnType<typeof setTimeout>;
   }> = [];
   private logListeners = new Set<(e: HuilianLogEntry) => void>();
+  private eventListeners = new Set<(e: HuilianEvent) => void>();
   private verified = false;
 
   constructor(public readonly transport: ByteTransport) {
@@ -395,6 +865,16 @@ export class HuilianClient {
   onLog(cb: (e: HuilianLogEntry) => void): () => void {
     this.logListeners.add(cb);
     return () => this.logListeners.delete(cb);
+  }
+
+  /** Subscribe to live unsolicited `0xC0` status pushes (stem ANC/spatial changes, battery, in-ear). */
+  onEvent(cb: (e: HuilianEvent) => void): () => void {
+    this.eventListeners.add(cb);
+    return () => this.eventListeners.delete(cb);
+  }
+
+  private emitEvent(ev: HuilianEvent): void {
+    for (const cb of this.eventListeners) cb(ev);
   }
 
   private emitLog(dir: "TX" | "RX", bytes: Uint8Array): void {
@@ -410,14 +890,19 @@ export class HuilianClient {
   }
 
   private handleChunk(chunk: Uint8Array): void {
-    this.emitLog("RX", chunk);
-    if (chunk.length < 2) return;
-    const cmdByte = chunk[1];
-    const idx = this.waiters.findIndex((w) => w.cmdByte === cmdByte);
-    if (idx !== -1) {
-      const [w] = this.waiters.splice(idx, 1);
-      clearTimeout(w.timer);
-      w.resolve(chunk);
+    const frames = this.parser.feed(chunk);
+    for (const frame of frames) {
+      this.emitLog("RX", frame);
+      const cmdByte = frame[1];
+      const idx = this.waiters.findIndex((w) => w.cmdByte === cmdByte);
+      if (idx !== -1) {
+        const [w] = this.waiters.splice(idx, 1);
+        clearTimeout(w.timer);
+        w.resolve(frame);
+      } else {
+        const ev = decodeHuilianEvent(frame);
+        if (ev) this.emitEvent(ev);
+      }
     }
   }
 
@@ -488,20 +973,21 @@ export class HuilianClient {
 
     const vResp = await this.sendCommand(verifyCmd, 3000);
     // Verify device's LFSR response using accumulated byte sum of enc32 as seed
-    if (vResp.length >= 48) {
-      let acc = 0;
-      for (let i = 0; i < enc32.length; i++) acc += enc32[i];
-      const devBlock = vResp.subarray(16, 48);
-      const dec = huilianLfsrEncrypt(acc & 0xffff, devBlock);
-      const recovered = new Uint8Array(32);
-      for (let i = 0; i < 16; i++) {
-        recovered[i] = dec[i] ^ xor16[i];
-        recovered[16 + i] = dec[16 + i] ^ xor16[i];
-      }
-      const ok = recovered.every((b, i) => b === plain32[i]);
-      if (!ok) {
-        throw new Error("Huilian LFSR verification mismatch.");
-      }
+    if (vResp.length < 48) {
+      throw new Error("Huilian LFSR verification reply was truncated.");
+    }
+    let acc = 0;
+    for (let i = 0; i < enc32.length; i++) acc += enc32[i];
+    const devBlock = vResp.subarray(16, 48);
+    const dec = huilianLfsrEncrypt(acc & 0xffff, devBlock);
+    const recovered = new Uint8Array(32);
+    for (let i = 0; i < 16; i++) {
+      recovered[i] = dec[i] ^ xor16[i];
+      recovered[16 + i] = dec[16 + i] ^ xor16[i];
+    }
+    const ok = recovered.every((b, i) => b === plain32[i]);
+    if (!ok) {
+      throw new Error("Huilian LFSR verification mismatch.");
     }
     this.verified = true;
 
@@ -545,62 +1031,49 @@ export class HuilianClient {
         ? buf[3].toString(16).padStart(2, "0").toUpperCase()
         : fallback;
 
-    const rightRaw = batt && batt.length >= 6 ? batt[3] : 0xff;
-    const leftRaw = batt && batt.length >= 6 ? batt[4] : 0xff;
-    const caseRaw = batt && batt.length >= 6 ? batt[5] : 0xff;
+    const battSnap = decodeHuilianBatteryPayload(this.data(batt));
 
     const ancCode = byteHex(ancCap, "01");
     const noiseCode = byteHex(noise, "01");
-    const noiseMode: HuilianNoiseMode =
-      noiseCode === "01"
-        ? "anc"
-        : noiseCode === "02"
-          ? "transparency"
-          : noiseCode === "03"
-            ? "adaptive"
-            : "wind";
+    const noiseMode = decodeNoiseModeByte(parseInt(noiseCode, 16));
 
     const spaceCode = byteHex(space, "00");
-    const spatialMode: HuilianSpatialMode =
-      spaceCode === "02"
-        ? "head-tracked"
-        : spaceCode === "01"
-          ? "fixed"
-          : "off";
+    const spatialMode = decodeSpatialModeByte(parseInt(spaceCode, 16));
 
+    const macPayload = this.data(mac);
     const macStr =
-      mac && mac.length >= 9
-        ? Array.from(mac.subarray(3, 9))
+      macPayload && macPayload.length >= 6
+        ? Array.from(macPayload.subarray(0, 6))
             .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
             .join(":")
         : "";
 
+    const chipPayload = this.data(chip);
+    const prodPayload = this.data(prod);
+    const verPayload = this.data(ver);
+    const snPayload = this.data(sn);
+    const namePayload = this.data(btName);
+
     const info: HuilianDeviceInfo = {
       chipset: "huilian",
-      chipModel:
-        chip && chip.length > 4
-          ? decodeText(chip.subarray(3, chip.length - 1))
-          : "Huilian",
+      chipModel: chipPayload && chipPayload.length ? decodeText(chipPayload) || "Huilian" : "Huilian",
       productModel:
-        prod && prod.length > 4
-          ? decodeText(prod.subarray(3, prod.length - 1))
-          : "Pro 3 Huilian",
+        prodPayload && prodPayload.length ? decodeText(prodPayload) || "Pro 3 Huilian" : "Pro 3 Huilian",
       firmwareVersion:
-        ver && ver.length > 4
-          ? decodeText(ver.subarray(3, ver.length - 1))
-          : "Unknown",
+        verPayload && verPayload.length ? decodeText(verPayload) || "Unknown" : "Unknown",
       productType: byteHex(ptype, "03"),
       btAddress: macStr,
-      serial: sn && sn.length > 3 ? decodeText(sn.subarray(3)) : "",
+      serial: snPayload && snPayload.length ? decodeText(snPayload) : "",
       bluetoothName:
-        btName && btName.length > 3
-          ? decodeText(btName.subarray(3))
-          : "AirPods Pro",
-      batteryLeft: leftRaw === 0xff ? null : leftRaw,
-      batteryRight: rightRaw === 0xff ? null : rightRaw,
-      batteryCase: caseRaw === 0xff ? null : caseRaw,
-      leftConnected: leftRaw !== 0xff,
-      rightConnected: rightRaw !== 0xff,
+        namePayload && namePayload.length ? decodeText(namePayload) || "AirPods Pro" : "AirPods Pro",
+      batteryLeft: battSnap.batteryLeft,
+      batteryRight: battSnap.batteryRight,
+      batteryCase: battSnap.batteryCase,
+      leftConnected: battSnap.leftConnected,
+      rightConnected: battSnap.rightConnected,
+      leftCharging: battSnap.leftCharging,
+      rightCharging: battSnap.rightCharging,
+      caseCharging: battSnap.caseCharging,
       supportsAnc: ancCode !== "00",
       supportsAdaptive: ancCode === "A1",
       supportsSpatial: byteHex(spaceCap, "01") === "01",
@@ -609,9 +1082,9 @@ export class HuilianClient {
 
     const settings: HuilianSettings = {
       popupEnabled: byteHex(popup, "01") === "01",
-      voiceWake: byteHex(voice, "00") === "01",
-      inEarDetection: byteHex(inEar, "01") === "01",
-      gameMode: byteHex(game, "00") === "01",
+      voiceWake: byteHex(voice, "00") !== "00",
+      inEarDetection: byteHex(inEar, "01") !== "00",
+      gameMode: byteHex(game, "00") !== "00",
       noiseMode,
       spatialMode,
       audioPreset: parseInt(byteHex(audio, "01"), 16) || 1,
@@ -633,6 +1106,13 @@ export class HuilianClient {
     }
   }
 
+  /** Read battery & charging status via `C0 09` (stripping the 0x80 charging bit). */
+  async readBattery(): Promise<HuilianBatterySnapshot> {
+    this.assertVerified();
+    const resp = await this.sendHex("C009", 1500);
+    return decodeHuilianBatteryPayload(this.data(resp));
+  }
+
   async setPopup(enabled: boolean): Promise<void> {
     this.assertVerified();
     await this.sendHex(enabled ? "C0600101" : "C0600102");
@@ -646,9 +1126,9 @@ export class HuilianClient {
   async setBluetoothName(name: string): Promise<void> {
     this.assertVerified();
     const clean = name.trim();
-    if (!clean || clean.length > 32)
-      throw new Error("Name must be 1–32 characters.");
     const encoded = new TextEncoder().encode(clean);
+    if (encoded.length === 0 || encoded.length > 32)
+      throw new Error("Name must be 1–32 UTF-8 bytes.");
     const frame = new Uint8Array(3 + encoded.length);
     frame[0] = 0xc0;
     frame[1] = 0x64;
@@ -676,7 +1156,31 @@ export class HuilianClient {
     this.assertVerified();
     const code =
       mode === "head-tracked" ? "02" : mode === "fixed" ? "01" : "00";
-    await this.sendHex(`C06801${code}`);
+    const ack = await this.sendHex(`C06801${code}`);
+    const ackData = this.data(ack);
+    const ackFailed = ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00;
+    const readBack = await this.tryHex("C058", 1200);
+    if (readBack && readBack.length >= 1) {
+      const actual = decodeSpatialModeByte(readBack[0]);
+      if (actual !== mode) {
+        this.emitEvent({ type: "spatialMode", mode: actual });
+        const bothIn = await this.readBothInEar();
+        if (bothIn === false) {
+          throw new Error(
+            "Put both earbuds in your ears to change Spatial Audio.",
+          );
+        }
+        throw new Error(
+          `Earbuds stayed in ${actual} Spatial Audio mode instead of switching to ${mode}.`,
+        );
+      }
+    } else if (ackFailed) {
+      const bothIn = await this.readBothInEar();
+      if (bothIn === false) {
+        throw new Error("Put both earbuds in your ears to change Spatial Audio.");
+      }
+      throw new Error(`Spatial Audio write rejected (status 0x${ackData[0].toString(16)}).`);
+    }
   }
 
   async setNoiseMode(mode: HuilianNoiseMode): Promise<void> {
@@ -689,7 +1193,37 @@ export class HuilianClient {
           : mode === "adaptive"
             ? "03"
             : "00";
-    await this.sendHex(`C06901${code}`);
+    const ack = await this.sendHex(`C06901${code}`);
+    const ackData = this.data(ack);
+    const ackFailed = ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00;
+    const readBack = await this.tryHex("C059", 1200);
+    if (readBack && readBack.length >= 1) {
+      const actual = decodeNoiseModeByte(readBack[0]);
+      if (actual !== mode) {
+        this.emitEvent({ type: "noiseMode", mode: actual });
+        if (mode === "anc") {
+          const bothIn = await this.readBothInEar();
+          if (bothIn === false) {
+            throw new Error(
+              "Put both earbuds in your ears to enable Noise Cancellation.",
+            );
+          }
+        }
+        throw new Error(
+          `Earbuds stayed in ${actual} mode instead of switching to ${mode}.`,
+        );
+      }
+    } else if (ackFailed) {
+      if (mode === "anc") {
+        const bothIn = await this.readBothInEar();
+        if (bothIn === false) {
+          throw new Error(
+            "Put both earbuds in your ears to enable Noise Cancellation.",
+          );
+        }
+      }
+      throw new Error(`Noise control write rejected (status 0x${ackData[0].toString(16)}).`);
+    }
   }
 
   async setLongPress(side: "L" | "R", code: string): Promise<void> {
@@ -717,32 +1251,68 @@ export class HuilianClient {
     await this.sendHex(enabled ? "C0870101" : "C0870100");
   }
 
-  /** Apply Huilian custom EQ gains live via `C0 A3` (IEEE-754 LE floats, matching `CustomEqActivity.java`). */
+  /**
+   * Apply Huilian custom EQ gains live via `C0 A3` (IEEE-754 LE floats, matching `CustomEqActivity.java:304-368`).
+   * Optionally includes filter type (`3`) and pre-gain (`0xDD` / 221).
+   */
   async applyCustomEqGains(
-    bands: Array<{ freq: number; gain: number; q: number; enabled: boolean }>,
+    bands: HuilianCustomEqBand[],
+    opts?: { preGain?: number; paramTypes?: number[] },
   ): Promise<void> {
     this.assertVerified();
+    const allow = (type: number) =>
+      !opts?.paramTypes || opts.paramTypes.length === 0 || opts.paramTypes.includes(type);
+
+    if (opts?.preGain !== undefined && allow(HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME)) {
+      await this.setCustomEqPreGain(opts.preGain);
+    }
+
     // Send 2 bands per packet (matches StarFun's CustomEqActivity.uploadAllEq)
     for (let i = 0; i < bands.length; i += 2) {
       const slice = bands.slice(i, i + 2);
-      const body = new Uint8Array(slice.length * 32);
-      const dv = new DataView(body.buffer);
-      let pos = 0;
+      const records: Array<{ type: number; idx: number; val: number }> = [];
       slice.forEach((b, offsetIdx) => {
         const bandIdx = i + offsetIdx;
-        const putParam = (paramType: number, val: number) => {
-          body[pos++] = 0;
-          body[pos++] = paramType & 0xff;
-          body[pos++] = bandIdx & 0xff;
-          body[pos++] = 0;
-          dv.setFloat32(pos, val, true);
-          pos += 4;
-        };
-        putParam(0, b.freq); // Fc
-        putParam(1, b.q); // Q
-        putParam(2, b.gain); // Gain dB
-        putParam(0xfc, b.enabled ? 1 : 0); // Enable
+        if (allow(HUILIAN_EQ_PARAM_TYPE.FREQ)) {
+          records.push({ type: HUILIAN_EQ_PARAM_TYPE.FREQ, idx: bandIdx, val: b.freq });
+        }
+        if (allow(HUILIAN_EQ_PARAM_TYPE.Q)) {
+          records.push({ type: HUILIAN_EQ_PARAM_TYPE.Q, idx: bandIdx, val: b.q });
+        }
+        if (b.type !== undefined && allow(HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE)) {
+          records.push({
+            type: HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE,
+            idx: bandIdx,
+            val: encodeHuilianFilterType(b.type),
+          });
+        }
+        if (allow(HUILIAN_EQ_PARAM_TYPE.GAIN)) {
+          records.push({
+            type: HUILIAN_EQ_PARAM_TYPE.GAIN,
+            idx: bandIdx,
+            val: Math.max(-12, Math.min(12, b.gain)),
+          });
+        }
+        if (allow(HUILIAN_EQ_PARAM_TYPE.ENABLE)) {
+          records.push({
+            type: HUILIAN_EQ_PARAM_TYPE.ENABLE,
+            idx: bandIdx,
+            val: b.enabled ? 1 : 0,
+          });
+        }
       });
+      if (records.length === 0) continue;
+      const body = new Uint8Array(records.length * 8);
+      const dv = new DataView(body.buffer);
+      let pos = 0;
+      for (const r of records) {
+        body[pos++] = 0;
+        body[pos++] = r.type & 0xff;
+        body[pos++] = r.idx & 0xff;
+        body[pos++] = 0;
+        dv.setFloat32(pos, r.val, true);
+        pos += 4;
+      }
       const frame = new Uint8Array(3 + body.length);
       frame[0] = 0xc0;
       frame[1] = 0xa3;
@@ -752,8 +1322,115 @@ export class HuilianClient {
     }
   }
 
+  /** Set Huilian custom EQ pre-gain (-12..+12 dB) live via `C0 A3` param `0xDD` (`Eq2ItemType.InputVolume`). */
+  async setCustomEqPreGain(db: number): Promise<void> {
+    this.assertVerified();
+    const clamped = Math.max(-12, Math.min(12, db));
+    const frame = new Uint8Array(3 + 8);
+    frame[0] = 0xc0;
+    frame[1] = 0xa3;
+    frame[2] = 8;
+    frame[3] = 0;
+    frame[4] = HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME;
+    frame[5] = 0;
+    frame[6] = 0;
+    new DataView(frame.buffer).setFloat32(7, clamped, true);
+    await this.sendCommand(frame);
+  }
+
+  /** `C0 92`: Read custom EQ band count & supported parameter types (`HomeActivity2.java:2973-2982`). */
+  async readCustomEqCapabilities(): Promise<HuilianCustomEqCapabilities | null> {
+    this.assertVerified();
+    const d = await this.tryHex("C092");
+    if (!d || d.length < 2) return null;
+    const freqCount = d[0];
+    const paramCount = d[1];
+    const paramTypes = Array.from(d.subarray(2, Math.min(d.length, 2 + paramCount)));
+    return {
+      freqCount,
+      paramTypes,
+      supportsPreGain: paramTypes.includes(HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME),
+      supportsFilterType: paramTypes.includes(HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE),
+    };
+  }
+
+  /**
+   * `C0 93` (length) + paginated `C0 94 <chunkLen> <pktIdx>` (up to 200B/pkt) → parse `SLEQ` `.eq2` curve
+   * saved in earbud flash (`HomeActivity2.java:2984-3028`).
+   */
+  async readCustomEq(): Promise<(HuilianCustomEqConfig & { rawLength: number }) | null> {
+    this.assertVerified();
+    const lenPayload = await this.tryHex("C093");
+    if (!lenPayload || lenPayload.length < 4) return null;
+    const totalLen = new DataView(
+      lenPayload.buffer,
+      lenPayload.byteOffset,
+      lenPayload.byteLength,
+    ).getUint32(0, true);
+    if (totalLen === 0 || totalLen > 16384) return null;
+
+    const merged = new Uint8Array(totalLen);
+    let received = 0;
+    let pktIdx = 0;
+    while (received < totalLen) {
+      const reqLen = Math.min(200, totalLen - received);
+      const resp = await this.sendCommand(
+        new Uint8Array([0xc0, 0x94, reqLen & 0xff, pktIdx & 0xff]),
+        2500,
+      );
+      const data = this.data(resp);
+      if (!data || data.length < 2) return null;
+      const chunk = data.subarray(1); // byte 0 is echoed packet index
+      const copyLen = Math.min(chunk.length, totalLen - received);
+      if (copyLen === 0) break;
+      merged.set(chunk.subarray(0, copyLen), received);
+      received += copyLen;
+      pktIdx++;
+      if (pktIdx > 128) break;
+    }
+
+    const parsed = parseSleqBuffer(merged.subarray(0, received));
+    return parsed ? { ...parsed, rawLength: received } : null;
+  }
+
+  /**
+   * Persist a custom EQ curve permanently to Huilian earbud flash as a `SLEQ` `.eq2` binary via
+   * 64-byte `C0 A4 <len+1> <pktIdx> <chunk...>` packets (`CustomEqActivity.java:258-272`).
+   */
+  async saveCustomEq(
+    config: HuilianCustomEqConfig,
+    opts?: { paramTypes?: number[]; chunkDelayMs?: number },
+  ): Promise<{ bytesWritten: number; packets: number }> {
+    this.assertVerified();
+    const sleq = buildSleqBuffer(config, opts?.paramTypes);
+    const chunkSize = 64;
+    const packets = Math.ceil(sleq.length / chunkSize);
+    for (let i = 0; i < packets; i++) {
+      const slice = sleq.subarray(i * chunkSize, Math.min(sleq.length, (i + 1) * chunkSize));
+      const frame = new Uint8Array(4 + slice.length);
+      frame[0] = 0xc0;
+      frame[1] = 0xa4;
+      frame[2] = (slice.length + 1) & 0xff;
+      frame[3] = i & 0xff;
+      frame.set(slice, 4);
+      const ack = await this.sendCommand(frame, 2500);
+      const ackData = this.data(ack);
+      if (ackData && ackData.length >= 1 && ackData[0] !== 0x00) {
+        throw new Error(
+          `Custom EQ flash save rejected at packet #${i} (status 0x${ackData[0].toString(16)}).`,
+        );
+      }
+      if (opts?.chunkDelayMs && opts.chunkDelayMs > 0 && i + 1 < packets) {
+        await new Promise((r) => setTimeout(r, opts.chunkDelayMs));
+      }
+    }
+    // StarFun queries C0 93 after C0 A4 to finalize/refresh the stored length
+    await this.tryHex("C093", 1500);
+    return { bytesWritten: sleq.length, packets };
+  }
+
   private data(r: Uint8Array | null): Uint8Array | null {
-    return r && r.length >= 3 ? r.subarray(3, 3 + r[2]) : null;
+    return r && r.length >= 3 ? r.subarray(3, Math.min(r.length, 3 + r[2])) : null;
   }
 
   private async tryHex(hex: string, timeoutMs = 1500): Promise<Uint8Array | null> {
@@ -781,13 +1458,19 @@ export class HuilianClient {
     await this.sendCommand(new Uint8Array([0xc0, 0xa0, 0x01, id & 0xff]));
   }
 
-  /** C016 support check (01) then C072 → 25 floats. Null when unsupported. */
+  /** C016 support check (01) then C072 → 25 floats (with retries matching `HearHelpActivity.java:304-310`). */
   async readHearing(): Promise<HuilianHearing | null> {
     this.assertVerified();
     const cap = await this.tryHex("C016");
     if (!cap || cap[0] !== 1) return null;
-    const raw = await this.tryHex("C072", 2500);
-    return raw ? decodeHuilianHearing(raw) : null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const raw = await this.tryHex("C072", 2000);
+      if (raw) {
+        const parsed = decodeHuilianHearing(raw);
+        if (parsed) return parsed;
+      }
+    }
+    return null;
   }
 
   async writeHearing(h: HuilianHearing): Promise<void> {
@@ -802,30 +1485,78 @@ export class HuilianClient {
     return d && d.length ? d[0] === 1 : null;
   }
 
-  /** Read-only extras: device id, product, production date, OTA support, L/R version mismatch. */
-  async readExtraInfo(): Promise<{
-    deviceId: string | null; product: string | null; productionDate: string | null;
-    otaSupported: boolean | null; versionMismatch: boolean | null;
-  }> {
+  /**
+   * Read-only extras verified against `SettingMoreActivity.java:1489-1557`:
+   * - `C0 07`: Device unique ID
+   * - `C0 14`: Product / channel ID (4-byte LE uint32 formatted as `0xXXXXXXXX`)
+   * - `C0 15`: Production date (4-byte LE uint32, e.g. `20261118`, with ASCII fallback)
+   * - `C0 13`: OTA supported (`0x01` or `0x03`)
+   * - `C0 12`: Dual-bud status (`0x01` = L/R version mismatch, `0x02` = single bud only)
+   * - `C0 11`: Incomplete OTA recovery mode (`0x01`)
+   */
+  async readExtraInfo(): Promise<HuilianExtraInfo> {
     this.assertVerified();
     const text = (d: Uint8Array | null) => (d && d.length ? decodeText(d) || null : null);
-    const flag = (d: Uint8Array | null) => (d && d.length ? d[0] === 1 : null);
+
+    const devIdRaw = await this.tryHex("C007");
+    const prodRaw = await this.tryHex("C014");
+    const dateRaw = await this.tryHex("C015");
+    const otaRaw = await this.tryHex("C013");
+    const dualRaw = await this.tryHex("C012");
+    const workRaw = await this.tryHex("C011");
+
+    let product: string | null = null;
+    if (prodRaw && prodRaw.length === 4) {
+      const u32 = new DataView(
+        prodRaw.buffer,
+        prodRaw.byteOffset,
+        prodRaw.byteLength,
+      ).getUint32(0, true);
+      if (u32 !== 0) {
+        product = `0x${u32.toString(16).toUpperCase().padStart(8, "0")}`;
+      }
+    } else if (prodRaw && prodRaw.length > 0) {
+      product = decodeText(prodRaw) || null;
+    }
+
+    let productionDate: string | null = null;
+    if (dateRaw && dateRaw.length === 4) {
+      const u32 = new DataView(
+        dateRaw.buffer,
+        dateRaw.byteOffset,
+        dateRaw.byteLength,
+      ).getUint32(0, true);
+      productionDate = u32 > 0 ? String(u32) : null;
+    } else if (dateRaw && dateRaw.length > 0) {
+      productionDate = decodeText(dateRaw) || null;
+    }
+
+    const dualByte = dualRaw && dualRaw.length ? dualRaw[0] : null;
+
     return {
-      deviceId: text(await this.tryHex("C007")),
-      product: text(await this.tryHex("C014")),
-      productionDate: text(await this.tryHex("C015")),
-      otaSupported: flag(await this.tryHex("C013")),
-      versionMismatch: flag(await this.tryHex("C012")),
+      deviceId: text(devIdRaw),
+      product,
+      productionDate,
+      otaSupported:
+        otaRaw && otaRaw.length
+          ? otaRaw[0] === 0x01 || otaRaw[0] === 0x03
+          : null,
+      versionMismatch: dualByte !== null ? dualByte === 0x01 : null,
+      singleBudOnly: dualByte !== null ? dualByte === 0x02 : null,
+      inOtaMode: workRaw && workRaw.length ? workRaw[0] === 0x01 : null,
+      dualStatusRaw: dualByte,
     };
   }
 
   async close(): Promise<void> {
     this.unsubData();
+    this.parser.reset();
     for (const w of this.waiters) {
       clearTimeout(w.timer);
       w.reject(new Error("Huilian connection closed"));
     }
     this.waiters = [];
+    this.eventListeners.clear();
     await this.transport.close();
   }
 }
@@ -849,6 +1580,11 @@ export class HuilianDemoTransport implements ByteTransport {
   dropNextOtaReplies = 0;
   rebootDisconnects = false;
   otaWrittenChunks: Array<{ offset: number; data: Uint8Array }> = [];
+  /** When true, mimics StarFun hardware requiring both buds in-ear (`C00A === 01`) for ANC & Spatial writes. */
+  enforceBothInEar = false;
+  /** Stored SLEQ `.eq2` binary buffer in demo flash (read via `C093`/`C094`, written via `C0A4`). */
+  customEqFlash: Uint8Array;
+  private customEqUploadChunks: Uint8Array[] = [];
   private otaExpectedCrc = 0;
   private otaExpectedLength = 0;
   private otaFlash = new Map<number, number>();
@@ -856,6 +1592,11 @@ export class HuilianDemoTransport implements ByteTransport {
 
   constructor() {
     const enc = (s: string) => new TextEncoder().encode(s + "\0");
+    const u32le = (n: number) => {
+      const b = new Uint8Array(4);
+      new DataView(b.buffer).setUint32(0, n >>> 0, true);
+      return b;
+    };
     this.state[0x03] = enc("377H3");
     this.state[0x04] = enc("AirPods Pro 3 V7 HL");
     this.state[0x05] = enc("261118");
@@ -866,6 +1607,17 @@ export class HuilianDemoTransport implements ByteTransport {
     this.state[0x0d] = new Uint8Array([0x01]); // Spatial supported
     this.state[0x17] = new Uint8Array([0x01]); // EQ supported
     this.state[0x90] = new Uint8Array([6, 0, 0, 1, 2, 6, 17, 18]); // 6 presets, current Default
+    this.state[0x92] = new Uint8Array([10, 6, 0, 1, 2, 3, 221, 252]); // 10 bands, all 6 param types
+    this.customEqFlash = buildSleqBuffer({
+      preGain: 0,
+      bands: DEFAULT_CUSTOM_EQ_FREQS.map((freq) => ({
+        freq,
+        gain: 0,
+        q: 1.4,
+        enabled: true,
+        type: "peaking",
+      })),
+    });
     this.state[0x16] = new Uint8Array([0x01]); // hearing assistance supported
     this.state[0x72] = encodeHuilianHearing({
       enable: false, aTune: HUILIAN_HEARING_TUNES["Balanced · Mid"], aGain: 0, aTone: 0, aConvBoost: false, aAmbientNr: 0.3,
@@ -876,7 +1628,8 @@ export class HuilianDemoTransport implements ByteTransport {
     this.state[0x11] = new Uint8Array([0x00]); // normal mode (0x01 = OTA mode)
     this.state[0x13] = new Uint8Array([0x01]);
     this.state[0x12] = new Uint8Array([0x00]);
-    this.state[0x15] = new TextEncoder().encode("20261118");
+    this.state[0x14] = u32le(0x00000377); // 4-byte LE product/channel ID
+    this.state[0x15] = u32le(20261118); // 4-byte LE production date (SettingMoreActivity.java:1553)
     this.state[0x50] = new Uint8Array([0x01]); // Popup ON
     this.state[0x51] = new TextEncoder().encode("H2S377V7HL");
     this.state[0x52] = new Uint8Array([0x00]); // Voice wake
@@ -912,6 +1665,18 @@ export class HuilianDemoTransport implements ByteTransport {
   /** Override a simulated 0xC0 register for unit tests (e.g. battery 0x09, OTA flag 0x13). */
   setState(cmdByte: number, payload: Uint8Array): void {
     this.state[cmdByte] = payload.slice();
+  }
+
+  /** Push an unsolicited `0xC0` event frame (simulating earbud stem ANC/spatial/battery updates). */
+  emitUnsolicited(cmdByte: number, payload: Uint8Array): void {
+    this.state[cmdByte] = payload.slice();
+    const out = new Uint8Array(3 + payload.length);
+    out[0] = 0xc0;
+    out[1] = cmdByte & 0xff;
+    out[2] = payload.length & 0xff;
+    out.set(payload, 3);
+    if (!this._connected) return;
+    for (const cb of this.dataListeners) cb(out);
   }
 
   private reply(cmdByte: number, payload: Uint8Array): void {
@@ -1096,6 +1861,16 @@ export class HuilianDemoTransport implements ByteTransport {
     // Write commands 0x60..0x6D map to read registers 0x50..0x5D
     if (cmd >= 0x60 && cmd <= 0x6d) {
       const readReg = cmd - 0x10;
+      const bothInEar = (this.state[0x0a]?.[0] ?? 1) === 1;
+      // Optional authentic both-in-ear enforcement for ANC (0x69 -> 0x01) and Spatial (0x68)
+      if (
+        this.enforceBothInEar &&
+        !bothInEar &&
+        ((cmd === 0x69 && data[3] === 0x01) || cmd === 0x68)
+      ) {
+        this.reply(cmd, new Uint8Array([0x00]));
+        return;
+      }
       this.state[readReg] = data.slice(3);
       this.reply(cmd, new Uint8Array([0x00]));
       return;
@@ -1109,6 +1884,28 @@ export class HuilianDemoTransport implements ByteTransport {
       return;
     }
 
+    if (cmd === 0x93) {
+      const lenBuf = new Uint8Array(4);
+      new DataView(lenBuf.buffer).setUint32(0, this.customEqFlash.length, true);
+      this.reply(0x93, lenBuf);
+      return;
+    }
+
+    if (cmd === 0x94 && data.length >= 4) {
+      const reqLen = data[2];
+      const pktIdx = data[3];
+      const offset = pktIdx * 200;
+      const slice = this.customEqFlash.subarray(
+        offset,
+        Math.min(this.customEqFlash.length, offset + reqLen),
+      );
+      const out = new Uint8Array(1 + slice.length);
+      out[0] = pktIdx;
+      out.set(slice, 1);
+      this.reply(0x94, out);
+      return;
+    }
+
     if (cmd === 0xa0 && data.length >= 4) {
       this.state[0x90][1] = data[3];
       this.reply(cmd, new Uint8Array([0x00]));
@@ -1119,7 +1916,27 @@ export class HuilianDemoTransport implements ByteTransport {
       this.reply(cmd, new Uint8Array([0x00]));
       return;
     }
-    if (cmd === 0xa3 || cmd === 0xa4) {
+    if (cmd === 0xa3) {
+      this.reply(cmd, new Uint8Array([0x00]));
+      return;
+    }
+    if (cmd === 0xa4 && data.length >= 4) {
+      const pktIdx = data[3];
+      const chunk = data.slice(4);
+      if (pktIdx === 0) this.customEqUploadChunks = [];
+      this.customEqUploadChunks[pktIdx] = chunk;
+      const total = this.customEqUploadChunks.reduce(
+        (sum, c) => sum + (c ? c.length : 0),
+        0,
+      );
+      const merged = new Uint8Array(total);
+      let pos = 0;
+      for (const c of this.customEqUploadChunks) {
+        if (!c) continue;
+        merged.set(c, pos);
+        pos += c.length;
+      }
+      this.customEqFlash = merged;
       this.reply(cmd, new Uint8Array([0x00]));
       return;
     }

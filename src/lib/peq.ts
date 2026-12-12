@@ -348,7 +348,11 @@ export class PeqController {
     return resp.payload.length > 0 && resp.payload[0] === 0;
   }
 
-  /** Save custom EQ coefficients to flash NVKEY (slot 1..4) on both agent & partner. */
+  /**
+   * Save custom EQ coefficients to flash NVKEY (slot 1..4 → 0xF27C..0xF27F) on both agent & partner.
+   * Offset verified against FlyCC `AirohaPEQControl.java:508` (`offset = catId - 101`)
+   * and `MgrPeqData.setPeqCoefTargetNvKey` (`0xF260 + 28 + offset`).
+   */
   async saveCustomSlot(
     slot: number,
     bands: EqBand[],
@@ -357,7 +361,7 @@ export class PeqController {
     if (slot < 1 || slot > 4) {
       throw new Error("Custom EQ slot must be 1–4");
     }
-    const nvkey = CUSTOM_PEQ_COEF_NVKEY_BASE + slot;
+    const nvkey = CUSTOM_PEQ_COEF_NVKEY_BASE + (slot - 1);
     // NVKEY payload mirrors the real-time block (without phase byte).
     const rtFrame = buildRealtimePeqFrame(bands, masterGainDb);
     const coefPayload = rtFrame.slice(7); // drop 6-byte RACE header + 1-byte phaseId

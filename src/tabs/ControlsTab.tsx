@@ -42,7 +42,8 @@ import {
 } from "../session";
 import type { HrAncMode, HrClient, HrSettings } from "../lib/hr";
 import {
-  ANC_FILTER_LABELS,
+  ANC_SCENE_7X_LABELS,
+  ANC_SCENE_LABELS,
   HOLD_DURATION_LABELS,
   PRESS_SPEED_LABELS,
   WIND_SENSITIVITY_LABELS,
@@ -55,13 +56,15 @@ import {
 } from "../lib/yfy";
 import {
   HUILIAN_DOUBLE_TAP_OPTIONS,
-  HUILIAN_LONG_PRESS_OPTIONS,
+  getHuilianLongPressOptions,
   type HuilianClient,
   type HuilianNoiseMode,
   type HuilianSettings,
   type HuilianSpatialMode,
 } from "../lib/huilian";
 import { HuilianHearingCard, HuilianInfoStrip } from "../components/HuilianExtras";
+import { YfyExtras } from "../components/YfyExtras";
+import { HrExtras, HrInfoStrip } from "../components/HrExtras";
 import {
   Button,
   Card,
@@ -96,9 +99,13 @@ const levels = (labels: readonly string[]): SegOption<number>[] =>
 const PRESS_SPEED_OPTIONS = levels(PRESS_SPEED_LABELS);
 const HOLD_OPTIONS = levels(HOLD_DURATION_LABELS);
 const WIND_SENS_OPTIONS = levels(WIND_SENSITIVITY_LABELS);
-const ANC_FILTER_OPTIONS: SegOption<number>[] = [1, 2, 3].map((value) => ({
+const ANC_SCENE_OPTIONS: SegOption<number>[] = [1, 2, 3].map((value) => ({
   value,
-  label: ANC_FILTER_LABELS[value],
+  label: ANC_SCENE_LABELS[value],
+}));
+const ANC_SCENE_7X_OPTIONS: SegOption<number>[] = [1, 2, 3].map((value) => ({
+  value,
+  label: ANC_SCENE_7X_LABELS[value],
 }));
 const GESTURE_ACCEPT_OPTIONS: SegOption<"nod" | "shake">[] = [
   { value: "nod", label: "Nod accepts" },
@@ -177,9 +184,6 @@ const HL_SPATIAL_OPTIONS: SegOption<HuilianSpatialMode>[] = [
 ];
 
 const HL_DOUBLE_TAP: SelectOption<string>[] = HUILIAN_DOUBLE_TAP_OPTIONS.map(
-  (o) => ({ value: o.code, label: o.label }),
-);
-const HL_LONG_PRESS: SelectOption<string>[] = HUILIAN_LONG_PRESS_OPTIONS.map(
   (o) => ({ value: o.code, label: o.label }),
 );
 
@@ -558,8 +562,9 @@ function YfyControls({ session }: { session: YfySession }) {
     pressTimers.current[key] = window.setTimeout(run, 450);
   };
 
-  const lrRaw = settings.raw[YFY_SETTING_ID.LEFT_RIGHT_ADAPT] ?? 0;
-  const lrBase = lrRaw === 0xff ? 0 : lrRaw;
+  const ancSceneOptions = session.yfy.capabilities?.isAb157xAncScene
+    ? ANC_SCENE_7X_OPTIONS
+    : ANC_SCENE_OPTIONS;
 
   // Setting 36 reads 0xFF on builds like 865.10: the firmware doesn't say whether
   // multipoint exists or is on, so show "unknown" rather than a guessed state.
@@ -634,19 +639,23 @@ function YfyControls({ session }: { session: YfySession }) {
       pendingLeft: pending.ttL,
       pendingRight: pending.ttR,
     },
-    {
-      key: "ft",
-      badge: "5×",
-      title: "Five taps",
-      desc: "Quick shortcut",
-      options: YFY_FIVE_TAP,
-      left: settings.fiveTapL,
-      right: settings.fiveTapR,
-      onLeft: num("ftL", 14),
-      onRight: num("ftR", 15),
-      pendingLeft: pending.ftL,
-      pendingRight: pending.ftR,
-    },
+    ...(settings.fiveTapSupported
+      ? [
+          {
+            key: "ft",
+            badge: "5×",
+            title: "Five taps",
+            desc: "Quick shortcut",
+            options: YFY_FIVE_TAP,
+            left: settings.fiveTapL,
+            right: settings.fiveTapR,
+            onLeft: num("ftL", 14),
+            onRight: num("ftR", 15),
+            pendingLeft: pending.ftL,
+            pendingRight: pending.ftR,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -739,7 +748,8 @@ function YfyControls({ session }: { session: YfySession }) {
               />
             )}
             {!settings.adaptiveAncSupported &&
-              !settings.vividTransparencySupported && (
+              !settings.vividTransparencySupported &&
+              settings.windNoiseSupported && (
                 <ToggleRow
                   icon={Wind}
                   title="Wind Noise Reduction"
@@ -752,7 +762,8 @@ function YfyControls({ session }: { session: YfySession }) {
           </div>
           <div className="divide-y divide-line border-t border-line sm:border-t-0">
             {(settings.adaptiveAncSupported ||
-              settings.vividTransparencySupported) && (
+              settings.vividTransparencySupported) &&
+              settings.windNoiseSupported && (
               <ToggleRow
                 icon={Wind}
                 title="Wind Noise Reduction"
@@ -762,26 +773,28 @@ function YfyControls({ session }: { session: YfySession }) {
                 onChange={bool("wind", YFY_SETTING_ID.WIND_NOISE)}
               />
             )}
-            <ToggleRow
-              icon={MessageCircle}
-              title="Conversation Awareness"
-              desc="Lowers media when you start talking."
-              checked={settings.conversationAwareness}
-              pending={pending.conv}
-              onChange={(v) =>
-                void write("conv", async (y) => {
-                  const next = await y.setConversationAwareness(v);
-                  if (next.conversationAwareness !== v) {
-                    toast({
-                      tone: "warning",
-                      title: "Earbuds didn’t apply Conversation Awareness",
-                      body: "This firmware kept Conversation Awareness unchanged.",
-                    });
-                  }
-                  return next;
-                })
-              }
-            />
+            {settings.conversationAwarenessSupported && (
+              <ToggleRow
+                icon={MessageCircle}
+                title="Conversation Awareness"
+                desc="Lowers media when you start talking."
+                checked={settings.conversationAwareness}
+                pending={pending.conv}
+                onChange={(v) =>
+                  void write("conv", async (y) => {
+                    const next = await y.setConversationAwareness(v);
+                    if (next.conversationAwareness !== v) {
+                      toast({
+                        tone: "warning",
+                        title: "Earbuds didn’t apply Conversation Awareness",
+                        body: "This firmware kept Conversation Awareness unchanged.",
+                      });
+                    }
+                    return next;
+                  })
+                }
+              />
+            )}
           </div>
         </div>
         {(settings.windSensitivitySupported || !settings.adaptiveAnc) && (
@@ -801,10 +814,10 @@ function YfyControls({ session }: { session: YfySession }) {
             )}
             {!settings.adaptiveAnc && (
               <div>
-                <div className="eyebrow mb-2.5">ANC mic filter · advanced · setting 8</div>
+                <div className="eyebrow mb-2.5">ANC scene · setting 8</div>
                 <Segmented
-                  label="ANC microphone filter"
-                  options={ANC_FILTER_OPTIONS}
+                  label="ANC scene"
+                  options={ancSceneOptions}
                   value={settings.ancFilter}
                   pending={pending.ancFilter}
                   onChange={(v) =>
@@ -813,8 +826,8 @@ function YfyControls({ session }: { session: YfySession }) {
                       if (next.ancFilter !== v) {
                         toast({
                           tone: "warning",
-                          title: "Earbuds didn’t change ANC mic filter",
-                          body: "Switch to ANC mode with buds worn, or this firmware locks the filter.",
+                          title: "Earbuds didn’t change ANC scene",
+                          body: "Switch to ANC mode with buds worn, or this firmware locks the scene.",
                         });
                       }
                       return next;
@@ -822,7 +835,7 @@ function YfyControls({ session }: { session: YfySession }) {
                   }
                 />
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  Hybrid uses both mics and cancels the most. Change only to compare.
+                  Matches FlyCC’s ANC profile tuning for different environments.
                 </p>
               </div>
             )}
@@ -983,82 +996,102 @@ function YfyControls({ session }: { session: YfySession }) {
 
       {/* Spatial & gestures */}
       <Card
-        className="lg:col-span-7"
+        className={
+          settings.pressSensitivitySupported || settings.pressTimingSupported
+            ? "lg:col-span-7"
+            : "lg:col-span-12"
+        }
         icon={Rotate3d}
         eyebrow="Settings 20, 30, 34 & gyro"
         title="Spatial & Features"
       >
-        <div className="eyebrow mb-2.5">Spatial Audio · Head Tracking</div>
-        <Segmented
-          label="Head tracking"
-          options={HT_OPTIONS}
-          value={settings.headTracking}
-          pending={pending.ht}
-          onChange={(m) => void write("ht", (y) => y.setHeadTracking(m))}
-        />
-        <div className="mt-3 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+        {settings.headTrackingSupported && (
+          <>
+            <div className="eyebrow mb-2.5">Spatial Audio · Head Tracking</div>
+            <Segmented
+              label="Head tracking"
+              options={HT_OPTIONS}
+              value={settings.headTracking}
+              pending={pending.ht}
+              onChange={(m) => void write("ht", (y) => y.setHeadTracking(m))}
+            />
+          </>
+        )}
+        <div
+          className={cx(
+            "grid grid-cols-1 gap-x-8 sm:grid-cols-2",
+            settings.headTrackingSupported && "mt-3",
+          )}
+        >
           <div className="divide-y divide-line">
-            <ToggleRow
-              icon={Hand}
-              title="Head Gestures"
-              desc="Nod to accept, shake to decline."
-              checked={settings.headGestures}
-              pending={pending.gestures}
-              onChange={(v) =>
-                void write("gestures", (y) =>
-                  y.setHeadGestures(v, settings.headGesturesRaw),
-                )
-              }
-            />
-            <ToggleRow
-              icon={Gamepad2}
-              title="Game Mode"
-              desc="Low-latency audio."
-              checked={settings.gameMode}
-              pending={pending.game}
-              onChange={bool("game", YFY_SETTING_ID.GAME_MODE)}
-            />
-            <ToggleRow
-              icon={Ear}
-              title="In-Ear Detection"
-              desc="Pause when you take a bud out."
-              checked={settings.inEarDetection}
-              pending={pending.inEar}
-              onChange={bool("inEar", YFY_SETTING_ID.IN_EAR_DETECTION)}
-            />
+            {settings.headGesturesSupported && (
+              <ToggleRow
+                icon={Hand}
+                title="Head Gestures"
+                desc="Nod to accept, shake to decline."
+                checked={settings.headGestures}
+                pending={pending.gestures}
+                onChange={(v) =>
+                  void write("gestures", (y) =>
+                    y.setHeadGestures(v, settings.headGesturesRaw),
+                  )
+                }
+              />
+            )}
+            {settings.gameModeSupported && (
+              <ToggleRow
+                icon={Gamepad2}
+                title="Game Mode"
+                desc="Low-latency audio."
+                checked={settings.gameMode}
+                pending={pending.game}
+                onChange={bool("game", YFY_SETTING_ID.GAME_MODE)}
+              />
+            )}
+            {settings.inEarDetectionSupported && (
+              <ToggleRow
+                icon={Ear}
+                title="In-Ear Detection"
+                desc="Pause when you take a bud out."
+                checked={settings.inEarDetection}
+                pending={pending.inEar}
+                onChange={bool("inEar", YFY_SETTING_ID.IN_EAR_DETECTION)}
+              />
+            )}
           </div>
           <div className="divide-y divide-line border-t border-line sm:border-t-0">
-            <ToggleRow
-              icon={Mic}
-              title="Hey Siri"
-              desc="Voice wake on the earbuds."
-              checked={settings.heySiri}
-              pending={pending.siri}
-              onChange={bool("siri", YFY_SETTING_ID.HEY_SIRI)}
-            />
-            <ToggleRow
-              icon={Bell}
-              title="Case Chime"
-              desc="Sound when the case opens or charges."
-              checked={settings.caseChime}
-              pending={pending.chime}
-              onChange={bool("chime", YFY_SETTING_ID.CASE_CHIME)}
-            />
-            <ToggleRow
-              icon={ArrowLeftRight}
-              title="Auto-Switch L/R"
-              desc="Either bud can act as primary."
-              checked={settings.leftRightAdapt}
-              pending={pending.lr}
-              onChange={(v) =>
-                void write("lr", (y) =>
-                  y.setSetting(
-                    YFY_SETTING_ID.LEFT_RIGHT_ADAPT,
-                    v ? lrBase | 1 : lrBase & ~1,
-                  ),
-                )
-              }
-            />
+            {settings.heySiriSupported && (
+              <ToggleRow
+                icon={Mic}
+                title="Hey Siri"
+                desc="Voice wake on the earbuds."
+                checked={settings.heySiri}
+                pending={pending.siri}
+                onChange={bool("siri", YFY_SETTING_ID.HEY_SIRI)}
+              />
+            )}
+            {settings.caseChimeSupported && (
+              <ToggleRow
+                icon={Bell}
+                title="Case Chime"
+                desc="Sound when the case opens or charges."
+                checked={settings.caseChime}
+                pending={pending.chime}
+                onChange={bool("chime", YFY_SETTING_ID.CASE_CHIME)}
+              />
+            )}
+            {settings.leftRightAdaptSupported && (
+              <ToggleRow
+                icon={ArrowLeftRight}
+                title="Auto-Switch L/R"
+                desc="Either bud can act as primary."
+                checked={settings.leftRightAdapt}
+                pending={pending.lr}
+                onChange={(v) =>
+                  void write("lr", (y) => y.setLeftRightAdapt(v, true))
+                }
+              />
+            )}
             {settings.touchWhileWornSupported && (
               <ToggleRow
                 icon={TouchpadOff}
@@ -1071,141 +1104,160 @@ function YfyControls({ session }: { session: YfySession }) {
             )}
           </div>
         </div>
-        <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
-          <div>
-            <div className="eyebrow mb-2.5">Answer calls with</div>
-            <Segmented
-              label="Head gesture that accepts a call"
-              options={GESTURE_ACCEPT_OPTIONS}
-              value={settings.headGestureAcceptShake ? "shake" : "nod"}
-              pending={pending.gestureAccept}
-              disabled={!settings.headGestures}
-              onChange={(v) =>
-                void write("gestureAccept", (y) =>
-                  y.setHeadGestureAccept(v === "shake", settings.headGesturesRaw),
-                )
-              }
-            />
-            <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-              The other motion declines.
-            </p>
-          </div>
-          <div>
-            <div className="eyebrow mb-2.5">Head-tracking gyros</div>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                icon={Crosshair}
-                loading={pending.gyroCal}
-                onClick={() =>
-                  void write("gyroCal", (y) => y.calibrateGyro()).then(
-                    (r) => r && toast({ tone: "success", title: "Gyro calibrated", body: "Spatial audio re-centred." }),
-                  )
-                }
-              >
-                Calibrate
-              </Button>
-              <Button
-                size="sm"
-                icon={RefreshCw}
-                loading={pending.gyroSync}
-                onClick={() =>
-                  void write("gyroSync", (y) => y.syncGyro()).then(
-                    (r) => r && toast({ tone: "success", title: "Gyros synced", body: "Both buds share the same centre." }),
-                  )
-                }
-              >
-                Sync both buds
-              </Button>
-            </div>
-            <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-              Lay both buds flat and still, then calibrate. Fixes drifting spatial audio.
-            </p>
-          </div>
-        </div>
-      </Card>
-
-      {/* Press sensitivity */}
-      <Card
-        className="lg:col-span-5"
-        icon={AudioLines}
-        eyebrow="Settings 17, 18 & 19"
-        title="Press Sensitivity & Timing"
-      >
-        <p className="text-[13.5px] leading-relaxed text-ink-2">
-          How firmly the stems respond to a squeeze. Saves a moment after you
-          stop dragging.
-        </p>
-        <div className="mt-5 grid gap-6">
-          {(
-            [
-              ["L", "Left stem", pressL],
-              ["R", "Right stem", pressR],
-            ] as const
-          ).map(([side, label, val]) => (
-            <div key={side}>
-              <div className="mb-2 flex items-center justify-between">
-                <span className="flex items-center gap-2.5 text-[13.5px] font-medium">
-                  <span className="grid size-7 place-items-center rounded-lg border border-line bg-well text-ink-2">
-                    <BudGlyph side={side} size={16} />
-                  </span>
-                  {label}
-                </span>
-                <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
-                  {pending[`press${side}`] && (
-                    <span className="text-[11px] text-ink-3">saving…</span>
-                  )}
-                  {val}%
-                </span>
+        {(settings.headGesturesSupported || settings.headTrackingSupported) && (
+          <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+            {settings.headGesturesSupported && (
+              <div>
+                <div className="eyebrow mb-2.5">Answer calls with</div>
+                <Segmented
+                  label="Head gesture that accepts a call"
+                  options={GESTURE_ACCEPT_OPTIONS}
+                  value={settings.headGestureAcceptShake ? "shake" : "nod"}
+                  pending={pending.gestureAccept}
+                  disabled={!settings.headGestures}
+                  onChange={(v) =>
+                    void write("gestureAccept", (y) =>
+                      y.setHeadGestureAccept(v === "shake", settings.headGesturesRaw),
+                    )
+                  }
+                />
+                <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                  The other motion declines.
+                </p>
               </div>
-              <RangeSlider
-                label={`${label} press sensitivity`}
-                min={1}
-                max={100}
-                value={val}
-                onChange={(v) => schedulePress(side, v)}
-              />
-              <div className="mt-1 flex justify-between text-[11px] text-ink-3">
-                <span>Light</span>
-                <span>Firm</span>
+            )}
+            {settings.headTrackingSupported && (
+              <div>
+                <div className="eyebrow mb-2.5">Head-tracking gyros</div>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    icon={Crosshair}
+                    loading={pending.gyroCal}
+                    onClick={() =>
+                      void write("gyroCal", (y) => y.calibrateGyro()).then(
+                        (r) => r && toast({ tone: "success", title: "Gyro calibrated", body: "Spatial audio re-centred." }),
+                      )
+                    }
+                  >
+                    Calibrate
+                  </Button>
+                  <Button
+                    size="sm"
+                    icon={RefreshCw}
+                    loading={pending.gyroSync}
+                    onClick={() =>
+                      void write("gyroSync", (y) => y.syncGyro()).then(
+                        (r) => r && toast({ tone: "success", title: "Gyros synced", body: "Both buds share the same centre." }),
+                      )
+                    }
+                  >
+                    Sync both buds
+                  </Button>
+                </div>
+                <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                  Lay both buds flat and still, then calibrate. Fixes drifting spatial audio.
+                </p>
               </div>
-            </div>
-          ))}
-        </div>
-        {settings.pressTimingSupported && (
-          <div className="mt-5 grid gap-4 border-t border-line pt-4">
-            <div>
-              <div className="eyebrow mb-2.5 flex items-center gap-1.5">
-                <Timer size={12} /> Press speed · setting 19
-              </div>
-              <Segmented
-                label="Press speed"
-                options={PRESS_SPEED_OPTIONS}
-                value={settings.pressSpeed}
-                pending={pending.pressTiming}
-                onChange={(v) =>
-                  void write("pressTiming", (y) => y.setPressTiming(v, settings.holdDuration))
-                }
-              />
-              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                How quickly double and triple presses must follow each other.
-              </p>
-            </div>
-            <div>
-              <div className="eyebrow mb-2.5">Press-and-hold duration</div>
-              <Segmented
-                label="Press and hold duration"
-                options={HOLD_OPTIONS}
-                value={settings.holdDuration}
-                pending={pending.pressTiming}
-                onChange={(v) =>
-                  void write("pressTiming", (y) => y.setPressTiming(settings.pressSpeed, v))
-                }
-              />
-            </div>
+            )}
           </div>
         )}
       </Card>
+
+      {/* Press sensitivity */}
+      {(settings.pressSensitivitySupported || settings.pressTimingSupported) && (
+        <Card
+          className="lg:col-span-5"
+          icon={AudioLines}
+          eyebrow="Settings 17, 18 & 19"
+          title="Press Sensitivity & Timing"
+        >
+          {settings.pressSensitivitySupported && (
+            <>
+              <p className="text-[13.5px] leading-relaxed text-ink-2">
+                How firmly the stems respond to a squeeze. Saves a moment after you
+                stop dragging.
+              </p>
+              <div className="mt-5 grid gap-6">
+                {(
+                  [
+                    ["L", "Left stem", pressL],
+                    ["R", "Right stem", pressR],
+                  ] as const
+                ).map(([side, label, val]) => (
+                  <div key={side}>
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="flex items-center gap-2.5 text-[13.5px] font-medium">
+                        <span className="grid size-7 place-items-center rounded-lg border border-line bg-well text-ink-2">
+                          <BudGlyph side={side} size={16} />
+                        </span>
+                        {label}
+                      </span>
+                      <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
+                        {pending[`press${side}`] && (
+                          <span className="text-[11px] text-ink-3">saving…</span>
+                        )}
+                        {val}%
+                      </span>
+                    </div>
+                    <RangeSlider
+                      label={`${label} press sensitivity`}
+                      min={1}
+                      max={100}
+                      value={val}
+                      onChange={(v) => schedulePress(side, v)}
+                    />
+                    <div className="mt-1 flex justify-between text-[11px] text-ink-3">
+                      <span>Light</span>
+                      <span>Firm</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {settings.pressTimingSupported && (
+            <div
+              className={cx(
+                "grid gap-4",
+                settings.pressSensitivitySupported && "mt-5 border-t border-line pt-4",
+              )}
+            >
+              <div>
+                <div className="eyebrow mb-2.5 flex items-center gap-1.5">
+                  <Timer size={12} /> Press speed · setting 19
+                </div>
+                <Segmented
+                  label="Press speed"
+                  options={PRESS_SPEED_OPTIONS}
+                  value={settings.pressSpeed}
+                  pending={pending.pressTiming}
+                  onChange={(v) =>
+                    void write("pressTiming", (y) => y.setPressTiming(v, settings.holdDuration))
+                  }
+                />
+                <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                  How quickly double and triple presses must follow each other.
+                </p>
+              </div>
+              <div>
+                <div className="eyebrow mb-2.5">Press-and-hold duration</div>
+                <Segmented
+                  label="Press and hold duration"
+                  options={HOLD_OPTIONS}
+                  value={settings.holdDuration}
+                  pending={pending.pressTiming}
+                  onChange={(v) =>
+                    void write("pressTiming", (y) => y.setPressTiming(settings.pressSpeed, v))
+                  }
+                />
+              </div>
+            </div>
+          )}
+        </Card>
+      )}
+
+      <YfyExtras session={session} />
     </div>
   );
 }
@@ -1244,6 +1296,10 @@ function HuilianControls({ session }: { session: HuilianSession }) {
   const noiseOptions = HL_NOISE_OPTIONS.filter(
     (o) => o.value !== "adaptive" || info.supportsAdaptive,
   );
+  const hlLongPressOptions: SelectOption<string>[] = getHuilianLongPressOptions(
+    info.supportsAdaptive,
+    info.supportsSpatial,
+  ).map((o) => ({ value: o.code, label: o.label }));
 
   const remapRows: RemapRow<string>[] = [
     {
@@ -1270,7 +1326,7 @@ function HuilianControls({ session }: { session: HuilianSession }) {
       badge: "Hold",
       title: "Press & hold",
       desc: "Squeeze and hold the stem",
-      options: HL_LONG_PRESS,
+      options: hlLongPressOptions,
       left: settings.longPressLeft,
       right: settings.longPressRight,
       onLeft: (v) =>
@@ -1458,7 +1514,7 @@ const HR_ANC_OPTIONS: SegOption<HrAncMode>[] = [
 
 function HrControls({ session }: { session: HrSession }) {
   const { act, patchHrSettings, pending } = useSession();
-  const { settings } = session;
+  const { settings, info } = session;
 
   const write = async (
     key: string,
@@ -1478,26 +1534,29 @@ function HrControls({ session }: { session: HrSession }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <Card
-        className="lg:col-span-7"
-        icon={Waves}
-        eyebrow="BullSuper AT · AT+CE="
-        title="Noise Control"
-      >
-        <Segmented
-          tall
-          label="HR noise control mode"
-          options={HR_ANC_OPTIONS}
-          value={settings.ancMode}
-          pending={pending.hrAnc}
-          onChange={(m) =>
-            void write("hrAnc", { ancMode: m }, (hr) => hr.setAncMode(m))
-          }
-        />
-      </Card>
+      <HrInfoStrip />
+      {info.supportsAnc && (
+        <Card
+          className="lg:col-span-7"
+          icon={Waves}
+          eyebrow="BullSuper AT · AT+CE="
+          title="Noise Control"
+        >
+          <Segmented
+            tall
+            label="HR noise control mode"
+            options={HR_ANC_OPTIONS}
+            value={settings.ancMode}
+            pending={pending.hrAnc}
+            onChange={(m) =>
+              void write("hrAnc", { ancMode: m }, (hr) => hr.setAncMode(m))
+            }
+          />
+        </Card>
+      )}
 
       <Card
-        className="lg:col-span-5"
+        className={info.supportsAnc ? "lg:col-span-5" : "lg:col-span-12"}
         icon={Headphones}
         eyebrow="BullSuper AT"
         title="Sensors & Features"
@@ -1515,40 +1574,38 @@ function HrControls({ session }: { session: HrSession }) {
               )
             }
           />
-          <ToggleRow
-            icon={MessageCircle}
-            title="Conversation Awareness"
-            desc="Lower media when you speak."
-            checked={settings.conversationAwareness}
-            pending={pending.hrVad}
-            onChange={(v) =>
-              void write("hrVad", { conversationAwareness: v }, (hr) =>
-                hr.setConversationAwareness(v),
-              )
-            }
-          />
-          <ToggleRow
-            icon={Hand}
-            title="Head Gestures"
-            desc="Nod or shake your head to answer calls."
-            checked={settings.headGestures}
-            pending={pending.hrHead}
-            onChange={(v) =>
-              void write("hrHead", { headGestures: v }, (hr) =>
-                hr.setHeadGestures(v),
-              )
-            }
-          />
+          {info.supportsConversationAwareness && (
+            <ToggleRow
+              icon={MessageCircle}
+              title="Conversation Awareness"
+              desc="Lower media when you speak."
+              checked={settings.conversationAwareness}
+              pending={pending.hrVad}
+              onChange={(v) =>
+                void write("hrVad", { conversationAwareness: v }, (hr) =>
+                  hr.setConversationAwareness(v),
+                )
+              }
+            />
+          )}
+          {info.supportsHeadGestures && (
+            <ToggleRow
+              icon={Hand}
+              title="Head Gestures"
+              desc="Nod or shake your head to answer calls."
+              checked={settings.headGestures}
+              pending={pending.hrHead}
+              onChange={(v) =>
+                void write("hrHead", { headGestures: v }, (hr) =>
+                  hr.setHeadGestures(v),
+                )
+              }
+            />
+          )}
         </div>
       </Card>
 
-      <div className="notice notice-info lg:col-span-12">
-        <ShieldCheck size={16} className="mt-0.5 flex-none" />
-        <span>
-          Connected via BullSuper HR AT-over-SPP. Change Case, Left, and Right
-          serial numbers anytime in the Identity tab.
-        </span>
-      </div>
+      <HrExtras />
     </div>
   );
 }

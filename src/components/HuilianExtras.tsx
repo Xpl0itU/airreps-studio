@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Ear, HeartPulse, Info, MessageCircle } from "lucide-react";
+import {
+  BatteryCharging,
+  Ear,
+  HardDriveDownload,
+  HeartPulse,
+  Info,
+  MessageCircle,
+  RefreshCw,
+  SlidersHorizontal,
+  TriangleAlert,
+  Volume2,
+} from "lucide-react";
 import { useSession } from "../session";
 import {
   HUILIAN_EQ_CUSTOM_ID,
@@ -7,17 +18,34 @@ import {
   HUILIAN_HEARING_TUNES,
   hearingGains,
   hearingSliders,
+  huilianProductTypeName,
+  type HuilianCustomEqBand,
+  type HuilianCustomEqCapabilities,
+  type HuilianCustomEqConfig,
   type HuilianEqPresets,
+  type HuilianExtraInfo,
   type HuilianHearing,
 } from "../lib/huilian";
-import { Card, RangeSlider, Select, Spinner, ToggleRow } from "./ui";
+import { createDefaultBands } from "../lib/peq";
+import { cx, readStore } from "../util";
+import {
+  Button,
+  Card,
+  RangeSlider,
+  Segmented,
+  Select,
+  Spinner,
+  Switch,
+  ToggleRow,
+} from "./ui";
 
-type ExtraInfo = Awaited<
-  ReturnType<import("../lib/huilian").HuilianClient["readExtraInfo"]>
->;
+const EQ_STORE_KEY = "airreps.eq.v1";
 
 /** Load something from the connected Huilian once per connection. */
-function useHlRead<T>(key: string, fn: (hl: import("../lib/huilian").HuilianClient) => Promise<T>) {
+function useHlRead<T>(
+  key: string,
+  fn: (hl: import("../lib/huilian").HuilianClient) => Promise<T>,
+) {
   const { session, act } = useSession();
   const hl = session?.chipset === "huilian" ? session.hl : null;
   const [value, setValue] = useState<T | null | undefined>(undefined);
@@ -39,7 +67,17 @@ function useHlRead<T>(key: string, fn: (hl: import("../lib/huilian").HuilianClie
   return [value, setValue] as const;
 }
 
-const TUNE_OPTIONS = Object.keys(HUILIAN_HEARING_TUNES).map((k) => ({ value: k, label: k }));
+const TUNE_FAMILIES = [
+  { key: "Balanced", label: "Balanced" },
+  { key: "Volume", label: "Vocal Range" },
+  { key: "Brightness", label: "Brightness" },
+] as const;
+
+const TUNE_STRENGTHS = [
+  { key: "Soft", label: "Soft" },
+  { key: "Mid", label: "Mid" },
+  { key: "Strong", label: "Strong" },
+] as const;
 
 function tuneName(t: number[]): string {
   for (const [name, curve] of Object.entries(HUILIAN_HEARING_TUNES)) {
@@ -48,13 +86,91 @@ function tuneName(t: number[]): string {
   return "Custom";
 }
 
-/** StarFun "辅助听觉" (hearing assistance / custom transparency). */
+function splitTuneKey(name: string): {
+  family: "Balanced" | "Volume" | "Brightness";
+  strength: "Soft" | "Mid" | "Strong";
+  isCustom: boolean;
+} {
+  const parts = name.split(" · ");
+  if (
+    parts.length === 2 &&
+    (parts[0] === "Balanced" || parts[0] === "Volume" || parts[0] === "Brightness") &&
+    (parts[1] === "Soft" || parts[1] === "Mid" || parts[1] === "Strong")
+  ) {
+    return { family: parts[0], strength: parts[1], isCustom: false };
+  }
+  return { family: "Balanced", strength: "Mid", isCustom: true };
+}
+
+function readStoredEqBands(): HuilianCustomEqBand[] {
+  const raw = readStore(EQ_STORE_KEY);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as { bands?: HuilianCustomEqBand[] };
+      if (Array.isArray(parsed.bands) && parsed.bands.length > 0) {
+        return parsed.bands;
+      }
+    } catch {
+      // fall back to flat default bands
+    }
+  }
+  return createDefaultBands();
+}
+
+/**
+ * Keeps live unsolicited Huilian `0xC0` events (stem ANC/Spatial switches,
+ * battery/charging updates, setting changes) synchronized with the active session.
+ */
+export function HuilianLiveEventBridge() {
+  const { session, patchHlInfo, patchHlSettings } = useSession();
+  const hl = session?.chipset === "huilian" ? session.hl : null;
+
+  useEffect(() => {
+    if (!hl) return;
+    return hl.onEvent((ev) => {
+      if (ev.type === "battery") {
+        patchHlInfo({
+          batteryLeft: ev.batteryLeft,
+          batteryRight: ev.batteryRight,
+          batteryCase: ev.batteryCase,
+          leftConnected: ev.leftConnected,
+          rightConnected: ev.rightConnected,
+          leftCharging: ev.leftCharging,
+          rightCharging: ev.rightCharging,
+          caseCharging: ev.caseCharging,
+        });
+      } else if (ev.type === "noiseMode") {
+        patchHlSettings({ noiseMode: ev.mode });
+      } else if (ev.type === "spatialMode") {
+        patchHlSettings({ spatialMode: ev.mode });
+      } else if (ev.type === "settings") {
+        patchHlSettings(ev.patch);
+      }
+    });
+  }, [hl, patchHlInfo, patchHlSettings]);
+
+  return null;
+}
+
+/** StarFun Hearing Assistance / Custom Transparency (`C0 16`, `C0 72`, `C0 82`, `C0 0A`). */
 export function HuilianHearingCard({ className }: { className?: string }) {
-  const { act, pending } = useSession();
-  const [hearing, setHearing] = useHlRead("hlHearingRead", (hl) => hl.readHearing());
-  const [bothIn] = useHlRead("hlInEarRead", (hl) => hl.readBothInEar());
+  const { session, act, patchHlSettings, pending } = useSession();
+  const hl = session?.chipset === "huilian" ? session.hl : null;
+  const noiseMode =
+    session?.chipset === "huilian" ? session.settings.noiseMode : null;
+  const [hearing, setHearing] = useHlRead("hlHearingRead", (c) => c.readHearing());
+  const [bothIn, setBothIn] = useHlRead("hlInEarRead", (c) => c.readBothInEar());
+  const [splitEars, setSplitEars] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // Stay synced with live C0 0A in-ear pushes
+  useEffect(() => {
+    if (!hl) return;
+    return hl.onEvent((ev) => {
+      if (ev.type === "inEarStatus") setBothIn(ev.bothInEar);
+    });
+  }, [hl, setBothIn]);
 
   if (hearing === null) return null; // not supported by this firmware
 
@@ -74,10 +190,33 @@ export function HuilianHearingCard({ className }: { className?: string }) {
     }, debounce);
   };
 
+  const recheckInEar = () =>
+    void act(
+      "hlInEarCheck",
+      async (s) => {
+        if (s.chipset !== "huilian") return null;
+        return s.hl.readBothInEar();
+      },
+      { quiet: true },
+    ).then((v) => v !== undefined && setBothIn(v));
+
+  const switchToTransparency = () =>
+    void act(
+      "hlNoise",
+      async (s) => {
+        if (s.chipset !== "huilian") throw new Error("Needs a Huilian connection.");
+        await s.hl.setNoiseMode("transparency");
+        return true;
+      },
+      { success: "Switched to Transparency mode" },
+    ).then((ok) => ok && patchHlSettings({ noiseMode: "transparency" }));
+
   const h = hearing;
   const sliders = h ? hearingSliders(h) : { amplify: 0, balance: 0 };
   const setGains = (amplify: number, balance: number) =>
     h && push({ ...h, ...hearingGains(amplify, balance) }, 350);
+
+  const activeTune = h ? splitTuneKey(tuneName(h.aTune)) : null;
 
   return (
     <Card
@@ -85,6 +224,19 @@ export function HuilianHearingCard({ className }: { className?: string }) {
       icon={HeartPulse}
       eyebrow="StarFun · commands 0x16, 0x72, 0x82"
       title="Hearing Assistance"
+      actions={
+        h && (
+          <div className="flex items-center gap-2 text-[12px] text-ink-3">
+            <span>Split L/R</span>
+            <Switch
+              label="Independent left and right ear controls"
+              checked={splitEars}
+              disabled={!h.enable}
+              onChange={setSplitEars}
+            />
+          </div>
+        )
+      }
     >
       {h === undefined ? (
         <div className="flex items-center gap-2 text-[13px] text-ink-3">
@@ -97,8 +249,35 @@ export function HuilianHearingCard({ className }: { className?: string }) {
             ear. Works in Transparency mode.
           </p>
           {bothIn === false && (
-            <div className="notice notice-warn mt-3 flex items-center gap-2 text-[12.5px]">
-              <Ear size={14} /> Put both buds in your ears to hear changes as you make them.
+            <div className="notice notice-warn mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <span className="flex items-center gap-2">
+                <Ear size={14} /> Put both buds in your ears to hear changes as you make them.
+              </span>
+              <Button
+                size="sm"
+                variant="ghost"
+                icon={RefreshCw}
+                loading={pending.hlInEarCheck}
+                onClick={recheckInEar}
+              >
+                Re-check
+              </Button>
+            </div>
+          )}
+          {h.enable && noiseMode && noiseMode !== "transparency" && (
+            <div className="notice notice-info mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <span>
+                Currently in <span className="font-medium text-ink">{noiseMode}</span> mode.
+                Custom transparency is audible in Transparency mode.
+              </span>
+              <Button
+                size="sm"
+                variant="teal"
+                loading={pending.hlNoise}
+                onClick={switchToTransparency}
+              >
+                Switch to Transparency
+              </Button>
             </div>
           )}
           <div className="mt-2 divide-y divide-line">
@@ -110,61 +289,172 @@ export function HuilianHearingCard({ className }: { className?: string }) {
               pending={pending.hlHearing}
               onChange={(v) => push({ ...h, enable: v })}
             />
-            <ToggleRow
-              icon={MessageCircle}
-              title="Conversation Boost"
-              desc="Focus on the person talking in front of you."
-              checked={h.aConvBoost}
-              disabled={!h.enable}
-              onChange={(v) => push({ ...h, aConvBoost: v, bConvBoost: v })}
-            />
-          </div>
-          <div className={h.enable ? "mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2" : "mt-4 grid gap-x-10 gap-y-5 opacity-50 sm:grid-cols-2"}>
-            <div className="sm:col-span-2">
-              <div className="eyebrow mb-2">Tuning</div>
-              <Select
-                label="Hearing tuning curve"
-                value={tuneName(h.aTune)}
-                options={
-                  tuneName(h.aTune) === "Custom"
-                    ? [{ value: "Custom", label: "Custom (from earbuds)" }, ...TUNE_OPTIONS]
-                    : TUNE_OPTIONS
-                }
+            {!splitEars && (
+              <ToggleRow
+                icon={MessageCircle}
+                title="Conversation Boost"
+                desc="Focus on the person talking in front of you."
+                checked={h.aConvBoost}
                 disabled={!h.enable}
-                onChange={(k) => {
-                  const t = HUILIAN_HEARING_TUNES[k];
-                  if (t) push({ ...h, aTune: [...t], bTune: [...t] });
-                }}
+                onChange={(v) => push({ ...h, aConvBoost: v, bConvBoost: v })}
               />
-            </div>
-            {(
-              [
-                ["Amplification", "Softer", "Louder", -1, 1, sliders.amplify, (v: number) => setGains(v, sliders.balance)],
-                ["Balance", "Left", "Right", -1, 1, sliders.balance, (v: number) => setGains(sliders.amplify, v)],
-                ["Tone", "Darker", "Brighter", -1, 1, h.aTone, (v: number) => push({ ...h, aTone: v, bTone: v }, 350)],
-                ["Ambient noise reduction", "Off", "Max", 0, 1, h.aAmbientNr, (v: number) => push({ ...h, aAmbientNr: v, bAmbientNr: v }, 350)],
-              ] as const
-            ).map(([label, lo, hi, min, max, val, on]) => (
-              <div key={label}>
-                <div className="mb-1.5 flex justify-between text-[13px]">
-                  <span className="font-medium">{label}</span>
-                  <span className="font-mono tabular-nums text-ink-3">{val.toFixed(2)}</span>
+            )}
+          </div>
+          <div
+            className={cx(
+              "mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2",
+              !h.enable && "opacity-50",
+            )}
+          >
+            {/* StarFun 3x3 Tuning Matrix: Family (Balanced / Vocal Range / Brightness) x Strength (Soft / Mid / Strong) */}
+            <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
+              <div>
+                <div className="eyebrow mb-2 flex items-center justify-between">
+                  <span>Tuning profile</span>
+                  {activeTune?.isCustom && (
+                    <span className="badge text-[10px]">Custom from earbuds</span>
+                  )}
                 </div>
-                <RangeSlider
-                  label={label}
-                  min={min}
-                  max={max}
-                  step={0.05}
-                  value={val}
+                <Segmented
+                  label="Hearing tuning profile"
+                  options={TUNE_FAMILIES.map((f) => ({
+                    value: f.key,
+                    label: f.label,
+                  }))}
+                  value={activeTune?.family ?? "Balanced"}
                   disabled={!h.enable}
-                  onChange={on}
+                  onChange={(fam) => {
+                    const key = `${fam} · ${activeTune?.strength ?? "Mid"}`;
+                    const curve = HUILIAN_HEARING_TUNES[key];
+                    if (curve) push({ ...h, aTune: [...curve], bTune: [...curve] });
+                  }}
                 />
-                <div className="mt-1 flex justify-between text-[11px] text-ink-3">
-                  <span>{lo}</span>
-                  <span>{hi}</span>
-                </div>
               </div>
-            ))}
+              <div>
+                <div className="eyebrow mb-2">Strength</div>
+                <Segmented
+                  label="Hearing tuning strength"
+                  options={TUNE_STRENGTHS.map((s) => ({
+                    value: s.key,
+                    label: s.label,
+                  }))}
+                  value={activeTune?.strength ?? "Mid"}
+                  disabled={!h.enable}
+                  onChange={(str) => {
+                    const key = `${activeTune?.family ?? "Balanced"} · ${str}`;
+                    const curve = HUILIAN_HEARING_TUNES[key];
+                    if (curve) push({ ...h, aTune: [...curve], bTune: [...curve] });
+                  }}
+                />
+              </div>
+            </div>
+
+            {!splitEars ? (
+              (
+                [
+                  ["Amplification", "Softer", "Louder", -1, 1, sliders.amplify, (v: number) => setGains(v, sliders.balance)],
+                  ["Balance", "Left", "Right", -1, 1, sliders.balance, (v: number) => setGains(sliders.amplify, v)],
+                  ["Tone", "Darker", "Brighter", -1, 1, h.aTone, (v: number) => push({ ...h, aTone: v, bTone: v }, 350)],
+                  ["Ambient noise reduction", "Off", "Max", 0, 1, h.aAmbientNr, (v: number) => push({ ...h, aAmbientNr: v, bAmbientNr: v }, 350)],
+                ] as const
+              ).map(([label, lo, hi, min, max, val, on]) => (
+                <div key={label}>
+                  <div className="mb-1.5 flex justify-between text-[13px]">
+                    <span className="font-medium">{label}</span>
+                    <span className="font-mono tabular-nums text-ink-3">{val.toFixed(2)}</span>
+                  </div>
+                  <RangeSlider
+                    label={label}
+                    min={min}
+                    max={max}
+                    step={0.05}
+                    value={val}
+                    disabled={!h.enable}
+                    onChange={on}
+                  />
+                  <div className="mt-1 flex justify-between text-[11px] text-ink-3">
+                    <span>{lo}</span>
+                    <span>{hi}</span>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <>
+                {(
+                  [
+                    {
+                      title: "Ear A (Primary)",
+                      gain: h.aGain,
+                      tone: h.aTone,
+                      nr: h.aAmbientNr,
+                      conv: h.aConvBoost,
+                      onGain: (v: number) => push({ ...h, aGain: v }, 350),
+                      onTone: (v: number) => push({ ...h, aTone: v }, 350),
+                      onNr: (v: number) => push({ ...h, aAmbientNr: v }, 350),
+                      onConv: (v: boolean) => push({ ...h, aConvBoost: v }),
+                    },
+                    {
+                      title: "Ear B (Partner)",
+                      gain: h.bGain,
+                      tone: h.bTone,
+                      nr: h.bAmbientNr,
+                      conv: h.bConvBoost,
+                      onGain: (v: number) => push({ ...h, bGain: v }, 350),
+                      onTone: (v: number) => push({ ...h, bTone: v }, 350),
+                      onNr: (v: number) => push({ ...h, bAmbientNr: v }, 350),
+                      onConv: (v: boolean) => push({ ...h, bConvBoost: v }),
+                    },
+                  ] as const
+                ).map((ear) => (
+                  <div
+                    key={ear.title}
+                    className="grid gap-4 rounded-2xl border border-line bg-well p-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="eyebrow">{ear.title}</span>
+                      <label className="flex items-center gap-2 text-[12px] text-ink-2">
+                        Voice Boost
+                        <Switch
+                          label={`${ear.title} conversation boost`}
+                          checked={ear.conv}
+                          disabled={!h.enable}
+                          onChange={ear.onConv}
+                        />
+                      </label>
+                    </div>
+                    {(
+                      [
+                        ["Gain", "Softer", "Louder", -1, 1, ear.gain, ear.onGain],
+                        ["Tone", "Darker", "Brighter", -1, 1, ear.tone, ear.onTone],
+                        ["Ambient NR", "Off", "Max", 0, 1, ear.nr, ear.onNr],
+                      ] as const
+                    ).map(([label, lo, hi, min, max, val, on]) => (
+                      <div key={label}>
+                        <div className="mb-1 flex justify-between text-[12.5px]">
+                          <span className="font-medium">{label}</span>
+                          <span className="font-mono tabular-nums text-ink-3">
+                            {val.toFixed(2)}
+                          </span>
+                        </div>
+                        <RangeSlider
+                          label={`${ear.title} ${label}`}
+                          min={min}
+                          max={max}
+                          step={0.05}
+                          value={val}
+                          disabled={!h.enable}
+                          onChange={on}
+                        />
+                        <div className="mt-0.5 flex justify-between text-[10.5px] text-ink-3">
+                          <span>{lo}</span>
+                          <span>{hi}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </>
+            )}
           </div>
         </>
       )}
@@ -172,11 +462,188 @@ export function HuilianHearingCard({ className }: { className?: string }) {
   );
 }
 
-/** StarFun built-in EQ list (C090) with the custom curve as the last entry. */
+/**
+ * StarFun Custom EQ Pre-Gain (`C0 A3` param `0xDD`) & Flash Storage (`C0 92`/`C0 93`/`C0 94`/`C0 A4`).
+ * Lets Huilian users adjust pre-gain and persist their 10-band curve permanently to earbud flash.
+ */
+export function HuilianCustomEqFlashPanel({
+  onSelectCustom,
+}: {
+  onSelectCustom?: () => void;
+}) {
+  const { act, pending, toast } = useSession();
+  const [caps] = useHlRead<HuilianCustomEqCapabilities | null>(
+    "hlEqCaps",
+    (hl) => hl.readCustomEqCapabilities(),
+  );
+  const [stored, setStored] = useHlRead<
+    (HuilianCustomEqConfig & { rawLength: number }) | null
+  >("hlEqStored", (hl) => hl.readCustomEq());
+  const [preGain, setPreGain] = useState(0);
+  const preGainTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(preGainTimer.current), []);
+
+  useEffect(() => {
+    if (stored) setPreGain(Math.round(stored.preGain * 2) / 2);
+  }, [stored]);
+
+  if (caps === null && stored === null) return null;
+
+  const pushPreGain = (db: number) => {
+    setPreGain(db);
+    window.clearTimeout(preGainTimer.current);
+    preGainTimer.current = window.setTimeout(() => {
+      void act(
+        "hlEqPreGain",
+        async (s) => {
+          if (s.chipset !== "huilian") throw new Error("Needs a Huilian connection.");
+          await s.hl.setCustomEqPreGain(db);
+          return true;
+        },
+        { errorTitle: "Pre-gain update failed", quiet: true },
+      );
+    }, 280);
+  };
+
+  const refreshFlash = () =>
+    void act(
+      "hlEqReadFlash",
+      async (s) => {
+        if (s.chipset !== "huilian") throw new Error("Needs a Huilian connection.");
+        return s.hl.readCustomEq();
+      },
+      { errorTitle: "Could not read saved EQ" },
+    ).then((res) => {
+      if (res !== undefined) {
+        setStored(res);
+        if (res) {
+          toast({
+            tone: "info",
+            title: `Read ${res.bands.length}-band curve from earbud flash`,
+            body: `Pre-gain ${res.preGain >= 0 ? "+" : ""}${res.preGain.toFixed(1)} dB · ${res.rawLength} bytes`,
+          });
+        }
+      }
+    });
+
+  const saveToFlash = () =>
+    void act(
+      "hlEqSaveFlash",
+      async (s) => {
+        if (s.chipset !== "huilian") throw new Error("Needs a Huilian connection.");
+        const bands = readStoredEqBands();
+        const res = await s.hl.saveCustomEq(
+          { preGain, bands },
+          { paramTypes: caps?.paramTypes },
+        );
+        await s.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
+        const readBack = await s.hl.readCustomEq();
+        return { ...res, readBack };
+      },
+      {
+        errorTitle: "Save to earbud flash failed",
+        success: (r) =>
+          `Saved custom EQ to earbud flash (${r.bytesWritten} B in ${r.packets} packets)`,
+      },
+    ).then((res) => {
+      if (!res) return;
+      if (res.readBack) setStored(res.readBack);
+      onSelectCustom?.();
+    });
+
+  return (
+    <div className="mt-4 grid gap-4">
+      {caps?.supportsPreGain && (
+        <div>
+          <div className="mb-1.5 flex items-center justify-between text-[13px]">
+            <span className="flex items-center gap-1.5 font-medium">
+              <Volume2 size={14} className="text-ink-3" /> Pre-Gain · param 0xDD
+            </span>
+            <span className="font-mono tabular-nums text-ink-2">
+              {preGain >= 0 ? `+${preGain.toFixed(1)}` : preGain.toFixed(1)} dB
+            </span>
+          </div>
+          <RangeSlider
+            label="Custom EQ pre-gain"
+            min={-12}
+            max={12}
+            step={0.5}
+            value={preGain}
+            onChange={pushPreGain}
+          />
+          <div className="mt-1 flex justify-between text-[11px] text-ink-3">
+            <span>−12 dB</span>
+            <span>0 dB</span>
+            <span>+12 dB</span>
+          </div>
+        </div>
+      )}
+
+      <div className="rounded-xl border border-line bg-well p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="eyebrow flex items-center gap-1.5">
+              <SlidersHorizontal size={12} /> Earbud Flash EQ · commands 0x93, 0x94, 0xA4
+            </div>
+            <div className="mt-1 text-[12.5px] text-ink-2">
+              {stored === undefined ? (
+                <span className="inline-flex items-center gap-1.5 text-ink-3">
+                  <Spinner size={12} /> Checking saved curve…
+                </span>
+              ) : stored ? (
+                <span>
+                  Saved in flash: <span className="font-mono">{stored.bands.length} bands</span>
+                  {" · "}Pre-gain{" "}
+                  <span className="font-mono">
+                    {stored.preGain >= 0 ? "+" : ""}
+                    {stored.preGain.toFixed(1)} dB
+                  </span>
+                  {" · "}
+                  <span className="font-mono text-ink-3">{stored.rawLength} B</span>
+                </span>
+              ) : (
+                <span className="text-ink-3">
+                  No custom curve stored in flash yet.
+                </span>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={RefreshCw}
+              loading={pending.hlEqReadFlash}
+              onClick={refreshFlash}
+            >
+              Read
+            </Button>
+            <Button
+              size="sm"
+              variant="teal"
+              icon={HardDriveDownload}
+              loading={pending.hlEqSaveFlash}
+              onClick={saveToFlash}
+            >
+              Save to Flash
+            </Button>
+          </div>
+        </div>
+        <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
+          Writes the 10-band curve above into the earbuds’ SLEQ flash storage so it
+          survives reboots and activates the Custom preset.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** StarFun built-in EQ list (C090) + Custom EQ pre-gain & flash persistence (C092–C0A4). */
 export function HuilianEqPresetPicker() {
   const { act, pending } = useSession();
-  const [presets, setPresets] = useHlRead<HuilianEqPresets | null>("hlEqList", (hl) =>
-    hl.readEqPresets(),
+  const [presets, setPresets] = useHlRead<HuilianEqPresets | null>(
+    "hlEqList",
+    (hl) => hl.readEqPresets(),
   );
   if (!presets) return null;
   return (
@@ -207,37 +674,105 @@ export function HuilianEqPresetPicker() {
           ? "Custom is active: the 10-band curve above is what you hear."
           : "Pick Custom to make the 10-band curve above the active EQ."}
       </p>
+      <HuilianCustomEqFlashPanel
+        onSelectCustom={() =>
+          setPresets((p) => (p ? { ...p, current: HUILIAN_EQ_CUSTOM_ID } : p))
+        }
+      />
       <div className="divider my-5" />
     </div>
   );
 }
 
-/** Extra read-only facts the vendor app shows in its device page. */
+/**
+ * Extra read-only facts StarFun shows in its device/more page, plus live unsolicited
+ * event synchronization (`C0 09` battery/charging, `C0 58` spatial, `C0 59` ANC).
+ */
 export function HuilianInfoStrip() {
-  const [x] = useHlRead<ExtraInfo>("hlExtraInfo", (hl) => hl.readExtraInfo());
-  if (!x) return null;
-  const items: Array<[string, string]> = [];
-  if (x.deviceId) items.push(["Device ID", x.deviceId]);
-  if (x.product) items.push(["Product", x.product]);
-  if (x.productionDate) items.push(["Made", x.productionDate]);
-  if (x.otaSupported !== null) items.push(["Firmware updates", x.otaSupported ? "Supported" : "Not supported"]);
-  if (x.versionMismatch) items.push(["Warning", "Left and right firmware differ"]);
-  if (!items.length) return null;
+  const { session, setTab } = useSession();
+  const [x] = useHlRead<HuilianExtraInfo>("hlExtraInfo", (hl) => hl.readExtraInfo());
+  const info = session?.chipset === "huilian" ? session.info : null;
+
+  const items: Array<{ key: string; val: string; tone?: "warn" | "ok"; onClick?: () => void }> = [];
+  if (info?.productType) {
+    items.push({ key: "Form", val: huilianProductTypeName(info.productType) });
+  }
+  if (x?.deviceId) items.push({ key: "Device ID", val: x.deviceId });
+  if (x?.product) items.push({ key: "Product", val: x.product });
+  if (x?.productionDate) items.push({ key: "Made", val: x.productionDate });
+  if (x && x.otaSupported !== null) {
+    items.push({
+      key: "Firmware updates",
+      val: x.otaSupported ? "Supported" : "Not supported",
+    });
+  }
+
+  const chargingSides: string[] = [];
+  if (info?.leftCharging) chargingSides.push("L");
+  if (info?.rightCharging) chargingSides.push("R");
+  if (info?.caseCharging) chargingSides.push("Case");
+
+  if (x?.inOtaMode) {
+    items.push({
+      key: "Recovery",
+      val: "Incomplete firmware update — open Firmware tab",
+      tone: "warn",
+      onClick: () => setTab("firmware"),
+    });
+  }
+  if (x?.versionMismatch) {
+    items.push({
+      key: "Warning",
+      val: "Left and right firmware differ",
+      tone: "warn",
+    });
+  }
+  if (x?.singleBudOnly) {
+    items.push({
+      key: "Warning",
+      val: "Only one bud connected — take both out",
+      tone: "warn",
+    });
+  }
+
   return (
-    <div className="flex flex-wrap items-center gap-2 text-[12px] lg:col-span-12">
-      <Info size={13} className="text-ink-3" />
-      {items.map(([k, v]) => (
-        <span
-          key={k}
-          className={
-            k === "Warning"
-              ? "rounded-md border border-amber-500/40 px-2 py-1 text-amber-300"
-              : "rounded-md border border-line bg-well px-2 py-1 font-mono text-ink-2"
-          }
-        >
-          <span className="text-ink-3">{k}</span> {v}
-        </span>
-      ))}
-    </div>
+    <>
+      <HuilianLiveEventBridge />
+      {(items.length > 0 || chargingSides.length > 0) && (
+        <div className="flex flex-wrap items-center gap-2 text-[12px] lg:col-span-12">
+          <Info size={13} className="text-ink-3" />
+          {items.map((item) =>
+            item.onClick ? (
+              <button
+                key={`${item.key}-${item.val}`}
+                type="button"
+                onClick={item.onClick}
+                className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-amber-300 hover:bg-amber-500/20"
+              >
+                <TriangleAlert size={12} />
+                <span className="font-medium">{item.key}:</span> {item.val}
+              </button>
+            ) : (
+              <span
+                key={`${item.key}-${item.val}`}
+                className={
+                  item.tone === "warn"
+                    ? "inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 px-2 py-1 text-amber-300"
+                    : "rounded-md border border-line bg-well px-2 py-1 font-mono text-ink-2"
+                }
+              >
+                {item.tone === "warn" && <TriangleAlert size={12} />}
+                <span className="text-ink-3">{item.key}</span> {item.val}
+              </span>
+            ),
+          )}
+          {chargingSides.length > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-1 font-mono text-emerald-300">
+              <BatteryCharging size={12} /> Charging {chargingSides.join(" / ")}
+            </span>
+          )}
+        </div>
+      )}
+    </>
   );
 }

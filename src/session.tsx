@@ -29,6 +29,7 @@ import {
   HUILIAN_SPP_UUID,
   HuilianClient,
   HuilianDemoTransport,
+  decodeHuilianBatteryPayload,
   type HuilianDeviceInfo,
   type HuilianSettings,
 } from "./lib/huilian";
@@ -721,50 +722,43 @@ export function SessionProvider({ children }: { children: ReactNode }) {
            result.batteryUpdatedAt >= current.info.batteryUpdatedAt)) patchInfo(result);
       return;
     }
-    const reading = await act<BatteryReading>(
-      "battery",
-      async (s) => {
-        if (s.chipset === "hr") {
-          const b = await s.hr.refreshBattery();
-          return {
-            left: b.left,
-            right: b.right,
-            case: b.case,
-            agent: b.left,
-            partner: b.right,
-          };
-        }
-        if (s.chipset === "huilian") {
+    if (previous?.chipset === "hr") {
+      const result = await act(
+        "battery",
+        (s) => {
+          if (s.chipset !== "hr") throw new Error("Device changed during refresh.");
+          return s.hr.refreshBattery();
+        },
+        { errorTitle: "Battery read failed" },
+      );
+      if (result && previous.id === sessionRef.current?.id) {
+        patchHrInfo({
+          batteryLeft: result.left,
+          batteryRight: result.right,
+          batteryCase: result.case,
+          batteryCharging: result.charging,
+          leftConnected: result.left !== null,
+          rightConnected: result.right !== null,
+        });
+      }
+      return;
+    }
+    if (previous?.chipset === "huilian") {
+      const snap = await act(
+        "battery",
+        async (s) => {
+          if (s.chipset !== "huilian") {
+            throw new Error("Device changed during refresh.");
+          }
           const r = await s.hl.sendHex("C009", 1500);
-          const pct = (b: number | undefined) =>
-            b === undefined || b === 0xff ? null : b;
-          const right = pct(r[3]);
-          const left = pct(r[4]);
-          return { left, right, case: pct(r[5]), agent: left, partner: right };
-        }
-        throw new Error("Device changed during refresh.");
-      },
-      { errorTitle: "Battery read failed" },
-    );
-    if (!reading || previous?.id !== sessionRef.current?.id) return;
-    const s = sessionRef.current;
-    if (!s) return;
-    if (s.chipset === "hr") {
-      patchHrInfo({
-        batteryLeft: reading.left,
-        batteryRight: reading.right,
-        batteryCase: reading.case,
-        leftConnected: reading.left !== null,
-        rightConnected: reading.right !== null,
-      });
-    } else if (s.chipset === "huilian") {
-      patchHlInfo({
-        batteryLeft: reading.left,
-        batteryRight: reading.right,
-        batteryCase: reading.case,
-        leftConnected: reading.left !== null,
-        rightConnected: reading.right !== null,
-      });
+          return decodeHuilianBatteryPayload(r.length >= 6 ? r.subarray(3, 6) : null);
+        },
+        { errorTitle: "Battery read failed" },
+      );
+      if (snap && previous.id === sessionRef.current?.id) {
+        patchHlInfo(snap);
+      }
+      return;
     }
   }, [act, patchHlInfo, patchHrInfo, patchInfo]);
 
