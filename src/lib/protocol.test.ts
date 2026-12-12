@@ -15,7 +15,11 @@ import {
   AIROHA_GATT_SERVICE_UUID,
   AIROHA_GATT_TX_UUID,
   DemoTransport,
+  HUILIAN_GATT_RX_UUID,
+  HUILIAN_GATT_SERVICE_UUID,
+  HUILIAN_GATT_TX_UUID,
   WebBluetoothRaceTransport,
+  formatWebSerialOpenError,
 } from "./transport";
 import {
   YFY_SETTING_ID,
@@ -1087,6 +1091,108 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
     } finally {
       vi.stubGlobal("navigator", origNav);
     }
+  });
+
+  it("falls back to Huilian StarFun BLE GATT (0xFFF0) when Airoha service is absent", async () => {
+    const writes: Uint8Array[] = [];
+    const rxListeners = new Set<(ev: Event) => void>();
+    const txChar = {
+      properties: { write: true, writeWithoutResponse: true },
+      startNotifications: async () => txChar,
+      writeValueWithResponse: async (buf: BufferSource) => {
+        writes.push(
+          buf instanceof Uint8Array
+            ? buf.slice()
+            : new Uint8Array(buf as ArrayBuffer).slice(),
+        );
+      },
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    };
+    const rxChar = {
+      value: null as DataView | null,
+      properties: { notify: true },
+      startNotifications: async () => rxChar,
+      stopNotifications: async () => rxChar,
+      addEventListener: (_e: string, cb: (ev: Event) => void) => rxListeners.add(cb),
+      removeEventListener: (_e: string, cb: (ev: Event) => void) => rxListeners.delete(cb),
+    };
+    const gattServer = {
+      connected: true,
+      connect: async () => gattServer,
+      disconnect: () => {
+        gattServer.connected = false;
+      },
+      getPrimaryService: async (uuid: string) => {
+        if (uuid === AIROHA_GATT_SERVICE_UUID) {
+          throw new Error("Service not found");
+        }
+        if (uuid === HUILIAN_GATT_SERVICE_UUID) {
+          return {
+            getCharacteristic: async (cUuid: string) => {
+              if (cUuid === HUILIAN_GATT_TX_UUID) return txChar;
+              if (cUuid === HUILIAN_GATT_RX_UUID) return rxChar;
+              throw new Error(`Unexpected char ${cUuid}`);
+            },
+          };
+        }
+        throw new Error(`Unexpected service ${uuid}`);
+      },
+    };
+    let requestedServices: string[] = [];
+    const origNav = globalThis.navigator;
+    vi.stubGlobal("navigator", {
+      bluetooth: {
+        requestDevice: async (opts: { optionalServices?: string[] }) => {
+          requestedServices = opts.optionalServices ?? [];
+          return {
+            name: "AirPods Pro V5.4 Huilian",
+            gatt: gattServer,
+            addEventListener: () => {},
+            removeEventListener: () => {},
+          };
+        },
+      },
+    });
+    try {
+      const transport = await WebBluetoothRaceTransport.connect();
+      expect(requestedServices).toContain(AIROHA_GATT_SERVICE_UUID);
+      expect(requestedServices).toContain(HUILIAN_GATT_SERVICE_UUID);
+      expect(transport.protocol).toBe("huilian");
+      expect(transport.name).toContain("StarFun");
+
+      const received: Uint8Array[] = [];
+      transport.onData((chunk) => received.push(chunk));
+      const txFrame = new Uint8Array([0xc0, 0x01, 0x02, 0xaa, 0xbb]);
+      await transport.write(txFrame);
+      expect(writes).toEqual([txFrame]);
+
+      const rxFrame = new Uint8Array([0xc0, 0x01, 0x02, 0x53, 0x4c]);
+      rxChar.value = new DataView(rxFrame.buffer);
+      for (const cb of rxListeners) {
+        cb({ target: rxChar } as unknown as Event);
+      }
+      expect(received).toEqual([rxFrame]);
+      await transport.close();
+    } finally {
+      vi.stubGlobal("navigator", origNav);
+    }
+  });
+
+  it("formats macOS IOBluetooth RFCOMM caveats for SPP vs Airoha RACE open errors", () => {
+    const sppMsg = formatWebSerialOpenError(
+      "Failed to open serial port.",
+      "00001101-0000-1000-8000-00805f9b34fb",
+    );
+    expect(sppMsg).toContain("SL_SPP");
+    expect(sppMsg).toContain("channel 3 as channel 1");
+
+    const raceMsg = formatWebSerialOpenError(
+      "Failed to open serial port.",
+      "00000000-0000-0000-0099-aabbccddeeff",
+    );
+    expect(raceMsg).toContain("AB1562AE");
+    expect(raceMsg).toContain("Headset_HS");
   });
 });
 

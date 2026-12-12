@@ -24,6 +24,24 @@ export const AIROHA_GATT_SERVICE_UUID = "5052494d-2dab-0341-6972-6f6861424c45";
 export const AIROHA_GATT_TX_UUID = "43484152-2dab-3241-6972-6f6861424c45";
 export const AIROHA_GATT_RX_UUID = "43484152-2dab-3141-6972-6f6861424c45";
 
+/** Optional Huilian StarFun BLE GATT UUIDs (`BTConfig.java`). */
+export const HUILIAN_GATT_SERVICE_UUID = "0000fff0-0000-1000-8000-00805f9b34fb";
+export const HUILIAN_GATT_TX_UUID = "0000fff1-0000-1000-8000-00805f9b34fb";
+export const HUILIAN_GATT_RX_UUID = "0000fff2-0000-1000-8000-00805f9b34fb";
+
+export type BleGattProtocol = "airoha" | "huilian";
+
+const STANDARD_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
+
+/** Format a friendly Web Serial `port.open()` error including macOS IOBluetooth RFCOMM caveats. */
+export function formatWebSerialOpenError(base: string, serviceUuid: string): string {
+  const isSpp = serviceUuid.toLowerCase() === STANDARD_SPP_UUID;
+  const macHint = isSpp
+    ? "Note: on macOS, IOBluetooth misreads Huilian’s SL_SPP RFCOMM channel (channel 3 as channel 1 / Handsfree), which macOS locks — use Chrome/Edge on Windows or Linux, or StarFun / BullSuper on Android for affected units."
+    : "Note: some older AB1562AE models (like Pro 2 V5.2 TB) share RFCOMM channel 1 with Headset_HS, which macOS locks — use Windows, Linux, or FlyCC on Android for those units.";
+  return `${base} (service: ${serviceUuid})\nMake sure both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone. On macOS, if Bluetooth was restarted or a tab dropped, fully quit (⌘Q) and reopen your browser. ${macHint}`;
+}
+
 export interface WebSerialSupport {
   supported: boolean;
   reason?: string;
@@ -211,9 +229,7 @@ export class WebSerialTransport implements ByteTransport {
     const base = lastErr instanceof Error ? lastErr.message : String(lastErr);
     const info = port.getInfo?.();
     const svc = info?.bluetoothServiceClassId ?? "none";
-    throw new Error(
-      `${base} (service: ${svc})\nMake sure both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone. On macOS, if Bluetooth was restarted or a tab dropped, fully quit (⌘Q) and reopen your browser. Note: some older AB1562AE models (like Pro 2 V5.2 TB) share RFCOMM channel 1 with Headset_HS, which macOS locks — use Windows, Linux, or FlyCC on Android for those units.`,
-    );
+    throw new Error(formatWebSerialOpenError(base, svc));
   }
 
   static async connect(): Promise<WebSerialTransport> {
@@ -458,6 +474,7 @@ function withStageTimeout<T>(
 export class WebBluetoothRaceTransport implements ByteTransport {
   readonly kind = "webbluetooth" as const;
   readonly name: string;
+  readonly protocol: BleGattProtocol;
   private device: BluetoothDeviceLike;
   private tx: GattCharacteristicLike;
   private rx: GattCharacteristicLike;
@@ -476,11 +493,13 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     tx: GattCharacteristicLike,
     rx: GattCharacteristicLike,
     name: string,
+    protocol: BleGattProtocol = "airoha",
   ) {
     this.device = device;
     this.tx = tx;
     this.rx = rx;
     this.name = name;
+    this.protocol = protocol;
     this.useWriteWithResponse =
       tx.properties?.write !== false &&
       typeof tx.writeValueWithResponse === "function";
@@ -525,7 +544,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     // Call requestDevice synchronously as the first await to preserve Chrome's user gesture.
     const device = await bt.requestDevice({
       acceptAllDevices: true,
-      optionalServices: [AIROHA_GATT_SERVICE_UUID],
+      optionalServices: [AIROHA_GATT_SERVICE_UUID, HUILIAN_GATT_SERVICE_UUID],
     });
     if (activeGlobalTransport) {
       try {
@@ -564,21 +583,47 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       const discoverySec = Math.max(1, Math.round(discoveryTimeoutMs / 1000));
       const transport = await withStageTimeout(
         (async () => {
-          const service = await server.getPrimaryService(
-            AIROHA_GATT_SERVICE_UUID,
+          let tx: GattCharacteristicLike;
+          let rx: GattCharacteristicLike;
+          let protocol: BleGattProtocol = "airoha";
+          let label: string;
+          try {
+            const service = await server.getPrimaryService(
+              AIROHA_GATT_SERVICE_UUID,
+            );
+            tx = await service.getCharacteristic(AIROHA_GATT_TX_UUID);
+            rx = await service.getCharacteristic(AIROHA_GATT_RX_UUID);
+            label = device.name
+              ? `${device.name} · BLE GATT (RACE)`
+              : "Bluetooth LE GATT (RACE)";
+          } catch (airohaErr) {
+            try {
+              const hlService = await server.getPrimaryService(
+                HUILIAN_GATT_SERVICE_UUID,
+              );
+              tx = await hlService.getCharacteristic(HUILIAN_GATT_TX_UUID);
+              rx = await hlService.getCharacteristic(HUILIAN_GATT_RX_UUID);
+              protocol = "huilian";
+              label = device.name
+                ? `${device.name} · BLE GATT (StarFun)`
+                : "Bluetooth LE GATT (StarFun)";
+            } catch {
+              throw airohaErr;
+            }
+          }
+          const t = new WebBluetoothRaceTransport(
+            device,
+            tx,
+            rx,
+            label,
+            protocol,
           );
-          const tx = await service.getCharacteristic(AIROHA_GATT_TX_UUID);
-          const rx = await service.getCharacteristic(AIROHA_GATT_RX_UUID);
-          const label = device.name
-            ? `${device.name} · BLE GATT (RACE)`
-            : "Bluetooth LE GATT (RACE)";
-          const t = new WebBluetoothRaceTransport(device, tx, rx, label);
           await rx.startNotifications();
           return t;
         })(),
         discoveryTimeoutMs,
         () => server.disconnect(),
-        `BLE GATT Airoha service discovery timed out after ${discoverySec}s. ` +
+        `BLE GATT service discovery timed out after ${discoverySec}s. ` +
           "Make sure both earbuds are awake and advertising BLE, then retry.",
         (lateTransport) => {
           void lateTransport.close();
@@ -598,8 +643,8 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       }
       const msg = e instanceof Error ? e.message : String(e);
       throw new Error(
-        `Airoha BLE GATT RACE service was not found on this device (${msg}). ` +
-          "Make sure you selected your TigerBuilder earbuds while they are advertising BLE (on macOS, disconnect them in Bluetooth settings or open the lid in pairing mode).",
+        `Neither Airoha RACE nor Huilian StarFun BLE GATT service was found on this device (${msg}). ` +
+          "Make sure you selected your earbuds while they are advertising BLE (on macOS, disconnect them in Bluetooth settings or open the lid in pairing mode).",
       );
     }
   }

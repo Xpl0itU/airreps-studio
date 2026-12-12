@@ -261,6 +261,33 @@ class LeasedTransport implements ByteTransport {
   }
 }
 
+function isMacOsHost(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /Mac|Macintosh/i.test(navigator.platform || navigator.userAgent || "");
+}
+
+/**
+ * Format the error shown when auto-connect opened a port but none of the three
+ * chipsets answered its handshake. Includes macOS IOBluetooth SL_SPP guidance
+ * when a standard SPP (0x1101) port timed out on macOS (Issue #6).
+ */
+export function formatAutoHandshakeError(
+  hint: "airoha" | "spp",
+  failures: string[],
+  isMac = isMacOsHost(),
+): string {
+  const macSppNote =
+    isMac && hint === "spp"
+      ? " On macOS, IOBluetooth misreads Huilian’s SL_SPP SDP record (opening RFCOMM channel 1 / Handsfree instead of channel 3), causing all handshakes to time out — use Chrome/Edge on Windows or Linux, or StarFun / BullSuper on Android."
+      : "";
+  return (
+    "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), or HR (BullSuper) handshake, so nothing was modified. " +
+    "Check that both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone." +
+    macSppNote +
+    (failures.length ? `\n${failures.join("\n")}` : "")
+  );
+}
+
 const CHIPSET_NAME: Record<Chipset, string> = {
   yfy: "TigerBuilder (Airoha)",
   huilian: "Huilian (StarFun)",
@@ -500,10 +527,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           const bleTransport = await WebBluetoothRaceTransport.connect();
           transport = bleTransport;
           closer = () => bleTransport.close();
-          next = await openYfy(
-            bleTransport,
-            "Bluetooth LE GATT · Airoha RACE (Beta)",
-          );
+          next =
+            bleTransport.protocol === "huilian"
+              ? await openHuilian(
+                  bleTransport,
+                  "Bluetooth LE GATT · StarFun 0xC0 (Beta)",
+                )
+              : await openYfy(
+                  bleTransport,
+                  "Bluetooth LE GATT · Airoha RACE (Beta)",
+                );
         } else if (opts.target === "airoha") {
           const serialTransport = await WebSerialTransport.connect();
           transport = serialTransport;
@@ -540,11 +573,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             }
           }
           if (!found) {
-            throw new Error(
-              "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), or HR (BullSuper) handshake, so nothing was modified. " +
-                "Check that both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone." +
-                (failures.length ? `\n${failures.join("\n")}` : ""),
-            );
+            throw new Error(formatAutoHandshakeError(auto.hint, failures));
           }
           next = found;
         }
