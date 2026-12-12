@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { RaceClient } from "./race";
 import { DemoTransport } from "./transport";
-import { YfyDevice } from "./yfy";
+import {
+  YfyDevice,
+  buildLegacyConfigFrame,
+  parseYfyStatusEvent,
+} from "./yfy";
 
 describe("YFY extended settings (FlyCC SettingFragment)", () => {
   it("reads and writes press timing, wind sensitivity, ANC filter, touch-when-worn and gesture direction", async () => {
@@ -41,5 +45,29 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     s = await dev.syncGyro();
     expect(Array.from(s.raw)).toEqual(Array.from(before));
     await race.close();
+  });
+
+  it("parses unsolicited 0x0D ANC and game mode notifications and builds legacy 0x0B frames", () => {
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x08, 2]))).toEqual({
+      ancMode: "anc",
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x08, 3]))).toEqual({
+      ancMode: "transparency",
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x08, 4]))).toEqual({
+      ancMode: "adaptive",
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x07, 1]))).toEqual({
+      gameMode: true,
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x09, 1]))).toBeNull();
+
+    const base = new Uint8Array(38);
+    base[0] = 0x0a;
+    base[9] = 1;
+    const frame = buildLegacyConfigFrame(base, 9, 2);
+    // 6-byte RACE header + payload starting with 0x0B and byte 9 updated to 2
+    expect(frame[6]).toBe(0x0b);
+    expect(frame[6 + 9]).toBe(2);
   });
 });

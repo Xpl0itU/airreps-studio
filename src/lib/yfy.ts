@@ -20,6 +20,7 @@ import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot 
 export const YFY_SUB = {
   CHECK_DEVICE: 0x09,
   GET_SETTINGS: 0x0a,
+  SET_CONFIG_LEGACY: 0x0b,
   STATUS: 0x0d,
   SET_SETTING: 0x0f,
 } as const;
@@ -169,6 +170,53 @@ export function buildReadSettingsFrame(): Uint8Array {
   );
 }
 
+export function decodeAncMode(code: number): AncMode {
+  return code === 2
+    ? "anc"
+    : code === 3
+      ? "transparency"
+      : code === 4
+        ? "adaptive"
+        : "off";
+}
+
+export function encodeAncMode(mode: AncMode): number {
+  return mode === "anc"
+    ? 2
+    : mode === "transparency"
+      ? 3
+      : mode === "adaptive"
+        ? 4
+        : 1;
+}
+
+export function parseYfyStatusEvent(
+  payload: Uint8Array,
+): Partial<Pick<YfySettings, "ancMode" | "gameMode">> | null {
+  if (payload.length < 3 || payload[0] !== YFY_SUB.STATUS) return null;
+  // Verified from FlyCC SettingFragment.ab157x_handle_0x0D:
+  // bArr[6]=0x0D (payload[0]), bArr[7]=type (payload[1]), bArr[8]=value (payload[2]).
+  if (payload[1] === 0x08 && payload[2] >= 1 && payload[2] <= 4) {
+    return { ancMode: decodeAncMode(payload[2]) };
+  }
+  if (payload[1] === 0x07 && (payload[2] === 0 || payload[2] === 1)) {
+    return { gameMode: payload[2] === 1 };
+  }
+  return null;
+}
+
+export function buildLegacyConfigFrame(
+  rawSettings: Uint8Array,
+  settingId: number,
+  value: number,
+): Uint8Array {
+  const payload = new Uint8Array(Math.max(38, rawSettings.length, settingId + 1));
+  payload.set(rawSettings);
+  payload[0] = YFY_SUB.SET_CONFIG_LEGACY;
+  payload[settingId] = value & 0xff;
+  return buildRaceFrame(RACE_CMD.YFY_VENDOR, payload);
+}
+
 export function buildSetSettingFrame(
   settingId: number,
   value: number,
@@ -215,14 +263,7 @@ export function parseYfySettings(payload: Uint8Array): YfySettings | null {
   }
 
   const ancCode = byteAt(payload, YFY_SETTING_ID.ANC_MODE, 1);
-  const ancMode: AncMode =
-    ancCode === 2
-      ? "anc"
-      : ancCode === 3
-        ? "transparency"
-        : ancCode === 4
-          ? "adaptive"
-          : "off";
+  const ancMode: AncMode = decodeAncMode(ancCode);
 
   const htCode = byteAt(payload, YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, 1);
   const headTracking: HeadTrackingMode =
@@ -317,6 +358,9 @@ function decodeName(bytes: Uint8Array | null): string | null {
 export class YfyDevice {
   private requiresAppleName = false;
   private verifiedYfy = false;
+  /** FlyCC SettingFragment: USE_NEW_PROTOCAL = (checkDevice[2] & 0x80) === 0x80. */
+  private useNewProtocol = true;
+  private lastRawSettings: Uint8Array | null = null;
 
   constructor(public readonly race: RaceClient) {}
 
@@ -417,7 +461,9 @@ export class YfyDevice {
           f.payload[0] === YFY_SUB.GET_SETTINGS,
         2000,
       );
-      return parseYfySettings(resp.payload);
+      const parsed = parseYfySettings(resp.payload);
+      if (parsed) this.lastRawSettings = parsed.raw.slice();
+      return parsed;
     } catch {
       return null;
     }
@@ -427,6 +473,9 @@ export class YfyDevice {
     try {
       const chk = await this.race.request(buildCheckDeviceFrame(),
         (f) => f.cmd === RACE_CMD.YFY_VENDOR && f.payload[0] === YFY_SUB.CHECK_DEVICE, 1500);
+      if (chk.payload.length >= 3) {
+        this.useNewProtocol = (chk.payload[2] & 0x80) === 0x80;
+      }
       return parseYfyBattery(chk.payload);
     } catch {
       return null;
@@ -450,6 +499,17 @@ export class YfyDevice {
     });
   }
 
+  /** Listen for unsolicited 0x2100/0x0D status notifications (ANC mode, game mode). */
+  onStatus(
+    callback: (patch: Partial<Pick<YfySettings, "ancMode" | "gameMode">>) => void,
+  ): () => void {
+    return this.race.onFrame((frame) => {
+      if (frame.cmd !== RACE_CMD.YFY_VENDOR) return;
+      const patch = parseYfyStatusEvent(frame.payload);
+      if (patch) callback(patch);
+    });
+  }
+
   private assertVerified(): void {
     if (!this.verifiedYfy) {
       throw new Error(
@@ -458,18 +518,48 @@ export class YfyDevice {
     }
   }
 
+  private async sendSettingCommand(settingId: number, value: number): Promise<void> {
+    if (this.useNewProtocol || !this.lastRawSettings) {
+      await this.race.request(
+        buildSetSettingFrame(settingId, value),
+        (f) =>
+          f.cmd === RACE_CMD.YFY_VENDOR &&
+          f.type === RACE_TYPE_RESPONSE &&
+          f.payload.length >= 1 &&
+          f.payload[0] === YFY_SUB.SET_SETTING,
+        2000,
+      );
+      return;
+    }
+    try {
+      await this.race.request(
+        buildLegacyConfigFrame(this.lastRawSettings, settingId, value),
+        (f) =>
+          f.cmd === RACE_CMD.YFY_VENDOR &&
+          f.type === RACE_TYPE_RESPONSE &&
+          f.payload.length >= 1 &&
+          f.payload[0] === YFY_SUB.SET_CONFIG_LEGACY,
+        1500,
+      );
+    } catch {
+      // Fallback to 0x0F if the bud advertises bit 7 clear but still accepts single-setting writes.
+      await this.race.request(
+        buildSetSettingFrame(settingId, value),
+        (f) =>
+          f.cmd === RACE_CMD.YFY_VENDOR &&
+          f.type === RACE_TYPE_RESPONSE &&
+          f.payload.length >= 1 &&
+          f.payload[0] === YFY_SUB.SET_SETTING,
+        2000,
+      );
+      this.useNewProtocol = true;
+    }
+  }
+
   async setSetting(settingId: number, value: number): Promise<YfySettings> {
     this.assertVerified();
-    await this.race.request(
-      buildSetSettingFrame(settingId, value),
-      (f) =>
-        f.cmd === RACE_CMD.YFY_VENDOR &&
-        f.type === RACE_TYPE_RESPONSE &&
-        f.payload.length >= 1 &&
-        f.payload[0] === YFY_SUB.SET_SETTING,
-      2000,
-    );
-    await new Promise((r) => setTimeout(r, 60));
+    await this.sendSettingCommand(settingId, value);
+    await new Promise((r) => setTimeout(r, 80));
     const refreshed = await this.readSettings();
     if (!refreshed) {
       throw new Error("Could not read back updated settings from earbuds.");
@@ -488,15 +578,32 @@ export class YfyDevice {
   }
 
   async setAncMode(mode: AncMode): Promise<YfySettings> {
-    const code =
-      mode === "anc"
-        ? 2
-        : mode === "transparency"
-          ? 3
-          : mode === "adaptive"
-            ? 4
-            : 1;
-    return this.setSetting(YFY_SETTING_ID.ANC_MODE, code);
+    this.assertVerified();
+    const code = encodeAncMode(mode);
+    // ANC DSP transitions run asynchronously and emit 0x0D/0x08 when settled.
+    let pushedMode: AncMode | null = null;
+    const unsub = this.onStatus((patch) => {
+      if (patch.ancMode) pushedMode = patch.ancMode;
+    });
+    try {
+      await this.sendSettingCommand(YFY_SETTING_ID.ANC_MODE, code);
+      for (const delayMs of [120, 260, 380]) {
+        await new Promise((r) => setTimeout(r, delayMs));
+        const refreshed = await this.readSettings();
+        if (!refreshed) continue;
+        if (refreshed.ancMode === mode) return refreshed;
+        if (pushedMode === mode) {
+          return { ...refreshed, ancMode: mode };
+        }
+      }
+      const finalRead = await this.readSettings();
+      if (!finalRead) {
+        throw new Error("Could not read back updated settings from earbuds.");
+      }
+      return pushedMode === mode ? { ...finalRead, ancMode: mode } : finalRead;
+    } finally {
+      unsub();
+    }
   }
 
   /** Configure only the controls this build exposes. Apple routing is independent. */

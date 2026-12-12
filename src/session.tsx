@@ -703,6 +703,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (s?.chipset === "yfy" && s.yfy === liveYfy) patchInfo(snapshot);
   }), [liveYfy, patchInfo]);
 
+  useEffect(() => liveYfy?.onStatus((patch) => {
+    const s = sessionRef.current;
+    if (s?.chipset === "yfy" && s.yfy === liveYfy) {
+      setSettings({ ...s.settings, ...patch });
+    }
+  }), [liveYfy, setSettings]);
+
   const refreshBattery = useCallback(async () => {
     const previous = sessionRef.current;
     if (previous?.chipset === "yfy") {

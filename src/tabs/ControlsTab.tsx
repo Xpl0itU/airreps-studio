@@ -698,36 +698,70 @@ function YfyControls({ session }: { session: YfySession }) {
           options={ANC_OPTIONS}
           value={settings.ancMode}
           pending={pending.anc}
-          onChange={(m) => void write("anc", (y) => y.setAncMode(m))}
+          onChange={(m) =>
+            void write("anc", async (y) => {
+              const next = await y.setAncMode(m);
+              if (next.ancMode !== m) {
+                const label =
+                  ANC_OPTIONS.find((o) => o.value === m)?.label ?? m;
+                toast({
+                  tone: "warning",
+                  title: `Earbuds didn’t switch to ${label}`,
+                  body: next.inEarDetection
+                    ? "Put at least one earbud in your ear (or turn off In-Ear Detection below) to switch Noise Control."
+                    : "The earbuds kept their current noise control mode.",
+                });
+              }
+              return next;
+            })
+          }
         />
         <div className="mt-3 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
           <div className="divide-y divide-line">
-            <ToggleRow
-              icon={Sparkles}
-              title="Adaptive ANC"
-              desc="Adjusts cancellation to your surroundings."
-              checked={settings.adaptiveAnc}
-              pending={pending.adaptiveAnc}
-              onChange={bool("adaptiveAnc", YFY_SETTING_ID.ADAPTIVE_ANC)}
-            />
-            <ToggleRow
-              icon={Ear}
-              title="Vivid Transparency"
-              desc="Brighter, more natural pass-through."
-              checked={settings.vividTransparency}
-              pending={pending.vivid}
-              onChange={bool("vivid", YFY_SETTING_ID.VIVID_TRANSPARENCY)}
-            />
+            {settings.adaptiveAncSupported && (
+              <ToggleRow
+                icon={Sparkles}
+                title="Adaptive ANC"
+                desc="Adjusts cancellation to your surroundings."
+                checked={settings.adaptiveAnc}
+                pending={pending.adaptiveAnc}
+                onChange={bool("adaptiveAnc", YFY_SETTING_ID.ADAPTIVE_ANC)}
+              />
+            )}
+            {settings.vividTransparencySupported && (
+              <ToggleRow
+                icon={Ear}
+                title="Vivid Transparency"
+                desc="Brighter, more natural pass-through."
+                checked={settings.vividTransparency}
+                pending={pending.vivid}
+                onChange={bool("vivid", YFY_SETTING_ID.VIVID_TRANSPARENCY)}
+              />
+            )}
+            {!settings.adaptiveAncSupported &&
+              !settings.vividTransparencySupported && (
+                <ToggleRow
+                  icon={Wind}
+                  title="Wind Noise Reduction"
+                  desc="Cuts wind rumble on the outer mics."
+                  checked={settings.windNoiseReduction}
+                  pending={pending.wind}
+                  onChange={bool("wind", YFY_SETTING_ID.WIND_NOISE)}
+                />
+              )}
           </div>
           <div className="divide-y divide-line border-t border-line sm:border-t-0">
-            <ToggleRow
-              icon={Wind}
-              title="Wind Noise Reduction"
-              desc="Cuts wind rumble on the outer mics."
-              checked={settings.windNoiseReduction}
-              pending={pending.wind}
-              onChange={bool("wind", YFY_SETTING_ID.WIND_NOISE)}
-            />
+            {(settings.adaptiveAncSupported ||
+              settings.vividTransparencySupported) && (
+              <ToggleRow
+                icon={Wind}
+                title="Wind Noise Reduction"
+                desc="Cuts wind rumble on the outer mics."
+                checked={settings.windNoiseReduction}
+                pending={pending.wind}
+                onChange={bool("wind", YFY_SETTING_ID.WIND_NOISE)}
+              />
+            )}
             <ToggleRow
               icon={MessageCircle}
               title="Conversation Awareness"
@@ -735,12 +769,22 @@ function YfyControls({ session }: { session: YfySession }) {
               checked={settings.conversationAwareness}
               pending={pending.conv}
               onChange={(v) =>
-                void write("conv", (y) => y.setConversationAwareness(v))
+                void write("conv", async (y) => {
+                  const next = await y.setConversationAwareness(v);
+                  if (next.conversationAwareness !== v) {
+                    toast({
+                      tone: "warning",
+                      title: "Earbuds didn’t apply Conversation Awareness",
+                      body: "This firmware kept Conversation Awareness unchanged.",
+                    });
+                  }
+                  return next;
+                })
               }
             />
           </div>
         </div>
-        {(settings.windSensitivitySupported || settings.ancFilter) && (
+        {(settings.windSensitivitySupported || !settings.adaptiveAnc) && (
           <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
             {settings.windSensitivitySupported && (
               <div>
@@ -755,21 +799,33 @@ function YfyControls({ session }: { session: YfySession }) {
                 />
               </div>
             )}
-            <div>
-              <div className="eyebrow mb-2.5">ANC mic filter · advanced · setting 8</div>
-              <Segmented
-                label="ANC microphone filter"
-                options={ANC_FILTER_OPTIONS}
-                value={settings.ancFilter}
-                pending={pending.ancFilter}
-                onChange={(v) =>
-                  void write("ancFilter", (y) => y.setAncFilter(v as 1 | 2 | 3))
-                }
-              />
-              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                Hybrid uses both mics and cancels the most. Change only to compare.
-              </p>
-            </div>
+            {!settings.adaptiveAnc && (
+              <div>
+                <div className="eyebrow mb-2.5">ANC mic filter · advanced · setting 8</div>
+                <Segmented
+                  label="ANC microphone filter"
+                  options={ANC_FILTER_OPTIONS}
+                  value={settings.ancFilter}
+                  pending={pending.ancFilter}
+                  onChange={(v) =>
+                    void write("ancFilter", async (y) => {
+                      const next = await y.setAncFilter(v as 1 | 2 | 3);
+                      if (next.ancFilter !== v) {
+                        toast({
+                          tone: "warning",
+                          title: "Earbuds didn’t change ANC mic filter",
+                          body: "Switch to ANC mode with buds worn, or this firmware locks the filter.",
+                        });
+                      }
+                      return next;
+                    })
+                  }
+                />
+                <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                  Hybrid uses both mics and cancels the most. Change only to compare.
+                </p>
+              </div>
+            )}
           </div>
         )}
       </Card>

@@ -464,16 +464,24 @@ export class DemoTransport implements ByteTransport {
     if (cmd === RACE_CMD.YFY_VENDOR) {
       const sub = payload[0];
       if (sub === 0x09) {
-        // Check device handshake with FlyCC battery bytes:
-        // payload[2] bit2=battery support, payload[5]=34 (AB1571), payload[9]=R(84), payload[10]=L(88), payload[11]=Case(76)
+        // Check device handshake with FlyCC flags & battery bytes:
+        // payload[2] bit7=USE_NEW_PROTOCAL (0x0F writes), bit2=battery support, payload[5]=34 (AB1571), payload[9]=R(84), payload[10]=L(88), payload[11]=Case(76)
         const resp = new Uint8Array([
-          0x09, 0x00, 0x3d, 0x00, 0x00, 34, 0x00, 0x00, 0x00, 84, 88, 76, 0x85,
+          0x09, 0x00, 0xbd, 0x00, 0x00, 34, 0x00, 0x00, 0x00, 84, 88, 76, 0x85,
         ]);
         this.emit(buildRaceFrame(cmd, resp, RACE_TYPE_RESPONSE));
       } else if (sub === 0x0a) {
         this.emit(
           buildRaceFrame(cmd, this.settings.slice(), RACE_TYPE_RESPONSE),
         );
+      } else if (sub === 0x0b && payload.length >= 10) {
+        for (let i = 1; i < Math.min(payload.length, this.settings.length); i++) {
+          if (this.profile === "865.10" && i === 3) continue;
+          this.settings[i] = payload[i];
+        }
+        const ack = this.settings.slice();
+        ack[0] = 0x0b;
+        this.emit(buildRaceFrame(cmd, ack, RACE_TYPE_RESPONSE));
       } else if (sub === 0x0f && payload.length >= 6) {
         const id = payload[1];
         const val = payload[4];
