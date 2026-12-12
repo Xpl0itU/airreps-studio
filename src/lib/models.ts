@@ -71,10 +71,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: false,
       ancControls: true,
       stemRemap: true,
-      fota: false,
+      fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun 0xC0 protocol over Web Serial SPP (0x1101): popup, ANC/Adaptive, Spatial Audio, stem remapper, Conversation Awareness, and custom float EQ.",
+        "Full StarFun 0xC0 parity over Web Serial SPP (0x1101): popup, ANC/Adaptive, Spatial Audio, 3×3 Hearing Assistance, stem remapper, SLEQ flash 10-band EQ, and experimental .up OTA flashing.",
     },
   },
   {
@@ -118,10 +118,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: false,
       ancControls: true,
       stemRemap: true,
-      fota: false,
+      fota: true,
       findMe: false,
       liveTranslationNote:
-        "Uses the exact Huilian 0xC0 StarFun protocol for ANC, Spatial Audio, popup toggle, rename, gestures, and EQ.",
+        "Full StarFun 0xC0 parity: ANC, Spatial Audio, 3×3 Hearing Assistance, popup toggle, rename, gestures, SLEQ flash 10-band EQ, and experimental .up OTA flashing.",
     },
   },
   {
@@ -156,18 +156,18 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     chipIcon: "./chips/bullsuper.png",
     image: "./buds/airpods-pro-2.png",
     iconSvg: "./buds/airpods-pro.svg",
-    status: "beta",
+    status: "supported",
     capabilities: {
-      popup: false,
+      popup: true,
       serial: true,
       eq10Band: false,
       empMultipoint: false,
       ancControls: true,
-      stemRemap: false,
+      stemRemap: true,
       fota: false,
       findMe: false,
       liveTranslationNote:
-        "BullSuper AT-over-SPP protocol: read/write Case, Left & Right serial numbers (AT+SN/SNL/SNR), rename, L/R/Case battery, ANC, In-Ear, Conversation Awareness, and Head Gestures.",
+        "Full BullSuper AT-over-SPP parity: ANC & Transparency strength, built-in EQ presets, stem remapper + 4-mode ANC cycle, per-bud press sensitivity, Game Mode, Voice Wake, iOS popup, Head Gestures, and Case/L/R serials.",
     },
   },
   {
@@ -210,10 +210,10 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       empMultipoint: false,
       ancControls: true,
       stemRemap: true,
-      fota: false,
+      fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun Huilian protocol support: popup, rename, double-tap/long-press gestures, and custom EQ.",
+        "Full StarFun Huilian parity: popup, rename, gestures, SLEQ flash custom EQ, and experimental .up OTA flashing.",
     },
   },
   {
@@ -236,7 +236,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: false,
       findMe: false,
       liveTranslationNote:
-        "Supports FlyCC YFY ANC, Digital Crown direction (setting 24), ANC button (setting 25), EMP multipoint, and 10-band EQ.",
+        "Full FlyCC YFY AirPods Max support: ANC, Digital Crown direction (setting 24), ANC button cycle (setting 25), Headset Style (setting 27), EMP multipoint, and 10-band EQ.",
     },
   },
 ];

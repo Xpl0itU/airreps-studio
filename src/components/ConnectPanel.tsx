@@ -2,6 +2,7 @@ import {
   Bluetooth,
   ChevronDown,
   CircleHelp,
+  Cpu,
   Fingerprint,
   HardDriveDownload,
   Headphones,
@@ -93,12 +94,16 @@ export function ConnectPanel() {
       <div className="studio-stage">
         <div className="studio-copy">
           <div className="studio-chip-pill" aria-label="Supported chipsets">
-            <span className="studio-chip-dots" aria-hidden="true">
-              <i style={{ background: "var(--color-tb)" }} />
-              <i style={{ background: "var(--color-hl)" }} />
-              <i style={{ background: "var(--color-hr)" }} />
+            <Cpu size={13} strokeWidth={1.8} className="studio-chip-icon" aria-hidden="true" />
+            <span className="studio-chip-label">Supports</span>
+            <span className="studio-chip-sep" aria-hidden="true" />
+            <span className="studio-chip-names">
+              <span>TigerBuilder</span>
+              <span className="studio-chip-mid" aria-hidden="true">/</span>
+              <span>Huilian</span>
+              <span className="studio-chip-mid" aria-hidden="true">/</span>
+              <span>HR</span>
             </span>
-            <span>TigerBuilder · Huilian · HR</span>
           </div>
 
           <h1 id="studio-headline">

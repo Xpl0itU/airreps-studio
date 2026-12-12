@@ -29,11 +29,11 @@ Instead of juggling separate, closed-source phone apps (**FlyCC**, **StarFun**, 
 
 ### Highlights
 
-- **Custom Firmware & iOS Popup Restore** — Dual-bud verified Airoha / TigerBuilder FOTA flashing with SHA-256 verification and bundled community builds (including **Ultra** with 48 kHz AirPods Pro chimes and the iOS popup toggle restored), plus **experimental Huilian StarFun `.up` OTA flashing** with strict pre-flight safety checks and a Discretion Advised gate.
-- **10-Band Live Parametric EQ** — Real-time frequency response curve, curated profiles, Discord-ready share codes, 4 hardware slots, and Huilian built-in EQ presets.
+- **Custom Firmware & iOS Popup Restore** — Dual-bud verified Airoha / TigerBuilder FOTA flashing with SHA-256 verification, automatic commit & reboot, and bundled community builds (including **Ultra** with 48 kHz AirPods Pro chimes and the iOS popup toggle restored), plus **experimental Huilian StarFun `.up` OTA flashing** with strict pre-flight safety checks and a Discretion Advised gate.
+- **10-Band Live Parametric EQ** — Real-time frequency response curve, curated profiles, Discord-ready share codes, 4 hardware slots on TigerBuilder, built-in & **SLEQ v2 flash-saved custom EQ** on Huilian, and built-in EQ presets on HR.
 - **Acoustic Sound Check & Audition Lab** — Zero-dependency Web Audio studio built right into the Equalizer tab: Left / Center / Right balance check, ANC & seal isolation noise generator (Cabin Rumble, Cafe & Street, White Noise), interactive 20 Hz–20 kHz driver sweep, and a live multi-band reference loop with optional browser EQ preview.
-- **Full ANC, Spatial & Gesture Suite** — Noise cancellation / Transparency / Adaptive control, wind-noise sensitivity, ANC mic filters, Huilian hearing assistance & custom transparency tuning, head-tracked spatial audio + gyro calibration, stem press speed & hold duration, touch-when-worn, and call nod/shake gestures.
-- **Identity, Battery & QC Cards** — Chipset and firmware verification, per-bud Bluetooth name read-back & repair across all stored records, serial number management, passive live battery tracking, shareable QC cards, and an **Advanced Lab** (NVKEY inspector, firmware dumper, packet console).
+- **Full FlyCC, StarFun & BullSuper Control Parity** — Noise cancellation / Transparency / Adaptive control, HR ANC & Transparency strength sliders, FlyCC ANC scenes & wind-noise sensitivity, 3×3 Huilian Hearing Assistance + Split L/R tuning, head-tracked spatial audio + gyro calibration, Call Control (End Call), In-Ear Detection Sensitivity L/R sliders, AirPods Max controls, stem remappers + HR 4-mode ANC cycle mask, per-bud press sensitivity, and call nod/shake gestures.
+- **Identity, Live Battery & QC Cards** — Chipset and firmware verification, per-bud Bluetooth name read-back & repair across all stored records, verified Case / Left / Right serial management, live battery & charging rings across all 3 chipsets, shareable QC cards, and an **Advanced Lab** (NVKEY inspector, firmware dumper, packet console).
 
 <p align="center">
   <img src="docs/images/features.png" alt="AirReps Studio feature showcase" width="100%" />
@@ -45,9 +45,9 @@ Instead of juggling separate, closed-source phone apps (**FlyCC**, **StarFun**, 
 
 | Family | Companion App Replaced | Protocol | Highlights |
 |---|---|---|---|
-| **TigerBuilder (Airoha AB157x / AB1562)** | FlyCC | Airoha RACE + YFY over SPP | Dual-bud FOTA flashing, iOS popup restore, 10-band live PEQ, ANC/wind/filter tuning, gestures, spatial gyro sync, identity repair, NVKEY lab |
-| **Huilian (377H3 / 247 / 277)** | StarFun | StarFun `0xC0` LFSR + `55 AA` OTA | ANC, spatial audio, hearing assistance / custom transparency, built-in & custom 10-band EQ, device info, experimental `.up` OTA flashing *(Discretion Advised)* |
-| **HR (BullSuper)** | BullSuper | BullSuper AT over SPP `0x1101` | ANC modes, sensors, live battery, Case / Left / Right serial writes, verified QC card |
+| **TigerBuilder (Airoha AB157x / AB1562)** | FlyCC | Airoha RACE + YFY over SPP | Dual-bud auto-commit FOTA flashing, iOS popup restore, 10-band live PEQ (4 slots), ANC scenes & wind tuning, Call Control, In-Ear Sensitivity L/R, AirPods Max controls, spatial gyro sync, identity repair, NVKEY lab |
+| **Huilian (377H3 / 247 / 277)** | StarFun | StarFun `0xC0` LFSR + `55 AA` OTA | ANC/Adaptive, spatial audio, 3×3 Hearing Assistance + Split L/R, built-in & SLEQ v2 flash-saved 10-band EQ, live charging & event sync, experimental `.up` OTA flashing *(Discretion Advised)* |
+| **HR (BullSuper)** | BullSuper | BullSuper AT over SPP `0x1101` | ANC & Transparency strength, built-in EQ presets, stem remapper + 4-mode ANC cycle, per-bud press sensitivity, Game Mode, Voice Wake, iOS popup, Head Gestures, Case / L / R serials, live charging rings |
 
 ---
 
@@ -78,7 +78,7 @@ npm run dev
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start Vite dev server with hot reload |
-| `npm test` | Run the full Vitest unit & simulator protocol suite (`49` tests) |
+| `npm test` | Run the full Vitest unit & simulator protocol suite (`75` tests) |
 | `npm run build` | Type-check (`tsc -b`) and build production bundle into `dist/` |
 | `npm run preview` | Preview the production build locally |
 
