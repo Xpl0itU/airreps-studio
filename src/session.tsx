@@ -14,6 +14,12 @@ import {
   type PacketLogEntry,
 } from "./lib/race";
 import {
+  BridgeUnavailableError,
+  LocalBridgeTransport,
+  probeLocalBridge,
+  type BridgeDeviceInfo,
+} from "./lib/bridge";
+import {
   DemoTransport,
   WebBluetoothRaceTransport,
   WebSerialTransport,
@@ -57,7 +63,7 @@ export const TAB_IDS: TabId[] = [
 export const MAIN_TAB_IDS: TabId[] = ["controls", "eq", "identity", "firmware"];
 
 export type Chipset = "yfy" | "huilian" | "hr";
-export type ConnectTarget = "airoha" | "spp" | "ble";
+export type ConnectTarget = "airoha" | "spp" | "ble" | "bridge";
 export type DemoProfile = DemoFirmwareProfile | "huilian-377h3" | "hr-v53";
 
 /**
@@ -93,7 +99,7 @@ export function parseDemoQuery(search: string): DemoProfile | null {
 
 interface SessionBase {
   id: number;
-  kind: "webserial" | "webbluetooth" | "demo";
+  kind: "webserial" | "webbluetooth" | "bridge" | "demo";
   transportName: string;
   demoProfile: DemoProfile | null;
   connectedAt: number;
@@ -152,12 +158,19 @@ export interface BatteryReading {
 interface SessionContextValue {
   support: WebSerialSupport;
   bleSupport: WebSerialSupport;
+  isMacOs: boolean;
+  bridgeNeedsSetup: boolean;
+  bridgeDevices: BridgeDeviceInfo[];
   session: Session | null;
-  connecting: "airoha" | "spp" | "ble" | "demo" | null;
+  connecting: "airoha" | "spp" | "ble" | "bridge" | "demo" | null;
   connectError: string | null;
   connect(
-    kind: "webserial" | "webbluetooth" | "demo",
-    opts?: { target?: ConnectTarget; profile?: DemoProfile },
+    kind: "webserial" | "webbluetooth" | "bridge" | "demo",
+    opts?: {
+      target?: ConnectTarget;
+      profile?: DemoProfile;
+      bridgeDeviceId?: string;
+    },
   ): Promise<void>;
   disconnect(): Promise<void>;
   /** Replace the YFY settings array (no-op on non-YFY sessions). */
@@ -325,10 +338,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [bleSupport] = useState<WebSerialSupport>(() =>
     checkWebBluetoothSupport(),
   );
+  const [isMacOs] = useState<boolean>(() => isMacOsHost());
+  const [bridgeNeedsSetup, setBridgeNeedsSetup] = useState(false);
+  const [bridgeDevices, setBridgeDevices] = useState<BridgeDeviceInfo[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const sessionRef = useRef<Session | null>(null);
   const [connecting, setConnecting] = useState<
-    "airoha" | "spp" | "ble" | "demo" | null
+    "airoha" | "spp" | "ble" | "bridge" | "demo" | null
   >(null);
   const [connectError, setConnectError] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, boolean>>({});
@@ -411,14 +427,26 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const connect = useCallback(
     async (
-      kind: "webserial" | "webbluetooth" | "demo",
-      opts: { target?: ConnectTarget; profile?: DemoProfile } = {},
+      kind: "webserial" | "webbluetooth" | "bridge" | "demo",
+      opts: {
+        target?: ConnectTarget;
+        profile?: DemoProfile;
+        bridgeDeviceId?: string;
+      } = {},
     ) => {
       if (sessionRef.current || connecting) return;
       const profile: DemoProfile = opts.profile ?? "865.8";
       const target: ConnectTarget =
-        kind === "webbluetooth" ? "ble" : (opts.target ?? "airoha");
+        kind === "webbluetooth"
+          ? "ble"
+          : kind === "bridge"
+            ? "bridge"
+            : (opts.target ?? "airoha");
       setConnectError(null);
+      if (kind !== "bridge") {
+        setBridgeNeedsSetup(false);
+        setBridgeDevices([]);
+      }
       setConnecting(kind === "demo" ? "demo" : target);
       let closer: (() => Promise<void>) | null = null;
       try {
@@ -523,6 +551,62 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             closer = () => transport.close();
             next = await openYfy(transport, transport.name);
           }
+        } else if (kind === "bridge") {
+          let chosenId = opts.bridgeDeviceId;
+          if (!chosenId) {
+            const probe = await probeLocalBridge();
+            setBridgeNeedsSetup(false);
+            if (probe.devices.length === 0) {
+              setBridgeDevices([]);
+              throw new Error(
+                "macOS Bridge is running, but no connected AirPods replicas were found. " +
+                  "Connect your earbuds in macOS Bluetooth Settings with both buds out of the case, close FlyCC / StarFun / BullSuper on your phone, then retry.",
+              );
+            }
+            if (probe.devices.length > 1) {
+              setBridgeDevices(probe.devices);
+              return;
+            }
+            chosenId = probe.devices[0].id;
+          }
+          const bridgeTransport = await LocalBridgeTransport.connect({
+            deviceId: chosenId,
+          });
+          setBridgeNeedsSetup(false);
+          setBridgeDevices([]);
+          transport = bridgeTransport;
+          closer = () => bridgeTransport.close();
+          if (bridgeTransport.protocol === "huilian") {
+            next = await openHuilian(bridgeTransport, bridgeTransport.name);
+          } else if (bridgeTransport.protocol === "airoha") {
+            next = await openYfy(bridgeTransport, bridgeTransport.name);
+          } else {
+            const failures: string[] = [];
+            let found: Session | null = null;
+            for (const chip of ["huilian", "hr", "yfy"] as Chipset[]) {
+              if (!bridgeTransport.connected) break;
+              const lease = new LeasedTransport(bridgeTransport);
+              try {
+                found =
+                  chip === "huilian"
+                    ? await openHuilian(lease, bridgeTransport.name)
+                    : chip === "hr"
+                      ? await openHr(lease, bridgeTransport.name)
+                      : await openYfy(lease, bridgeTransport.name);
+                break;
+              } catch (e) {
+                lease.release();
+                failures.push(`${CHIPSET_NAME[chip]}: ${errorMessage(e)}`);
+              }
+            }
+            if (!found) {
+              throw new Error(
+                "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), or TigerBuilder (YFY).\n" +
+                  failures.join("\n"),
+              );
+            }
+            next = found;
+          }
         } else if (kind === "webbluetooth") {
           const bleTransport = await WebBluetoothRaceTransport.connect();
           transport = bleTransport;
@@ -592,7 +676,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           }
         });
         commitSession(next);
-        if (kind === "webserial" || kind === "webbluetooth") {
+        if (kind === "webserial" || kind === "webbluetooth" || kind === "bridge") {
           setLastChipset(next.chipset);
           writeStore("airreps.chipset", next.chipset);
         }
@@ -612,7 +696,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             // ignore
           }
         }
-        if (!isUserCancel(e)) {
+        if (e instanceof BridgeUnavailableError) {
+          setBridgeNeedsSetup(true);
+          setBridgeDevices([]);
+        } else if (!isUserCancel(e)) {
           setConnectError(errorMessage(e));
         }
       } finally {
@@ -853,6 +940,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     () => ({
       support,
       bleSupport,
+      isMacOs,
+      bridgeNeedsSetup,
+      bridgeDevices,
       session,
       connecting,
       connectError,
@@ -885,6 +975,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [
       support,
       bleSupport,
+      isMacOs,
+      bridgeNeedsSetup,
+      bridgeDevices,
       session,
       connecting,
       connectError,

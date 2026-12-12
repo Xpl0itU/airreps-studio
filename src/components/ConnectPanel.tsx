@@ -1,7 +1,10 @@
+import { useState } from "react";
 import {
   Bluetooth,
+  Check,
   ChevronDown,
   CircleHelp,
+  Copy,
   Cpu,
   Fingerprint,
   HardDriveDownload,
@@ -9,8 +12,10 @@ import {
   Laptop,
   SlidersVertical,
   Smartphone,
+  Terminal,
   TriangleAlert,
 } from "lucide-react";
+import { LOCAL_BRIDGE_INSTALL_CMD } from "../lib/bridge";
 import { useSession } from "../session";
 import { Button } from "./ui";
 import "./ConnectPanel.css";
@@ -76,11 +81,31 @@ function StudioBackdrop() {
 }
 
 export function ConnectPanel() {
-  const { support, bleSupport, connect, connecting, connectError, setTab } =
-    useSession();
+  const {
+    support,
+    bleSupport,
+    isMacOs,
+    bridgeNeedsSetup,
+    bridgeDevices,
+    connect,
+    connecting,
+    connectError,
+    setTab,
+  } = useSession();
+  const [copiedBridge, setCopiedBridge] = useState(false);
   const busy = connecting !== null;
   const serialDisabled = !support.supported || busy;
   const bleDisabled = !bleSupport.supported || busy;
+
+  const copyBridgeCmd = async () => {
+    try {
+      await navigator.clipboard.writeText(LOCAL_BRIDGE_INSTALL_CMD);
+      setCopiedBridge(true);
+      window.setTimeout(() => setCopiedBridge(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const openFirmware = () => {
     setTab("firmware");
@@ -165,27 +190,108 @@ export function ConnectPanel() {
                 <div className="mt-0.5 text-[13px] break-words whitespace-pre-line">
                   {connectError}
                 </div>
-                {bleSupport.supported && (
+                {(bleSupport.supported || isMacOs) && (
                   <div className="mt-3 border-t border-white/10 pt-2.5">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      icon={Bluetooth}
-                      loading={connecting === "ble"}
-                      disabled={bleDisabled}
-                      onClick={() => void connect("webbluetooth")}
-                    >
-                      {connecting === "ble"
-                        ? "Connecting via BLE…"
-                        : "Try Connect via BLE (Beta)"}
-                    </Button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {bleSupport.supported && (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          icon={Bluetooth}
+                          loading={connecting === "ble"}
+                          disabled={bleDisabled}
+                          onClick={() => void connect("webbluetooth")}
+                        >
+                          {connecting === "ble"
+                            ? "Connecting via BLE…"
+                            : "Try Connect via BLE (Beta)"}
+                        </Button>
+                      )}
+                      {isMacOs && (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          icon={Terminal}
+                          loading={connecting === "bridge"}
+                          disabled={busy}
+                          onClick={() => void connect("bridge")}
+                        >
+                          {connecting === "bridge"
+                            ? "Connecting via Bridge…"
+                            : "Connect via macOS Bridge"}
+                        </Button>
+                      )}
+                    </div>
                     <p className="mt-1.5 text-[12px] text-ink-3">
-                      Fallback for macOS AB1562AE (e.g. Pro 2 V5.2 TB).
-                      Disconnect the buds in macOS Bluetooth (or open the lid in
-                      pairing mode) so Chrome’s BLE picker can see them.
+                      {isMacOs
+                        ? "On macOS, try BLE (Beta) first (for Airoha AB1562AE & Huilian 0xFFF0), or use the lightweight macOS Bridge for Pro 2 V5.2 TB (#1) and V5.4 Huilian (#6)."
+                        : "BLE (Beta) fallback for Airoha AB1562AE and Huilian 0xFFF0 earbuds. Open the case in pairing mode so Chrome’s BLE picker can see them."}
                     </p>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {bridgeNeedsSetup && (
+            <div className="notice mt-4" role="status">
+              <Terminal size={17} className="mt-0.5 flex-none" />
+              <div className="min-w-0 flex-1">
+                <div className="font-medium">Start the AirReps macOS Bridge</div>
+                <p className="mt-0.5 text-[12.5px] text-ink-2">
+                  macOS blocks browsers from overriding Huilian’s RFCOMM channel
+                  (#6) or attaching to already-connected AB1562AE BLE earbuds
+                  (#1). Run this one-liner in Terminal (runs locally on{" "}
+                  <code>127.0.0.1</code> only), then click Connect:
+                </p>
+                <div className="mt-2 rounded-lg border border-white/10 bg-black/35 px-2.5 py-2 font-mono text-[11.5px] break-all text-ink-1 select-all">
+                  {LOCAL_BRIDGE_INSTALL_CMD}
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={copiedBridge ? Check : Copy}
+                    onClick={() => void copyBridgeCmd()}
+                  >
+                    {copiedBridge ? "Copied command" : "Copy command"}
+                  </Button>
+                  <Button
+                    size="sm"
+                    icon={Bluetooth}
+                    loading={connecting === "bridge"}
+                    disabled={busy}
+                    onClick={() => void connect("bridge")}
+                  >
+                    {connecting === "bridge"
+                      ? "Connecting…"
+                      : "Retry macOS Bridge"}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {bridgeDevices.length > 1 && (
+            <div className="notice mt-4" role="region" aria-label="Select earbuds from macOS Bridge">
+              <Bluetooth size={17} className="mt-0.5 flex-none" />
+              <div className="min-w-0 flex-1">
+                <div className="font-medium">Choose earbuds from macOS Bridge</div>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {bridgeDevices.map((dev) => (
+                    <Button
+                      key={dev.id}
+                      size="sm"
+                      variant="secondary"
+                      disabled={busy}
+                      onClick={() =>
+                        void connect("bridge", { bridgeDeviceId: dev.id })
+                      }
+                    >
+                      {dev.name} · {dev.detail}
+                    </Button>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -252,6 +358,17 @@ export function ConnectPanel() {
                     {connecting === "ble"
                       ? "Connecting via BLE…"
                       : "Connect via BLE (Beta)"}
+                  </button>
+                )}
+                {isMacOs && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void connect("bridge")}
+                  >
+                    {connecting === "bridge"
+                      ? "Connecting via Bridge…"
+                      : "Connect via macOS Bridge"}
                   </button>
                 )}
               </div>
