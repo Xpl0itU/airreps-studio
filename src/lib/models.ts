@@ -285,42 +285,43 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s705-705.59-ultra",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA (AirPods Pro Chimes + Directional Clicks + Popup Fix)",
+    version: "V310.1.705.59.ULTRA.v1.5.0 (iCloud Connect + Popup + Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers and stock HFP/SCO Live Translation compatibility untouched while upgrading 14 chimes to padded, zero-cutoff 48 kHz AirPods Pro tones, adding directional up/down volume clicks, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
-    sha256: "9b9f37b5dd68c4a8ffdd0d200134575f351c8826cd58b1b296e541b0bba39bf9",
+      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: adds Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS key sync, and BLE RPA rotation), keeps all Pro 2 ANC/acoustic drivers and stock HFP/SCO Live Translation compatibility untouched, upgrades 14 chimes to 15% gentler (-1.5 dB) padded zero-cutoff 48 kHz AirPods Pro tones, adds directional up/down volume clicks, fixes the \"cc ultimate\" default name, and makes the iOS popup default ON.",
+    sha256: "bfbd4a7ef6f36d8b154837185b111bd355b777373b8f8baeba1098e98ddf1c18",
     activePartitions: {
       cm4: {
         addr: 0x001ca000,
         length: 0x00195000,
         sha256:
-          "c6030816800958d4981ac7a381919b93347cca30aa7f2b496a824a26cbda9ee2",
+          "9ee2c4efb55f0269c81ef31e15faa5b3a2e019127e40b119e9122167ab5e98da",
       },
       rofs: {
         addr: 0x0046f000,
         length: 0x00032000,
         sha256:
-          "470ebe2393d06ab97457ec7cc2881002fbfbd38d9a9abd7735ae401d35a1cd9a",
+          "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e",
       },
     },
-    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=9b9f37b5",
+    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=bfbd4a7e",
     chimePreviews: [
-      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=470ebe23" },
-      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=470ebe23" },
-      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=470ebe23" },
-      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=470ebe23" },
-      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=470ebe23" },
-      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=470ebe23" },
-      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=470ebe23" },
-      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=470ebe23" },
-      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3?v=470ebe23" },
-      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=470ebe23" },
-      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=470ebe23" },
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=82edc4e2" },
+      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3?v=82edc4e2" },
+      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
+      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
     features: [
+      "Apple iCloud Connect (MagicPairing)",
       "Pro 2 V5.3 TB (S705) native",
       "Padded zero-cutoff 48 kHz chimes",
       "Directional up/down volume clicks",
@@ -329,9 +330,16 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
     releaseNotes: [
       {
+        title: "Apple iCloud Connect (MagicPairing)",
+        items: [
+          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain for seamless switching.",
+          "Per-unit random MagicAccIRK & MagicAccEncKey generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep iCloud keys in sync), with BLE privacy-address (RPA) rotation.",
+        ],
+      },
+      {
         title: "Sound",
         items: [
-          "14 chimes upgraded to 48 kHz AirPods Pro tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, Find My), level-matched with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early.",
+          "14 chimes upgraded to 48 kHz AirPods Pro tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, Find My), tuned 15% gentler (-1.5 dB) on non-slider chimes with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early.",
           "Directional stem volume clicks: +1 semitone when swiping up, -1 semitone when swiping down, with distinct max and min clicks.",
           "Stock Pro 2 V5.3 TB DSP and ANC calibration remain 100% bit-identical to official 705.59.",
         ],
@@ -340,7 +348,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "iPhone & Identity",
         items: [
           "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation).",
-          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations.",
+          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, with explicit V310.1.705.59.ULTRA.v1.5.0 revision tag in both FOTA header and NVDM 0xFC06.",
           "Popup card unlocked unconditionally (0xFC04 gate bypassed so NVDM resets never lock popup off) and defaults ON while preserving the FlyCC/Studio toggle.",
         ],
       },
@@ -348,7 +356,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "Install",
         items: [
           "Targets S705 (AirPods Pro 2 V5.3 TB) only — Studio blocks flashing onto Pro 3 V7 TB (S865) and vice versa.",
-          "Both buds are SHA-256 verified and reboot automatically into V310.1.705.59.ULTRA.",
+          "Both buds are SHA-256 verified and reboot automatically into V310.1.705.59.ULTRA.v1.5.0.",
         ],
       },
     ],
@@ -388,42 +396,44 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s865-865.10-ultra",
     modelId: "pro3-v7-tb",
-    version: "V310.1.865.10.ULTRA (Popup + Directional Clicks + AirPods Pro Chimes)",
+    version: "V310.1.865.10.ULTRA.v1.5.0 (iCloud Connect + Popup + Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "The firmware these buds deserve: official 865.10 with popup restored (default ON), padded zero-cutoff 48 kHz AirPods Pro chimes, directional up/down volume clicks, stock HFP/SCO Live Translation compatibility preserved, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
-    sha256: "7f5e241340391924749b92374ef19efefa79eac5aee4fc47a08ff0d1e251327b",
+      "The firmware these buds deserve: official 865.10 upgraded with real Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), Live Translation verified working, popup restored (default ON), 15% gentler (-1.5 dB) padded zero-cutoff 48 kHz AirPods Pro chimes, directional up/down volume clicks, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
+    sha256: "b3338c11501c75234e7951f665732349230c578405b9600715e8bd7d61bf7264",
     activePartitions: {
       cm4: {
         addr: 0x001ca000,
         length: 0x0019d000,
         sha256:
-          "a6e196e5dd5581a5ffa2af4c81eb92460ac3eb561bee3eb2a0d96b572fc56855",
+          "3b9599afaa52ee55b763e5a5cda70655aa6c5ebd516bb3c7a18e71ad71ac93f6",
       },
       rofs: {
         addr: 0x0046f000,
         length: 0x00032000,
         sha256:
-          "470ebe2393d06ab97457ec7cc2881002fbfbd38d9a9abd7735ae401d35a1cd9a",
+          "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e",
       },
     },
-    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=7f5e2413",
+    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=b3338c11",
     chimePreviews: [
-      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=470ebe23" },
-      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=470ebe23" },
-      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=470ebe23" },
-      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=470ebe23" },
-      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=470ebe23" },
-      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=470ebe23" },
-      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=470ebe23" },
-      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=470ebe23" },
-      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3?v=470ebe23" },
-      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=470ebe23" },
-      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=470ebe23" },
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=82edc4e2" },
+      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3?v=82edc4e2" },
+      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
+      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
     features: [
+      "Apple iCloud Connect (MagicPairing)",
+      "Live Translation verified",
       "Padded zero-cutoff 48 kHz chimes",
       "Directional up/down volume clicks",
       "Popup restored & defaults ON",
@@ -432,10 +442,17 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
     releaseNotes: [
       {
+        title: "Apple iCloud Connect (MagicPairing)",
+        items: [
+          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain for smooth automatic switching.",
+          "Per-unit random MagicAccIRK & MagicAccEncKey generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep iCloud keys in sync), with BLE privacy-address (RPA) rotation.",
+        ],
+      },
+      {
         title: "Sound",
         items: [
           "New chime set that sounds like real AirPods Pro: connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error and Find My.",
-          "Every chime re-encoded at 48 kHz / 64–80 kbps (stock is 32 kbps) and level-matched to stock loudness, with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early.",
+          "Every chime re-encoded at 48 kHz / 64–80 kbps (stock is 32 kbps) and tuned 15% gentler (-1.5 dB) on non-slider chimes, with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early.",
           "No more digital buzz or hiss in silence (fixed from 865.8).",
           "Directional stem volume clicks: +1 semitone going up, -1 semitone going down, with distinct max and min clicks.",
         ],
@@ -443,15 +460,15 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       {
         title: "iPhone & Identity",
         items: [
-          "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation).",
+          "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, Live Translation verified working on iOS).",
           "Popup card unlocked unconditionally on all stock FlyCC V7 TB units (0xFC04 gate bypassed + 0xFB03 default ON) while preserving the FlyCC/Studio toggle.",
-          "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, and tagged version as V310.1.865.10.ULTRA.",
+          "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, with explicit V310.1.865.10.ULTRA.v1.5.0 revision tag in both FOTA header and NVDM 0xFC06.",
         ],
       },
       {
         title: "Install",
         items: [
-          "Installs on both buds in one go (~9 min) with dual-bud SHA-256 verification and automatic commit & reboot.",
+          "Installs on both buds in one go (~8.5 min) with dual-bud SHA-256 verification and automatic commit & reboot.",
           "Targets S865 (AirPods Pro 3 V7 TB) only — cross-model flashing onto S705 is blocked.",
         ],
       },

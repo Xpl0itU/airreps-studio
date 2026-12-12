@@ -21,8 +21,8 @@ Verified patches over stock V310.1.705.59 (all addresses verified from 705.59 di
      -1 st down on 0x32 / ROFS 0x0109, min 0x33 and max 0x34 preserved for A2DP 0..127 and HFP 0..15).
   5. All 4 Bluetooth default name occurrences ("cc ultimate") updated to "AirPods Pro"
      (rodata 0x830f7a0 + NVDM 3901/F202/F203 with recalculated checksums).
-  6. Consistent firmware version "V310.1.705.59.ULTRA" in both TLV 0x0013 and NVDM 0xFC06
-     so AirReps Studio and RACE 0x1C07 identify the build cleanly as S705 ULTRA.
+  6. Consistent firmware version "V310.1.705.59.ULTRA.v1.4.1" in both TLV 0x0013 and NVDM 0xFC06
+     so AirReps Studio and RACE 0x1C07 identify the build cleanly as S705 ULTRA v1.4.1.
   7. 14 AirPods Pro ROFS audio upgrades: 10 level-matched 48 kHz mono chimes + deep max/min
      volume clicks + directional +1 st up / -1 st down clicks, with Airoha-safe leading/trailing
      silence framing and smooth quarter-sine fade-outs (prevents DAC ramp-up and EOF truncation
@@ -46,7 +46,7 @@ ROFS_START = 0x25D000
 BOUNDS = (0x000000, 0x0A8000, NVDM_START, ROFS_START, 0x28F000)
 
 STOCK_705_59_SHA = '0fcdac7dcb2796e792811268cc6e22719f26db4f516f4b474ae1f727161d30d9'
-VERSION_TAG = b'V310.1.705.59.ULTRA'  # 19 bytes; fits 28-byte TLV 0x0013 & 0xFC06 buffer
+VERSION_TAG = b'V310.1.705.59.ULTRA.v1.4.2'  # 26 bytes + NUL = 27 <= 28-byte TLV 0x0013 & 0xFC06 buffer
 
 # Map ROFS slot -> (
 #   src_name, target_peak_db, bitrate_kbps,
@@ -58,16 +58,16 @@ VERSION_TAG = b'V310.1.705.59.ULTRA'  # 19 bytes; fits 28-byte TLV 0x0013 & 0xFC
 # instead of dropping abruptly at EOF, and 65-140ms trailing zero-coded MP3 frames
 # prevent DSP MP3 EOF truncation (stock tail=45-200ms).
 CHIME_MAP = {
-    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -7.5, 80,  48,  727, 4, 220, 90, 140),
-    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -8.0, 80,  75,  712, 5, 220, 90, 140),
-    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -5.0, 64, 182, 1038, 2, 100, 65,  90),
-    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -2.5, 64, 116,  949, 4, 100, 65,  90),
-    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -5.0, 64,  15, 1166, 5, 160, 65, 100),
-    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -3.0, 64,  80,  860, 4, 160, 65, 100),
-    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -6.5, 64, 120, 1090, 2, 120, 65,  90),
-    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -7.5, 64,  65,  330, 2,  25, 65,  80),
-    'Failed.mp3':                  ('error.mp3',       -3.5, 64, 165,  615, 8,  60, 65,  80),
-    'Doorbell.mp3':                ('findmy.mp3',      -5.0, 64,  90, 1330, 2,  35, 65,  80),
+    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -9.0, 80,  48,  727, 4, 220, 90, 140),
+    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -9.5, 80,  75,  712, 5, 220, 90, 140),
+    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -6.5, 64, 182, 1038, 2, 100, 65,  90),
+    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -4.0, 64, 116,  949, 4, 100, 65,  90),
+    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -6.5, 64,  15, 1166, 5, 160, 65, 100),
+    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -4.5, 64,  80,  860, 4, 160, 65, 100),
+    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -8.0, 64, 120, 1090, 2, 120, 65,  90),
+    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -9.0, 64,  65,  330, 2,  25, 65,  80),
+    'Failed.mp3':                  ('error.mp3',       -5.0, 64, 165,  615, 8,  60, 65,  80),
+    'Doorbell.mp3':                ('findmy.mp3',      -6.5, 64,  90, 1330, 2,  35, 65,  80),
     'YFY_NT_Slide_Max.mp3':        ('slide_max.wav',   -8.0, 80,   0,   90, 0,  25, 40,  65),
     'YFY_NT_Slide_Min.mp3':        ('slide_min.wav',   -8.0, 80,   0,   90, 0,  25, 40,  65),
 }
@@ -267,6 +267,7 @@ def patch_nvdm_names_and_version(raw):
 
     changed = set()
     checked = 0
+    sectors_parsed = []
     for sec_idx, sector in enumerate(range(NVDM_START, ROFS_START, 4096)):
         require(raw[sector:sector + 4] == b'NVDM', f'Bad NVDM sector {sec_idx}')
         parsed = []
@@ -300,20 +301,34 @@ def patch_nvdm_names_and_version(raw):
             pos = data_end + 2
         require(all(b == 0xff for b in raw[pos:sector + 4096]),
                 f'Non-FF trailing bytes in NVDM sector {sec_idx}')
+        sectors_parsed.append(parsed)
 
+    last_active = max(i for i, recs in enumerate(sectors_parsed) if recs)
+    overflow = []
+    for sec_idx, sector in enumerate(range(NVDM_START, ROFS_START, 4096)):
+        parsed = sectors_parsed[sec_idx]
+        if sec_idx == last_active and overflow:
+            parsed = parsed + overflow
+            overflow = []
         rebuilt = bytearray(b'\xff' * 4096)
         rebuilt[:12] = raw[sector:sector + 12]
         cursor = 12
         for hdr, names, payload in parsed:
+            rec_len = 20 + len(names) + len(payload) + 2
+            if cursor + rec_len > 4096:
+                require(sec_idx < last_active, f'NVDM sector {sec_idx} overflow ({cursor + rec_len} > 4096)')
+                overflow.append((hdr, names, payload))
+                continue
+            hdr[1] = sec_idx
             struct.pack_into('<H', hdr, 4, cursor - 12)
             struct.pack_into('<H', hdr, 8, len(payload))
             rec = bytes(hdr) + names + payload
             ck = checksum(rec)
             end = cursor + len(rec) + 2
-            require(end <= 4096, f'NVDM sector {sec_idx} overflow ({end} > 4096)')
             rebuilt[cursor:end] = rec + ck
             cursor = end
         raw[sector:sector + 4096] = rebuilt
+    require(not overflow, f'Unplaced NVDM overflow records: {len(overflow)}')
 
     require(
         checked == 320

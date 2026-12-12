@@ -465,10 +465,16 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
   it("blocks cross-model FOTA flashing (e.g. Pro 3 S865 package onto Pro 2 S705)", async () => {
     expect(extractProjectCode("V310.1.705.59")).toBe("S705");
     expect(extractProjectCode("V310.1.705.59.ULTRA")).toBe("S705");
+    expect(extractProjectCode("V310.1.705.59.ULTRA.v1.4.1")).toBe("S705");
     expect(extractProjectCode("V310.1.865.10.ULTRA")).toBe("S865");
+    expect(extractProjectCode("V310.1.865.10.ULTRA.v1.4.1")).toBe("S865");
     expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.705.59.ULTRA").ok).toBe(true);
+    expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.705.59.ULTRA.v1.4.1").ok).toBe(true);
+    expect(checkFotaProjectMatch("V310.1.865.10", "V310.1.865.10.ULTRA.v1.4.1").ok).toBe(true);
     expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.865.10.ULTRA").ok).toBe(false);
+    expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.865.10.ULTRA.v1.4.1").ok).toBe(false);
     expect(checkFotaProjectMatch("V310.1.865.8", "V310.1.705.59.ULTRA").ok).toBe(false);
+    expect(checkFotaProjectMatch("V310.1.865.8", "V310.1.705.59.ULTRA.v1.4.1").ok).toBe(false);
 
     const pkg = new Uint8Array(0x1200).fill(0xff);
     const dv = new DataView(pkg.buffer);
@@ -600,8 +606,8 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const path = await import("node:path");
     const { COMMUNITY_FIRMWARES } = await import("./models");
     const expectedSuffix: Record<string, RegExp> = {
-      "s865-865.10-ultra": /\.ULTRA$/,
-      "s705-705.59-ultra": /\.ULTRA$/,
+      "s865-865.10-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
+      "s705-705.59-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
       "s865-865.10-arcade": /\.ARCADE$/,
       "s865-865.10-patched": /\.PATCH$/,
       "s865-865.10-official": /\.CC$/,
