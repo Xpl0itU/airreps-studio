@@ -38,12 +38,64 @@ export interface FotaPackageInfo {
   sha256Valid: boolean;
   compressionType: number;
   version: string | null;
+  targetProject: string | null;
   targetChip: string | null;
   targetBoard: string | null;
   movers: FotaMover[];
   regionShaCount: number;
   nvdmIncompatible: boolean;
   isAB1571Compatible: boolean;
+}
+
+/**
+ * Extract the YFY project code (e.g. `S865` for Pro 3 V7 TB, `S705` for Pro 2 V5.3 TB)
+ * from a firmware version string like `V310.1.705.59` or `V310.1.865.10.ULTRA`.
+ */
+export function extractProjectCode(version: string | null | undefined): string | null {
+  if (!version) return null;
+  const parts = version.trim().split(".");
+  if (parts.length < 4 || !/^\d+$/.test(parts[2])) return null;
+  return parts[2] === "1" ? "F01" : `S${parts[2]}`;
+}
+
+export interface FotaProjectMatch {
+  ok: boolean;
+  deviceProject: string | null;
+  pkgProject: string | null;
+  reason?: string;
+}
+
+/**
+ * Hard safety check preventing cross-model flashing (e.g. flashing Pro 3 V7 TB `S865`
+ * firmware onto AirPods Pro 2 V5.3 TB `S705`, which share AB1571AM silicon but differ in
+ * acoustics, sensors, and board layout).
+ */
+export function checkFotaProjectMatch(
+  deviceVersion: string | null | undefined,
+  pkgVersion: string | null | undefined,
+): FotaProjectMatch {
+  const deviceProject = extractProjectCode(deviceVersion);
+  const pkgProject = extractProjectCode(pkgVersion);
+  if (!deviceProject) {
+    return { ok: true, deviceProject: null, pkgProject };
+  }
+  if (!pkgProject) {
+    return {
+      ok: false,
+      deviceProject,
+      pkgProject: null,
+      reason: `Package doesn’t declare a project code matching your earbuds (${deviceProject}).`,
+    };
+  }
+  if (deviceProject !== pkgProject) {
+    return {
+      ok: false,
+      deviceProject,
+      pkgProject,
+      reason: `Wrong model: this firmware is for ${pkgProject}, but your earbuds are ${deviceProject}. Flashing cross-model firmware can brick your earbuds.`,
+    };
+  }
+  return { ok: true, deviceProject, pkgProject };
 }
 
 export interface FotaProgress {
@@ -169,6 +221,7 @@ export async function parseFotaPackage(
   }
 
   const isAB1571Compatible = Boolean(targetChip && /AB1571/i.test(targetChip));
+  const targetProject = extractProjectCode(version);
 
   return {
     fileSize: data.length,
@@ -177,6 +230,7 @@ export async function parseFotaPackage(
     sha256Valid,
     compressionType,
     version,
+    targetProject,
     targetChip,
     targetBoard,
     movers,
@@ -292,6 +346,8 @@ export interface FlashOptions {
   onProgress: (p: FotaProgress) => void;
   minBatteryPercent?: number;
   allowSkipCommit?: boolean;
+  /** Connected earbuds' current firmware version; blocks cross-project flashing (e.g. S865 onto S705). */
+  expectedDeviceVersion?: string | null;
 }
 
 /**
@@ -532,6 +588,18 @@ export async function flashTwsFota(
     throw new Error(
       `Target chip mismatch: package is for "${pkg.targetChip ?? "unknown"}", expected AB1571*.`,
     );
+  }
+  if (options.expectedDeviceVersion) {
+    const projectMatch = checkFotaProjectMatch(
+      options.expectedDeviceVersion,
+      pkg.version,
+    );
+    if (!projectMatch.ok) {
+      throw new Error(
+        projectMatch.reason ??
+          `Project mismatch: package ${projectMatch.pkgProject ?? "unknown"} != device ${projectMatch.deviceProject ?? "unknown"}.`,
+      );
+    }
   }
   if (
     (batteryAgent !== null && batteryAgent < minBatteryPercent) ||

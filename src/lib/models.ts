@@ -265,6 +265,80 @@ export interface CommunityFirmwareEntry {
 
 export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
+    id: "s705-705.59-ultra",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA (AirPods Pro Chimes + Directional Volume Click + Popup Fix)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers untouched while upgrading 14 chimes to 48 kHz AirPods Pro tones, adding directional up/down volume clicks, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
+    sha256: "0b0af489c5905c3f1fd1d3514c2b39b96dc791ba02d734d95c7a3a7e3e2c43cb",
+    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3" },
+      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3" },
+      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3" },
+      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3" },
+      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3" },
+    ],
+    features: [
+      "Pro 2 V5.3 TB (S705) native",
+      "AirPods Pro 48 kHz chimes",
+      "Directional up/down volume clicks",
+      "Default name fixed (AirPods Pro)",
+      "Popup defaults ON",
+    ],
+    releaseNotes: [
+      {
+        title: "Sound",
+        items: [
+          "14 chimes upgraded to 48 kHz AirPods Pro tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, Find My), level-matched and silence-trimmed.",
+          "Directional stem volume clicks: +1 semitone when swiping up, -1 semitone when swiping down, with distinct max and min clicks.",
+          "Stock Pro 2 V5.3 TB DSP and ANC calibration remain 100% bit-identical to official 705.59.",
+        ],
+      },
+      {
+        title: "iPhone & Identity",
+        items: [
+          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations.",
+          "iOS popup defaults ON on fresh/reset buds while preserving the FlyCC/Studio toggle.",
+        ],
+      },
+      {
+        title: "Install",
+        items: [
+          "Targets S705 (AirPods Pro 2 V5.3 TB) only — Studio blocks flashing onto Pro 3 V7 TB (S865) and vice versa.",
+          "Both buds are SHA-256 verified and reboot automatically into V310.1.705.59.ULTRA.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s705-705.59-official",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.CC (Official Stock)",
+    chip: "AB1571AM_Earbuds",
+    channel: "official",
+    notes:
+      "Untouched official FlyCC/CloudCC release for AirPods Pro 2 V5.3 TB (S705). Keep as a one-click stock revert.",
+    sha256: "65fed16752268def939662fa419bb23eb45925d910f79778bae5c8b106a7613e",
+    bundledUrl: "./firmware/V310.1.705.59_fota.bin",
+    officialUrl:
+      "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S705/AB1571AM/V310.1.705.59_fota/V310.1.705.59_fota.bin",
+    features: [
+      "Untouched FlyCC S705 build",
+      "One-click stock revert",
+      "SHA-256 verified",
+    ],
+  },
+  {
     id: "s865-865.10-ultra",
     modelId: "pro3-v7-tb",
     version: "V310.1.865.10.ULTRA (Popup + AirPods Pro Chimes + Volume Click)",

@@ -28,7 +28,9 @@ import {
   packAirohaCoefShorts,
 } from "./peq";
 import {
+  checkFotaProjectMatch,
   crc8Airoha,
+  extractProjectCode,
   flashTwsFota,
   getFlyccFotaUrls,
   parseFlyccFotaManifest,
@@ -446,6 +448,46 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     expect(transport.flash[0].get(0x4a1000)![0]).toBe(0x42);
     expect(transport.flash[1].get(0x4a1000)![0]).toBe(0x42);
     expect(messages.some((m) => /^Pass 2/.test(m))).toBe(false);
+    await race.close();
+  });
+
+  it("blocks cross-model FOTA flashing (e.g. Pro 3 S865 package onto Pro 2 S705)", async () => {
+    expect(extractProjectCode("V310.1.705.59")).toBe("S705");
+    expect(extractProjectCode("V310.1.705.59.ULTRA")).toBe("S705");
+    expect(extractProjectCode("V310.1.865.10.ULTRA")).toBe("S865");
+    expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.705.59.ULTRA").ok).toBe(true);
+    expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.865.10.ULTRA").ok).toBe(false);
+    expect(checkFotaProjectMatch("V310.1.865.8", "V310.1.705.59.ULTRA").ok).toBe(false);
+
+    const pkg = new Uint8Array(0x1200).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    const enc = new TextEncoder();
+    const ver = enc.encode("V310.1.865.10.ULTRA");
+    dv.setUint16(0x100, 0x0013, true);
+    dv.setUint16(0x102, ver.length, true);
+    pkg.set(ver, 0x104);
+    const off2 = 0x104 + ver.length;
+    const chip = enc.encode("AB1571AM_Earbuds");
+    dv.setUint16(off2, 0x0020, true);
+    dv.setUint16(off2 + 2, chip.length, true);
+    pkg.set(chip, off2 + 4);
+    pkg[0x1000] = 0x42;
+    pkg.set(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", pkg.slice(0x100))),
+      0,
+    );
+
+    const parsed = await parseFotaPackage(pkg);
+    expect(parsed.targetProject).toBe("S865");
+
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    await expect(
+      flashTwsFota(race, pkg, 88, 84, {
+        expectedDeviceVersion: "V310.1.705.59",
+        onProgress: () => {},
+      }),
+    ).rejects.toThrow(/S865.*S705|Wrong model/i);
     await race.close();
   });
 

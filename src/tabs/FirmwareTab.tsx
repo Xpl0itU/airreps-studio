@@ -30,6 +30,7 @@ import {
 import { useSession, errorMessage } from "../session";
 import {
   asFotaFrame,
+  checkFotaProjectMatch,
   flashTwsFota,
   getFlyccFotaUrls,
   parseFotaPackage,
@@ -205,6 +206,7 @@ export function FirmwareTab() {
   } | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [ack, setAck] = useState(false);
+  const [modelFilter, setModelFilter] = useState<string>("all");
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -223,6 +225,25 @@ export function FirmwareTab() {
   const urls = info?.firmwareVersion
     ? getFlyccFotaUrls(info.firmwareVersion)
     : null;
+  const connectedProject = urls?.project ?? null;
+  const catalogModels = Array.from(
+    new Set(COMMUNITY_FIRMWARES.map((f) => f.modelId)),
+  );
+  const isEntryCompatible = (entry: CommunityFirmwareEntry): boolean => {
+    if (!connectedProject) return true;
+    const targetProj = modelOf(entry.modelId)?.yfyProject;
+    if (!targetProj) return true;
+    return targetProj === connectedProject;
+  };
+  const visibleCatalog = COMMUNITY_FIRMWARES.filter((fw) => {
+    if (connectedProject && modelFilter === "all") return isEntryCompatible(fw);
+    if (modelFilter !== "all") return fw.modelId === modelFilter;
+    return true;
+  });
+  const otherModelCount = connectedProject
+    ? COMMUNITY_FIRMWARES.filter((fw) => !isEntryCompatible(fw)).length
+    : 0;
+  const visibleBundled = BUNDLED.filter((fw) => isEntryCompatible(fw));
   const busy = flash.phase === "flashing" || flash.phase === "committing";
   const locked = busy || flash.phase === "staged";
   useEffect(() => {
@@ -410,6 +431,10 @@ export function FirmwareTab() {
     </>
   );
   const chipOk = Boolean(pkg?.isAB1571Compatible);
+  const projectMatch = pkg
+    ? checkFotaProjectMatch(info?.firmwareVersion, pkg.version)
+    : null;
+  const projectOk = Boolean(pkg && projectMatch?.ok);
   const shaOk = Boolean(pkg?.sha256Valid);
   const catalogOk =
     !catalogEntry?.sha256 ||
@@ -417,7 +442,13 @@ export function FirmwareTab() {
       ? pkg.headerSha256.toLowerCase() === catalogEntry.sha256.toLowerCase()
       : false);
   const allOk =
-    Boolean(yfy) && linked && batteryOk && chipOk && shaOk && catalogOk;
+    Boolean(yfy) &&
+    linked &&
+    batteryOk &&
+    chipOk &&
+    projectOk &&
+    shaOk &&
+    catalogOk;
 
   /**
    * FlyCC FotaStage_06_Cancel: 0x1C03 [7, 3 = TWS, reason] (StopReason: 0 cancel, 1 fail).
@@ -463,6 +494,7 @@ export function FirmwareTab() {
         {
           signal: ctrl.signal,
           minBatteryPercent: MIN_BATTERY,
+          expectedDeviceVersion: yfy.info.firmwareVersion,
           onProgress: (p) => {
             last = p;
             setFlash((prev) =>
@@ -558,10 +590,22 @@ export function FirmwareTab() {
   ) => {
     const mine = fetching?.id === entry.id;
     const loaded = catalogEntry?.id === entry.id && pkg !== null;
+    const compatible = isEntryCompatible(entry);
+    const entryProj = modelOf(entry.modelId)?.yfyProject;
     const pct =
       mine && fetching.total > 0
         ? Math.round((fetching.loaded / fetching.total) * 100)
         : null;
+    if (!compatible) {
+      return (
+        <span
+          className={cx("badge badge-warn", className)}
+          title={`This build targets ${entryProj ?? entry.modelId}, while your earbuds are ${connectedProject}. Cross-model flashing is blocked for safety.`}
+        >
+          <ShieldAlert size={12} /> For {modelName(entry.modelId).replace(/^AirPods /, "")} ({entryProj})
+        </span>
+      );
+    }
     return (
       <Button
         variant={loaded || !entry.recommended ? "secondary" : "primary"}
@@ -683,11 +727,63 @@ export function FirmwareTab() {
         {/* Catalog */}
         <Card
           icon={Layers}
-          eyebrow="Catalog"
+          eyebrow={
+            connectedProject
+              ? `Catalog · matched to ${connectedProject}`
+              : "Catalog"
+          }
           title="Official & community builds"
+          actions={
+            catalogModels.length > 1 ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setModelFilter("all")}
+                  className={cx(
+                    "rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                    modelFilter === "all"
+                      ? "border-coral/50 bg-coral/15 text-ink"
+                      : "border-line bg-well text-ink-3 hover:text-ink-2",
+                  )}
+                >
+                  {connectedProject ? `For my buds (${connectedProject})` : "All models"}
+                </button>
+                {catalogModels.map((mid) => {
+                  const m = modelOf(mid);
+                  const label = (m?.name ?? mid).replace(/^AirPods /, "");
+                  return (
+                    <button
+                      key={mid}
+                      type="button"
+                      onClick={() => setModelFilter(mid)}
+                      className={cx(
+                        "rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                        modelFilter === mid
+                          ? "border-coral/50 bg-coral/15 text-ink"
+                          : "border-line bg-well text-ink-3 hover:text-ink-2",
+                      )}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : undefined
+          }
         >
+          {visibleCatalog.length === 0 ? (
+            <div className="notice notice-info">
+              <ShieldAlert size={16} className="mt-0.5 flex-none" />
+              <span>
+                No catalog builds match project{" "}
+                <strong className="font-mono text-ink">{connectedProject}</strong>{" "}
+                yet. Builds for other models are hidden to prevent accidental
+                cross-model flashing.
+              </span>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 gap-3">
-            {COMMUNITY_FIRMWARES.map((fw) => {
+            {visibleCatalog.map((fw) => {
               const model = modelOf(fw.modelId);
               const { code, subtitle } = splitVersion(fw.version);
               return (
@@ -849,6 +945,15 @@ export function FirmwareTab() {
               );
             })}
           </div>
+          )}
+          {connectedProject && modelFilter === "all" && otherModelCount > 0 && (
+            <div className="mt-3 text-[12px] text-ink-3">
+              Showing builds matched to{" "}
+              <span className="font-mono text-ink-2">{connectedProject}</span>{" "}
+              only ({otherModelCount} build{otherModelCount === 1 ? "" : "s"} for
+              other models hidden to prevent cross-model flashing).
+            </div>
+          )}
           <div className="mt-4 flex items-start gap-2.5 text-[12.5px] leading-relaxed text-ink-3">
             <GitPullRequest size={15} className="mt-0.5 flex-none text-ink-2" />
             <span>
@@ -884,8 +989,9 @@ export function FirmwareTab() {
               <div className="eyebrow mb-3">1 · Package</div>
               {!file ? (
                 <div className="grid gap-3">
+                  {visibleBundled.length > 0 && (
                   <div className="overflow-hidden rounded-2xl border border-line bg-well">
-                    {BUNDLED.map((fw, i) => {
+                    {visibleBundled.map((fw, i) => {
                       const model = modelOf(fw.modelId);
                       const { code, subtitle } = splitVersion(fw.version);
                       return (
@@ -951,6 +1057,7 @@ export function FirmwareTab() {
                       );
                     })}
                   </div>
+                  )}
 
                   <div
                     onDragOver={(e) => {
@@ -1207,6 +1314,24 @@ export function FirmwareTab() {
                   }
                 />
                 <CheckItem
+                  ok={projectOk}
+                  waiting={!pkg}
+                  title={
+                    connectedProject
+                      ? `Model / project matches (${connectedProject})`
+                      : "Model / project code valid"
+                  }
+                  detail={
+                    !pkg
+                      ? "Choose a package."
+                      : projectMatch?.ok
+                        ? pkg.targetProject
+                          ? `Package project ${pkg.targetProject}${connectedProject ? ` matches connected ${connectedProject}` : ""}`
+                          : "Package verified."
+                        : (projectMatch?.reason ?? "Project mismatch — cross-model flashing is blocked.")
+                  }
+                />
+                <CheckItem
                   ok={shaOk && catalogOk}
                   waiting={!pkg}
                   title={
@@ -1243,7 +1368,7 @@ export function FirmwareTab() {
                   disabled={!allOk || !ack}
                   onClick={() => void startFlash()}
                 >
-                  Stage firmware on both buds
+                  Flash &amp; reboot both buds
                 </Button>
               )}
 
