@@ -1014,6 +1014,80 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
       vi.stubGlobal("navigator", origNav);
     }
   });
+
+  it("bounds stalled device.gatt.connect(), disconnects, and cleans up late resolutions", async () => {
+    let disconnectCalls = 0;
+    let lateResolve!: (s: unknown) => void;
+    const gattServer = {
+      connected: false,
+      connect: () =>
+        new Promise((resolve) => {
+          lateResolve = resolve;
+        }),
+      disconnect: () => {
+        disconnectCalls++;
+      },
+      getPrimaryService: async () => {
+        throw new Error("should not reach service discovery");
+      },
+    };
+    const origNav = globalThis.navigator;
+    vi.stubGlobal("navigator", {
+      bluetooth: {
+        requestDevice: async () => ({
+          name: "AirPods Pro 2 V5.2 TB",
+          gatt: gattServer,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }),
+      },
+    });
+    try {
+      await expect(
+        WebBluetoothRaceTransport.connect({ connectTimeoutMs: 40 }),
+      ).rejects.toThrow(/BLE GATT connection timed out/i);
+      expect(disconnectCalls).toBe(1);
+
+      // Simulate Chrome resolving gatt.connect() after Studio timed out -> must disconnect cleanly.
+      lateResolve(gattServer);
+      await new Promise((r) => setTimeout(r, 10));
+      expect(disconnectCalls).toBe(2);
+    } finally {
+      vi.stubGlobal("navigator", origNav);
+    }
+  });
+
+  it("bounds stalled GATT service discovery and disconnects cleanly", async () => {
+    let disconnectCalls = 0;
+    const gattServer = {
+      connected: true,
+      connect: async () => gattServer,
+      disconnect: () => {
+        disconnectCalls++;
+        gattServer.connected = false;
+      },
+      getPrimaryService: () => new Promise(() => {}),
+    };
+    const origNav = globalThis.navigator;
+    vi.stubGlobal("navigator", {
+      bluetooth: {
+        requestDevice: async () => ({
+          name: "AirPods Pro 2 V5.2 TB",
+          gatt: gattServer,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }),
+      },
+    });
+    try {
+      await expect(
+        WebBluetoothRaceTransport.connect({ discoveryTimeoutMs: 40 }),
+      ).rejects.toThrow(/service discovery timed out/i);
+      expect(disconnectCalls).toBeGreaterThanOrEqual(1);
+    } finally {
+      vi.stubGlobal("navigator", origNav);
+    }
+  });
 });
 
 void RACE_TYPE_RESPONSE;
