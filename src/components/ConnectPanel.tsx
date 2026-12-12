@@ -12,7 +12,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { useSession } from "../session";
-import { Button } from "./ui";
+import { Button, ToggleRow } from "./ui";
 import "./ConnectPanel.css";
 
 const PILLARS = [
@@ -76,10 +76,19 @@ function StudioBackdrop() {
 }
 
 export function ConnectPanel() {
-  const { support, bleSupport, connect, connecting, connectError, setTab } =
-    useSession();
+  const {
+    support,
+    bleSupport,
+    connect,
+    connecting,
+    connectError,
+    setTab,
+    emulatorOn,
+    setEmulatorOn,
+  } = useSession();
   const busy = connecting !== null;
-  const serialDisabled = !support.supported || busy;
+  // With the emulator on, Connect needs no Web Serial support at all.
+  const serialDisabled = (!support.supported && !emulatorOn) || busy;
   const bleDisabled = !bleSupport.supported || busy;
 
   const openFirmware = () => {
@@ -128,7 +137,11 @@ export function ConnectPanel() {
               disabled={serialDisabled}
               onClick={() => void connect("webserial")}
             >
-              {busy ? "Connecting…" : "Connect earbuds"}
+              {busy
+                ? "Connecting…"
+                : emulatorOn
+                  ? "Connect virtual earbuds"
+                  : "Connect earbuds"}
             </Button>
             <Button
               icon={HardDriveDownload}
@@ -141,8 +154,34 @@ export function ConnectPanel() {
             </Button>
           </div>
 
+          <div className="studio-emulator-toggle">
+            <ToggleRow
+              icon={Cpu}
+              title="Emulator — virtual earbuds"
+              desc={
+                emulatorOn
+                  ? "On: Connect opens a simulated TigerBuilder (AB1571AM) device that runs entirely in this page. No real hardware is touched."
+                  : "Try Studio against a simulated TigerBuilder device — no earbuds or Bluetooth needed."
+              }
+              checked={emulatorOn}
+              onChange={setEmulatorOn}
+              disabled={busy}
+              badge={
+                emulatorOn ? (
+                  <span className="badge badge-warn">Virtual device</span>
+                ) : undefined
+              }
+            />
+          </div>
+
           <div className="studio-support">
-            {support.supported ? (
+            {emulatorOn ? (
+              <span>
+                <span className="studio-ready" />
+                Emulator on · the virtual buds keep their state until you
+                disconnect or reload the page
+              </span>
+            ) : support.supported ? (
               <span>
                 <span className="studio-ready" />
                 Ready in this browser · Zero installs, connects directly over

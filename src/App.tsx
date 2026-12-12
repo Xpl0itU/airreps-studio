@@ -104,11 +104,15 @@ function Header() {
           <span
             className={cx(
               "badge hidden sm:inline-flex",
-              session.kind === "demo" ? "badge-warn" : "badge-ok",
+              session.kind === "demo" || session.kind === "emulator"
+                ? "badge-warn"
+                : "badge-ok",
             )}
             aria-live="polite"
           >
-            {session.kind === "demo" ? (
+            {session.kind === "emulator" ? (
+              "Emulator · virtual device"
+            ) : session.kind === "demo" ? (
               "Demo mode"
             ) : (
               <>

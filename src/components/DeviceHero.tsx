@@ -297,7 +297,9 @@ export function DeviceHero() {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              {view.isDemo ? (
+              {view.isEmulator ? (
+                <span className="badge badge-warn">Emulator · virtual earbuds</span>
+              ) : view.isDemo ? (
                 <span className="badge badge-warn">Demo · simulated earbuds</span>
               ) : (
                 <>
@@ -522,7 +524,11 @@ export function DeviceHero() {
             }
             onClick={() => void disconnect()}
           >
-            {view.isDemo ? "Exit demo" : "Disconnect"}
+            {view.isEmulator
+              ? "Exit emulator"
+              : view.isDemo
+                ? "Exit demo"
+                : "Disconnect"}
           </Button>
         </div>
       </div>
