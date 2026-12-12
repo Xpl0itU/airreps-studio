@@ -2,8 +2,14 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+// Base path is configurable via the VITE_BASE_PATH env var so the same
+// source can deploy anywhere:
+//   - local dev / upstream-style custom domain: "/" (or unset)
+//   - GitHub Pages project site for the fork: "/airreps-studio/"
+//     (.github/workflows/pages.yml sets this in CI)
+// Asset URLs in index.html and src are relative ("./..."), so both work.
 export default defineConfig({
-  base: "./",
+  base: process.env.VITE_BASE_PATH || "/",
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {

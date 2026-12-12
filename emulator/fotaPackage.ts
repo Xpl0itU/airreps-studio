@@ -7,9 +7,15 @@
  * original `parseFotaPackage()` on every bundled firmware sample — that comparison
  * is the binary-matching harness for the reimplementation effort.
  *
- * Only Node/WebCrypto SHA-256 is used, same as the original.
+ * SHA-256 is the shared pure-TS implementation in ./ui/nodeCryptoShim.ts
+ * (NIST-vector-tested), so this parser runs identically in Node, the
+ * emulator UI bundle, and the Studio web app — no node:crypto, no Buffer.
  */
-import { createHash } from "node:crypto";
+import { sha256Hex } from "./ui/nodeCryptoShim";
+
+function toHex(bytes: Uint8Array): string {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 export interface EmuMover { srcOffset: number; length: number; dstAddress: number }
 export interface EmuFotaPackage {
@@ -48,8 +54,8 @@ function asciiTrim(bytes: Uint8Array): string {
 
 export function parseFotaPackageEmu(data: Uint8Array): EmuFotaPackage {
   if (data.length < 0x1100) throw new Error("File is too small to be a valid Airoha FOTA package.");
-  const headerSha256 = Buffer.from(data.subarray(0, 32)).toString("hex");
-  const computedSha256 = createHash("sha256").update(data.subarray(0x100)).digest("hex");
+  const headerSha256 = toHex(data.subarray(0, 32));
+  const computedSha256 = sha256Hex(data.subarray(0x100));
   const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const payloadOffset = data.length >= 0x10a ? dv.getUint32(0x106, true) : 0;
   const payloadLength = data.length >= 0x10e ? dv.getUint32(0x10a, true) : 0;
@@ -72,7 +78,7 @@ export function parseFotaPackageEmu(data: Uint8Array): EmuFotaPackage {
     } else if (rtype === 0x0014 && val.length >= 4) {
       const n = vdv.getUint32(0, true);
       for (let i = 0; i < n && 4 + (i + 1) * 32 <= val.length; i++)
-        regionShas.push(Buffer.from(val.subarray(4 + i * 32, 4 + (i + 1) * 32)).toString("hex"));
+        regionShas.push(toHex(val.subarray(4 + i * 32, 4 + (i + 1) * 32)));
     } else if (rtype === 0x0020) targetChip = asciiTrim(val);
     else if (rtype === 0x0021) targetBoard = asciiTrim(val);
     else if (rtype === 0x00f0 && val.length >= 1) nvdmIncompatible = val[0] !== 0;

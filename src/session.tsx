@@ -42,6 +42,12 @@ import {
   type HrSettings,
 } from "./lib/hr";
 import { PeqController } from "./lib/peq";
+import {
+  createEmulatorTransport,
+  readEmulatorEnabled,
+  selectConnectKind,
+  writeEmulatorEnabled,
+} from "./lib/emulator";
 import { readStore, writeStore } from "./util";
 
 export type TabId = "controls" | "eq" | "identity" | "firmware" | "lab";
@@ -93,7 +99,7 @@ export function parseDemoQuery(search: string): DemoProfile | null {
 
 interface SessionBase {
   id: number;
-  kind: "webserial" | "webbluetooth" | "demo";
+  kind: "webserial" | "webbluetooth" | "demo" | "emulator";
   transportName: string;
   demoProfile: DemoProfile | null;
   connectedAt: number;
@@ -153,7 +159,10 @@ interface SessionContextValue {
   support: WebSerialSupport;
   bleSupport: WebSerialSupport;
   session: Session | null;
-  connecting: "airoha" | "spp" | "ble" | "demo" | null;
+  connecting: "airoha" | "spp" | "ble" | "demo" | "emulator" | null;
+  /** In-Studio emulator (virtual TigerBuilder device) toggle — persisted, default off. */
+  emulatorOn: boolean;
+  setEmulatorOn(on: boolean): void;
   connectError: string | null;
   connect(
     kind: "webserial" | "webbluetooth" | "demo",
@@ -301,8 +310,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const sessionRef = useRef<Session | null>(null);
   const [connecting, setConnecting] = useState<
-    "airoha" | "spp" | "ble" | "demo" | null
+    "airoha" | "spp" | "ble" | "demo" | "emulator" | null
   >(null);
+  const [emulatorOn, setEmulatorOnState] = useState<boolean>(() =>
+    readEmulatorEnabled(),
+  );
+  const emulatorOnRef = useRef(emulatorOn);
+  const setEmulatorOn = useCallback((on: boolean) => {
+    emulatorOnRef.current = on;
+    setEmulatorOnState(on);
+    writeEmulatorEnabled(on);
+  }, []);
   const [connectError, setConnectError] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const [logs, setLogs] = useState<LogEntry[]>([]);
@@ -389,18 +407,27 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     ) => {
       if (sessionRef.current || connecting) return;
       const profile: DemoProfile = opts.profile ?? "865.8";
+      // Emulator toggle ON reroutes real Connect requests to the virtual
+      // device; the ?demo= QA flow is never rerouted.
+      const effective = selectConnectKind(kind, emulatorOnRef.current);
       const target: ConnectTarget =
         kind === "webbluetooth" ? "ble" : (opts.target ?? "airoha");
       setConnectError(null);
-      setConnecting(kind === "demo" ? "demo" : target);
+      setConnecting(
+        effective === "demo"
+          ? "demo"
+          : effective === "emulator"
+            ? "emulator"
+            : target,
+      );
       let closer: (() => Promise<void>) | null = null;
       try {
         const id = ++sessionSeq.current;
         const base: SessionBase = {
           id,
-          kind,
+          kind: effective,
           transportName: "",
-          demoProfile: kind === "demo" ? profile : null,
+          demoProfile: effective === "demo" ? profile : null,
           connectedAt: Date.now(),
         };
 
@@ -482,7 +509,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         let next: Session;
         let transport: ByteTransport;
 
-        if (kind === "demo") {
+        if (effective === "emulator") {
+          transport = createEmulatorTransport();
+          closer = () => transport.close();
+          next = await openYfy(transport, transport.name);
+        } else if (kind === "demo") {
           if (profile === "huilian-377h3") {
             transport = new HuilianDemoTransport();
             closer = () => transport.close();
@@ -570,9 +601,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         toast({
           tone: "success",
           title:
-            kind === "demo"
-              ? "Demo earbuds connected"
-              : `${CHIPSET_NAME[next.chipset]} detected`,
+            effective === "emulator"
+              ? "Virtual earbuds connected (emulator)"
+              : kind === "demo"
+                ? "Demo earbuds connected"
+                : `${CHIPSET_NAME[next.chipset]} detected`,
           body: next.info.firmwareVersion ?? undefined,
         });
       } catch (e) {
@@ -826,6 +859,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       bleSupport,
       session,
       connecting,
+      emulatorOn,
+      setEmulatorOn,
       connectError,
       connect,
       disconnect,
@@ -858,6 +893,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       bleSupport,
       session,
       connecting,
+      emulatorOn,
+      setEmulatorOn,
       connectError,
       connect,
       disconnect,

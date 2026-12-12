@@ -36,6 +36,8 @@ export interface DeviceView {
   linked: boolean;
   verifiedLabel: string;
   isDemo: boolean;
+  /** Session is the in-Studio emulator's virtual device (no real hardware). */
+  isEmulator: boolean;
 }
 
 export function resolveHuilianModel(info: Pick<HuilianDeviceInfo, "productModel" | "productType">): AirRepsModelSpec | null {
@@ -78,6 +80,7 @@ export function describeSession(s: Session): DeviceView {
       linked: i.leftConnected && i.rightConnected,
       verifiedLabel: "BullSuper HR AT+CB handshake verified",
       isDemo: s.kind === "demo",
+      isEmulator: s.kind === "emulator",
     };
   }
   if (s.chipset === "huilian") {
@@ -110,6 +113,7 @@ export function describeSession(s: Session): DeviceView {
       linked: i.leftConnected && i.rightConnected,
       verifiedLabel: "Huilian LFSR handshake verified",
       isDemo: s.kind === "demo",
+      isEmulator: s.kind === "emulator",
     };
   }
   const i = s.info;
@@ -144,5 +148,6 @@ export function describeSession(s: Session): DeviceView {
     linked: Boolean(i.peer),
     verifiedLabel: "YFY 0x2100 handshake verified",
     isDemo: s.kind === "demo",
+      isEmulator: s.kind === "emulator",
   };
 }
