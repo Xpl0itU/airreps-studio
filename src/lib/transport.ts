@@ -1,0 +1,823 @@
+/**
+ * Bluetooth Classic RFCOMM transport via Chrome/Edge Web Serial API,
+ * plus a full RACE-speaking Demo simulator for testing without hardware.
+ */
+
+import {
+  AWS_PEER_TYPE,
+  type ByteTransport,
+  RACE_CMD,
+  RACE_TYPE_INDICATION,
+  RACE_TYPE_RESPONSE,
+  RaceStreamParser,
+  buildRaceFrame,
+} from "./race";
+import { crc8Airoha } from "./fota";
+
+/** Verified Airoha RACE SPP 128-bit UUID (custom UUID — allowed by Chrome 117+ Web Serial). */
+export const AIROHA_RACE_SPP_UUID = "00000000-0000-0000-0099-aabbccddeeff";
+
+export interface WebSerialSupport {
+  supported: boolean;
+  reason?: string;
+}
+
+export function checkWebSerialSupport(): WebSerialSupport {
+  if (typeof navigator === "undefined") {
+    return {
+      supported: false,
+      reason: "Not running in a browser environment.",
+    };
+  }
+  if (typeof window !== "undefined" && !window.isSecureContext) {
+    return {
+      supported: false,
+      reason: "Web Serial requires HTTPS (or localhost).",
+    };
+  }
+  if (!("serial" in navigator)) {
+    return {
+      supported: false,
+      reason:
+        "Web Serial API is unavailable in this browser. Open this page in desktop Chrome, Edge, or Brave (macOS / Windows / Linux).",
+    };
+  }
+  return { supported: true };
+}
+
+interface SerialPortLike {
+  open(options: { baudRate: number }): Promise<void>;
+  close(): Promise<void>;
+  readable: ReadableStream<Uint8Array> | null;
+  writable: WritableStream<Uint8Array> | null;
+  getInfo?: () => { bluetoothServiceClassId?: string };
+  addEventListener?: (event: string, cb: () => void) => void;
+  removeEventListener?: (event: string, cb: () => void) => void;
+}
+
+interface NavigatorSerialLike {
+  getPorts?: () => Promise<SerialPortLike[]>;
+  requestPort(options?: {
+    allowedBluetoothServiceClassIds?: string[];
+    filters?: Array<{ bluetoothServiceClassId?: string }>;
+  }): Promise<SerialPortLike>;
+}
+
+/** Keep a module-global handle so page unload or HMR never orphans an exclusive Bluetooth RFCOMM lock. */
+let activeGlobalTransport: WebSerialTransport | null = null;
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => {
+    void activeGlobalTransport?.close();
+    activeGlobalTransport = null;
+  });
+}
+
+// Dev server only: release the RFCOMM port before Vite reloads the page or swaps this
+// module, otherwise Chromium keeps it locked until the browser is restarted.
+if (import.meta.hot) {
+  const release = () => {
+    void activeGlobalTransport?.close();
+    activeGlobalTransport = null;
+  };
+  import.meta.hot.on("vite:beforeFullReload", release);
+  import.meta.hot.dispose(release);
+}
+
+/**
+ * Opens a Bluetooth Classic RFCOMM channel directly from Chrome/Edge desktop
+ * using the Web Serial Bluetooth RFCOMM API (Chrome 117+).
+ */
+export class WebSerialTransport implements ByteTransport {
+  readonly kind = "webserial" as const;
+  readonly name: string;
+  private port: SerialPortLike;
+  private reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  private writeChain: Promise<void> = Promise.resolve();
+  private dataListeners = new Set<(chunk: Uint8Array) => void>();
+  private discListeners = new Set<() => void>();
+  private _connected = false;
+  private closing = false;
+
+  private constructor(port: SerialPortLike, name: string) {
+    this.port = port;
+    this.name = name;
+  }
+
+  get connected(): boolean {
+    return this._connected;
+  }
+
+  private static async openPort(port: SerialPortLike): Promise<void> {
+    if (activeGlobalTransport) {
+      try {
+        await activeGlobalTransport.close();
+      } catch {
+        // ignore
+      }
+      activeGlobalTransport = null;
+    }
+    if (port.readable || port.writable) {
+      try {
+        await port.close();
+        await new Promise((r) => setTimeout(r, 250));
+      } catch {
+        // ignore stale close error
+      }
+    }
+    let lastErr: unknown;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await port.open({ baudRate: 115200 });
+        return;
+      } catch (e) {
+        lastErr = e;
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      }
+    }
+    const base = lastErr instanceof Error ? lastErr.message : String(lastErr);
+    const info = port.getInfo?.();
+    const svc = info?.bluetoothServiceClassId ?? "none";
+    throw new Error(
+      `${base} (service: ${svc})\nMake sure both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone. On macOS, if Bluetooth was restarted or a tab dropped, fully quit (⌘Q) and reopen your browser.`,
+    );
+  }
+
+  static async connect(): Promise<WebSerialTransport> {
+    const support = checkWebSerialSupport();
+    if (!support.supported) {
+      throw new Error(support.reason);
+    }
+    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
+      .serial;
+    // Call requestPort synchronously as the first await to preserve Chrome's user gesture.
+    const port = await serial.requestPort({
+      allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
+      filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
+    });
+    await WebSerialTransport.openPort(port);
+    const transport = new WebSerialTransport(port, "Bluetooth RFCOMM (RACE)");
+    activeGlobalTransport = transport;
+    transport.startReading();
+    await new Promise((r) => setTimeout(r, 150));
+    return transport;
+  }
+
+  /**
+   * Standard Bluetooth Classic SPP (0x1101) connector for Huilian (StarFun) and HR (BullSuper).
+   */
+  static async connectSpp(sppUuid: string): Promise<WebSerialTransport> {
+    const support = checkWebSerialSupport();
+    if (!support.supported) {
+      throw new Error(support.reason);
+    }
+    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
+      .serial;
+    const port = await serial.requestPort({
+      filters: [{ bluetoothServiceClassId: sppUuid }],
+    });
+    await WebSerialTransport.openPort(port);
+    const transport = new WebSerialTransport(port, "Bluetooth SPP (0x1101)");
+    activeGlobalTransport = transport;
+    transport.startReading();
+    await new Promise((r) => setTimeout(r, 150));
+    return transport;
+  }
+
+  /**
+   * Universal single-button connect: offers Airoha RACE (TigerBuilder) and Standard SPP
+   * (Huilian / HR) in one device picker and hints the chipset from the selected port's UUID.
+   */
+  static async connectAuto(
+    huilianUuid: string,
+  ): Promise<{ transport: WebSerialTransport; hint: "airoha" | "spp" }> {
+    const support = checkWebSerialSupport();
+    if (!support.supported) {
+      throw new Error(support.reason);
+    }
+    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
+      .serial;
+    let port: SerialPortLike;
+    try {
+      port = await serial.requestPort({
+        allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
+        filters: [
+          { bluetoothServiceClassId: AIROHA_RACE_SPP_UUID },
+          { bluetoothServiceClassId: huilianUuid },
+        ],
+      });
+    } catch (err) {
+      if (
+        err instanceof DOMException &&
+        (err.name === "NotFoundError" || err.name === "AbortError")
+      ) {
+        throw err;
+      }
+      port = await serial.requestPort({
+        allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
+        filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
+      });
+    }
+    const info = port.getInfo?.();
+    const svc = (info?.bluetoothServiceClassId ?? "").toLowerCase();
+    const hint: "airoha" | "spp" =
+      svc === huilianUuid.toLowerCase() ? "spp" : "airoha";
+    await WebSerialTransport.openPort(port);
+    const transport = new WebSerialTransport(
+      port,
+      hint === "spp" ? "Bluetooth SPP (0x1101)" : "Airoha Bluetooth RFCOMM",
+    );
+    activeGlobalTransport = transport;
+    transport.startReading();
+    await new Promise((r) => setTimeout(r, 150));
+    return { transport, hint };
+  }
+
+  private startReading(): void {
+    this._connected = true;
+    const onPortDisconnect = () => {
+      if (!this.closing) this.handleDisconnect();
+    };
+    this.port.addEventListener?.("disconnect", onPortDisconnect);
+
+    void (async () => {
+      try {
+        while (!this.closing && this.port.readable) {
+          this.reader = this.port.readable.getReader();
+          try {
+            while (true) {
+              const { value, done } = await this.reader.read();
+              if (done) break;
+              if (value && value.length > 0) {
+                for (const cb of this.dataListeners) cb(value);
+              }
+            }
+          } finally {
+            this.reader.releaseLock();
+            this.reader = null;
+          }
+        }
+      } catch {
+        // Expected on close or link drop.
+      } finally {
+        this.port.removeEventListener?.("disconnect", onPortDisconnect);
+        this.handleDisconnect();
+      }
+    })();
+  }
+
+  private handleDisconnect(): void {
+    if (!this._connected) return;
+    this._connected = false;
+    for (const cb of this.discListeners) cb();
+  }
+
+  onData(cb: (chunk: Uint8Array) => void): () => void {
+    this.dataListeners.add(cb);
+    return () => this.dataListeners.delete(cb);
+  }
+
+  onDisconnect(cb: () => void): () => void {
+    this.discListeners.add(cb);
+    return () => this.discListeners.delete(cb);
+  }
+
+  write(data: Uint8Array): Promise<void> {
+    if (!this._connected || !this.port.writable) {
+      return Promise.reject(new Error("Bluetooth RFCOMM port is not open"));
+    }
+    const task = this.writeChain.then(async () => {
+      if (!this.port.writable) throw new Error("Port closed");
+      const writer = this.port.writable.getWriter();
+      try {
+        await writer.write(data);
+      } finally {
+        writer.releaseLock();
+      }
+    });
+    this.writeChain = task.catch(() => {});
+    return task;
+  }
+
+  async close(): Promise<void> {
+    this.closing = true;
+    try {
+      await this.reader?.cancel();
+    } catch {
+      // ignore
+    }
+    try {
+      await this.port.close();
+    } catch {
+      // ignore
+    }
+    this.handleDisconnect();
+  }
+}
+
+export type DemoFirmwareProfile = "865.8" | "865.10" | "865.10-patched";
+
+/**
+ * Full binary-accurate virtual V7 TB earbuds simulator.
+ * Speaks genuine Airoha RACE + YFY 0x2100 + PEQ + FOTA frames over ByteTransport.
+ */
+export class DemoTransport implements ByteTransport {
+  readonly kind = "demo" as const;
+  readonly name: string;
+  private _connected = true;
+  private dataListeners = new Set<(chunk: Uint8Array) => void>();
+  private discListeners = new Set<() => void>();
+  private parser = new RaceStreamParser();
+
+  // Simulated 44-byte YFY settings array (index matches payload offset, payload[0] = 0x0A).
+  private settings = new Uint8Array([
+    0x0a, // 0: subcommand
+    0x01, // 1: in-ear detection ON
+    0x00, // 2: hey siri OFF
+    0x00, // 3: popup OFF flag (0 = popup ON)
+    0x02, // 4: g-sensor L
+    0x01, // 5: g-sensor R
+    0x02, // 6: press L
+    0x02, // 7: press R
+    0x01, // 8: anc filter 1
+    0x02, // 9: anc mode = ANC ON
+    0x50, // 10: eq preset count=5, idx=0
+    0x00, // 11: game mode OFF
+    0x01, // 12: triple tap L
+    0x01, // 13: triple tap R
+    0x01, // 14: five tap L
+    0x01, // 15: five tap R
+    0x01, // 16: wind noise ON
+    0x4b, // 17: press sensitivity L (75%)
+    0x4b, // 18: press sensitivity R (75%)
+    0x20, // 19: press speed / long press
+    0x01, // 20: head tracking OFF
+    0x00, // 21: EMP mode (0 = Smart)
+    0x01, // 22: wind noise sensitivity
+    0x01, // 23: case chime ON
+    0x00, // 24: crown
+    0x00, // 25: anc button
+    0x00, // 26: call control
+    0xff, // 27: max color (n/a)
+    0x01, // 28: adaptive anc ON
+    0x01, // 29: vivid transparency ON
+    0x00, // 30: sensor in-ear control
+    0x28, // 31: in-ear sens L (40%)
+    0x28, // 32: in-ear sens R (40%)
+    0x01, // 33: conversation awareness ON
+    0x10, // 34: head gestures ON (bit 4)
+    0x00, // 35: left/right adapt OFF
+    0x01, // 36: EMP multipoint ON (1=on, 2=off)
+    0x00, // 37: reserved / live translation experimental
+  ]);
+
+  readonly peerNvkeys = new Map<number, Uint8Array>();
+  private nvkeys = new Map<number, Uint8Array>();
+  private profile: DemoFirmwareProfile;
+  private peqGroupIndex = 0;
+  /** Test hook: answer this many dual-erase commands with status 0x2 (busy) first. */
+  eraseBusyReplies = 0;
+  /** Simulated blank 4 KB sectors per role (0 agent, 1 partner), for 0x0433. */
+  erased: [Set<number>, Set<number>] = [new Set(), new Set()];
+  /**
+   * Simulated FOTA flash per bud (4 KB sector address → bytes). A sector never touched holds
+   * old data (0x00) unless it is in `erased`, like a real partition left over from an earlier
+   * update.
+   */
+  flash: [Map<number, Uint8Array>, Map<number, Uint8Array>] = [
+    new Map(),
+    new Map(),
+  ];
+  /** Partner page writes received through 0x0D01 relay (test hook). */
+  relayedWrites = 0;
+  /** Test hook: page addresses whose next program is acknowledged but silently lost. */
+  dropWrites = new Set<number>();
+
+  private sector(role: 0 | 1, addr: number): Uint8Array {
+    const base = addr - (addr % 4096);
+    let sec = this.flash[role].get(base);
+    if (!sec) {
+      sec = new Uint8Array(4096).fill(
+        this.erased[role].has(base) ? 0xff : 0x00,
+      );
+      this.flash[role].set(base, sec);
+    }
+    return sec;
+  }
+
+  constructor(profile: DemoFirmwareProfile = "865.8") {
+    this.profile = profile;
+    this.name = `AirPods Pro 3 V7 TB (Demo · ${profile})`;
+    const enc = new TextEncoder();
+    this.nvkeys.set(0xfb01, enc.encode("D499MQFGQ1"));
+    this.nvkeys.set(0xfb02, enc.encode("A3065"));
+    this.nvkeys.set(0xfb17, enc.encode("GMPHK302SKG0000UHZ"));
+    this.nvkeys.set(0xfb18, enc.encode("GFGHKW0B5A30000UHY"));
+    this.nvkeys.set(
+      0xfc06,
+      enc.encode(profile === "865.8" ? "V310.1.865.8" : "V310.1.865.10"),
+    );
+    this.nvkeys.set(0xf203, enc.encode("AirPods Pro 3"));
+    this.nvkeys.set(0xf204, new Uint8Array([0x01]));
+    this.nvkeys.set(0xf202, enc.encode("AirPods Pro 3"));
+    if (profile !== "865.8") {
+      this.nvkeys.set(0x3901, enc.encode("AirPods Pro 3"));
+      this.settings[36] = 0xff;
+    }
+    for (const [k, v] of this.nvkeys) this.peerNvkeys.set(k, v.slice());
+  }
+
+  get connected(): boolean {
+    return this._connected;
+  }
+
+  onData(cb: (chunk: Uint8Array) => void): () => void {
+    this.dataListeners.add(cb);
+    return () => this.dataListeners.delete(cb);
+  }
+
+  onDisconnect(cb: () => void): () => void {
+    this.discListeners.add(cb);
+    return () => this.discListeners.delete(cb);
+  }
+
+  private emit(frame: Uint8Array): void {
+    setTimeout(() => {
+      if (!this._connected) return;
+      for (const cb of this.dataListeners) cb(frame);
+    }, 12);
+  }
+
+  async write(data: Uint8Array): Promise<void> {
+    if (!this._connected) throw new Error("Demo device disconnected");
+    const frames = this.parser.feed(data);
+    for (const f of frames) {
+      this.handleFrame(f.cmd, f.payload);
+    }
+  }
+
+  private handleFrame(cmd: number, payload: Uint8Array): void {
+    const enc = new TextEncoder();
+
+    if (cmd === RACE_CMD.YFY_VENDOR) {
+      const sub = payload[0];
+      if (sub === 0x09) {
+        // Check device handshake with FlyCC battery bytes:
+        // payload[2] bit2=battery support, payload[5]=34 (AB1571), payload[9]=R(84), payload[10]=L(88), payload[11]=Case(76)
+        const resp = new Uint8Array([
+          0x09, 0x00, 0x3d, 0x00, 0x00, 34, 0x00, 0x00, 0x00, 84, 88, 76, 0x85,
+        ]);
+        this.emit(buildRaceFrame(cmd, resp, RACE_TYPE_RESPONSE));
+      } else if (sub === 0x0a) {
+        this.emit(
+          buildRaceFrame(cmd, this.settings.slice(), RACE_TYPE_RESPONSE),
+        );
+      } else if (sub === 0x0f && payload.length >= 6) {
+        const id = payload[1];
+        const val = payload[4];
+        // Simulate unpatched 865.10 ignoring popup flag writes!
+        const ignored = this.profile === "865.10" && id === 3;
+        if (!ignored && id > 0 && id < this.settings.length) {
+          if (id === 10) {
+            this.settings[10] = (this.settings[10] & 0xf0) | (val & 0x0f);
+          } else {
+            this.settings[id] = val;
+          }
+        }
+        this.emit(
+          buildRaceFrame(
+            cmd,
+            new Uint8Array([0x0f, id, 0x00, 0x00, 0x00]),
+            RACE_TYPE_RESPONSE,
+          ),
+        );
+      }
+      return;
+    }
+
+    if (cmd === RACE_CMD.NVKEY_READ && payload.length >= 2) {
+      const key = payload[0] | (payload[1] << 8);
+      const val = this.nvkeys.get(key) ?? new Uint8Array(0);
+      const out = new Uint8Array(2 + val.length);
+      out[0] = val.length & 0xff;
+      out[1] = (val.length >> 8) & 0xff;
+      out.set(val, 2);
+      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_RESPONSE));
+      return;
+    }
+
+    if (cmd === RACE_CMD.NVKEY_WRITE && payload.length >= 2) {
+      const key = payload[0] | (payload[1] << 8);
+      this.nvkeys.set(key, payload.slice(2));
+      this.emit(
+        buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
+      );
+      return;
+    }
+
+    if (cmd === RACE_CMD.RELAY_GET_AVA_DST) {
+      this.emit(
+        buildRaceFrame(
+          cmd,
+          new Uint8Array([AWS_PEER_TYPE, 0x06]),
+          RACE_TYPE_RESPONSE,
+        ),
+      );
+      return;
+    }
+
+    if (cmd === RACE_CMD.RELAY_PASS_TO_DST && payload.length >= 8) {
+      const dstType = payload[0];
+      const dstId = payload[1];
+      const innerCmd = payload[6] | (payload[7] << 8);
+      if (dstType !== AWS_PEER_TYPE) {
+        // Real 865.x buds refuse any destination other than the AWS peer.
+        this.emit(buildRaceFrame(cmd, new Uint8Array([0x01]), RACE_TYPE_RESPONSE));
+        return;
+      }
+      // Inner frame payload starts at outer payload offset 8 (2 dst bytes + 6 header).
+      const innerPayload = payload.slice(8);
+      let result: Uint8Array = new Uint8Array([0]);
+      const key = innerPayload[0] | (innerPayload[1] << 8);
+      if (innerCmd === RACE_CMD.STORAGE_PAGE_PROGRAM) {
+        result = this.programPages(1, innerPayload);
+      } else if (innerCmd === RACE_CMD.NVKEY_WRITE) {
+        this.peerNvkeys.set(key, innerPayload.slice(2));
+      } else if (innerCmd === RACE_CMD.NVKEY_READ) {
+        const value = this.peerNvkeys.get(key) ?? new Uint8Array();
+        result = new Uint8Array([value.length & 255, value.length >> 8, ...value]);
+      }
+      const innerResp = buildRaceFrame(innerCmd, result, RACE_TYPE_RESPONSE);
+      const wrapped = new Uint8Array(2 + innerResp.length);
+      wrapped[0] = dstType;
+      wrapped[1] = dstId;
+      wrapped.set(innerResp, 2);
+      this.emit(buildRaceFrame(cmd, wrapped, RACE_TYPE_INDICATION));
+      return;
+    }
+
+    if (cmd === RACE_CMD.GET_BUILD_INFO) {
+      const txt =
+        "ab157x_evk\0IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\0" +
+        (this.profile === "865.8"
+          ? "2026/09/14 15:40:24 GMT +08:00\0"
+          : "2026/11/28 11:15:02 GMT +08:00\0");
+      this.emit(buildRaceFrame(cmd, enc.encode(txt), RACE_TYPE_RESPONSE));
+      return;
+    }
+
+    if (cmd === RACE_CMD.GET_SDK_VERSION) {
+      const sdk = enc.encode("IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\0");
+      const out = new Uint8Array(1 + sdk.length);
+      out[0] = sdk.length;
+      out.set(sdk, 1);
+      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_RESPONSE));
+      return;
+    }
+
+    if (cmd === RACE_CMD.TWS_GET_BATTERY) {
+      const role = payload[0];
+      this.emit(buildRaceFrame(cmd, new Uint8Array([0]), RACE_TYPE_RESPONSE));
+      this.emit(buildRaceFrame(cmd, new Uint8Array([0, role, role === 0 ? 88 : 84]), RACE_TYPE_INDICATION));
+      return;
+    }
+    if (cmd === RACE_CMD.GET_BATTERY) {
+      this.emit(buildRaceFrame(cmd, new Uint8Array([0, 0, 88]), RACE_TYPE_RESPONSE));
+      return;
+    }
+
+    if (cmd === RACE_CMD.DSP_REALTIME_PEQ) {
+      this.emit(
+        buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
+      );
+      return;
+    }
+
+    if (cmd === RACE_CMD.HOSTAUDIO_MMI_SET_ENUM && payload.length >= 3) {
+      this.peqGroupIndex = payload[2];
+      this.emit(
+        buildRaceFrame(
+          cmd,
+          new Uint8Array([0x00, 0x00, 0x00]),
+          RACE_TYPE_RESPONSE,
+        ),
+      );
+      return;
+    }
+
+    if (cmd === RACE_CMD.HOSTAUDIO_MMI_GET_ENUM) {
+      this.emit(
+        buildRaceFrame(
+          cmd,
+          new Uint8Array([0x00, 0x00, this.peqGroupIndex]),
+          RACE_TYPE_RESPONSE,
+        ),
+      );
+      return;
+    }
+
+    // FOTA simulation
+    if (cmd === RACE_CMD.STORAGE_ERASE_STATUS && payload.length >= 10) {
+      const dv = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength,
+      );
+      const role = payload[1] as 0 | 1;
+      const addr = dv.getUint32(2, true);
+      const len = dv.getUint32(6, true);
+      const n = Math.ceil(len / 4096);
+      const bitmap = new Uint8Array(Math.ceil(n / 8));
+      for (let i = 0; i < n; i++) {
+        if (this.erased[role].has(addr + i * 4096))
+          bitmap[i >> 3] |= 0x80 >> (i & 7);
+      }
+      const out = new Uint8Array(13 + bitmap.length);
+      const odv = new DataView(out.buffer);
+      out[1] = payload[0];
+      out[2] = role;
+      odv.setUint32(3, addr, true);
+      odv.setUint32(7, len, true);
+      odv.setUint16(11, bitmap.length, true);
+      out.set(bitmap, 13);
+      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_INDICATION));
+      return;
+    }
+    if (
+      cmd === RACE_CMD.STORAGE_DUAL_ERASE &&
+      payload.length >= 18 &&
+      this.eraseBusyReplies === 0
+    ) {
+      const dv = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength,
+      );
+      if (dv.getUint32(1, true) > 0) {
+        this.erased[0].add(dv.getUint32(5, true));
+        this.sector(0, dv.getUint32(5, true)).fill(0xff);
+      }
+      if (dv.getUint32(10, true) > 0) {
+        this.erased[1].add(dv.getUint32(14, true));
+        this.sector(1, dv.getUint32(14, true)).fill(0xff);
+      }
+    }
+    if (cmd === RACE_CMD.STORAGE_DUAL_ERASE && this.eraseBusyReplies > 0) {
+      this.eraseBusyReplies--;
+      const out = new Uint8Array(19);
+      out[0] = 0x02;
+      out.set(payload.slice(1, 9), 2);
+      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_INDICATION));
+      return;
+    }
+    if (cmd === RACE_CMD.STORAGE_PARTITION_SHA256 && payload.length >= 10) {
+      const dv = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength,
+      );
+      const role = payload[1] as 0 | 1;
+      const addr = dv.getUint32(2, true);
+      const len = dv.getUint32(6, true);
+      const data = new Uint8Array(len);
+      for (let o = 0; o < len; o += 4096 - ((addr + o) % 4096)) {
+        const at = (addr + o) % 4096;
+        const n = Math.min(4096 - at, len - o);
+        data.set(this.sector(role, addr + o).subarray(at, at + n), o);
+      }
+      void crypto.subtle.digest("SHA-256", data).then((d) => {
+        const out = new Uint8Array(43);
+        out[1] = payload[0];
+        out[2] = role;
+        out.set(payload.slice(2, 10), 3);
+        out.set(new Uint8Array(d), 11);
+        this.emit(buildRaceFrame(cmd, out, RACE_TYPE_INDICATION));
+      });
+      return;
+    }
+    if (cmd === RACE_CMD.FOTA_TWS_COMMIT) {
+      // Ack, then the buds reboot into the new image (link drops).
+      this.emit(
+        buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
+      );
+      setTimeout(() => void this.close(), 50);
+      return;
+    }
+    if (cmd === RACE_CMD.FOTA_TWS_QUERY_PARTITION) {
+      // status=0, partitionId=0, storageType=0, agentStart=0x4a0000, agentLen=0x260000,
+      // partnerStorage=0, partnerStart=0x4a0000, partnerLen=0x260000
+      const out = new Uint8Array(20);
+      const dv = new DataView(out.buffer);
+      out[0] = 0; // status
+      out[1] = 0; // id
+      out[2] = 0; // agent storage type (internal flash)
+      dv.setUint32(3, 0x004a0000, true);
+      dv.setUint32(7, 0x00260000, true);
+      out[11] = 0; // partner storage type
+      dv.setUint32(12, 0x004a0000, true);
+      dv.setUint32(16, 0x00260000, true);
+      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_INDICATION));
+      return;
+    }
+
+    if (
+      cmd === RACE_CMD.FOTA_START_TRANSACTION ||
+      cmd === RACE_CMD.FOTA_WRITE_STATE
+    ) {
+      this.emit(
+        buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
+      );
+      return;
+    }
+
+    if (
+      cmd === RACE_CMD.FOTA_TWS_QUERY_STATE ||
+      cmd === RACE_CMD.FOTA_QUERY_TRANSMIT_INTERVAL ||
+      cmd === RACE_CMD.FOTA_START ||
+      cmd === RACE_CMD.FOTA_TWS_START_TRANSACTION ||
+      cmd === RACE_CMD.FOTA_TWS_WRITE_STATE ||
+      cmd === RACE_CMD.STORAGE_DUAL_ERASE ||
+      cmd === RACE_CMD.FOTA_INTEGRITY_CHECK ||
+      cmd === RACE_CMD.FOTA_TWS_COMMIT ||
+      cmd === RACE_CMD.FOTA_TWS_CANCEL ||
+      cmd === RACE_CMD.FOTA_STOP
+    ) {
+      this.emit(
+        buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_INDICATION),
+      );
+      return;
+    }
+
+    if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {
+      const dv = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength,
+      );
+      const storage = payload[0];
+      const addr = dv.getUint32(2, true);
+      const out = new Uint8Array(7 + 256).fill(0xff);
+      const odv = new DataView(out.buffer);
+      out[0] = 0; // status OK
+      out[1] = storage;
+      out[2] = 1;
+      odv.setUint32(3, addr, true);
+      if (addr === 0x0046f000) {
+        out.set(enc.encode("ROFS"), 7);
+      }
+      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_RESPONSE));
+      return;
+    }
+
+    if (cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && payload.length >= 2 + 261) {
+      this.emit(
+        buildRaceFrame(cmd, this.programPages(0, payload), RACE_TYPE_RESPONSE),
+      );
+      return;
+    }
+  }
+
+  /**
+   * 0x0402 [storage][count]{[crc][addr LE32][256]}… → [status][storage][count]{addr LE32}…
+   * Writes only the addressed bud: like real 865.x buds, the agent does NOT forward page
+   * writes to the partner — the partner is programmed through 0x0D01 relay frames.
+   */
+  private programPages(role: 0 | 1, payload: Uint8Array): Uint8Array {
+    const count = payload[1] ?? 0;
+    const out = new Uint8Array(3 + count * 4);
+    out[1] = payload[0];
+    out[2] = count;
+    let ok = true;
+    for (let i = 0; i < count; i++) {
+      const o = 2 + i * 261;
+      if (payload.length < o + 261) {
+        ok = false;
+        break;
+      }
+      if (crc8Airoha(payload.slice(o + 5, o + 261)) !== payload[o]) ok = false;
+      out.set(payload.slice(o + 1, o + 5), 3 + i * 4);
+      const addr = new DataView(
+        payload.buffer,
+        payload.byteOffset + o + 1,
+        4,
+      ).getUint32(0, true);
+      if (ok && !this.dropWrites.delete(addr)) {
+        // NOR flash: programming can only clear bits.
+        const at = addr % 4096;
+        const sec = this.sector(role, addr);
+        for (let b = 0; b < 256; b++) sec[at + b] &= payload[o + 5 + b];
+        if (role === 1) this.relayedWrites++;
+      }
+    }
+    out[0] = ok ? 0 : 1;
+    return out;
+  }
+
+  async close(): Promise<void> {
+    if (!this._connected) return;
+    this._connected = false;
+    for (const cb of this.discListeners) cb();
+  }
+}

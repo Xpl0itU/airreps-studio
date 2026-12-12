@@ -1,0 +1,1227 @@
+/**
+ * Airoha AB157x Dual-Bud TWS FOTA package parser, SHA-256 verifier,
+ * FlyCC manifest parser, and RACE flasher state machine.
+ *
+ * Package format & RACE stages verified directly from:
+ *   - Official `V310.1.865.10_fota.bin`
+ *   - Bootloader `bl_fota_move_data` in `v7tb-reference-8B41-full.bin`
+ *   - FlyCC `YFY157xTwsFotaFragment.java` & `libfota1568`
+ */
+
+import {
+  AWS_PEER_TYPE,
+  type PeerDestination,
+  RACE_CMD,
+  RACE_TYPE_INDICATION,
+  RACE_TYPE_REQUEST,
+  RACE_TYPE_RESPONSE,
+  RaceClient,
+  type RaceFrame,
+  buildRaceFrame,
+  RACE_HEAD_FOTA,
+  toHex,
+} from "./race";
+
+export const FLYCC_AB157X_BASE_URL =
+  "http://twsfota.198509.xyz/tws_fota_bin/AB157x/";
+
+export interface FotaMover {
+  srcOffset: number;
+  length: number;
+  dstAddress: number;
+}
+
+export interface FotaPackageInfo {
+  fileSize: number;
+  headerSha256: string;
+  computedSha256: string;
+  sha256Valid: boolean;
+  compressionType: number;
+  version: string | null;
+  targetChip: string | null;
+  targetBoard: string | null;
+  movers: FotaMover[];
+  regionShaCount: number;
+  nvdmIncompatible: boolean;
+  isAB1571Compatible: boolean;
+}
+
+export interface FotaProgress {
+  stage:
+    | "preflight"
+    | "query-partition"
+    | "start-transaction"
+    | "erase"
+    | "program"
+    | "integrity-check"
+    | "ready-to-commit"
+    | "committing"
+    | "complete";
+  percent: number;
+  message: string;
+  pagesWritten?: number;
+  pagesTotal?: number;
+}
+
+/**
+ * Airoha FOTA page CRC-8, exactly as FlyCC's `com.airoha.libutils.CRC8` computes it for
+ * `StoragePageData`: table-driven CRC-8 (poly 0x31, init 0x00), then the 8-bit result is
+ * BIT-REVERSED (its `ByteReverse_Table` nibble swap). Without the reversal every 0x0402
+ * page write is rejected with status 0x0A.
+ */
+const CRC8_TABLE = (() => {
+  const table = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    let crc = i;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc & 0x80) !== 0 ? ((crc << 1) ^ 0x31) & 0xff : (crc << 1) & 0xff;
+    }
+    table[i] = crc;
+  }
+  return table;
+})();
+const NIBBLE_REVERSE = [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15];
+
+export function crc8Airoha(data: Uint8Array): number {
+  let crc = 0;
+  for (let i = 0; i < data.length; i++) {
+    crc = CRC8_TABLE[(crc ^ data[i]) & 0xff];
+  }
+  return (NIBBLE_REVERSE[crc >> 4] | (NIBBLE_REVERSE[crc & 0x0f] << 4)) & 0xff;
+}
+
+async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const copy = new Uint8Array(bytes.length);
+  copy.set(bytes);
+  const digest = await crypto.subtle.digest("SHA-256", copy);
+  return toHex(new Uint8Array(digest));
+}
+
+function readAscii(bytes: Uint8Array): string {
+  let end = bytes.length;
+  while (end > 0 && (bytes[end - 1] === 0 || bytes[end - 1] === 0xff)) end--;
+  let s = "";
+  for (let i = 0; i < end; i++) {
+    const b = bytes[i];
+    if (b >= 32 && b < 127) s += String.fromCharCode(b);
+  }
+  return s.trim();
+}
+
+/**
+ * Parse and cryptographically verify an Airoha AB157x FOTA `.bin` file.
+ * Header[0..32] must match SHA-256(file[0x100..]).
+ */
+export async function parseFotaPackage(
+  data: Uint8Array,
+): Promise<FotaPackageInfo> {
+  if (data.length < 0x1100) {
+    throw new Error("File is too small to be a valid Airoha FOTA package.");
+  }
+
+  const headerSha256 = toHex(data.slice(0, 32));
+  const computedSha256 = await sha256Hex(data.slice(0x100));
+  const sha256Valid = headerSha256 === computedSha256;
+
+  let compressionType = -1;
+  let version: string | null = null;
+  let targetChip: string | null = null;
+  let targetBoard: string | null = null;
+  const movers: FotaMover[] = [];
+  let regionShaCount = 0;
+  let nvdmIncompatible = false;
+
+  const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  let off = 0x100;
+  while (off + 4 <= Math.min(data.length, 0x1000)) {
+    const rtype = dv.getUint16(off, true);
+    const rlen = dv.getUint16(off + 2, true);
+    if (rtype === 0xffff || rtype === 0 || off + 4 + rlen > 0x1000) {
+      break;
+    }
+    const val = data.slice(off + 4, off + 4 + rlen);
+    const vdv = new DataView(val.buffer, val.byteOffset, val.byteLength);
+
+    if (rtype === 0x0011 && val.length >= 2) {
+      compressionType = val[0];
+    } else if (rtype === 0x0013) {
+      version = readAscii(val);
+    } else if (rtype === 0x0012 && val.length >= 4) {
+      const count = vdv.getUint32(0, true);
+      for (let i = 0; i < count && 4 + (i + 1) * 12 <= val.length; i++) {
+        movers.push({
+          srcOffset: vdv.getUint32(4 + i * 12, true),
+          length: vdv.getUint32(4 + i * 12 + 4, true),
+          dstAddress: vdv.getUint32(4 + i * 12 + 8, true),
+        });
+      }
+    } else if (rtype === 0x0014 && val.length >= 4) {
+      regionShaCount = vdv.getUint32(0, true);
+    } else if (rtype === 0x0020) {
+      targetChip = readAscii(val);
+    } else if (rtype === 0x0021) {
+      targetBoard = readAscii(val);
+    } else if (rtype === 0x00f0 && val.length >= 1) {
+      nvdmIncompatible = val[0] !== 0;
+    }
+
+    off += 4 + rlen;
+  }
+
+  const isAB1571Compatible = Boolean(targetChip && /AB1571/i.test(targetChip));
+
+  return {
+    fileSize: data.length,
+    headerSha256,
+    computedSha256,
+    sha256Valid,
+    compressionType,
+    version,
+    targetChip,
+    targetBoard,
+    movers,
+    regionShaCount,
+    nvdmIncompatible,
+    isAB1571Compatible,
+  };
+}
+
+/**
+ * Parse a FlyCC XML `fota` manifest (`<properties><entry key="V310.1.865.8">V310.1.865.10_fota</entry></properties>`).
+ */
+export function parseFlyccFotaManifest(xml: string): Record<string, string> {
+  const entries: Record<string, string> = {};
+  const regex = /<entry\s+key="([^"]+)">([^<]+)<\/entry>/g;
+  let m: RegExpExecArray | null;
+  while ((m = regex.exec(xml)) !== null) {
+    entries[m[1].trim()] = m[2].trim();
+  }
+  return entries;
+}
+
+/**
+ * Derive the official FlyCC FOTA server URLs for a given YFY firmware version (e.g. `V310.1.865.8`).
+ */
+export function getFlyccFotaUrls(currentVersion: string): {
+  project: string;
+  chip: string;
+  manifestUrl: string;
+  buildBinUrl: (folderName: string) => string;
+} | null {
+  const parts = currentVersion.trim().split(".");
+  if (parts.length < 4) return null;
+  const project = parts[2] === "1" ? "F01" : `S${parts[2]}`;
+  const chip =
+    project === "S865" || project === "S705" || project === "S605"
+      ? "AB1571AM"
+      : project === "F01"
+        ? "AB1571"
+        : parts[1].startsWith("77")
+          ? "AB1577S"
+          : "AB1571AM";
+
+  const base = `${FLYCC_AB157X_BASE_URL}${project}/${chip}/`;
+  return {
+    project,
+    chip,
+    manifestUrl: `${base}fota`,
+    buildBinUrl: (folderName: string) => {
+      const shortName = folderName.endsWith("_fota")
+        ? folderName.slice(0, -"_fota".length)
+        : folderName;
+      return `${base}${folderName}/${shortName}_fota.bin`;
+    },
+  };
+}
+
+function isAllFF(page: Uint8Array): boolean {
+  for (let i = 0; i < page.length; i++) {
+    if (page[i] !== 0xff) return false;
+  }
+  return true;
+}
+
+/** FlyCC Active-mode FOTA: `pageCountOfWriteFlashCmd = 2`. */
+const PAGES_PER_WRITE = 2;
+const SECTOR = 4096;
+/** Gap between dual-erase commands; widened after the buds report busy. */
+const ERASE_PACE_MS = 40;
+const ERASE_PACE_BUSY_MS = 250;
+
+/** FotaModeId (libfota1568): 0 background, 1 active, 2 adaptive. Active = no throttling needed. */
+const FOTA_MODE_ACTIVE = 0x01;
+
+/**
+ * `0x0402` storage page program: `[storageType] [pageCount] { [crc8] [addr LE32] [256 bytes] } × pageCount`
+ * (matches `RaceCmdStoragePageProgram` / `StoragePageData`).
+ */
+/** Re-head a frame for the FOTA channel (start byte 0x15), like FlyCC after FOTA start. */
+export function asFotaFrame(frame: Uint8Array): Uint8Array {
+  frame[0] = RACE_HEAD_FOTA;
+  return frame;
+}
+
+function buildPageProgramFrame(
+  storageType: number,
+  pages: Array<{ addr: number; data: Uint8Array }>,
+  fotaHead = true,
+): Uint8Array {
+  const payload = new Uint8Array(2 + pages.length * 261);
+  const dv = new DataView(payload.buffer);
+  payload[0] = storageType & 0xff;
+  payload[1] = pages.length;
+  pages.forEach((p, i) => {
+    const o = 2 + i * 261;
+    payload[o] = crc8Airoha(p.data);
+    dv.setUint32(o + 1, p.addr, true);
+    payload.set(p.data, o + 5);
+  });
+  const frame = buildRaceFrame(RACE_CMD.STORAGE_PAGE_PROGRAM, payload);
+  return fotaHead ? asFotaFrame(frame) : frame;
+}
+
+/**
+ * FlyCC's FotaStage.createWrappedRelayPacket hardcodes Dst {Type 0, Id 2}, but YFY 865.x
+ * buds reject that (0x0D01 → 5B [01]). They advertise the partner via 0x0D00 as AWS peer
+ * {Type 5, Id 6} — the same destination NVKEY relays use — so ask, and fall back to it.
+ */
+const FOTA_PARTNER_DST_FALLBACK = { type: AWS_PEER_TYPE, id: 0x06 };
+
+export interface FlashOptions {
+  signal?: AbortSignal;
+  onProgress: (p: FotaProgress) => void;
+  minBatteryPercent?: number;
+  allowSkipCommit?: boolean;
+}
+
+/**
+ * Dual-Bud (MCSync) TWS FOTA, mirroring the exact stage queue FlyCC runs for AB157x:
+ * `AB1568FotaControl` → `AirohaFotaMgr1568.startTwsResumableEraseFotaV2Storage()`.
+ *
+ *   0x1C14 TWS query partition            (0x5D)
+ *   0x1C08 FOTA start [3, mode]           (0x5D, non-zero status is tolerated like FlyCC)
+ *   0x1C0A start transaction (agent)      (0x5B)
+ *   0x1C10 TWS start transaction          (0x5D)
+ *   0x1C06 write state 0x0300             (0x5B)
+ *   0x1C13 TWS write state 0x0300 ×2      (0x5D)
+ *   0x0432 dual erase, one 4 KB sector per command, both buds     (0x5D)
+ *   0x1C06 / 0x1C13 write state 0x0301
+ *   0x1C06 write state 0x0310
+ *   0x0402 page program on the AGENT only, 2 pages per command  (0x5B)
+ *          — the agent firmware mirrors the writes to the partner in a TWS transaction
+ *   0x1C01 integrity check [1, 0, storage] (0x5D)
+ *   0x1C06 write state 0x0311
+ *   0x1C12 TWS query state                (0x5D, informational)
+ *   … user confirms …
+ *   0x1C11 TWS commit — the buds reboot, so silence / disconnect means success.
+ */
+export async function flashTwsFota(
+  race: RaceClient,
+  fotaData: Uint8Array,
+  batteryAgent: number | null,
+  batteryPartner: number | null,
+  options: FlashOptions,
+): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
+  const { onProgress, signal, minBatteryPercent = 20 } = options;
+
+  const checkAbort = () => {
+    if (signal?.aborted) {
+      throw new Error("Firmware update cancelled by user.");
+    }
+  };
+
+  // FlyCC FotaStage_00_Start: from FOTA start on, every frame uses the 0x15 FOTA head.
+  let fotaStarted = false;
+  const frameOf = (cmd: number, payload?: Uint8Array) => {
+    const f = buildRaceFrame(cmd, payload);
+    return fotaStarted ? asFotaFrame(f) : f;
+  };
+
+  /** One RACE round trip. `type` undefined = any reply (not our own request echo). */
+  const step = async (
+    label: string,
+    cmd: number,
+    payload: Uint8Array | undefined,
+    type: number | undefined,
+    timeoutMs: number,
+    frame?: Uint8Array,
+  ): Promise<RaceFrame> => {
+    checkAbort();
+    try {
+      return await race.request(
+        frame ?? frameOf(cmd, payload),
+        (f) =>
+          f.cmd === cmd &&
+          (type === undefined ? f.type !== RACE_TYPE_REQUEST : f.type === type),
+        timeoutMs,
+      );
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      throw new Error(`${label}: ${why}`);
+    }
+  };
+
+  const requireOk = (label: string, resp: RaceFrame) => {
+    if (resp.payload.length > 0 && resp.payload[0] !== 0) {
+      throw new Error(
+        `${label} rejected by the earbuds (status 0x${resp.payload[0].toString(16)}).`,
+      );
+    }
+  };
+
+  /**
+   * Erase/program: FlyCC treats a non-zero status (e.g. 0x2 while the partner bud is still busy)
+   * or a missing reply as "not done yet" — it waits (RetryTask, 9 s) and resends, up to 3 times.
+   * We back off a little more gradually, and match the reply's flash address so a late reply
+   * to an earlier attempt can't be mistaken for this one.
+   */
+  const RETRY_WAITS_MS = [600, 2000, 5000, 9000];
+  const retrying = async (
+    label: string,
+    cmd: number,
+    frame: Uint8Array,
+    type: number,
+    timeoutMs: number,
+    addrOffset: number,
+    addr: number,
+    onWait: (attempt: number, why: string) => void,
+  ): Promise<void> => {
+    let lastWhy = "";
+    for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+      if (attempt > 0) {
+        onWait(attempt, lastWhy);
+        await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+      }
+      checkAbort();
+      try {
+        const resp = await race.request(
+          frame,
+          (f) => {
+            if (f.cmd !== cmd || f.type !== type) return false;
+            if (f.payload.length < addrOffset + 4) return true;
+            const a =
+              (f.payload[addrOffset] |
+                (f.payload[addrOffset + 1] << 8) |
+                (f.payload[addrOffset + 2] << 16) |
+                (f.payload[addrOffset + 3] << 24)) >>>
+              0;
+            return a === addr;
+          },
+          timeoutMs,
+        );
+        // 0x0402 [status][storage][count]…: count 0 means "accepted nothing" — the
+        // agent's write queue is full. FlyCC keeps such pages pending and resends them.
+        const pagesAccepted =
+          cmd !== RACE_CMD.STORAGE_PAGE_PROGRAM ||
+          (resp.payload.length >= 3 && resp.payload[2] > 0);
+        if (
+          (resp.payload.length === 0 || resp.payload[0] === 0) &&
+          pagesAccepted
+        )
+          return;
+        lastWhy =
+          resp.payload[0] !== 0
+            ? `status 0x${resp.payload[0].toString(16)}`
+            : "write queue full (0 pages accepted)";
+      } catch (e) {
+        if (signal?.aborted) throw e;
+        lastWhy = e instanceof Error ? e.message : String(e);
+      }
+    }
+    throw new Error(
+      `${label} failed after ${RETRY_WAITS_MS.length + 1} tries (${lastWhy}).`,
+    );
+  };
+
+  /**
+   * Like `retrying`, for 0x0D01-wrapped 0x0402 writes to the partner. Resolves "rejected"
+   * when the agent refuses the relay outright (0x0D01 5B [status≠0]) so the caller can try
+   * another destination instead of waiting out every retry.
+   */
+  const retryingRelay = async (
+    label: string,
+    frame: () => Uint8Array,
+    addr: number,
+    onWait: (attempt: number, why: string) => void,
+  ): Promise<"ok" | "rejected"> => {
+    let lastWhy = "";
+    for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+      if (attempt > 0) {
+        onWait(attempt, lastWhy);
+        await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+      }
+      checkAbort();
+      try {
+        const resp = await race.request(
+          frame(),
+          (f) => {
+            if (f.cmd !== RACE_CMD.RELAY_PASS_TO_DST) return false;
+            const p = f.payload;
+            if (f.type === RACE_TYPE_RESPONSE) return p.length === 1 && p[0] !== 0;
+            if (f.type !== RACE_TYPE_INDICATION) return false;
+            if (p.length < 8 || (p[6] | (p[7] << 8)) !== RACE_CMD.STORAGE_PAGE_PROGRAM)
+              return false;
+            return p.length < 15 || u32(p, 11) === addr;
+          },
+          9000,
+        );
+        const p = resp.payload;
+        if (resp.type === RACE_TYPE_RESPONSE) return "rejected";
+        const innerType = p[3];
+        const status = p[8] ?? 0xff;
+        const count = p[10] ?? 0;
+        if (innerType === RACE_TYPE_RESPONSE && status === 0 && count > 0) return "ok";
+        lastWhy =
+          status !== 0
+            ? `status 0x${status.toString(16)}`
+            : "relay queue full (0 pages accepted)";
+      } catch (e) {
+        if (signal?.aborted) throw e;
+        lastWhy = e instanceof Error ? e.message : String(e);
+      }
+    }
+    throw new Error(
+      `${label} failed after ${RETRY_WAITS_MS.length + 1} tries (${lastWhy}).`,
+    );
+  };
+
+  const writeState = async (state: number) => {
+    const lo = state & 0xff;
+    const hi = (state >> 8) & 0xff;
+    const label = `Write FOTA state 0x${state.toString(16)}`;
+    requireOk(
+      label,
+      await step(
+        label,
+        RACE_CMD.FOTA_WRITE_STATE,
+        new Uint8Array([lo, hi]),
+        RACE_TYPE_RESPONSE,
+        5000,
+      ),
+    );
+  };
+
+  const writeTwsState = async (state: number) => {
+    const lo = state & 0xff;
+    const hi = (state >> 8) & 0xff;
+    const label = `Write TWS FOTA state 0x${state.toString(16)}`;
+    requireOk(
+      label,
+      await step(
+        label,
+        RACE_CMD.FOTA_TWS_WRITE_STATE,
+        new Uint8Array([lo, hi, lo, hi]),
+        RACE_TYPE_INDICATION,
+        5000,
+      ),
+    );
+  };
+
+  onProgress({
+    stage: "preflight",
+    percent: 0,
+    message: "Verifying FOTA package SHA-256…",
+  });
+  const pkg = await parseFotaPackage(fotaData);
+  if (!pkg.sha256Valid) {
+    throw new Error(
+      "FOTA package failed SHA-256 integrity check — file may be corrupt.",
+    );
+  }
+  if (!pkg.isAB1571Compatible) {
+    throw new Error(
+      `Target chip mismatch: package is for "${pkg.targetChip ?? "unknown"}", expected AB1571*.`,
+    );
+  }
+  if (
+    (batteryAgent !== null && batteryAgent < minBatteryPercent) ||
+    (batteryPartner !== null && batteryPartner < minBatteryPercent)
+  ) {
+    throw new Error(
+      `Battery too low (Agent: ${batteryAgent ?? "?"}%, Partner: ${batteryPartner ?? "?"}%). ` +
+        `Charge both earbuds above ${minBatteryPercent}% before flashing.`,
+    );
+  }
+
+  const peer = await race.getPeerDestination();
+  if (!peer) {
+    throw new Error(
+      "Both earbuds must be out of the case and linked together for TWS FOTA.",
+    );
+  }
+
+  // ── Query partition ───────────────────────────────────────────────────────
+  onProgress({
+    stage: "query-partition",
+    percent: 2,
+    message: "Querying FOTA flash partitions…",
+  });
+  const partResp = await step(
+    "Query FOTA partition",
+    RACE_CMD.FOTA_TWS_QUERY_PARTITION,
+    new Uint8Array([0x00]),
+    RACE_TYPE_INDICATION,
+    5000,
+  );
+  requireOk("Query FOTA partition", partResp);
+  if (partResp.payload.length < 20) {
+    throw new Error(
+      `Query FOTA partition: short reply (${partResp.payload.length} bytes).`,
+    );
+  }
+  const pdv = new DataView(
+    partResp.payload.buffer,
+    partResp.payload.byteOffset,
+    partResp.payload.byteLength,
+  );
+  // FlyCC uses the agent's storage type for both buds (byte 11 is not a storage type).
+  const storage = partResp.payload[2];
+  const agentStart = pdv.getUint32(3, true);
+  const agentLen = pdv.getUint32(7, true);
+  const partnerLen = pdv.getUint32(16, true);
+  if (storage !== 1 && agentStart === 0) {
+    throw new Error("Earbuds reported an empty FOTA partition.");
+  }
+  const eraseLen = Math.ceil(fotaData.length / SECTOR) * SECTOR;
+  for (const len of [agentLen, partnerLen]) {
+    if (len - SECTOR > 0 && eraseLen > len - SECTOR) {
+      throw new Error("FOTA package exceeds the earbuds' FOTA partition size.");
+    }
+  }
+
+  // ── Start ─────────────────────────────────────────────────────────────────
+  onProgress({
+    stage: "start-transaction",
+    percent: 3,
+    message: "Entering TWS FOTA mode…",
+  });
+  // Partner relay address (0x0D00). Right after connecting it can read 00 00 until the
+  // buds have linked up, so give it a few tries.
+  let partnerDst: PeerDestination = FOTA_PARTNER_DST_FALLBACK;
+  for (let i = 0; i < 4; i++) {
+    checkAbort();
+    const d = await race.getPeerDestination(1500);
+    if (d && d.type === AWS_PEER_TYPE) {
+      partnerDst = d;
+      break;
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  try {
+    // FlyCC continues regardless of this status (FotaStage_00_Start always completes).
+    fotaStarted = true;
+    await step(
+      "FOTA start",
+      RACE_CMD.FOTA_START,
+      new Uint8Array([0x03, FOTA_MODE_ACTIVE]),
+      RACE_TYPE_INDICATION,
+      5000,
+    );
+  } catch (e) {
+    if (signal?.aborted) throw e;
+  }
+  // FotaStage_07_TwsQueryTransmitInterval [1, agent]: informational, sent like FlyCC.
+  try {
+    await step(
+      "Query transmit interval",
+      RACE_CMD.FOTA_QUERY_TRANSMIT_INTERVAL,
+      new Uint8Array([0x01, 0x00]),
+      RACE_TYPE_INDICATION,
+      3000,
+    );
+  } catch (e) {
+    if (signal?.aborted) throw e;
+  }
+
+  // ── Which sectors are already blank? (FotaStage_23_TwsGetPartitionEraseStatusStorage) ──
+  // 0x0433 [storage][role 0 agent / 1 partner][addr LE32][len LE32] →
+  // 0x5D [status][storage][role][addr LE32][len LE32][bitmapLen LE16][bitmap, MSB first, 1 = erased]
+  // Skipping blank sectors makes a retried update resume instead of re-erasing everything.
+  const sectors = eraseLen / SECTOR;
+  const queryErased = async (role: 0 | 1): Promise<boolean[] | null> => {
+    const q = new Uint8Array(10);
+    const qdv = new DataView(q.buffer);
+    q[0] = storage;
+    q[1] = role;
+    qdv.setUint32(2, agentStart, true);
+    qdv.setUint32(6, eraseLen, true);
+    try {
+      const r = await race.request(
+        frameOf(RACE_CMD.STORAGE_ERASE_STATUS, q),
+        (f) =>
+          f.cmd === RACE_CMD.STORAGE_ERASE_STATUS &&
+          f.type === RACE_TYPE_INDICATION &&
+          f.payload.length >= 3 &&
+          f.payload[2] === role,
+        6000,
+      );
+      const p = r.payload;
+      if (p[0] !== 0 || p.length < 13) return null;
+      const bitmapLen = p[11] | (p[12] << 8);
+      const bitmap = p.subarray(13, 13 + bitmapLen);
+      const out: boolean[] = [];
+      for (let i = 0; i < sectors; i++) {
+        const byte = bitmap[i >> 3] ?? 0;
+        out.push((byte & (0x80 >> (i & 7))) !== 0);
+      }
+      return out;
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      return null; // older firmware: erase everything
+    }
+  };
+  onProgress({
+    stage: "start-transaction",
+    percent: 4,
+    message: "Checking which flash sectors are already blank…",
+  });
+  const agentErased = await queryErased(0);
+  const partnerErased = await queryErased(1);
+
+  onProgress({
+    stage: "start-transaction",
+    percent: 4,
+    message: "Starting FOTA transaction…",
+  });
+  requireOk(
+    "Start transaction",
+    await step(
+      "Start transaction",
+      RACE_CMD.FOTA_START_TRANSACTION,
+      undefined,
+      RACE_TYPE_RESPONSE,
+      5000,
+    ),
+  );
+  requireOk(
+    "Start TWS transaction",
+    await step(
+      "Start TWS transaction",
+      RACE_CMD.FOTA_TWS_START_TRANSACTION,
+      undefined,
+      RACE_TYPE_INDICATION,
+      5000,
+    ),
+  );
+  await writeState(0x0300);
+  await writeTwsState(0x0300);
+
+  // ── Helpers for erase / program / read-back ─────────────────────────────
+  /** 0x0432 [storage][len LE32][agentAddr LE32][storage][len LE32][partnerAddr LE32] */
+  const dualEraseFrame = (aAddr?: number, pAddr?: number) => {
+    const erasePayload = new Uint8Array(18);
+    const edv = new DataView(erasePayload.buffer);
+    erasePayload[0] = storage;
+    edv.setUint32(1, aAddr === undefined ? 0 : SECTOR, true);
+    edv.setUint32(5, aAddr ?? 0, true);
+    erasePayload[9] = storage;
+    edv.setUint32(10, pAddr === undefined ? 0 : SECTOR, true);
+    edv.setUint32(14, pAddr ?? 0, true);
+    return frameOf(RACE_CMD.STORAGE_DUAL_ERASE, erasePayload);
+  };
+  const pages: Array<{ addr: number; data: Uint8Array }> = [];
+  for (let off = 0; off < fotaData.length; off += 256) {
+    const page = new Uint8Array(256).fill(0xff);
+    page.set(fotaData.subarray(off, Math.min(off + 256, fotaData.length)));
+    if (!isAllFF(page)) pages.push({ addr: agentStart + off, data: page });
+  }
+  /** 0x0402 response: [status][storage][count][addr LE32]… */
+  const programBatch = (
+    batch: Array<{ addr: number; data: Uint8Array }>,
+    onWait: (attempt: number, why: string) => void,
+  ) =>
+    retrying(
+      `Write 0x${batch[0].addr.toString(16)}`,
+      RACE_CMD.STORAGE_PAGE_PROGRAM,
+      buildPageProgramFrame(storage, batch),
+      RACE_TYPE_RESPONSE,
+      5000,
+      3,
+      batch[0].addr,
+      onWait,
+    );
+
+  // 0x0431 partition SHA-256 (FlyCC's compare stage):
+  // [storage][role][addr LE32][len LE32] → 0x5D [status][storage][role][addr][len][sha256 ×32]
+  // The 0x0433 "erased" bitmap turned out to be untrustworthy on real buds: it reported
+  // sectors as blank that still held old data, so new pages were programmed on top of it
+  // (NOR flash can only clear bits) and the integrity check failed. Hashing the real flash
+  // contents tells us which sectors are blank, already correct, or dirty.
+  const u32 = (b: Uint8Array, o: number) =>
+    (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+  let sha0431 = true;
+  const deviceSha = async (
+    role: 0 | 1,
+    off: number,
+    len: number,
+  ): Promise<string | null> => {
+    if (!sha0431) return null;
+    const q = new Uint8Array(10);
+    const qdv = new DataView(q.buffer);
+    q[0] = storage;
+    q[1] = role;
+    qdv.setUint32(2, agentStart + off, true);
+    qdv.setUint32(6, len, true);
+    checkAbort();
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const r = await race.request(
+          frameOf(RACE_CMD.STORAGE_PARTITION_SHA256, q),
+          (f) =>
+            f.cmd === RACE_CMD.STORAGE_PARTITION_SHA256 &&
+            f.type === RACE_TYPE_INDICATION &&
+            (f.payload.length < 7 ||
+              (f.payload[2] === role &&
+                u32(f.payload, 3) === agentStart + off)),
+          Math.max(5000, Math.ceil(len / 65536) * 1000),
+        );
+        if (r.payload[0] === 0 && r.payload.length >= 43) {
+          return toHex(r.payload.subarray(11, 43));
+        }
+      } catch (e) {
+        if (signal?.aborted) throw e;
+      }
+    }
+    sha0431 = false; // firmware without 0x0431: fall back to the 0x0433 bitmap
+    return null;
+  };
+  const ffHashes = new Map<number, string>();
+  const ffHash = async (len: number) => {
+    let h = ffHashes.get(len);
+    if (!h) {
+      h = await sha256Hex(new Uint8Array(len).fill(0xff));
+      ffHashes.set(len, h);
+    }
+    return h;
+  };
+  const fileHash = (off: number, len: number) =>
+    sha256Hex(fotaData.subarray(off, off + len));
+  const BLOCK = 16 * SECTOR;
+  type SectorState = "file" | "blank" | "dirty";
+  /** Classify every sector of one bud: 64 KB blocks first, sectors only inside mixed blocks. */
+  const classify = async (
+    role: 0 | 1,
+    onBlock: (done: number) => void,
+  ): Promise<SectorState[] | null> => {
+    const out: SectorState[] = [];
+    for (let b = 0; b < fotaData.length; b += BLOCK) {
+      onBlock(b);
+      const blockLen = Math.min(BLOCK, fotaData.length - b);
+      const h = await deviceSha(role, b, blockLen);
+      if (h === null) return null;
+      const n = Math.ceil(blockLen / SECTOR);
+      if (h === (await fileHash(b, blockLen))) {
+        for (let i = 0; i < n; i++) out.push("file");
+        continue;
+      }
+      if (h === (await ffHash(blockLen))) {
+        for (let i = 0; i < n; i++) out.push("blank");
+        continue;
+      }
+      for (let o = b; o < b + blockLen; o += SECTOR) {
+        const len = Math.min(SECTOR, fotaData.length - o);
+        const sh = await deviceSha(role, o, len);
+        if (sh === null) return null;
+        out.push(
+          sh === (await fileHash(o, len))
+            ? "file"
+            : sh === (await ffHash(len))
+              ? "blank"
+              : "dirty",
+        );
+      }
+    }
+    return out;
+  };
+
+  // ── Erase → program → read back, repeated for any sector that didn't take ──
+  const MAX_PASSES = 3;
+  let agentMatches: boolean | null = null;
+  let repairedSectors = 0;
+  for (let pass = 1; pass <= MAX_PASSES; pass++) {
+    const tag = pass > 1 ? `Pass ${pass}: ` : "";
+    if (pass > 1) {
+      await writeState(0x0300);
+      await writeTwsState(0x0300);
+    }
+    // What is actually in flash right now?
+    const scan = (who: string) => (b: number) =>
+      onProgress({
+        stage: "erase",
+        percent: 5,
+        message: `${tag}Checking ${who} flash contents (${Math.round((b / fotaData.length) * 100)}%)…`,
+      });
+    // Pass 1 erases and writes everything, so only repair passes need a scan.
+    const agentState =
+      (pass === 1 ? [] : await classify(0, scan("agent"))) ??
+      Array.from({ length: sectors }, (_, i): SectorState =>
+        pass === 1 && agentErased?.[i] ? "blank" : "dirty",
+      );
+    const partnerState =
+      (pass === 1 ? [] : await classify(1, scan("partner"))) ??
+      Array.from({ length: sectors }, (_, i): SectorState =>
+        pass === 1 && partnerErased?.[i] ? "blank" : "dirty",
+      );
+
+    // ── Erase: one 4 KB sector per side per 0x0432 (FotaStage_21) ────────
+    // Each command pairs the next dirty agent sector with the next dirty partner sector;
+    // a side with nothing left is sent with length 0.
+    const dirty = (st: SectorState[]) =>
+      st.flatMap((v, i) => (v === "dirty" ? [agentStart + i * SECTOR] : []));
+    const all = Array.from({ length: sectors }, (_, i) => agentStart + i * SECTOR);
+    // Pass 1 dual-erases EVERY sector on both buds, exactly like FlyCC. Page writes
+    // (0x0402) only reach the agent; the partner is programmed afterwards through
+    // 0x0D01 relay frames (FlyCC's doRelayFOTA). Later passes only redo bad sectors.
+    const agentTodo = pass === 1 ? all : dirty(agentState);
+    const partnerTodo = pass === 1 ? all : dirty(partnerState);
+    const eraseCmds = Math.max(agentTodo.length, partnerTodo.length);
+    const skipped = sectors - eraseCmds;
+    if (pass > 1) repairedSectors += agentTodo.length;
+    // Pace the dual erases: the partner erases over the air and runs out of buffers
+    // (status 0x2) if commands arrive faster than it can finish them.
+    let paceMs = ERASE_PACE_MS;
+    for (let c = 0; c < eraseCmds; c++) {
+      const aAddr = agentTodo[c];
+      const pAddr = partnerTodo[c];
+      const label = `Erase sector 0x${(aAddr ?? pAddr)!.toString(16)}`;
+      const done = skipped + c;
+      try {
+        // 0x0432 indication: [status][storage][len LE32][agentAddr LE32]…
+        await retrying(
+          label,
+          RACE_CMD.STORAGE_DUAL_ERASE,
+          dualEraseFrame(aAddr, pAddr),
+          RACE_TYPE_INDICATION,
+          8000,
+          6,
+          aAddr ?? 0,
+          (n, why) => {
+            paceMs = ERASE_PACE_BUSY_MS;
+            onProgress({
+              stage: "erase",
+              percent: 5 + Math.round((done / sectors) * 10),
+              message: `${tag}Earbuds busy at sector ${done + 1}/${sectors} (${why}) — retrying ${n}/${RETRY_WAITS_MS.length}…`,
+            });
+          },
+        );
+      } catch (e) {
+        const why = e instanceof Error ? e.message : String(e);
+        throw new Error(
+          `${why} Sectors erased so far are kept — put both buds in the case for 5 s, take them out, reconnect and start again to resume.`,
+        );
+      }
+      if (c % 8 === 0 || c + 1 === eraseCmds) {
+        onProgress({
+          stage: "erase",
+          percent: 5 + Math.round(((done + 1) / sectors) * 10),
+          message:
+            `${tag}Erasing staging flash on both buds (${done + 1}/${sectors})…` +
+            (skipped > 0 ? ` · ${skipped} already blank or correct` : ""),
+        });
+      }
+      if (paceMs > 0) await new Promise((r) => setTimeout(r, paceMs));
+    }
+    await writeState(0x0301);
+    await writeTwsState(0x0301);
+    await writeState(0x0310);
+
+    // ── Program the agent ───────────────────────────────────────────────────
+    // Pass 1 writes everything; repair passes only the sectors they re-erased.
+    const sectorOf = (addr: number) => Math.floor((addr - agentStart) / SECTOR);
+    const erasedNow = new Set([...agentTodo, ...partnerTodo].map(sectorOf));
+    const todo = pages.filter((p) => erasedNow.has(sectorOf(p.addr)));
+    let written = 0;
+    const progressFor = (w: number) =>
+      15 + Math.round((w / Math.max(1, todo.length)) * 40);
+    for (let i = 0; i < todo.length; i += PAGES_PER_WRITE) {
+      const batch = todo.slice(i, i + PAGES_PER_WRITE);
+      await programBatch(batch, (n, why) =>
+        onProgress({
+          stage: "program",
+          percent: progressFor(written),
+          message: `${tag}Earbuds busy at page ${written + 1}/${todo.length} (${why}) — retrying ${n}/${RETRY_WAITS_MS.length}…`,
+          pagesWritten: written,
+          pagesTotal: todo.length,
+        }),
+      );
+      written += batch.length;
+      if ((i / PAGES_PER_WRITE) % 8 === 0 || written === todo.length) {
+        onProgress({
+          stage: "program",
+          percent: progressFor(written),
+          message: `${tag}Writing firmware to the first bud (${written}/${todo.length} pages)…`,
+          pagesWritten: written,
+          pagesTotal: todo.length,
+        });
+      }
+    }
+
+    // ── Read back the agent ─────────────────────────────────────────────────
+    onProgress({
+      stage: "integrity-check",
+      percent: 55,
+      message: `${tag}Reading back the first bud to confirm every page landed…`,
+    });
+    const h = await deviceSha(0, 0, fotaData.length);
+    agentMatches =
+      h === null ? null : h === (await fileHash(0, fotaData.length));
+    if (agentMatches !== false) break;
+    if (pass === MAX_PASSES) {
+      throw new Error(
+        `The agent bud's flash still differs from the firmware file after ${MAX_PASSES} erase-and-write passes. ` +
+          "Put both buds in the case for 5 s, take them out, reconnect and start again.",
+      );
+    }
+  }
+  // ── Program the partner through the agent (FlyCC doRelayFOTA) ─────────────
+  // The agent never forwards 0x0402 writes on its own: without this stage the partner's
+  // staging stays blank, its integrity check (0x1C01 [1,1,storage]) answers 01 and the
+  // buds accept the commit but never install. FlyCC: WriteState 0x0310 →
+  // FotaStage_22_TwsProgramDiffFotaStorageRelay → FotaStage_04 partner integrity →
+  // TwsWriteState 0x0311 → agent integrity → WriteState 0x0311 → TwsQueryState → commit.
+  //
+  // Each write is RACE_RELAY_PASS_TO_DST 0x0D01 [0x00, 0x02] + a normal-mode 0x0402 frame;
+  // the reply is 0x0D01 type 0x5D whose payload[2..] is the partner's 0x0402 0x5B frame:
+  // payload [8]=status [9]=storage [10]=count [11..]=addr LE32.
+  const dstCandidates: PeerDestination[] = [
+    partnerDst,
+    FOTA_PARTNER_DST_FALLBACK,
+    { type: 0x00, id: 0x02 }, // FlyCC's hardcoded Dst
+  ].filter(
+    (d, i, a) => a.findIndex((x) => x.type === d.type && x.id === d.id) === i,
+  );
+  let dstIdx = 0;
+  const relayBatch = async (
+    batch: Array<{ addr: number; data: Uint8Array }>,
+    onWait: (attempt: number, why: string) => void,
+  ) => {
+    const inner = buildPageProgramFrame(storage, batch, false);
+    const label = `Partner write 0x${batch[0].addr.toString(16)}`;
+    for (;;) {
+      const dst = dstCandidates[dstIdx];
+      const r = await retryingRelay(
+        label,
+        () => {
+          const outer = new Uint8Array(2 + inner.length);
+          outer[0] = dst.type;
+          outer[1] = dst.id;
+          outer.set(inner, 2);
+          return frameOf(RACE_CMD.RELAY_PASS_TO_DST, outer);
+        },
+        batch[0].addr,
+        onWait,
+      );
+      if (r === "ok") return;
+      if (++dstIdx >= dstCandidates.length) {
+        throw new Error(
+          `${label}: the first bud refused to relay to the second bud on every known address ` +
+            `(${dstCandidates.map((d) => `${d.type}/${d.id}`).join(", ")}).`,
+        );
+      }
+    }
+  };
+  const fileMatches = async (h: string | null) =>
+    h === null ? null : h === (await fileHash(0, fotaData.length));
+  let partnerMatches = await fileMatches(await deviceSha(1, 0, fotaData.length));
+  let relayedPages = 0;
+  for (let rpass = 1; partnerMatches !== true && rpass <= MAX_PASSES; rpass++) {
+    const tag = rpass > 1 ? `Partner pass ${rpass}: ` : "";
+    await writeState(0x0310);
+    // Which partner sectors still need work? (sha unsupported → trust the pass-1 erase)
+    const st =
+      (await classify(1, (b) =>
+        onProgress({
+          stage: "program",
+          percent: 55,
+          message: `${tag}Checking the second bud's flash (${Math.round((b / fotaData.length) * 100)}%)…`,
+        }),
+      )) ??
+      Array.from({ length: sectors }, (): SectorState =>
+        rpass === 1 ? "blank" : "dirty",
+      );
+    const dirtyP = st.flatMap((v, i) =>
+      v === "dirty" ? [agentStart + i * SECTOR] : [],
+    );
+    for (const pAddr of dirtyP) {
+      await retrying(
+        `Erase partner sector 0x${pAddr.toString(16)}`,
+        RACE_CMD.STORAGE_DUAL_ERASE,
+        dualEraseFrame(undefined, pAddr),
+        RACE_TYPE_INDICATION,
+        8000,
+        6,
+        0,
+        () => {},
+      );
+      if (ERASE_PACE_MS > 0) await new Promise((r) => setTimeout(r, ERASE_PACE_MS));
+    }
+    const sectorOf = (addr: number) => Math.floor((addr - agentStart) / SECTOR);
+    const todo = pages.filter((p) => st[sectorOf(p.addr)] !== "file");
+    let written = 0;
+    const pct = (w: number) => 56 + Math.round((w / Math.max(1, todo.length)) * 36);
+    for (let i = 0; i < todo.length; i += PAGES_PER_WRITE) {
+      const batch = todo.slice(i, i + PAGES_PER_WRITE);
+      await relayBatch(batch, (n, why) =>
+        onProgress({
+          stage: "program",
+          percent: pct(written),
+          message: `${tag}Second bud busy at page ${written + 1}/${todo.length} (${why}) — retrying ${n}/${RETRY_WAITS_MS.length}…`,
+          pagesWritten: written,
+          pagesTotal: todo.length,
+        }),
+      );
+      written += batch.length;
+      relayedPages += batch.length;
+      if ((i / PAGES_PER_WRITE) % 8 === 0 || written === todo.length) {
+        onProgress({
+          stage: "program",
+          percent: pct(written),
+          message: `${tag}Writing firmware to the second bud through the first (${written}/${todo.length} pages)…`,
+          pagesWritten: written,
+          pagesTotal: todo.length,
+        });
+      }
+    }
+    onProgress({
+      stage: "integrity-check",
+      percent: 92,
+      message: `${tag}Reading back the second bud…`,
+    });
+    partnerMatches = await fileMatches(await deviceSha(1, 0, fotaData.length));
+    if (partnerMatches === null) break; // can't read back: rely on its integrity check
+  }
+  if (partnerMatches === false) {
+    throw new Error(
+      `The second bud's flash still differs from the firmware file after ${MAX_PASSES} relay passes. ` +
+        "Put both buds in the case for 5 s, take them out, reconnect and start again.",
+    );
+  }
+  const readBack =
+    `Read-back: first bud ${agentMatches === null ? "not checked" : "matches the file"}` +
+    `, second bud ${partnerMatches === null ? "not checked" : "matches the file"}` +
+    (relayedPages > 0 ? ` (${relayedPages} pages relayed)` : "") +
+    (repairedSectors > 0 ? `, ${repairedSectors} sector(s) re-done` : "") +
+    ".";
+
+  // ── Verify (FlyCC order: partner first, then agent) ─────────────────────────
+  onProgress({
+    stage: "integrity-check",
+    percent: 94,
+    message: "Verifying staged firmware SHA-256 on both buds…",
+  });
+  // FlyCC: status 0 = OK; otherwise payload[2] == 1 also counts as success.
+  const integrityOk = (p: Uint8Array) => p[0] === 0 || p[2] === 1;
+  const partnerCheck = await step(
+    "Second bud integrity check",
+    RACE_CMD.FOTA_INTEGRITY_CHECK,
+    new Uint8Array([0x01, 0x01, storage]),
+    RACE_TYPE_INDICATION,
+    30000,
+  );
+  if (!integrityOk(partnerCheck.payload)) {
+    throw new Error(
+      `The second bud rejected its staged firmware (status 0x${partnerCheck.payload[0].toString(16)}) — ` +
+        `installing now would leave the buds on mismatched firmware. ${readBack}`,
+    );
+  }
+  await writeTwsState(0x0311);
+  const check = await step(
+    "Integrity check",
+    RACE_CMD.FOTA_INTEGRITY_CHECK,
+    new Uint8Array([0x01, 0x00, storage]),
+    RACE_TYPE_INDICATION,
+    30000,
+  );
+  if (!integrityOk(check.payload)) {
+    const status = `status 0x${check.payload[0].toString(16)}`;
+    throw new Error(
+      agentMatches
+        ? `The earbuds refused this firmware build (${status}) even though their flash matches the file byte-for-byte. ${readBack}`
+        : `Earbuds rejected the staged firmware integrity check (${status}). ${readBack}`,
+    );
+  }
+  await writeState(0x0311);
+  try {
+    await step(
+      "Query TWS state",
+      RACE_CMD.FOTA_TWS_QUERY_STATE,
+      undefined,
+      RACE_TYPE_INDICATION,
+      3000,
+    );
+  } catch {
+    // informational only
+  }
+
+  onProgress({
+    stage: "ready-to-commit",
+    percent: 98,
+    message: "Staged & verified on both buds. Ready to commit and reboot.",
+  });
+
+  const commit = async () => {
+    onProgress({
+      stage: "committing",
+      percent: 99,
+      message: "Committing firmware — earbuds will reboot automatically…",
+    });
+    // FlyCC FotaStageTwsCommit: the ack is only the start. The agent then finishes the
+    // partner and the buds reboot; FlyCC keeps the link open and waits for that reboot
+    // (disconnect / role-handover) before calling it done. Closing the link or casing the
+    // buds right after the ack interrupts it, so wait here.
+    const COMMIT_WAIT_MS = 10 * 60_000;
+    const outcome = await new Promise<"rebooted" | "timeout" | Error>(
+      (resolve) => {
+        let settled = false;
+        const done = (v: "rebooted" | "timeout" | Error) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          unsubFrame();
+          unsubDisc();
+          resolve(v);
+        };
+        const started = Date.now();
+        const timer = setTimeout(() => done("timeout"), COMMIT_WAIT_MS);
+        const unsubDisc = race.transport.onDisconnect(() => done("rebooted"));
+        const unsubFrame = race.onFrame((f) => {
+          if (
+            f.cmd === RACE_CMD.FOTA_TWS_COMMIT &&
+            f.payload.length > 0 &&
+            f.payload[0] !== 0
+          ) {
+            done(
+              new Error(
+                `Commit rejected by the earbuds (status 0x${f.payload[0].toString(16)}).`,
+              ),
+            );
+            return;
+          }
+          if (f.cmd === 0x0900 && f.type === RACE_TYPE_REQUEST)
+            done("rebooted"); // RHO done
+          onProgress({
+            stage: "committing",
+            percent: 99,
+            message: `Installing — the buds finish the update and reboot on their own (${Math.round((Date.now() - started) / 1000)} s). Keep them out of the case.`,
+          });
+        });
+        void race
+          .sendRaw(frameOf(RACE_CMD.FOTA_TWS_COMMIT))
+          .catch((e) => done(e as Error));
+      },
+    );
+    if (outcome instanceof Error) throw outcome;
+    if (outcome === "timeout") {
+      throw new Error(
+        "The earbuds accepted the install but didn't reboot within 10 minutes.",
+      );
+    }
+    onProgress({
+      stage: "complete",
+      percent: 100,
+      message: "Earbuds rebooted into the new firmware.",
+    });
+  };
+
+  return { pkg, commit };
+}

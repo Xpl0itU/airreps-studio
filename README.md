@@ -1,0 +1,112 @@
+<p align="center">
+  <img src="public/studio-icon-512.png" alt="AirReps Studio logo" width="96" height="96" />
+</p>
+
+<h1 align="center">AirReps Studio</h1>
+
+<p align="center">
+  <strong>One open-source browser studio for every AirRep.</strong><br />
+  Configure firmware, 10-band parametric EQ, ANC, gestures, hearing assistance, serial numbers and diagnostics for TigerBuilder (Airoha), Huilian and HR earbuds — straight from Chrome or Edge with zero installs.
+</p>
+
+<p align="center">
+  <a href="https://studio.airpodsreplicas.com"><strong>Launch AirReps Studio &rarr;</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://airpodsreplicas.com">AirReps Ultimate Guide</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/airpodsreplicas/airreps-studio/releases">Releases</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/banner.png" alt="AirReps Studio — Your AirReps, fully unlocked" width="100%" />
+</p>
+
+---
+
+## Why AirReps Studio?
+
+Instead of juggling separate, closed-source phone apps (**FlyCC**, **StarFun**, **BullSuper**), AirReps Studio speaks directly to your paired earbuds over Web Serial Bluetooth RFCOMM right inside desktop Chrome or Edge — completely client-side, open-source, and free.
+
+### Highlights
+
+- **Custom Firmware & iOS Popup Restore** — Dual-bud verified Airoha / TigerBuilder FOTA flashing with SHA-256 verification and bundled community builds (including **Ultra** with 48 kHz AirPods Pro chimes and the iOS popup toggle restored), plus **experimental Huilian StarFun `.up` OTA flashing** with strict pre-flight safety checks and a Discretion Advised gate.
+- **10-Band Live Parametric EQ** — Real-time frequency response curve, curated profiles, Discord-ready share codes, 4 hardware slots, and Huilian built-in EQ presets.
+- **Acoustic Sound Check & Audition Lab** — Zero-dependency Web Audio studio built right into the Equalizer tab: Left / Center / Right balance check, ANC & seal isolation noise generator (Cabin Rumble, Cafe & Street, White Noise), interactive 20 Hz–20 kHz driver sweep, and a live multi-band reference loop with optional browser EQ preview.
+- **Full ANC, Spatial & Gesture Suite** — Noise cancellation / Transparency / Adaptive control, wind-noise sensitivity, ANC mic filters, Huilian hearing assistance & custom transparency tuning, head-tracked spatial audio + gyro calibration, stem press speed & hold duration, touch-when-worn, and call nod/shake gestures.
+- **Identity, Battery & QC Cards** — Chipset and firmware verification, per-bud Bluetooth name read-back & repair across all stored records, serial number management, passive live battery tracking, shareable QC cards, and an **Advanced Lab** (NVKEY inspector, firmware dumper, packet console).
+
+<p align="center">
+  <img src="docs/images/features.png" alt="AirReps Studio feature showcase" width="100%" />
+</p>
+
+---
+
+## Supported Chipsets & Protocols
+
+| Family | Companion App Replaced | Protocol | Highlights |
+|---|---|---|---|
+| **TigerBuilder (Airoha AB157x / AB1562)** | FlyCC | Airoha RACE + YFY over SPP | Dual-bud FOTA flashing, iOS popup restore, 10-band live PEQ, ANC/wind/filter tuning, gestures, spatial gyro sync, identity repair, NVKEY lab |
+| **Huilian (377H3 / 247 / 277)** | StarFun | StarFun `0xC0` LFSR + `55 AA` OTA | ANC, spatial audio, hearing assistance / custom transparency, built-in & custom 10-band EQ, device info, experimental `.up` OTA flashing *(Discretion Advised)* |
+| **HR (BullSuper)** | BullSuper | BullSuper AT over SPP `0x1101` | ANC modes, sensors, live battery, Case / Left / Right serial writes, verified QC card |
+
+---
+
+## Quick Start (Users)
+
+1. Pair your earbuds with your computer in Bluetooth settings.
+2. Take both earbuds out of the charging case so left and right stay linked.
+3. Close any companion app (`FlyCC`, `StarFun`, or `BullSuper`) on your phone.
+4. Open **[studio.airpodsreplicas.com](https://studio.airpodsreplicas.com)** in **Google Chrome** or **Microsoft Edge** and click **Connect earbuds**.
+
+> **Offline tools:** The 10-band Equalizer, Acoustic Sound Check Lab, and Firmware catalog work in any modern browser even without earbuds connected.
+
+---
+
+## Local Development
+
+Requires **Node.js 22+**.
+
+```bash
+git clone https://github.com/airpodsreplicas/airreps-studio.git
+cd airreps-studio
+npm ci
+npm run dev
+```
+
+### Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start Vite dev server with hot reload |
+| `npm test` | Run the full Vitest unit & simulator protocol suite (`49` tests) |
+| `npm run build` | Type-check (`tsc -b`) and build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+
+### Simulator / Demo URLs
+
+For UI testing and screenshots without live hardware, append a query parameter:
+
+- `/?demo=tb` — TigerBuilder (Airoha AB1571AM) simulator
+- `/?demo=huilian` — Huilian StarFun simulator (includes simulated `55 AA` OTA)
+- `/?demo=hr` — HR BullSuper simulator
+
+---
+
+## Releases & Firmware Safety
+
+AirReps Studio publishes versioned, tagged GitHub Releases (`v1.0.0`, `v1.1.0`, …) with automated test verification and downloadable static build archives + `SHA256SUMS.txt`.
+
+- **Every bundled TigerBuilder build** is verified locally by SHA-256 and target chip before any flash sector is erased.
+- **Huilian OTA flashing** is explicitly gated behind pre-flight checks (both buds connected, ≥ 40% battery, not charging, `C0 13` OTA support) and a mandatory **Discretion Advised** acknowledgment.
+- Nothing is uploaded to any server — all protocol frames, firmware parsing, and audio synthesis run 100% locally in your browser.
+
+---
+
+## Contributing & Community
+
+- Found a bug, new firmware build, or model profile? Open an issue or pull request against `src/lib/models.ts` with the target chip, version, and SHA-256.
+- Visit the **[AirReps Ultimate Guide](https://airpodsreplicas.com)** and join the AirReps community on Reddit and Discord.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, or BullSuper.

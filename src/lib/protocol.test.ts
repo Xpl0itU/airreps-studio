@@ -1,0 +1,560 @@
+import { describe, expect, it, vi } from "vitest";
+import fs from "node:fs";
+import {
+  RACE_CMD,
+  RACE_TYPE_RESPONSE,
+  RaceClient,
+  RaceStreamParser,
+  buildRaceFrame,
+  fromHex,
+  parseNullStrings,
+  toHex,
+} from "./race";
+import { DemoTransport } from "./transport";
+import {
+  YFY_SETTING_ID,
+  YfyDevice,
+  buildSetSettingFrame,
+  parseYfySettings,
+} from "./yfy";
+import {
+  CURATED_PRESETS,
+  buildRealtimePeqFrame,
+  computeFrequencyResponse,
+  createDefaultBands,
+  decodeEqShareCode,
+  designBiquad,
+  encodeEqShareCode,
+  packAirohaCoefShorts,
+} from "./peq";
+import {
+  crc8Airoha,
+  flashTwsFota,
+  getFlyccFotaUrls,
+  parseFlyccFotaManifest,
+  parseFotaPackage,
+} from "./fota";
+import {
+  HuilianClient,
+  HuilianDemoTransport,
+  crc16Ccitt,
+  crc8Maxim,
+  huilianLfsrEncrypt,
+} from "./huilian";
+import { dumpFlashRegion } from "./dumper";
+
+describe("RACE codec & stream parser", () => {
+  it("builds and parses fragmented + noisy RACE frames", () => {
+    const f1 = buildRaceFrame(RACE_CMD.YFY_VENDOR, new Uint8Array([0x0a]));
+    expect(toHex(f1)).toBe("055a030000210a");
+
+    const f2 = buildSetSettingFrame(YFY_SETTING_ID.POPUP_OFF, 1);
+    expect(toHex(f2)).toBe("055a080000210f0300000100");
+
+    const stream = new Uint8Array([
+      0xff,
+      0x11,
+      ...f1,
+      0x05,
+      0x5b,
+      0xff,
+      0xff,
+      ...f2,
+    ]);
+    const parser = new RaceStreamParser();
+    const out = [
+      ...parser.feed(stream.slice(0, 5)),
+      ...parser.feed(stream.slice(5, 11)),
+      ...parser.feed(stream.slice(11)),
+    ];
+    expect(out.map((f) => f.cmd)).toEqual([
+      RACE_CMD.YFY_VENDOR,
+      RACE_CMD.YFY_VENDOR,
+    ]);
+  });
+
+  it("strips leading length prefix on SDK version strings", () => {
+    const sdk = "IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\0";
+    const bytes = new Uint8Array(1 + sdk.length);
+    bytes[0] = sdk.length;
+    for (let i = 0; i < sdk.length; i++) bytes[i + 1] = sdk.charCodeAt(i);
+    expect(parseNullStrings(bytes, true)).toEqual([
+      "IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1",
+    ]);
+  });
+});
+
+describe("YFY device controller & safety gates", () => {
+  it("parses real 0x2100/0x0A payload from V7 TB", () => {
+    const raw = fromHex(
+      "055b290000210a010000020102020101500001010101014b4b2001000101000000ffffff01ffff0200ffff0000",
+    );
+    const parsed = parseYfySettings(raw.slice(6));
+    expect(parsed).not.toBeNull();
+    expect(parsed!.popupEnabled).toBe(true);
+    expect(parsed!.inEarDetection).toBe(true);
+    expect(parsed!.pressSensitivityL).toBe(0x4b);
+  });
+
+  it("completes handshake, toggles popup, EMP, ANC, and writes serial on Demo 865.8", async () => {
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+
+    const { info, settings } = await dev.handshakeAndRead();
+    expect(info.compatible).toBe(true);
+    expect(info.firmwareVersion).toBe("V310.1.865.8");
+    expect(info.serial).toBe("D499MQFGQ1");
+    expect(settings.popupEnabled).toBe(true);
+
+    const popupOff = await dev.setPopup(false);
+    expect(popupOff.confirmed).toBe(true);
+    expect(popupOff.settings.popupEnabled).toBe(false);
+
+    const empOff = await dev.setEmpMultipoint(false);
+    expect(empOff.empEnabled).toBe(false);
+
+    const ancTrans = await dev.setAncMode("transparency");
+    expect(ancTrans.ancMode).toBe("transparency");
+
+    const sn = await dev.setSerial("QXNRHHYXP6");
+    expect(sn.serial).toBe("QXNRHHYXP6");
+    expect(sn.syncedBothBuds).toBe(true);
+
+    expect(info.bluetoothName).toBe("AirPods Pro 3");
+    expect(await dev.setBluetoothName("Towy Pods")).toBe(true);
+    await dev.triggerFindMe(true);
+    await dev.triggerFindMe(false);
+
+    await race.close();
+  });
+
+  it("detects unpatched 865.10 ignoring popup flag writes", async () => {
+    const transport = new DemoTransport("865.10");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+
+    const { info } = await dev.handshakeAndRead();
+    expect(info.isUnpatched86510).toBe(true);
+
+    const res = await dev.setPopup(false);
+    expect(res.confirmed).toBe(false);
+    await race.close();
+  });
+
+  it("refuses serial write before YFY compatibility gate", async () => {
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+    await expect(dev.setSerial("ABC123")).rejects.toThrow(
+      /compatibility gate/i,
+    );
+    await race.close();
+  });
+});
+
+describe("10-band Parametric EQ (PEQ)", () => {
+  it("computes accurate peaking biquad response and exact Airoha short count", () => {
+    const bands = createDefaultBands(CURATED_PRESETS[2].gains); // Deep Bass
+    const bq = designBiquad(bands[0], 48000);
+    expect(Number.isFinite(bq.b0)).toBe(true);
+
+    const resp = computeFrequencyResponse(bands, [32, 1000, 16000], 48000);
+    expect(resp[0]).toBeGreaterThan(4.5); // strong boost at 32 Hz
+
+    const packed = packAirohaCoefShorts(bands, 44100);
+    expect(packed.length).toBe((10 * 10 + 3) * 2);
+
+    const frame = buildRealtimePeqFrame(bands);
+    expect(frame[0]).toBe(0x05);
+    expect(frame[4] | (frame[5] << 8)).toBe(RACE_CMD.DSP_REALTIME_PEQ);
+
+    const code = encodeEqShareCode(bands, "Deep Bass");
+    expect(code.startsWith("AIRREPS-EQ1:")).toBe(true);
+    const decoded = decodeEqShareCode(code);
+    expect(decoded.name).toBe("Deep Bass");
+    expect(decoded.bands).toHaveLength(10);
+    expect(decoded.bands[0].gain).toBeCloseTo(5.5, 1);
+  });
+});
+
+describe("Airoha AB157x FOTA parser & flasher", () => {
+  it("parses FlyCC XML manifest and builds AB157x URLs", () => {
+    const xml = `<properties><entry key="V310.1.865.8">V310.1.865.10_fota</entry></properties>`;
+    const map = parseFlyccFotaManifest(xml);
+    expect(map["V310.1.865.8"]).toBe("V310.1.865.10_fota");
+
+    const urls = getFlyccFotaUrls("V310.1.865.8")!;
+    expect(urls.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S865/AB1571AM/fota",
+    );
+    expect(urls.buildBinUrl("V310.1.865.10_fota")).toBe(
+      "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S865/AB1571AM/V310.1.865.10_fota/V310.1.865.10_fota.bin",
+    );
+  });
+
+  it("verifies the real downloaded official V310.1.865.10_fota.bin if present", async () => {
+    const binPath = "/tmp/airreps-re/fota-865.10/V310.1.865.10_fota.bin";
+    if (!fs.existsSync(binPath)) return;
+    const data = new Uint8Array(fs.readFileSync(binPath));
+    const info = await parseFotaPackage(data);
+    expect(info.sha256Valid).toBe(true);
+    expect(info.version).toBe("V310.1.865.10.CC");
+    expect(info.targetChip).toBe("AB1571AM_Earbuds");
+    expect(info.isAB1571Compatible).toBe(true);
+    expect(info.movers.length).toBe(4);
+  });
+
+  it("completes full dual-bud FOTA flash flow against DemoTransport", async () => {
+    // Build a synthetic valid minimal FOTA package (0x1200 bytes) with valid SHA-256 & AB1571AM TLV.
+    const pkg = new Uint8Array(0x1200).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    let off = 0x100;
+    // TLV 0x0011 basic info
+    dv.setUint16(off, 0x0011, true);
+    dv.setUint16(off + 2, 10, true);
+    pkg[off + 4] = 2;
+    off += 14;
+    // TLV 0x0013 version
+    const ver = new TextEncoder().encode("V310.1.865.10.PATCH");
+    dv.setUint16(off, 0x0013, true);
+    dv.setUint16(off + 2, ver.length, true);
+    pkg.set(ver, off + 4);
+    off += 4 + ver.length;
+    // TLV 0x0020 chip
+    const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+    dv.setUint16(off, 0x0020, true);
+    dv.setUint16(off + 2, chip.length, true);
+    pkg.set(chip, off + 4);
+    off += 4 + chip.length;
+    // Payload data at 0x1000
+    pkg[0x1000] = 0x42;
+    pkg[0x1100] = 0x99;
+
+    const hash = new Uint8Array(
+      await crypto.subtle.digest("SHA-256", pkg.slice(0x100)),
+    );
+    pkg.set(hash, 0);
+
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    const stages: string[] = [];
+    const tx: string[] = [];
+    race.onLog((e) => {
+      if (e.dir === "tx") tx.push(e.hex);
+    });
+
+    const { pkg: parsed, commit } = await flashTwsFota(race, pkg, 88, 84, {
+      onProgress: (p) => stages.push(p.stage),
+    });
+    expect(parsed.version).toBe("V310.1.865.10.PATCH");
+    expect(stages).toContain("ready-to-commit");
+
+    // FlyCC (AirohaFotaMgr1568) TWS order; each 0x0432 erases exactly one 4 KB sector,
+    // 0x0402 pages go to the agent, then the partner is programmed through 0x0D01 relay.
+    const cmdOf = (hex: string) =>
+      hex.replace(/\s/g, "").slice(10, 12) +
+      hex.replace(/\s/g, "").slice(8, 10);
+    const cmds = tx.map(cmdOf).filter((c) => c !== "0d00");
+    const firstWrite = cmds.indexOf("0402");
+    expect(cmds.slice(0, 8)).toEqual([
+      "1c14",
+      "1c08",
+      "1c1c",
+      "0433",
+      "0433",
+      "1c0a",
+      "1c10",
+      "1c06",
+    ]);
+    expect(cmds.filter((c) => c === "0432").length).toBe(2);
+    const firstRelay = cmds.indexOf("0d01");
+    expect(firstRelay).toBeGreaterThan(cmds.lastIndexOf("0402"));
+    // Partner relay writes go to the AWS peer from 0x0D00 ({5, 6}; FlyCC's hardcoded {0, 2}
+    // is rejected by YFY buds) and wrap a normal-mode (0x05) 0x0402 frame.
+    const relayHex = tx.find((h) => cmdOf(h) === "0d01")!.replace(/\s/g, "");
+    expect(relayHex.slice(0, 2)).toBe("15");
+    expect(relayHex.slice(12, 16)).toBe("0506");
+    expect(relayHex.slice(16, 18)).toBe("05");
+    expect(relayHex.slice(24, 28)).toBe("0204");
+    expect(transport.relayedWrites).toBe(4); // every non-blank page, once
+    expect(transport.flash[1].get(0x4a1000)![0]).toBe(0x42);
+    expect(cmds.slice(firstWrite - 3, firstWrite)).toEqual([
+      "1c06",
+      "1c13",
+      "1c06",
+    ]);
+    const eraseHex = tx.find((h) => cmdOf(h) === "0432")!.replace(/\s/g, "");
+    expect(eraseHex.slice(14, 22)).toBe("00100000");
+    // FlyCC doRelayFOTA tail: partner read-back → partner integrity → TWS 0x0311 →
+    // agent integrity → agent 0x0311 → TWS query.
+    expect(cmds.slice(-7)).toEqual([
+      "0d01",
+      "0431",
+      "1c01",
+      "1c13",
+      "1c01",
+      "1c06",
+      "1c12",
+    ]);
+    await commit();
+    expect(stages).toContain("complete");
+    await race.close();
+  });
+
+  it("waits and retries when an erase comes back busy (status 0x2)", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, advanceTimeDelta: 50 });
+    try {
+      const pkg = new Uint8Array(0x1200).fill(0xff);
+      const dv = new DataView(pkg.buffer);
+      const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+      dv.setUint16(0x100, 0x0020, true);
+      dv.setUint16(0x102, chip.length, true);
+      pkg.set(chip, 0x104);
+      pkg[0x1000] = 0x42;
+      pkg.set(
+        new Uint8Array(await crypto.subtle.digest("SHA-256", pkg.slice(0x100))),
+        0,
+      );
+
+      const transport = new DemoTransport("865.8");
+      transport.eraseBusyReplies = 2;
+      const race = new RaceClient(transport);
+      const messages: string[] = [];
+      const run = flashTwsFota(race, pkg, 88, 84, {
+        onProgress: (p) => messages.push(p.message),
+      });
+      await vi.advanceTimersByTimeAsync(10_000);
+      const { pkg: parsed } = await run;
+      expect(parsed.isAB1571Compatible).toBe(true);
+      expect(messages.some((m) => /busy.*retrying 2\//.test(m))).toBe(true);
+      expect(transport.eraseBusyReplies).toBe(0);
+      await race.close();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("dual-erases every sector on pass 1 so the partner receives the image", async () => {
+    const pkg = new Uint8Array(0x3000).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+    dv.setUint16(0x100, 0x0020, true);
+    dv.setUint16(0x102, chip.length, true);
+    pkg.set(chip, 0x104);
+    pkg[0x2000] = 0x42;
+    pkg.set(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", pkg.slice(0x100))),
+      0,
+    );
+
+    const transport = new DemoTransport("865.8");
+    // A previous attempt already erased sector 0 on both buds and sector 1 on the agent.
+    transport.erased[0].add(0x4a0000).add(0x4a1000);
+    transport.erased[1].add(0x4a0000);
+    const race = new RaceClient(transport);
+    const erases: string[] = [];
+    race.onLog((e) => {
+      const h = e.hex.replace(/\s/g, "");
+      if (e.dir === "tx" && h.slice(8, 12) === "3204") erases.push(h.slice(12));
+    });
+    await flashTwsFota(race, pkg, 88, 84, { onProgress: () => {} });
+    // Like FlyCC, pass 1 dual-erases every sector even if a previous attempt already
+    // erased some: the agent only relays page writes to partner sectors erased in
+    // this transaction, so skipping them leaves the partner blank (install never runs).
+    expect(erases.length).toBe(3);
+    for (const [i, addr] of ["00004a00", "00104a00", "00204a00"].entries()) {
+      expect(erases[i].slice(10, 18)).toBe(addr);
+      expect(erases[i].slice(28, 36)).toBe(addr);
+    }
+    // …and the partner ends up holding the same image as the agent.
+    expect(transport.flash[1].get(0x4a2000)![0]).toBe(0x42);
+    await race.close();
+  });
+
+  it("finds a sector whose write was lost, re-erases and rewrites it", async () => {
+    const pkg = new Uint8Array(0x1200).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+    dv.setUint16(0x100, 0x0020, true);
+    dv.setUint16(0x102, chip.length, true);
+    pkg.set(chip, 0x104);
+    pkg[0x1000] = 0x42;
+    pkg[0x1100] = 0x99;
+    pkg.set(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", pkg.slice(0x100))),
+      0,
+    );
+
+    const transport = new DemoTransport("865.8");
+    transport.dropWrites.add(0x4a1000); // acknowledged, but never reaches flash
+    const race = new RaceClient(transport);
+    const erases: string[] = [];
+    race.onLog((e) => {
+      const h = e.hex.replace(/\s/g, "");
+      if (e.dir === "tx" && h.slice(8, 12) === "3204") erases.push(h.slice(12));
+    });
+    const messages: string[] = [];
+    const { pkg: parsed } = await flashTwsFota(race, pkg, 88, 84, {
+      onProgress: (p) => messages.push(p.message),
+    });
+    expect(parsed.isAB1571Compatible).toBe(true);
+    expect(messages.some((m) => /^Pass 2: /.test(m))).toBe(true);
+    // 2 sectors erased up front + sector 0x4a1000 erased again on the agent only
+    // (the partner is still blank there; it is written later through the relay).
+    expect(erases.length).toBe(3);
+    expect(erases[2].slice(10, 18)).toBe("00104a00");
+    expect(erases[2].slice(20, 28)).toBe("00000000");
+    expect(transport.flash[0].get(0x4a1000)![0]).toBe(0x42);
+    expect(transport.flash[1].get(0x4a1000)![0]).toBe(0x42);
+    await race.close();
+  });
+
+  it("erases a sector the bitmap calls blank when its real contents are stale", async () => {
+    const pkg = new Uint8Array(0x2000).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+    dv.setUint16(0x100, 0x0020, true);
+    dv.setUint16(0x102, chip.length, true);
+    pkg.set(chip, 0x104);
+    pkg[0x1000] = 0x42;
+    pkg.set(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", pkg.slice(0x100))),
+      0,
+    );
+    const transport = new DemoTransport("865.8");
+    // 0x0433 claims everything is blank on both buds…
+    for (const role of [0, 1] as const)
+      transport.erased[role].add(0x4a0000).add(0x4a1000);
+    // …but the agent's second sector still holds an old image.
+    transport.flash[0].set(0x4a1000, new Uint8Array(4096).fill(0x5a));
+    const race = new RaceClient(transport);
+    const erases: string[] = [];
+    race.onLog((e) => {
+      const h = e.hex.replace(/\s/g, "");
+      if (e.dir === "tx" && h.slice(8, 12) === "3204") erases.push(h.slice(12));
+    });
+    const messages: string[] = [];
+    await flashTwsFota(race, pkg, 88, 84, {
+      onProgress: (p) => messages.push(p.message),
+    });
+    // Pass 1 erases both sectors on both buds regardless of what the bitmap claims.
+    expect(erases.length).toBe(2);
+    expect(erases[1].slice(10, 18)).toBe("00104a00");
+    expect(erases[1].slice(2, 10)).toBe("00100000"); // agent side erased
+    expect(erases[1].slice(20, 28)).toBe("00100000"); // partner side erased too
+    expect(transport.flash[0].get(0x4a1000)![0]).toBe(0x42);
+    expect(transport.flash[1].get(0x4a1000)![0]).toBe(0x42);
+    expect(messages.some((m) => /^Pass 2/.test(m))).toBe(false);
+    await race.close();
+  });
+
+  it("computes FlyCC's bit-reversed page CRC-8 (com.airoha.libutils.CRC8)", () => {
+    expect(crc8Airoha(new Uint8Array([0x01, 0x02, 0x03]))).toBe(0x33);
+    // First page of the real 865.10 PRO header, captured from hardware: we used to send
+    // 0xB0 (unreversed) and the buds answered status 0x0A; FlyCC's algorithm gives 0x0D.
+    const page = new Uint8Array(256).fill(0xff);
+    page.set(
+      Uint8Array.from(
+        "c6c2bfd3d0e8e21353fa39f443974e5431c7ba1f05cee44eb363d764fa15f298"
+          .match(/../g)!
+          .map((h) => parseInt(h, 16)),
+      ),
+    );
+    expect(crc8Airoha(page)).toBe(0x0d);
+  });
+
+  it("blocks FOTA flash when battery is below 20%", async () => {
+    const pkg = new Uint8Array(0x1200).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+    dv.setUint16(0x100, 0x0020, true);
+    dv.setUint16(0x102, chip.length, true);
+    pkg.set(chip, 0x104);
+    const hash = new Uint8Array(
+      await crypto.subtle.digest("SHA-256", pkg.slice(0x100)),
+    );
+    pkg.set(hash, 0);
+
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    await expect(
+      flashTwsFota(race, pkg, 15, 80, { onProgress: () => {} }),
+    ).rejects.toThrow(/Battery too low/i);
+    await race.close();
+  });
+});
+
+describe("Huilian (StarFun) protocol & LFSR crypto", () => {
+  it("encrypts and decrypts symmetrically with SmartLinkCore LFSR poly 0xD103", () => {
+    const plain = new TextEncoder().encode("AirRepsHuilian377H3TestPayload!!");
+    const enc = huilianLfsrEncrypt(0x4a7f, plain);
+    expect(enc).not.toEqual(plain);
+    const dec = huilianLfsrEncrypt(0x4a7f, enc);
+    expect(dec).toEqual(plain);
+    expect(
+      crc8Maxim(new Uint8Array([0x01, 0x02, 0x03])),
+    ).toBeGreaterThanOrEqual(0);
+    expect(
+      crc16Ccitt(0, new Uint8Array([0x01, 0x02, 0x03])),
+    ).toBeGreaterThanOrEqual(0);
+  });
+
+  it("completes Huilian handshake, reads L/R/Case battery, and writes settings on Demo", async () => {
+    const transport = new HuilianDemoTransport();
+    const client = new HuilianClient(transport);
+    const { info, settings } = await client.handshakeAndRead();
+    expect(info.chipModel).toBe("377H3");
+    expect(info.batteryLeft).toBe(89);
+    expect(info.batteryRight).toBe(92);
+    expect(info.batteryCase).toBe(78);
+    expect(settings.popupEnabled).toBe(true);
+
+    await client.setPopup(false);
+    await client.setNoiseMode("adaptive");
+    await client.setSpatialMode("head-tracked");
+    await client.setBluetoothName("Towy HL Pro 3");
+    await client.applyCustomEqGains([
+      { freq: 64, gain: 3.5, q: 1.4, enabled: true },
+      { freq: 1000, gain: -1.0, q: 1.4, enabled: true },
+    ]);
+    await client.close();
+  });
+});
+
+describe("Browser read-only firmware dumper", () => {
+  it("dumps ROFS header region from DemoTransport", async () => {
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    const bytes = await dumpFlashRegion(race, 0x0046f000, 512, {
+      onProgress: () => {},
+    });
+    expect(bytes.length).toBe(512);
+    expect(new TextDecoder().decode(bytes.subarray(0, 4))).toBe("ROFS");
+    await race.close();
+  });
+});
+
+// Keep RACE_TYPE_RESPONSE referenced
+import { HrClient, HrDemoTransport } from "./hr";
+
+describe("HR (BullSuper) AT-over-SPP protocol & serial writes", () => {
+  it("completes AT+CB handshake, reads L/R/Case battery, and writes Case/Left/Right serials", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    const { info, settings } = await hr.handshakeAndRead();
+    expect(info.chipModel).toContain("AB1562AE");
+    expect(info.batteryLeft).toBe(90);
+    expect(info.batteryRight).toBe(86);
+    expect(info.batteryCase).toBe(78);
+    expect(info.serial).toBe("TH54W71MW1");
+    expect(settings.ancMode).toBe("anc");
+
+    expect(await hr.setSerial("NEWCASE1234")).toBe("NEWCASE1234");
+    expect(await hr.setSerialLeft("NEWLEFT1234")).toBe("NEWLEFT1234");
+    expect(await hr.setSerialRight("NEWRIGHT123")).toBe("NEWRIGHT123");
+    await hr.close();
+  });
+});
+
+void RACE_TYPE_RESPONSE;

@@ -1,0 +1,731 @@
+/**
+ * YFY (TigerBuilder / AirPods Pro 3 V7 TB) vendor protocol & device controller.
+ *
+ * All setting IDs verified directly from FlyCC SettingFragment.java (RACE 0x2100).
+ * Every write (including serial NVKEY 0xFB01) is strictly gated behind a verified
+ * YFY 0x2100/0x0A settings-array response so non-YFY Airoha devices are never touched.
+ */
+
+import {
+  type PeerDestination,
+  RACE_CMD,
+  RACE_TYPE_RESPONSE,
+  RaceClient,
+  buildRaceFrame,
+  buildWriteNvkeyFrame,
+} from "./race";
+
+import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
+
+export const YFY_SUB = {
+  CHECK_DEVICE: 0x09,
+  GET_SETTINGS: 0x0a,
+  STATUS: 0x0d,
+  SET_SETTING: 0x0f,
+} as const;
+
+export const YFY_SETTING_ID = {
+  IN_EAR_DETECTION: 1,
+  HEY_SIRI: 2,
+  POPUP_OFF: 3,
+  ANC_FILTER: 8,
+  ANC_MODE: 9,
+  EQ_PRESET: 10,
+  GAME_MODE: 11,
+  WIND_NOISE: 16,
+  PRESS_SENSITIVITY_L: 17,
+  PRESS_SENSITIVITY_R: 18,
+  PRESS_TIMING: 19,
+  SPATIAL_HEAD_TRACKING: 20,
+  EMP_MODE: 21,
+  WIND_NOISE_SENSITIVITY: 22,
+  CASE_CHIME: 23,
+  ADAPTIVE_ANC: 28,
+  VIVID_TRANSPARENCY: 29,
+  TOUCH_WHILE_WORN: 30,
+  CONVERSATION_AWARENESS: 33,
+  HEAD_GESTURES: 34,
+  LEFT_RIGHT_ADAPT: 35,
+  EMP_MULTIPOINT: 36,
+  EXTENDED_FLAGS: 37,
+  /** Actions, not stored settings (FlyCC gyroCalibrationBt / gyroCalibrationSynchronize). */
+  GYRO_CALIBRATE: 100,
+  GYRO_SYNC: 101,
+} as const;
+
+/** FlyCC press_speed_select / press_longpress_select / wind_noise_sensitivity_select. */
+export const PRESS_SPEED_LABELS = ["Faster", "Medium", "Slower"] as const;
+export const HOLD_DURATION_LABELS = ["Shorter", "Medium", "Longer"] as const;
+export const WIND_SENSITIVITY_LABELS = ["Low", "Medium", "High"] as const;
+export const ANC_FILTER_LABELS: Record<number, string> = {
+  1: "Hybrid",
+  2: "Feedforward",
+  3: "Feedback",
+};
+
+export const YFY_NVKEY = {
+  BT_DEVICE_NAME: 0xf203,
+  BT_LE_NAME: 0xf202,
+  /** Name the Apple-emulation ("Newton") layer reports to iPhones/Macs over AACP. */
+  APPLE_NAME: 0x3901,
+  EMP_ENABLE: 0xf204,
+  SERIAL_MAIN: 0xfb01,
+  MODEL_NUMBER: 0xfb02,
+  SERIAL_LEFT: 0xfb17,
+  SERIAL_RIGHT: 0xfb18,
+  FW_VERSION: 0xfc06,
+} as const;
+
+export const SERIAL_MAX_LEN = 30;
+
+export type AncMode = "off" | "anc" | "transparency" | "adaptive";
+export type HeadTrackingMode = "off" | "head-tracked" | "fixed";
+export type EmpSwitchMode = "smart" | "normal";
+
+export interface YfySettings {
+  raw: Uint8Array;
+  popupEnabled: boolean; // true = popup ON (flag 0), false = suppressed (flag 1)
+  inEarDetection: boolean;
+  heySiri: boolean;
+  doubleTapL: number;
+  doubleTapR: number;
+  pressL: number;
+  pressR: number;
+  tripleTapL: number;
+  tripleTapR: number;
+  fiveTapL: number;
+  fiveTapR: number;
+  ancMode: AncMode;
+  ancFilter: number;
+  eqPresetIndex: number;
+  eqPresetCount: number;
+  gameMode: boolean;
+  windNoiseReduction: boolean;
+  pressSensitivityL: number;
+  pressSensitivityR: number;
+  headTracking: HeadTrackingMode;
+  empEnabled: boolean | null;
+  empSwitchSupported: boolean;
+  empModeSupported: boolean;
+  empMode: EmpSwitchMode;
+  caseChime: boolean;
+  adaptiveAnc: boolean;
+  adaptiveAncSupported: boolean;
+  vividTransparency: boolean;
+  vividTransparencySupported: boolean;
+  conversationAwareness: boolean;
+  headGestures: boolean;
+  headGesturesRaw: number;
+  leftRightAdapt: boolean;
+  leftRightAdaptSupported: boolean;
+  extendedFlagsRaw: number;
+  /** Setting 19: low nibble press speed (0–2), high nibble press-and-hold duration (0–2). */
+  pressSpeed: number;
+  holdDuration: number;
+  pressTimingSupported: boolean;
+  /** Setting 22: 0 Low / 1 Medium / 2 High. */
+  windSensitivity: number;
+  windSensitivitySupported: boolean;
+  /** Setting 30: touch controls only respond while the bud is worn. */
+  touchWhileWorn: boolean;
+  touchWhileWornSupported: boolean;
+  /** Setting 34 low nibble: 0 = nod (up/down) accepts, 1 = shake (side to side) accepts. */
+  headGestureAcceptShake: boolean;
+}
+
+export interface DeviceInfo extends BatterySnapshot {
+  compatible: boolean;
+  firmwareVersion: string | null;
+  sdkVersion: string | null;
+  buildInfo: string[];
+  modelNumber: string | null;
+  bluetoothName: string | null;
+  nameMismatch: boolean;
+  serial: string | null;
+  serialLeft: string | null;
+  serialRight: string | null;
+  peer: PeerDestination | null;
+  isUnpatched86510: boolean;
+}
+
+const CHECK_DEVICE_PAYLOAD = new Uint8Array([
+  YFY_SUB.CHECK_DEVICE,
+  0x44,
+  0x45,
+  0x56,
+  0x49,
+  0x43,
+  0x45, // "DEVICE"
+]);
+
+export function buildCheckDeviceFrame(): Uint8Array {
+  return buildRaceFrame(RACE_CMD.YFY_VENDOR, CHECK_DEVICE_PAYLOAD);
+}
+
+export function buildReadSettingsFrame(): Uint8Array {
+  return buildRaceFrame(
+    RACE_CMD.YFY_VENDOR,
+    new Uint8Array([YFY_SUB.GET_SETTINGS]),
+  );
+}
+
+export function buildSetSettingFrame(
+  settingId: number,
+  value: number,
+): Uint8Array {
+  return buildRaceFrame(
+    RACE_CMD.YFY_VENDOR,
+    new Uint8Array([
+      YFY_SUB.SET_SETTING,
+      settingId & 0xff,
+      0,
+      0,
+      value & 0xff,
+      0,
+    ]),
+  );
+}
+
+function byteAt(buf: Uint8Array, idx: number, fallback = 0): number {
+  if (idx >= buf.length) return fallback;
+  const v = buf[idx];
+  return v === 0xff ? fallback : v;
+}
+
+function supports(buf: Uint8Array, idx: number): boolean {
+  return buf.length > idx && buf[idx] !== 0xff;
+}
+
+function pressTiming(buf: Uint8Array) {
+  const v = byteAt(buf, YFY_SETTING_ID.PRESS_TIMING, 0x11);
+  return {
+    pressSpeed: Math.min(2, v & 0x0f),
+    holdDuration: Math.min(2, v >> 4),
+    pressTimingSupported: supports(buf, YFY_SETTING_ID.PRESS_TIMING),
+  };
+}
+
+export function parseYfySettings(payload: Uint8Array): YfySettings | null {
+  if (payload.length < 10 || payload[0] !== YFY_SUB.GET_SETTINGS) {
+    return null;
+  }
+  const popupFlag = payload[YFY_SETTING_ID.POPUP_OFF];
+  if (popupFlag !== 0 && popupFlag !== 1) {
+    return null;
+  }
+
+  const ancCode = byteAt(payload, YFY_SETTING_ID.ANC_MODE, 1);
+  const ancMode: AncMode =
+    ancCode === 2
+      ? "anc"
+      : ancCode === 3
+        ? "transparency"
+        : ancCode === 4
+          ? "adaptive"
+          : "off";
+
+  const htCode = byteAt(payload, YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, 1);
+  const headTracking: HeadTrackingMode =
+    htCode === 2 ? "head-tracked" : htCode === 3 ? "fixed" : "off";
+
+  const eqByte = payload.length > 10 ? payload[10] : 0;
+  const eqPresetCount = (eqByte & 0xf0) >> 4 || 3;
+  const eqPresetIndex = eqByte & 0x0f;
+
+  const headGesturesRaw = byteAt(payload, YFY_SETTING_ID.HEAD_GESTURES, 0);
+  const empStart = payload[YFY_SETTING_ID.EMP_MULTIPOINT];
+  const empSwitchSupported = empStart === 1 || empStart === 2;
+  const empModeByte = payload[YFY_SETTING_ID.EMP_MODE];
+  const convByte = byteAt(payload, YFY_SETTING_ID.CONVERSATION_AWARENESS, 2);
+
+  return {
+    raw: payload.slice(),
+    popupEnabled: popupFlag === 0,
+    inEarDetection: byteAt(payload, YFY_SETTING_ID.IN_EAR_DETECTION) === 1,
+    heySiri: byteAt(payload, YFY_SETTING_ID.HEY_SIRI) === 1,
+    doubleTapL: byteAt(payload, 4, 2),
+    doubleTapR: byteAt(payload, 5, 1),
+    pressL: byteAt(payload, 6, 2),
+    pressR: byteAt(payload, 7, 2),
+    tripleTapL: byteAt(payload, 12, 1),
+    tripleTapR: byteAt(payload, 13, 1),
+    fiveTapL: byteAt(payload, 14, 1),
+    fiveTapR: byteAt(payload, 15, 1),
+    ancMode,
+    ancFilter: Math.max(
+      1,
+      Math.min(3, byteAt(payload, YFY_SETTING_ID.ANC_FILTER, 1)),
+    ),
+    eqPresetIndex,
+    eqPresetCount,
+    gameMode: byteAt(payload, YFY_SETTING_ID.GAME_MODE) === 1,
+    windNoiseReduction: byteAt(payload, YFY_SETTING_ID.WIND_NOISE) === 1,
+    pressSensitivityL: byteAt(payload, YFY_SETTING_ID.PRESS_SENSITIVITY_L, 75),
+    pressSensitivityR: byteAt(payload, YFY_SETTING_ID.PRESS_SENSITIVITY_R, 75),
+    headTracking,
+    empEnabled: empSwitchSupported ? empStart === 1 : null,
+    empSwitchSupported,
+    empModeSupported: empModeByte === 0 || empModeByte === 1,
+    empMode: empModeByte === 1 ? "normal" : "smart",
+    caseChime: byteAt(payload, YFY_SETTING_ID.CASE_CHIME) === 1,
+    adaptiveAnc: byteAt(payload, YFY_SETTING_ID.ADAPTIVE_ANC) === 1,
+    adaptiveAncSupported:
+      payload.length > YFY_SETTING_ID.ADAPTIVE_ANC &&
+      payload[YFY_SETTING_ID.ADAPTIVE_ANC] !== 0xff,
+    vividTransparency: byteAt(payload, YFY_SETTING_ID.VIVID_TRANSPARENCY) === 1,
+    vividTransparencySupported:
+      payload.length > YFY_SETTING_ID.VIVID_TRANSPARENCY &&
+      payload[YFY_SETTING_ID.VIVID_TRANSPARENCY] !== 0xff,
+    conversationAwareness: convByte === 1,
+    headGestures: (headGesturesRaw & 0x10) === 0x10,
+    headGesturesRaw,
+    leftRightAdapt:
+      (byteAt(payload, YFY_SETTING_ID.LEFT_RIGHT_ADAPT) & 1) === 1,
+    leftRightAdaptSupported:
+      payload.length > YFY_SETTING_ID.LEFT_RIGHT_ADAPT &&
+      payload[YFY_SETTING_ID.LEFT_RIGHT_ADAPT] !== 0xff,
+    extendedFlagsRaw: byteAt(payload, YFY_SETTING_ID.EXTENDED_FLAGS, 0),
+    ...pressTiming(payload),
+    windSensitivity: Math.min(2, byteAt(payload, YFY_SETTING_ID.WIND_NOISE_SENSITIVITY, 1)),
+    windSensitivitySupported: supports(payload, YFY_SETTING_ID.WIND_NOISE_SENSITIVITY),
+    touchWhileWorn: byteAt(payload, YFY_SETTING_ID.TOUCH_WHILE_WORN) === 1,
+    touchWhileWornSupported: supports(payload, YFY_SETTING_ID.TOUCH_WHILE_WORN),
+    headGestureAcceptShake: (headGesturesRaw & 0x0f) === 1,
+  };
+}
+
+function decodeAscii(bytes: Uint8Array | null): string | null {
+  if (!bytes || bytes.length === 0) return null;
+  let end = bytes.length;
+  while (end > 0 && bytes[end - 1] === 0) end--;
+  if (end === 0) return null;
+  let s = "";
+  for (let i = 0; i < end; i++) {
+    const b = bytes[i];
+    if (b >= 32 && b < 127) s += String.fromCharCode(b);
+  }
+  return s.trim() || null;
+}
+
+const NAME_KEYS = [YFY_NVKEY.BT_DEVICE_NAME, YFY_NVKEY.BT_LE_NAME, YFY_NVKEY.APPLE_NAME];
+
+function decodeName(bytes: Uint8Array | null): string | null {
+  if (!bytes?.length) return null;
+  return new TextDecoder().decode(bytes).replace(/\0+$/, "").trim() || null;
+}
+
+export class YfyDevice {
+  private requiresAppleName = false;
+  private verifiedYfy = false;
+
+  constructor(public readonly race: RaceClient) {}
+
+  get isVerifiedYfy(): boolean {
+    return this.verifiedYfy;
+  }
+
+  /**
+   * Perform YFY handshake + compatibility gate and load full device state.
+   */
+  async handshakeAndRead(): Promise<{
+    info: DeviceInfo;
+    settings: YfySettings;
+  }> {
+    const initialBattery = await this.checkBattery();
+
+    const settings = await this.readSettings();
+    if (!settings) {
+      this.verifiedYfy = false;
+      throw new Error(
+        "This device did not answer the YFY settings channel (0x2100/0x0A). " +
+          "Only YFY / TigerBuilder Airoha units are supported here — nothing was modified.",
+      );
+    }
+    this.verifiedYfy = true;
+
+    // Run sequentially over RFCOMM so earbuds never drop concurrent RACE frames.
+    const fwRaw = await this.safeReadNvkey(YFY_NVKEY.FW_VERSION);
+    const modelRaw = await this.safeReadNvkey(YFY_NVKEY.MODEL_NUMBER);
+    const btNameRaw = await this.safeReadNvkey(YFY_NVKEY.BT_DEVICE_NAME);
+    const leNameRaw = await this.safeReadNvkey(YFY_NVKEY.BT_LE_NAME);
+    const appleNameRaw = await this.safeReadNvkey(YFY_NVKEY.APPLE_NAME);
+    const names = [btNameRaw, leNameRaw, appleNameRaw].map(decodeName).filter(Boolean);
+    const serialRaw = await this.safeReadNvkey(YFY_NVKEY.SERIAL_MAIN);
+    const leftRaw = await this.safeReadNvkey(YFY_NVKEY.SERIAL_LEFT);
+    const rightRaw = await this.safeReadNvkey(YFY_NVKEY.SERIAL_RIGHT);
+    const sdkVersion = await this.race.getSdkVersion();
+    const buildInfo = await this.race.getBuildInfo();
+    const peer = await this.race.getPeerDestination(1800);
+    const battery = initialBattery ?? await readRoleBatteries(this.race);
+
+    const resolvedSettings: YfySettings = settings;
+
+    const firmwareVersion = decodeAscii(fwRaw);
+    this.requiresAppleName = /865\.10\b/.test(firmwareVersion ?? "") || !!appleNameRaw?.length;
+    if (peer && this.requiresAppleName) {
+      // A stale partner can become primary after a role swap. A missing read
+      // is inconclusive, so only report disagreements observed on the wire.
+      for (const key of NAME_KEYS) {
+        const value = await this.race.readPeerNvkey(key, peer).catch(() => null);
+        if (!value) break;
+        const name = decodeName(value);
+        if (name) names.push(name);
+      }
+    }
+    const isUnpatched86510 = Boolean(
+      firmwareVersion &&
+      /865\.10\b/i.test(firmwareVersion) &&
+      !/patch|ultra|arcade|pro\b/i.test(firmwareVersion),
+    );
+
+    return {
+      settings: resolvedSettings,
+      info: {
+        compatible: true,
+        firmwareVersion,
+        sdkVersion,
+        buildInfo,
+        modelNumber: decodeAscii(modelRaw),
+        bluetoothName: decodeName(btNameRaw) ?? names[0] ?? null,
+        nameMismatch: new Set(names).size > 1,
+        serial: decodeAscii(serialRaw),
+        serialLeft: decodeAscii(leftRaw),
+        serialRight: decodeAscii(rightRaw),
+        ...battery,
+        peer,
+        isUnpatched86510,
+      },
+    };
+  }
+
+  private async safeReadNvkey(nvkey: number): Promise<Uint8Array | null> {
+    try {
+      return await this.race.readNvkey(nvkey, 1200);
+    } catch {
+      return null;
+    }
+  }
+
+  async readSettings(): Promise<YfySettings | null> {
+    try {
+      const resp = await this.race.request(
+        buildReadSettingsFrame(),
+        (f) =>
+          f.cmd === RACE_CMD.YFY_VENDOR &&
+          f.type === RACE_TYPE_RESPONSE &&
+          f.payload.length > 0 &&
+          f.payload[0] === YFY_SUB.GET_SETTINGS,
+        2000,
+      );
+      return parseYfySettings(resp.payload);
+    } catch {
+      return null;
+    }
+  }
+
+  private async checkBattery(): Promise<BatterySnapshot | null> {
+    try {
+      const chk = await this.race.request(buildCheckDeviceFrame(),
+        (f) => f.cmd === RACE_CMD.YFY_VENDOR && f.payload[0] === YFY_SUB.CHECK_DEVICE, 1500);
+      return parseYfyBattery(chk.payload);
+    } catch {
+      return null;
+    }
+  }
+
+  async readBatterySnapshot(): Promise<BatterySnapshot> {
+    return (await this.checkBattery()) ?? readRoleBatteries(this.race);
+  }
+
+  async readBattery() {
+    const snapshot = await this.readBatterySnapshot();
+    return { agent: snapshot.batteryAgent, partner: snapshot.batteryPartner };
+  }
+
+  /** Listen for events already emitted by the buds. No wakeups or polling. */
+  onBattery(callback: (snapshot: BatterySnapshot) => void): () => void {
+    return this.race.onFrame((frame) => {
+      const reading = batteryEvent(frame);
+      if (reading) callback(reading);
+    });
+  }
+
+  private assertVerified(): void {
+    if (!this.verifiedYfy) {
+      throw new Error(
+        "Refusing to write before YFY compatibility gate passes.",
+      );
+    }
+  }
+
+  async setSetting(settingId: number, value: number): Promise<YfySettings> {
+    this.assertVerified();
+    await this.race.request(
+      buildSetSettingFrame(settingId, value),
+      (f) =>
+        f.cmd === RACE_CMD.YFY_VENDOR &&
+        f.type === RACE_TYPE_RESPONSE &&
+        f.payload.length >= 1 &&
+        f.payload[0] === YFY_SUB.SET_SETTING,
+      2000,
+    );
+    await new Promise((r) => setTimeout(r, 60));
+    const refreshed = await this.readSettings();
+    if (!refreshed) {
+      throw new Error("Could not read back updated settings from earbuds.");
+    }
+    return refreshed;
+  }
+
+  async setPopup(
+    enabled: boolean,
+  ): Promise<{ settings: YfySettings; confirmed: boolean }> {
+    const settings = await this.setSetting(
+      YFY_SETTING_ID.POPUP_OFF,
+      enabled ? 0 : 1,
+    );
+    return { settings, confirmed: settings.popupEnabled === enabled };
+  }
+
+  async setAncMode(mode: AncMode): Promise<YfySettings> {
+    const code =
+      mode === "anc"
+        ? 2
+        : mode === "transparency"
+          ? 3
+          : mode === "adaptive"
+            ? 4
+            : 1;
+    return this.setSetting(YFY_SETTING_ID.ANC_MODE, code);
+  }
+
+  /** Configure only the controls this build exposes. Apple routing is independent. */
+  async configureSmartSwitching(): Promise<YfySettings> {
+    this.assertVerified();
+    let current = await this.readSettings();
+    if (!current?.empModeSupported) throw new Error("Smart switching mode is unavailable.");
+    if (current.empSwitchSupported && current.empEnabled === false) {
+      current = await this.setEmpMultipoint(true);
+    }
+    if (!current.empModeSupported || current.empMode !== "smart") {
+      current = await this.setEmpMode("smart");
+    }
+    if (current.empEnabled === false) throw new Error("The earbuds still report multipoint off.");
+    return current;
+  }
+
+  async setEmpMultipoint(enabled: boolean): Promise<YfySettings> {
+    // Verified from FlyCC SettingFragment.java: setting 36 (SETTING_EMP_START), 1 = ON, 2 = OFF.
+    this.assertVerified();
+    if (!(await this.readSettings())?.empSwitchSupported) {
+      throw new Error("This firmware does not expose a multipoint switch.");
+    }
+    const result = await this.setSetting(YFY_SETTING_ID.EMP_MULTIPOINT, enabled ? 1 : 2);
+    if (!result.empSwitchSupported || result.empEnabled !== enabled) {
+      throw new Error("The earbuds did not confirm the multipoint change.");
+    }
+    return result;
+  }
+
+  async setEmpMode(mode: EmpSwitchMode): Promise<YfySettings> {
+    // Verified from FlyCC R.array.emp_mode_select: 0 = Smart EMP, 1 = Normal EMP.
+    this.assertVerified();
+    if (!(await this.readSettings())?.empModeSupported) {
+      throw new Error("Switching mode unavailable.");
+    }
+    const result = await this.setSetting(YFY_SETTING_ID.EMP_MODE, mode === "normal" ? 1 : 0);
+    if (!result.empModeSupported || result.empMode !== mode) {
+      throw new Error("The earbuds did not confirm the switching mode.");
+    }
+    return result;
+  }
+
+  async setHeadTracking(mode: HeadTrackingMode): Promise<YfySettings> {
+    const code = mode === "head-tracked" ? 2 : mode === "fixed" ? 3 : 1;
+    return this.setSetting(YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, code);
+  }
+
+  async setHeadGestures(
+    enabled: boolean,
+    currentRaw: number,
+  ): Promise<YfySettings> {
+    const next = enabled ? currentRaw | 0x10 : currentRaw & ~0x10;
+    return this.setSetting(YFY_SETTING_ID.HEAD_GESTURES, next);
+  }
+
+  /** FlyCC writes both nibbles of setting 19 together. */
+  async setPressTiming(speed: number, hold: number): Promise<YfySettings> {
+    const v = ((Math.max(0, Math.min(2, hold)) << 4) | Math.max(0, Math.min(2, speed))) & 0xff;
+    return this.setSetting(YFY_SETTING_ID.PRESS_TIMING, v);
+  }
+
+  async setWindSensitivity(level: number): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.WIND_NOISE_SENSITIVITY, Math.max(0, Math.min(2, level)));
+  }
+
+  async setAncFilter(filter: 1 | 2 | 3): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.ANC_FILTER, filter);
+  }
+
+  async setTouchWhileWorn(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.TOUCH_WHILE_WORN, enabled ? 1 : 0);
+  }
+
+  /** Keeps the 0x10 "gestures on" bit; low nibble picks which motion accepts. */
+  async setHeadGestureAccept(shake: boolean, currentRaw: number): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.HEAD_GESTURES, (currentRaw & 0xf0) | (shake ? 1 : 0));
+  }
+
+  /** Re-zero the head-tracking gyros (FlyCC "Gyro calibration"). Keep the buds still. */
+  async calibrateGyro(): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.GYRO_CALIBRATE, 0);
+  }
+
+  /** Sync the gyro calibration between both buds (FlyCC "Synchronize"). */
+  async syncGyro(): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.GYRO_SYNC, 0);
+  }
+
+  async setConversationAwareness(enabled: boolean): Promise<YfySettings> {
+    return this.setSetting(
+      YFY_SETTING_ID.CONVERSATION_AWARENESS,
+      enabled ? 1 : 2,
+    );
+  }
+
+  async setEqPreset(index: number): Promise<YfySettings> {
+    return this.setSetting(YFY_SETTING_ID.EQ_PRESET, index & 0x0f);
+  }
+
+  /**
+   * Write the main serial number (NVKEY 0xFB01) to BOTH earbuds (agent + peer relay)
+   * and read back to verify. Always gated behind YFY compatibility check.
+   */
+  async setSerial(
+    rawSerial: string,
+  ): Promise<{ serial: string; syncedBothBuds: boolean }> {
+    this.assertVerified();
+    const clean = rawSerial.trim();
+    if (
+      !clean ||
+      clean.length > SERIAL_MAX_LEN ||
+      !/^[\x20-\x7e]+$/.test(clean)
+    ) {
+      throw new Error(
+        `Serial must be printable ASCII (1–${SERIAL_MAX_LEN} characters).`,
+      );
+    }
+
+    const bytes = new TextEncoder().encode(clean);
+    const peer = await this.race.getPeerDestination();
+    const ok = await this.race.writeNvkey(YFY_NVKEY.SERIAL_MAIN, bytes);
+    if (!ok) {
+      throw new Error("The earbuds rejected the serial write.");
+    }
+
+    let syncedBothBuds = false;
+    if (peer) {
+      const inner = buildWriteNvkeyFrame(YFY_NVKEY.SERIAL_MAIN, bytes);
+      try {
+        await this.race.relayFrame(inner, peer, RACE_CMD.NVKEY_WRITE, 2000);
+        syncedBothBuds = true;
+      } catch {
+        syncedBothBuds = false;
+      }
+    }
+
+    const readBack = decodeAscii(
+      await this.safeReadNvkey(YFY_NVKEY.SERIAL_MAIN),
+    );
+    if (readBack !== clean) {
+      throw new Error(
+        `Read-back mismatch: expected "${clean}", got "${readBack ?? "empty"}".`,
+      );
+    }
+    return { serial: readBack, syncedBothBuds };
+  }
+
+  /**
+   * Read or write an arbitrary YFY / Airoha NVKEY (advanced / experimental flag lab).
+   */
+  async readCustomNvkey(nvkey: number): Promise<Uint8Array | null> {
+    this.assertVerified();
+    return this.race.readNvkey(nvkey);
+  }
+
+  async writeCustomNvkey(
+    nvkey: number,
+    value: Uint8Array,
+    relayToPeer = true,
+  ): Promise<boolean> {
+    this.assertVerified();
+    const ok = await this.race.writeNvkey(nvkey, value);
+    if (!ok) return false;
+    if (relayToPeer) {
+      const peer = await this.race.getPeerDestination();
+      if (peer) {
+        await this.race.relayFrame(
+          buildWriteNvkeyFrame(nvkey, value),
+          peer,
+          RACE_CMD.NVKEY_WRITE,
+          2000,
+        );
+      }
+    }
+    return true;
+  }
+
+  /** Trigger the Find My Earbuds alert chime (`RACE_FIND_ME = 0x2C01`: [blink, ring, target=2 both]). */
+  async triggerFindMe(enable: boolean): Promise<void> {
+    this.assertVerified();
+    const payload = new Uint8Array([0, enable ? 1 : 0, 2]);
+    await this.race.sendRaw(buildRaceFrame(0x2c01, payload));
+  }
+
+  /** Read both copies before writing. Older models may lack optional name records. */
+  async readNameRecords() {
+    this.assertVerified();
+    let peer = await this.race.getPeerDestination();
+    for (let retry = 0; !peer && retry < 2; retry++) {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      peer = await this.race.getPeerDestination();
+    }
+    if (!peer) throw new Error("Both earbuds must be connected to verify the name.");
+    const records = [];
+    for (const key of NAME_KEYS) {
+      const agent = await this.race.readNvkey(key);
+      const partner = await this.race.readPeerNvkey(key, peer);
+      if (!agent || !partner) throw new Error("Incomplete name response from the earbuds.");
+      if (!agent.length && !partner.length && key !== YFY_NVKEY.BT_DEVICE_NAME && !this.requiresAppleName) continue;
+      records.push({ key, agent: decodeName(agent), partner: decodeName(partner) });
+    }
+    return { peer, records };
+  }
+
+  async setBluetoothName(name: string): Promise<boolean> {
+    this.assertVerified();
+    const clean = name.trim();
+    const bytes = new TextEncoder().encode(clean);
+    if (!bytes.length || bytes.length > 32 || clean.includes("\0")) {
+      throw new Error("Device name must be 1–32 UTF-8 bytes with no null characters.");
+    }
+    const { peer, records } = await this.readNameRecords();
+    // The factory fields hold the raw UTF-8 bytes without a trailing NUL.
+    for (const { key, agent, partner } of records) {
+      if (agent !== clean && !(await this.race.writeNvkey(key, bytes))) {
+        throw new Error("Primary earbud rejected the name.");
+      }
+      if (partner !== clean) {
+        await this.race.relayFrame(buildWriteNvkeyFrame(key, bytes), peer, RACE_CMD.NVKEY_WRITE);
+      }
+    }
+    for (const { key } of records) {
+      const agent = decodeName(await this.race.readNvkey(key));
+      const partner = decodeName(await this.race.readPeerNvkey(key, peer));
+      if (agent !== clean || partner !== clean) {
+        throw new Error(`Name verification failed on the ${agent !== clean ? "primary" : "partner"} earbud (0x${key.toString(16)}).`);
+      }
+    }
+    return true;
+  }
+}

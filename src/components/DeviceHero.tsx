@@ -1,0 +1,436 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  BadgeCheck,
+  BatteryLow,
+  BellRing,
+  Link2,
+  Power,
+  RefreshCw,
+  Share2,
+  Unlink,
+} from "lucide-react";
+import type { BatterySnapshot } from "../lib/battery";
+import { asYfy, useSession } from "../session";
+import { describeSession } from "../deviceView";
+import { Button } from "./ui";
+import {
+  BatteryRing,
+  LOW_BATTERY_PERCENT,
+  ProductRender,
+  formatBatteryAge,
+} from "./Earbuds";
+import { CHIP_THEME, ChipBadge, ChipLogo } from "./Chipset";
+import { cx } from "../util";
+
+const FIND_ME_MS = 8000;
+/** Left/right gap (points) worth pointing out, only while both buds are discharging. */
+const LR_GAP_POINTS = 15;
+/** Battery readings arrive passively (no polling); past this age they may be out of date. */
+const BATTERY_STALE_MS = 15 * 60_000;
+const BATTERY_FRESH_MS = 2 * 60_000;
+
+type BatterySource = BatterySnapshot["batterySource"];
+
+const SOURCE_LABEL: Record<BatterySource, string> = {
+  check: "device check",
+  event: "live update",
+  race: "per-bud query",
+  unavailable: "not reported",
+};
+
+const SOURCE_HINT: Record<BatterySource, string> = {
+  check: "Read with the YFY device check (left, right, case and charging).",
+  event: "Sent by the earbuds when a level or charging state changed.",
+  race: "Read per role. This path doesn’t say which bud is left or right, or whether anything is charging.",
+  unavailable: "The earbuds didn’t answer a battery check.",
+};
+
+/** Re-render on a slow clock so "4 min ago" stays honest. UI only, no device traffic. */
+function useNow(intervalMs: number, enabled: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!enabled) return;
+    setNow(Date.now());
+    const t = window.setInterval(() => setNow(Date.now()), intervalMs);
+    return () => window.clearInterval(t);
+  }, [intervalMs, enabled]);
+  return now;
+}
+
+export function DeviceHero() {
+  const {
+    session,
+    disconnect,
+    act,
+    pending,
+    setModelsOpen,
+    refreshBattery,
+    setQcOpen,
+    fotaLock,
+  } = useSession();
+  const [chiming, setChiming] = useState(false);
+  const stopTimer = useRef<number | null>(null);
+  const sessionId = session?.id ?? null;
+  const batteryStamp =
+    session?.chipset === "yfy" ? session.info.batteryUpdatedAt : 0;
+  const now = useNow(30_000, batteryStamp > 0);
+
+  useEffect(() => {
+    setChiming(false);
+    if (stopTimer.current !== null) {
+      window.clearTimeout(stopTimer.current);
+      stopTimer.current = null;
+    }
+    return () => {
+      if (stopTimer.current !== null) {
+        window.clearTimeout(stopTimer.current);
+        stopTimer.current = null;
+      }
+    };
+  }, [sessionId]);
+
+  if (!session) return null;
+  const view = describeSession(session);
+  const theme = CHIP_THEME[view.family];
+  const findMe =
+    session.chipset === "yfy" && view.model?.capabilities.findMe !== false;
+  const unpatched = session.chipset === "yfy" && session.info.isUnpatched86510;
+
+  const stopChime = async () => {
+    if (stopTimer.current !== null) window.clearTimeout(stopTimer.current);
+    stopTimer.current = null;
+    setChiming(false);
+    await act("findme", (s) => asYfy(s).yfy.triggerFindMe(false), {
+      errorTitle: "Couldn’t stop chime",
+    });
+  };
+
+  const toggleChime = async () => {
+    if (chiming) {
+      await stopChime();
+      return;
+    }
+    const ok = await act(
+      "findme",
+      async (s) => {
+        await asYfy(s).yfy.triggerFindMe(true);
+        return true;
+      },
+      { errorTitle: "Find My Buds failed" },
+    );
+    if (ok) {
+      setChiming(true);
+      stopTimer.current = window.setTimeout(() => void stopChime(), FIND_ME_MS);
+    }
+  };
+
+  const b = view.battery;
+  const yfyInfo = session.chipset === "yfy" ? session.info : null;
+  const charging = yfyInfo?.batteryCharging ?? {
+    left: null,
+    right: null,
+    case: null,
+  };
+  const rings: Array<{
+    label: string;
+    value: number | null;
+    kind: "L" | "R" | "case";
+    charging: boolean | null;
+  }> = b.hasLR
+    ? [
+        { label: "Left", value: b.left, kind: "L", charging: charging.left },
+        { label: "Right", value: b.right, kind: "R", charging: charging.right },
+        { label: "Case", value: b.case, kind: "case", charging: charging.case },
+      ]
+    : [
+        // Role readings can't say which side is which, so charging stays unknown.
+        { label: "Primary", value: b.primary, kind: "L", charging: null },
+        { label: "Partner", value: b.partner, kind: "R", charging: null },
+        ...(b.case !== null
+          ? [
+              {
+                label: "Case",
+                value: b.case,
+                kind: "case" as const,
+                charging: charging.case,
+              },
+            ]
+          : []),
+      ];
+
+  // Freshness (YFY only: other chipsets don't timestamp their readings).
+  const updatedAt = yfyInfo?.batteryUpdatedAt ?? 0;
+  const source: BatterySource | null = yfyInfo
+    ? updatedAt > 0
+      ? yfyInfo.batterySource
+      : "unavailable"
+    : null;
+  const age = updatedAt > 0 ? Math.max(0, now - updatedAt) : null;
+  const stale = age !== null && age >= BATTERY_STALE_MS;
+  const fresh = age !== null && age < BATTERY_FRESH_MS;
+
+  // Quiet, inline notes only. Unknown values never count as low or uneven.
+  const low = rings.filter(
+    (r) =>
+      r.value !== null && r.value <= LOW_BATTERY_PERCENT && r.charging !== true,
+  );
+  const gap =
+    b.hasLR &&
+    b.left !== null &&
+    b.right !== null &&
+    charging.left === false &&
+    charging.right === false
+      ? Math.abs(b.left - b.right)
+      : 0;
+  const showGap = gap >= LR_GAP_POINTS;
+  const showBatteryMeta = source !== null || low.length > 0 || showGap;
+
+  return (
+    <section className="card rise isolate overflow-hidden">
+      {/* Chipset accent: yellow hairline + glow for TigerBuilder, blue for Huilian */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+        style={{
+          background: `linear-gradient(90deg, rgb(${theme.rgb} / 0), rgb(${theme.rgb} / 0.9) 30%, rgb(${theme.rgb} / 0.9) 70%, rgb(${theme.rgb} / 0))`,
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 left-10 -z-10 size-72 rounded-full opacity-[0.16] blur-3xl"
+        style={{ background: theme.color }}
+      />
+      <div className="grid gap-6 px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
+        {/* Render + identity */}
+        <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+          <div className="relative mx-auto flex-none sm:mx-0">
+            <ProductRender src={view.image} alt={view.modelName} size={148} />
+            <ChipLogo
+              family={view.family}
+              src={view.chipIcon}
+              size={34}
+              className="absolute right-1 bottom-3 ring-[3px] ring-surface"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              {view.isDemo ? (
+                <span className="badge badge-warn">Demo · simulated earbuds</span>
+              ) : (
+                <>
+                  <span className="badge badge-ok"><span className="dot dot-live" /> Connected</span>
+                  <span className="badge">Bluetooth SPP</span>
+                </>
+              )}
+              <ChipBadge
+                family={view.family}
+                icon={view.chipIcon}
+                label={
+                  session.chipset === "huilian"
+                    ? "Huilian · StarFun"
+                    : session.chipset === "hr"
+                      ? "HR · BullSuper"
+                      : "TigerBuilder · YFY"
+                }
+              />
+              {unpatched && (
+                <span className="badge badge-warn">865.10 unpatched</span>
+              )}
+            </div>
+            <h1 className="mt-3 text-[26px] leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-[30px]">
+              {view.modelName}
+            </h1>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <span className="chip">
+                <b>FW</b>
+                {view.firmware ?? "unknown"}
+              </span>
+              <button
+                type="button"
+                className="chip hover:border-line-strong"
+                onClick={() => setModelsOpen(true)}
+                title="Show compatibility"
+              >
+                <ChipLogo
+                  family={view.family}
+                  src={view.chipIcon}
+                  size={14}
+                  className="-ml-0.5"
+                />
+                <b>Chip</b>
+                {view.chipLabel}
+              </button>
+              {view.sdk && (
+                <span className="chip">
+                  <b>SDK</b>
+                  {view.sdk}
+                </span>
+              )}
+              {view.modelNumber && session.chipset === "yfy" && (
+                <span className="chip">
+                  <b>Model</b>
+                  {view.modelNumber}
+                </span>
+              )}
+              {view.buildDate && (
+                <span className="chip">
+                  <b>Built</b>
+                  {view.buildDate}
+                </span>
+              )}
+              {view.mac && (
+                <span className="chip">
+                  <b>MAC</b>
+                  {view.mac}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Battery */}
+        <div className="flex min-w-0 flex-col items-center gap-3.5 lg:pr-2">
+          <div className="flex items-start justify-center gap-6 sm:gap-8">
+            {rings.map((r) => (
+              <BatteryRing
+                key={r.label}
+                label={r.label}
+                value={r.value}
+                kind={r.kind}
+                charging={r.charging}
+                stale={stale}
+                size={68}
+              />
+            ))}
+          </div>
+          {showBatteryMeta && (
+            <div className="flex w-full max-w-[19rem] flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
+              {source !== null && (
+                <span
+                  className={cx(
+                    "inline-flex min-w-0 items-center gap-1.5 text-[11.5px] leading-tight",
+                    stale || source === "unavailable" ? "text-warn" : "text-ink-3",
+                  )}
+                  title={
+                    updatedAt > 0
+                      ? `${SOURCE_HINT[source]} Read at ${new Date(updatedAt).toLocaleTimeString()}.`
+                      : SOURCE_HINT[source]
+                  }
+                >
+                  <span
+                    aria-hidden
+                    className={cx(
+                      "size-1.5 flex-none rounded-full",
+                      pending.battery
+                        ? "bg-teal"
+                        : stale || source === "unavailable"
+                          ? "bg-warn"
+                          : fresh
+                            ? "bg-ok"
+                            : "bg-ink-3",
+                    )}
+                  />
+                  {pending.battery
+                    ? "Reading battery…"
+                    : source === "unavailable"
+                      ? "Battery not reported"
+                      : `Updated ${formatBatteryAge(updatedAt, now)} · ${stale ? "may be out of date" : SOURCE_LABEL[source]}`}
+                </span>
+              )}
+              {low.length > 0 && (
+                <span
+                  className="badge badge-bad"
+                  title={`At or below ${LOW_BATTERY_PERCENT}% and not charging.`}
+                >
+                  <BatteryLow size={12} />
+                  Low · {low.map((r) => `${r.label} ${r.value}%`).join(" · ")}
+                </span>
+              )}
+              {showGap && (
+                <span
+                  className="badge badge-warn"
+                  title={`Left ${b.left}% and right ${b.right}% differ by ${gap} points while both are discharging.`}
+                >
+                  L/R differ by {gap} pts
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Action bar — wraps instead of clipping at any width */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line bg-white/[0.012] px-5 py-3 sm:px-8">
+        <div
+          className={cx(
+            "flex min-w-0 items-center gap-2 text-[12.5px]",
+            view.linked ? "text-ink-2" : "text-warn",
+          )}
+        >
+          <span
+            className={cx(
+              "grid size-6 flex-none place-items-center rounded-full border",
+              view.linked
+                ? "border-teal/40 bg-teal/10 text-teal"
+                : "border-warn/40 bg-warn/10 text-warn",
+            )}
+          >
+            {view.linked ? <Link2 size={12} /> : <Unlink size={12} />}
+          </span>
+          <span className="min-w-0">
+            {view.linked
+              ? "Both buds linked. Changes reach left and right."
+              : "Partner bud not linked. Settings reach the primary bud only; take both buds out."}
+          </span>
+          <span className="hidden items-center gap-1 text-ink-3 xl:inline-flex">
+            · <BadgeCheck size={13} className="text-ok" /> {view.verifiedLabel}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {findMe && (
+            <Button
+              size="sm"
+              variant={chiming ? "primary" : "secondary"}
+              icon={BellRing}
+              loading={pending.findme}
+              onClick={() => void toggleChime()}
+            >
+              {chiming ? "Stop chime" : "Find My Buds"}
+            </Button>
+          )}
+          <Button
+            size="sm"
+            variant="teal"
+            icon={Share2}
+            onClick={() => setQcOpen(true)}
+          >
+            Share QC Card
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={RefreshCw}
+            loading={pending.battery}
+            onClick={() => void refreshBattery()}
+            aria-label="Refresh battery"
+            title="Refresh battery"
+            className="!px-2.5"
+          />
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={Power}
+            disabled={fotaLock}
+            title={
+              fotaLock
+                ? "Cancel the firmware update before disconnecting"
+                : undefined
+            }
+            onClick={() => void disconnect()}
+          >
+            {view.isDemo ? "Exit demo" : "Disconnect"}
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

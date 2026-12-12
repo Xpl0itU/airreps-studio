@@ -1,0 +1,1375 @@
+import { useChimePlayer, type ChimePlayer } from "../useChimePlayer";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type DragEvent,
+  type ReactNode,
+} from "react";
+import {
+  CircleCheck,
+  CloudDownload,
+  Copy,
+  Cpu,
+  Download,
+  ExternalLink,
+  FileUp,
+  FlaskConical,
+  GitPullRequest,
+  HardDriveDownload,
+  Layers,
+  Play,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  TriangleAlert,
+  Volume2,
+  X,
+} from "lucide-react";
+import { useSession, errorMessage } from "../session";
+import {
+  asFotaFrame,
+  flashTwsFota,
+  getFlyccFotaUrls,
+  parseFotaPackage,
+  type FotaPackageInfo,
+  type FotaProgress,
+} from "../lib/fota";
+import { rememberIdentity } from "../lib/identityGuard";
+import {
+  COMMUNITY_FIRMWARES,
+  SUPPORTED_MODELS,
+  type AirRepsModelSpec,
+  type ChimePreview,
+  type CommunityFirmwareEntry,
+} from "../lib/models";
+import { RACE_CMD, buildRaceFrame } from "../lib/race";
+import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
+import { ChipBadge, ModelIcon } from "../components/Chipset";
+import { HuilianFotaCard } from "../components/HuilianFotaCard";
+import { buildDemoFotaPackage } from "../demoFota";
+import { describeSession } from "../deviceView";
+import { copyText, cx, formatBytes, hex32 } from "../util";
+
+type FlashState =
+  | { phase: "idle" }
+  | { phase: "flashing"; progress: FotaProgress }
+  | { phase: "staged"; progress: FotaProgress; commit: () => Promise<void> }
+  | { phase: "committing"; progress: FotaProgress }
+  | { phase: "done"; progress: FotaProgress }
+  | { phase: "error"; message: string; progress: FotaProgress | null };
+
+const STEPS: Array<{ label: string; stages: FotaProgress["stage"][] }> = [
+  {
+    label: "Verify",
+    stages: ["preflight", "query-partition", "start-transaction"],
+  },
+  { label: "Erase", stages: ["erase"] },
+  { label: "Write", stages: ["program"] },
+  { label: "Integrity", stages: ["integrity-check"] },
+  { label: "Commit", stages: ["ready-to-commit", "committing", "complete"] },
+];
+
+function stepIndex(stage: FotaProgress["stage"]): number {
+  return STEPS.findIndex((s) => s.stages.includes(stage));
+}
+
+const MIN_BATTERY = 20;
+
+const BUNDLED = COMMUNITY_FIRMWARES.filter((f) => f.bundledUrl);
+
+function modelOf(id: string): AirRepsModelSpec | null {
+  return SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
+}
+
+function modelName(id: string): string {
+  return modelOf(id)?.name ?? id;
+}
+
+/** "V310.1.865.10.ULTRA (Popup + Hi-Fi Chimes)" → code + friendly subtitle. */
+function splitVersion(version: string): {
+  code: string;
+  subtitle: string | null;
+} {
+  const m = /^(.*?)\s*\((.+)\)\s*$/.exec(version);
+  return m ? { code: m[1], subtitle: m[2] } : { code: version, subtitle: null };
+}
+
+/* ------------------------------------------------------------------ */
+/* Chime audition                                                      */
+/* ------------------------------------------------------------------ */
+
+function ChimeAudition({
+  previews,
+  player,
+}: {
+  previews: ChimePreview[];
+  player: ChimePlayer;
+}) {
+  return (
+    <div className="mt-3.5">
+      <div className="eyebrow mb-2 flex items-center gap-1.5">
+        <Volume2 size={12} /> Audition chimes
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {previews.map((c) => {
+          const on = player.playing === c.url;
+          return (
+            <button
+              key={c.url}
+              type="button"
+              className="chime-pill"
+              aria-pressed={on}
+              aria-label={`${on ? "Stop" : "Play"} the ${c.label} chime`}
+              title={on ? "Stop" : `Play “${c.label}”`}
+              onClick={() => player.toggle(c.url)}
+            >
+              <span className="chime-pill-icon">
+                {on ? (
+                  <span className="eq-bars">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                ) : (
+                  <Play size={9} className="translate-x-[0.5px] fill-current" />
+                )}
+              </span>
+              {c.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function RecommendedBadge() {
+  return (
+    <span className="badge badge-rec">
+      <Sparkles size={11} /> Recommended
+    </span>
+  );
+}
+
+/** Download a bundled firmware with streaming progress (same-origin, no external host). */
+async function fetchWithProgress(
+  url: string,
+  onProgress: (loaded: number, total: number) => void,
+): Promise<Uint8Array<ArrayBuffer>> {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok)
+    throw new Error(`Couldn’t load the firmware (HTTP ${res.status}).`);
+  const total = Number(res.headers.get("content-length")) || 0;
+  if (!res.body) {
+    const buf = new Uint8Array(await res.arrayBuffer());
+    onProgress(buf.length, buf.length);
+    return buf;
+  }
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let loaded = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      loaded += value.length;
+      onProgress(loaded, total);
+    }
+  }
+  const out = new Uint8Array(loaded);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.length;
+  }
+  return out;
+}
+
+export function FirmwareTab() {
+  const { session, toast, setFotaLock, refreshBattery, pending } =
+    useSession();
+  const [file, setFile] = useState<File | null>(null);
+  const [data, setData] = useState<Uint8Array | null>(null);
+  const [pkg, setPkg] = useState<FotaPackageInfo | null>(null);
+  const [catalogEntry, setCatalogEntry] =
+    useState<CommunityFirmwareEntry | null>(null);
+  const [parsing, setParsing] = useState(false);
+  const [parseError, setParseError] = useState<string | null>(null);
+  const [fetching, setFetching] = useState<{
+    id: string;
+    loaded: number;
+    total: number;
+  } | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [ack, setAck] = useState(false);
+  const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
+  const abortRef = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const flashRef = useRef<HTMLDivElement>(null);
+  const onChimeError = useCallback(
+    (msg: string) =>
+      toast({ tone: "warning", title: "Couldn’t play that chime", body: msg }),
+    [toast],
+  );
+  const chimes = useChimePlayer(onChimeError);
+
+  const yfy = session?.chipset === "yfy" ? session : null;
+  const huilian = session?.chipset === "huilian" ? session : null;
+  const info = yfy?.info ?? null;
+  const view = session ? describeSession(session) : null;
+  const urls = info?.firmwareVersion
+    ? getFlyccFotaUrls(info.firmwareVersion)
+    : null;
+  const busy = flash.phase === "flashing" || flash.phase === "committing";
+  const locked = busy || flash.phase === "staged";
+  useEffect(() => {
+    if (!huilian) setFotaLock(locked);
+  }, [huilian, locked, setFotaLock]);
+  useEffect(() => () => setFotaLock(false), [setFotaLock]);
+  // Link dropped while staged: the commit closure is dead, so release the lock with a clear message.
+  const sessionId = session?.id ?? null;
+  const flashSessionRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (flash.phase === "staged" && flashSessionRef.current !== sessionId) {
+      setFlash({
+        phase: "error",
+        message:
+          "The earbuds disconnected before the update was committed. Nothing was committed — your current firmware still runs. Reconnect and start the update again.",
+        progress: flash.progress,
+      });
+    }
+  }, [sessionId, flash]);
+
+  const loadBytes = async (
+    f: File,
+    bytes: Uint8Array,
+    entry: CommunityFirmwareEntry | null,
+  ) => {
+    setFile(f);
+    setCatalogEntry(entry);
+    setPkg(null);
+    setData(null);
+    setParseError(null);
+    setFlash({ phase: "idle" });
+    setAck(false);
+    setParsing(true);
+    try {
+      const parsed = await parseFotaPackage(bytes);
+      setData(bytes);
+      setPkg(parsed);
+      return parsed;
+    } catch (e) {
+      setParseError(errorMessage(e));
+      return null;
+    } finally {
+      setParsing(false);
+    }
+  };
+
+  const loadFile = async (f: File) => {
+    if (busy) return;
+    await loadBytes(f, new Uint8Array(await f.arrayBuffer()), null);
+  };
+
+  const loadFromCatalog = async (entry: CommunityFirmwareEntry) => {
+    if (busy || !entry.bundledUrl || fetching) return;
+    setFetching({ id: entry.id, loaded: 0, total: 0 });
+    try {
+      const bytes = await fetchWithProgress(entry.bundledUrl, (loaded, total) =>
+        setFetching({ id: entry.id, loaded, total }),
+      );
+      const name = entry.bundledUrl.split("/").pop() || `${entry.version}.bin`;
+      const parsed = await loadBytes(
+        new File([bytes], name, { type: "application/octet-stream" }),
+        bytes,
+        entry,
+      );
+      if (parsed) {
+        const shaMatch =
+          !entry.sha256 ||
+          parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
+        toast(
+          parsed.sha256Valid && shaMatch
+            ? {
+                tone: "success",
+                title: `${entry.version} loaded & verified`,
+                body: "SHA-256 matches the AirReps catalog.",
+              }
+            : {
+                tone: "error",
+                title: "Verification failed",
+                body: "This download doesn’t match the catalog hash. Don’t flash it.",
+              },
+        );
+      }
+      window.setTimeout(
+        () =>
+          flashRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          }),
+        60,
+      );
+    } catch (e) {
+      toast({
+        tone: "error",
+        title: "Couldn’t load firmware",
+        body: errorMessage(e),
+      });
+    } finally {
+      setFetching(null);
+    }
+  };
+
+  const onDrop = (e: DragEvent) => {
+    e.preventDefault();
+    setDragOver(false);
+    const f = e.dataTransfer.files?.[0];
+    if (f) void loadFile(f);
+  };
+
+  const clearFile = () => {
+    setFile(null);
+    setPkg(null);
+    setData(null);
+    setCatalogEntry(null);
+    setParseError(null);
+    setFlash({ phase: "idle" });
+    setAck(false);
+  };
+
+  // Pre-flight checks (in-app flashing is TigerBuilder / Airoha AB1571 only)
+  const linked = Boolean(info?.peer);
+  // Both buds need a real reading at the threshold: a missing partner is unknown, never a pass.
+  const batteryRead =
+    info !== null &&
+    info.batterySource !== "unavailable" &&
+    info.batteryUpdatedAt > 0;
+  const batteryLR =
+    info !== null && (info.batteryLeft !== null || info.batteryRight !== null);
+  const batteryBuds: Array<{ label: string; value: number | null }> = !info
+    ? []
+    : batteryLR
+      ? [
+          { label: "Left", value: info.batteryLeft },
+          { label: "Right", value: info.batteryRight },
+        ]
+      : [
+          { label: "Primary", value: info.batteryAgent },
+          { label: "Partner", value: info.batteryPartner },
+        ];
+  const atThreshold = (v: number | null) => v !== null && v >= MIN_BATTERY;
+  const batteryOk =
+    info !== null &&
+    batteryRead &&
+    atThreshold(info.batteryAgent) &&
+    atThreshold(info.batteryPartner) &&
+    batteryBuds.every((bud) => atThreshold(bud.value));
+  const batteryMissing = batteryBuds.filter((bud) => bud.value === null);
+  const batteryLow = batteryBuds.filter(
+    (bud) => bud.value !== null && bud.value < MIN_BATTERY,
+  );
+  const batteryReadAt =
+    info && info.batteryUpdatedAt > 0
+      ? new Date(info.batteryUpdatedAt).toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : null;
+  const batteryLevels = batteryBuds
+    .map((bud) => `${bud.label} ${bud.value === null ? "unknown" : `${bud.value}%`}`)
+    .join(" · ");
+  const batteryDetail: ReactNode = !session ? (
+    "Connect first."
+  ) : !info ? (
+    "Needs a TigerBuilder / Airoha connection."
+  ) : batteryOk ? (
+    `${batteryLevels}${batteryReadAt ? ` · read ${batteryReadAt}` : ""}`
+  ) : (
+    <>
+      {!batteryRead || batteryMissing.length === batteryBuds.length
+        ? "No battery reading from the earbuds yet. Both buds need one before flashing."
+        : batteryMissing.length > 0
+          ? `${batteryLevels}. ${batteryMissing.map((bud) => bud.label).join(" and ")} didn’t report a level, so it can’t pass. Take both buds out of the case.`
+          : batteryLow.length > 0
+            ? `${batteryLevels}. Charge ${batteryLow.map((bud) => bud.label.toLowerCase()).join(" and ")} to at least ${MIN_BATTERY}%.`
+            : `${batteryLevels}. Both buds need a verified reading before flashing.`}{" "}
+      {!locked && (
+        <button
+          type="button"
+          className="inline-flex items-center gap-1 font-medium text-teal hover:underline disabled:opacity-60"
+          disabled={pending.battery}
+          onClick={() => void refreshBattery()}
+        >
+          {pending.battery ? "Reading…" : "Refresh battery"}
+        </button>
+      )}
+    </>
+  );
+  const chipOk = Boolean(pkg?.isAB1571Compatible);
+  const shaOk = Boolean(pkg?.sha256Valid);
+  const catalogOk =
+    !catalogEntry?.sha256 ||
+    (pkg
+      ? pkg.headerSha256.toLowerCase() === catalogEntry.sha256.toLowerCase()
+      : false);
+  const allOk =
+    Boolean(yfy) && linked && batteryOk && chipOk && shaOk && catalogOk;
+
+  /**
+   * FlyCC FotaStage_06_Cancel: 0x1C03 [7, 3 = TWS, reason] (StopReason: 0 cancel, 1 fail).
+   * Leaves the buds' FOTA transaction so the next attempt starts clean.
+   */
+  const sendCancel = async (reason: 0 | 1) => {
+    if (!yfy) return;
+    try {
+      await yfy.race.request(
+        asFotaFrame(
+          buildRaceFrame(
+            RACE_CMD.FOTA_STOP,
+            new Uint8Array([0x07, 0x03, reason]),
+          ),
+        ),
+        (f) => f.cmd === RACE_CMD.FOTA_STOP && f.type !== 0x5a,
+        3000,
+      );
+    } catch {
+      // best effort — the buds also drop the transaction when they reboot
+    }
+  };
+
+  const startFlash = async () => {
+    if (!yfy || !data || !allOk || !ack) return;
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    flashSessionRef.current = yfy.id;
+    setFlash({
+      phase: "flashing",
+      progress: { stage: "preflight", percent: 0, message: "Starting…" },
+    });
+    let last: FotaProgress | null = null;
+    // 865.10 installs reset the Bluetooth name (and some builds the serial);
+    // remember them so the Identity tab can offer a one-click restore.
+    rememberIdentity(yfy.info.bluetoothName ?? null, yfy.info.serial ?? null);
+    try {
+      const { commit } = await flashTwsFota(
+        yfy.race,
+        data,
+        yfy.info.batteryAgent,
+        yfy.info.batteryPartner,
+        {
+          signal: ctrl.signal,
+          minBatteryPercent: MIN_BATTERY,
+          onProgress: (p) => {
+            last = p;
+            setFlash((prev) =>
+              prev.phase === "flashing" || prev.phase === "committing"
+                ? { ...prev, progress: p }
+                : prev,
+            );
+          },
+        },
+      );
+      setFlash({
+        phase: "staged",
+        commit,
+        progress: last ?? {
+          stage: "ready-to-commit",
+          percent: 98,
+          message: "Ready to commit.",
+        },
+      });
+    } catch (e) {
+      const cancelled = ctrl.signal.aborted;
+      await sendCancel(cancelled ? 0 : 1);
+      setFlash({
+        phase: "error",
+        message: cancelled
+          ? "Update cancelled. Nothing was committed; your current firmware still runs."
+          : errorMessage(e),
+        progress: last,
+      });
+    } finally {
+      abortRef.current = null;
+    }
+  };
+
+  const commitNow = async () => {
+    if (flash.phase !== "staged") return;
+    const { commit } = flash;
+    setFlash({ phase: "committing", progress: flash.progress });
+    try {
+      await commit();
+      setFlash({
+        phase: "done",
+        progress: {
+          stage: "complete",
+          percent: 100,
+          message:
+            "Firmware committed. Put both buds in the case and close the lid for 5 seconds.",
+        },
+      });
+      toast({
+        tone: "success",
+        title: "Firmware committed",
+        body: "The earbuds will reboot.",
+      });
+    } catch (e) {
+      setFlash({
+        phase: "error",
+        message: errorMessage(e),
+        progress: flash.progress,
+      });
+    }
+  };
+
+  const cancelStaged = async () => {
+    await sendCancel(0);
+    setFlash({ phase: "idle" });
+    toast({ tone: "info", title: "Staged update discarded" });
+  };
+
+  const progress = flash.phase === "idle" ? null : flash.progress;
+  const curStep = progress ? stepIndex(progress.stage) : -1;
+
+  const loadButton = (
+    entry: CommunityFirmwareEntry,
+    size?: "sm" | "lg",
+    className?: string,
+  ) => {
+    const mine = fetching?.id === entry.id;
+    const loaded = catalogEntry?.id === entry.id && pkg !== null;
+    const pct =
+      mine && fetching.total > 0
+        ? Math.round((fetching.loaded / fetching.total) * 100)
+        : null;
+    return (
+      <Button
+        variant={loaded || !entry.recommended ? "secondary" : "primary"}
+        size={size}
+        icon={loaded ? CircleCheck : CloudDownload}
+        loading={mine || (parsing && catalogEntry?.id === entry.id)}
+        disabled={busy || (fetching !== null && !mine)}
+        className={className}
+        onClick={() =>
+          loaded
+            ? flashRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              })
+            : void loadFromCatalog(entry)
+        }
+      >
+        {mine
+          ? `Loading${pct !== null ? ` ${pct}%` : "…"}`
+          : loaded
+            ? "Loaded & verified · go to Flash"
+            : "Load & Verify Directly"}
+      </Button>
+    );
+  };
+
+  return (
+    <div className="grid grid-cols-1 gap-6">
+      {info?.isUnpatched86510 && (
+        <div className="notice notice-warn">
+          <TriangleAlert size={17} className="mt-0.5 flex-none" />
+          <div>
+            <div className="font-medium text-[#f6d48f]">
+              You’re on stock 865.10, so popup writes won’t stick.
+            </div>
+            <div className="mt-0.5 opacity-85">
+              Load the recommended 865.10.ULTRA build below to restore the
+              popup. It is checked against its SHA-256 and target chip before
+              anything is written.
+            </div>
+          </div>
+        </div>
+      )}
+
+      {huilian && (
+        <div ref={flashRef} className="scroll-mt-24">
+          <HuilianFotaCard />
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        {/* Installed */}
+        <Card
+          icon={Cpu}
+          eyebrow="Installed"
+          title="Current firmware"
+          className="self-start lg:sticky lg:top-[88px]"
+        >
+          {view ? (
+            <>
+              <div className="flex items-center gap-4">
+                <ModelIcon
+                  glyph={view.iconSvg}
+                  family={view.family}
+                  size={64}
+                  logo
+                />
+                <div className="min-w-0">
+                  <div className="text-[13px] text-ink-3">{view.modelName}</div>
+                  <div className="mt-1 font-mono text-[24px] leading-none tracking-[-0.01em] break-all">
+                    {view.firmware ?? "unknown"}
+                  </div>
+                </div>
+              </div>
+              <dl className="kv mt-5">
+                {huilian ? (
+                  <>
+                    <dt>Chip</dt>
+                    <dd>{huilian.info.chipModel}</dd>
+                    <dt>Product</dt>
+                    <dd>{huilian.info.productModel}</dd>
+                    <dt>Protocol</dt>
+                    <dd>StarFun 0xC0 · SPP 0x1101</dd>
+                  </>
+                ) : (
+                  <>
+                    <dt>Project</dt>
+                    <dd>{urls?.project ?? "—"}</dd>
+                    <dt>Chip</dt>
+                    <dd>{urls?.chip ?? "—"}</dd>
+                    <dt>SDK</dt>
+                    <dd>{info?.sdkVersion ?? "—"}</dd>
+                    {info && info.buildInfo.length > 0 && (
+                      <>
+                        <dt>Build</dt>
+                        <dd>{info.buildInfo.join(" · ")}</dd>
+                      </>
+                    )}
+                    {urls && (
+                      <>
+                        <dt>FlyCC feed</dt>
+                        <dd className="!text-[11.5px] text-ink-2">
+                          {urls.manifestUrl}
+                        </dd>
+                      </>
+                    )}
+                  </>
+                )}
+              </dl>
+            </>
+          ) : (
+            <p className="text-[13.5px] text-ink-3">
+              Connect your earbuds to read the installed version. You can still
+              load and inspect firmware without earbuds.
+            </p>
+          )}
+        </Card>
+
+        {/* Catalog */}
+        <Card
+          icon={Layers}
+          eyebrow="Catalog"
+          title="Official & community builds"
+        >
+          <div className="grid grid-cols-1 gap-3">
+            {COMMUNITY_FIRMWARES.map((fw) => {
+              const model = modelOf(fw.modelId);
+              const { code, subtitle } = splitVersion(fw.version);
+              return (
+                <article
+                  key={fw.id}
+                  className={cx(
+                    "rounded-[14px] border p-4",
+                    fw.recommended
+                      ? "border-coral/35 bg-gradient-to-br from-coral/[0.07] via-well to-teal/[0.05] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
+                      : "border-line bg-well",
+                  )}
+                >
+                  <div className="flex items-start gap-3.5">
+                    {model && (
+                      <ModelIcon
+                        glyph={model.iconSvg}
+                        family={model.chipset}
+                        size={44}
+                        logo
+                        className="mt-0.5 hidden sm:grid"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {fw.recommended && <RecommendedBadge />}
+                        <span
+                          className={cx(
+                            "badge",
+                            fw.channel === "official"
+                              ? "badge-teal"
+                              : "badge-coral",
+                          )}
+                        >
+                          {fw.channel === "official"
+                            ? "Official FlyCC"
+                            : "Community mod"}
+                        </span>
+                        {model && (
+                          <ChipBadge
+                            family={model.chipset}
+                            label={model.name.replace(/^AirPods /, "")}
+                          />
+                        )}
+                      </div>
+                      <div className="mt-2.5 font-mono text-[14px] font-medium tracking-[-0.01em] text-ink">
+                        {code}
+                      </div>
+                      {subtitle && (
+                        <div className="text-[13px] font-medium text-ink-2">
+                          {subtitle}
+                        </div>
+                      )}
+                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">
+                        {fw.notes}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                        {fw.features.map((f) => (
+                          <span
+                            key={f}
+                            className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                          >
+                            {f}
+                          </span>
+                        ))}
+                      </div>
+                      {fw.releaseNotes && fw.releaseNotes.length > 0 && (
+                        <details className="group mt-3 rounded-lg border border-line bg-well px-3 py-2">
+                          <summary className="cursor-pointer select-none list-none text-[12px] font-medium text-ink-2 marker:hidden">
+                            <span className="mr-1.5 inline-block transition-transform group-open:rotate-90">›</span>
+                            What's new in this build
+                          </summary>
+                          <div className="mt-2 space-y-2.5 pb-1">
+                            {fw.releaseNotes.map((sec) => (
+                              <div key={sec.title}>
+                                <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                                  {sec.title}
+                                </div>
+                                <ul className="mt-1 space-y-0.5">
+                                  {sec.items.map((it) => (
+                                    <li
+                                      key={it}
+                                      className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                                    >
+                                      {it}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </details>
+                      )}
+                      {fw.chimePreviews && fw.chimePreviews.length > 0 && (
+                        <ChimeAudition
+                          previews={fw.chimePreviews}
+                          player={chimes}
+                        />
+                      )}
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                        {fw.bundledUrl ? (
+                          loadButton(fw, "sm")
+                        ) : (
+                          <Button
+                            size="sm"
+                            icon={FileUp}
+                            onClick={() =>
+                              flashRef.current?.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start",
+                              })
+                            }
+                          >
+                            Use the custom uploader
+                          </Button>
+                        )}
+                        {fw.sha256 && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            icon={Copy}
+                            title={fw.sha256}
+                            onClick={async () => {
+                              if (await copyText(fw.sha256!))
+                                toast({
+                                  tone: "info",
+                                  title: "SHA-256 copied",
+                                });
+                            }}
+                          >
+                            SHA-256 {fw.sha256.slice(0, 8)}…
+                          </Button>
+                        )}
+                        {fw.officialUrl && (
+                          <a
+                            className="btn btn-ghost btn-sm"
+                            href={fw.officialUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            title="Original FlyCC mirror"
+                          >
+                            <Download size={14} /> Mirror
+                          </a>
+                        )}
+                      </div>
+                      {fetching?.id === fw.id && (
+                        <ProgressBar
+                          className="mt-3 !h-1.5"
+                          percent={
+                            fetching.total
+                              ? (fetching.loaded / fetching.total) * 100
+                              : 8
+                          }
+                          animated
+                        />
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <div className="mt-4 flex items-start gap-2.5 text-[12.5px] leading-relaxed text-ink-3">
+            <GitPullRequest size={15} className="mt-0.5 flex-none text-ink-2" />
+            <span>
+              Builds are added by pull request to{" "}
+              <code className="font-mono text-ink-2">
+                src/lib/models.ts
+              </code>{" "}
+              with the version, target chip and SHA-256.{" "}
+              <a
+                href="https://github.com/airpodsreplicas/airreps-studio/pulls"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-teal hover:underline"
+              >
+                Open PRs <ExternalLink size={12} />
+              </a>
+            </span>
+          </div>
+        </Card>
+      </div>
+
+      {/* Flash workflow (Airoha / TigerBuilder) */}
+      {!huilian && (
+      <div ref={flashRef} className="scroll-mt-24">
+        <Card
+          icon={HardDriveDownload}
+          eyebrow="Dual-bud TWS FOTA"
+          title="Update firmware"
+        >
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            {/* 1. Package */}
+            <div>
+              <div className="eyebrow mb-3">1 · Package</div>
+              {!file ? (
+                <div className="grid gap-3">
+                  <div className="overflow-hidden rounded-2xl border border-line bg-well">
+                    {BUNDLED.map((fw, i) => {
+                      const model = modelOf(fw.modelId);
+                      const { code, subtitle } = splitVersion(fw.version);
+                      return (
+                        <div
+                          key={fw.id}
+                          className={cx(
+                            "flex flex-col gap-3 px-3.5 py-3 sm:flex-row sm:items-center",
+                            i > 0 && "border-t border-line",
+                            fw.recommended &&
+                              "bg-gradient-to-r from-coral/[0.07] to-transparent",
+                          )}
+                        >
+                          <div className="flex min-w-0 flex-1 items-center gap-3">
+                            {model && (
+                              <ModelIcon
+                                glyph={model.iconSvg}
+                                family={model.chipset}
+                                size={36}
+                              />
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span className="font-mono text-[13px] font-medium">
+                                  {code}
+                                </span>
+                                {fw.recommended && <RecommendedBadge />}
+                                {fw.channel === "official" && (
+                                  <span className="badge badge-teal">
+                                    Official
+                                  </span>
+                                )}
+                              </div>
+                              <div className="truncate text-[12px] text-ink-3">
+                                {subtitle ?? modelName(fw.modelId)}
+                                {fw.chimePreviews?.length
+                                  ? ` · ${fw.chimePreviews.length} chime previews in the catalog`
+                                  : ""}
+                              </div>
+                              {fetching?.id === fw.id && (
+                                <div className="mt-2">
+                                  <ProgressBar
+                                    className="!h-1.5"
+                                    percent={
+                                      fetching.total
+                                        ? (fetching.loaded / fetching.total) *
+                                          100
+                                        : 8
+                                    }
+                                    animated
+                                  />
+                                  <div className="mt-1 font-mono text-[11px] text-ink-3">
+                                    {formatBytes(fetching.loaded)}
+                                    {fetching.total
+                                      ? ` / ${formatBytes(fetching.total)}`
+                                      : ""}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          {loadButton(fw, "sm", "flex-none")}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragOver(true);
+                    }}
+                    onDragLeave={() => setDragOver(false)}
+                    onDrop={onDrop}
+                    className={cx(
+                      "grid place-items-center rounded-2xl border border-dashed px-6 py-7 text-center transition-colors",
+                      dragOver
+                        ? "border-teal bg-teal/[0.06]"
+                        : "border-line-strong bg-well",
+                    )}
+                  >
+                    <span className="mb-2.5 grid size-10 place-items-center rounded-xl border border-line bg-raised text-ink-2">
+                      <FileUp size={18} />
+                    </span>
+                    <div className="text-[14px] font-medium">
+                      Community-modded build? Drop a custom .bin
+                    </div>
+                    <div className="mt-1 text-[12.5px] text-ink-3">
+                      Checked locally: SHA-256, target chip and mover regions.
+                      Nothing is uploaded.
+                    </div>
+                    <div className="mt-3.5 flex flex-wrap justify-center gap-2">
+                      <Button
+                        size="sm"
+                        icon={FileUp}
+                        onClick={() => inputRef.current?.click()}
+                      >
+                        Choose file
+                      </Button>
+                      {session?.kind === "demo" && yfy && (
+                        <Button
+                          size="sm"
+                          variant="teal"
+                          icon={FlaskConical}
+                          onClick={async () => {
+                            const f = await buildDemoFotaPackage();
+                            void loadFile(f);
+                          }}
+                        >
+                          Use small demo package
+                        </Button>
+                      )}
+                    </div>
+                    <input
+                      ref={inputRef}
+                      type="file"
+                      accept=".bin,application/octet-stream"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void loadFile(f);
+                        e.target.value = "";
+                      }}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="well p-4">
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={cx(
+                        "grid size-10 flex-none place-items-center rounded-xl",
+                        parseError || (pkg && (!pkg.sha256Valid || !catalogOk))
+                          ? "bg-bad/12 text-bad"
+                          : pkg
+                            ? "bg-ok/12 text-ok"
+                            : "bg-white/5 text-ink-3",
+                      )}
+                    >
+                      {parseError ||
+                      (pkg && (!pkg.sha256Valid || !catalogOk)) ? (
+                        <ShieldAlert size={18} />
+                      ) : (
+                        <ShieldCheck size={18} />
+                      )}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[14px] font-medium">
+                        {file.name}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-ink-3">
+                        {formatBytes(file.size)}
+                        {catalogEntry && (
+                          <span className="badge badge-teal !font-sans">
+                            From AirReps catalog
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label="Remove package"
+                      onClick={clearFile}
+                      disabled={busy}
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+
+                  {parsing && (
+                    <div className="mt-4 text-[13px] text-ink-3">
+                      Hashing and parsing…
+                    </div>
+                  )}
+                  {parseError && (
+                    <div className="notice notice-bad mt-4">{parseError}</div>
+                  )}
+
+                  {pkg && (
+                    <>
+                      <div
+                        className={cx(
+                          "mt-4 rounded-xl border px-3.5 py-3",
+                          pkg.sha256Valid && catalogOk
+                            ? "border-ok/30 bg-ok/[0.06]"
+                            : "border-bad/35 bg-bad/[0.07]",
+                        )}
+                      >
+                        <div
+                          className={cx(
+                            "flex items-center gap-2 text-[13px] font-medium",
+                            pkg.sha256Valid && catalogOk
+                              ? "text-ok"
+                              : "text-bad",
+                          )}
+                        >
+                          {pkg.sha256Valid && catalogOk ? (
+                            <CircleCheck size={15} />
+                          ) : (
+                            <ShieldAlert size={15} />
+                          )}
+                          {!pkg.sha256Valid
+                            ? "SHA-256 mismatch: file is corrupt or modified"
+                            : !catalogOk
+                              ? "Doesn’t match the catalog SHA-256"
+                              : catalogEntry?.sha256
+                                ? "SHA-256 verified · matches the AirReps catalog"
+                                : "SHA-256 verified"}
+                        </div>
+                        <div className="mt-1.5 grid gap-0.5 font-mono text-[11px] break-all text-ink-3">
+                          <span>
+                            <span className="text-ink-3/70">header </span>
+                            {pkg.headerSha256}
+                          </span>
+                          {!pkg.sha256Valid && (
+                            <span>
+                              <span className="text-ink-3/70">actual </span>
+                              {pkg.computedSha256}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <dl className="kv mt-4">
+                        <dt>Version</dt>
+                        <dd>{pkg.version ?? "—"}</dd>
+                        <dt>Target chip</dt>
+                        <dd
+                          className={pkg.isAB1571Compatible ? "" : "!text-bad"}
+                        >
+                          {pkg.targetChip ?? "unknown"}
+                        </dd>
+                        <dt>Board</dt>
+                        <dd>{pkg.targetBoard ?? "—"}</dd>
+                        <dt>Compression</dt>
+                        <dd>
+                          {pkg.compressionType < 0
+                            ? "—"
+                            : `type ${pkg.compressionType}`}
+                        </dd>
+                        <dt>Region hashes</dt>
+                        <dd>{pkg.regionShaCount}</dd>
+                      </dl>
+                      {pkg.movers.length > 0 && (
+                        <div className="mt-4 overflow-x-auto">
+                          <table className="w-full font-mono text-[11.5px]">
+                            <thead>
+                              <tr className="text-left text-ink-3">
+                                <th className="pb-1.5 font-normal">#</th>
+                                <th className="pb-1.5 font-normal">Source</th>
+                                <th className="pb-1.5 font-normal">Length</th>
+                                <th className="pb-1.5 font-normal">
+                                  Destination
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="text-ink-2">
+                              {pkg.movers.map((m, i) => (
+                                <tr key={i} className="border-t border-line">
+                                  <td className="py-1.5 text-ink-3">{i + 1}</td>
+                                  <td>{hex32(m.srcOffset)}</td>
+                                  <td>{formatBytes(m.length)}</td>
+                                  <td>{hex32(m.dstAddress)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                      {pkg.nvdmIncompatible && (
+                        <div className="notice notice-warn mt-4">
+                          <TriangleAlert
+                            size={16}
+                            className="mt-0.5 flex-none"
+                          />
+                          <span>
+                            This package flags an NVDM layout change. Your
+                            earbud settings may reset after flashing.
+                          </span>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* 2. Pre-flight + 3. Flash */}
+            <div>
+              <div className="eyebrow mb-1">2 · Pre-flight</div>
+              <ul className="divide-y divide-line">
+                <CheckItem
+                  ok={Boolean(yfy) && linked}
+                  waiting={!session}
+                  title="Both buds out of the case & linked"
+                  detail={
+                    !session
+                      ? "Connect first."
+                      : huilian
+                        ? "Needs a TigerBuilder / Airoha connection."
+                        : linked
+                          ? "Partner relay is up."
+                          : "Partner bud isn’t answering."
+                  }
+                />
+                <CheckItem
+                  ok={Boolean(yfy) && batteryOk}
+                  waiting={!session}
+                  title={`Battery ≥ ${MIN_BATTERY}% on both buds`}
+                  detail={batteryDetail}
+                />
+                <CheckItem
+                  ok={chipOk}
+                  waiting={!pkg}
+                  title="Target chip matches (AB1571)"
+                  detail={
+                    pkg
+                      ? (pkg.targetChip ?? "No chip tag in package")
+                      : "Choose a package."
+                  }
+                />
+                <CheckItem
+                  ok={shaOk && catalogOk}
+                  waiting={!pkg}
+                  title={
+                    catalogEntry?.sha256
+                      ? "SHA-256 verified against catalog"
+                      : "SHA-256 verified"
+                  }
+                  detail={pkg ? undefined : "Choose a package."}
+                />
+              </ul>
+
+              <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-well px-3.5 py-3 text-[13px] text-ink-2">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 size-4 flex-none accent-[#ec645d]"
+                  checked={ack}
+                  disabled={busy}
+                  onChange={(e) => setAck(e.target.checked)}
+                />
+                <span>
+                  I understand that flashing firmware, and especially modded
+                  firmware, is at my own risk. I’ll keep the buds out of the
+                  case and this tab open until it finishes.
+                </span>
+              </label>
+
+              <div className="eyebrow mt-6 mb-3">3 · Flash</div>
+              {flash.phase === "idle" && (
+                <Button
+                  variant="primary"
+                  size="lg"
+                  icon={HardDriveDownload}
+                  className="w-full"
+                  disabled={!allOk || !ack}
+                  onClick={() => void startFlash()}
+                >
+                  Stage firmware on both buds
+                </Button>
+              )}
+
+              {progress && (
+                <div>
+                  <div className="mb-2 flex items-baseline justify-between gap-3">
+                    <span className="text-[13px] text-ink-2">
+                      {progress.message}
+                    </span>
+                    <span className="font-mono text-[13px] tabular-nums">
+                      {progress.percent}%
+                    </span>
+                  </div>
+                  <ProgressBar
+                    percent={progress.percent}
+                    tone={
+                      flash.phase === "error"
+                        ? "bad"
+                        : flash.phase === "done"
+                          ? "ok"
+                          : "brand"
+                    }
+                    animated={
+                      flash.phase === "flashing" || flash.phase === "committing"
+                    }
+                  />
+                  <ol className="mt-3 grid grid-cols-5 gap-1">
+                    {STEPS.map((s, i) => (
+                      <li
+                        key={s.label}
+                        className="flex flex-col items-center gap-1.5 text-center"
+                      >
+                        <span
+                          className={cx(
+                            "h-1 w-full rounded-full",
+                            i < curStep || flash.phase === "done"
+                              ? "bg-ok"
+                              : i === curStep
+                                ? flash.phase === "error"
+                                  ? "bg-bad"
+                                  : cx(
+                                      "bg-warn",
+                                      (flash.phase === "flashing" ||
+                                        flash.phase === "committing") &&
+                                        "step-active",
+                                    )
+                                : "bg-white/10",
+                          )}
+                        />
+                        <span
+                          className={cx(
+                            "text-[10.5px] leading-tight",
+                            i === curStep && flash.phase !== "done"
+                              ? flash.phase === "error"
+                                ? "text-bad"
+                                : "text-warn"
+                              : i < curStep || flash.phase === "done"
+                                ? "text-ink-2"
+                                : "text-ink-3",
+                          )}
+                        >
+                          {s.label}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  {progress.pagesTotal !== undefined &&
+                    flash.phase === "flashing" && (
+                      <div className="mt-2 font-mono text-[11.5px] text-ink-3">
+                        {progress.pagesWritten}/{progress.pagesTotal} page
+                        writes
+                      </div>
+                    )}
+                </div>
+              )}
+
+              {flash.phase === "flashing" && (
+                <Button
+                  variant="danger"
+                  icon={X}
+                  className="mt-4 w-full"
+                  onClick={() => abortRef.current?.abort()}
+                >
+                  Cancel
+                </Button>
+              )}
+
+              {flash.phase === "staged" && (
+                <div className="mt-4 grid gap-2">
+                  <div className="notice notice-ok">
+                    <CircleCheck size={16} className="mt-0.5 flex-none" />
+                    <span>
+                      Staged and verified on both buds. Commit to swap it in and
+                      reboot.
+                    </span>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="ghost"
+                      className="flex-1"
+                      onClick={() => void cancelStaged()}
+                    >
+                      Discard
+                    </Button>
+                    <Button
+                      variant="primary"
+                      className="flex-[2]"
+                      icon={HardDriveDownload}
+                      onClick={() => void commitNow()}
+                    >
+                      Commit & Reboot
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {flash.phase === "done" && (
+                <div className="notice notice-ok mt-4">
+                  <CircleCheck size={16} className="mt-0.5 flex-none" />
+                  <span>{flash.progress.message}</span>
+                </div>
+              )}
+
+              {flash.phase === "error" && (
+                <div className="mt-4 grid gap-2">
+                  <div className="notice notice-bad">
+                    <ShieldAlert size={16} className="mt-0.5 flex-none" />
+                    <span>{flash.message}</span>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    onClick={() => setFlash({ phase: "idle" })}
+                  >
+                    Start over
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </Card>
+      </div>
+      )}
+    </div>
+  );
+}

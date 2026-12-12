@@ -1,0 +1,146 @@
+import { SUPPORTED_MODELS, type AirRepsModelSpec, type ChipsetFamily } from "./lib/models";
+import type { HuilianDeviceInfo } from "./lib/huilian";
+import type { Chipset, Session } from "./session";
+import { resolveModel } from "./util";
+
+/** Chipset-agnostic snapshot of the connected earbuds, used by hero, QC card and tabs. */
+export interface DeviceView {
+  chipset: Chipset;
+  /** Catalog chipset family (drives the yellow TB / blue Huilian / teal HR accents). */
+  family: ChipsetFamily;
+  model: AirRepsModelSpec | null;
+  modelName: string;
+  /** Large store render — hero showcases only. */
+  image: string;
+  /** Small Apple-style white SVG glyph — inline icons and diagrams. */
+  iconSvg: string;
+  /** Rounded chipset app logo. */
+  chipIcon: string;
+  chipLabel: string;
+  firmware: string | null;
+  sdk: string | null;
+  buildDate: string | null;
+  serial: string | null;
+  btName: string | null;
+  modelNumber: string | null;
+  mac: string | null;
+  battery: {
+    left: number | null;
+    right: number | null;
+    case: number | null;
+    /** True when the device reported real left/right values (not just primary/partner). */
+    hasLR: boolean;
+    primary: number | null;
+    partner: number | null;
+  };
+  linked: boolean;
+  verifiedLabel: string;
+  isDemo: boolean;
+}
+
+export function resolveHuilianModel(info: Pick<HuilianDeviceInfo, "productModel" | "productType">): AirRepsModelSpec | null {
+  const p = info.productModel.toLowerCase();
+  const byId = (id: string) => SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
+  if (/pro\s*3/.test(p)) return byId("pro3-v7-huilian");
+  if (/pro/.test(p) || info.productType === "03") return byId("pro2-v54-huilian");
+  if (/airpods\s*4|gen\s*5|\b4\b/.test(p)) return byId("airpods4-v2-huilian");
+  return byId("pro3-v7-huilian");
+}
+
+export function describeSession(s: Session): DeviceView {
+  if (s.chipset === "hr") {
+    const i = s.info;
+    const model = SUPPORTED_MODELS.find((m) => m.id === "pro2-v53-hr") ?? null;
+    return {
+      chipset: "hr",
+      family: "airoha-hr",
+      model,
+      modelName: model?.name ?? "HR Airoha earbuds",
+      image: model?.image ?? "./buds/airpods-pro-2.png",
+      iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
+      chipIcon: model?.chipIcon ?? "./chips/bullsuper.png",
+      chipLabel: i.chipModel,
+      firmware: i.firmwareVersion || null,
+      sdk: null,
+      buildDate: null,
+      serial: i.serial || null,
+      btName: i.bluetoothName || null,
+      modelNumber: null,
+      mac: null,
+      battery: {
+        left: i.batteryLeft,
+        right: i.batteryRight,
+        case: i.batteryCase,
+        hasLR: i.batteryLeft !== null || i.batteryRight !== null,
+        primary: i.batteryLeft,
+        partner: i.batteryRight,
+      },
+      linked: i.leftConnected && i.rightConnected,
+      verifiedLabel: "BullSuper HR AT+CB handshake verified",
+      isDemo: s.kind === "demo",
+    };
+  }
+  if (s.chipset === "huilian") {
+    const i = s.info;
+    const model = resolveHuilianModel(i);
+    return {
+      chipset: "huilian",
+      family: "huilian",
+      model,
+      modelName: model?.name ?? i.productModel ?? "Huilian earbuds",
+      image: model?.image ?? "./buds/airpods-pro-3.png",
+      iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
+      chipIcon: model?.chipIcon ?? "./chips/starfun.png",
+      chipLabel: `Huilian ${i.chipModel} · StarFun`,
+      firmware: i.firmwareVersion || null,
+      sdk: null,
+      buildDate: null,
+      serial: i.serial || null,
+      btName: i.bluetoothName || null,
+      modelNumber: i.productModel || null,
+      mac: i.btAddress || null,
+      battery: {
+        left: i.batteryLeft,
+        right: i.batteryRight,
+        case: i.batteryCase,
+        hasLR: i.batteryLeft !== null || i.batteryRight !== null,
+        primary: i.batteryLeft,
+        partner: i.batteryRight,
+      },
+      linked: i.leftConnected && i.rightConnected,
+      verifiedLabel: "Huilian LFSR handshake verified",
+      isDemo: s.kind === "demo",
+    };
+  }
+  const i = s.info;
+  const model = resolveModel(i.firmwareVersion);
+  const build = i.buildInfo.find((x) => /\d{4}\/\d{2}\/\d{2}/.test(x)) ?? null;
+  return {
+    chipset: "yfy",
+    family: model?.chipset ?? "airoha-yfy",
+    model,
+    modelName: model?.name ?? "YFY Airoha earbuds",
+    image: model?.image ?? "./buds/airpods-pro-3.png",
+    iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
+    chipIcon: model?.chipIcon ?? "./chips/flycc.png",
+    chipLabel: model?.chipLabel ?? "Airoha · YFY",
+    firmware: i.firmwareVersion,
+    sdk: i.sdkVersion?.replace("IoT_SDK_for_BT_Audio_", "") ?? null,
+    buildDate: build ? build.slice(0, 10) : null,
+    serial: i.serial,
+    btName: i.bluetoothName,
+    modelNumber: i.modelNumber,
+    mac: null,
+    battery: {
+      left: i.batteryLeft,
+      right: i.batteryRight,
+      case: i.batteryCase,
+      hasLR: i.batteryLeft !== null || i.batteryRight !== null,
+      primary: i.batteryAgent,
+      partner: i.batteryPartner,
+    },
+    linked: Boolean(i.peer),
+    verifiedLabel: "YFY 0x2100 handshake verified",
+    isDemo: s.kind === "demo",
+  };
+}

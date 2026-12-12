@@ -1,0 +1,101 @@
+import { RACE_CMD } from "./lib/race";
+import { getFlyccFotaUrls } from "./lib/fota";
+import { SUPPORTED_MODELS, type AirRepsModelSpec } from "./lib/models";
+
+/** localStorage helpers — storage can be blocked, so every access is guarded. */
+export function readStore(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeStore(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // ignore
+  }
+}
+
+export function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+export function formatHz(f: number): string {
+  if (f >= 1000) {
+    const k = f / 1000;
+    return `${k >= 10 ? Math.round(k) : Math.round(k * 10) / 10}k`;
+  }
+  return `${Math.round(f)}`;
+}
+
+export function formatDb(db: number, digits = 1): string {
+  const v = Math.abs(db) < 0.05 ? 0 : db;
+  return `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
+}
+
+export function formatBytes(n: number): string {
+  if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${n} B`;
+}
+
+export function hex16(n: number): string {
+  return `0x${n.toString(16).toUpperCase().padStart(4, "0")}`;
+}
+
+export function hex32(n: number): string {
+  return `0x${n.toString(16).toUpperCase().padStart(8, "0")}`;
+}
+
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
+/** Resolve the AirReps model from the firmware project (e.g. V310.1.865.8 → S865). */
+export function resolveModel(firmwareVersion: string | null): AirRepsModelSpec | null {
+  if (!firmwareVersion) return null;
+  const urls = getFlyccFotaUrls(firmwareVersion);
+  if (!urls) return null;
+  return SUPPORTED_MODELS.find((m) => m.yfyProject === urls.project) ?? null;
+}
+
+const CMD_NAMES: Record<number, string> = (() => {
+  const out: Record<number, string> = { 0x2c01: "FIND_ME" };
+  for (const [name, id] of Object.entries(RACE_CMD)) out[id] = name;
+  return out;
+})();
+
+export function raceCmdName(cmd: number): string {
+  return CMD_NAMES[cmd] ?? "UNKNOWN";
+}
+
+export function cx(...parts: Array<string | false | null | undefined>): string {
+  return parts.filter(Boolean).join(" ");
+}
+
+/** Parse "0xFB01" or "FB01" (always hex, like every NVKEY reference) into an id. */
+export function parseNvkeyId(text: string): number | null {
+  const t = text.trim().replace(/^0x/i, "");
+  if (!/^[0-9a-f]{1,4}$/i.test(t)) return null;
+  return parseInt(t, 16);
+}

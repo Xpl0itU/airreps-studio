@@ -1,0 +1,877 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  RaceClient,
+  type ByteTransport,
+  type PacketLogEntry,
+} from "./lib/race";
+import {
+  DemoTransport,
+  WebSerialTransport,
+  checkWebSerialSupport,
+  type DemoFirmwareProfile,
+  type WebSerialSupport,
+} from "./lib/transport";
+import {
+  YfyDevice,
+  type DeviceInfo,
+  type YfySettings,
+} from "./lib/yfy";
+import {
+  HUILIAN_SPP_UUID,
+  HuilianClient,
+  HuilianDemoTransport,
+  type HuilianDeviceInfo,
+  type HuilianSettings,
+} from "./lib/huilian";
+import {
+  HrClient,
+  HrDemoTransport,
+  type HrDeviceInfo,
+  type HrSettings,
+} from "./lib/hr";
+import { PeqController } from "./lib/peq";
+import { readStore, writeStore } from "./util";
+
+export type TabId = "controls" | "eq" | "identity" | "firmware" | "lab";
+/** Every addressable tab (`?tab=lab` still deep-links to the tucked-away Advanced Lab). */
+export const TAB_IDS: TabId[] = [
+  "controls",
+  "eq",
+  "identity",
+  "firmware",
+  "lab",
+];
+/** The four friendly tabs shown in the main tab bar. */
+export const MAIN_TAB_IDS: TabId[] = ["controls", "eq", "identity", "firmware"];
+
+export type Chipset = "yfy" | "huilian" | "hr";
+export type ConnectTarget = "airoha" | "spp";
+export type DemoProfile = DemoFirmwareProfile | "huilian-377h3" | "hr-v53";
+
+/**
+ * Parse `?demo=...` from the URL query string for direct QA / recording access
+ * without exposing a demo button in the UI.
+ * Supports `?demo=tb`, `?demo=huilian`, `?demo=hr`, `?demo=1`, `?demo=865.10`,
+ * `?demo=865.10-patched`, or bare `?demo` (defaults to TigerBuilder 865.8).
+ */
+export function parseDemoQuery(search: string): DemoProfile | null {
+  const raw = new URLSearchParams(search).get("demo");
+  if (raw === null) return null;
+  const v = raw.trim().toLowerCase();
+  if (v === "0" || v === "false" || v === "off") return null;
+  if (
+    v === "huilian" ||
+    v === "hl" ||
+    v === "starfun" ||
+    v === "huilian-377h3"
+  ) {
+    return "huilian-377h3";
+  }
+  if (v === "hr" || v === "bullsuper" || v === "hr-v53") {
+    return "hr-v53";
+  }
+  if (v === "865.10") return "865.10";
+  if (v === "865.10-patched" || v === "patched") return "865.10-patched";
+  return "865.8";
+}
+
+interface SessionBase {
+  id: number;
+  kind: "webserial" | "demo";
+  transportName: string;
+  demoProfile: DemoProfile | null;
+  connectedAt: number;
+}
+
+export interface YfySession extends SessionBase {
+  chipset: "yfy";
+  race: RaceClient;
+  yfy: YfyDevice;
+  peq: PeqController;
+  info: DeviceInfo;
+  settings: YfySettings;
+}
+
+export interface HuilianSession extends SessionBase {
+  chipset: "huilian";
+  hl: HuilianClient;
+  info: HuilianDeviceInfo;
+  settings: HuilianSettings;
+}
+
+export interface HrSession extends SessionBase {
+  chipset: "hr";
+  hr: HrClient;
+  info: HrDeviceInfo;
+  settings: HrSettings;
+}
+
+export type Session = YfySession | HuilianSession | HrSession;
+
+/** Packet log line — RACE, Huilian 0xC0, and HR AT frames share one console. */
+export type LogEntry = PacketLogEntry & { proto: "race" | "huilian" | "hr" };
+
+export type ToastTone = "success" | "error" | "info" | "warning";
+export interface Toast {
+  id: number;
+  tone: ToastTone;
+  title: string;
+  body?: string;
+}
+
+export interface ActOptions<T> {
+  success?: string | ((result: T) => string | null);
+  errorTitle?: string;
+  quiet?: boolean;
+}
+
+export interface BatteryReading {
+  left: number | null;
+  right: number | null;
+  case: number | null;
+  agent: number | null;
+  partner: number | null;
+}
+
+interface SessionContextValue {
+  support: WebSerialSupport;
+  session: Session | null;
+  connecting: "airoha" | "spp" | "demo" | null;
+  connectError: string | null;
+  connect(
+    kind: "webserial" | "demo",
+    opts?: { target?: ConnectTarget; profile?: DemoProfile },
+  ): Promise<void>;
+  disconnect(): Promise<void>;
+  /** Replace the YFY settings array (no-op on non-YFY sessions). */
+  setSettings(settings: YfySettings): void;
+  /** Merge Huilian settings after a confirmed write (no-op on non-Huilian sessions). */
+  patchHlSettings(patch: Partial<HuilianSettings>): void;
+  /** Merge HR settings after a confirmed write (no-op on non-HR sessions). */
+  patchHrSettings(patch: Partial<HrSettings>): void;
+  patchInfo(patch: Partial<DeviceInfo>): void;
+  patchHlInfo(patch: Partial<HuilianDeviceInfo>): void;
+  patchHrInfo(patch: Partial<HrDeviceInfo>): void;
+  refreshBattery(): Promise<void>;
+  pending: Record<string, boolean>;
+  act<T>(
+    key: string,
+    fn: (s: Session) => Promise<T>,
+    opts?: ActOptions<T>,
+  ): Promise<T | undefined>;
+  logs: LogEntry[];
+  clearLogs(): void;
+  toasts: Toast[];
+  toast(t: Omit<Toast, "id">): void;
+  dismissToast(id: number): void;
+  tab: TabId;
+  setTab(tab: TabId): void;
+  modelsOpen: boolean;
+  setModelsOpen(open: boolean): void;
+  qcOpen: boolean;
+  setQcOpen(open: boolean): void;
+  /** Chipset detected on the last real connection, for friendlier copy. */
+  lastChipset: Chipset | null;
+  /** True while a firmware update is writing / staged / committing: tabs, writes and disconnect are locked. */
+  fotaLock: boolean;
+  setFotaLock(locked: boolean): void;
+}
+
+const SessionContext = createContext<SessionContextValue | null>(null);
+
+const LOG_CAP = 500;
+
+function errorMessage(e: unknown): string {
+  if (e instanceof Error) return e.message;
+  return String(e);
+}
+
+function isUserCancel(e: unknown): boolean {
+  return (
+    e instanceof DOMException &&
+    (e.name === "NotFoundError" || e.name === "AbortError")
+  );
+}
+
+/**
+ * Borrow a shared byte transport for one protocol probe. `release()` drops every
+ * listener the probing client registered without closing the underlying port, so a
+ * failed TigerBuilder (RACE) probe can hand the same open port to the Huilian client
+ * (or vice versa) without a second device prompt.
+ */
+class LeasedTransport implements ByteTransport {
+  readonly kind: ByteTransport["kind"];
+  readonly name: string;
+  private offs = new Set<() => void>();
+
+  constructor(private readonly inner: ByteTransport) {
+    this.kind = inner.kind;
+    this.name = inner.name;
+  }
+
+  get connected(): boolean {
+    return this.inner.connected;
+  }
+
+  private track(off: () => void): () => void {
+    this.offs.add(off);
+    return () => {
+      off();
+      this.offs.delete(off);
+    };
+  }
+
+  onData(cb: (chunk: Uint8Array) => void): () => void {
+    return this.track(this.inner.onData(cb));
+  }
+
+  onDisconnect(cb: () => void): () => void {
+    return this.track(this.inner.onDisconnect(cb));
+  }
+
+  write(data: Uint8Array): Promise<void> {
+    return this.inner.write(data);
+  }
+
+  release(): void {
+    for (const off of this.offs) off();
+    this.offs.clear();
+  }
+
+  close(): Promise<void> {
+    this.release();
+    return this.inner.close();
+  }
+}
+
+const CHIPSET_NAME: Record<Chipset, string> = {
+  yfy: "TigerBuilder (Airoha)",
+  huilian: "Huilian (StarFun)",
+  hr: "HR (BullSuper)",
+};
+
+/** Narrow a session to TigerBuilder / Airoha YFY, or throw a friendly error. */
+export function asYfy(s: Session): YfySession {
+  if (s.chipset !== "yfy") {
+    throw new Error(
+      "This control needs a TigerBuilder / Airoha (YFY) connection.",
+    );
+  }
+  return s;
+}
+
+/** Narrow a session to Huilian StarFun, or throw a friendly error. */
+export function asHl(s: Session): HuilianSession {
+  if (s.chipset !== "huilian") {
+    throw new Error("This control needs a Huilian (StarFun) connection.");
+  }
+  return s;
+}
+
+/** Narrow a session to HR BullSuper, or throw a friendly error. */
+export function asHr(s: Session): HrSession {
+  if (s.chipset !== "hr") {
+    throw new Error("This control needs an HR (BullSuper) connection.");
+  }
+  return s;
+}
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const [support] = useState<WebSerialSupport>(() => checkWebSerialSupport());
+  const [session, setSession] = useState<Session | null>(null);
+  const sessionRef = useRef<Session | null>(null);
+  const [connecting, setConnecting] = useState<
+    "airoha" | "spp" | "demo" | null
+  >(null);
+  const [connectError, setConnectError] = useState<string | null>(null);
+  const [pending, setPending] = useState<Record<string, boolean>>({});
+  const [logs, setLogs] = useState<LogEntry[]>([]);
+  const logBuffer = useRef<LogEntry[]>([]);
+  const logFrame = useRef<number | null>(null);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const toastSeq = useRef(0);
+  const sessionSeq = useRef(0);
+  const manualDisconnect = useRef(false);
+  const autoDemoStarted = useRef(false);
+  const [tab, setTabState] = useState<TabId>(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("tab");
+    if (fromUrl && (TAB_IDS as string[]).includes(fromUrl))
+      return fromUrl as TabId;
+    const saved = readStore("airreps.tab");
+    return saved && (TAB_IDS as string[]).includes(saved)
+      ? (saved as TabId)
+      : "controls";
+  });
+  const [modelsOpen, setModelsOpen] = useState(false);
+  const [qcOpen, setQcOpen] = useState(false);
+  const [fotaLock, setFotaLockState] = useState(false);
+  const fotaLockRef = useRef(false);
+  const setFotaLock = useCallback((locked: boolean) => {
+    fotaLockRef.current = locked;
+    setFotaLockState(locked);
+  }, []);
+  const [lastChipset, setLastChipset] = useState<Chipset | null>(() => {
+    const v = readStore("airreps.chipset");
+    return v === "huilian" || v === "yfy" || v === "hr" ? v : null;
+  });
+
+  const setTab = useCallback((t: TabId) => {
+    // Leaving the Firmware tab mid-update would hide progress and the Commit button.
+    if (fotaLockRef.current && t !== "firmware") return;
+    setTabState(t);
+    writeStore("airreps.tab", t);
+  }, []);
+
+  const commitSession = useCallback((next: Session | null) => {
+    sessionRef.current = next;
+    setSession(next);
+  }, []);
+
+  const dismissToast = useCallback((id: number) => {
+    setToasts((ts) => ts.filter((t) => t.id !== id));
+  }, []);
+
+  const toast = useCallback(
+    (t: Omit<Toast, "id">) => {
+      const id = ++toastSeq.current;
+      setToasts((ts) => [...ts.slice(-3), { ...t, id }]);
+      const ttl = t.tone === "error" || t.tone === "warning" ? 7000 : 3600;
+      window.setTimeout(() => dismissToast(id), ttl);
+    },
+    [dismissToast],
+  );
+
+  const pushLog = useCallback((entry: LogEntry) => {
+    logBuffer.current.push(entry);
+    if (logFrame.current !== null) return;
+    logFrame.current = window.requestAnimationFrame(() => {
+      logFrame.current = null;
+      const batch = logBuffer.current;
+      logBuffer.current = [];
+      setLogs((prev) => {
+        const merged = prev.concat(batch);
+        return merged.length > LOG_CAP
+          ? merged.slice(merged.length - LOG_CAP)
+          : merged;
+      });
+    });
+  }, []);
+
+  const clearLogs = useCallback(() => {
+    logBuffer.current = [];
+    setLogs([]);
+  }, []);
+
+  const connect = useCallback(
+    async (
+      kind: "webserial" | "demo",
+      opts: { target?: ConnectTarget; profile?: DemoProfile } = {},
+    ) => {
+      if (sessionRef.current || connecting) return;
+      const profile: DemoProfile = opts.profile ?? "865.8";
+      const target: ConnectTarget = opts.target ?? "airoha";
+      setConnectError(null);
+      setConnecting(kind === "demo" ? "demo" : target);
+      let closer: (() => Promise<void>) | null = null;
+      try {
+        const id = ++sessionSeq.current;
+        const base: SessionBase = {
+          id,
+          kind,
+          transportName: "",
+          demoProfile: kind === "demo" ? profile : null,
+          connectedAt: Date.now(),
+        };
+
+        /** Run the StarFun 0xC0 handshake + full state read over `transport`. */
+        const openHuilian = async (
+          transport: ByteTransport,
+          name: string,
+        ): Promise<HuilianSession> => {
+          const hl = new HuilianClient(transport);
+          hl.onLog((e) =>
+            pushLog({
+              ts: e.ts,
+              dir: e.dir === "TX" ? "tx" : "rx",
+              cmd: e.cmd ? parseInt(e.cmd, 16) : 0,
+              type: 0,
+              hex: e.hex,
+              proto: "huilian",
+            }),
+          );
+          const { info, settings } = await hl.handshakeAndRead();
+          return {
+            ...base,
+            chipset: "huilian",
+            transportName: name,
+            hl,
+            info,
+            settings,
+          };
+        };
+
+        /** Run the BullSuper HR AT+CB handshake + full state read over `transport`. */
+        const openHr = async (
+          transport: ByteTransport,
+          name: string,
+        ): Promise<HrSession> => {
+          const hr = new HrClient(transport);
+          hr.onLog((e) =>
+            pushLog({
+              ts: e.ts,
+              dir: e.dir === "TX" ? "tx" : "rx",
+              cmd: 0x4154,
+              type: 0,
+              hex: e.hex,
+              proto: "hr",
+            }),
+          );
+          const { info, settings } = await hr.handshakeAndRead();
+          return {
+            ...base,
+            chipset: "hr",
+            transportName: name,
+            hr,
+            info,
+            settings,
+          };
+        };
+
+        /** Run the YFY 0x2100 handshake + compatibility gate over `transport`. */
+        const openYfy = async (
+          transport: ByteTransport,
+          name: string,
+        ): Promise<YfySession> => {
+          const race = new RaceClient(transport);
+          race.onLog((e) => pushLog({ ...e, proto: "race" }));
+          const yfy = new YfyDevice(race);
+          const { info, settings } = await yfy.handshakeAndRead();
+          return {
+            ...base,
+            chipset: "yfy",
+            transportName: name,
+            race,
+            yfy,
+            peq: new PeqController(race),
+            info,
+            settings,
+          };
+        };
+
+        let next: Session;
+        let transport: ByteTransport;
+
+        if (kind === "demo") {
+          if (profile === "huilian-377h3") {
+            transport = new HuilianDemoTransport();
+            closer = () => transport.close();
+            next = await openHuilian(transport, transport.name);
+          } else if (profile === "hr-v53") {
+            transport = new HrDemoTransport();
+            closer = () => transport.close();
+            next = await openHr(transport, transport.name);
+          } else {
+            transport = new DemoTransport(profile as DemoFirmwareProfile);
+            closer = () => transport.close();
+            next = await openYfy(transport, transport.name);
+          }
+        } else if (opts.target === "airoha") {
+          const serialTransport = await WebSerialTransport.connect();
+          transport = serialTransport;
+          closer = () => serialTransport.close();
+          next = await openYfy(
+            serialTransport,
+            "Bluetooth RFCOMM · Airoha RACE",
+          );
+        } else {
+          // One device prompt for all chipsets; auto-detects TigerBuilder (YFY), Huilian (StarFun), and HR (BullSuper).
+          const auto = await WebSerialTransport.connectAuto(HUILIAN_SPP_UUID);
+          transport = auto.transport;
+          closer = () => auto.transport.close();
+          const order: Chipset[] =
+            auto.hint === "spp"
+              ? ["huilian", "hr", "yfy"]
+              : ["yfy", "huilian", "hr"];
+          const failures: string[] = [];
+          let found: Session | null = null;
+          for (const chip of order) {
+            if (!auto.transport.connected) break;
+            const lease = new LeasedTransport(auto.transport);
+            try {
+              found =
+                chip === "huilian"
+                  ? await openHuilian(lease, "Bluetooth SPP · StarFun 0xC0")
+                  : chip === "hr"
+                    ? await openHr(lease, "Bluetooth SPP · BullSuper AT")
+                    : await openYfy(lease, "Bluetooth RFCOMM · Airoha RACE");
+              break;
+            } catch (e) {
+              lease.release();
+              failures.push(`${CHIPSET_NAME[chip]}: ${errorMessage(e)}`);
+            }
+          }
+          if (!found) {
+            throw new Error(
+              "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), or HR (BullSuper) handshake, so nothing was modified. " +
+                "Check that both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone." +
+                (failures.length ? `\n${failures.join("\n")}` : ""),
+            );
+          }
+          next = found;
+        }
+
+        manualDisconnect.current = false;
+        transport.onDisconnect(() => {
+          if (sessionRef.current?.id !== id) return;
+          commitSession(null);
+          setPending({});
+          if (!manualDisconnect.current) {
+            toast({
+              tone: "warning",
+              title: "Earbuds disconnected",
+              body: "The Bluetooth link dropped. Take the buds out of the case and reconnect.",
+            });
+          }
+        });
+        commitSession(next);
+        if (kind === "webserial") {
+          setLastChipset(next.chipset);
+          writeStore("airreps.chipset", next.chipset);
+        }
+        toast({
+          tone: "success",
+          title:
+            kind === "demo"
+              ? "Demo earbuds connected"
+              : `${CHIPSET_NAME[next.chipset]} detected`,
+          body: next.info.firmwareVersion ?? undefined,
+        });
+      } catch (e) {
+        if (closer) {
+          try {
+            await closer();
+          } catch {
+            // ignore
+          }
+        }
+        if (!isUserCancel(e)) {
+          setConnectError(errorMessage(e));
+        }
+      } finally {
+        setConnecting(null);
+      }
+    },
+    [commitSession, connecting, pushLog, toast],
+  );
+
+  const disconnect = useCallback(async () => {
+    const s = sessionRef.current;
+    if (!s) return;
+    if (fotaLockRef.current) {
+      toast({
+        tone: "warning",
+        title: "Firmware update in progress",
+        body: "Disconnecting now would interrupt the update. Cancel it first.",
+      });
+      return;
+    }
+    manualDisconnect.current = true;
+    commitSession(null);
+    setPending({});
+    setQcOpen(false);
+    try {
+      if (s.chipset === "huilian") await s.hl.close();
+      else if (s.chipset === "hr") await s.hr.close();
+      else await s.race.close();
+    } catch {
+      // ignore
+    }
+  }, [commitSession, toast]);
+
+  const setSettings = useCallback(
+    (settings: YfySettings) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "yfy") return;
+      commitSession({ ...s, settings });
+    },
+    [commitSession],
+  );
+
+  const patchHlSettings = useCallback(
+    (patch: Partial<HuilianSettings>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "huilian") return;
+      commitSession({ ...s, settings: { ...s.settings, ...patch } });
+    },
+    [commitSession],
+  );
+
+  const patchHrSettings = useCallback(
+    (patch: Partial<HrSettings>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "hr") return;
+      commitSession({ ...s, settings: { ...s.settings, ...patch } });
+    },
+    [commitSession],
+  );
+
+  const patchInfo = useCallback(
+    (patch: Partial<DeviceInfo>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "yfy") return;
+      commitSession({ ...s, info: { ...s.info, ...patch } });
+    },
+    [commitSession],
+  );
+
+  const patchHlInfo = useCallback(
+    (patch: Partial<HuilianDeviceInfo>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "huilian") return;
+      commitSession({ ...s, info: { ...s.info, ...patch } });
+    },
+    [commitSession],
+  );
+
+  const patchHrInfo = useCallback(
+    (patch: Partial<HrDeviceInfo>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "hr") return;
+      commitSession({ ...s, info: { ...s.info, ...patch } });
+    },
+    [commitSession],
+  );
+
+  const act = useCallback(
+    async <T,>(
+      key: string,
+      fn: (s: Session) => Promise<T>,
+      opts: ActOptions<T> = {},
+    ): Promise<T | undefined> => {
+      const s = sessionRef.current;
+      if (!s) {
+        toast({ tone: "info", title: "Connect your earbuds first" });
+        return undefined;
+      }
+      if (fotaLockRef.current) {
+        toast({
+          tone: "info",
+          title: "Firmware update in progress",
+          body: "Finish or cancel the update before changing other settings.",
+        });
+        return undefined;
+      }
+      setPending((p) => ({ ...p, [key]: true }));
+      try {
+        const result = await fn(s);
+        const msg =
+          typeof opts.success === "function"
+            ? opts.success(result)
+            : opts.success;
+        if (msg && !opts.quiet) toast({ tone: "success", title: msg });
+        return result;
+      } catch (e) {
+        toast({
+          tone: "error",
+          title: opts.errorTitle ?? "Write failed",
+          body: errorMessage(e),
+        });
+        return undefined;
+      } finally {
+        setPending((p) => {
+          const n = { ...p };
+          delete n[key];
+          return n;
+        });
+      }
+    },
+    [toast],
+  );
+
+  const liveYfy = session?.chipset === "yfy" ? session.yfy : null;
+  useEffect(() => liveYfy?.onBattery((snapshot) => {
+    const s = sessionRef.current;
+    if (s?.chipset === "yfy" && s.yfy === liveYfy) patchInfo(snapshot);
+  }), [liveYfy, patchInfo]);
+
+  const refreshBattery = useCallback(async () => {
+    const previous = sessionRef.current;
+    if (previous?.chipset === "yfy") {
+      const result = await act("battery", () => previous.yfy.readBatterySnapshot(),
+        { errorTitle: "Battery read failed" });
+      const current = sessionRef.current;
+      if (result && current?.chipset === "yfy" && current.yfy === previous.yfy &&
+          (current.info.batteryUpdatedAt === previous.info.batteryUpdatedAt ||
+           result.batteryUpdatedAt >= current.info.batteryUpdatedAt)) patchInfo(result);
+      return;
+    }
+    const reading = await act<BatteryReading>(
+      "battery",
+      async (s) => {
+        if (s.chipset === "hr") {
+          const b = await s.hr.refreshBattery();
+          return {
+            left: b.left,
+            right: b.right,
+            case: b.case,
+            agent: b.left,
+            partner: b.right,
+          };
+        }
+        if (s.chipset === "huilian") {
+          const r = await s.hl.sendHex("C009", 1500);
+          const pct = (b: number | undefined) =>
+            b === undefined || b === 0xff ? null : b;
+          const right = pct(r[3]);
+          const left = pct(r[4]);
+          return { left, right, case: pct(r[5]), agent: left, partner: right };
+        }
+        throw new Error("Device changed during refresh.");
+      },
+      { errorTitle: "Battery read failed" },
+    );
+    if (!reading || previous?.id !== sessionRef.current?.id) return;
+    const s = sessionRef.current;
+    if (!s) return;
+    if (s.chipset === "hr") {
+      patchHrInfo({
+        batteryLeft: reading.left,
+        batteryRight: reading.right,
+        batteryCase: reading.case,
+        leftConnected: reading.left !== null,
+        rightConnected: reading.right !== null,
+      });
+    } else if (s.chipset === "huilian") {
+      patchHlInfo({
+        batteryLeft: reading.left,
+        batteryRight: reading.right,
+        batteryCase: reading.case,
+        leftConnected: reading.left !== null,
+        rightConnected: reading.right !== null,
+      });
+    }
+  }, [act, patchHlInfo, patchHrInfo, patchInfo]);
+
+  useEffect(() => {
+    return () => {
+      if (logFrame.current !== null) cancelAnimationFrame(logFrame.current);
+    };
+  }, []);
+
+  // URL-based demo trigger for QA & recording: ?demo=tb | ?demo=huilian | ?demo=hr | ?demo=1.
+  useEffect(() => {
+    if (autoDemoStarted.current) return;
+    const profile = parseDemoQuery(window.location.search);
+    if (!profile) return;
+    autoDemoStarted.current = true;
+    void connect("demo", { profile });
+  }, [connect]);
+
+  // Dev-only test hook (stripped from production builds): window.__studio.demo("865.8").
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const w = window as unknown as { __studio?: unknown };
+    w.__studio = {
+      demo: (profile?: DemoProfile) => connect("demo", { profile }),
+      disconnect,
+    };
+    return () => {
+      delete w.__studio;
+    };
+  }, [connect, disconnect]);
+
+  // Closing or reloading mid-update leaves the buds in FOTA mode — ask first.
+  useEffect(() => {
+    if (!fotaLock) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [fotaLock]);
+
+  const value = useMemo<SessionContextValue>(
+    () => ({
+      support,
+      session,
+      connecting,
+      connectError,
+      connect,
+      disconnect,
+      setSettings,
+      patchHlSettings,
+      patchHrSettings,
+      patchInfo,
+      patchHlInfo,
+      patchHrInfo,
+      refreshBattery,
+      pending,
+      act,
+      logs,
+      clearLogs,
+      toasts,
+      toast,
+      dismissToast,
+      tab,
+      setTab,
+      modelsOpen,
+      setModelsOpen,
+      qcOpen,
+      setQcOpen,
+      lastChipset,
+      fotaLock,
+      setFotaLock,
+    }),
+    [
+      support,
+      session,
+      connecting,
+      connectError,
+      connect,
+      disconnect,
+      setSettings,
+      patchHlSettings,
+      patchHrSettings,
+      patchInfo,
+      patchHlInfo,
+      patchHrInfo,
+      refreshBattery,
+      pending,
+      act,
+      logs,
+      clearLogs,
+      toasts,
+      toast,
+      dismissToast,
+      tab,
+      setTab,
+      modelsOpen,
+      qcOpen,
+      lastChipset,
+      fotaLock,
+      setFotaLock,
+    ],
+  );
+
+  return (
+    <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+  );
+}
+
+export function useSession(): SessionContextValue {
+  const ctx = useContext(SessionContext);
+  if (!ctx) throw new Error("useSession must be used inside <SessionProvider>");
+  return ctx;
+}
+
+export { errorMessage };
