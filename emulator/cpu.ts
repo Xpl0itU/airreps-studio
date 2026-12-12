@@ -98,7 +98,7 @@ export class StubCm4Core implements CpuCore {
   }
   step(): never {
     throw new UnimplementedExecution(
-      "CPU execution not implemented: FOTA payloads are AES-CBC+LZMA protected and the key is not in this repo; no plaintext CM4 image is available to execute. See emulator/README.md roadmap.",
+      "CPU execution not implemented: no Thumb-2 core exists yet. Plaintext CM4 images ARE available locally (see ab157x.ts, which loads them for real); executing them is future work. See emulator/README.md roadmap.",
     );
   }
 }

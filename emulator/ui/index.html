@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TigerBuilder Emulator — Virtual TB Device UI</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1rem auto; max-width: 980px; padding: 0 1rem; color: #111; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin-top: 0; }
+  section { border: 1px solid #bbb; border-radius: 6px; padding: 0.8rem 1rem; margin: 0.9rem 0; }
+  .safety { border-color: #a33; background: #fdf3f3; }
+  .model-note { border-color: #a80; background: #fffaf0; }
+  button { margin: 0.15rem; padding: 0.35rem 0.7rem; cursor: pointer; }
+  button[disabled] { cursor: default; opacity: 0.5; }
+  button.active { outline: 2px solid #06c; font-weight: 600; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: 0.2rem 0.5rem; text-align: left; font-size: 0.9rem; }
+  pre, .mono { font-family: ui-monospace, monospace; font-size: 0.78rem; white-space: pre-wrap; word-break: break-all; }
+  #raceLog { height: 260px; overflow-y: auto; border: 1px solid #ccc; padding: 0.4rem; font-family: ui-monospace, monospace; font-size: 0.72rem; white-space: pre-wrap; word-break: break-all; }
+  .slider-row { display: flex; align-items: center; gap: 0.5rem; margin: 0.1rem 0; }
+  .slider-row label { width: 4.2rem; text-align: right; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+  .slider-row output { width: 4.5rem; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+  .slider-row input[type=range] { flex: 1; }
+  #statusLine { min-height: 1.2em; color: #a00; }
+  audio { display: block; margin: 0.3rem 0; width: 100%; }
+  input[type=number] { width: 5.5rem; }
+</style>
+</head>
+<body>
+<h1>TigerBuilder Emulator — Virtual Device UI</h1>
+<p id="statusLine"></p>
+
+<section class="safety">
+  <h2>Safety: virtual device only</h2>
+  <p>Everything on this page talks to the <strong>VirtualTbDevice emulator</strong> in your
+  browser. There is deliberately <strong>no path from this page to real hardware</strong>:
+  no Web Bluetooth / Web Serial device pickers, no real transports, and FOTA runs only
+  against the virtual device's simulated flash. The emulator is the safe test bench so
+  real buds are never at risk.</p>
+</section>
+
+<section>
+  <h2>Connection</h2>
+  <p>Status: <strong id="connStatus">disconnected</strong></p>
+  <button id="btnConnect">Connect virtual buds</button>
+  <button id="btnDisconnect" disabled>Disconnect</button>
+  <button id="btnReconnect" disabled>Reconnect (after FOTA reboot)</button>
+</section>
+
+<section>
+  <h2>Device info (as Studio queries it)</h2>
+  <table><tbody id="infoBody">
+    <tr><td colspan="2">Not connected.</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2>ANC mode</h2>
+  <p>
+    <button data-anc="off">Off</button>
+    <button data-anc="anc">ANC</button>
+    <button data-anc="transparency">Transparency</button>
+    <button data-anc="adaptive">Adaptive</button>
+  </p>
+  <p>Current mode: <strong id="ancCurrent">—</strong> ·
+     device settings[9] (ANC_MODE): <span class="mono" id="ancByte">—</span></p>
+  <p>Full device settings array (38 bytes):</p>
+  <pre id="settingsHex">—</pre>
+</section>
+
+<section>
+  <h2>10-band PEQ</h2>
+  <div id="peqSliders"></div>
+  <p>Packed Airoha coefficients (48 kHz, as Studio computes them):
+     <span class="mono" id="peqBytes">—</span></p>
+  <pre id="peqHex">—</pre>
+  <p>
+    <button id="btnPeqApply">Apply realtime (0x0E03)</button>
+    <label>Custom slot
+      <select id="peqSlot"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <button id="btnPeqSave">Save slot to NVKEY</button>
+  </p>
+  <p>NVKEY read-back:</p>
+  <pre id="peqReadback">—</pre>
+</section>
+
+<section>
+  <h2>Simulated FOTA (virtual device only)</h2>
+  <p>
+    <label> Bundled package
+      <select id="fotaSelect">
+        <option>V310.1.865.10_fota.bin</option>
+        <option>V310.1.865.10_ultra_fota.bin</option>
+        <option>V310.1.865.10_popup_patched_fota.bin</option>
+        <option>V310.1.865.10_arcade_fota.bin</option>
+        <option>V310.1.705.59_fota.bin</option>
+        <option>V310.1.705.59_ultra_fota.bin</option>
+      </select>
+    </label>
+    or <input type="file" id="fotaFile" accept=".bin" />
+  </p>
+  <p>
+    <button id="btnFotaFlash" disabled>Flash to virtual buds</button>
+    <button id="btnFotaCommit" disabled>Commit &amp; reboot</button>
+  </p>
+  <pre id="fotaLog"></pre>
+</section>
+
+<section class="model-note">
+  <h2>ANC audition — MODEL, not firmware DSP output</h2>
+  <p>Real ANC does not process the music stream: the buds' DSP generates anti-noise that
+  cancels ambient sound acoustically. This panel applies a <strong>configurable
+  frequency-dependent attenuation model</strong> (low-frequency plateau tapering to ~0 dB
+  by the cutoff) to your clip so you can audition the <em>shape</em> of the effect.
+  It is a listening sketch rendered locally with WebAudio — for measurement-grade ANC
+  work, use the dedicated ANC test lab.</p>
+  <p>One mixed clip (environment + music):
+     <input type="file" id="audMix" accept="audio/*" /></p>
+  <p>…or separate files — music: <input type="file" id="audMusic" accept="audio/*" />
+     noise: <input type="file" id="audNoise" accept="audio/*" /> (noise loops)</p>
+  <p>
+    <label>Max attenuation dB <input type="number" id="audMax" value="25" min="0" max="40" step="1" /></label>
+    <label>Cutoff Hz <input type="number" id="audCutoff" value="3000" min="500" max="8000" step="100" /></label>
+    <label>Bass shelf dB <input type="number" id="audShelf" value="1" min="-3" max="3" step="0.5" /></label>
+    <button id="btnAudRender">Render model</button>
+  </p>
+  <pre id="audBands"></pre>
+  <p>Before:</p><audio id="audBefore" controls></audio>
+  <p>After (model applied):</p><audio id="audAfter" controls></audio>
+  <p><a id="audDownload" href="#" download="anc-model-after.wav">Download processed WAV</a></p>
+</section>
+
+<section>
+  <h2>RACE frame log</h2>
+  <p><button id="btnLogClear">Clear log</button></p>
+  <div id="raceLog"></div>
+</section>
+
+<script src="./ui.bundle.js"></script>
+</body>
+</html>

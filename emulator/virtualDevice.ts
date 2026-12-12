@@ -193,10 +193,10 @@ export class VirtualTbDevice implements ByteTransport {
       if (inner.length < 6) { this.respond(cmd, new Uint8Array([1])); return; }
       const innerCmd = inner[4] | (inner[5] << 8);
       const innerPayload = inner.subarray(6);
-      let result = new Uint8Array([0]);
-      if (innerCmd === RACE_CMD.STORAGE_PAGE_PROGRAM) result = this.programPages(1, innerPayload);
+      let result: Uint8Array = new Uint8Array([0]);
+      if (innerCmd === RACE_CMD.STORAGE_PAGE_PROGRAM) result = this.programPages(1, new Uint8Array(innerPayload));
       else if (innerCmd === RACE_CMD.NVKEY_WRITE && innerPayload.length >= 2) {
-        this.peerNvkeys.set(innerPayload[0] | (innerPayload[1] << 8), innerPayload.slice(2));
+        this.peerNvkeys.set(innerPayload[0] | (innerPayload[1] << 8), new Uint8Array(innerPayload.subarray(2)));
       } else if (innerCmd === RACE_CMD.NVKEY_READ && innerPayload.length >= 2) {
         const v = this.peerNvkeys.get(innerPayload[0] | (innerPayload[1] << 8)) ?? new Uint8Array(0);
         result = new Uint8Array([v.length & 0xff, (v.length >> 8) & 0xff, ...v]);
