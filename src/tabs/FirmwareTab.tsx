@@ -302,7 +302,7 @@ export function FirmwareTab() {
       const bytes = await fetchWithProgress(entry.bundledUrl, (loaded, total) =>
         setFetching({ id: entry.id, loaded, total }),
       );
-      const name = entry.bundledUrl.split("/").pop() || `${entry.version}.bin`;
+      const name = entry.bundledUrl.split("?")[0].split("/").pop() || `${entry.version}.bin`;
       const parsed = await loadBytes(
         new File([bytes], name, { type: "application/octet-stream" }),
         bytes,

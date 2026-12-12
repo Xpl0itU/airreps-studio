@@ -646,7 +646,9 @@ export async function flashTwsFota(
   const storage = partResp.payload[2];
   const agentStart = pdv.getUint32(3, true);
   const agentLen = pdv.getUint32(7, true);
+  const partnerStart = pdv.getUint32(12, true) || agentStart;
   const partnerLen = pdv.getUint32(16, true);
+  const startFor = (role: 0 | 1) => (role === 0 ? agentStart : partnerStart);
   if (storage !== 1 && agentStart === 0) {
     throw new Error("Earbuds reported an empty FOTA partition.");
   }
@@ -711,7 +713,7 @@ export async function flashTwsFota(
     const qdv = new DataView(q.buffer);
     q[0] = storage;
     q[1] = role;
-    qdv.setUint32(2, agentStart, true);
+    qdv.setUint32(2, startFor(role), true);
     qdv.setUint32(6, eraseLen, true);
     try {
       const r = await race.request(
@@ -788,10 +790,14 @@ export async function flashTwsFota(
     return frameOf(RACE_CMD.STORAGE_DUAL_ERASE, erasePayload);
   };
   const pages: Array<{ addr: number; data: Uint8Array }> = [];
+  const partnerPages: Array<{ addr: number; data: Uint8Array }> = [];
   for (let off = 0; off < fotaData.length; off += 256) {
     const page = new Uint8Array(256).fill(0xff);
     page.set(fotaData.subarray(off, Math.min(off + 256, fotaData.length)));
-    if (!isAllFF(page)) pages.push({ addr: agentStart + off, data: page });
+    if (!isAllFF(page)) {
+      pages.push({ addr: agentStart + off, data: page });
+      partnerPages.push({ addr: partnerStart + off, data: page });
+    }
   }
   /** 0x0402 response: [status][storage][count][addr LE32]… */
   const programBatch = (
@@ -826,9 +832,10 @@ export async function flashTwsFota(
     if (!sha0431) return null;
     const q = new Uint8Array(10);
     const qdv = new DataView(q.buffer);
+    const base = startFor(role);
     q[0] = storage;
     q[1] = role;
-    qdv.setUint32(2, agentStart + off, true);
+    qdv.setUint32(2, base + off, true);
     qdv.setUint32(6, len, true);
     checkAbort();
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -840,7 +847,7 @@ export async function flashTwsFota(
             f.type === RACE_TYPE_INDICATION &&
             (f.payload.length < 7 ||
               (f.payload[2] === role &&
-                u32(f.payload, 3) === agentStart + off)),
+                u32(f.payload, 3) === base + off)),
           Math.max(5000, Math.ceil(len / 65536) * 1000),
         );
         if (r.payload[0] === 0 && r.payload.length >= 43) {
@@ -934,14 +941,15 @@ export async function flashTwsFota(
     // ── Erase: one 4 KB sector per side per 0x0432 (FotaStage_21) ────────
     // Each command pairs the next dirty agent sector with the next dirty partner sector;
     // a side with nothing left is sent with length 0.
-    const dirty = (st: SectorState[]) =>
-      st.flatMap((v, i) => (v === "dirty" ? [agentStart + i * SECTOR] : []));
-    const all = Array.from({ length: sectors }, (_, i) => agentStart + i * SECTOR);
+    const dirty = (st: SectorState[], base: number) =>
+      st.flatMap((v, i) => (v === "dirty" ? [base + i * SECTOR] : []));
+    const allAgent = Array.from({ length: sectors }, (_, i) => agentStart + i * SECTOR);
+    const allPartner = Array.from({ length: sectors }, (_, i) => partnerStart + i * SECTOR);
     // Pass 1 dual-erases EVERY sector on both buds, exactly like FlyCC. Page writes
     // (0x0402) only reach the agent; the partner is programmed afterwards through
     // 0x0D01 relay frames (FlyCC's doRelayFOTA). Later passes only redo bad sectors.
-    const agentTodo = pass === 1 ? all : dirty(agentState);
-    const partnerTodo = pass === 1 ? all : dirty(partnerState);
+    const agentTodo = pass === 1 ? allAgent : dirty(agentState, agentStart);
+    const partnerTodo = pass === 1 ? allPartner : dirty(partnerState, partnerStart);
     const eraseCmds = Math.max(agentTodo.length, partnerTodo.length);
     const skipped = sectors - eraseCmds;
     if (pass > 1) repairedSectors += agentTodo.length;
@@ -996,8 +1004,8 @@ export async function flashTwsFota(
     // ── Program the agent ───────────────────────────────────────────────────
     // Pass 1 writes everything; repair passes only the sectors they re-erased.
     const sectorOf = (addr: number) => Math.floor((addr - agentStart) / SECTOR);
-    const erasedNow = new Set([...agentTodo, ...partnerTodo].map(sectorOf));
-    const todo = pages.filter((p) => erasedNow.has(sectorOf(p.addr)));
+    const erasedAgent = new Set(agentTodo.map(sectorOf));
+    const todo = pages.filter((p) => erasedAgent.has(sectorOf(p.addr)));
     let written = 0;
     const progressFor = (w: number) =>
       15 + Math.round((w / Math.max(1, todo.length)) * 40);
@@ -1108,7 +1116,7 @@ export async function flashTwsFota(
         rpass === 1 ? "blank" : "dirty",
       );
     const dirtyP = st.flatMap((v, i) =>
-      v === "dirty" ? [agentStart + i * SECTOR] : [],
+      v === "dirty" ? [partnerStart + i * SECTOR] : [],
     );
     for (const pAddr of dirtyP) {
       await retrying(
@@ -1123,8 +1131,8 @@ export async function flashTwsFota(
       );
       if (ERASE_PACE_MS > 0) await new Promise((r) => setTimeout(r, ERASE_PACE_MS));
     }
-    const sectorOf = (addr: number) => Math.floor((addr - agentStart) / SECTOR);
-    const todo = pages.filter((p) => st[sectorOf(p.addr)] !== "file");
+    const partnerSectorOf = (addr: number) => Math.floor((addr - partnerStart) / SECTOR);
+    const todo = partnerPages.filter((p) => st[partnerSectorOf(p.addr)] !== "file");
     let written = 0;
     const pct = (w: number) => 56 + Math.round((w / Math.max(1, todo.length)) * 36);
     for (let i = 0; i < todo.length; i += PAGES_PER_WRITE) {
@@ -1177,8 +1185,9 @@ export async function flashTwsFota(
     percent: 94,
     message: "Verifying staged firmware SHA-256 on both buds…",
   });
-  // FlyCC: status 0 = OK; otherwise payload[2] == 1 also counts as success.
-  const integrityOk = (p: Uint8Array) => p[0] === 0 || p[2] === 1;
+  // FlyCC FotaStage_04_CheckIntegrityRelay: ONLY status 0x00 is valid (payload[2] is the
+  // recipient ID 0=agent / 1=partner, so checking payload[2] === 1 accepted failed partners!).
+  const integrityOk = (p: Uint8Array) => p.length > 0 && p[0] === 0;
   const partnerCheck = await step(
     "Second bud integrity check",
     RACE_CMD.FOTA_INTEGRITY_CHECK,

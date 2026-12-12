@@ -274,7 +274,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     notes:
       "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers untouched while upgrading 14 chimes to 48 kHz AirPods Pro tones, adding directional up/down volume clicks, enabling Apple's AACP 0x36 Live Translation HQ transport capability, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
     sha256: "dd001233f3a3521588d98e9d272d826f9f6c11e135f4afd80eb58eb7bf5b3deb",
-    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin",
+    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=dd001233",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },
@@ -350,7 +350,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     notes:
       "The firmware these buds deserve: official 865.10 with popup restored (default ON), 48 kHz AirPods Pro chimes, directional up/down volume clicks, Apple's AACP 0x36 Live Translation HQ transport capability enabled, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
     sha256: "205e0e995a81cf289556539abdb7f9e05fb1394a8c1bf5fd997a12c6249ad7ec",
-    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin",
+    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=205e0e99",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },

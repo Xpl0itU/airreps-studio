@@ -525,6 +525,64 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     ).rejects.toThrow(/Battery too low/i);
     await race.close();
   });
+
+  it("rejects partner integrity check when status is non-zero even though payload[2] (recipient) is 1", async () => {
+    const pkg = new Uint8Array(0x1200).fill(0xff);
+    const dv = new DataView(pkg.buffer);
+    const chip = new TextEncoder().encode("AB1571AM_Earbuds");
+    const ver = new TextEncoder().encode("V310.1.865.10.ULTRA");
+    dv.setUint16(0x100, 0x0020, true);
+    dv.setUint16(0x102, chip.length, true);
+    pkg.set(chip, 0x104);
+    const vOff = 0x104 + chip.length;
+    dv.setUint16(vOff, 0x0013, true);
+    dv.setUint16(vOff + 2, ver.length, true);
+    pkg.set(ver, vOff + 4);
+    const hash = new Uint8Array(
+      await crypto.subtle.digest("SHA-256", pkg.slice(0x100)),
+    );
+    pkg.set(hash, 0);
+
+    // Subclass DemoTransport to fail 0x1C01 integrity check for partner (recipient = 1)
+    class FailingPartnerIntegrityTransport extends DemoTransport {
+      override async write(data: Uint8Array): Promise<void> {
+        // Intercept FOTA_INTEGRITY_CHECK (0x1C01) for partner (payload[1] === 1)
+        if (
+          data.length >= 9 &&
+          data[4] === 0x01 &&
+          data[5] === 0x1c &&
+          data[7] === 0x01
+        ) {
+          // Reply with status = 0x01 (fail), recipientCount = 1, recipient = 1, storage = 0
+          const resp = new Uint8Array([
+            0x15, 0x5d, 0x06, 0x00, 0x01, 0x1c, 0x01, 0x01, 0x01, 0x00,
+          ]);
+          for (const fn of this.extraListeners) queueMicrotask(() => fn(resp));
+          return;
+        }
+        return super.write(data);
+      }
+      extraListeners: Array<(b: Uint8Array) => void> = [];
+      override onData(cb: (data: Uint8Array) => void): () => void {
+        this.extraListeners.push(cb);
+        const unsub = super.onData(cb);
+        return () => {
+          this.extraListeners = this.extraListeners.filter((f) => f !== cb);
+          unsub();
+        };
+      }
+    }
+
+    const transport = new FailingPartnerIntegrityTransport("865.10");
+    const race = new RaceClient(transport);
+    await expect(
+      flashTwsFota(race, pkg, 90, 90, {
+        expectedDeviceVersion: "V310.1.865.10",
+        onProgress: () => {},
+      }),
+    ).rejects.toThrow(/second bud rejected its staged firmware \(status 0x1\)/i);
+    await race.close();
+  });
 });
 
 describe("Huilian (StarFun) protocol & LFSR crypto", () => {
