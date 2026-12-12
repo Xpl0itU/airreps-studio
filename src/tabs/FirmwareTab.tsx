@@ -36,6 +36,7 @@ import {
   checkFotaProjectMatch,
   flashTwsFota,
   getFlyccFotaUrls,
+  isCatalogEntryCompatible,
   parseFotaPackage,
   type FotaPackageInfo,
   type FotaProgress,
@@ -236,21 +237,27 @@ export function FirmwareTab() {
     ? getFlyccFotaUrls(info.firmwareVersion)
     : null;
   const connectedProject = urls?.project ?? null;
+  const connectedFilterLabel =
+    connectedProject ?? (hr ? "HR (BullSuper)" : huilian ? "Huilian" : null);
   const catalogModels = Array.from(
     new Set(COMMUNITY_FIRMWARES.map((f) => f.modelId)),
   );
   const isEntryCompatible = (entry: CommunityFirmwareEntry): boolean => {
-    if (!connectedProject) return true;
-    const targetProj = modelOf(entry.modelId)?.yfyProject;
-    if (!targetProj) return true;
-    return targetProj === connectedProject;
+    const model = modelOf(entry.modelId);
+    return isCatalogEntryCompatible({
+      sessionChipset: session?.chipset ?? null,
+      connectedProject,
+      entryChipset: model?.chipset,
+      entryProject: model?.yfyProject,
+    });
   };
   const visibleCatalog = COMMUNITY_FIRMWARES.filter((fw) => {
-    if (connectedProject && modelFilter === "all") return isEntryCompatible(fw);
+    if (connectedFilterLabel && modelFilter === "all")
+      return isEntryCompatible(fw);
     if (modelFilter !== "all") return fw.modelId === modelFilter;
     return true;
   });
-  const otherModelCount = connectedProject
+  const otherModelCount = connectedFilterLabel
     ? COMMUNITY_FIRMWARES.filter((fw) => !isEntryCompatible(fw)).length
     : 0;
   const visibleBundled = BUNDLED.filter((fw) => isEntryCompatible(fw));
@@ -452,7 +459,7 @@ export function FirmwareTab() {
   const batteryDetail: ReactNode = !session ? (
     "Connect first."
   ) : !info ? (
-    "Needs a TigerBuilder / Airoha connection."
+    "Needs a TigerBuilder (FlyCC) connection."
   ) : batteryOk ? (
     `${batteryLevels}${batteryReadAt ? ` · read ${batteryReadAt}` : ""}`
   ) : (
@@ -647,9 +654,9 @@ export function FirmwareTab() {
       return (
         <span
           className={cx("badge badge-warn", className)}
-          title={`This build targets ${entryProj ?? entry.modelId}, while your earbuds are ${connectedProject}. Cross-model flashing is blocked for safety.`}
+          title={`This build targets ${entryProj ?? entry.modelId}, while your earbuds are ${connectedFilterLabel ?? "another chipset"}. Cross-model flashing is blocked for safety.`}
         >
-          <ShieldAlert size={12} /> For {modelName(entry.modelId).replace(/^AirPods /, "")} ({entryProj})
+          <ShieldAlert size={12} /> For {modelName(entry.modelId).replace(/^AirPods /, "")}{entryProj ? ` (${entryProj})` : ""}
         </span>
       );
     }
@@ -1004,8 +1011,8 @@ export function FirmwareTab() {
         <Card
           icon={Layers}
           eyebrow={
-            connectedProject
-              ? `Catalog · matched to ${connectedProject}`
+            connectedFilterLabel
+              ? `Catalog · matched to ${connectedFilterLabel}`
               : "Catalog"
           }
           title="Official & community builds"
@@ -1022,7 +1029,7 @@ export function FirmwareTab() {
                       : "border-line bg-well text-ink-3 hover:text-ink-2",
                   )}
                 >
-                  {connectedProject ? `For my buds (${connectedProject})` : "All models"}
+                  {connectedFilterLabel ? `For my buds (${connectedFilterLabel})` : "All models"}
                 </button>
                 {catalogModels.map((mid) => {
                   const m = modelOf(mid);
@@ -1051,10 +1058,12 @@ export function FirmwareTab() {
             <div className="notice notice-info">
               <ShieldAlert size={16} className="mt-0.5 flex-none" />
               <span>
-                No catalog builds match project{" "}
-                <strong className="font-mono text-ink">{connectedProject}</strong>{" "}
-                yet. Builds for other models are hidden to prevent accidental
-                cross-model flashing.
+                No catalog builds match{" "}
+                <strong className="font-mono text-ink">
+                  {connectedFilterLabel}
+                </strong>{" "}
+                yet. Builds for other chipsets or models are hidden to prevent
+                accidental cross-model flashing.
               </span>
             </div>
           ) : (

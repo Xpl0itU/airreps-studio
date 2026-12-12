@@ -100,6 +100,43 @@ export function checkFotaProjectMatch(
   return { ok: true, deviceProject, pkgProject };
 }
 
+export interface CatalogCompatibilityInput {
+  sessionChipset: "yfy" | "huilian" | "hr" | null;
+  connectedProject: string | null;
+  entryChipset:
+    | "airoha-yfy"
+    | "airoha-hr"
+    | "huilian"
+    | "unknown"
+    | null
+    | undefined;
+  entryProject: string | null | undefined;
+}
+
+/**
+ * Determine whether a firmware catalog entry is compatible with the currently connected
+ * earbuds. Prevents loading TigerBuilder (`airoha-yfy`) FOTA binaries onto HR (BullSuper)
+ * or Huilian sessions, and blocks cross-project TigerBuilder flashing (e.g. S865 vs S705).
+ */
+export function isCatalogEntryCompatible(
+  input: CatalogCompatibilityInput,
+): boolean {
+  const { sessionChipset, connectedProject, entryChipset, entryProject } =
+    input;
+  if (!sessionChipset) return true;
+  if (sessionChipset === "hr") {
+    return entryChipset === "airoha-hr";
+  }
+  if (sessionChipset === "huilian") {
+    return entryChipset === "huilian";
+  }
+  if (entryChipset && entryChipset !== "airoha-yfy") {
+    return false;
+  }
+  if (!connectedProject || !entryProject) return true;
+  return entryProject === connectedProject;
+}
+
 export interface FotaProgress {
   stage:
     | "preflight"

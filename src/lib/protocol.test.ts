@@ -43,6 +43,7 @@ import {
   extractProjectCode,
   flashTwsFota,
   getFlyccFotaUrls,
+  isCatalogEntryCompatible,
   parseFlyccFotaManifest,
   parseFotaPackage,
 } from "./fota";
@@ -479,6 +480,48 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     expect(checkFotaProjectMatch("V310.1.705.59", "V310.1.865.10.ULTRA.v1.4.1").ok).toBe(false);
     expect(checkFotaProjectMatch("V310.1.865.8", "V310.1.705.59.ULTRA").ok).toBe(false);
     expect(checkFotaProjectMatch("V310.1.865.8", "V310.1.705.59.ULTRA.v1.4.1").ok).toBe(false);
+
+    // Chipset-level catalog gating: never offer TigerBuilder builds for HR (BullSuper) or Huilian
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "hr",
+        connectedProject: null,
+        entryChipset: "airoha-yfy",
+        entryProject: "S865",
+      }),
+    ).toBe(false);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "huilian",
+        connectedProject: null,
+        entryChipset: "airoha-yfy",
+        entryProject: "S865",
+      }),
+    ).toBe(false);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "yfy",
+        connectedProject: "S865",
+        entryChipset: "airoha-yfy",
+        entryProject: "S865",
+      }),
+    ).toBe(true);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "yfy",
+        connectedProject: "S865",
+        entryChipset: "airoha-yfy",
+        entryProject: "S705",
+      }),
+    ).toBe(false);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: null,
+        connectedProject: null,
+        entryChipset: "airoha-yfy",
+        entryProject: "S865",
+      }),
+    ).toBe(true);
 
     const pkg = new Uint8Array(0x1200).fill(0xff);
     const dv = new DataView(pkg.buffer);
