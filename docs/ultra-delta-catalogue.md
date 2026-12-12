@@ -1,0 +1,337 @@
+# ULTRA delta catalogue — every ULTRA change vs stock CC, evidence-based
+
+Status: **complete for the packages in hand** (2026-12-13). The
+maintainer's baseline is the ULTRA builds, not stock CC — this
+catalogue is the evidence base for that baseline: every byte that
+differs between the provenance-verified stock CC packages and the
+shipped ULTRA packages, for both AB1571AM models (S865 = Pro 3 V7 TB,
+S705 = Pro 2 V5.3 TB), classified by cause. **Result: zero unexplained
+ranges in the ULTRA lineage, on either model.** The port layer that
+reproduces this delta from source is `scripts/ultra/build_ultra.py`
+(§9); its verification results are in §10.
+
+Method: each package was decrypted and unpacked with the project's
+proven tooling (`scripts/unpack_tb.py`; header SHA-256 and every
+per-segment SHA-256 verified for every package), the unpacked images
+split by the mover table into DSP0 / CM4 / NVDM / ROFS, and diffed
+segment by segment. CM4 diff ranges were classified against the known
+site tables (the upstream ULTRA builders' patch sites, the
+MagicPairing module/hook tables from `scripts/magicpairing/`); NVDM
+was compared at record level (320 records per image, checksums
+verified); ROFS was compared at file-content level (entry records and
+layout compared separately). Addresses below are flash addresses
+(CM4 segment base `0x081CA000`) unless stated otherwise.
+
+## 1. Packages in scope
+
+| Package | Tag (TLV 0x0013) | Size | SHA-256 |
+|---|---|---|---|
+| S865 stock CC (repo `public/firmware/`, == FOTA-host stock) | `V310.1.865.10.CC` | 1,624,576 | `47e72be0…d44615` |
+| S865 ULTRA, v1.4.x era (corpus) | `V310.1.865.10.ULTRA` | 1,615,616 | `46beacca…b9bfb0d66`¹ |
+| S865 ULTRA v1.5.0 (repo `public/firmware/`) | `V310.1.865.10.ULTRA.v1.5.0` | 1,612,544 | `917cc531…24627e0` |
+| S705 stock CC (repo `public/firmware/`, == FOTA-host stock) | `V310.1.705.59.CC` | 1,601,920 | `0fcdac7d…61d30d9` |
+| S705 ULTRA, v1.4.x era (corpus) | `V310.1.705.59.ULTRA` | 1,593,600 | `a43d0cd0…837c2`¹ |
+| S705 ULTRA v1.5.0 (repo `public/firmware/`) | `V310.1.705.59.ULTRA.v1.5.0` | 1,590,528 | `feea187a…9c84a4` |
+
+¹ Full hashes: S865 v1.4.x ULTRA
+`46beacca3cd23c6b1ad323ac5b915b372e1fcb8141e2efe40c3feb8b9bfb0d66`;
+S705 v1.4.x ULTRA
+`a43d0cd07319f135ac0eb8e1e49d7756487e684ef1abc587f383cced676837c2`.
+
+Two sibling one-off builds ship in the repo for S865 only — `PATCH`
+(`V310.1.865.10.PATCH`) and `ARCADE` (`V310.1.865.10.ARCADE`). They are
+**not** part of the ULTRA lineage; §8 catalogues them for completeness
+because they share most of the patch layer.
+
+## 2. Headline numbers (stock CC → ULTRA v1.5.0)
+
+| Segment | S865 | S705 | Verdict |
+|---|---|---|---|
+| Header (outside payload descriptor, version TLV, region hashes) | identical | identical | no other header change exists |
+| DSP0 (688,128 B) | **byte-identical** | **byte-identical** | ULTRA never touches DSP0 |
+| CM4 (1,691,648 / 1,658,880 B) | 143 ranges, 8,010 B | 136 ranges, 8,018 B | 100% classified (§3–§4) |
+| NVDM (131,072 B) | 113 ranges, 1,290 B raw | 114 ranges, 1,316 B raw | exactly 4 records change (§5) |
+| ROFS (204,800 B) | 1,928 ranges, 192,708 B raw | 1,928 ranges, 192,708 B raw | exactly 16 file-content changes (§6) |
+
+The v1.4.x-era ULTRA is the same delta minus MagicPairing: CM4
+10 ranges / 43 diff bytes on both models, NVDM 4 records, ROFS the
+same 16 content changes with the v1.4.x chime encodes (§7).
+
+## 3. CM4 code patches (the "builder" patches, both ULTRA generations)
+
+Ported verbatim from the upstream builders
+(`scripts/build_ultra_launch.py`, `scripts/build_pro2_705_ultra.py`),
+which verified the stock bytes against the disassembly; this catalogue
+re-verified every site against the shipped packages. All sites are
+inside one function each; replacements are the same length as the
+stock bytes.
+
+### 3.1 Apple-mode gate unlock (NVKEY 0xFC04)
+
+| Model | Site | Stock | ULTRA |
+|---|---|---|---|
+| S865 | `0x08263B0C` (function entry) | `73 b5 11 4c` (push {r0,r1,r4,r5,r6,lr}; …) | `01 20 70 47` (`movs r0,#1; bx lr`) |
+| S705 | `0x0825FD84` (function entry) | `37 b5 11 4d` | `01 20 70 47` |
+
+The gate getter is replaced by a constant-true stub: the Apple-mode
+check (NVKEY 0xFC04, expected value 0x7A, read via the NVKEY reader
+at `0x081E63E0` on S865) can never lock the popup off — in particular
+after a Mover-2 NVDM wipe, which omits 0xFC04. The rest of the stock
+function body remains in place, unreachable. The RAM cache byte
+(S865 `0x142082F0`, S705 `0x14208680`) is referenced only inside this
+function (upstream-verified).
+
+### 3.2 Popup default-ON fallbacks (NVKEY 0xFB03 absent)
+
+When 0xFB03 is absent, stock caches "popup off" and returns 0. ULTRA
+flips both fallback sites (they share one RAM cache byte) to cache 0
+(ON) and return 1 from the first. Explicit 0xFB03 values are
+unaffected (0 = ON, 1 = OFF, 2 = conditional).
+
+| Model | Site | Stock → ULTRA |
+|---|---|---|
+| S865 | `0x0825CE06` (10 B) | `2e 70 00 22 ac f0 29 fa 00 20` → `00 22 2a 70 ac f0 29 fa 01 20` |
+| S865 | `0x0825CE62` (5 B) | `25 70 00 22` → `00 22 22 70` (4 diff bytes) |
+| S705 | `0x08259822` (10 B) | `35 70 00 22 a8 f0 8f fd 00 20` → `00 22 32 70 a8 f0 8f fd 01 20` |
+| S705 | `0x0825987E` (5 B) | `25 70 00 22` → `00 22 22 70` (4 diff bytes) |
+
+
+### 3.3 Directional volume-swipe clicks
+
+The volume-swipe handler (S865 `0x0824FE24`, S705 `0x0824C944`) is
+re-routed so a non-limit swipe **up** plays the new prompt 0x2E
+(ROFS `YFY_NT_Slide_Up.mp3`, rid 0x010E — the file §6 adds), swipe
+**down** keeps prompt 0x32, and the min/max prompts 0x33/0x34 are
+preserved, their branches re-aimed at the shared request path.
+
+| Model | Site | Size | Notes |
+|---|---|---|---|
+| S865 | `0x0824FE40` | 21 B patch, 17 diff bytes in 3 ranges (`FE40–FE41`, `FE45–FE4E`, `FE4F–FE56`) | main re-route |
+| S865 | `0x0824FE62` | 2 B, 1 diff byte | min branch → shared request |
+| S865 | `0x0824FE7E` | 2 B, 1 diff byte | down branch → shared request |
+| S705 | `0x0824C960` | 21 B patch, 17 diff bytes in 3 ranges | main re-route |
+| S705 | `0x0824C982` | 2 B, 1 diff byte | min branch |
+| S705 | `0x0824C99E` | 2 B, 1 diff byte | down branch |
+
+### 3.4 Bluetooth default name (rodata)
+
+One CM4 rodata occurrence of the stock default name is overwritten
+in place (11 bytes; the trailing NUL is kept):
+
+| Model | Address | Stock | ULTRA |
+|---|---|---|---|
+| S865 | `0x0831788C` | `cc ultimate` | `AirPods Pro` |
+| S705 | `0x0830F7A0` | `cc ultimate` | `AirPods Pro` |
+
+The other three occurrences of the stock name live in NVDM records
+(§5) — four occurrences total, all accounted for.
+
+## 4. CM4 MagicPairing (v1.5.0 only)
+
+The iCloud Connect patch, analysed in full in
+`docs/icloud-connect-analysis.md` and reconstructed in source in
+`scripts/magicpairing/`. Its complete byte footprint vs stock:
+
+| Item | S865 | S705 |
+|---|---|---|
+| Module region (0x1F80 B slot carved from stubbed stock AT-handler space) | `0x0822F300–0x08231280`; 123 diff ranges, 7,937 diff bytes | `0x0822F2E0–0x08231260`; 116 diff ranges, 7,945 diff bytes |
+| Branch hooks (B.W) | `0x0825AA72`, `0x0825BAE0`, `0x0825F67C` | `0x08257526`, `0x0825851C`, `0x0825BD64` |
+| Branch hooks (BL) | `0x0825AE30` (2 ranges — one encoding byte coincides with stock), `0x0825AFC8`, `0x0827B5F0` | `0x082578DC` (2 ranges), `0x08257A06`, `0x08277868` |
+| Pointer patch — `bt_gap_get_link_key` literal pool | `0x0821E724` (3 diff bytes) | `0x0821E704` (3 diff bytes) |
+| Pointer patches — ATCI table redirects to `mp_atci_stub` (finding F8) | `0x083118D0`, `0x08311950` (2 diff bytes each) | `0x08309A54`, `0x08309AD4` (2 diff bytes each) |
+
+Nothing else in CM4 differs. The stock AACP 0x0002 capabilities
+packet (S865 `0x0830AE32`, S705 `0x0830310B`) is **byte-identical**
+in ULTRA — an upstream invariant this catalogue confirms, and the
+port layer asserts (§9).
+
+## 5. NVDM defaults — exactly 4 of 320 records
+
+Record-level diff (both models, both ULTRA generations; all other
+316 records byte-identical, all checksums valid):
+
+| Record (group `AB15`) | Stock payload | ULTRA payload |
+|---|---|---|
+| `3901` | `cc ultimate` (11 B) | `AirPods Pro` (11 B) |
+| `F202` | `cc ultimate` | `AirPods Pro` |
+| `F203` | `cc ultimate` | `AirPods Pro` |
+| `FC06` (firmware version) | `V310.1.865.10` / `V310.1.705.59` (13 B) | the build's version tag: `…ULTRA` (19 B, v1.4.x) or `…ULTRA.v1.5.0` (26 B, v1.5.0) |
+
+The ~100 raw diff ranges in the segment are layout fallout, not
+content: the builders rebuild every NVDM sector (records are
+re-serialised in order with recomputed offsets and checksums), so a
+longer FC06 payload shifts every subsequent record in its sector.
+The record-level statement above is the complete semantic delta.
+
+## 6. ROFS — exactly 16 file-content changes
+
+Stock ROFS holds 34 entries (33 distinct names — `ui.lz4` appears
+twice, rids `0x00FE` and `0xFFFF`); ULTRA holds 35. Entry records are
+byte-identical to stock except their offset/size fields; contents not
+listed here are byte-identical to stock (they move only because the
+segment is repacked). The complete content delta, identical for both
+models:
+
+| File | Stock size | ULTRA v1.5.0 size | What |
+|---|---|---|---|
+| `YFY_NT_Connect_or_InEar.mp3` | 4,825 | 9,360 | replaced chime (48 kHz mono transcode) |
+| `YFY_NT_Disconnected.mp3` | 5,017 | 9,120 | replaced chime |
+| `Doorbell.mp3` | 4,557 | 11,328 | replaced chime (Find My) |
+| `Failed.mp3` | 2,256 | 4,992 | replaced chime |
+| `YFY_NT_Low_Bat.mp3` | 7,417 | 9,216 | replaced chime |
+| `YFY_NT_Noise_Adaptive.mp3` | 4,825 | 10,752 | replaced chime |
+| `YFY_NT_Noise_Anc_Off.mp3` | 5,689 | 8,256 | replaced chime |
+| `YFY_NT_Noise_Anc_On.mp3` | 4,153 | 8,448 | replaced chime |
+| `YFY_NT_Noise_Trans.mp3` | 4,249 | 7,872 | replaced chime |
+| `mic-close-16kHz-16bit.mp3` | 3,264 | 3,648 | replaced chime (mic mute) |
+| `YFY_NT_Slide_Max.mp3` | 1,152 | 2,400 | replaced click |
+| `YFY_NT_Slide_Min.mp3` | 1,056 | 2,400 | replaced click |
+| `YFY_NT_Slide_Normal.mp3` | 768 | 2,400 | replaced click (−1 st down-click) |
+| `YFY_NT_Slide_Up.mp3` | — | 2,160 | **added** (rid `0x010E`, +1 st up-click for §3.3) |
+| `en-US.bin` | 155 | 159 | prompt table: count 56→57, prompt 0x2E entry (`2e 01 0e 01`) inserted after prompt 0x29 |
+| `zh-TW.bin` | 113 | 115 | prompt table: count 56→57, prompt 0x2E entry (`2e 00`) inserted after prompt 0x29 |
+
+Structural facts, all verified byte-level: the Slide_Up entry record
+is the stock Slide_Normal record with rid and name replaced (exactly
+the upstream builders' construction), inserted immediately before
+`vpConfig.bin` so resource IDs stay sorted; `vpConfig.bin` content
+is unchanged; the repack layout (16-byte header, 72-byte entries,
+4-byte-aligned contents, 0xFF fill, header used-fields =
+round-up-to-4K of the content end) is the builders' algorithm and
+reproduces the shipped segment exactly (§10).
+
+**Chime provenance.** The shipped encodes are the upstream builders'
+level-matched 48 kHz transcodes of AirPods Pro chime sources (the
+`CHIME_MAP` parameters in `build_pro2_705_ultra.py`). The MP3 files
+under `public/chimes/ultra/` are Studio **web assets**, not the
+shipped encodes: same durations/sizes for most files but different
+bytes (a different encode of the same audio) — only the three Slide
+files byte-match the shipped ROFS contents. The port layer therefore
+takes ROFS contents from the shipped packages themselves (§9), which
+are the authoritative build inputs.
+
+## 7. What v1.5.0 added over the v1.4.x-era ULTRA
+
+Diffing the two ULTRA generations against each other separates the
+functional patch from packaging churn:
+
+- **CM4:** the complete MagicPairing footprint of §4 (module, 6
+  branch hooks, 3 pointer patches) — and nothing else. The builder
+  patches of §3 and the name rodata are byte-identical across
+  generations.
+- **NVDM:** only the FC06 payload grows (`…ULTRA` → `…ULTRA.v1.5.0`)
+  plus sector-layout fallout.
+- **ROFS:** the same 34→35 file set, but 14 files were re-encoded
+  between generations (the v1.4.2 chime-tail revision: fade/tail
+  changes — Doorbell, Failed, Low_Bat, the three Slide clicks and
+  Slide_Up change bytes at identical sizes; Connect, Disconnected,
+  the four Noise chimes and mic-close grow slightly). Everything else
+  is content-identical.
+- **Header:** version TLV follows the tag; nothing else.
+
+One inconsistency worth recording: the in-repo upstream builders as
+committed carry `VERSION_TAG = …ULTRA.v1.4.2`, which matches
+**neither** shipped generation (v1.4.x-era packages carry the plain
+`…ULTRA` tag). The committed builder scripts are a later revision
+than the shipped v1.4.x packages. In the port layer the tag is a
+build parameter, never a constant (§9).
+
+## 8. Sibling variants (S865 only): PATCH and ARCADE
+
+Both share: the §3.1 gate site, §3.2 popup sites, §3.4 name rodata,
+and the §5 NVDM records (with their own FC06 tags). Neither has the
+§3.3 swipe patch or MagicPairing. PATCH keeps the stock ROFS;
+ARCADE replaces 8 chime contents with the arcade set (the assets in
+`public/chimes/arcade/` byte-match its ROFS exactly).
+
+Both also carry one delta ULTRA does **not** have — three extra
+ranges inside the orphaned stock gate-function body, all
+**unreachable** because the §3.1 stub returns at the function entry:
+
+| Address | Stock | PATCH/ARCADE | Reading |
+|---|---|---|---|
+| `0x08263B16–0x08263B1B` | `00 23 23 70 00 20` (movs/strb/movs — the "cached ≠ 0xFF" path) | `7a 3b 58 42 58 41` | dead-code overwrite; first byte is 0x7A, the expected 0xFC04 value — consistent with a patch-tool marker/filler, not code |
+| `0x08263B40–0x08263B42` | `25 70 ea e7` (`strb r5,[r4]`; `b 0x8263B1A`) | `bf 00 e5 e7` (`nop`; `b 0x8263B10`) | cache-store neutralised and branch re-aimed — inert in dead code |
+| `0x08263B50` | `e3` | `de` | one byte of a further branch in the dead body, re-aimed |
+
+Classification: an earlier patch tool's belt-and-braces neutralisation
+of the gate body. It has no behavioural effect (the stub precedes
+it), and the ULTRA baseline deliberately keeps the stock body bytes —
+**not ported**, recorded here so the ranges are never mistaken for an
+ULTRA change or an unexplained diff.
+
+## 9. The port layer — `scripts/ultra/build_ultra.py`
+
+The complete delta above is implemented as one generalised build over
+the stock CC package, generalising the two upstream per-model
+builders and the MagicPairing reconstruction. Every port is
+individually toggleable; profiles set the defaults and flags
+override them:
+
+| Toggle | Default (ultra150) | Implements |
+|---|---|---|
+| `--gate` / `--no-gate` | on | §3.1 |
+| `--popup` / `--no-popup` | on | §3.2 |
+| `--swipe` / `--no-swipe` | on | §3.3 |
+| `--bt-name-port` / `--no-bt-name-port` | on | §3.4 (name string via `--bt-name`) |
+| `--magicpairing` / `--no-magicpairing` | on (ultra150), off (ultra14) | §4, compiled from `scripts/magicpairing/` source (F3/F5 fixes included) |
+| `--nvdm-name` / `--no-nvdm-name` | on | §5 name records |
+| `--nvdm-version` / `--no-nvdm-version` | on | §5 FC06 (tag via `--version-tag`) |
+| `--rofs` / `--no-rofs` | on | §6; contents extracted from a shipped ULTRA package (`--rofs-assets-from`; for ultra150 the default is the committed `public/firmware/` ULTRA package of the same model) |
+
+Profiles: `ultra150` (all on, tag `…ULTRA.v1.5.0`), `ultra14` (no
+MagicPairing, tag `…ULTRA`), `stock` (all off — the no-op
+round-trip). Every patch site asserts its stock bytes before writing;
+the NVDM port asserts the 320-record set and the exact changed-record
+set; the build asserts the AACP caps invariant implicitly (it never
+writes outside its sites) and the pack step round-trips through the
+verifier. Keys come from the environment only, as everywhere in this
+project. The script needs no third-party Python packages (AES via
+`scripts/unpack_tb.py`); the MagicPairing module build needs Arm GCC
+15.2.x (`MP_GCC`) for the characterised near-match.
+
+## 10. Verification of the port (2026-12-13)
+
+Built from stock CC with `scripts/ultra/build_ultra.py` (packages are
+local-only, in the firmware corpus, never in git):
+
+| Build | Result vs shipped |
+|---|---|
+| S865 `ultra14` profile | **whole package byte-identical** to the shipped v1.4.x ULTRA (SHA-256 `46beacca…`, §1) |
+| S705 `ultra14` profile | **whole package byte-identical** to the shipped v1.4.x ULTRA (SHA-256 `a43d0cd0…`) |
+| S865 `ultra150` profile | DSP0 / NVDM / ROFS byte-identical to shipped v1.5.0; CM4 differs in 97 ranges / 3,413 B, **all inside the MagicPairing envelope** (module region + hook sites — the known near-match + F3/F5 source fixes); the whole package is byte-identical to the project's established F3/F5-fixed rebuild (`12e316ee…`) |
+| S705 `ultra150` profile | same shape: non-CM4 segments byte-identical; CM4 95 ranges / 3,412 B, all inside the envelope; package byte-identical to the F3/F5-fixed rebuild (`376fbbd3…`) |
+| S865 `stock` profile (no-op) | all four segments byte-identical to stock CC (package bytes differ only in the LZMA stream — Airoha's packer is not the builders' packer; the unpacked image is the identity that matters) |
+
+Further checks on the from-source v1.5.0 builds:
+
+- **Unicorn harness** (`scripts/magicpairing/unicorn_harness.py`,
+  modules taken from the built packages, `--expect-deletekeys fixed
+  --expect-f5 fixed`): **all checks passed, both models**.
+- **Integrated emulator boot** (S865 build): the boot trace is
+  indistinguishable from stock CC — identical instruction count
+  (26,233,745), identical cycle count (60,524,623), identical MMIO
+  first-touch sequence, and the same known peripheral wall (unmapped
+  read at `0x00800000` from `0x081CB186`, fault escalation to lockup
+  reproduced). The boot path reaches `main` and never executes a
+  patched region before the wall, so identity is the expected — and
+  strongest available — result.
+- **Repo test suite:** 229/230 (the one failure is the known
+  load-flaky fake-timer test in `src/lib/protocol.test.ts`; it passes
+  35/35 standalone. This task changed no TypeScript.)
+
+## 11. What is not ported, and why
+
+- **PATCH/ARCADE gate-body edits (§8):** behaviourally inert dead
+  code; the ULTRA baseline does not contain them. Recorded, not
+  ported.
+- **A native-source form of the §3 patches:** the ports above are the
+  patch/port layer (site tables + the MagicPairing C). Their
+  native form — ordinary source edits inside the recompiled CM4
+  segment — still waits on the whole-segment source build
+  (`docs/firmware-dev-loop.md` §4, M3), whose no-op target is now
+  defined against this catalogue: stock segments with this port
+  layer applied must equal the shipped ULTRA segments.
+- **DSP0:** nothing to port — ULTRA never modifies it (verified
+  byte-identical in every pair diffed, including across ULTRA
+  generations).

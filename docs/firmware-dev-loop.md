@@ -30,6 +30,21 @@ match, dual-bud integrity, verified stock rollback package in hand).
 DSP/ANC gains stay within the documented safe caps at every stage —
 the emulator's numbers never override the caps.
 
+**Amendment (2026-12-13, maintainer directive): the baseline is
+ULTRA, not stock.** All changes are made on top of the ULTRA builds.
+The complete ULTRA-vs-stock delta is catalogued in
+`docs/ultra-delta-catalogue.md` (zero unexplained ranges, both
+models) and is implemented as a toggleable port layer in
+`scripts/ultra/build_ultra.py`, verified to reproduce the shipped
+v1.4.x ULTRA packages **byte-for-byte** and the v1.5.0 packages with
+all differences confined to the MagicPairing envelope. Consequences
+for this plan: the M3 no-op round-trip target (§1.2 Gate B, §4) is
+now *ULTRA-equivalence* — stock-equivalence remains the intermediate
+check underneath it (port layer off ⇒ stock segments; port layer on
+⇒ shipped ULTRA segments) — and §2.5's ports are **done at the
+patch/port layer**; what remains of them is only their native-source
+form inside the M3 whole-segment build.
+
 ---
 
 ## 1. The dev loop, stage by stage
@@ -69,11 +84,15 @@ Edit-stage rules:
 - **One logical change per loop iteration.** The diff-confinement
   audit (§1.5) is only meaningful if the intended change is declared
   up front: which functions/regions may change, and why.
-- **The stock-equivalence baseline is sacred.** Before any deliberate
-  modification to a function, that function must be at the
-  byte-identical tier (CM4) or byte-diff-clean asm-exact tier (DSP).
-  This is the maintainer's standing rule — matching first,
-  modification second — enforced by the ledger, not by convention.
+- **The baseline is sacred — and the baseline is ULTRA** (see the
+  amendment at the top). Before any deliberate modification to a
+  function, that function must be at the byte-identical tier (CM4)
+  or byte-diff-clean asm-exact tier (DSP) *in the ULTRA image* —
+  which, for every function the ULTRA delta does not touch, is the
+  stock bytes, and for the delta's sites is the catalogued ULTRA
+  bytes (`docs/ultra-delta-catalogue.md`). This is the maintainer's
+  standing rule — matching first, modification second — enforced by
+  the ledger, not by convention.
 - New code (features that don't exist in stock) follows the
   MagicPairing pattern: freestanding C, compiled with the identified
   GCC, linked into a proven-free region, hooked minimally — and, once
@@ -107,13 +126,20 @@ working miniature of this pattern: explicit section order recovered
 from the shipped binary, symbols driving the patch sites
 (`build_magicpairing.py`).
 
-**Gate B:** the build of the *unmodified* source reproduces the stock
-segment byte-for-byte (CM4) or with an enumerated, shrinking list of
-characterised exceptions. This is the loop's founding milestone
-(§4, M3): until a no-op change round-trips byte-identical, no
-deliberate change is trustworthy. DSP: byte-identical by
-construction (carried through) until §3's route gives it an
-execution-checked edit path.
+**Gate B:** the build of the *unmodified* source reproduces the
+baseline segments byte-for-byte, in two stages: (a) with the ULTRA
+port layer at its no-op setting, the stock segments; (b) with the
+port layer on, the **shipped ULTRA segments** (CM4: byte-for-byte,
+or with an enumerated, shrinking list of characterised exceptions —
+today exactly one, the MagicPairing module near-match envelope).
+Stage (b) is the loop's founding milestone (§4, M3) and is already
+proven for the patch-layer form of the build
+(`scripts/ultra/build_ultra.py`, catalogue §10); M3 is its
+recompiled-source form. Until a no-op change round-trips
+byte-identical, no deliberate change is trustworthy. DSP:
+byte-identical by construction (carried through — ULTRA never
+modifies DSP0) until §3's route gives it an execution-checked edit
+path.
 
 ### 1.3 Repackage — FOTA packaging
 
@@ -210,7 +236,7 @@ The loop's working rules, generalised from the Task H precedent
 instruction audit confined its diff to the two intended functions):
 
 - **Diff confinement is the acceptance test.** For every candidate:
-  byte-diff vs the stock-equivalent build, classified into
+  byte-diff vs the ULTRA-baseline build, classified into
   (a) the declared change regions, (b) mechanical consequences
   (recomputed hashes, version tag, literal-pool address shifts inside
   changed functions), (c) **anything else — which fails the build**.
@@ -371,6 +397,21 @@ From `build_ultra_launch.py` / `build_pro2_705_ultra.py` — the
 existing builders are already half of the §1.2 build; their patch
 functions port as follows:
 
+**Status (2026-12-13): ported.** Every item in the table below —
+plus the MagicPairing module of §2.1 — now lives in the generalised
+port layer `scripts/ultra/build_ultra.py`, each behind its own
+toggle, on top of the complete evidence catalogue
+(`docs/ultra-delta-catalogue.md`, which also adds what this section
+missed: the catalogue is the *whole* delta, including the header,
+the NVDM sector-rebuild layout, and the sibling PATCH/ARCADE
+variants). Verified: the v1.4.x ULTRA packages reproduce
+**byte-for-byte** from stock + port layer, both models; v1.5.0
+reproduces with all CM4 differences inside the MagicPairing
+envelope and every other segment byte-identical. What the table
+below still describes — the *native-source* form of each port
+inside the recompiled segment — remains M3 work; the port layer is
+the specification those source edits must reproduce.
+
 | Feature | Current form | Source-level form | Class |
 |---|---|---|---|
 | Apple-mode gate unlock (NVKEY 0xFC04 gate function replaced by `movs r0,#1; bx lr`) | 4-byte code patch at a fixed address | A one-line source edit to the decompiled gate function — the cleanest port in the inventory | **Data→code, S** |
@@ -384,7 +425,9 @@ functions port as follows:
 
 - **Effort: S each; S–M as a bundle** (the work is the segment
   assembler they plug into, §4 M3). **Depends on:** M3 for the code
-  patches; the NVDM defaults-builder for the data ones.
+  patches; the NVDM defaults-builder for the data ones. *(Patch-layer
+  port: done, see the status note above — this effort line now
+  covers only the native-source form.)*
 
 ### 2.6 NVKEY-level features Studio already performs
 
@@ -748,15 +791,15 @@ Milestones in dependency order. (Decomp phases 1 and emulator phase
 |---|---|---|---|
 | M1 | Decomp tranches continue: CM4 coverage grows (high-interest set first: the 101 double-connection-tagged functions), DSP census functions seeded | — (running) | Editable surface for every fix below |
 | M2 | AC6 evaluation experiment: build the semantically-verified C candidates with an Arm Compiler 6 evaluation licence; settle 5-vs-6 + point release | Semantically-verified C set (exists: NVDM checksum + growing) | Whether CM4 production editing is C or stays asm-exact (§1.1) |
-| M3 | **Stock-equivalent whole-segment CM4 build**: census-generated link map + residue assembly; a no-op change round-trips byte-identical through build → repack → Gate R | M1 (enough of the segment at byte-identical tier), §1.2 assembler | The loop itself; §2.1, §2.5 ports |
+| M3 | **ULTRA-equivalent whole-segment CM4 build**: census-generated link map + residue assembly; a no-op change round-trips byte-identical through build → repack → Gate R, where "identical" means the shipped ULTRA segments (stock segments with the §2.5/§2.1 port layer at no-op as the intermediate check). The patch-layer form of this reproduction already exists and is byte-proven (`scripts/ultra/build_ultra.py`); M3 is its recompiled-source form | M1 (enough of the segment at byte-identical tier), §1.2 assembler | The loop itself; §2.1, §2.5 ports |
 | M4 | NVDM defaults-builder + ROFS assembler folded into the build | M3's segment assembler | §2.5 data ports, §2.6 defaults |
-| M5 | Patch ports land as source: MagicPairing native (§2.1), ULTRA features (§2.5), F4/F10 with any-device P1–P6 (§2.3), case D3 (§2.4) | M3 (M4 for data items) | A fork firmware that is *source*, not patches on stock |
+| M5 | Patch ports land as native source: MagicPairing native (§2.1), ULTRA features (§2.5), F4/F10 with any-device P1–P6 (§2.3), case D3 (§2.4). *(The patch/port layer itself landed 2026-12-13 — `scripts/ultra/build_ultra.py` + `docs/ultra-delta-catalogue.md`; M5 is now only the native-source landing.)* | M3 (M4 for data items) | A fork firmware that is *source*, not patches on the ULTRA baseline |
 | M6 | DSP census (§3.7) → Route E base core → AE tranches (§3.8) | Census tooling (proven); DSP endpoint contract (exists) | Audio bridge Phase 2; DSP-side testing; D1/D2's DSP-adjacent questions if any |
 | M7 | **First original fix shipped through the full loop** — the double-connection fix, developed per §2.7 (or F7, if the tranches land it sooner — whichever reaches a provable fix first) | M1 high-interest tranches, M3, M5's harness extensions | Proof the loop produces original work, not just ports |
 | M8 | DSP asm-exact edit path (assembler decision from the census fingerprint) + first DSP source change through the loop (an ANC-path change judged by the Phase-2 bridge: attenuation + deadline + transient leak, inside the safety caps) | M6, assembler route | DSP modifications with the same discipline as CM4 |
 
 **What blocks what, plainly:** M3 is the critical path — every port
-and every original CM4 fix waits on the stock-equivalent build, and
+and every original CM4 fix waits on the ULTRA-equivalent build, and
 M3 waits on tranche coverage, so tranche order *is* programme order
 (high-interest and AACP-path functions first is a deliberate choice,
 not a convenience). The DSP line (M6/M8) is independent of M3 and
@@ -767,7 +810,8 @@ nothing.
 **Definition of done — for the loop itself.** The loop is done (and
 a change is "loop-produced") when a single commit can show:
 (1) the source change with its intended-change declaration;
-(2) a build whose no-op twin is byte-identical to stock-equivalent;
+(2) a build whose no-op twin is byte-identical to the ULTRA
+baseline (stock-equivalent with the port layer at no-op);
 (3) a repack passing Gate R; (4) the §1.4 battery green, with
 benchmark and trace deltas confined to the declaration;
 (5) the §1.5 confinement audit attached (zero class-(c) ranges);
