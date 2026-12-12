@@ -1,0 +1,3 @@
+target scatter_copy_asm @ flash 0x081CA180, 16 bytes, source scatter_copy.S, opt -Os
+PASS
+MATCH (byte-identical)
