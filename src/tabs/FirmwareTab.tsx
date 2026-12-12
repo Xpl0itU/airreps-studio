@@ -400,7 +400,10 @@ export function FirmwareTab() {
     setAck(false);
   };
 
-  // Pre-flight checks (in-app flashing is TigerBuilder / Airoha AB1571 only)
+  // Pre-flight checks (in-app flashing is TigerBuilder / Airoha AB1571 TWS only)
+  const isMaxHeadset = Boolean(
+    yfy?.settings.isAirPodsMax || view?.model?.category === "max",
+  );
   const linked = Boolean(info?.peer);
   // Both buds need a real reading at the threshold: a missing partner is unknown, never a pass.
   const batteryRead =
@@ -411,22 +414,26 @@ export function FirmwareTab() {
     info !== null && (info.batteryLeft !== null || info.batteryRight !== null);
   const batteryBuds: Array<{ label: string; value: number | null }> = !info
     ? []
-    : batteryLR
-      ? [
-          { label: "Left", value: info.batteryLeft },
-          { label: "Right", value: info.batteryRight },
-        ]
-      : [
-          { label: "Primary", value: info.batteryAgent },
-          { label: "Partner", value: info.batteryPartner },
-        ];
+    : isMaxHeadset
+      ? [{ label: "Headset", value: info.batteryAgent ?? info.batteryLeft }]
+      : batteryLR
+        ? [
+            { label: "Left", value: info.batteryLeft },
+            { label: "Right", value: info.batteryRight },
+          ]
+        : [
+            { label: "Primary", value: info.batteryAgent },
+            { label: "Partner", value: info.batteryPartner },
+          ];
   const atThreshold = (v: number | null) => v !== null && v >= MIN_BATTERY;
   const batteryOk =
     info !== null &&
     batteryRead &&
-    atThreshold(info.batteryAgent) &&
-    atThreshold(info.batteryPartner) &&
-    batteryBuds.every((bud) => atThreshold(bud.value));
+    (isMaxHeadset
+      ? batteryBuds.every((bud) => atThreshold(bud.value))
+      : atThreshold(info.batteryAgent) &&
+        atThreshold(info.batteryPartner) &&
+        batteryBuds.every((bud) => atThreshold(bud.value)));
   const batteryMissing = batteryBuds.filter((bud) => bud.value === null);
   const batteryLow = batteryBuds.filter(
     (bud) => bud.value !== null && bud.value < MIN_BATTERY,
@@ -481,6 +488,7 @@ export function FirmwareTab() {
       : false);
   const allOk =
     Boolean(yfy) &&
+    !isMaxHeadset &&
     linked &&
     batteryOk &&
     chipOk &&
@@ -1532,23 +1540,33 @@ export function FirmwareTab() {
               <div className="eyebrow mb-1">2 · Pre-flight</div>
               <ul className="divide-y divide-line">
                 <CheckItem
-                  ok={Boolean(yfy) && linked}
+                  ok={Boolean(yfy) && !isMaxHeadset && linked}
                   waiting={!session}
-                  title="Both buds out of the case & linked"
+                  title={
+                    isMaxHeadset
+                      ? "Single-unit headset (AirPods Max)"
+                      : "Both buds out of the case & linked"
+                  }
                   detail={
                     !session
                       ? "Connect first."
                       : huilian
                         ? "Needs a TigerBuilder / Airoha connection."
-                        : linked
-                          ? "Partner relay is up."
-                          : "Partner bud isn’t answering."
+                        : isMaxHeadset
+                          ? "AirPods Max uses single-unit FOTA, which isn’t supported in AirReps Studio yet — use FlyCC for Max firmware updates."
+                          : linked
+                            ? "Partner relay is up."
+                            : "Partner bud isn’t answering."
                   }
                 />
                 <CheckItem
                   ok={Boolean(yfy) && batteryOk}
                   waiting={!session}
-                  title={`Battery ≥ ${MIN_BATTERY}% on both buds`}
+                  title={
+                    isMaxHeadset
+                      ? `Battery ≥ ${MIN_BATTERY}%`
+                      : `Battery ≥ ${MIN_BATTERY}% on both buds`
+                  }
                   detail={batteryDetail}
                 />
                 <CheckItem

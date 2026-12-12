@@ -27,6 +27,7 @@ import {
   PeqController,
   createDefaultBands,
 } from "./peq";
+import { resolveModel } from "../util";
 
 describe("YFY extended settings (FlyCC SettingFragment)", () => {
   it("reads and writes press timing, wind sensitivity, ANC filter, touch-when-worn and gesture direction", async () => {
@@ -359,5 +360,14 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
       relaySpy.mock.calls.filter((c) => c[2] === RACE_CMD.NVKEY_WRITE),
     ).toHaveLength(2);
     await race.close();
+  });
+
+  it("recognizes AirPods Max V2/V3 TB via isAirPodsMax capability or H20/H25/H230 firmware tag", () => {
+    expect(resolveModel(null, { isAirPodsMax: true })?.id).toBe("max-v3-tb");
+    expect(resolveModel("V310.1.999.1", { isAirPodsMax: true })?.id).toBe("max-v3-tb");
+    expect(resolveModel("152.6.230.5")?.id).toBe("max-v3-tb");
+    expect(resolveModel("H230_cc pro max")?.id).toBe("max-v3-tb");
+    expect(resolveModel("V310.1.865.10.ULTRA")?.id).toBe("pro3-v7-tb");
+    expect(resolveModel("V310.1.705.59.ULTRA")?.id).toBe("pro2-v53-tb");
   });
 });
