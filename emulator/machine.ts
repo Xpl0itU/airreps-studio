@@ -1,0 +1,427 @@
+/**
+ * AB1571AM machine: memory map + peripheral stubs + timers + fault plumbing
+ * for the cycle-counting Cortex-M4 core (cm4.ts).
+ *
+ * This is the local firmware emulator's SoC. It loads a plaintext FOTA image
+ * (or a verified FOTA package), maps it at the XIP base, models the RAM
+ * windows and PPB (SCB/NVIC/SysTick) the firmware's boot path touches, logs
+ * every other MMIO access (the honest "peripheral wall" report), and raises
+ * bus faults for unmapped/XN accesses so failures match hardware
+ * (docs/fault-model.md). Timing per docs/timing-model.md.
+ */
+import { Cm4Core, BusFault, type Bus } from "./cm4";
+import { parseFotaPackageEmu, type EmuFotaPackage } from "./fotaPackage";
+import { loadAb157xImage, type Ab157xImage } from "./ab157x";
+
+// Region geometry (docs/timing-model.md §2)
+export const FLASH_XIP_BASE = 0x08000000;
+export const IMAGE_XIP_BASE = 0x08122000; // raw image offset 0 maps here
+export const FLASH_SIZE = 0x800000;
+export const SYSRAM_BASE = 0x04000000;
+export const SYSRAM_SIZE = 0x30000; // 192 KiB
+export const RAM2_PHYS = 0x04200000;
+export const RAM2_SIZE = 0xc0000; // modelled 768 KiB (>= 0x9A300 proven used)
+export const DSP_SYSRAM_PHYS = 0x04500000;
+export const DSP_SYSRAM_SIZE = 0x200000; // modelled 2 MiB
+export const CM4_ENTRY = 0x081ca000;
+export const CM4_INITIAL_SP = 0x04030000;
+
+export interface MmioAccess {
+  addr: number;
+  size: number;
+  write: boolean;
+  count: number;
+  firstCycle: number;
+}
+
+export interface FaultEvent {
+  cycle: number;
+  exc: number;
+  addr: number;
+  info: string;
+  pc?: number;
+}
+
+export interface DspEvent {
+  cycle: number;
+  addr: number;
+  value: number;
+}
+
+export class BootRejected extends Error {}
+
+type Region =
+  | { kind: "flash" }
+  | { kind: "sysram" }
+  | { kind: "ram2" }
+  | { kind: "dsp" }
+  | { kind: "ppb" }
+  | { kind: "cachectl" }
+  | { kind: "mmio" }
+  | { kind: "unmapped" };
+
+export class Ab1571Machine implements Bus {
+  core: Cm4Core;
+  image: Ab157xImage | null = null;
+  pkg: EmuFotaPackage | null = null;
+  rawImage: Uint8Array | null = null;
+  private flashOverlay = new Map<number, Uint8Array>(); // page index -> 4 KiB
+  private sysram = new Uint8Array(SYSRAM_SIZE);
+  private ram2 = new Uint8Array(RAM2_SIZE);
+  private dspRam = new Uint8Array(DSP_SYSRAM_SIZE);
+  private mmioStore = new Map<number, number>();
+  mmioLog = new Map<number, MmioAccess>();
+  mmioOrder: number[] = [];
+  faultEvents: FaultEvent[] = [];
+  dspEvents: DspEvent[] = [];
+  resetRequested = false;
+  resetCount = 0;
+  // SysTick
+  private systickCtrl = 0;
+  private systickLoad = 0;
+  private systickVal = 0;
+  private systickCountFlag = false;
+  private systickPending = false;
+  private pendsvPending = false;
+  // NVIC
+  private nvicEnable = new Uint32Array(8);
+  private nvicPending = new Uint32Array(8);
+  private nvicPrio = new Uint8Array(240);
+  // SCB fault/shadow registers
+  private cfsr = 0;
+  private hfsr = 0;
+  private mmfar = 0;
+  private bfar = 0;
+  private shcsr = 0;
+  private aircrReset = false;
+  // Watchdog mechanism (register base UNKNOWN — see docs/fault-model.md;
+  // armed only by explicit test/CLI request, never by default).
+  watchdog: { deadlineCycles: number; lastPetCycle: number; petAddrs: Set<number>; fired: boolean } | null = null;
+
+  constructor() {
+    this.core = new Cm4Core(this);
+    this.core.faultsAsExceptions = true;
+    this.core.onFault = (exc, addr, info) => {
+      this.faultEvents.push({ cycle: this.core.cycles, exc, addr, info, pc: this.core.pc });
+      if (exc === 4) { this.mmfar = addr; this.cfsr |= 0x82; /* MMARVALID|MemFault */ }
+      if (exc === 5) { this.bfar = addr; this.cfsr |= 0x8200; /* BFARVALID|BusFault */ }
+      if (exc === 3) { this.hfsr |= 0x40000000; /* FORCED */ }
+    };
+    this.core.pollException = () => this.selectPendingException();
+  }
+
+  // ---- image loading (fail-faithful: verify before boot) ------------------
+
+  loadImage(pkgBytes: Uint8Array, raw: Uint8Array): Ab157xImage {
+    // loadAb157xImage throws on bad header SHA / non-AB157x layout / size
+    // mismatch — the same rejections the verified loader path performs.
+    const img = loadAb157xImage(pkgBytes, raw);
+    if (!img.pkg.targetChip || !/AB157/i.test(img.pkg.targetChip)) {
+      throw new BootRejected(`Package rejected: target chip "${img.pkg.targetChip}" is not an AB157x part this emulator models.`);
+    }
+    const bad = img.segments.filter((s) => s.shaOk === false);
+    if (bad.length > 0) {
+      throw new BootRejected(
+        `Image rejected: ${bad.length} segment(s) fail SHA-256 verification (indices ${bad.map((s) => s.index).join(",")}) — the on-device parser/mover rejects this image.`,
+      );
+    }
+    this.image = img;
+    this.pkg = img.pkg;
+    this.rawImage = raw;
+    this.flashOverlay.clear();
+    return img;
+  }
+
+  /** Reset the core at the CM4 entry with the firmware-proven initial SP. */
+  boot(): void {
+    if (!this.image) throw new Error("no image loaded");
+    this.core.resetAt(CM4_ENTRY, CM4_INITIAL_SP);
+    this.core.vtor = 0; // firmware sets VTOR=0x04000000 itself in pre-main
+    this.resetRequested = false;
+  }
+
+  /**
+   * Function-bench mode: map a raw image flat (no package verification —
+   * verification is the boot path's job, loadImage) and reset at the CM4
+   * entry so the caller can run the real boot init (scatter copy included)
+   * before calling functions whose veneers target scatter-loaded RAM code.
+   */
+  bootRawFlat(raw: Uint8Array): void {
+    this.rawImage = raw;
+    this.flashOverlay.clear();
+    this.core.resetAt(CM4_ENTRY, CM4_INITIAL_SP);
+    this.core.vtor = 0;
+    this.resetRequested = false;
+  }
+
+  // ---- region decode -------------------------------------------------------
+
+  private region(addr: number): Region {
+    if (addr >= FLASH_XIP_BASE && addr < FLASH_XIP_BASE + FLASH_SIZE) return { kind: "flash" };
+    if (addr < FLASH_SIZE) return { kind: "flash" }; // masked alias 0x00000000..
+    const phys = addr & 0x0fffffff;
+    if (phys >= 0x04000000 && phys < 0x04030000) return { kind: "sysram" };
+    if (phys >= RAM2_PHYS && phys < RAM2_PHYS + RAM2_SIZE) return { kind: "ram2" };
+    if (phys >= DSP_SYSRAM_PHYS && phys < DSP_SYSRAM_PHYS + DSP_SYSRAM_SIZE) return { kind: "dsp" };
+    if (addr >= 0xe000e000 && addr < 0xe000f000) return { kind: "ppb" };
+    if (addr >= 0xe0180000 && addr < 0xe01a0000) return { kind: "cachectl" };
+    if ((addr >= 0x40000000 && addr < 0x60000000) || (addr >= 0xa0000000 && addr < 0xb0000000)) return { kind: "mmio" };
+    return { kind: "unmapped" };
+  }
+
+  private flashByte(addr: number): number {
+    const off = (addr - IMAGE_XIP_BASE) >>> 0;
+    const page = Math.floor(off / 4096);
+    const ov = this.flashOverlay.get(page);
+    if (ov) return ov[off % 4096];
+    const raw = this.rawImage;
+    if (!raw || off >= raw.length) return 0xff;
+    return raw[off];
+  }
+  private flashWriteByte(addr: number, v: number): void {
+    const off = (addr - IMAGE_XIP_BASE) >>> 0;
+    const page = Math.floor(off / 4096);
+    let ov = this.flashOverlay.get(page);
+    if (!ov) {
+      ov = new Uint8Array(4096);
+      for (let i = 0; i < 4096; i++) ov[i] = this.flashByte((IMAGE_XIP_BASE + page * 4096 + i) >>> 0);
+      this.flashOverlay.set(page, ov);
+    }
+    ov[off % 4096] = v & 0xff;
+  }
+
+  private ramRead(buf: Uint8Array, off: number, size: 1 | 2 | 4): number {
+    if (size === 1) return buf[off];
+    if (size === 2) return buf[off] | (buf[off + 1] << 8);
+    return (buf[off] | (buf[off + 1] << 8) | (buf[off + 2] << 16) | (buf[off + 3] << 24)) >>> 0;
+  }
+  private ramWrite(buf: Uint8Array, off: number, size: 1 | 2 | 4, v: number): void {
+    buf[off] = v & 0xff;
+    if (size >= 2) buf[off + 1] = (v >> 8) & 0xff;
+    if (size === 4) { buf[off + 2] = (v >> 16) & 0xff; buf[off + 3] = (v >> 24) & 0xff; }
+  }
+
+  private logMmio(addr: number, size: number, write: boolean): void {
+    const key = (addr & ~3) >>> 0;
+    const e = this.mmioLog.get(key);
+    if (e) e.count++;
+    else {
+      this.mmioLog.set(key, { addr: key, size, write, count: 1, firstCycle: this.core.cycles });
+      this.mmioOrder.push(key);
+    }
+    if (this.watchdog && write && this.watchdog.petAddrs.has(key)) {
+      this.watchdog.lastPetCycle = this.core.cycles;
+    }
+  }
+
+  // ---- Bus -----------------------------------------------------------------
+
+  fetch16(addr: number): number {
+    addr = addr >>> 0;
+    const r = this.region(addr);
+    switch (r.kind) {
+      case "flash": return this.flashByte(addr) | (this.flashByte(addr + 1) << 8);
+      case "sysram": return this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, 2);
+      case "ram2": return this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, 2);
+      case "dsp": return this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, 2);
+      default:
+        throw new BusFault("mem", addr, `Instruction fetch from non-executable/unmapped address 0x${addr.toString(16)}`);
+    }
+  }
+
+  read(addr: number, size: 1 | 2 | 4): { value: number; wait: number } {
+    addr = addr >>> 0;
+    const r = this.region(addr);
+    switch (r.kind) {
+      case "flash": {
+        let v = 0;
+        for (let i = 0; i < size; i++) v |= this.flashByte(addr + i) << (8 * i);
+        return { value: v >>> 0, wait: 1 }; // flash data-read wait (timing-model §3)
+      }
+      case "sysram": return { value: this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size), wait: 0 };
+      case "ram2": return { value: this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size), wait: 0 };
+      case "dsp": return { value: this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size), wait: 0 };
+      case "ppb": return { value: this.ppbRead(addr, size), wait: 0 };
+      case "cachectl": return { value: this.mmioStore.get((addr & ~3) >>> 0) ?? 0, wait: 0 };
+      case "mmio": this.logMmio(addr, size, false); return { value: this.mmioStore.get((addr & ~3) >>> 0) ?? 0, wait: 1 };
+      default:
+        throw new BusFault("bus", addr, `Read from unmapped address 0x${addr.toString(16)}`);
+    }
+  }
+
+  write(addr: number, size: 1 | 2 | 4, value: number): { wait: number } {
+    addr = addr >>> 0;
+    const r = this.region(addr);
+    switch (r.kind) {
+      case "flash": {
+        for (let i = 0; i < size; i++) this.flashWriteByte(addr + i, value >> (8 * i));
+        return { wait: 10 }; // flash program wait placeholder (timing-model §3)
+      }
+      case "sysram": this.ramWrite(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size, value); return { wait: 0 };
+      case "ram2": this.ramWrite(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size, value); return { wait: 0 };
+      case "dsp":
+        this.ramWrite(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size, value);
+        if (this.dspEvents.length < 10000) this.dspEvents.push({ cycle: this.core.cycles, addr, value });
+        return { wait: 0 };
+      case "ppb": this.ppbWrite(addr, size, value); return { wait: 0 };
+      case "cachectl": this.mmioStore.set((addr & ~3) >>> 0, value >>> 0); return { wait: 0 };
+      case "mmio":
+        this.logMmio(addr, size, true);
+        this.mmioStore.set((addr & ~3) >>> 0, value >>> 0);
+        return { wait: 1 };
+      default:
+        throw new BusFault("bus", addr, `Write to unmapped address 0x${addr.toString(16)}`);
+    }
+  }
+
+  // ---- PPB: SCB / NVIC / SysTick -------------------------------------------
+
+  private ppbRead(addr: number, size: 1 | 2 | 4): number {
+    void size;
+    if (addr === 0xe000e010) return (this.systickCtrl | (this.systickCountFlag ? 1 << 16 : 0)) >>> 0;
+    if (addr === 0xe000e014) return this.systickLoad;
+    if (addr === 0xe000e018) { const v = this.systickVal; this.systickCountFlag = false; return v; }
+    if (addr === 0xe000e01c) return 0; // CALIB
+    if (addr >= 0xe000e100 && addr < 0xe000e120) return this.nvicEnable[(addr - 0xe000e100) / 4];
+    if (addr >= 0xe000e200 && addr < 0xe000e220) return this.nvicPending[(addr - 0xe000e200) / 4];
+    if (addr >= 0xe000e400 && addr < 0xe000e4f0) {
+      const i = addr - 0xe000e400;
+      return (this.nvicPrio[i] | (this.nvicPrio[i + 1] << 8) | (this.nvicPrio[i + 2] << 16) | (this.nvicPrio[i + 3] << 24)) >>> 0;
+    }
+    if (addr === 0xe000ed00) return 0x410fc241; // CPUID: Cortex-M4 r0p1 (ARM public doc)
+    if (addr === 0xe000ed04) { // ICSR
+      return ((this.systickPending ? 1 << 26 : 0) | (this.pendsvPending ? 1 << 28 : 0) | (this.core.ipsr & 0x1ff)) >>> 0;
+    }
+    if (addr === 0xe000ed08) return this.core.vtor;
+    if (addr === 0xe000ed14) return (this.core.unalignTrp ? 8 : 0) | (this.core.div0Trp ? 16 : 0);
+    if (addr === 0xe000ed24) return this.shcsr;
+    if (addr === 0xe000ed28) return this.cfsr;
+    if (addr === 0xe000ed2c) return this.hfsr;
+    if (addr === 0xe000ed34) return this.mmfar;
+    if (addr === 0xe000ed38) return this.bfar;
+    return this.mmioStore.get(addr) ?? 0;
+  }
+
+  private ppbWrite(addr: number, size: 1 | 2 | 4, value: number): void {
+    if (addr === 0xe000e010) { this.systickCtrl = value & 0x7; if (value & 1) this.systickVal = this.systickLoad; return; }
+    if (addr === 0xe000e014) { this.systickLoad = value & 0xffffff; return; }
+    if (addr === 0xe000e018) { this.systickVal = 0; this.systickCountFlag = false; return; }
+    if (addr >= 0xe000e100 && addr < 0xe000e120) { const i = (addr - 0xe000e100) / 4; this.nvicEnable[i] = (this.nvicEnable[i] | value) >>> 0; return; }
+    if (addr >= 0xe000e180 && addr < 0xe000e1a0) { const i = (addr - 0xe000e180) / 4; this.nvicEnable[i] = (this.nvicEnable[i] & ~value) >>> 0; return; }
+    if (addr >= 0xe000e200 && addr < 0xe000e220) { const i = (addr - 0xe000e200) / 4; this.nvicPending[i] = (this.nvicPending[i] | value) >>> 0; return; }
+    if (addr >= 0xe000e280 && addr < 0xe000e2a0) { const i = (addr - 0xe000e280) / 4; this.nvicPending[i] = (this.nvicPending[i] & ~value) >>> 0; return; }
+    if (addr >= 0xe000e400 && addr < 0xe000e4f0) {
+      const i = addr - 0xe000e400;
+      if (size === 1) this.nvicPrio[i] = value & 0xff;
+      else for (let k = 0; k < 4; k++) this.nvicPrio[i + k] = (value >> (8 * k)) & 0xff;
+      return;
+    }
+    if (addr === 0xe000ed04) { // ICSR: PENDST/PENDSV set+clear bits
+      if (value & (1 << 25)) this.systickPending = false;
+      if (value & (1 << 26)) this.systickPending = true;
+      if (value & (1 << 27)) this.pendsvPending = false;
+      if (value & (1 << 28)) this.pendsvPending = true;
+      return;
+    }
+    if (addr === 0xe000ed08) { this.core.vtor = value & ~0x3f; return; }
+    if (addr === 0xe000ed0c) { // AIRCR
+      if ((value >>> 16) === 0x05fa && (value & (1 << 2))) { this.aircrReset = true; this.resetRequested = true; }
+      return;
+    }
+    if (addr === 0xe000ed14) { this.core.unalignTrp = (value & 8) !== 0; this.core.div0Trp = (value & 16) !== 0; return; }
+    if (addr === 0xe000ed24) { this.shcsr = value; return; }
+    if (addr === 0xe000ed28) { this.cfsr &= ~value; return; }
+    if (addr === 0xe000ed2c) { this.hfsr &= ~value; return; }
+    this.mmioStore.set(addr, value >>> 0);
+  }
+
+  /** Priority of a system exception from SHPR bytes in mmioStore (default 0). */
+  private sysPrio(exc: number): number {
+    // SHPR1 0xE000ED18 (exc 4,5,6), SHPR2 0xE000ED1C (exc 11), SHPR3 0xE000ED20 (exc 12,14,15)
+    const map: Record<number, [number, number]> = {
+      4: [0xe000ed18, 0], 5: [0xe000ed18, 1], 6: [0xe000ed18, 2],
+      11: [0xe000ed1c, 3], 12: [0xe000ed20, 0], 14: [0xe000ed20, 2], 15: [0xe000ed20, 3],
+    };
+    const m = map[exc];
+    if (!m) return 0;
+    const word = this.mmioStore.get(m[0]) ?? 0;
+    return (word >> (8 * m[1])) & 0xff;
+  }
+
+  private selectPendingException(): number | null {
+    const cur = this.core.ipsr;
+    const curPrio = cur === 0 ? 256 : cur === 2 ? -2 : cur === 3 ? -1 : cur >= 16 ? this.nvicPrio[cur - 16] : this.sysPrio(cur);
+    const candidates: { exc: number; prio: number }[] = [];
+    if (this.systickPending) candidates.push({ exc: 15, prio: this.sysPrio(15) });
+    if (this.pendsvPending) candidates.push({ exc: 14, prio: this.sysPrio(14) });
+    for (let i = 0; i < 240; i++) {
+      const w = i >> 5, bit = i & 31;
+      if ((this.nvicPending[w] & (1 << bit)) !== 0 && (this.nvicEnable[w] & (1 << bit)) !== 0) {
+        candidates.push({ exc: 16 + i, prio: this.nvicPrio[i] });
+      }
+    }
+    let best: { exc: number; prio: number } | null = null;
+    for (const c of candidates) {
+      if (this.core.primask && c.prio >= 0) continue;
+      if (this.core.basepri !== 0 && c.prio >= this.core.basepri) continue;
+      if (c.prio < curPrio && (best === null || c.prio < best.prio)) best = c;
+    }
+    if (best) {
+      if (best.exc === 15) this.systickPending = false;
+      if (best.exc === 14) this.pendsvPending = false;
+      if (best.exc >= 16) { const i = best.exc - 16; this.nvicPending[i >> 5] &= ~(1 << (i & 31)); }
+    }
+    return best ? best.exc : null;
+  }
+
+  // ---- running ---------------------------------------------------------------
+
+  /** Advance SysTick + watchdog by elapsed core cycles. */
+  private advanceTimers(fromCycle: number): void {
+    const delta = this.core.cycles - fromCycle;
+    if (delta <= 0) return;
+    if ((this.systickCtrl & 1) !== 0 && this.systickLoad > 0) {
+      let v = this.systickVal - delta;
+      while (v < 0) {
+        v += this.systickLoad + 1;
+        this.systickCountFlag = true;
+        if ((this.systickCtrl & 2) !== 0) this.systickPending = true;
+      }
+      this.systickVal = v;
+    }
+    if (this.watchdog && !this.watchdog.fired) {
+      if (this.core.cycles - this.watchdog.lastPetCycle > this.watchdog.deadlineCycles) {
+        this.watchdog.fired = true;
+        this.resetRequested = true; // watchdog expiry = system reset on hardware
+        this.faultEvents.push({ cycle: this.core.cycles, exc: 0, addr: 0, info: "Watchdog expiry: firmware did not service the watchdog within the deadline — system reset" });
+      }
+    }
+  }
+
+  /** Step the machine for up to maxCycles; returns the core halt reason or "budget". */
+  runCycles(maxCycles: number): string {
+    const end = this.core.cycles + maxCycles;
+    while (this.core.cycles < end) {
+      if (this.core.halted) return this.core.halted;
+      if (this.resetRequested) return "reset";
+      const before = this.core.cycles;
+      this.core.step();
+      this.advanceTimers(before);
+      if (this.core.lockup) return "fault";
+    }
+    return this.core.halted ?? "budget";
+  }
+
+  /** Pend an NVIC interrupt (used by the SoC for DSP->CM4 IPC completion). */
+  pendIrq(n: number): void {
+    if (n >= 0 && n < 240) this.nvicPending[n >> 5] |= 1 << (n & 31);
+  }
+
+  /** Summary of first-touch MMIO addresses (the peripheral wall report). */
+  mmioSummary(): { addr: number; count: number; write: boolean }[] {
+    return this.mmioOrder.map((a) => {
+      const e = this.mmioLog.get(a)!;
+      return { addr: a, count: e.count, write: e.write };
+    });
+  }
+}

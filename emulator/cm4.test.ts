@@ -1,0 +1,263 @@
+/**
+ * Tests for the cycle-counting Cortex-M4 core (cm4.ts), the AB1571AM
+ * machine (machine.ts), the integrated SoC (soc.ts) and the benchmark
+ * harness (bench/bench.ts).
+ *
+ * Synthetic tests use hand-assembled Thumb code with hand-computed cycle
+ * counts (timing-model.md §3). Real-image tests follow the corpus
+ * skip-if-absent pattern of ab157x.test.ts.
+ */
+import { describe, it, expect } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { Cm4Core, BusFault, UndefinedInstruction, type Bus } from "./cm4";
+import { Ab1571Machine, BootRejected } from "./machine";
+import { Ab1571Soc } from "./soc";
+import { MB_DOORBELL_TO_DSP, MB_MSG0, MB_MSG1 } from "./dspCore";
+import { aes128EncryptBlock } from "./aes";
+import { benchCrc8, benchNvdmCksum, benchScatterCopy, benchSiv } from "./bench/bench";
+
+// ---- synthetic bus ---------------------------------------------------------
+
+function makeCore(code: number[], base = 0x1000) {
+  const mem = new Map<number, number>();
+  code.forEach((b, i) => mem.set(base + i, b));
+  const bus: Bus = {
+    fetch16: (a) => {
+      const v = (mem.get(a) ?? 0) | ((mem.get(a + 1) ?? 0) << 8);
+      return v;
+    },
+    read: (a, s) => {
+      let v = 0;
+      for (let i = 0; i < s; i++) v |= (mem.get(a + i) ?? 0) << (8 * i);
+      return { value: v >>> 0, wait: 0 };
+    },
+    write: (a, s, val) => {
+      for (let i = 0; i < s; i++) mem.set(a + i, (val >> (8 * i)) & 0xff);
+      return { wait: 0 };
+    },
+  };
+  const core = new Cm4Core(bus);
+  core.pc = base;
+  core.sp = 0x9000;
+  core.lr = 0xffffffff;
+  return { core, mem };
+}
+const W = (hw: number) => [hw & 0xff, hw >> 8];
+const W32 = (hw0: number, hw1: number) => [...W(hw0), ...W(hw1)];
+
+describe("cm4 core semantics + cycles (synthetic)", () => {
+  it("sums 1..10 = 55 with hand-computed cycles", () => {
+    // movs r0,#0 ; movs r1,#10 ; loop: adds r0,r0,r1 ; subs r1,r1,#1 ; bne loop ; bx lr
+    const code = [
+      ...W(0x2000), ...W(0x210a), ...W(0x1840), ...W(0x1e49), ...W(0xd1fc), ...W(0x4770),
+    ];
+    const { core } = makeCore(code);
+    const res = core.run({ maxCycles: 1000 });
+    expect(res).toBe("returned");
+    expect(core.r[0]).toBe(55);
+    // 2 movs (2) + 10*(adds+subs) (20) + bne 9 taken (27) + 1 not-taken (1) + bx (3)
+    expect(core.cycles).toBe(53);
+  });
+
+  it("REV r3, r5 byte-reverses (and is not shadowed by the extend group)", () => {
+    const { core } = makeCore([...W(0xba2b), ...W(0x4770)]);
+    core.r[5] = 0x17221af7;
+    core.step();
+    expect(core.r[3]).toBe(0xf71a2217);
+  });
+
+  it("CBZ branches forward from pc+4", () => {
+    // cbz r0, #0 -> target is the second movs (skips movs r1,#1); bx lr
+    const code = [...W(0xb100), ...W(0x2101), ...W(0x2102), ...W(0x4770)];
+    const { core } = makeCore(code);
+    core.r[0] = 0;
+    core.run({ maxCycles: 100 });
+    expect(core.r[1]).toBe(2);
+  });
+
+  it("ITE block: exactly one of movs pair executes per condition", () => {
+    // cmp r0,#0 ; ite eq ; movs r1,#1 ; movs r1,#2 ; bx lr
+    const code = [
+      ...W(0x2800), // cmp r0, #0
+      ...W(0xbf0c), // ite eq
+      ...W(0x2101), // movs r1, #1 (then)
+      ...W(0x2102), // movs r1, #2 (else)
+      ...W(0x4770),
+    ];
+    const a = makeCore(code); a.core.r[0] = 0; a.core.run({ maxCycles: 100 });
+    expect(a.core.r[1]).toBe(1);
+    const b = makeCore(code); b.core.r[0] = 5; b.core.run({ maxCycles: 100 });
+    expect(b.core.r[1]).toBe(2);
+  });
+
+  it("BL round trip via push {lr} / pop {pc}", () => {
+    // push {lr} ; bl sub ; movs r0, #7 ; pop {pc} ; sub: movs r0, #3 ; bx lr
+    const code = [
+      ...W(0xb500), // push {lr}
+      ...W32(0xf000, 0xf802), // bl +4 -> sub at 0x100A
+      ...W(0x2007), // movs r0, #7
+      ...W(0xbd00), // pop {pc}
+      ...W(0x2003), // sub: movs r0, #3
+      ...W(0x4770), // bx lr
+    ];
+    const { core } = makeCore(code);
+    const res = core.run({ maxCycles: 100 });
+    expect(res).toBe("returned");
+    expect(core.r[0]).toBe(7); // sub set 3, return, then movs 7 overwrote
+  });
+
+  it("divide by zero: result 0 without DIV_0_TRP, UsageFault with it", () => {
+    // sdiv r0, r1, r2 = FB92 2001? encoding: hw0=0xFB90|(rn), hw1=(rd<<8)|(rm)
+    const code = [...W32(0xfb91, 0x2002), ...W(0x4770)]; // sdiv r0, r1, r2
+    const a = makeCore(code);
+    a.core.r[1] = 100; a.core.r[2] = 0;
+    a.core.run({ maxCycles: 100 });
+    expect(a.core.r[0]).toBe(0);
+    const b = makeCore(code);
+    b.core.r[1] = 100; b.core.r[2] = 0; b.core.div0Trp = true;
+    expect(() => b.core.step()).toThrow(BusFault);
+  });
+
+  it("unmapped read raises BusFault; undefined instruction throws", () => {
+    // Bus that faults on any data access (models unmapped space).
+    const faultBus: Bus = {
+      fetch16: (a) => (a === 0x1000 ? 0x6800 : 0x4770), // ldr r0, [r0] ; bx lr
+      read: (a) => { throw new BusFault("bus", a, "unmapped"); },
+      write: () => ({ wait: 0 }),
+    };
+    const core = new Cm4Core(faultBus);
+    core.pc = 0x1000; core.sp = 0x9000; core.lr = 0xffffffff;
+    core.r[0] = 0xdead0000;
+    expect(() => core.step()).toThrow(BusFault);
+    const u = makeCore([...W(0xffff), ...W(0xffff)]);
+    expect(() => u.core.step()).toThrow(UndefinedInstruction);
+  });
+
+  it("faults-as-exceptions: undefined instruction enters the UsageFault handler", () => {
+    const { core, mem } = makeCore([...W(0xde00), ...W(0x4770)]); // UDF #0 (permanently undefined)
+    // Vector table at 0x2000: UsageFault vector (exc 6) at 0x2000+24.
+    const vt = 0x2000;
+    const handler = 0x3000;
+    const put32 = (addr: number, v: number) => { for (let i = 0; i < 4; i++) mem.set(addr + i, (v >> (8 * i)) & 0xff); };
+    put32(vt + 24, handler | 1);
+    // handler: bx lr (returns via EXC_RETURN in lr after entry)
+    mem.set(handler, 0x70); mem.set(handler + 1, 0x47);
+    core.vtor = vt;
+    core.faultsAsExceptions = true;
+    core.step();
+    expect(core.ipsr).toBe(6);
+    expect(core.pc).toBe(handler);
+  });
+});
+
+describe("aes128 (harness-boundary substitute)", () => {
+  it("matches the FIPS-197 vector", () => {
+    const key = Uint8Array.from({ length: 16 }, (_, i) => i);
+    const pt = Uint8Array.from([0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff]);
+    expect(Buffer.from(aes128EncryptBlock(key, pt)).toString("hex")).toBe("69c4e0d86a7b0430d8cdb78070b4c55a");
+  });
+});
+
+// ---- real-image tests (skip when the corpus is absent) ---------------------
+
+const CORPUS = resolve(process.cwd(), "..", "firmware");
+const PKG_865 = resolve(process.cwd(), "public", "firmware", "V310.1.865.10_fota.bin");
+const RAW_865 = resolve(CORPUS, "unpacked_V310.1.865.10_fota.bin.raw");
+const SEG_V150 = resolve(process.cwd(), "..", "mp-build", "cm4_865_v150.bin");
+const haveCorpus = existsSync(RAW_865) && existsSync(PKG_865);
+
+describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
+  it("CRC-8 leaf verifies against the independent reference", () => {
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const r = benchCrc8(raw);
+    expect(r.verified).toBe(true);
+    expect(r.cycles).toBe(859);
+  });
+
+  it("NVDM checksum leaf reproduces the stored record checksum", () => {
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    expect(benchNvdmCksum(raw).verified).toBe(true);
+  });
+
+  it("scatter_copy leaf copies byte-exactly", () => {
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    expect(benchScatterCopy(raw).verified).toBe(true);
+  });
+
+  it("verified loader accepts the stock package and rejects a corrupted segment", () => {
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    expect(() => m.loadImage(pkg, raw)).not.toThrow();
+    const bad = new Uint8Array(raw);
+    bad[0xa8000 + 100] ^= 0xff; // flip a byte inside the CM4 segment
+    const m2 = new Ab1571Machine();
+    expect(() => m2.loadImage(pkg, bad)).toThrow(BootRejected);
+  });
+
+  it("boot reaches main() with no faults", () => {
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    const MAIN = 0x08261abc;
+    let steps = 0;
+    while (m.core.pc !== MAIN && steps < 5_000_000) {
+      m.core.step();
+      steps++;
+      if (m.core.halted) break;
+    }
+    expect(m.core.pc).toBe(MAIN);
+    expect(m.faultEvents.length).toBe(0);
+  });
+});
+
+describe.skipIf(!haveCorpus || !existsSync(SEG_V150))("MagicPairing SIV (v1.5.0 image)", () => {
+  it("AES-SIV encrypt of a 32-byte input matches the Python reference exactly", () => {
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const seg = new Uint8Array(readFileSync(SEG_V150));
+    const flat = new Uint8Array(raw.length);
+    flat.set(raw);
+    flat.set(seg, 0xa8000);
+    const r = benchSiv(flat);
+    expect(r.verified).toBe(true);
+    expect(r.cycles).toBe(10858);
+  });
+});
+
+describe("integrated SoC: DSP endpoint contract", () => {
+  it("mailbox round-trip: doorbell releases the DSP, service completes with both cycle stamps", () => {
+    const soc = new Ab1571Soc();
+    const m = soc.machine;
+    // CM4 side posts a message: msg slots + doorbell, inside the DSP window.
+    m.write(MB_MSG0, 4, 0x1234);
+    m.write(MB_MSG1, 4, 0x5678);
+    m.write(MB_DOORBELL_TO_DSP, 4, 1);
+    soc.pumpDsp(1);
+    expect(soc.dsp.released).toBe(true);
+    expect(soc.dsp.events.length).toBe(1);
+    const ev = soc.dsp.events[0];
+    expect(ev.msg0).toBe(0x1234);
+    // Service completes after the modelled latency in DSP cycles.
+    soc.pumpDsp(4);
+    expect(ev.dspCycleServiced).not.toBeNull();
+    expect(m.read(MB_DOORBELL_TO_DSP, 4).value).toBe(0);
+  });
+
+  it("audio-frame deadline accounting: on-time vs overrun", () => {
+    const soc = new Ab1571Soc();
+    const m = soc.machine;
+    const post = (deadlineCycles: number) => {
+      m.write(MB_MSG0, 4, 0xa0 << 24); // MSG_AUDIO_FRAME in the top byte
+      m.write(MB_MSG1, 4, deadlineCycles);
+      m.write(MB_DOORBELL_TO_DSP, 4, 1);
+      soc.pumpDsp(8);
+    };
+    post(100000); // generous deadline vs 200-cycle service latency
+    expect(soc.dsp.framesOnTime).toBe(1);
+    post(10); // impossible deadline: service latency alone exceeds it
+    expect(soc.dsp.framesOverrun).toBe(1);
+  });
+});

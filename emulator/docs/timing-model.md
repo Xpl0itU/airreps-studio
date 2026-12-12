@@ -1,0 +1,271 @@
+# AB1571AM timing model — clocks, memory, and what "1:1" can mean
+
+Date: 2026-12-12. Purpose: the parameter set the local firmware emulator
+(`emulator/cm4.ts`, `emulator/machine.ts`) times against, so that
+before/after benchmarks of recompiled firmware code are comparable. Every
+parameter is graded:
+
+- **FIRMWARE-PROVEN** — decoded from the S865 plaintext
+  (`unpacked_V310.1.865.10_fota.bin.raw`, cross-checked S705) by
+  disassembly or by a constant/table in the image.
+- **PUBLIC-DOC** — public product/distributor documentation for the
+  AB1571 family; not yet confirmed against this firmware.
+- **UNKNOWN** — no evidence yet; the emulator uses a stated placeholder
+  and flags results that depend on it.
+
+No personal names are used; "the maintainer" is the project owner.
+
+## 1. Clock tree
+
+| Parameter | Value | Grade | Evidence |
+|---|---|---|---|
+| XO / DCXO reference | 26 MHz | FIRMWARE-PROVEN | Literal `0x18CBA80` in the CKSYS rate table (flash `0x0833985C`) and at `0x081CC198`; register-field name strings `cksys_xo_clk_B00/B30/B60`, `dcxo_cfg_008` in rodata |
+| CKSYS register base | `0xA2020000` | FIRMWARE-PROVEN | Literal pools at `0x081CD8E8`, `0x081CDC78`, `0x081CE42C`, `0x08339570`…; field-name strings `cksys_230`, `cksys_280`, `cksys_304`, `cksys_bus_clk_300` match offsets used by the code (e.g. clock-gate set/clear at `+0x280/+0x284/+0x288`, a rate helper reads divider field `+0x230` bits [10:8] and returns freq/1, /2, /3) |
+| Clock-rate table (one mux domain) | 26 MHz, 24.938 MHz*, 199.5 MHz, 133 MHz, 99.75 MHz, 79.8 MHz, 156 MHz, 104 MHz | FIRMWARE-PROVEN (constants), domain attribution tentative | Literal table at `0x0833985C–0x0833987C`. 199.5/133/99.75/79.8 are exactly 399 MHz ÷ 2/3/4/5, i.e. a 399 MHz PLL post-divider family; 156/104 are 312 MHz ÷ 2/3. *0x17C841C = 24,938,524 Hz — an odd rate, possibly a fractional-divider audio-related source; identity unconfirmed |
+| CM4 maximum clock | 208 MHz | PUBLIC-DOC | Distributor project spec for AB1571D/AM-based solutions: "maximum speed of the main processor is 208 MHz" (= 26 MHz × 8, a clean XO multiple). The firmware's own DVFS operating-point table has **not** been isolated yet, so which rates the CM4 actually runs at in this build (and when it switches) is UNKNOWN |
+| CM4 boot clock | XO-derived (pre-PLL) | UNKNOWN (rate) | Boot code runs before any CKSYS programming we have traced; benchmarks therefore report cycles first and seconds at an explicitly stated clock (CLI `--clock`, default 208 MHz) |
+| DSP (HiFi Mini) maximum clock | 416 MHz | PUBLIC-DOC | Same distributor spec: "maximum speed of the DSP processor is 416 MHz" |
+| DSP operating clock in this firmware | — | UNKNOWN | No frequency constants in the DSP0 image (only 26 MHz XO references at seg0 `+0xABEC`, `+0xB380…`); the DSP clock is programmed by the CM4-side loader/clock driver, whose DSP branch has not been traced |
+| Audio PLL (APLL) | exists, rates audio-derived | FIRMWARE-PROVEN (existence only) | ATCI `AT+EAUDIO=TurnOnAPLL/TurnOffAPLL/QUERY_APLL`; audio-rate constants 98.304 / 49.152 / 24.576 MHz in rodata (48 kHz family ×2048/1024/512) |
+| DVFS | present | FIRMWARE-PROVEN (existence only) | ATCI `AT+DVFSDBG`, `AT+CPUFSET=(<freq_in_kHz>,…)`; operating points UNKNOWN (see CM4 max) |
+
+**Emulator consequence:** the core counts *cycles*, which are
+clock-independent. Cycle→time conversion uses the clock the user selects
+(default: 208 MHz for CM4 application code — the documented maximum and
+the rate performance work targets). A benchmark that runs under DVFS on
+hardware would need the operating point for its phase; until the DVFS
+table is isolated, treat absolute microseconds as "at 208 MHz" and trust
+the cycle deltas, which are exact under the model in §3.
+
+## 2. Memory map and sizes
+
+| Region | Address | Size | Grade | Evidence |
+|---|---|---|---|---|
+| Internal SPI flash | XIP `0x08000000–0x08800000`, masked alias `0x00000000–0x00800000` | 8 MiB | FIRMWARE-PROVEN | Dumper full-8mb preset; mover layout in every FOTA package |
+| CM4 app segment | XIP `0x081CA000`, len `0x19D000` (S865) | — | FIRMWARE-PROVEN | FOTA mover[1] |
+| CM4 SYSRAM | `0x04000000–0x04030000` | 192 KiB | FIRMWARE-PROVEN | Initial SP `0x04030000` (reset literal); scatter map in `decomp/s865-app-map.md` |
+| Second RAM window | `0x14200000…`, alias view `0x04200000…` | ≥ `0x9A300` used; modelled 768 KiB | FIRMWARE-PROVEN (use), size UNKNOWN | Scatter copies/zeroes up to `0x1429A2D8`; interleaved `0x042/0x142` ranges covering adjacent extents ⇒ the two views alias one physical RAM (cacheable vs non-cacheable, tentative) |
+| DSP shared/sysram window | `0x045xxxxx–0x046xxxxx` | modelled 2 MiB at `0x04500000` | FIRMWARE-PROVEN (existence), bounds UNKNOWN | DSP0 header table at seg0 `+0x48`: addresses `0x04540FF0`, `0x04680000`, `0x04691E70`, `0x04691F60`, `0x04691EF4` |
+| NVDM | flash `0x00408000` (masked), len `0x20000` | 128 KiB | FIRMWARE-PROVEN | FOTA mover[2]; sector format verified by decomp track (320 records) |
+| Chip-config block | `0xA2090000` | — | FIRMWARE-PROVEN | Reset writes `0x110`@+0x00, `0x02000012`@+0x04, `0x01260125`@+0x84, unlock `0x1456789A`@+0x0C |
+| Flash/cache controller | `0xE0180000`, `0xE0190000`, regs at `0xE0181000` | — | FIRMWARE-PROVEN | Reset calls setup at `0x08266298` keyed on version constant `0x00030000`; programs an 8 MiB flash window region. Consequence: the chip has an instruction/data cache over the flash window — see §4 |
+
+## 3. Cycle model (Cortex-M4 core, `emulator/cm4.ts`)
+
+Per-instruction base costs follow the ARM Cortex-M4 Technical Reference
+Manual instruction-timing table (integer core). The ones benchmarks lean
+on:
+
+| Instruction class | Cycles |
+|---|---|
+| ALU/MOV/shift-by-immediate, CMP/TST | 1 |
+| MUL, MLA/MLS, DSP multiplies (SMLAD etc.), long multiplies | 1 |
+| SDIV/UDIV | 2–12, data-dependent early termination (modelled approximation, §4) |
+| LDR/LDRB/LDRH/LDRS* | 2 + region wait |
+| STR/STRB/STRH | 2 + region wait |
+| LDRD/STRD | 3 + region waits |
+| LDM/STM/PUSH/POP | 1 + N transfers (+2 if PC loaded) |
+| Branch not taken | 1 |
+| Branch taken, BL, BX, BLX | 3 (includes 2-cycle pipeline refill) |
+| Load to PC | 4 (2 + refill) |
+| IT, NOP, MRS/MSR, CPS, barriers | 1 |
+| Exception entry / exit | 12 / 10 (ARM-documented stacking costs) |
+
+Region wait states added per data access (instruction fetch is charged
+through the base costs, which assume the documented zero-wait-state /
+cache-hit case):
+
+| Region | Extra wait/access | Grade |
+|---|---|---|
+| SYSRAM, 2nd RAM window, DSP sysram | 0 | assumption (on-chip SRAM, single-cycle fabric access is the platform norm) |
+| Flash XIP data read | +1 | UNKNOWN — placeholder; the cache (§2) makes most reads hits on hardware |
+| Flash write (NVDM/FOTA overlay) | +10 | UNKNOWN — placeholder; real NOR program times are µs-scale and driver-mediated, so any benchmark dominated by flash writes is measuring the placeholder, not the chip |
+| MMIO (peripheral buses) | +1 | UNKNOWN — placeholder for the AHB/APB bridge |
+
+## 4. Accuracy ceiling — what "1:1" cannot mean here (yet)
+
+Stated plainly, so benchmark results are never over-trusted:
+
+1. **Cycle counts are exact for the modelled core**, i.e. for straight-line
+   and branching integer code whose timing the TRM table determines.
+   They are the right basis for before/after optimisation deltas.
+2. **Flash behaviour is the biggest unknown.** The chip caches the flash
+   window (reset configures the controller). Cache hit/miss patterns,
+   prefetch, and the flash array's raw wait states are undocumented
+   (UNKNOWN above). Code that fits the cache times like SRAM on hardware
+   and in this model; code that thrashes it will run slower on hardware
+   than the model says. Data reads from flash carry a +1 placeholder.
+3. **Pipeline interlocks beyond the TRM table** (load-use stalls in
+   specific sequences, write-buffer effects on STR, bus contention with
+   the DSP and the BT controller sharing the fabric) are not modelled.
+   These are second-order (a cycle here and there), not systematic bias.
+4. **SDIV/UDIV early termination** is approximated from operand bit
+   lengths; exact divider stepping is not public. Divide-heavy code gets
+   approximately-right, not exact, counts.
+5. **Interrupt latency and exception timing** use the ARM-documented
+   stacking numbers; FPU lazy stacking on real silicon adds variance we
+   do not model (the core stacks eagerly).
+6. **Peripherals are functional stubs, not timing models** (SysTick and
+   NVIC are cycle-stepped because RTOS timing depends on them; UART,
+   timers, crypto engines, the BT radio and the DSP are not
+   cycle-modelled). Code that busy-polls a peripheral status bit will
+   either proceed immediately (stub returns ready) or be reported as a
+   spin by the emulator's stall detector — either way it is flagged, not
+   silently mistimed.
+7. **DVFS**: if the firmware changes the core clock at runtime, one
+   wall-clock number cannot describe a long run. The emulator reports
+   cycles; conversion is per-benchmark at a stated clock.
+
+## 5. DSP timing (Xtensa HiFi Mini) — feasibility assessment
+
+- Clock: 416 MHz maximum (PUBLIC-DOC); operating point in this firmware
+  UNKNOWN (programmed from the CM4 side; not yet traced). DSP RAM
+  windows are in §2.
+- **There is no open cycle-accurate HiFi Mini model.** Cadence's XT-ISS
+  (instruction-set simulator, part of the licensed Xtensa Xplorer
+  toolchain — the firmware's own DSOs are stamped XtensaTools-14.08) is
+  the only cycle-faithful route and is commercial. QEMU's Xtensa target
+  is functional, not cycle-accurate, and HiFi's AE register-file
+  instructions (the ones doing ANC filtering) are a large proprietary
+  extension a hand-written core would have to replicate exactly before
+  its cycle counts meant anything.
+- **Recommended route:** (a) functional DSP execution later via the
+  existing `dsp-emu/` scaffold for *behaviour* (ANC algorithm I/O), with
+  timing expressed as event timestamps against the 416 MHz ceiling and
+  measured audio-block budgets, not per-instruction cycles; (b) if true
+  DSP cycle counts ever become a hard requirement, license XT-ISS —
+  do not fake them with a hand model. Per the maintainer's safety rule,
+  ANC gain work stays inside the documented caps regardless of what any
+  emulator says.
+- This task therefore delivers **no DSP execution core** — deliberately,
+  rather than a stub dressed as accuracy. The CM4↔DSP boundary in the
+  CM4 emulator is a timing-stamped mailbox stub: writes are recorded
+  with their cycle time; the DSP is modelled as consuming them
+  instantaneously (documented simplification).
+
+## 6. AB1562 comparison (brief)
+
+The AB1562 (V5.2/V4.9/V1E models) plaintext shows the same architecture
+family (CKSYS-style clock block, CM4 + Xtensa DSP, NVDM). Its public
+ceiling is lower (the part predates AB1571), but no parameter from it
+was needed to time AB1571 code, and none is asserted here; if AB1562
+benchmarks are wanted later, its clock table should be extracted from
+its own image the same way §1 was, not borrowed from this document.
+
+## 7. Audio latency and the ANC deliverability deadline
+
+ANC is a race against acoustics: the anti-noise must be computed and
+emitted before the original sound travels from the feedforward (FF)
+microphone to the eardrum. Every term of the chain's latency spends
+from a fixed acoustic budget, and per-frame compute has a hard cycle
+deadline. This section grades each parameter as before
+(FIRMWARE-PROVEN / PUBLIC-DOC / MODELLED / UNKNOWN).
+
+### 7.1 The budget
+
+| Term | Value | Grade |
+|---|---|---|
+| Acoustic path, FF mic → eardrum (bud geometry) | ≈ 30–60 µs (a few mm of air path plus ear-canal propagation) | MODELLED (parameter of the test environment, not a chip property) |
+| ADC group delay (mic + decimation) | UNKNOWN — no firmware-visible constant found; the audio bridge takes it as a test parameter | UNKNOWN |
+| Frame/block buffering | one frame period (see 7.2) | MODELLED from the frame size below |
+| DSP compute per frame | measured by the emulator once DSP execution lands; budgeted in 7.2 | — |
+| DAC group delay | UNKNOWN — same status as ADC | UNKNOWN |
+| APLL audio clocks present in firmware | 98.304 / 49.152 / 24.576 MHz constants in rodata (FIRMWARE-PROVEN as constants; which one drives the ANC path is UNKNOWN) | FIRMWARE-PROVEN / UNKNOWN |
+
+End-to-end modelled latency = ADC delay + frame period + compute time
++ DAC delay. It must stay below the acoustic path delay or the
+anti-noise arrives after the sound it is meant to cancel at the
+eardrum; the feedback (FB) path still corrects the residual, which is
+why real ANC degrades gracefully rather than switching off — but the
+FF path's wideband cancellation is what the deadline buys.
+
+### 7.2 Frame size, sample rate, per-frame cycle budget
+
+The DSP image contains an enumerated sample-rate table (16 000,
+48 000, 96 000, 192 000 Hz adjacent constants, seg0 0x9D3B0–0x9D42C —
+FIRMWARE-PROVEN as a table; which rate the ANC path runs at is
+UNKNOWN; 48 kHz and 192 kHz are the candidates). ANC block/frame size
+is UNKNOWN from firmware evidence so far (frame-size strings exist for
+other audio features, e.g. compander 120/8, not for ANC). The bridge
+therefore treats frame size as a swept parameter:
+
+| Sample rate | Frame | Frame period | DSP cycle budget @ 416 MHz (PUBLIC-DOC max) | @ 208 MHz |
+|---|---|---|---|---|
+| 48 kHz | 32 | 666.7 µs | 277,333 cycles | 138,667 |
+| 48 kHz | 16 | 333.3 µs | 138,667 | 69,333 |
+| 192 kHz | 32 | 166.7 µs | 69,333 | 34,667 |
+| 192 kHz | 16 | 83.3 µs | 34,667 | 17,333 |
+
+Headroom = budget − measured compute; an optimisation is only a win
+if it holds or improves BOTH attenuation and headroom. Benchmark and
+bridge outputs report, per configuration: frames processed on time,
+overruns in modelled cycles, and the margin distribution — not just
+attenuation (docs/audio-bridge.md).
+
+### 7.3 Transient leakage
+
+A transient's leading edge passes the FF mic and reaches the eardrum
+before any frame containing it has been processed: the leak window is
+the end-to-end latency of §7.1, and adaptive filters additionally
+cannot converge on a one-shot event. The audio test set therefore
+includes transient cases (impulse, click train, door slam, keyboard
+strikes) and reports leakage = residual energy in the first N ms
+after onset relative to input energy in the same window, swept over
+frame size / modelled latency, so optimisations can be judged on the
+leak as well as on steady-state attenuation. The ANC lab
+(dsp-emu/anc_lab) carries these cases at model fidelity today; the
+bridge carries them at firmware fidelity in Phase 2.
+
+## 8. Integrated emulator architecture (one SoC, both cores)
+
+Both firmwares live in the same FOTA file and run on the same
+physical target — one bud is a CM4 application processor plus a HiFi
+DSP on one SoC, sharing the clock tree, SYSRAM and the CCNI/IPC
+boundary. The emulator mirrors that structure (emulator/soc.ts):
+
+- **One image in.** `Ab1571Soc.loadImage(pkg, raw)` runs the same
+  verified load as the CM4-only path (header SHA, segment SHAs, chip
+  match — rejection behaviour in docs/fault-model.md).
+- **One shared memory map.** The bus in machine.ts is the SoC fabric:
+  flash XIP, SYSRAM, the aliased RAM window, the DSP SYSRAM window,
+  PPB and MMIO stubs are the same storage for both cores. The DSP
+  image (mover segment 0) is visible to the CM4 exactly as on
+  hardware, and CM4 writes into the DSP window are timestamped events
+  the DSP endpoint consumes.
+- **One clock tree.** §1's tree (XO 26 MHz FIRMWARE-PROVEN; CM4
+  208 MHz / DSP 416 MHz PUBLIC-DOC maxima, operating points UNKNOWN)
+  is a single `ClockTree` value both cores derive from (core.ts).
+- **One time base, lockstep quanta.** The master time base is CM4
+  cycles. The scheduler advances cores in quanta of Q CM4 cycles
+  (default Q = 1024, ≈ 4.9 µs at 208 MHz); per quantum the DSP
+  advances Q × (dspHz/cm4Hz) of its own cycles. Cross-core effects
+  are visible to the peer at quantum boundaries, so measured
+  cross-core latency has a resolution of one quantum — shrink Q when
+  measuring IPC latency; the ANC deadline accounting (§7) uses the
+  same quantum accounting, so a frame posted by the CM4 is timestamped
+  in both domains (IpcEvent carries cm4Cycle + dspCycle stamps).
+- **Clean core interface.** `EmulatorCore` (core.ts): step(budget in
+  own-domain cycles) → consumed cycles, status(), reset(). The CM4
+  core implements it now (Cm4Adapter over machine.ts). The DSP side
+  is `DspEndpoint` (dspCore.ts): it implements the IPC/timing
+  contract — held-in-reset until released through the modelled CCNI
+  doorbell, mailbox service after a modelled latency (200 DSP cycles,
+  MODELLED — the real CCNI register map and service time are UNKNOWN),
+  completion doorbell + optional CM4 IRQ, and audio-frame deadline
+  accounting (on-time/overrun counts). Its internals execute no
+  Xtensa code (§5); the real Xtensa core drops in behind the same
+  interface, and the CM4 side needs no changes — and vice versa: the
+  DSP contract does not depend on CM4 internals either.
+- **CLI.** `emulator/run.sh --soc` boots the integrated SoC (one
+  image in, both cores up) and reports both cores' state, modelled
+  time on the master base, and the IPC event log.
+
+Integration status this phase: CM4 fully executing (boot to main()
+and into the runtime, §4 caveats); DSP endpoint contract live and
+test-covered (mailbox round-trip, deadline accounting); DSP internal
+execution stubbed per §5. In the stock boot run the DSP stays
+held-in-reset because the firmware's real release sequence writes
+the physical CCNI registers — which are UNKNOWN and therefore not
+yet the modelled doorbell; identifying them from the CM4 init code
+is the next evidence step, and until then the endpoint is exercised
+through the SoC test plumbing rather than by the stock boot.
