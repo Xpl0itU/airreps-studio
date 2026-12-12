@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import {
   aes128Cmac,
   aes128Ecb,
+  applyDeleteKeys,
   aesSivDecrypt,
   aesSivDecryptNoAd,
   aesSivEncrypt,
@@ -234,5 +235,69 @@ describe("NVKEY 0xFC20 record codec (mp_nv_record_t)", () => {
       accEncKey: new Uint8Array(16),
     };
     expect(mpNvRecordLooksValid(zeroed)).toBe(false);
+  });
+
+  describe("DeleteKeys (AACP 0x0032) — fixed semantics (F3)", () => {
+    // Deterministic stand-in for the firmware RNG: each call returns the
+    // next counter-filled block, so regenerated keys are predictable and
+    // guaranteed different from the provisioned ones.
+    const makeRng = () => {
+      let ctr = 0xa0;
+      return () => {
+        const b = new Uint8Array(16);
+        b.fill(ctr);
+        ctr += 0x11;
+        return b;
+      };
+    };
+    const provisioned: MpNvRecord = {
+      ...sample,
+      hasFcCloud: true,
+      fcCloudIrkWire: hex("504f4e4d4c4b4a494847464544434241"),
+    };
+
+    it("drops the cloud keys AND the BLE identity (the F3 fix)", () => {
+      const after = applyDeleteKeys(provisioned, makeRng());
+      // Cloud/session state gone, exactly as the shipped build did:
+      expect(after.hasCloudKeys).toBe(false);
+      expect(after.accRatchet).toBe(1);
+      expect(after.accKey).toEqual(new Uint8Array(16));
+      expect(after.accHint).toEqual(new Uint8Array(16));
+      // The fix: fc-cloud material and the host address are gone too —
+      // the shipped build left all three in place.
+      expect(after.hasFcCloud).toBe(false);
+      expect(after.fcCloudIrkWire).toEqual(new Uint8Array(16));
+      expect(after.masterCloudAddr).toEqual(new Uint8Array(6));
+      // The fix: identity keys are fresh, non-zero and different, so the
+      // record still passes the firmware's own boot validity check but
+      // no longer resolves to the pre-forget identity.
+      expect(after.accIrk).not.toEqual(provisioned.accIrk);
+      expect(after.accEncKey).not.toEqual(provisioned.accEncKey);
+      expect(after.accIrk.some((v) => v !== 0)).toBe(true);
+      expect(after.accEncKey.some((v) => v !== 0)).toBe(true);
+      expect(mpNvRecordLooksValid(after)).toBe(true);
+      // Serialised form: only magic, ratchet=1 and the two fresh keys
+      // are non-zero anywhere in the 100-byte record.
+      const bytes = serializeMpNvRecord(after);
+      expect(bytes.length).toBe(MP_NV_RECORD_SIZE);
+      expect(bytes.subarray(44, 92).every((v) => v === 0)).toBe(true);
+      expect(bytes.subarray(92, 100).every((v) => v === 0)).toBe(true);
+    });
+
+    it("does not mutate the input record", () => {
+      const before = serializeMpNvRecord(provisioned);
+      applyDeleteKeys(provisioned, makeRng());
+      expect(serializeMpNvRecord(provisioned)).toEqual(before);
+    });
+
+    it("mirrors mp_gen_nonzero_16: an all-zero RNG block is retried", () => {
+      let calls = 0;
+      const rng = () => {
+        calls++;
+        return calls === 1 ? new Uint8Array(16) : new Uint8Array(16).fill(0x5a);
+      };
+      const after = applyDeleteKeys(provisioned, rng);
+      expect(after.accIrk.every((v) => v === 0x5a)).toBe(true);
+    });
   });
 });

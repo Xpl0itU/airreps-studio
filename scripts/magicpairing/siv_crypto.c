@@ -48,7 +48,11 @@ static void xor16(uint8_t out[16], const uint8_t a[16], const uint8_t b[16]) {
 
 /* RFC 5297 Section 2.3: dbl(S) in GF(2^128), poly x^128 + x^7 + x^2 + x + 1. */
 static void gf128_dbl(const uint8_t in[16], uint8_t out[16]) {
-    uint8_t carry = (uint8_t)((in[0] & 0x80u) ? 0x87u : 0x00u);
+    /* Carry from the sign bit, written in shift form: this is the form the
+     * shipped v1.5.0 binary was compiled from (verified during the build
+     * reconstruction, see docs/icloud-connect-analysis.md F1) — the ternary
+     * form is semantically identical but compiles to different code. */
+    uint8_t carry = (uint8_t)(((int32_t)(int8_t)in[0] >> 31) & 0x87);
     for (int i = 0; i < 15; i++) {
         out[i] = (uint8_t)((in[i] << 1) | (in[i + 1] >> 7));
     }
@@ -96,6 +100,57 @@ static void aes128_cmac(const uint8_t key[16], const uint8_t *msg, size_t len, u
     mp_aes128_ecb(key, Y, mac);
 }
 
+/* F5 fix (fork): S2V for plaintext longer than the staging buffer in
+ * s2v_no_ad. Computes exactly the RFC 5297 result — T = pt with the final
+ * 16 bytes XORed with D, then AES-CMAC over T — by streaming the CBC-MAC
+ * chain, so no large stack buffer is needed. Previously a plaintext
+ * > 80 bytes fell through s2v_no_ad entirely and left the SIV output
+ * uninitialised (unreachable with today's 38/64-byte callers, but a
+ * latent bug one caller change away from firing). */
+static void s2v_no_ad_large(const uint8_t k1[16], const uint8_t *pt, size_t pt_len, uint8_t v[16]) {
+    uint8_t zero[16], D[16], L[16], K1[16], K2[16];
+    mp_memset(zero, 0, 16);
+    aes128_cmac(k1, zero, 16, D);
+    mp_aes128_ecb(k1, zero, L);
+    gf128_dbl(L, K1);
+    gf128_dbl(K1, K2);
+
+    size_t n = (pt_len + 15u) / 16u; /* number of CMAC blocks, >= 6 here */
+    int complete = ((pt_len % 16u) == 0);
+    uint8_t X[16], Y[16], last_block[16];
+    mp_memset(X, 0, 16);
+
+    /* Chain every block before the D-XOR window verbatim. The window is
+     * the final 16 plaintext bytes: exactly the last block when the
+     * length is a multiple of 16, otherwise it straddles the last two
+     * blocks (offset `rem` into the penultimate block). */
+    size_t verbatim = complete ? (n - 1u) : (n - 2u);
+    for (size_t i = 0; i < verbatim; i++) {
+        xor16(Y, X, pt + i * 16u);
+        mp_aes128_ecb(k1, Y, X);
+    }
+    if (complete) {
+        for (int i = 0; i < 16; i++) {
+            last_block[i] = (uint8_t)(pt[(n - 1u) * 16u + (size_t)i] ^ D[i]);
+        }
+        xor16(last_block, last_block, K1);
+    } else {
+        size_t rem = pt_len - (n - 1u) * 16u; /* 1..15 */
+        uint8_t blk[16], padded[16];
+        mp_memcpy(blk, pt + (n - 2u) * 16u, 16);
+        for (size_t i = rem; i < 16u; i++) blk[i] ^= D[i - rem];
+        xor16(Y, X, blk);
+        mp_aes128_ecb(k1, Y, X);
+        mp_memset(padded, 0, 16);
+        mp_memcpy(padded, pt + (n - 1u) * 16u, rem);
+        for (size_t i = 0; i < rem; i++) padded[i] ^= D[16u - rem + i];
+        padded[rem] = 0x80u;
+        xor16(last_block, padded, K2);
+    }
+    xor16(Y, X, last_block);
+    mp_aes128_ecb(k1, Y, v);
+}
+
 /* RFC 5297 Section 2.4 S2V(K1, [plaintext]) with ZERO AD components!
  * Verified against macOS bluetoothd ccsiv_one_shot(adata=NULL, adata_len=0). */
 static void s2v_no_ad(const uint8_t k1[16], const uint8_t *pt, size_t pt_len, uint8_t v[16]) {
@@ -105,7 +160,9 @@ static void s2v_no_ad(const uint8_t k1[16], const uint8_t *pt, size_t pt_len, ui
 
     /* Max MagicPairing plaintext is 64 bytes (38B Acc->Host, 64B Host->Acc). */
     uint8_t T[80];
-    if (pt_len >= 16u && pt_len <= sizeof(T)) {
+    if (pt_len > sizeof(T)) {
+        s2v_no_ad_large(k1, pt, pt_len, v);
+    } else if (pt_len >= 16u) {
         mp_memcpy(T, pt, pt_len);
         for (int i = 0; i < 16; i++) {
             T[pt_len - 16u + (size_t)i] ^= D[i];

@@ -374,6 +374,18 @@ uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) 
     st->nv.acc_ratchet = 1u;
     mp_memset(st->nv.acc_key, 0, 16);
     mp_memset(st->nv.acc_hint, 0, 16);
+    /* F3 fix (fork): a host-side "forget this device" must also drop the
+     * BLE identity. Previously the IRK/EncKey, the fc-cloud IRK and the
+     * provisioning host's address all survived DeleteKeys, so the buds
+     * kept advertising under the same identity (same RPA lineage, same
+     * advertisement encryption key) after the user removed them from
+     * iCloud. Clear the fc-cloud material and regenerate fresh per-unit
+     * IRK/EncKey — the same first-boot provisioning path as mp_init_hook —
+     * so a forgotten pair presents a brand-new identity. */
+    mp_memset(st->nv.fc_cloud_irk_wire, 0, 16);
+    mp_memset(st->nv.master_cloud_addr, 0, 6);
+    mp_gen_nonzero_16(st->nv.acc_irk);
+    mp_gen_nonzero_16(st->nv.acc_enc_key);
     mp_memset(st->lk_cache, 0, sizeof(st->lk_cache));
     mp_save_nv(st, 1);
     mp_rotate_ble_rpa(st);

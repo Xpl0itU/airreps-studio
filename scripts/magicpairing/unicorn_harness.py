@@ -1,0 +1,703 @@
+#!/usr/bin/env python3
+"""Unicorn emulation harness for the MagicPairing patch module.
+
+Upstream's v1.5.0 release notes state the shipped packages were "verified
+through full Unicorn ARM Cortex-M4 emulation against macOS libcorecrypto
+& bluetoothd vectors" — but neither the build nor that harness is in the
+repo (finding F1). This harness reconstructs the verification side: it
+loads a MagicPairing module image (shipped, rebuilt, or fixed) at its
+link base under Unicorn (ARMv7-M / Cortex-M4, Thumb), stubs the stock
+firmware functions the module calls (AES driver, RNG, NVKEY store,
+malloc, L2CAP/AACP/AWS send paths, BLE address setter, ...) with Python
+mocks that record everything, and then exercises the real module code:
+
+  * crypto vectors — KDF1/KDF2/KDF3, AES-SIV encrypt/decrypt (zero-AD,
+    the configuration the patch uses), BLE RPA derivation, checked
+    against an independent Python reference (RFC 5297/4493 constructions
+    over a pure-Python AES) and published RFC vectors where applicable;
+  * the full provisioning + session flow — mp_init_hook first-boot
+    identity generation, AACP SendKeys (0x0031) provisioning, AACP
+    RequestKeys (0x0030) responses, the CID 0x0030 Msg1 -> Msg2 -> Msg3
+    handshake with SIV verification on both sides, ratchet commit, and
+    the bt_gap_get_link_key hook serving the derived link key;
+  * BLE advertisement encryption against the per-unit EncKey;
+  * AACP DeleteKeys (0x0032) semantics — run with
+    --expect-deletekeys shipped|fixed to assert the shipped behaviour
+    (identity keys survive; finding F3) or the fixed behaviour
+    (identity regenerated, fc-cloud material cleared);
+  * mp_atci_stub + the ATCI table entries (finding F8) when a full CM4
+    image is supplied via --cm4.
+
+Usage:
+  unicorn_harness.py --model 865 --module module_865.bin \
+      [--elf module.elf] [--cm4 cm4_v150.bin] \
+      [--expect-deletekeys shipped|fixed]
+
+Without --elf, symbol offsets are the recovered shipped layout (the two
+models share it). With --elf, symbols are read from that ELF (nm).
+Nothing here touches hardware; it is an analysis/verification tool.
+"""
+
+import argparse
+import hashlib
+import struct
+import sys
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import unpack_tb  # noqa: E402  (pure-Python AES: aes_encrypt_block)
+
+from unicorn import (  # noqa: E402
+    Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_HOOK_CODE,
+)
+from unicorn.arm_const import (  # noqa: E402
+    UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
+    UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC,
+)
+
+CM4_BASE = 0x081CA000
+
+# Stock firmware addresses per model (airoha_targets.h).
+STOCK = {
+    "865": dict(
+        module_base=0x0822F300,
+        aes=0x081FC5BC, gen_random=0x081FC4FC, nvkey_read=0x081E63E0,
+        nvkey_write=0x081E640C, malloc=0x083096B0, local_bdaddr=0x08277978,
+        find_acl=0x08275274, alloc_pkt=0x08281AF0, l2cap_send=0x0827A9B4,
+        write_u32le=0x08281B3C, newton_send=0x08259EF4, newton_init=0x0825E02C,
+        orig_link_key=0x0821E66C, aws_send=0x0825A348, ble_set_raddr=0x08273CDC,
+        l2cap_list=0x1424150E, adv_buf=0x14208183, stock_enc_key=0x08317FCA,
+        atci_fields=[0x083118D0, 0x08311950],
+    ),
+    "705": dict(
+        module_base=0x0822F2E0,
+        aes=0x081FC59C, gen_random=0x081FC4DC, nvkey_read=0x081E63D8,
+        nvkey_write=0x081E6404, malloc=0x08301528, local_bdaddr=0x08273BF0,
+        find_acl=0x082714EC, alloc_pkt=0x0827DD68, l2cap_send=0x08276C2C,
+        write_u32le=0x0827DDB4, newton_send=0x08256A08, newton_init=0x0825A720,
+        orig_link_key=0x0821E64C, aws_send=0x08256E5C, ble_set_raddr=0x0826FF54,
+        l2cap_list=0x1424102A, adv_buf=0x14208513, stock_enc_key=0x0830FEC6,
+        atci_fields=[0x08309A54, 0x08309AD4],
+    ),
+}
+
+# Recovered shipped symbol offsets from the module base (both models).
+SHIPPED_SYMBOLS = {
+    "mp_aes128_ecb": 0x09C, "mp_aes_siv_encrypt": 0x306,
+    "mp_aes_siv_decrypt": 0x32C, "mp_kdf1_ratchet": 0x37A,
+    "mp_kdf2_siv_key": 0x3B0, "mp_kdf3_link_key": 0x3D8,
+    "mp_derive_ble_rpa": 0x40E, "mp_aacp_handle_ext": 0x9E8,
+    "mp_init_hook": 0xBC8, "mp_write_info_rsp_hi": 0xCA0,
+    "mp_gap_get_link_key": 0xCAC, "mp_ble_adv_encrypt": 0xD04,
+    "mp_atci_stub": 0xD74, "mp_l2cap_cid30_cb": 0x688,
+}
+
+FLASH_BASE, FLASH_SIZE = 0x08000000, 0x800000
+SRAM_BASE, SRAM_SIZE = 0x14000000, 0x400000
+RAM_BASE, RAM_SIZE = 0x20000000, 0x100000
+TRAP = 0x200FF000
+
+LOCAL_BDADDR = bytes([0x66, 0x55, 0x44, 0x33, 0x22, 0x11])   # LSB-first
+REMOTE_BDADDR = bytes([0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF])  # LSB-first
+
+
+# --------------------------------------------------------------------------
+# Independent Python reference (RFC 5297 zero-AD SIV, CMAC, patch KDFs, RPA)
+# --------------------------------------------------------------------------
+def _dbl(b):
+    out = bytearray(16)
+    carry = 0
+    for i in range(15, -1, -1):
+        out[i] = ((b[i] << 1) | carry) & 0xFF
+        carry = b[i] >> 7
+    if b[0] & 0x80:
+        out[15] ^= 0x87
+    return bytes(out)
+
+
+def ref_cmac(key, msg):
+    aes = unpack_tb.aes_encrypt_block
+    L = aes(key, bytes(16))
+    K1, K2 = _dbl(L), _dbl(_dbl(L))
+    n = max(1, (len(msg) + 15) // 16)
+    if msg and len(msg) % 16 == 0:
+        last = bytes(a ^ b for a, b in zip(msg[16 * (n - 1):16 * n], K1))
+    else:
+        rem = len(msg) - 16 * (n - 1)
+        tail = msg[16 * (n - 1):] + b"\x80" + bytes(15 - rem)
+        last = bytes(a ^ b for a, b in zip(tail, K2))
+    X = bytes(16)
+    for i in range(n - 1):
+        X = aes(key, bytes(a ^ b for a, b in zip(X, msg[16 * i:16 * i + 16])))
+    return aes(key, bytes(a ^ b for a, b in zip(X, last)))
+
+
+def ref_s2v(k1, pt):
+    D = ref_cmac(k1, bytes(16))
+    if len(pt) >= 16:
+        T = pt[:-16] + bytes(a ^ b for a, b in zip(pt[-16:], D))
+        return ref_cmac(k1, T)
+    pad = pt + b"\x80" + bytes(15 - len(pt))
+    return ref_cmac(k1, bytes(a ^ b for a, b in zip(_dbl(D), pad)))
+
+
+def ref_siv_encrypt(key32, pt):
+    v = ref_s2v(key32[:16], pt)
+    ctr = bytearray(v)
+    ctr[8] &= 0x7F
+    ctr[12] &= 0x7F
+    out = bytearray()
+    low = int.from_bytes(ctr[12:16], "big")
+    for off in range(0, len(pt), 16):
+        ctr[12:16] = low.to_bytes(4, "big")
+        low += 1
+        ks = unpack_tb.aes_encrypt_block(key32[16:], bytes(ctr))
+        out += bytes(a ^ b for a, b in zip(pt[off:off + 16], ks))
+    return v + bytes(out)
+
+
+def ref_kdf1(key, steps):
+    k = bytearray(key)
+    for _ in range(steps):
+        k = bytearray(unpack_tb.aes_encrypt_block(bytes(k), bytes(16)))
+    return bytes(k)
+
+
+def ref_kdf2(acc_key):
+    aes = unpack_tb.aes_encrypt_block
+    return aes(acc_key, b"bt_aessivauthent") + aes(acc_key, b"bt_aessivencrypt")
+
+
+def ref_kdf3(rand2, acc_rand):
+    aes = unpack_tb.aes_encrypt_block
+    t1 = aes(rand2, acc_rand)
+    t2 = aes(acc_rand, bytes(16))
+    return bytes(a ^ b for a, b in zip(t1, t2))
+
+
+def ref_rpa(irk_le, rand3):
+    irk_be = irk_le[::-1]
+    pt = bytearray(16)
+    pt[13] = (rand3[0] & 0x3F) | 0x40
+    pt[14] = rand3[1]
+    pt[15] = rand3[2]
+    e = unpack_tb.aes_encrypt_block(irk_be, bytes(pt))
+    return bytes([e[15], e[14], e[13], pt[15], pt[14], pt[13]])
+
+
+# --------------------------------------------------------------------------
+# Emulator with stock-function mocks
+# --------------------------------------------------------------------------
+class Harness:
+    def __init__(self, model, module, symbols, cm4=None):
+        self.cfg = STOCK[model]
+        self.symbols = symbols
+        self.uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+        uc = self.uc
+        uc.mem_map(FLASH_BASE, FLASH_SIZE)
+        uc.mem_map(SRAM_BASE, SRAM_SIZE)
+        uc.mem_map(RAM_BASE, RAM_SIZE)
+        if cm4:
+            uc.mem_write(CM4_BASE, cm4)
+        uc.mem_write(self.cfg["module_base"], module)
+        if cm4:
+            pass  # stock enc key already in place via the CM4 image
+        else:
+            uc.mem_write(self.cfg["stock_enc_key"], bytes(range(16)))
+        # RAM layout
+        self.heap = 0x20001000
+        self.conn = 0x20002000
+        self.buf = 0x20003000        # generic argument buffers
+        self.pkt_pool = 0x20010000
+        self.pkt_next = self.pkt_pool
+        uc.mem_write(self.conn + 0x16, struct.pack("<H", 0x0042))
+        uc.mem_write(self.conn + 0x23, REMOTE_BDADDR)
+        uc.mem_write(0x20004000, LOCAL_BDADDR)
+        self.local_bdaddr_ptr = 0x20004000
+        # mock state / capture logs
+        self.nv = {}
+        self.rng_log = []
+        self._rng_state = 0x12345678
+        self.sent_l2cap = []   # (cid, bytes)
+        self.sent_aacp = []    # (slot, bytes)
+        self.sent_aws = []     # (event, bytes)
+        self.rpa_log = []      # 6-byte addresses
+        self.orig_link_key_calls = 0
+        self.failures = []
+        self._install_hooks()
+
+    # -- deterministic RNG (LCG, same family as the host C test) ----------
+    def _rand(self, n):
+        out = bytearray()
+        for _ in range(n):
+            self._rng_state = (self._rng_state * 1664525 + 1013904223) & 0xFFFFFFFF
+            out.append(self._rng_state >> 24)
+        return bytes(out)
+
+    # -- stock function mocks ---------------------------------------------
+    def _install_hooks(self):
+        cfg = self.cfg
+        table = {
+            cfg["aes"]: self._stub_aes,
+            cfg["gen_random"]: self._stub_random,
+            cfg["nvkey_read"]: self._stub_nv_read,
+            cfg["nvkey_write"]: self._stub_nv_write,
+            cfg["malloc"]: self._stub_malloc,
+            cfg["local_bdaddr"]: self._stub_local_bdaddr,
+            cfg["find_acl"]: self._stub_find_acl,
+            cfg["alloc_pkt"]: self._stub_alloc_pkt,
+            cfg["l2cap_send"]: self._stub_l2cap_send,
+            cfg["write_u32le"]: self._stub_write_u32le,
+            cfg["newton_send"]: self._stub_newton_send,
+            cfg["newton_init"]: self._stub_noop,
+            cfg["orig_link_key"]: self._stub_orig_link_key,
+            cfg["aws_send"]: self._stub_aws_send,
+            cfg["ble_set_raddr"]: self._stub_ble_raddr,
+        }
+        for addr, fn in table.items():
+            self.uc.hook_add(UC_HOOK_CODE, self._make_hook(fn),
+                             begin=addr, end=addr + 1)
+
+    def _make_hook(self, fn):
+        def hook(uc, address, size, _):
+            fn(uc)
+            uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
+        return hook
+
+    def _stub_aes(self, uc):
+        def bufptr(reg):
+            p = uc.reg_read(reg)
+            return struct.unpack("<I", uc.mem_read(p, 4))[0]
+        out_b, in_b, key_b = bufptr(UC_ARM_REG_R0), bufptr(UC_ARM_REG_R1), bufptr(UC_ARM_REG_R2)
+        ct = unpack_tb.aes_encrypt_block(bytes(uc.mem_read(key_b, 16)),
+                                         bytes(uc.mem_read(in_b, 16)))
+        uc.mem_write(out_b, ct)
+
+    def _stub_random(self, uc):
+        buf, n = uc.reg_read(UC_ARM_REG_R0), uc.reg_read(UC_ARM_REG_R1)
+        data = self._rand(n)
+        self.rng_log.append((n, data))
+        uc.mem_write(buf, data)
+
+    def _stub_nv_read(self, uc):
+        key_id, buf, sizep = (uc.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2))
+        if key_id in self.nv:
+            data = self.nv[key_id]
+            uc.mem_write(buf, data)
+            uc.mem_write(sizep, struct.pack("<I", len(data)))
+            uc.reg_write(UC_ARM_REG_R0, 0)
+        else:
+            uc.reg_write(UC_ARM_REG_R0, 1)
+
+    def _stub_nv_write(self, uc):
+        key_id, buf, n = (uc.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2))
+        self.nv[key_id] = bytes(uc.mem_read(buf, n))
+        uc.reg_write(UC_ARM_REG_R0, 0)
+
+    def _stub_malloc(self, uc):
+        n = uc.reg_read(UC_ARM_REG_R0)
+        p = self.heap
+        self.heap += (n + 7) & ~7
+        uc.reg_write(UC_ARM_REG_R0, p)
+
+    def _stub_local_bdaddr(self, uc):
+        uc.reg_write(UC_ARM_REG_R0, self.local_bdaddr_ptr)
+
+    def _stub_find_acl(self, uc):
+        uc.reg_write(UC_ARM_REG_R0, self.conn)
+
+    def _stub_alloc_pkt(self, uc):
+        n = uc.reg_read(UC_ARM_REG_R1)
+        p = self.pkt_next
+        self.pkt_next += (n + 15) & ~15
+        uc.reg_write(UC_ARM_REG_R0, p)
+
+    def _stub_l2cap_send(self, uc):
+        cid, data, n = (uc.reg_read(r) for r in (UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3))
+        self.sent_l2cap.append((cid, bytes(uc.mem_read(data, n))))
+
+    def _stub_write_u32le(self, uc):
+        dst, val = uc.reg_read(UC_ARM_REG_R0), uc.reg_read(UC_ARM_REG_R1)
+        uc.mem_write(dst, struct.pack("<I", val))
+
+    def _stub_newton_send(self, uc):
+        slot, buf, n = (uc.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2))
+        self.sent_aacp.append((slot, bytes(uc.mem_read(buf, n))))
+
+    def _stub_noop(self, uc):
+        pass
+
+    def _stub_orig_link_key(self, uc):
+        info = uc.reg_read(UC_ARM_REG_R0)
+        self.orig_link_key_calls += 1
+        uc.mem_write(info + 22, b"\xff")  # key_type = invalid (not found)
+
+    def _stub_aws_send(self, uc):
+        ev, data, n = (uc.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2))
+        self.sent_aws.append((ev, bytes(uc.mem_read(data, n))))
+
+    def _stub_ble_raddr(self, uc):
+        self.rpa_log.append(bytes(uc.mem_read(uc.reg_read(UC_ARM_REG_R0), 6)))
+
+    # -- calling helpers ----------------------------------------------------
+    def call(self, sym, *args):
+        uc = self.uc
+        addr = self.cfg["module_base"] + self.symbols[sym]
+        for reg, val in zip((UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3), args):
+            uc.reg_write(reg, val)
+        uc.reg_write(UC_ARM_REG_SP, 0x20080000)
+        uc.reg_write(UC_ARM_REG_LR, TRAP | 1)
+        uc.emu_start(addr | 1, TRAP, count=4_000_000)
+        return uc.reg_read(UC_ARM_REG_R0)
+
+    def put(self, data, at=None):
+        at = self.buf if at is None else at
+        self.uc.mem_write(at, data)
+        return at
+
+    def get(self, at, n):
+        return bytes(self.uc.mem_read(at, n))
+
+    def check(self, label, cond, detail=""):
+        print(f"  [{'PASS' if cond else 'FAIL'}] {label}" + (f" — {detail}" if detail and not cond else ""))
+        if not cond:
+            self.failures.append(label)
+        return cond
+
+    # -- test groups ----------------------------------------------------------
+    def test_crypto(self):
+        print("== crypto vectors (module code vs independent reference) ==")
+        B = self.buf
+        # KDF1
+        key = bytes(range(16))
+        self.put(key, B)
+        self.call("mp_kdf1_ratchet", B, 5)
+        self.check("KDF1 ratchet x5", self.get(B, 16) == ref_kdf1(key, 5))
+        # KDF2
+        self.put(key, B)
+        self.call("mp_kdf2_siv_key", B, B + 0x100)
+        self.check("KDF2 SIV key", self.get(B + 0x100, 32) == ref_kdf2(key))
+        # KDF3
+        r2, ar = bytes(range(16, 32)), bytes(range(32, 48))
+        self.put(r2, B)
+        self.put(ar, B + 0x20)
+        self.call("mp_kdf3_link_key", B, B + 0x20, B + 0x40)
+        self.check("KDF3 link key", self.get(B + 0x40, 16) == ref_kdf3(r2, ar))
+        # AES-SIV zero-AD at the real sizes (38 / 64) and edge sizes
+        sivkey = bytes(range(32))
+        for n in (0, 1, 15, 16, 38, 64, 80):
+            pt = bytes((i * 7 + n) & 0xFF for i in range(n))
+            self.put(sivkey, B)
+            self.put(pt, B + 0x100)
+            self.call("mp_aes_siv_encrypt", B, B + 0x100, n, B + 0x200)
+            got = self.get(B + 0x200, n + 16)
+            self.check(f"AES-SIV encrypt len={n}", got == ref_siv_encrypt(sivkey, pt))
+            self.put(got, B + 0x300)
+            rc = self.call("mp_aes_siv_decrypt", B, B + 0x300, n + 16, B + 0x400)
+            self.check(f"AES-SIV decrypt len={n}",
+                       rc == 0 and self.get(B + 0x400, n) == pt)
+        # RPA
+        irk = bytes(range(16))
+        self.put(irk, B)
+        self.put(bytes([0xC3, 0x5A, 0x99]), B + 0x20)
+        self.call("mp_derive_ble_rpa", B, B + 0x20, B + 0x40)
+        self.check("BLE RPA (LE_AH)", self.get(B + 0x40, 6) == ref_rpa(irk, bytes([0xC3, 0x5A, 0x99])))
+
+    def _nv_record(self):
+        raw = self.nv.get(0xFC20)
+        if raw is None or len(raw) != 100:
+            return None
+        return dict(
+            magic=struct.unpack_from("<I", raw, 0)[0],
+            has_cloud=raw[4], has_fc=raw[5],
+            ratchet=struct.unpack_from("<I", raw, 8)[0],
+            irk=raw[12:28], enc=raw[28:44], key=raw[44:60], hint=raw[60:76],
+            fc=raw[76:92], master=raw[92:98], raw=raw)
+
+    def test_handshake(self):
+        print("== provisioning + CID 0x0030 handshake ==")
+        self.call("mp_init_hook")
+        rec = self._nv_record()
+        if not self.check("init created NV record", rec is not None):
+            return
+        self.check("init identity is per-unit random (non-zero)",
+                   rec["irk"] != bytes(16) and rec["enc"] != bytes(16))
+        self.check("init registered RPA", len(self.rpa_log) >= 1)
+        if self.rpa_log:
+            # rotate_ble_rpa draws rand4[4]; derive consumes rand4[0..2].
+            rand4 = next((d for n, d in self.rng_log if n == 4), None)
+            if rand4 is not None:
+                self.check("init RPA matches ah(IRK, prand)",
+                           self.rpa_log[-1] == ref_rpa(rec["irk"], rand4[0:3]))
+        irk0, enc0 = rec["irk"], rec["enc"]
+
+        # --- AACP SendKeys provisioning (host -> buds) ---
+        acc_key = bytes(range(0x40, 0x50))
+        acc_hint = bytes(range(0x50, 0x60))
+        pkt = bytearray(7)
+        pkt[4] = 0x31
+        pkt[6] = 2
+        for t, v in ((0x0008, acc_key), (0x0010, acc_hint)):
+            pkt += struct.pack("<HH", t, 16) + v
+        self.put(bytes(pkt), self.buf)
+        rc = self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+        rec = self._nv_record()
+        self.check("SendKeys handled", rc == 1)
+        self.check("SendKeys stored cloud key+hint, ratchet=1",
+                   rec and rec["has_cloud"] == 1 and rec["key"] == acc_key
+                   and rec["hint"] == acc_hint and rec["ratchet"] == 1)
+        self.check("SendKeys synced record to partner (AWS 0x5A)",
+                   any(ev == 0x5A and data == rec["raw"] for ev, data in self.sent_aws))
+
+        # --- AACP RequestKeys (buds -> host) ---
+        self.sent_aacp.clear()
+        pkt = bytearray(8)
+        pkt[4] = 0x30
+        struct.pack_into("<H", pkt, 6, 0x0105)
+        self.put(bytes(pkt), self.buf)
+        self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+        ok = False
+        if self.sent_aacp:
+            resp = self.sent_aacp[-1][1]
+            if resp[:6] == b"\x04\x00\x04\x00\x31\x00":
+                off, seen = 7, {}
+                for _ in range(resp[6]):
+                    t, ln = struct.unpack_from("<HH", resp, off)
+                    seen[t] = resp[off + 4:off + 4 + ln]
+                    off += 4 + ln
+                ok = (seen.get(0x0001) == irk0 and seen.get(0x0004) == enc0
+                      and seen.get(0x0100) == struct.pack("<I", 1))
+        self.check("RequestKeys returns per-unit IRK/EncKey/ratchet", ok)
+
+        # --- Msg1 -> Msg2 ---
+        host_rand1 = bytes(range(0x60, 0x70))
+        host_ratchet = 3  # stored 1 -> exercises KDF1 x2
+        pdu = bytearray([0x01, 0x01, 3])
+        for t, v in ((0x0010, acc_hint), (0x0020, host_rand1),
+                     (0x0100, struct.pack("<I", host_ratchet))):
+            pdu += struct.pack("<HH", t, len(v)) + v
+        self._run_cb(bytes(pdu))
+        msg2 = next((d for cid, d in self.sent_l2cap if cid == 0x0030), None)
+        if not self.check("Msg1 elicited Msg2 on CID 0x0030", msg2 is not None):
+            return
+        pend_key = ref_kdf1(acc_key, host_ratchet - 1)
+        siv_key = ref_kdf2(pend_key)
+        ok = msg2[0] == 0x02 and msg2[1] == 0x01
+        siv_ct = None
+        if ok:
+            t, ln = struct.unpack_from("<HH", msg2, 3)
+            ok = t == 0x0080 and ln == 54
+            siv_ct = msg2[7:7 + 54]
+        acc_rand = None
+        if ok:
+            pt = self._ref_siv_decrypt(siv_key, siv_ct)
+            ok = pt is not None
+            if ok:
+                acc_rand = pt[:16]
+                ok = (pt[16:32] == host_rand1
+                      and pt[32:38] == LOCAL_BDADDR[::-1])
+        self.check("Msg2 SIV verifies; echoes host rand + own BD_ADDR", ok)
+        if acc_rand is None:
+            return
+
+        # --- Msg3 -> status + link key ---
+        host_rand2 = bytes(range(0x70, 0x80))
+        pt_host = host_rand1 + host_rand2 + acc_rand + acc_hint
+        siv3 = ref_siv_encrypt(siv_key, pt_host)
+        pdu = bytearray([0x03, 0x01, 1]) + struct.pack("<HH", 0x0080, 80) + siv3
+        self.sent_l2cap.clear()
+        self._run_cb(bytes(pdu))
+        status = next((d for cid, d in self.sent_l2cap if cid == 0x0030), None)
+        self.check("Msg3 accepted -> status SUCCESS",
+                   status == b"\xff\x01\x00")
+        rec = self._nv_record()
+        self.check("ratchet committed to NV after Msg3",
+                   rec and rec["ratchet"] == host_ratchet and rec["key"] == pend_key)
+        # --- link-key hook serves the derived key ---
+        info = self.buf + 0x500
+        self.put(bytes(24), info)  # address at 0; key 6..22; key_type at 22
+        self.put(REMOTE_BDADDR, info)
+        self.call("mp_gap_get_link_key", info)
+        got = self.get(info, 24)
+        self.check("gap_get_link_key returns KDF3 key, type 0x05",
+                   got[6:22] == ref_kdf3(host_rand2, acc_rand) and got[22] == 0x05
+                   and self.orig_link_key_calls == 0)
+
+    def _ref_siv_decrypt(self, key32, siv_ct):
+        if len(siv_ct) < 16:
+            return None
+        v, ct = siv_ct[:16], siv_ct[16:]
+        ctr = bytearray(v)
+        ctr[8] &= 0x7F
+        ctr[12] &= 0x7F
+        out = bytearray()
+        low = int.from_bytes(ctr[12:16], "big")
+        for off in range(0, len(ct), 16):
+            ctr[12:16] = low.to_bytes(4, "big")
+            low += 1
+            ks = unpack_tb.aes_encrypt_block(key32[16:], bytes(ctr))
+            out += bytes(a ^ b for a, b in zip(ct[off:off + 16], ks))
+        if ref_s2v(key32[:16], bytes(out)) != v:
+            return None
+        return bytes(out)
+
+    def _run_cb(self, pdu):
+        ind = self.buf + 0x600
+        payload_at = self.put(pdu, self.buf + 0x700)
+        self.put(struct.pack("<HHIH", 0x0042, 0x0030, payload_at, len(pdu)), ind)
+        self.call("mp_l2cap_cid30_cb", 3, 0, ind)
+
+    def test_siv_large(self, expect):
+        print(f"== AES-SIV beyond the 80-byte staging buffer (F5, expect: {expect}) ==")
+        B = self.buf
+        sivkey = bytes(range(32))
+        for n in (100, 200):
+            pt = bytes((i * 7 + n) & 0xFF for i in range(n))
+            self.put(sivkey, B)
+            self.put(pt, B + 0x100)
+            self.call("mp_aes_siv_encrypt", B, B + 0x100, n, B + 0x400)
+            got = self.get(B + 0x400, n + 16)
+            matches = got == ref_siv_encrypt(sivkey, pt)
+            if expect == "fixed":
+                self.check(f"AES-SIV encrypt len={n} matches RFC 5297 reference",
+                           matches)
+            else:
+                # Shipped s2v_no_ad leaves its output uninitialised past
+                # 80 bytes (finding F5) — undefined behaviour, reported
+                # for the record, not asserted.
+                print(f"  [INFO] shipped len={n}: output "
+                      f"{'happens to match' if matches else 'does NOT match'} "
+                      f"the reference (uninitialised-output path)")
+
+    def test_ble_adv(self):
+        print("== BLE advertisement encryption ==")
+        rec = self._nv_record()
+        if not rec:
+            print("  (skipped — no state; run after handshake test)")
+            return
+        adv = self.cfg["adv_buf"]
+        probe = bytes([0x11, 0x22, 0x33])
+        self.put(probe, adv + 0x10)
+        self.call("mp_ble_adv_encrypt")
+        pt = bytearray(16)
+        pt[1], pt[2], pt[3] = probe
+        want = unpack_tb.aes_encrypt_block(rec["enc"], bytes(pt))
+        self.check("adv payload tail = AES-ECB(EncKey, probe)",
+                   self.get(adv + 0x0F, 16) == want)
+
+    def test_deletekeys(self, expect):
+        print(f"== DeleteKeys semantics (expect: {expect}) ==")
+        before = self._nv_record()
+        if not before or before["has_cloud"] != 1:
+            print("  (skipped — device not provisioned)")
+            return
+        pkt = bytearray(7)
+        pkt[4] = 0x32
+        self.put(bytes(pkt), self.buf)
+        self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+        after = self._nv_record()
+        self.check("DeleteKeys clears cloud keys + ratchet",
+                   after and after["has_cloud"] == 0 and after["key"] == bytes(16)
+                   and after["hint"] == bytes(16) and after["ratchet"] == 1)
+        if expect == "shipped":
+            self.check("F3 (shipped): IRK/EncKey survive DeleteKeys",
+                       after["irk"] == before["irk"] and after["enc"] == before["enc"])
+            self.check("F3 (shipped): fc IRK + master addr survive DeleteKeys",
+                       after["fc"] == before["fc"] and after["master"] == before["master"])
+        else:
+            self.check("F3 (fixed): IRK/EncKey regenerated, non-zero",
+                       after["irk"] != before["irk"] and after["enc"] != before["enc"]
+                       and after["irk"] != bytes(16) and after["enc"] != bytes(16))
+            self.check("F3 (fixed): fc IRK + master addr cleared",
+                       after["fc"] == bytes(16) and after["master"] == bytes(6))
+
+    def test_atci(self, cm4):
+        print("== ATCI stub + F8 table entries ==")
+        rc = self.call("mp_atci_stub", self.buf)
+        self.check("mp_atci_stub returns 1 (success)", rc == 1)
+        if cm4 is None:
+            print("  (no table image supplied: table-entry check skipped —")
+            print("   the entries are a property of a patched CM4; for rebuilt")
+            print("   modules pass the CM4 the build script produced from the")
+            print("   same link via --atci-cm4)")
+            return
+        stub = (self.cfg["module_base"] + self.symbols["mp_atci_stub"]) | 1
+        names = []
+        for field in self.cfg["atci_fields"]:
+            val = struct.unpack_from("<I", cm4, field - CM4_BASE)[0]
+            name_ptr = struct.unpack_from("<I", cm4, field - 4 - CM4_BASE)[0]
+            end = cm4.index(b"\x00", name_ptr - CM4_BASE)
+            names.append(cm4[name_ptr - CM4_BASE:end].decode("ascii", "replace"))
+            self.check(f"ATCI handler @{field:#x} -> mp_atci_stub", val == stub)
+        print(f"  (entries are for: {', '.join(names)})")
+
+
+def load_symbols(elf):
+    import shutil
+    import subprocess
+    nm = os.environ.get("MP_NM") or shutil.which("arm-none-eabi-nm")
+    if not nm:
+        raise SystemExit("arm-none-eabi-nm not found (set MP_NM)")
+    out = subprocess.run([nm, "--print-size", elf],
+                         capture_output=True, text=True, check=True)
+    syms = {}
+    base = None
+    for line in out.stdout.splitlines():
+        p = line.split()
+        if len(p) == 4 and p[2] in "tT":
+            syms[p[3]] = int(p[0], 16)
+            if p[3] == "xor16":
+                base = int(p[0], 16)
+    if base is None:
+        raise SystemExit(f"xor16 not found in {elf}")
+    return {k: v - base for k, v in syms.items()}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", choices=sorted(STOCK), required=True)
+    ap.add_argument("--module", required=True, help="module image (0x1F80 bytes)")
+    ap.add_argument("--elf", help="ELF the module was linked from (symbols via nm)")
+    ap.add_argument("--cm4", help="full CM4 image (stock data; F8 table "
+                                  "checks when the module is the shipped one)")
+    ap.add_argument("--atci-cm4", help="patched CM4 produced from the same "
+                                       "link as --module (F8 table checks "
+                                       "for rebuilt modules)")
+    ap.add_argument("--expect-deletekeys", choices=("shipped", "fixed"),
+                    default="shipped")
+    ap.add_argument("--expect-f5", choices=("shipped", "fixed"), default=None,
+                    help="defaults to --expect-deletekeys")
+    args = ap.parse_args()
+
+    with open(args.module, "rb") as f:
+        module = f.read()
+    cm4 = None
+    if args.cm4:
+        with open(args.cm4, "rb") as f:
+            cm4 = f.read()
+    atci_cm4 = None
+    if args.atci_cm4:
+        with open(args.atci_cm4, "rb") as f:
+            atci_cm4 = f.read()
+    elif not args.elf:
+        atci_cm4 = cm4  # shipped module: its own CM4 carries its entries
+    symbols = load_symbols(args.elf) if args.elf else dict(SHIPPED_SYMBOLS)
+
+    h = Harness(args.model, module, symbols, cm4)
+    h.test_crypto()
+    h.test_siv_large(args.expect_f5 or args.expect_deletekeys)
+    h.test_handshake()
+    h.test_ble_adv()
+    h.test_deletekeys(args.expect_deletekeys)
+    h.test_atci(atci_cm4)
+    print()
+    if h.failures:
+        print(f"RESULT: {len(h.failures)} FAILURE(S): {h.failures}")
+        return 1
+    print("RESULT: all checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

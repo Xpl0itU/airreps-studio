@@ -37,6 +37,43 @@ published source — the compile/link/patch step that produced them is not in
 the repo. The verify scripts were likewise not extended to check the
 MagicPairing region or hooks (their CM4 diff-range lists predate v1.5.0).
 
+**F1 status — build reconstructed by this fork (Task H).**
+`scripts/magicpairing/build_magicpairing.py` now compiles, links, patches
+and repacks the module from source. The recovered build is: Arm GNU
+Toolchain **GCC 15.2.1**, `-mcpu=cortex-m4 -mthumb -Os -fno-builtin
+-ffreestanding -ffunction-sections -fdata-sections`, linked with an
+explicit section order recovered from the shipped module (siv_crypto.o in
+cgraph order — `xor16` first — then magicpairing.o, then the trampolines,
+then .rodata), 0xFF-padded to the full 0x1F80 slot. The script applies the
+complete patch set (module placement, the six B.W/BL hook sites per model
+encoded from the linked symbol table, the `bt_gap_get_link_key`
+literal-pool pointer, and the two ATCI pointer patches — see F8) and can
+repack a patched CM4 into a FOTA package with recomputed region and header
+hashes. Its branch encoder reproduces all 12 shipped hook words exactly,
+which independently confirms the recovered per-model symbol addresses.
+
+Reproduction verdict — **fully characterised near-match, not
+byte-identical**: S865 2,587 of 1,691,648 CM4 bytes differ (99.85%
+identical), S705 2,590 of 1,658,880 (99.84%); in both models **zero**
+differing ranges fall outside the module region and hook sites, and 11
+module functions are byte-identical in place (xor16, the mp_mem*
+helpers, mp_aes128_ecb, AES-CMAC, s2v_no_ad, AES-CTR-SIV,
+mp_aes_siv_encrypt, mp_write_info_rsp_hi). The residual deltas are
+enumerated and all sit in compiler code generation: a 2-byte
+AND/BIC canonicalisation in gf128_dbl (the published ternary source form
+was also corrected to the shift form the shipped binary proves was used),
+a +4-byte block-placement difference in siv_decrypt that shifts downstream
+bytes, and block-layout differences of ≤0x10 bytes in five functions
+(mp_get_state, mp_send_aacp_keys, mp_l2cap_cid30_cb, mp_init_hook,
+mp_gap_get_link_key, mp_aacp_handle_ext/mp_aws_rx_handle). Flag variants
+(-O1/-O2/-Og, block-reordering and branch-probability toggles, LTO) were
+tried and rejected. The gap is consistent with a GCC 15.2 point/snapshot
+difference or minor unpublished source idioms. It does not block
+source-level fixes, but binaries built with the reconstructed build must
+be described as **behaviourally verified, not byte-identical** to the
+shipped build — and behavioural verification now exists (§5,
+`scripts/magicpairing/unicorn_harness.py`).
+
 ## 2. Mechanism, end to end
 
 MagicPairing is Apple's BR/EDR protocol for distributing a bud's identity
@@ -155,10 +192,12 @@ information response, advertising fixed-channel CID 0x0030 support
 ## 3. Patch anatomy
 
 - The compiled module is linked at **0x0822F300 (S865) / 0x0822F2E0 (S705)**,
-  length **0x1F80 (8,064 bytes)**, into a region that stock used for the
-  `AT+EAUDIO` / `AT+ENVDM` AT-command handlers — those two AT commands are
-  collateral: `mp_atci_stub` (returns success, does nothing) replaces their
-  behaviour.
+  length **0x1F80 (8,064 bytes)**, into a region that stock used for
+  AT-command handler code. The handlers that lived inside it were
+  `AT+ENVDM`'s and `AT+EVIB`'s (F8, resolved below); `AT+EAUDIO`'s handler
+  sits just before the region and survived. The two displaced commands are
+  collateral: `mp_atci_stub` (returns success, does nothing) replaces
+  their behaviour via ATCI table redirection.
 - Hooks into stock code (verified in the binaries, §4.2): two whole-function
   branch replacements (AACP unknown-opcode trampoline, AWS RX trampoline —
   both displaced-instruction trampolines from `trampoline.S`), one
@@ -166,7 +205,10 @@ information response, advertising fixed-channel CID 0x0030 support
   function-pointer literal patched in a literal pool (`bt_gap_get_link_key`
   path now points at `mp_gap_get_link_key`), and three BL call-site hooks
   (init, 0x0031 send, InfoRsp — by elimination against the source's hook
-  list), plus two 2-byte data patches not fully characterised (F8).
+  list), plus two ATCI table handler-field patches per model redirecting
+  the displaced AT commands to `mp_atci_stub` — each changes a 4-byte
+  field whose value differs from stock in only its low 2 bytes, which is
+  why they first appeared as "two 2-byte patches" (F8, resolved below).
 - All stock-function addresses are hard-coded per model in
   `airoha_targets.h` (AES driver, RNG, NVKEY read/write, malloc, L2CAP
   send, Newton AACP send/init, AWS send, BLE set-random-address, …). The
@@ -261,12 +303,50 @@ Appendix A.1/A.2 vectors** and RFC 4493 CMAC vectors in
 `emulator/magicpairing.test.ts`. The upstream C has no tests of its own;
 the model gives the fork a regression oracle for any future port or fix.
 
+**Execution-level verification (Task H).** Upstream's v1.5.0 release
+notes state both packages were "verified through full Unicorn ARM
+Cortex-M4 emulation against macOS libcorecrypto.dylib & bluetoothd
+vectors (KDF1/2/3, AES-SIV, BLE RPA LE_AH, full CID 0x0030 handshake,
+AWS Partner sync, InfoRsp bit 48, bt_gap_get_link_key, untouched DSP &
+ROFS)" — but the harness itself is not in the repo, any more than the
+build was. This fork reconstructed it as
+`scripts/magicpairing/unicorn_harness.py`: it loads a module image
+(shipped, rebuilt, or fixed) at its link base under Unicorn
+(ARMv7-M/Cortex-M4), mocks the stock functions the module calls (AES
+driver, RNG, NVKEY store, malloc, L2CAP/AACP/AWS send paths, BLE address
+setter) with recording Python stubs, and exercises the real module code:
+KDF1/2/3, AES-SIV at lengths 0–200 and BLE RPA against an independent
+Python reference; first-boot identity generation; AACP SendKeys
+provisioning and partner sync; RequestKeys responses; the full Msg1 →
+Msg2 → Msg3 handshake with SIV verified on both sides, ratchet commit,
+and the link-key hook serving the KDF3 key without falling through to
+the stock lookup; advertisement encryption against the per-unit EncKey;
+DeleteKeys semantics; and the ATCI stub/table (F8). Results: the
+**shipped** modules for both models pass every check, and the
+**reconstructed** build is behaviourally indistinguishable from shipped
+on the whole battery — including reproducing the F5 defect (§6), which
+the fixed build then passes. Two scope notes: (1) this validates the
+module code against protocol/crypto vectors; it says nothing about
+on-air behaviour against a real Apple host. (2) Upstream's release-notes
+claim likewise covers crypto/handshake vectors checked against macOS
+libraries — it does **not** by itself prove that macOS-initiated
+provisioning works end to end; that is the separate any-device pairing
+question analysed in §10, and the two should not be conflated.
+
 ## 6. Findings and risks
 
-- **F1 — Build is not reproducible from the repo** (§1). No script compiles
-  `scripts/magicpairing/` or applies the hooks; the verify scripts don't
-  cover the patch. Any future fix (including F3) currently has no
-  from-source path. *Highest-value follow-up.*
+- **F1 — Build was not reproducible from the repo** (§1). No script
+  compiled `scripts/magicpairing/` or applied the hooks; the verify
+  scripts didn't cover the patch. **Status: reconstructed by this fork**
+  (`scripts/magicpairing/build_magicpairing.py`, GCC 15.2.1, recovered
+  section order; §1 gives the full result). Reproduction is a fully
+  characterised near-match (99.85% byte-identical per model, zero diffs
+  outside module + hook sites), not byte-identical — the residual
+  compiler micro-differences are enumerated in §1. Behavioural
+  equivalence with the shipped build is proven under the reconstructed
+  Unicorn harness (§5). Fixes built with it (F3/F5) are therefore
+  source-verified and behaviour-verified, but must not be described as
+  verified reproductions of the shipped binary.
 - **F2 — Ratchet desync window.** The accessory only ratchets *forward* to
   the host's count and refuses jumps > 64 (`MP_MAX_RATCHET_JUMP`). A host
   whose iCloud-restored state is *behind* the buds' stored ratchet (or
@@ -274,22 +354,41 @@ the model gives the fork a regression oracle for any future port or fix.
   recovery path short of DeleteKeys + re-provisioning. Genuine-bud
   behaviour here is not publicly documented; flagged as an interop risk,
   not a proven bug.
-- **F3 — DeleteKeys leaves identity keys in place.** AACP 0x0032 clears
-  acc_key/acc_hint but keeps acc_irk, acc_enc_key, the fc-cloud IRK and the
-  master address, and RPA rotation continues on the old IRK. A user
-  "forgetting" the buds from iCloud would reasonably expect the BLE
-  identity to rotate too. Behavioural mismatch risk; one-line-ish fix in
-  `mp_aacp_handle_ext` (regenerate IRK/EncKey on delete) — not applied
-  here because of F1 (no way to rebuild/verify a patched binary yet).
+- **F3 — DeleteKeys leaves identity keys in place (shipped).** AACP 0x0032
+  clears acc_key/acc_hint but keeps acc_irk, acc_enc_key, the fc-cloud IRK
+  and the master address, and RPA rotation continues on the old IRK. A
+  user "forgetting" the buds from iCloud would reasonably expect the BLE
+  identity to rotate too. Confirmed dynamically under the Unicorn harness:
+  after 0x0032 on the shipped modules, IRK/EncKey/fc-IRK/master address
+  are byte-identical to before. **Status: fixed in this fork's source**
+  (`mp_aacp_handle_ext` now also zeroes the fc-cloud IRK and master
+  address and regenerates fresh per-unit IRK/EncKey before save + sync +
+  RPA rotation; the fixed semantics are pinned as a spec by the
+  `applyDeleteKeys` model and tests in `emulator/magicpairing.ts`).
+  Fixed packages for both models were built with the reconstructed build
+  and verified: repack hashes valid, non-CM4 segments byte-identical to
+  shipped v1.5.0, DeleteKeys behaviour confirmed under the harness, and
+  the fixed-vs-reproduction instruction diff confined to the two intended
+  functions. The fixed packages stay in the local firmware corpus only —
+  per the F1 caveat they are behaviour-verified, not byte-identical
+  reproductions, and nothing has been flashed anywhere.
 - **F4 — Single session slot.** One `mp_session_t`: a second host starting
   Msg1 mid-handshake overwrites the first session. On a product sold with
   multipoint, two Apple hosts racing at connect time will intermittently
   fail one handshake (retry recovers). Availability wart, not a security
   issue.
-- **F5 — Latent S2V edge.** `s2v_no_ad`'s staging buffer is 80 bytes; for a
-  plaintext > 80 bytes neither branch executes and the SIV output would be
-  uninitialised. Unreachable today (callers pass 38/64 bytes) but one
-  caller change away from a real bug. Worth a guard clause upstream.
+- **F5 — Latent S2V edge (shipped).** `s2v_no_ad`'s staging buffer is 80
+  bytes; for a plaintext > 80 bytes neither branch executes and the SIV
+  output is uninitialised. Unreachable today (callers pass 38/64 bytes)
+  but one caller change away from a real bug. Confirmed dynamically:
+  under the Unicorn harness the shipped modules' SIV output at 100 and
+  200 bytes does not match the RFC 5297 reference. **Status: fixed in
+  this fork's source** — `s2v_no_ad` now dispatches long inputs to a
+  streaming CBC-MAC (`s2v_no_ad_large`) that computes the exact RFC 5297
+  S2V without the staging buffer. The fixed code matches an independent
+  Python RFC 5297 reference at every length 0–255 on a host build, and
+  the fixed modules match the reference at 100/200 bytes under the
+  harness; lengths ≤ 80 are unchanged.
 - **F6 — AWS sync confidentiality/integrity rests entirely on the AWS
   link.** The full key record crosses to the partner in the clear at the
   AWS layer (event 0x5A, magic-checked only). That matches the trust model
@@ -301,10 +400,21 @@ the model gives the fork a regression oracle for any future port or fix.
   advertisements are encrypted with the stock key that ships in every unit
   — the clonable-identity issue from the stock analysis persists in that
   window.
-- **F8 — Two uncharacterised 2-byte patches** (S865: flash 0x083118D0 and
-  0x08311950; S705: 0x08309A54 / 0x08309AD4) ride along with the hook set.
-  They are data (not branches); likely ATCI/registration-table adjustments
-  for the stubbed AT commands, but this is inference, not verified.
+- **F8 — RESOLVED: the two "2-byte patches" are ATCI command-table
+  handler fields.** The ATCI table uses 16-byte records
+  {name_ptr, handler|1, flags/hash, 0}. The stock handlers for
+  **AT+ENVDM** and **AT+EVIB** lived inside the region the module
+  overwrote, so their table entries were redirected to `mp_atci_stub`:
+  S865 record fields at flash 0x083118D0 (AT+ENVDM; was 0x08230D85) and
+  0x08311950 (AT+EVIB; was 0x08230B69), both now 0x08230075; S705 at
+  0x08309A54 (AT+ENVDM; was 0x08230D65) and 0x08309AD4 (AT+EVIB; was
+  0x08230B49), both now 0x08230055. Each field is 4 bytes but shares its
+  high halfword with the stock value, hence the 2-byte diff footprint.
+  Verified statically (record names resolve in the image) and dynamically
+  (the harness calls through to the stub, which returns success, and
+  checks the entries in both the shipped and the fork-built CM4s). This
+  also corrects §3's earlier wording: the carved space cost ENVDM/EVIB
+  their handlers, not EAUDIO's.
 - **F9 — Factory-reset persistence unknown.** Whether the stock
   factory-reset path wipes a *custom* NVKEY id (0xFC20) is not determinable
   from the images. If it survives reset, the iCloud identity survives
@@ -355,16 +465,36 @@ the model gives the fork a regression oracle for any future port or fix.
   word assertions) plus a synthetic v1.5.0-shape loader test that always
   runs. Parser goldens for the v1.5.0 packages already existed
   (`emulator/emulator.test.ts`, refreshed with the upstream merge).
+- **Task H (build reconstruction + fixes):**
+  - `scripts/magicpairing/build_magicpairing.py` — the reconstructed
+    compile/link/patch/repack build (F1; §1).
+  - `scripts/magicpairing/unicorn_harness.py` — the reconstructed
+    Unicorn execution harness (§5); shipped, rebuilt and fixed modules
+    for both models pass its full battery, with DeleteKeys and >80-byte
+    SIV behaviour asserted per build generation.
+  - F3 fix in `scripts/magicpairing/magicpairing.c` and F5 fix in
+    `scripts/magicpairing/siv_crypto.c` (which also carries the gf128_dbl
+    source-form correction the shipped binary proves), with the fixed
+    DeleteKeys semantics pinned as a spec by `applyDeleteKeys` +
+    tests in `emulator/magicpairing.ts` / `magicpairing.test.ts`.
+  - Fixed FOTA packages for both models, built and verified locally;
+    they live in the local firmware corpus only (never in git, never
+    flashed).
 
 ## 9. Open questions / larger follow-ups (not implemented)
 
-1. Reproducible patch build: a script that compiles `scripts/magicpairing/`
-   with the repo's ARM toolchain + linker scripts, applies the seven hook
-   patches, repacks, and extends the verify scripts to assert the module
-   region and hook words (the assertions in `ab157x.test.ts` are a starting
-   spec). This unblocks F3/F5 fixes.
-2. F3 DeleteKeys semantics: decide (with genuine-bud evidence if obtainable)
-   whether IRK/EncKey should rotate on 0x0032, then patch + verify.
+1. ~~Reproducible patch build~~ — **done** (Task H, §1/§6-F1):
+   `build_magicpairing.py` compiles, links, applies all patches and
+   repacks; the Unicorn harness covers the module region behaviourally.
+   Remaining gap: byte-identical reproduction (enumerated compiler
+   micro-differences, §1) — closing it would need upstream's exact
+   toolchain snapshot or source idioms.
+2. ~~F3 DeleteKeys semantics~~ — **done in source** (Task H, §6-F3):
+   IRK/EncKey rotate and fc-cloud material is cleared on 0x0032, pinned
+   by the TS spec tests and verified under the harness on both models.
+   Still open: genuine-bud evidence for what Apple's own accessories do
+   on DeleteKeys (the fix follows the user's reasonable expectation, not
+   a captured genuine-bud trace).
 3. F9: determine whether stock factory reset clears NVKEY 0xFC20 (NVDM
    default-table analysis in the emulator).
 4. Studio NVKEY-lab decoding for 0xFC20 using the codec in
@@ -373,3 +503,15 @@ the model gives the fork a regression oracle for any future port or fix.
 5. Emulator: a simulated MagicPairing host (iPhone role) against the
    reference model, to regression-test any future accessory-side rework —
    only useful once item 1 exists.
+
+## 10. Addendum — pair-first on any Apple device (Task I)
+
+Upstream's setup flow is iPhone-first only; retail buds accept first
+pairing from any Apple device. Analysis + patch design (P1–P6:
+accumulating provisioning state, full CID 0x0030 message surface,
+RequestKeys completeness, scoped DeleteKeys, DID/advertisement audit,
+diagnostics flag) live in `~/workspace/airreps/icloud-anydevice-pairing.md`.
+Headline: the protocol and the genuine accessory are host-agnostic and
+macOS is a full provisioning host, so the gap is in TB's provisioning
+phase — handlers fitted to iOS's exact message pattern, plus partially
+verified macOS classification signals (DID vendor is the prime suspect).

@@ -282,3 +282,50 @@ export function mpNvRecordLooksValid(rec: MpNvRecord): boolean {
   const nonzero = (b: Uint8Array) => b.some((v) => v !== 0);
   return rec.magic === MP_NV_MAGIC && nonzero(rec.accIrk) && nonzero(rec.accEncKey);
 }
+
+/**
+ * AACP 0x0032 DeleteKeys semantics — the FIXED behaviour (fork fix F3,
+ * see docs/icloud-connect-analysis.md). This models the patched
+ * `mp_aacp_handle_ext` after the fix and is the spec the C is held to:
+ *
+ * A host-side "forget this device" must drop the whole iCloud identity,
+ * not just the session keys. The record keeps its magic, but:
+ *  - hasCloudKeys / hasFcCloud are cleared and the ratchet resets to 1,
+ *  - accKey / accHint are zeroed (as in the shipped build),
+ *  - fcCloudIrkWire and masterCloudAddr are zeroed (NEW in the fix —
+ *    the shipped build left both in place),
+ *  - accIrk / accEncKey are REGENERATED fresh and non-zero (NEW in the
+ *    fix — the shipped build kept them, so the BLE identity, RPA
+ *    lineage and advertisement encryption survived the "forget").
+ *
+ * `random16` supplies fresh randomness (the firmware uses
+ * mp_gen_nonzero_16 over the stock RNG: retry while all-zero, up to 8
+ * tries, then force 0xA5 into byte 0; that policy is mirrored here).
+ * The input record is not mutated.
+ */
+export function applyDeleteKeys(
+  rec: MpNvRecord,
+  random16: () => Uint8Array,
+): MpNvRecord {
+  const genNonzero16 = (): Uint8Array => {
+    for (let tries = 0; tries < 8; tries++) {
+      const b = new Uint8Array(random16().subarray(0, 16));
+      if (b.some((v) => v !== 0)) return b;
+    }
+    const b = new Uint8Array(16);
+    b[0] = 0xa5;
+    return b;
+  };
+  return {
+    magic: rec.magic,
+    hasCloudKeys: false,
+    hasFcCloud: false,
+    accRatchet: 1,
+    accIrk: genNonzero16(),
+    accEncKey: genNonzero16(),
+    accKey: new Uint8Array(16),
+    accHint: new Uint8Array(16),
+    fcCloudIrkWire: new Uint8Array(16),
+    masterCloudAddr: new Uint8Array(6),
+  };
+}
