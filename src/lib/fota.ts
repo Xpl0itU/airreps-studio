@@ -43,6 +43,8 @@ export interface FotaPackageInfo {
   targetBoard: string | null;
   movers: FotaMover[];
   regionShaCount: number;
+  /** Per-mover uncompressed partition SHA-256 digests parsed from TLV 0x0014. */
+  regionShas: string[];
   nvdmIncompatible: boolean;
   isAB1571Compatible: boolean;
 }
@@ -181,6 +183,7 @@ export async function parseFotaPackage(
   let targetBoard: string | null = null;
   const movers: FotaMover[] = [];
   let regionShaCount = 0;
+  const regionShas: string[] = [];
   let nvdmIncompatible = false;
 
   const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
@@ -209,6 +212,9 @@ export async function parseFotaPackage(
       }
     } else if (rtype === 0x0014 && val.length >= 4) {
       regionShaCount = vdv.getUint32(0, true);
+      for (let i = 0; i < regionShaCount && 4 + (i + 1) * 32 <= val.length; i++) {
+        regionShas.push(toHex(val.subarray(4 + i * 32, 4 + (i + 1) * 32)));
+      }
     } else if (rtype === 0x0020) {
       targetChip = readAscii(val);
     } else if (rtype === 0x0021) {
@@ -235,6 +241,7 @@ export async function parseFotaPackage(
     targetBoard,
     movers,
     regionShaCount,
+    regionShas,
     nvdmIncompatible,
     isAB1571Compatible,
   };

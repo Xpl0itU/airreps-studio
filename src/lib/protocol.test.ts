@@ -10,7 +10,13 @@ import {
   parseNullStrings,
   toHex,
 } from "./race";
-import { DemoTransport } from "./transport";
+import {
+  AIROHA_GATT_RX_UUID,
+  AIROHA_GATT_SERVICE_UUID,
+  AIROHA_GATT_TX_UUID,
+  DemoTransport,
+  WebBluetoothRaceTransport,
+} from "./transport";
 import {
   YFY_SETTING_ID,
   YfyDevice,
@@ -43,6 +49,11 @@ import {
   crc8Maxim,
   huilianLfsrEncrypt,
 } from "./huilian";
+import {
+  buildPartitionSha256Frame,
+  queryPartitionSha256,
+  verifyInstalledFirmware,
+} from "./firmwareVerify";
 import { dumpFlashRegion } from "./dumper";
 
 describe("RACE codec & stream parser", () => {
@@ -607,7 +618,206 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       expect(parsed.headerSha256).toBe(entry!.sha256);
       expect(parsed.targetProject).toBe(id.startsWith("s865") ? "S865" : "S705");
       expect(parsed.version).toMatch(suffix);
+
+      // Verify active-partition fingerprints match verified FOTA TLV 0x0012 movers & TLV 0x0014 digests.
+      expect(entry!.activePartitions).toBeDefined();
+      expect(parsed.movers.length).toBeGreaterThanOrEqual(4);
+      expect(parsed.regionShas.length).toBeGreaterThanOrEqual(4);
+      expect(entry!.activePartitions!.cm4).toEqual({
+        addr: parsed.movers[1].dstAddress,
+        length: parsed.movers[1].length,
+        sha256: parsed.regionShas[1],
+      });
+      expect(entry!.activePartitions!.rofs).toEqual({
+        addr: parsed.movers[3].dstAddress,
+        length: parsed.movers[3].length,
+        sha256: parsed.regionShas[3],
+      });
     }
+
+    // Every bundled entry must be uniquely identifiable by its (modelId, cm4, rofs) tuple.
+    const seen = new Set<string>();
+    for (const id of Object.keys(expectedSuffix)) {
+      const entry = COMMUNITY_FIRMWARES.find((f) => f.id === id)!;
+      const key = `${entry.modelId}:${entry.activePartitions!.cm4.sha256}:${entry.activePartitions!.rofs.sha256}`;
+      expect(seen.has(key)).toBe(false);
+      seen.add(key);
+    }
+  });
+});
+
+describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
+  it("encodes 0x0431 request frames with storageType, role, addr LE32, length LE32", () => {
+    const fAgent = buildPartitionSha256Frame(0, 0x001ca000, 0x0019d000);
+    expect(toHex(fAgent)).toBe("055a0c003104000000a01c0000d01900");
+    const fPartner = buildPartitionSha256Frame(1, 0x0046f000, 0x00032000);
+    expect(toHex(fPartner)).toBe("055a0c003104000100f0460000200300");
+  });
+
+  it("identifies latest recommended firmware on S865 and S705 with matching partner", async () => {
+    for (const [profile, expectedId] of [
+      ["865.10-ultra", "s865-865.10-ultra"],
+      ["705.59-ultra", "s705-705.59-ultra"],
+    ] as const) {
+      const transport = new DemoTransport(profile);
+      const race = new RaceClient(transport);
+      const dev = new YfyDevice(race);
+      await dev.handshakeAndRead();
+
+      const res = await dev.verifyInstalledFirmware();
+      expect(res.status).toBe("latest");
+      expect(res.matchedEntry?.id).toBe(expectedId);
+      expect(res.latestRecommended?.id).toBe(expectedId);
+      expect(res.cm4Sha256).toBe(res.matchedEntry?.activePartitions?.cm4.sha256);
+      expect(res.rofsSha256).toBe(res.matchedEntry?.activePartitions?.rofs.sha256);
+      expect(res.partnerMatchesAgent).toBe(true);
+      expect(res.detail).toMatch(/both earbuds match/i);
+      await race.close();
+    }
+  });
+
+  it("identifies outdated community builds even when NVDM 0xFC06 still reports stock version", async () => {
+    // DemoTransport("865.10-patched") reports V310.1.865.10 in 0xFC06, simulating a pre-tag build.
+    const transport = new DemoTransport("865.10-patched");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+    const { info } = await dev.handshakeAndRead();
+    expect(info.firmwareVersion).toBe("V310.1.865.10");
+
+    const res = await dev.verifyInstalledFirmware();
+    expect(res.status).toBe("outdated-community");
+    expect(res.matchedEntry?.id).toBe("s865-865.10-patched");
+    expect(res.latestRecommended?.id).toBe("s865-865.10-ultra");
+    expect(res.partnerMatchesAgent).toBe(true);
+    await race.close();
+
+    // Arcade shares CM4 with PATCH but differs in ROFS — must still resolve uniquely.
+    const arcadeTransport = new DemoTransport("865.10-arcade");
+    const arcadeRace = new RaceClient(arcadeTransport);
+    const arcadeRes = await verifyInstalledFirmware(arcadeRace);
+    expect(arcadeRes.status).toBe("outdated-community");
+    expect(arcadeRes.matchedEntry?.id).toBe("s865-865.10-arcade");
+    expect(arcadeRes.latestRecommended?.id).toBe("s865-865.10-ultra");
+    await arcadeRace.close();
+  });
+
+  it("identifies stock official firmware on S865 and S705", async () => {
+    for (const [profile, expectedId, recommendedId] of [
+      ["865.10", "s865-865.10-official", "s865-865.10-ultra"],
+      ["705.59", "s705-705.59-official", "s705-705.59-ultra"],
+    ] as const) {
+      const transport = new DemoTransport(profile);
+      const race = new RaceClient(transport);
+      const dev = new YfyDevice(race);
+      // Verify standalone call (reads NVKEY 0xFC06 + 0x0D00 without prior handshake).
+      const res = await dev.verifyInstalledFirmware();
+      expect(res.status).toBe("stock");
+      expect(res.matchedEntry?.id).toBe(expectedId);
+      expect(res.latestRecommended?.id).toBe(recommendedId);
+      expect(res.partnerMatchesAgent).toBe(true);
+      await race.close();
+    }
+  });
+
+  it("reports unrecognized when active flash does not match any catalog build", async () => {
+    // Older 865.8 stock build is not in the bundled catalog.
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+    await dev.handshakeAndRead();
+
+    const res = await dev.verifyInstalledFirmware();
+    expect(res.status).toBe("unrecognized");
+    expect(res.matchedEntry).toBeNull();
+    expect(res.latestRecommended?.id).toBe("s865-865.10-ultra");
+    expect(res.cm4Sha256).toHaveLength(64);
+    expect(res.rofsSha256).toHaveLength(64);
+    expect(res.partnerMatchesAgent).toBe(true);
+    await race.close();
+
+    // Custom chime pack: CM4 matches ULTRA, but ROFS is custom -> still unrecognized with helpful detail.
+    const custom = new DemoTransport("865.10-ultra");
+    custom.setActivePartitionSha256(
+      0,
+      0x0046f000,
+      0x00032000,
+      "deadbeef".repeat(8),
+    );
+    custom.setActivePartitionSha256(
+      1,
+      0x0046f000,
+      0x00032000,
+      "deadbeef".repeat(8),
+    );
+    const customRace = new RaceClient(custom);
+    const customRes = await verifyInstalledFirmware(customRace);
+    expect(customRes.status).toBe("unrecognized");
+    expect(customRes.detail).toMatch(/ROFS/i);
+    await customRace.close();
+  });
+
+  it("detects partner mismatch and handles unlinked partner / checkPartner=false", async () => {
+    const transport = new DemoTransport("865.10-ultra");
+    // Partner still on stock 865.10 while agent is on ULTRA.
+    transport.setActiveFirmwareEntry(1, "s865-865.10-official");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+    await dev.handshakeAndRead();
+
+    const mismatch = await dev.verifyInstalledFirmware();
+    expect(mismatch.status).toBe("latest");
+    expect(mismatch.matchedEntry?.id).toBe("s865-865.10-ultra");
+    expect(mismatch.partnerMatchesAgent).toBe(false);
+    expect(mismatch.detail).toMatch(/partner bud/i);
+
+    // Explicitly skipping partner check returns partnerMatchesAgent = null.
+    const skipped = await dev.verifyInstalledFirmware({ checkPartner: false });
+    expect(skipped.partnerMatchesAgent).toBeNull();
+
+    // Single bud (no AWS peer) returns partnerMatchesAgent = null.
+    transport.peerConnected = false;
+    const single = await verifyInstalledFirmware(race, {
+      firmwareVersion: "V310.1.865.10.ULTRA",
+    });
+    expect(single.partnerMatchesAgent).toBeNull();
+    await race.close();
+  });
+
+  it("returns unsupported when 0x0431 is rejected, times out, or model is uncataloged", async () => {
+    // Immediate non-zero 0x5B status error.
+    const errTransport = new DemoTransport("865.10-ultra");
+    errTransport.sha256Mode = "error";
+    const errRace = new RaceClient(errTransport);
+    const errRes = await verifyInstalledFirmware(errRace);
+    expect(errRes.status).toBe("unsupported");
+    expect(errRes.matchedEntry).toBeNull();
+    expect(errRes.cm4Sha256).toBeNull();
+    expect(errRes.rofsSha256).toBeNull();
+    expect(errRes.partnerMatchesAgent).toBeNull();
+    await errRace.close();
+
+    // Silent timeout (firmware without 0x0431 handler).
+    const toTransport = new DemoTransport("865.10-ultra");
+    toTransport.sha256Mode = "timeout";
+    const toRace = new RaceClient(toTransport);
+    expect(
+      await queryPartitionSha256(toRace, 0, 0x0046f000, 0x00032000, {
+        timeoutMs: 60,
+      }),
+    ).toBeNull();
+    const toRes = await verifyInstalledFirmware(toRace, { timeoutMs: 60 });
+    expect(toRes.status).toBe("unsupported");
+    await toRace.close();
+
+    // Uncataloged YFY project (e.g. S605).
+    const otherTransport = new DemoTransport("865.10");
+    const otherRace = new RaceClient(otherTransport);
+    const otherRes = await verifyInstalledFirmware(otherRace, {
+      firmwareVersion: "V310.1.605.12",
+    });
+    expect(otherRes.status).toBe("unsupported");
+    expect(otherRes.detail).toContain("S605");
+    await otherRace.close();
   });
 });
 
@@ -680,6 +890,123 @@ describe("HR (BullSuper) AT-over-SPP protocol & serial writes", () => {
     expect(await hr.setSerialLeft("NEWLEFT1234")).toBe("NEWLEFT1234");
     expect(await hr.setSerialRight("NEWRIGHT123")).toBe("NEWRIGHT123");
     await hr.close();
+  });
+});
+
+describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
+  it("chunks outgoing RACE frames, falls back to 20 B on GATT write error, and streams RX notifications", async () => {
+    const writes: Uint8Array[] = [];
+    let failLarge = true;
+    const rxListeners = new Set<(ev: Event) => void>();
+    const discListeners = new Set<() => void>();
+
+    const txChar = {
+      properties: { write: true, writeWithoutResponse: true },
+      startNotifications: async () => txChar,
+      writeValueWithResponse: async (value: BufferSource) => {
+        const bytes =
+          value instanceof Uint8Array
+            ? value.slice()
+            : ArrayBuffer.isView(value)
+              ? new Uint8Array(value.buffer, value.byteOffset, value.byteLength).slice()
+              : new Uint8Array(value).slice();
+        if (failLarge && bytes.length > 20) {
+          failLarge = false;
+          throw new Error("GATT write length rejected");
+        }
+        writes.push(bytes);
+      },
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    };
+    const rxChar = {
+      value: null as DataView | null,
+      properties: { notify: true },
+      startNotifications: async () => rxChar,
+      stopNotifications: async () => rxChar,
+      addEventListener: (_e: string, cb: (ev: Event) => void) => rxListeners.add(cb),
+      removeEventListener: (_e: string, cb: (ev: Event) => void) => rxListeners.delete(cb),
+    };
+    let gattConnected = true;
+    const gattServer = {
+      get connected() {
+        return gattConnected;
+      },
+      connect: async () => gattServer,
+      disconnect: () => {
+        gattConnected = false;
+      },
+      getPrimaryService: async (uuid: string) => {
+        expect(uuid).toBe(AIROHA_GATT_SERVICE_UUID);
+        return {
+          getCharacteristic: async (cuuid: string) => {
+            if (cuuid === AIROHA_GATT_TX_UUID) return txChar;
+            if (cuuid === AIROHA_GATT_RX_UUID) return rxChar;
+            throw new Error(`Unexpected characteristic ${cuuid}`);
+          },
+        };
+      },
+    };
+    const fakeDevice = {
+      name: "AirPods Pro 2 V5.2 TB",
+      gatt: gattServer,
+      addEventListener: (_e: string, cb: () => void) => discListeners.add(cb),
+      removeEventListener: (_e: string, cb: () => void) => discListeners.delete(cb),
+    };
+
+    const origNav = globalThis.navigator;
+    vi.stubGlobal("navigator", {
+      bluetooth: {
+        requestDevice: async (opts: {
+          acceptAllDevices?: boolean;
+          optionalServices?: string[];
+        }) => {
+          expect(opts.acceptAllDevices).toBe(true);
+          expect(opts.optionalServices).toContain(AIROHA_GATT_SERVICE_UUID);
+          return fakeDevice;
+        },
+      },
+    });
+    try {
+      const transport = await WebBluetoothRaceTransport.connect();
+      expect(transport.kind).toBe("webbluetooth");
+      expect(transport.connected).toBe(true);
+
+      const received: Uint8Array[] = [];
+      transport.onData((chunk) => received.push(chunk));
+
+      // Write 55 bytes -> first 55-byte attempt fails and transport falls back to 20-byte chunks.
+      const payload = new Uint8Array(55);
+      for (let i = 0; i < payload.length; i++) payload[i] = i & 0xff;
+      await transport.write(payload);
+      expect(writes.map((w) => w.length)).toEqual([20, 20, 15]);
+      const joined = new Uint8Array(55);
+      let off = 0;
+      for (const w of writes) {
+        joined.set(w, off);
+        off += w.length;
+      }
+      expect(joined).toEqual(payload);
+
+      // Simulate RX notification frame.
+      const frame = buildRaceFrame(RACE_CMD.GET_SDK_VERSION, new Uint8Array([0x41, 0x42]), RACE_TYPE_RESPONSE);
+      rxChar.value = new DataView(frame.buffer, frame.byteOffset, frame.byteLength);
+      for (const cb of rxListeners) {
+        cb({ target: rxChar } as unknown as Event);
+      }
+      expect(received).toHaveLength(1);
+      expect(received[0]).toEqual(frame);
+
+      let disconnected = false;
+      transport.onDisconnect(() => {
+        disconnected = true;
+      });
+      await transport.close();
+      expect(disconnected).toBe(true);
+      expect(transport.connected).toBe(false);
+    } finally {
+      vi.stubGlobal("navigator", origNav);
+    }
   });
 });
 

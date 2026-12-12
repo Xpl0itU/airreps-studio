@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Bluetooth,
+  Check,
   CircleCheck,
   CloudDownload,
   Copy,
@@ -20,6 +22,7 @@ import {
   HardDriveDownload,
   Layers,
   Play,
+  RefreshCw,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -46,6 +49,7 @@ import {
   type CommunityFirmwareEntry,
 } from "../lib/models";
 import { RACE_CMD, buildRaceFrame } from "../lib/race";
+import type { FirmwareVerificationResult } from "../lib/yfy";
 import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
 import { ChipBadge, ModelIcon } from "../components/Chipset";
 import { HuilianFotaCard } from "../components/HuilianFotaCard";
@@ -208,6 +212,11 @@ export function FirmwareTab() {
   const [ack, setAck] = useState(false);
   const [modelFilter, setModelFilter] = useState<string>("all");
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
+  const [verifying, setVerifying] = useState(false);
+  const [verifyResult, setVerifyResult] =
+    useState<FirmwareVerificationResult | null>(null);
+  const [verifyError, setVerifyError] = useState<string | null>(null);
+  const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
@@ -253,6 +262,35 @@ export function FirmwareTab() {
   // Link dropped while staged: the commit closure is dead, so release the lock with a clear message.
   const sessionId = session?.id ?? null;
   const flashSessionRef = useRef<number | null>(null);
+  useEffect(() => {
+    setVerifyResult(null);
+    setVerifyError(null);
+    setVerifying(false);
+  }, [sessionId]);
+
+  const runVerifyInstalled = async () => {
+    if (!yfy || locked || verifying) return;
+    setVerifying(true);
+    setVerifyError(null);
+    try {
+      const res = await yfy.yfy.verifyInstalledFirmware();
+      setVerifyResult(res);
+    } catch (e) {
+      setVerifyError(errorMessage(e));
+    } finally {
+      setVerifying(false);
+    }
+  };
+
+  const copyHash = async (label: string, hash: string) => {
+    const ok = await copyText(hash);
+    if (ok) {
+      setCopiedHash(label);
+      window.setTimeout(() => setCopiedHash((prev) => (prev === label ? null : prev)), 1800);
+      toast({ tone: "success", title: `${label} SHA-256 copied` });
+    }
+  };
+
   useEffect(() => {
     if (flash.phase === "staged" && flashSessionRef.current !== sessionId) {
       setFlash({
@@ -715,6 +753,216 @@ export function FirmwareTab() {
                   </>
                 )}
               </dl>
+
+              {yfy && (
+                <div className="mt-5 border-t border-line pt-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="eyebrow flex items-center gap-1.5">
+                      <ShieldCheck size={12} /> On-bud SHA-256
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={verifyResult ? RefreshCw : ShieldCheck}
+                      loading={verifying}
+                      disabled={locked || verifying}
+                      onClick={() => void runVerifyInstalled()}
+                    >
+                      {verifying
+                        ? "Hashing flash…"
+                        : verifyResult
+                          ? "Re-verify"
+                          : "Verify SHA-256"}
+                    </Button>
+                  </div>
+
+                  {!verifyResult && !verifyError && (
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-ink-3">
+                      Reads the active CM4 &amp; ROFS flash hashes directly from
+                      both buds (RACE <code className="font-mono">0x0431</code>)
+                      to confirm whether you’re on the latest community build.
+                    </p>
+                  )}
+
+                  {verifyError && (
+                    <div className="notice notice-bad mt-3 text-[12.5px]">
+                      <TriangleAlert size={15} className="mt-0.5 flex-none" />
+                      <span>{verifyError}</span>
+                    </div>
+                  )}
+
+                  {verifyResult && (
+                    <div className="mt-3 space-y-2.5">
+                      <div
+                        className={cx(
+                          "rounded-xl border px-3 py-2.5 text-[12.5px] leading-snug",
+                          verifyResult.status === "latest"
+                            ? "border-ok/35 bg-ok/10 text-ink"
+                            : verifyResult.status === "outdated-community" ||
+                                verifyResult.status === "unrecognized"
+                              ? "border-warn/35 bg-warn/10 text-ink"
+                              : "border-line bg-well text-ink-2",
+                        )}
+                      >
+                        <div className="flex items-start gap-2">
+                          {verifyResult.status === "latest" ? (
+                            <ShieldCheck
+                              size={16}
+                              className="mt-0.5 flex-none text-ok"
+                            />
+                          ) : verifyResult.status === "stock" ? (
+                            <CircleCheck
+                              size={16}
+                              className="mt-0.5 flex-none text-teal"
+                            />
+                          ) : verifyResult.status === "unsupported" ? (
+                            <ShieldAlert
+                              size={16}
+                              className="mt-0.5 flex-none text-ink-3"
+                            />
+                          ) : (
+                            <TriangleAlert
+                              size={16}
+                              className="mt-0.5 flex-none text-warn"
+                            />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="font-medium text-ink">
+                              {verifyResult.status === "latest"
+                                ? "Up to date · latest community build"
+                                : verifyResult.status === "outdated-community"
+                                  ? "Update available · older build installed"
+                                  : verifyResult.status === "stock"
+                                    ? "Verified official stock build"
+                                    : verifyResult.status === "unrecognized"
+                                      ? "Custom or unrecognized build"
+                                      : "On-bud SHA-256 check unavailable"}
+                            </div>
+                            <div className="mt-0.5 text-ink-2">
+                              {verifyResult.detail}
+                            </div>
+                            {verifyResult.partnerMatchesAgent !== null && (
+                              <div
+                                className={cx(
+                                  "mt-1.5 inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                                  verifyResult.partnerMatchesAgent
+                                    ? "border-ok/35 bg-ok/10 text-ok"
+                                    : "border-warn/40 bg-warn/15 text-warn",
+                                )}
+                              >
+                                {verifyResult.partnerMatchesAgent ? (
+                                  <>
+                                    <Check size={11} /> Both buds match
+                                  </>
+                                ) : (
+                                  <>
+                                    <TriangleAlert size={11} /> Partner bud
+                                    mismatch
+                                  </>
+                                )}
+                              </div>
+                            )}
+                            {verifyResult.status !== "latest" &&
+                              verifyResult.latestRecommended?.bundledUrl && (
+                                <div className="mt-2.5">
+                                  <Button
+                                    size="sm"
+                                    variant="primary"
+                                    icon={Sparkles}
+                                    disabled={locked || Boolean(fetching)}
+                                    onClick={() =>
+                                      void loadFromCatalog(
+                                        verifyResult.latestRecommended!,
+                                      )
+                                    }
+                                  >
+                                    Load latest{" "}
+                                    {
+                                      splitVersion(
+                                        verifyResult.latestRecommended.version,
+                                      ).code
+                                    }
+                                  </Button>
+                                </div>
+                              )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {(verifyResult.cm4Sha256 || verifyResult.rofsSha256) && (
+                        <details className="rounded-xl border border-line bg-well px-3 py-2 text-[12px]">
+                          <summary className="cursor-pointer select-none font-medium text-ink-2">
+                            Partition SHA-256 digests
+                          </summary>
+                          <div className="mt-2 space-y-1.5 font-mono text-[11.5px]">
+                            {verifyResult.cm4Sha256 && (
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-ink-3">CM4</span>
+                                <span className="truncate text-ink-2">
+                                  {verifyResult.cm4Sha256.slice(0, 12)}…
+                                  {verifyResult.cm4Sha256.slice(-8)}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-[11px] text-ink-3 hover:text-ink"
+                                  onClick={() =>
+                                    void copyHash("CM4", verifyResult.cm4Sha256!)
+                                  }
+                                >
+                                  {copiedHash === "CM4" ? (
+                                    <Check size={11} className="text-ok" />
+                                  ) : (
+                                    <Copy size={11} />
+                                  )}
+                                  Copy
+                                </button>
+                              </div>
+                            )}
+                            {verifyResult.rofsSha256 && (
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-ink-3">ROFS</span>
+                                <span className="truncate text-ink-2">
+                                  {verifyResult.rofsSha256.slice(0, 12)}…
+                                  {verifyResult.rofsSha256.slice(-8)}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-[11px] text-ink-3 hover:text-ink"
+                                  onClick={() =>
+                                    void copyHash(
+                                      "ROFS",
+                                      verifyResult.rofsSha256!,
+                                    )
+                                  }
+                                >
+                                  {copiedHash === "ROFS" ? (
+                                    <Check size={11} className="text-ok" />
+                                  ) : (
+                                    <Copy size={11} />
+                                  )}
+                                  Copy
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {yfy?.kind === "webbluetooth" && (
+                <div className="notice notice-warn mt-4 text-[12.5px]">
+                  <Bluetooth size={15} className="mt-0.5 flex-none" />
+                  <span>
+                    Connected over <strong>BLE GATT (Beta)</strong>. Settings,
+                    EQ, and SHA-256 verification work over BLE; for full 1.6 MB
+                    firmware flashing, use standard Bluetooth RFCOMM when
+                    available.
+                  </span>
+                </div>
+              )}
             </>
           ) : (
             <p className="text-[13.5px] text-ink-3">

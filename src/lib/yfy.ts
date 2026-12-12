@@ -16,6 +16,18 @@ import {
 } from "./race";
 
 import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
+import {
+  verifyInstalledFirmware as runVerifyInstalledFirmware,
+  type FirmwareVerificationResult,
+  type FirmwareVerificationStatus,
+  type VerifyInstalledFirmwareOptions,
+} from "./firmwareVerify";
+
+export type {
+  FirmwareVerificationResult,
+  FirmwareVerificationStatus,
+  VerifyInstalledFirmwareOptions,
+};
 
 export const YFY_SUB = {
   CHECK_DEVICE: 0x09,
@@ -689,6 +701,8 @@ export class YfyDevice {
   private useNewProtocol = true;
   private lastRawSettings: Uint8Array | null = null;
   private _capabilities: YfyCapabilities | null = null;
+  private lastFirmwareVersion: string | null = null;
+  private lastPeer: PeerDestination | null = null;
 
   constructor(public readonly race: RaceClient) {}
 
@@ -737,6 +751,8 @@ export class YfyDevice {
     const resolvedSettings: YfySettings = settings;
 
     const firmwareVersion = decodeAscii(fwRaw);
+    this.lastFirmwareVersion = firmwareVersion;
+    this.lastPeer = peer;
     this.requiresAppleName = /865\.10\b/.test(firmwareVersion ?? "") || !!appleNameRaw?.length;
     if (peer && this.requiresAppleName) {
       // A stale partner can become primary after a role swap. A missing read
@@ -1289,5 +1305,25 @@ export class YfyDevice {
       }
     }
     return true;
+  }
+
+  /**
+   * Read-only cryptographic verification of the active firmware installed in flash
+   * via `RACE 0x0431` (CM4 + ROFS partitions, plus optional partner bud sync check).
+   */
+  async verifyInstalledFirmware(
+    options: VerifyInstalledFirmwareOptions = {},
+  ): Promise<FirmwareVerificationResult> {
+    return runVerifyInstalledFirmware(this.race, {
+      firmwareVersion:
+        options.firmwareVersion !== undefined
+          ? options.firmwareVersion
+          : this.lastFirmwareVersion ?? undefined,
+      peer:
+        options.peer !== undefined
+          ? options.peer
+          : this.lastPeer ?? undefined,
+      ...options,
+    });
   }
 }

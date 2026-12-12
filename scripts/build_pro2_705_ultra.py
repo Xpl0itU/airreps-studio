@@ -4,23 +4,29 @@ Inputs:
   1. Stock V310.1.705.59_fota.bin (verified against official FlyCC SHA-256)
   2. Directory containing AirPods Pro chime sources and deep volume click WAVs
   3. Output path for V310.1.705.59_ultra_fota.bin
+  4. Optional output path for unpacked firmware image (for Unicorn ARM verification)
 
 Supply the local FOTA packer's FOTA_KEY_HEX and FOTA_IV_HEX through the environment.
 Requires cryptography and ffmpeg. Never connects to hardware or edits catalog files.
 
 Verified patches over stock V310.1.705.59 (all addresses verified from 705.59 disassembly):
-  1. Stock 0xFC04 Apple-mode gate at 0x825fd84 is ALREADY functional (returns FC04 != 0)
-     and is kept 100% untouched.
+  1. Unconditional 0xFC04 Apple-mode gate unlock at 0x825fd84 (`movs r0, #1; bx lr`)
+     so Mover 2 wiping NVDM never locks popup OFF.
   2. Default-ON popup fallback at 0x8259822 / 0x825987e when NVKEY 0xFB03 is absent
-     (preserves explicit 0xFB03=0/0x71 ON, 0xFB03=1 OFF, 0xFB03=2 conditional, and 0xFC04 gate).
-  3. Directional volume swipe clicks at 0x824c960 (+1 st up on prompt 0x2E / ROFS 0x010E,
+     (preserves explicit 0xFB03=0/0x71 ON, 0xFB03=1 OFF, 0xFB03=2 conditional).
+  3. Stock AACP 0x0002 capability packet at 0x830310b kept 100% untouched (retains
+     capId 0x24=1, 0x25=1, and stock 0x19=1 so BTAudioHALPlugin stays on standard
+     HFP/SCO 'tsco' mic transport for Live Translation).
+  4. Directional volume swipe clicks at 0x824c960 (+1 st up on prompt 0x2E / ROFS 0x010E,
      -1 st down on 0x32 / ROFS 0x0109, min 0x33 and max 0x34 preserved for A2DP 0..127 and HFP 0..15).
-  4. All 4 Bluetooth default name occurrences ("cc ultimate") updated to "AirPods Pro"
+  5. All 4 Bluetooth default name occurrences ("cc ultimate") updated to "AirPods Pro"
      (rodata 0x830f7a0 + NVDM 3901/F202/F203 with recalculated checksums).
-  5. Consistent firmware version "V310.1.705.59.ULTRA" in both TLV 0x0013 and NVDM 0xFC06
+  6. Consistent firmware version "V310.1.705.59.ULTRA" in both TLV 0x0013 and NVDM 0xFC06
      so AirReps Studio and RACE 0x1C07 identify the build cleanly as S705 ULTRA.
-  6. 14 AirPods Pro ROFS audio upgrades: 10 level-matched 48 kHz mono chimes + deep max/min
-     volume clicks + directional +1 st up / -1 st down clicks, with updated en-US.bin / zh-TW.bin.
+  7. 14 AirPods Pro ROFS audio upgrades: 10 level-matched 48 kHz mono chimes + deep max/min
+     volume clicks + directional +1 st up / -1 st down clicks, with Airoha-safe leading/trailing
+     silence framing and smooth quarter-sine fade-outs (prevents DAC ramp-up and EOF truncation
+     cuts), and updated en-US.bin / zh-TW.bin.
 """
 import hashlib
 import lzma
@@ -42,20 +48,27 @@ BOUNDS = (0x000000, 0x0A8000, NVDM_START, ROFS_START, 0x28F000)
 STOCK_705_59_SHA = '0fcdac7dcb2796e792811268cc6e22719f26db4f516f4b474ae1f727161d30d9'
 VERSION_TAG = b'V310.1.705.59.ULTRA'  # 19 bytes; fits 28-byte TLV 0x0013 & 0xFC06 buffer
 
-# Map ROFS slot -> (source filename, target peak dBFS matching stock, bitrate kbps)
+# Map ROFS slot -> (
+#   src_name, target_peak_db, bitrate_kbps,
+#   trim_start_ms, trim_end_ms, fade_in_ms, fade_out_ms, lead_pad_ms, trail_pad_ms
+# )
+# Leading silence clears Airoha AB1571AM DAC unmute / AWS prompt sync startup
+# (stock Connect=115ms, Disconnect=140ms, ANC/status=57-368ms, Slide=48-87ms).
+# Smooth quarter-sine fade-outs + 65-100ms trailing zero-coded MP3 frames prevent
+# abrupt mid-decay cutoffs and DSP MP3 EOF truncation (stock tail=45-200ms).
 CHIME_MAP = {
-    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -7.5, 96),
-    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -8.0, 96),
-    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -5.0, 96),
-    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -2.5, 96),
-    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -5.0, 96),
-    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -3.0, 96),
-    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -6.5, 80),
-    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -7.5, 96),
-    'Failed.mp3':                  ('error.mp3',       -3.5, 80),
-    'Doorbell.mp3':                ('findmy.mp3',      -4.0, 64),
-    'YFY_NT_Slide_Max.mp3':        ('slide_max.wav',   -8.0, 96),
-    'YFY_NT_Slide_Min.mp3':        ('slide_min.wav',   -8.0, 96),
+    'YFY_NT_Connect_or_InEar.mp3': ('connect.mp3',     -7.5, 80,  48,  727, 2, 65, 90, 100),
+    'YFY_NT_Disconnected.mp3':     ('disconnect.mp3',  -8.0, 80,  75,  712, 5, 65, 90, 100),
+    'YFY_NT_Noise_Anc_On.mp3':     ('anc.mp3',         -5.0, 64, 182, 1038, 2, 35, 65,  80),
+    'YFY_NT_Noise_Anc_Off.mp3':    ('ancoff.mp3',      -2.5, 64, 116,  949, 4, 35, 65,  80),
+    'YFY_NT_Noise_Adaptive.mp3':   ('adaptiveanc.mp3', -5.0, 64,  15, 1166, 5, 50, 65,  80),
+    'YFY_NT_Noise_Trans.mp3':      ('trasnparent.mp3', -3.0, 64,  80,  860, 4, 55, 65,  80),
+    'YFY_NT_Low_Bat.mp3':          ('lowbattery.mp3',  -6.5, 64, 120, 1090, 2, 40, 65,  80),
+    'mic-close-16kHz-16bit.mp3':   ('micmute.mp3',     -7.5, 64,  65,  330, 2, 15, 65,  80),
+    'Failed.mp3':                  ('error.mp3',       -3.5, 64, 165,  615, 8, 30, 65,  80),
+    'Doorbell.mp3':                ('findmy.mp3',      -5.0, 64,  90, 1330, 2, 15, 65,  80),
+    'YFY_NT_Slide_Max.mp3':        ('slide_max.wav',   -8.0, 80,   0,   90, 0, 20, 40,  65),
+    'YFY_NT_Slide_Min.mp3':        ('slide_min.wav',   -8.0, 80,   0,   90, 0, 20, 40,  65),
 }
 
 
@@ -109,9 +122,14 @@ def checksum(record):
     return bytes(sum(sum(b[k::2]) for b in sections) % 256 for k in (0, 1))
 
 
-def measure_mono_peak(path):
+def measure_mono_peak(path, trim_start_ms, trim_end_ms):
+    af = (
+        f'pan=mono|c0=0.5*c0+0.5*c1,'
+        f'atrim=start={trim_start_ms / 1000:.3f}:end={trim_end_ms / 1000:.3f},'
+        'asetpts=PTS-STARTPTS,volumedetect'
+    )
     p = subprocess.run(
-        ['ffmpeg', '-i', str(path), '-af', 'pan=mono|c0=0.5*c0+0.5*c1,volumedetect', '-f', 'null', '-'],
+        ['ffmpeg', '-i', str(path), '-ar', '48000', '-ac', '1', '-af', af, '-f', 'null', '-'],
         capture_output=True,
         text=True,
         check=True,
@@ -120,19 +138,46 @@ def measure_mono_peak(path):
     return float(m.group(1)) if m else 0.0
 
 
-def transcode_chime(src_path, target_peak_db, bitrate_kbps, semitones=0):
-    cur_peak = measure_mono_peak(src_path)
+def transcode_chime(
+    src_path,
+    target_peak_db,
+    bitrate_kbps,
+    trim_start_ms,
+    trim_end_ms,
+    fade_in_ms,
+    fade_out_ms,
+    lead_pad_ms,
+    trail_pad_ms,
+    semitones=0,
+):
+    cur_peak = measure_mono_peak(src_path, trim_start_ms, trim_end_ms)
     gain_db = target_peak_db - cur_peak
-    pitch_chain = ''
+    dur_ms = trim_end_ms - trim_start_ms
+    require(dur_ms > fade_in_ms + fade_out_ms, f'Invalid trim/fade window for {src_path.name}')
+
+    filters = [
+        'pan=mono|c0=0.5*c0+0.5*c1',
+        'aresample=48000',
+        f'atrim=start={trim_start_ms / 1000:.3f}:end={trim_end_ms / 1000:.3f}',
+        'asetpts=PTS-STARTPTS',
+    ]
+    if fade_in_ms > 0:
+        filters.append(f'afade=t=in:st=0:d={fade_in_ms / 1000:.3f}:curve=qsin')
+    if fade_out_ms > 0:
+        fade_out_st = (dur_ms - fade_out_ms) / 1000
+        filters.append(f'afade=t=out:st={fade_out_st:.3f}:d={fade_out_ms / 1000:.3f}:curve=qsin')
     if semitones != 0:
         rate = round(48000 * 2 ** (semitones / 12))
-        pitch_chain = f'asetrate={rate},aresample=48000,'
-    af = (
-        f'pan=mono|c0=0.5*c0+0.5*c1,{pitch_chain}'
-        'silenceremove=start_periods=1:start_duration=0:start_threshold=-52dB,'
-        'areverse,silenceremove=start_periods=1:start_duration=0:start_threshold=-55dB,areverse,'
-        f'volume={gain_db:.2f}dB,alimiter=limit=0.95'
-    )
+        filters.extend([f'asetrate={rate}', 'aresample=48000'])
+    filters.extend([
+        f'volume={gain_db:.2f}dB',
+        'alimiter=limit=0.95',
+        f'adelay={lead_pad_ms}:all=1',
+        f'apad=pad_dur={trail_pad_ms / 1000:.3f}',
+        'asetpts=N/SR/TB',
+    ])
+    af = ','.join(filters)
+
     with tempfile.TemporaryDirectory() as td:
         out_p = Path(td) / 'out.mp3'
         subprocess.run(
@@ -163,17 +208,17 @@ def entries(rofs):
         yield entry, bytes(rofs[offset:offset + size])
 
 
-def patch_aacp_live_translation(raw):
-    # Replace unhandled no-op capId 0x19 (entry [34] of 94-byte AACP 0x0002 capabilities
-    # packet at 0x0830310b) with capId 0x36 (farFieldUplinkModernCapability /
-    # PersonalHQTranslatorTransport). Preserves 94-byte length and numCaps=0x24.
+def verify_aacp_stock_caps(raw):
+    # Keep stock AACP 0x0002 capabilities packet at 0x0830310b untouched:
+    # capId 0x24=1 & 0x25=1 satisfy personalTranslatorCapability while stock 0x19=1
+    # avoids switching BTAudioHALPlugin far-field mic transport from HFP/SCO ('tsco')
+    # to Apple's proprietary H2 'tamp' transport (capId 0x36).
     pkt_off = 0x0830310b - BASE
     slot_off = 0x08303165 - BASE
     require(raw[pkt_off:pkt_off + 7] == bytes.fromhex('04000400020024'),
             'Unexpected 705.59 AACP 0x0002 capabilities header')
     require(raw[slot_off - 8:slot_off + 4] == bytes.fromhex('240125012101220119013101'),
             'Unexpected 705.59 AACP 0x0002 tail sequence')
-    raw[slot_off] = 0x36
 
 
 def patch_popup_default_on(raw):
@@ -279,13 +324,14 @@ def patch_nvdm_names_and_version(raw):
 
 def patch_rofs(raw, chimes_dir):
     replacements = {}
-    for rofs_name, (src_name, target_db, br) in CHIME_MAP.items():
+    for rofs_name, spec in CHIME_MAP.items():
+        src_name, *params = spec
         replacements[rofs_name.encode('ascii')] = transcode_chime(
-            chimes_dir / src_name, target_db, br
+            chimes_dir / src_name, *params
         )
     slide_wav = chimes_dir / 'slide_normal.wav'
-    click_down = transcode_chime(slide_wav, -11.0, 96, semitones=-1)
-    click_up = transcode_chime(slide_wav, -11.0, 96, semitones=1)
+    click_down = transcode_chime(slide_wav, -11.0, 80, 0, 90, 0, 20, 40, 65, semitones=-1)
+    click_up = transcode_chime(slide_wav, -11.0, 80, 0, 90, 0, 20, 40, 65, semitones=1)
     replacements[b'YFY_NT_Slide_Normal.mp3'] = click_down
 
     files = []
@@ -335,7 +381,7 @@ def build(src, chimes_dir, dest, unpacked_out=None):
         modes.CBC(bytes.fromhex(os.environ['FOTA_IV_HEX'])),
     )
     raw = bytearray(unpack(original, cipher))
-    patch_aacp_live_translation(raw)
+    verify_aacp_stock_caps(raw)
     patch_popup_default_on(raw)
     patch_swipes(raw)
     patch_nvdm_names_and_version(raw)
@@ -347,9 +393,13 @@ def build(src, chimes_dir, dest, unpacked_out=None):
     dest.write_bytes(result)
     if unpacked_out is not None:
         unpacked_out.write_bytes(raw)
+    cm4_sha = digest(raw[BOUNDS[1]:BOUNDS[2]]).hex()
+    rofs_sha = digest(raw[BOUNDS[3]:BOUNDS[4]]).hex()
     print(f'Built {dest.name}: {len(result):,} bytes')
     print(f'  Header SHA-256: {result[:32].hex()}')
     print(f'  Full   SHA-256: {digest(result).hex()}')
+    print(f'  CM4    SHA-256: {cm4_sha}')
+    print(f'  ROFS   SHA-256: {rofs_sha}')
 
 
 if __name__ == '__main__':

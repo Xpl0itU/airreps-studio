@@ -246,6 +246,22 @@ export interface ChimePreview {
   url: string;
 }
 
+export interface ActivePartitionFingerprint {
+  /** Internal SPI flash offset (matches FOTA TLV 0x0012 mover destination address). */
+  addr: number;
+  /** Exact uncompressed partition length in bytes (matches FOTA TLV 0x0012 mover length). */
+  length: number;
+  /** Lowercase SHA-256 hex digest of the unpacked active partition (matches FOTA TLV 0x0014). */
+  sha256: string;
+}
+
+export interface ActivePartitionMap {
+  /** CM4 application partition (FOTA mover[1], 0x001CA000). */
+  cm4: ActivePartitionFingerprint;
+  /** ROFS chimes & voice prompts partition (FOTA mover[3], 0x0046F000). */
+  rofs: ActivePartitionFingerprint;
+}
+
 export interface CommunityFirmwareEntry {
   id: string;
   modelId: string;
@@ -255,6 +271,8 @@ export interface CommunityFirmwareEntry {
   recommended?: boolean;
   notes: string;
   sha256?: string;
+  /** Active on-bud flash partition SHA-256 fingerprints verified via RACE 0x0431. */
+  activePartitions?: ActivePartitionMap;
   bundledUrl?: string;
   officialUrl?: string;
   chimePreviews?: ChimePreview[];
@@ -267,32 +285,45 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s705-705.59-ultra",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA (AirPods Pro Chimes + Directional Clicks + Live Translation Cap + Popup Fix)",
+    version: "V310.1.705.59.ULTRA (AirPods Pro Chimes + Directional Clicks + Popup Fix)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers untouched while upgrading 14 chimes to 48 kHz AirPods Pro tones, adding directional up/down volume clicks, enabling Apple's AACP 0x36 Live Translation HQ transport capability, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
-    sha256: "7596c0890a29c30e6cfe846b0c3fdb1888cafc16eaf2dbd38822de3c87d32c02",
-    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=7596c089",
+      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: keeps all Pro 2 ANC/acoustic drivers and stock HFP/SCO Live Translation compatibility untouched while upgrading 14 chimes to padded, zero-cutoff 48 kHz AirPods Pro tones, adding directional up/down volume clicks, fixing the \"cc ultimate\" default name, and making the iOS popup default ON.",
+    sha256: "8662ea874617c5e1c5e734a0430f4071a14024f4408efd26dfc347183e0dce9d",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256:
+          "c6030816800958d4981ac7a381919b93347cca30aa7f2b496a824a26cbda9ee2",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "7124fc40f1825347821733736708a8ba307cceafef82a0245b0e89aef561e4f4",
+      },
+    },
+    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=8662ea87",
     chimePreviews: [
-      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
-      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },
-      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3" },
-      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3" },
-      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3" },
-      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3" },
-      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3" },
-      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3" },
-      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3" },
-      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3" },
-      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3" },
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=7124fc40" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=7124fc40" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=7124fc40" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=7124fc40" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=7124fc40" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=7124fc40" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=7124fc40" },
+      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=7124fc40" },
+      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3?v=7124fc40" },
+      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=7124fc40" },
+      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=7124fc40" },
     ],
     features: [
       "Pro 2 V5.3 TB (S705) native",
-      "AirPods Pro 48 kHz chimes",
+      "Padded zero-cutoff 48 kHz chimes",
       "Directional up/down volume clicks",
-      "AACP 0x36 Live Translation cap",
       "Default name fixed (AirPods Pro)",
       "Popup defaults ON",
     ],
@@ -300,15 +331,15 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       {
         title: "Sound",
         items: [
-          "14 chimes upgraded to 48 kHz AirPods Pro tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, Find My), level-matched and silence-trimmed.",
+          "14 chimes upgraded to 48 kHz AirPods Pro tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, Find My), level-matched with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early.",
           "Directional stem volume clicks: +1 semitone when swiping up, -1 semitone when swiping down, with distinct max and min clicks.",
           "Stock Pro 2 V5.3 TB DSP and ANC calibration remain 100% bit-identical to official 705.59.",
         ],
       },
       {
-        title: "iPhone, Live Translation & Identity",
+        title: "iPhone & Identity",
         items: [
-          "Enabled Apple AACP capability 0x36 (farFieldUplinkModernCapability / PersonalHQTranslatorTransport) alongside 0x24 & 0x25 in the 0x0002 capability packet.",
+          "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation).",
           "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations.",
           "Popup card unlocked unconditionally (0xFC04 gate bypassed so NVDM resets never lock popup off) and defaults ON while preserving the FlyCC/Studio toggle.",
         ],
@@ -331,6 +362,20 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     notes:
       "Untouched official FlyCC/CloudCC release for AirPods Pro 2 V5.3 TB (S705). Keep as a one-click stock revert.",
     sha256: "65fed16752268def939662fa419bb23eb45925d910f79778bae5c8b106a7613e",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256:
+          "540a8375b143df90c20f73570c557b97065af79c15a837b00eda770687cd1afe",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "2f7b8123263d8531f03c0a3aacbcbbdd48a3230a76eca56a428954ee5777dde1",
+      },
+    },
     bundledUrl: "./firmware/V310.1.705.59_fota.bin",
     officialUrl:
       "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S705/AB1571AM/V310.1.705.59_fota/V310.1.705.59_fota.bin",
@@ -343,31 +388,44 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s865-865.10-ultra",
     modelId: "pro3-v7-tb",
-    version: "V310.1.865.10.ULTRA (Popup + Directional Clicks + Live Translation Cap + AirPods Pro Chimes)",
+    version: "V310.1.865.10.ULTRA (Popup + Directional Clicks + AirPods Pro Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "The firmware these buds deserve: official 865.10 with popup restored (default ON), 48 kHz AirPods Pro chimes, directional up/down volume clicks, Apple's AACP 0x36 Live Translation HQ transport capability enabled, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
-    sha256: "673e0d99297a773c01ce7ef1ead1a0252168cada751497fdf9e2fa035b788859",
-    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=673e0d99",
+      "The firmware these buds deserve: official 865.10 with popup restored (default ON), padded zero-cutoff 48 kHz AirPods Pro chimes, directional up/down volume clicks, stock HFP/SCO Live Translation compatibility preserved, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
+    sha256: "5b514ba4f12ba3656da176453e1bafd862d4f3d646082973c33744f4f82a1e41",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256:
+          "a6e196e5dd5581a5ffa2af4c81eb92460ac3eb561bee3eb2a0d96b572fc56855",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "7124fc40f1825347821733736708a8ba307cceafef82a0245b0e89aef561e4f4",
+      },
+    },
+    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=5b514ba4",
     chimePreviews: [
-      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3" },
-      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3" },
-      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3" },
-      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3" },
-      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3" },
-      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3" },
-      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3" },
-      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3" },
-      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3" },
-      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3" },
-      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3" },
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=7124fc40" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=7124fc40" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=7124fc40" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=7124fc40" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=7124fc40" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=7124fc40" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=7124fc40" },
+      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=7124fc40" },
+      { label: "Volume click", url: "./chimes/ultra/YFY_NT_Slide_normal.mp3?v=7124fc40" },
+      { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=7124fc40" },
+      { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=7124fc40" },
     ],
     features: [
-      "AirPods Pro 48 kHz chimes",
+      "Padded zero-cutoff 48 kHz chimes",
       "Directional up/down volume clicks",
-      "AACP 0x36 Live Translation cap",
       "Popup restored & defaults ON",
       "Default name fixed (AirPods Pro)",
       "No idle hiss",
@@ -377,15 +435,15 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "Sound",
         items: [
           "New chime set that sounds like real AirPods Pro: connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error and Find My.",
-          "Every chime re-encoded at 48 kHz / 64–96 kbps (stock is 32 kbps) and level-matched to stock loudness, with leading/trailing silence trimmed.",
+          "Every chime re-encoded at 48 kHz / 64–80 kbps (stock is 32 kbps) and level-matched to stock loudness, with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early.",
           "No more digital buzz or hiss in silence (fixed from 865.8).",
           "Directional stem volume clicks: +1 semitone going up, -1 semitone going down, with distinct max and min clicks.",
         ],
       },
       {
-        title: "iPhone, Live Translation & Identity",
+        title: "iPhone & Identity",
         items: [
-          "Enabled Apple AACP capability 0x36 (farFieldUplinkModernCapability / PersonalHQTranslatorTransport) alongside 0x24 & 0x25 in the 0x0002 capability packet.",
+          "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation).",
           "Popup card unlocked unconditionally on all stock FlyCC V7 TB units (0xFC04 gate bypassed + 0xFB03 default ON) while preserving the FlyCC/Studio toggle.",
           "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, and tagged version as V310.1.865.10.ULTRA.",
         ],
@@ -408,6 +466,20 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     notes:
       "Minimal patch on top of official 865.10: unlocks the iOS popup unconditionally (0xFC04 gate bypassed + default ON), fixes the \"cc ultimate\" default name to \"AirPods Pro\", tags NVDM 0xFC06 as V310.1.865.10.PATCH, and keeps stock chimes untouched.",
     sha256: "38793ed3141774f75d27fd039815ceca15a1539c0a24161f38970a4d51b44f99",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256:
+          "bb65f5cd0e0ed47b92d31c84538b4197b8f36dcd93b8029d7fc3ba495b78a381",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "2f7b8123263d8531f03c0a3aacbcbbdd48a3230a76eca56a428954ee5777dde1",
+      },
+    },
     bundledUrl: "./firmware/V310.1.865.10_popup_patched_fota.bin?v=38793ed3",
     features: [
       "Unconditional popup unlock",
@@ -424,6 +496,20 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     notes:
       "Fun 8-bit retro arcade sound pack (coin connect, power-up ANC, retro disconnect) with unconditional popup unlock, default name fixed to \"AirPods Pro\", and NVDM 0xFC06 tagged as V310.1.865.10.ARCADE.",
     sha256: "1f5ba9c5954fcf07886fbdeceb82b477767630ce07a52792c7494c4ae1d13ae6",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256:
+          "bb65f5cd0e0ed47b92d31c84538b4197b8f36dcd93b8029d7fc3ba495b78a381",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "cadda4dc169afe2763d0a1e63907899850f210a814a4669adca391dd2e0065ec",
+      },
+    },
     bundledUrl: "./firmware/V310.1.865.10_arcade_fota.bin?v=1f5ba9c5",
     chimePreviews: [
       {
@@ -450,6 +536,20 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     notes:
       "Untouched official FlyCC/CloudCC release for Pro 3 V7 TB (S865). Note: stock 865.10 ignores popup writes until patched.",
     sha256: "501929cdaa99ecb82fff7d6f1c1aef5aee372d15c0bd63cc085697d2c9ecd89b",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256:
+          "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "2f7b8123263d8531f03c0a3aacbcbbdd48a3230a76eca56a428954ee5777dde1",
+      },
+    },
     bundledUrl: "./firmware/V310.1.865.10_fota.bin",
     officialUrl:
       "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S865/AB1571AM/V310.1.865.10_fota/V310.1.865.10_fota.bin",

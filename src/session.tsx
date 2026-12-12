@@ -15,7 +15,9 @@ import {
 } from "./lib/race";
 import {
   DemoTransport,
+  WebBluetoothRaceTransport,
   WebSerialTransport,
+  checkWebBluetoothSupport,
   checkWebSerialSupport,
   type DemoFirmwareProfile,
   type WebSerialSupport,
@@ -55,14 +57,14 @@ export const TAB_IDS: TabId[] = [
 export const MAIN_TAB_IDS: TabId[] = ["controls", "eq", "identity", "firmware"];
 
 export type Chipset = "yfy" | "huilian" | "hr";
-export type ConnectTarget = "airoha" | "spp";
+export type ConnectTarget = "airoha" | "spp" | "ble";
 export type DemoProfile = DemoFirmwareProfile | "huilian-377h3" | "hr-v53";
 
 /**
  * Parse `?demo=...` from the URL query string for direct QA / recording access
  * without exposing a demo button in the UI.
  * Supports `?demo=tb`, `?demo=huilian`, `?demo=hr`, `?demo=1`, `?demo=865.10`,
- * `?demo=865.10-patched`, or bare `?demo` (defaults to TigerBuilder 865.8).
+ * `?demo=865.10-patched`, `?demo=865.10-ultra`, `?demo=705.59-ultra`, or bare `?demo`.
  */
 export function parseDemoQuery(search: string): DemoProfile | null {
   const raw = new URLSearchParams(search).get("demo");
@@ -82,12 +84,16 @@ export function parseDemoQuery(search: string): DemoProfile | null {
   }
   if (v === "865.10") return "865.10";
   if (v === "865.10-patched" || v === "patched") return "865.10-patched";
+  if (v === "865.10-ultra" || v === "ultra") return "865.10-ultra";
+  if (v === "865.10-arcade" || v === "arcade") return "865.10-arcade";
+  if (v === "705.59") return "705.59";
+  if (v === "705.59-ultra") return "705.59-ultra";
   return "865.8";
 }
 
 interface SessionBase {
   id: number;
-  kind: "webserial" | "demo";
+  kind: "webserial" | "webbluetooth" | "demo";
   transportName: string;
   demoProfile: DemoProfile | null;
   connectedAt: number;
@@ -145,11 +151,12 @@ export interface BatteryReading {
 
 interface SessionContextValue {
   support: WebSerialSupport;
+  bleSupport: WebSerialSupport;
   session: Session | null;
-  connecting: "airoha" | "spp" | "demo" | null;
+  connecting: "airoha" | "spp" | "ble" | "demo" | null;
   connectError: string | null;
   connect(
-    kind: "webserial" | "demo",
+    kind: "webserial" | "webbluetooth" | "demo",
     opts?: { target?: ConnectTarget; profile?: DemoProfile },
   ): Promise<void>;
   disconnect(): Promise<void>;
@@ -288,10 +295,13 @@ export function asHr(s: Session): HrSession {
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [support] = useState<WebSerialSupport>(() => checkWebSerialSupport());
+  const [bleSupport] = useState<WebSerialSupport>(() =>
+    checkWebBluetoothSupport(),
+  );
   const [session, setSession] = useState<Session | null>(null);
   const sessionRef = useRef<Session | null>(null);
   const [connecting, setConnecting] = useState<
-    "airoha" | "spp" | "demo" | null
+    "airoha" | "spp" | "ble" | "demo" | null
   >(null);
   const [connectError, setConnectError] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, boolean>>({});
@@ -374,12 +384,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const connect = useCallback(
     async (
-      kind: "webserial" | "demo",
+      kind: "webserial" | "webbluetooth" | "demo",
       opts: { target?: ConnectTarget; profile?: DemoProfile } = {},
     ) => {
       if (sessionRef.current || connecting) return;
       const profile: DemoProfile = opts.profile ?? "865.8";
-      const target: ConnectTarget = opts.target ?? "airoha";
+      const target: ConnectTarget =
+        kind === "webbluetooth" ? "ble" : (opts.target ?? "airoha");
       setConnectError(null);
       setConnecting(kind === "demo" ? "demo" : target);
       let closer: (() => Promise<void>) | null = null;
@@ -485,6 +496,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             closer = () => transport.close();
             next = await openYfy(transport, transport.name);
           }
+        } else if (kind === "webbluetooth") {
+          const bleTransport = await WebBluetoothRaceTransport.connect();
+          transport = bleTransport;
+          closer = () => bleTransport.close();
+          next = await openYfy(
+            bleTransport,
+            "Bluetooth LE GATT · Airoha RACE (Beta)",
+          );
         } else if (opts.target === "airoha") {
           const serialTransport = await WebSerialTransport.connect();
           transport = serialTransport;
@@ -544,7 +563,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           }
         });
         commitSession(next);
-        if (kind === "webserial") {
+        if (kind === "webserial" || kind === "webbluetooth") {
           setLastChipset(next.chipset);
           writeStore("airreps.chipset", next.chipset);
         }
@@ -804,6 +823,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const value = useMemo<SessionContextValue>(
     () => ({
       support,
+      bleSupport,
       session,
       connecting,
       connectError,
@@ -835,6 +855,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }),
     [
       support,
+      bleSupport,
       session,
       connecting,
       connectError,

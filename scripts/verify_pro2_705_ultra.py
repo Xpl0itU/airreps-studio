@@ -5,13 +5,15 @@ Run with the venv containing unicorn:
 
 Verifies:
   1. DSP mover0 (0x000000..0x0A8000) is 100% bit-identical to stock 705.59.
-  2. CM4 mover1 (0x0A8000..0x23D000) differs ONLY at the verified patch ranges,
-     with stock 0xFC04 gate (0x825fd84) 100% untouched.
+  2. CM4 mover1 (0x0A8000..0x23D000) differs ONLY at the 7 verified patch ranges
+     (including unconditional 0xFC04 gate unlock at 0x825fd84), with the entire
+     94-byte AACP 0x0002 capability packet (capId 0x24=1, 0x25=1, stock 0x19=1)
+     100% untouched.
   3. All 288 directional volume swipe cases (A2DP 0..127 & HFP 0..15, up & down)
      emulated in Unicorn ARM Thumb-2 on both stock and Ultra images.
   4. Both Bluetooth name-reset branches at 0x82587ec (mode 0 & mode 1 -> "AirPods Pro").
   5. Full popup / Apple-mode state matrix across 0x825fd84, 0x82597c8, 0x8259844,
-     0x82583b4, and 0x825989c (including fresh/reset bud with missing 0xFB03).
+     0x82583b4, and 0x825989c (including fresh/reset bud with missing 0xFC04 & 0xFB03).
   6. Firmware version getter 0x823a01c(buf, 0x1c, 1) returning "V310.1.705.59.ULTRA".
   7. All 320 NVDM record headers, offsets, sequence numbers, trailing 0xFF padding,
      and device ARM checksum routine 0x81e64b9; diff strictly limited to
@@ -66,7 +68,6 @@ ALLOWED_CM4_PATCH_RANGES = (
     (0x8259822 - BASE, 0x825982c - BASE),  # FB03 missing fallback in 0x82597c8
     (0x825987e - BASE, 0x8259882 - BASE),  # FB03 missing fallback in 0x8259844
     (0x825fd84 - BASE, 0x825fd88 - BASE),  # FC04 Apple-mode gate unconditional unlock (movs r0,#1; bx lr)
-    (0x8303165 - BASE, 0x8303166 - BASE),  # AACP 0x0002 capId 0x19 -> 0x36 (PersonalHQTranslatorTransport)
     (0x830f7a0 - BASE, 0x830f7ab - BASE),  # rodata "cc ultimate" -> "AirPods Pro"
 )
 
@@ -434,7 +435,7 @@ def verify(before, after):
     # 1. DSP mover0 100% untouched.
     require(before[BOUNDS[0]:BOUNDS[1]] == after[BOUNDS[0]:BOUNDS[1]], 'DSP mover0 modified!')
 
-    # 2. CM4 mover1 diff strictly within allowed ranges, and 0xFC04 gate untouched.
+    # 2. CM4 mover1 diff strictly within allowed ranges, and 0xFC04 gate unlocked.
     fc04_off = 0x825fd84 - BASE
     require(after[fc04_off:fc04_off + 4] == bytes.fromhex('01207047')
             and before[fc04_off + 4:fc04_off + 0x58] == after[fc04_off + 4:fc04_off + 0x58],
@@ -468,11 +469,16 @@ def verify(before, after):
             require(new_nv[k] == old_val, f'Unrelated NVDM key changed: {k!r}')
     require(after.count(b'cc ultimate') == 0, 'Old name still present')
 
-    # 5. Popup state matrix + version getter emulation + AACP 0x0002 capId 0x36 check.
+    # 5. Popup state matrix + version getter emulation + stock AACP 0x0002 cap check (0x24=1, 0x25=1, 0x19=1).
     simulate_popup_and_version(after, new_nv)
-    require(before[0x8303165 - BASE:0x8303167 - BASE] == b'\x19\x01'
-            and after[0x8303165 - BASE:0x8303167 - BASE] == b'\x36\x01',
-            'AACP 0x0002 capId 0x19 -> 0x36 patch missing in 705.59')
+    pkt_off = 0x0830310b - BASE
+    slot_off = 0x08303165 - BASE
+    require(before[pkt_off:pkt_off + 94] == after[pkt_off:pkt_off + 94],
+            'AACP 0x0002 capability packet must remain bit-identical to stock 705.59')
+    require(after[pkt_off:pkt_off + 7] == bytes.fromhex('04000400020024')
+            and after[slot_off - 8:slot_off + 4] == bytes.fromhex('240125012101220119013101')
+            and after[slot_off:slot_off + 2] == b'\x19\x01',
+            'Expected stock AACP 0x0002 caps (0x24=1, 0x25=1, 0x19=1; 0x36 absent) in 705.59')
 
     # 6. ROFS integrity, prompt tables, and ffmpeg decode of all MP3s.
     mp3_count, upgraded_stats = verify_rofs_audio(before, after)
@@ -480,7 +486,8 @@ def verify(before, after):
     print(
         f'VERIFIED V310.1.705.59.ULTRA:\n'
         f'  - DSP mover0: 100% bit-identical ({BOUNDS[1]:,} B)\n'
-        f'  - CM4 mover1: {len(diff_bytes)} bytes changed across 6 exact verified ranges (stock 0xFC04 gate untouched)\n'
+        f'  - CM4 mover1: {len(diff_bytes)} bytes changed across 7 exact verified ranges (0xFC04 unlocked)\n'
+        f'  - AACP 0x0002: 100% stock (capId 0x24=1, 0x25=1, 0x19=1 restored; 0x36 absent)\n'
         f'  - Directional swipes: {len(candidate)}/288 ARM cases passed per build (A2DP 0..127 + HFP 0..15)\n'
         f'  - Name reset: both branches (mode 0 & mode 1 -> "AirPods Pro") passed\n'
         f'  - Popup matrix: 20+ ARM cases passed (FC04=0/1/0x7A/absent, FB03=0/0x71/1/2/absent, both call orders, live toggle)\n'

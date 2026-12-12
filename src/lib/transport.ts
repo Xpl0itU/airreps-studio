@@ -11,11 +11,18 @@ import {
   RACE_TYPE_RESPONSE,
   RaceStreamParser,
   buildRaceFrame,
+  fromHex,
 } from "./race";
 import { crc8Airoha } from "./fota";
+import { COMMUNITY_FIRMWARES } from "./models";
 
 /** Verified Airoha RACE SPP 128-bit UUID (custom UUID — allowed by Chrome 117+ Web Serial). */
 export const AIROHA_RACE_SPP_UUID = "00000000-0000-0000-0099-aabbccddeeff";
+
+/** Verified Airoha BLE GATT RACE UUIDs (FlyCC UuidTable.java + live AB1571AM/AB1562AE). */
+export const AIROHA_GATT_SERVICE_UUID = "5052494d-2dab-0341-6972-6f6861424c45";
+export const AIROHA_GATT_TX_UUID = "43484152-2dab-3241-6972-6f6861424c45";
+export const AIROHA_GATT_RX_UUID = "43484152-2dab-3141-6972-6f6861424c45";
 
 export interface WebSerialSupport {
   supported: boolean;
@@ -45,6 +52,29 @@ export function checkWebSerialSupport(): WebSerialSupport {
   return { supported: true };
 }
 
+export function checkWebBluetoothSupport(): WebSerialSupport {
+  if (typeof navigator === "undefined") {
+    return {
+      supported: false,
+      reason: "Not running in a browser environment.",
+    };
+  }
+  if (typeof window !== "undefined" && !window.isSecureContext) {
+    return {
+      supported: false,
+      reason: "Web Bluetooth requires HTTPS (or localhost).",
+    };
+  }
+  if (!("bluetooth" in navigator)) {
+    return {
+      supported: false,
+      reason:
+        "Web Bluetooth API is unavailable in this browser. Open this page in desktop Chrome, Edge, or Brave.",
+    };
+  }
+  return { supported: true };
+}
+
 interface SerialPortLike {
   open(options: { baudRate: number }): Promise<void>;
   close(): Promise<void>;
@@ -63,8 +93,49 @@ interface NavigatorSerialLike {
   }): Promise<SerialPortLike>;
 }
 
-/** Keep a module-global handle so page unload or HMR never orphans an exclusive Bluetooth RFCOMM lock. */
-let activeGlobalTransport: WebSerialTransport | null = null;
+interface GattCharacteristicLike {
+  value?: DataView | null;
+  properties?: {
+    write?: boolean;
+    writeWithoutResponse?: boolean;
+    notify?: boolean;
+  };
+  startNotifications(): Promise<GattCharacteristicLike>;
+  stopNotifications?: () => Promise<GattCharacteristicLike>;
+  writeValueWithResponse?(value: BufferSource): Promise<void>;
+  writeValueWithoutResponse?(value: BufferSource): Promise<void>;
+  writeValue?(value: BufferSource): Promise<void>;
+  addEventListener(event: string, cb: (ev: Event) => void): void;
+  removeEventListener(event: string, cb: (ev: Event) => void): void;
+}
+
+interface GattServiceLike {
+  getCharacteristic(uuid: string): Promise<GattCharacteristicLike>;
+}
+
+interface GattServerLike {
+  connected: boolean;
+  connect(): Promise<GattServerLike>;
+  disconnect(): void;
+  getPrimaryService(uuid: string): Promise<GattServiceLike>;
+}
+
+interface BluetoothDeviceLike {
+  name?: string;
+  gatt?: GattServerLike;
+  addEventListener(event: string, cb: () => void): void;
+  removeEventListener(event: string, cb: () => void): void;
+}
+
+interface NavigatorBluetoothLike {
+  requestDevice(options: {
+    acceptAllDevices?: boolean;
+    optionalServices?: string[];
+  }): Promise<BluetoothDeviceLike>;
+}
+
+/** Keep a module-global handle so page unload or HMR never orphans an exclusive Bluetooth link. */
+let activeGlobalTransport: ByteTransport | null = null;
 
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", () => {
@@ -317,7 +388,216 @@ export class WebSerialTransport implements ByteTransport {
   }
 }
 
-export type DemoFirmwareProfile = "865.8" | "865.10" | "865.10-patched";
+/**
+ * Opens an Airoha BLE GATT RACE channel via Web Bluetooth (Beta fallback for macOS
+ * AB1562AE units whose RFCOMM channel 1 collides with macOS Headset_HS).
+ *
+ * Uses FlyCC's exact Airoha GATT UUIDs with raw RACE framing (no wrapper header),
+ * serialized chunked writes (240 B default matching GattLinkParam.DEFAULT_MTU, with
+ * automatic 20 B fallback), and notification streaming into RaceStreamParser.
+ */
+export class WebBluetoothRaceTransport implements ByteTransport {
+  readonly kind = "webbluetooth" as const;
+  readonly name: string;
+  private device: BluetoothDeviceLike;
+  private tx: GattCharacteristicLike;
+  private rx: GattCharacteristicLike;
+  private writeChain: Promise<void> = Promise.resolve();
+  private dataListeners = new Set<(chunk: Uint8Array) => void>();
+  private discListeners = new Set<() => void>();
+  private _connected = true;
+  private closing = false;
+  private maxChunkBytes: number;
+  private useWriteWithResponse: boolean;
+  private onNotify: (ev: Event) => void;
+  private onGattDisconnect: () => void;
+
+  private constructor(
+    device: BluetoothDeviceLike,
+    tx: GattCharacteristicLike,
+    rx: GattCharacteristicLike,
+    name: string,
+  ) {
+    this.device = device;
+    this.tx = tx;
+    this.rx = rx;
+    this.name = name;
+    this.useWriteWithResponse =
+      tx.properties?.write !== false &&
+      typeof tx.writeValueWithResponse === "function";
+    this.maxChunkBytes = this.useWriteWithResponse ? 240 : 20;
+
+    this.onNotify = (ev: Event) => {
+      const target = ev.target as GattCharacteristicLike | null;
+      const dv = target?.value;
+      if (!dv || dv.byteLength === 0) return;
+      const bytes = new Uint8Array(
+        dv.buffer,
+        dv.byteOffset,
+        dv.byteLength,
+      ).slice();
+      for (const cb of this.dataListeners) cb(bytes);
+    };
+    this.onGattDisconnect = () => {
+      if (!this.closing) this.handleDisconnect();
+    };
+    this.rx.addEventListener("characteristicvaluechanged", this.onNotify);
+    this.device.addEventListener("gattserverdisconnected", this.onGattDisconnect);
+  }
+
+  get connected(): boolean {
+    return this._connected && Boolean(this.device.gatt?.connected);
+  }
+
+  static async connect(): Promise<WebBluetoothRaceTransport> {
+    const support = checkWebBluetoothSupport();
+    if (!support.supported) {
+      throw new Error(support.reason);
+    }
+    const bt = (
+      navigator as unknown as { bluetooth: NavigatorBluetoothLike }
+    ).bluetooth;
+    // Call requestDevice synchronously as the first await to preserve Chrome's user gesture.
+    const device = await bt.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: [AIROHA_GATT_SERVICE_UUID],
+    });
+    if (activeGlobalTransport) {
+      try {
+        await activeGlobalTransport.close();
+      } catch {
+        // ignore
+      }
+      activeGlobalTransport = null;
+    }
+    if (!device.gatt) {
+      throw new Error("Selected Bluetooth device does not support GATT.");
+    }
+    let server: GattServerLike;
+    try {
+      server = await device.gatt.connect();
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      throw new Error(
+        `BLE GATT connection failed: ${msg}. Put both buds in pairing mode or disconnect them from macOS Bluetooth first, then try again.`,
+      );
+    }
+    try {
+      const service = await server.getPrimaryService(AIROHA_GATT_SERVICE_UUID);
+      const tx = await service.getCharacteristic(AIROHA_GATT_TX_UUID);
+      const rx = await service.getCharacteristic(AIROHA_GATT_RX_UUID);
+      const label = device.name
+        ? `${device.name} · BLE GATT (RACE)`
+        : "Bluetooth LE GATT (RACE)";
+      const transport = new WebBluetoothRaceTransport(device, tx, rx, label);
+      await rx.startNotifications();
+      activeGlobalTransport = transport;
+      await new Promise((r) => setTimeout(r, 120));
+      return transport;
+    } catch (e) {
+      try {
+        server.disconnect();
+      } catch {
+        // ignore
+      }
+      const msg = e instanceof Error ? e.message : String(e);
+      throw new Error(
+        `Airoha BLE GATT RACE service was not found on this device (${msg}). ` +
+          "Make sure you selected your TigerBuilder earbuds while they are advertising BLE (on macOS, disconnect them in Bluetooth settings or open the lid in pairing mode).",
+      );
+    }
+  }
+
+  private handleDisconnect(): void {
+    if (!this._connected) return;
+    this._connected = false;
+    this.rx.removeEventListener("characteristicvaluechanged", this.onNotify);
+    this.device.removeEventListener(
+      "gattserverdisconnected",
+      this.onGattDisconnect,
+    );
+    if (activeGlobalTransport === this) activeGlobalTransport = null;
+    for (const cb of this.discListeners) cb();
+  }
+
+  onData(cb: (chunk: Uint8Array) => void): () => void {
+    this.dataListeners.add(cb);
+    return () => this.dataListeners.delete(cb);
+  }
+
+  onDisconnect(cb: () => void): () => void {
+    this.discListeners.add(cb);
+    return () => this.discListeners.delete(cb);
+  }
+
+  private async writeChunk(chunk: Uint8Array): Promise<void> {
+    const buf = new Uint8Array(chunk);
+    if (this.useWriteWithResponse && this.tx.writeValueWithResponse) {
+      await this.tx.writeValueWithResponse(buf);
+      return;
+    }
+    if (this.tx.writeValueWithoutResponse) {
+      await this.tx.writeValueWithoutResponse(buf);
+      return;
+    }
+    if (this.tx.writeValue) {
+      await this.tx.writeValue(buf);
+      return;
+    }
+    throw new Error("Airoha GATT TX characteristic is not writable.");
+  }
+
+  write(data: Uint8Array): Promise<void> {
+    if (!this.connected) {
+      return Promise.reject(new Error("BLE GATT RACE connection is closed"));
+    }
+    const copy = data.slice();
+    const task = this.writeChain.then(async () => {
+      if (!this.connected) throw new Error("BLE GATT disconnected");
+      let offset = 0;
+      while (offset < copy.length) {
+        const len = Math.min(this.maxChunkBytes, copy.length - offset);
+        const chunk = copy.subarray(offset, offset + len);
+        try {
+          await this.writeChunk(chunk);
+          offset += len;
+        } catch (err) {
+          if (this.maxChunkBytes > 20) {
+            this.maxChunkBytes = 20;
+            continue;
+          }
+          throw err;
+        }
+      }
+    });
+    this.writeChain = task.catch(() => {});
+    return task;
+  }
+
+  async close(): Promise<void> {
+    this.closing = true;
+    try {
+      await this.rx.stopNotifications?.();
+    } catch {
+      // ignore
+    }
+    try {
+      this.device.gatt?.disconnect();
+    } catch {
+      // ignore
+    }
+    this.handleDisconnect();
+  }
+}
+
+export type DemoFirmwareProfile =
+  | "865.8"
+  | "865.10"
+  | "865.10-patched"
+  | "865.10-ultra"
+  | "865.10-arcade"
+  | "705.59"
+  | "705.59-ultra";
 
 /**
  * Full binary-accurate virtual V7 TB earbuds simulator.
@@ -394,6 +674,45 @@ export class DemoTransport implements ByteTransport {
   relayedWrites = 0;
   /** Test hook: page addresses whose next program is acknowledged but silently lost. */
   dropWrites = new Set<number>();
+  /** Test hook: simulate AWS partner connected (true) or disconnected/in-case (false). */
+  peerConnected = true;
+  /**
+   * Test hook for RACE 0x0431 behavior:
+   * - `"ok"`: normal SHA-256 responses
+   * - `"error"`: return non-zero 0x5B status without an indication
+   * - `"timeout"`: drop 0x0431 silently (simulates firmware lacking 0x0431)
+   */
+  sha256Mode: "ok" | "error" | "timeout" = "ok";
+  /**
+   * Simulated active-partition SHA-256 digests per role (`${addr}:${length}` → 64-char hex).
+   * Used by `0x0431` for active CM4/ROFS regions without allocating 2 MB of virtual sectors.
+   */
+  activePartitionHashes: [Map<string, string>, Map<string, string>] = [
+    new Map(),
+    new Map(),
+  ];
+
+  setActivePartitionSha256(
+    role: 0 | 1,
+    addr: number,
+    length: number,
+    sha256Hex: string,
+  ): void {
+    this.activePartitionHashes[role].set(
+      `${addr >>> 0}:${length >>> 0}`,
+      sha256Hex.toLowerCase(),
+    );
+  }
+
+  setActiveFirmwareEntry(role: 0 | 1, entryId: string): void {
+    const entry = COMMUNITY_FIRMWARES.find((f) => f.id === entryId);
+    if (!entry?.activePartitions) {
+      throw new Error(`Unknown firmware catalog entry: ${entryId}`);
+    }
+    const { cm4, rofs } = entry.activePartitions;
+    this.setActivePartitionSha256(role, cm4.addr, cm4.length, cm4.sha256);
+    this.setActivePartitionSha256(role, rofs.addr, rofs.length, rofs.sha256);
+  }
 
   private sector(role: 0 | 1, addr: number): Uint8Array {
     const base = addr - (addr % 4096);
@@ -409,24 +728,67 @@ export class DemoTransport implements ByteTransport {
 
   constructor(profile: DemoFirmwareProfile = "865.8") {
     this.profile = profile;
-    this.name = `AirPods Pro 3 V7 TB (Demo · ${profile})`;
+    const isS705 = profile === "705.59" || profile === "705.59-ultra";
+    this.name = isS705
+      ? `AirPods Pro 2 V5.3 TB (Demo · ${profile})`
+      : `AirPods Pro 3 V7 TB (Demo · ${profile})`;
     const enc = new TextEncoder();
     this.nvkeys.set(0xfb01, enc.encode("D499MQFGQ1"));
-    this.nvkeys.set(0xfb02, enc.encode("A3065"));
+    this.nvkeys.set(0xfb02, enc.encode(isS705 ? "A3047" : "A3065"));
     this.nvkeys.set(0xfb17, enc.encode("GMPHK302SKG0000UHZ"));
     this.nvkeys.set(0xfb18, enc.encode("GFGHKW0B5A30000UHY"));
-    this.nvkeys.set(
-      0xfc06,
-      enc.encode(profile === "865.8" ? "V310.1.865.8" : "V310.1.865.10"),
-    );
-    this.nvkeys.set(0xf203, enc.encode("AirPods Pro 3"));
+    const fwTag =
+      profile === "865.8"
+        ? "V310.1.865.8"
+        : profile === "865.10-ultra"
+          ? "V310.1.865.10.ULTRA"
+          : profile === "865.10-arcade"
+            ? "V310.1.865.10.ARCADE"
+            : profile === "705.59"
+              ? "V310.1.705.59"
+              : profile === "705.59-ultra"
+                ? "V310.1.705.59.ULTRA"
+                : "V310.1.865.10";
+    this.nvkeys.set(0xfc06, enc.encode(fwTag));
+    const defaultName = isS705 ? "AirPods Pro" : "AirPods Pro 3";
+    this.nvkeys.set(0xf203, enc.encode(defaultName));
     this.nvkeys.set(0xf204, new Uint8Array([0x01]));
-    this.nvkeys.set(0xf202, enc.encode("AirPods Pro 3"));
+    this.nvkeys.set(0xf202, enc.encode(defaultName));
     if (profile !== "865.8") {
-      this.nvkeys.set(0x3901, enc.encode("AirPods Pro 3"));
+      this.nvkeys.set(0x3901, enc.encode(defaultName));
       this.settings[36] = 0xff;
     }
     for (const [k, v] of this.nvkeys) this.peerNvkeys.set(k, v.slice());
+
+    const catalogIdByProfile: Partial<Record<DemoFirmwareProfile, string>> = {
+      "865.10": "s865-865.10-official",
+      "865.10-patched": "s865-865.10-patched",
+      "865.10-ultra": "s865-865.10-ultra",
+      "865.10-arcade": "s865-865.10-arcade",
+      "705.59": "s705-705.59-official",
+      "705.59-ultra": "s705-705.59-ultra",
+    };
+    const entryId = catalogIdByProfile[profile];
+    if (entryId) {
+      this.setActiveFirmwareEntry(0, entryId);
+      this.setActiveFirmwareEntry(1, entryId);
+    } else {
+      // Older stock 865.8 is not in the bundled community catalog (unrecognized SHA-256).
+      for (const role of [0, 1] as const) {
+        this.setActivePartitionSha256(
+          role,
+          0x001ca000,
+          0x0019d000,
+          "8658000000000000000000000000000000000000000000000000000000000865",
+        );
+        this.setActivePartitionSha256(
+          role,
+          0x0046f000,
+          0x00032000,
+          "865800000000000000000000000000000000000000000000000000000000f000",
+        );
+      }
+    }
   }
 
   get connected(): boolean {
@@ -529,7 +891,9 @@ export class DemoTransport implements ByteTransport {
       this.emit(
         buildRaceFrame(
           cmd,
-          new Uint8Array([AWS_PEER_TYPE, 0x06]),
+          this.peerConnected
+            ? new Uint8Array([AWS_PEER_TYPE, 0x06])
+            : new Uint8Array(0),
           RACE_TYPE_RESPONSE,
         ),
       );
@@ -681,6 +1045,13 @@ export class DemoTransport implements ByteTransport {
       return;
     }
     if (cmd === RACE_CMD.STORAGE_PARTITION_SHA256 && payload.length >= 10) {
+      if (this.sha256Mode === "timeout") return;
+      if (this.sha256Mode === "error") {
+        this.emit(
+          buildRaceFrame(cmd, new Uint8Array([0x01]), RACE_TYPE_RESPONSE),
+        );
+        return;
+      }
       const dv = new DataView(
         payload.buffer,
         payload.byteOffset,
@@ -689,6 +1060,29 @@ export class DemoTransport implements ByteTransport {
       const role = payload[1] as 0 | 1;
       const addr = dv.getUint32(2, true);
       const len = dv.getUint32(6, true);
+      if (role === 1 && !this.peerConnected) {
+        this.emit(
+          buildRaceFrame(cmd, new Uint8Array([0x01]), RACE_TYPE_RESPONSE),
+        );
+        return;
+      }
+      const activeDigest = this.activePartitionHashes[role].get(
+        `${addr >>> 0}:${len >>> 0}`,
+      );
+      if (activeDigest) {
+        // Match real AB1571AM behavior: 1-byte 0x5B status=0 ack, then 43-byte 0x5D indication.
+        this.emit(
+          buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
+        );
+        const out = new Uint8Array(43);
+        out[0] = 0;
+        out[1] = payload[0];
+        out[2] = role;
+        out.set(payload.slice(2, 10), 3);
+        out.set(fromHex(activeDigest), 11);
+        this.emit(buildRaceFrame(cmd, out, RACE_TYPE_INDICATION));
+        return;
+      }
       const data = new Uint8Array(len);
       for (let o = 0; o < len; o += 4096 - ((addr + o) % 4096)) {
         const at = (addr + o) % 4096;

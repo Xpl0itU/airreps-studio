@@ -71,7 +71,7 @@ export interface PeerDestination {
 }
 
 export interface ByteTransport {
-  readonly kind: "webserial" | "demo";
+  readonly kind: "webserial" | "webbluetooth" | "demo";
   readonly name: string;
   readonly connected: boolean;
   onData(cb: (chunk: Uint8Array) => void): () => void;

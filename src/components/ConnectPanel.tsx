@@ -76,9 +76,11 @@ function StudioBackdrop() {
 }
 
 export function ConnectPanel() {
-  const { support, connect, connecting, connectError, setTab } = useSession();
+  const { support, bleSupport, connect, connecting, connectError, setTab } =
+    useSession();
   const busy = connecting !== null;
   const serialDisabled = !support.supported || busy;
+  const bleDisabled = !bleSupport.supported || busy;
 
   const openFirmware = () => {
     setTab("firmware");
@@ -158,11 +160,32 @@ export function ConnectPanel() {
           {connectError && (
             <div className="notice notice-bad mt-4" role="alert">
               <TriangleAlert size={17} className="mt-0.5 flex-none" />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="font-medium">Couldn’t connect</div>
                 <div className="mt-0.5 text-[13px] break-words whitespace-pre-line">
                   {connectError}
                 </div>
+                {bleSupport.supported && (
+                  <div className="mt-3 border-t border-white/10 pt-2.5">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={Bluetooth}
+                      loading={connecting === "ble"}
+                      disabled={bleDisabled}
+                      onClick={() => void connect("webbluetooth")}
+                    >
+                      {connecting === "ble"
+                        ? "Connecting via BLE…"
+                        : "Try Connect via BLE (Beta)"}
+                    </Button>
+                    <p className="mt-1.5 text-[12px] text-ink-3">
+                      Fallback for macOS AB1562AE (e.g. Pro 2 V5.2 TB).
+                      Disconnect the buds in macOS Bluetooth (or open the lid in
+                      pairing mode) so Chrome’s BLE picker can see them.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -208,15 +231,37 @@ export function ConnectPanel() {
               <p>
                 Choose your paired earbuds in the browser prompt. Studio
                 automatically detects TigerBuilder, Huilian and HR. If you have
-                a TigerBuilder pair, you can narrow down the device list.
+                a TigerBuilder pair, you can narrow down the device list — or
+                try BLE GATT (Beta) on macOS if an older AB1562AE unit fails to
+                open RFCOMM channel 1.
               </p>
-              <button
-                type="button"
-                disabled={serialDisabled}
-                onClick={() => void connect("webserial", { target: "airoha" })}
-              >
-                Filter TigerBuilder only
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={serialDisabled}
+                  onClick={() => void connect("webserial", { target: "airoha" })}
+                >
+                  Filter TigerBuilder only
+                </button>
+                {bleSupport.supported && (
+                  <button
+                    type="button"
+                    disabled={bleDisabled}
+                    onClick={() => void connect("webbluetooth")}
+                  >
+                    {connecting === "ble"
+                      ? "Connecting via BLE…"
+                      : "Connect via BLE (Beta)"}
+                  </button>
+                )}
+              </div>
+              {bleSupport.supported && (
+                <p className="mt-2 text-[12px] text-ink-3">
+                  BLE tip (macOS): disconnect your buds in Bluetooth settings
+                  (or open the lid in pairing mode) so they show up in Chrome’s
+                  BLE picker.
+                </p>
+              )}
             </div>
           </details>
         </div>
