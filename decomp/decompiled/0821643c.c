@@ -1,4 +1,16 @@
-/* Ghidra decompilation of flash 0x0821643C (FUN_0821643c) — S865 CM4 app segment.
+/* fn_0821643c — flash 0x0821643C, S865 CM4 app segment (Ghidra readable-C tier, NOT byte-verified).
+ *
+ * Largest decompiled function in the set (600 B, 3 args). Identity not yet established; Ghidra reports many PIC-construction warnings, so treat the body as approximate. Header records the signature and callees only.
+ * Naming: [confidence: unresolved] — see decomp/STYLE.md. Locals use
+ * the STYLE.md scheme (argN = AAPCS argument N; u32_N/i32_N/...
+ * typed locals; stack_<t>_<off> keeps its stack offset;
+ * g_<t>_<addr> keeps its global's address). Address-bearing
+ * identifiers (DAT_/LAB_/func_0x callees) are annotations and
+ * are never renamed. Cleanup is rename/comment-only, proven by
+ * tools/rename_only_check.py; the Ghidra original header and
+ * warnings follow below.
+ */
+/* Ghidra decompilation of flash 0x0821643C (fn_0821643c) — S865 CM4 app segment.
  * Readable-C tier only: NOT byte-verified. Produced by tools/ghidra_decompile.py. */
 
 /* WARNING: Possible PIC construction at 0x08216486: Changing call to branch */
@@ -179,20 +191,20 @@
 /* WARNING: Removing unreachable block (ram,0x08222678) */
 /* WARNING: Recovered jumptable eliminated as dead code */
 
-void FUN_0821643c(int param_1,undefined4 param_2,undefined4 param_3)
+void fn_0821643c(int arg1,undefined4 arg2,undefined4 arg3)
 
 {
-  int iVar1;
-  int iVar2;
+  int i32_1;
+  int i32_2;
   
-  iVar1 = func_0x082186b0();
-  iVar2 = *(int *)(iVar1 + 4);
-  if ((iVar2 != 0) && (*(char *)(iVar1 + 8) == param_1)) {
+  i32_1 = func_0x082186b0();
+  i32_2 = *(int *)(i32_1 + 4);
+  if ((i32_2 != 0) && (*(char *)(i32_1 + 8) == arg1)) {
                     /* WARNING: Could not recover jumptable at 0x08309268. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (*pcRam0830926c)(uRam08216698,uRam08216694,8,param_2,param_3,iVar2,*(undefined4 *)(iVar2 + 0xc),
-                     *(undefined4 *)(*(int *)(iVar2 + 0x18) + 4),*(undefined1 *)(iVar2 + 0x4c),
-                     *(undefined1 *)(iVar2 + 0x5c),*(undefined2 *)(iVar2 + 0x5a));
+    (*g_str_0830926c)(g_u32_08216698,g_u32_08216694,8,arg2,arg3,i32_2,*(undefined4 *)(i32_2 + 0xc),
+                     *(undefined4 *)(*(int *)(i32_2 + 0x18) + 4),*(undefined1 *)(i32_2 + 0x4c),
+                     *(undefined1 *)(i32_2 + 0x5c),*(undefined2 *)(i32_2 + 0x5a));
     return;
   }
   return;

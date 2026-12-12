@@ -1,31 +1,43 @@
+/* buffer_pool_allocator — DSP0 image file offset 0x3A72C (Ghidra readable-C tier, Xtensa HiFi DSP0; no byte-compare exists for this image (see decomp/TOOLCHAIN.md)).
+ *
+ * Buffer-pool allocator (per anc-audio-interface.md): scans a table for the 0x20 marker to size a block, allocates, stores the handle at struct +0xA8 (uptr_1[0x2A]) and zeroes the block. Not the stream task loop.
+ * Naming: [confidence: evidence] — see decomp/STYLE.md. Locals use
+ * the STYLE.md scheme (argN = argument N (register order); u32_N/i32_N/...
+ * typed locals; stack_<t>_<off> keeps its stack offset;
+ * g_<t>_<addr> keeps its global's address). Address-bearing
+ * identifiers (DAT_/LAB_/func_0x callees) are annotations and
+ * are never renamed. Cleanup is rename/comment-only, proven by
+ * tools/rename_only_check.py; the Ghidra original header and
+ * warnings follow below.
+ */
 
-void FUN_0003a72c(void)
+void buffer_pool_allocator(void)
 
 {
-  undefined4 *puVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
+  undefined4 *uptr_1;
+  int i32_2;
+  int i32_3;
+  int *iptr_4;
   
-  puVar1 = DAT_0003a714;
+  uptr_1 = DAT_0003a714;
   if (*DAT_0003a710 == 0x20) {
-    iVar2 = 0x1010;
+    i32_2 = 0x1010;
   }
   else {
-    iVar2 = 0x1010;
-    piVar4 = DAT_0003a710;
+    i32_2 = 0x1010;
+    iptr_4 = DAT_0003a710;
     do {
-      piVar4 = piVar4 + 1;
-      iVar2 = iVar2 + 0x10;
-    } while (*piVar4 != 0x20);
+      iptr_4 = iptr_4 + 1;
+      i32_2 = i32_2 + 0x10;
+    } while (*iptr_4 != 0x20);
   }
-  iVar3 = (*DAT_0003a720)(*DAT_0003a714,iVar2,0);
-  puVar1[0x2a] = iVar3;
-  if (iVar3 == 0) {
+  i32_3 = (*DAT_0003a720)(*DAT_0003a714,i32_2,0);
+  uptr_1[0x2a] = i32_3;
+  if (i32_3 == 0) {
     (*DAT_0003a724)(DAT_0003a718,DAT_0003a71c,0xb8);
-    iVar3 = puVar1[0x2a];
+    i32_3 = uptr_1[0x2a];
   }
-  (*DAT_0003a728)(iVar3,0,iVar2);
+  (*DAT_0003a728)(i32_3,0,i32_2);
   return;
 }
 

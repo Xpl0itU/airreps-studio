@@ -1,22 +1,34 @@
-/* Ghidra decompilation of flash 0x081E46CC (FUN_081e46cc) — S865 CM4 app segment.
+/* opcode_dispatch__081e46cc — flash 0x081E46CC, S865 CM4 app segment (Ghidra readable-C tier, NOT byte-verified).
+ *
+ * Dispatches on arg2 (opcode): cases 4, 5, 6, 9, 10, 0xD, 0xE call small handlers; cases 9/10 fetch a struct field (+0x38 / +0x14) through func_0x08309840 into *out_value. Returns 1 immediately when arg1 is non-zero, else a status code (0, or 0x15 in case 0xE).
+ * Naming: [confidence: pattern] — see decomp/STYLE.md. Locals use
+ * the STYLE.md scheme (argN = AAPCS argument N; u32_N/i32_N/...
+ * typed locals; stack_<t>_<off> keeps its stack offset;
+ * g_<t>_<addr> keeps its global's address). Address-bearing
+ * identifiers (DAT_/LAB_/func_0x callees) are annotations and
+ * are never renamed. Cleanup is rename/comment-only, proven by
+ * tools/rename_only_check.py; the Ghidra original header and
+ * warnings follow below.
+ */
+/* Ghidra decompilation of flash 0x081E46CC (opcode_dispatch__081e46cc) — S865 CM4 app segment.
  * Readable-C tier only: NOT byte-verified. Produced by tools/ghidra_decompile.py. */
 
-undefined4 FUN_081e46cc(int param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 opcode_dispatch__081e46cc(int arg1,undefined4 opcode,undefined4 *out_value)
 
 {
-  int iVar1;
+  int i32_1;
   undefined4 *extraout_r2;
-  undefined4 uVar2;
-  undefined4 uStack_14;
-  undefined4 *puStack_10;
+  undefined4 u32_2;
+  undefined4 stack_u32_14;
+  undefined4 *stack_uptr_10;
   
-  iVar1 = iRam081e4744;
-  if (param_1 != 0) {
+  i32_1 = g_i32_081e4744;
+  if (arg1 != 0) {
     return 1;
   }
-  uStack_14 = param_2;
-  puStack_10 = param_3;
-  switch(param_2) {
+  stack_u32_14 = opcode;
+  stack_uptr_10 = out_value;
+  switch(opcode) {
   case 4:
     func_0x081e4590();
     break;
@@ -24,29 +36,29 @@ undefined4 FUN_081e46cc(int param_1,undefined4 param_2,undefined4 *param_3)
     func_0x081e45a4();
     break;
   case 6:
-    iVar1 = func_0x081e45d8();
-    if (iVar1 == 0) {
+    i32_1 = func_0x081e45d8();
+    if (i32_1 == 0) {
       *extraout_r2 = 0;
       return 0;
     }
     *extraout_r2 = 1;
     break;
   case 9:
-    func_0x08309840(&uStack_14);
-    uVar2 = *(undefined4 *)(iVar1 + 0x38);
+    func_0x08309840(&stack_u32_14);
+    u32_2 = *(undefined4 *)(i32_1 + 0x38);
     goto code_r0x081e4722;
   case 10:
-    func_0x08309840(&uStack_14);
-    uVar2 = *(undefined4 *)(iVar1 + 0x14);
+    func_0x08309840(&stack_u32_14);
+    u32_2 = *(undefined4 *)(i32_1 + 0x14);
 code_r0x081e4722:
-    *param_3 = uVar2;
-    func_0x08309270(uStack_14);
+    *out_value = u32_2;
+    func_0x08309270(stack_u32_14);
     break;
   case 0xd:
     func_0x081e45e8(0);
     break;
   case 0xe:
-    if (*piRam081e4748 != 0) {
+    if (*g_iptr_081e4748 != 0) {
       return 0x15;
     }
     return 0;

@@ -1,7 +1,19 @@
-/* Ghidra decompilation of flash 0x0828329A (FUN_0828329a) — S865 CM4 app segment.
+/* ret_const_0__0828329a — flash 0x0828329A, S865 CM4 app segment (Ghidra readable-C tier, NOT byte-verified).
+ *
+ * Returns 0. (Also byte-verified as an asm leaf.)
+ * Naming: [confidence: pattern] — see decomp/STYLE.md. Locals use
+ * the STYLE.md scheme (argN = AAPCS argument N; u32_N/i32_N/...
+ * typed locals; stack_<t>_<off> keeps its stack offset;
+ * g_<t>_<addr> keeps its global's address). Address-bearing
+ * identifiers (DAT_/LAB_/func_0x callees) are annotations and
+ * are never renamed. Cleanup is rename/comment-only, proven by
+ * tools/rename_only_check.py; the Ghidra original header and
+ * warnings follow below.
+ */
+/* Ghidra decompilation of flash 0x0828329A (ret_const_0__0828329a) — S865 CM4 app segment.
  * Readable-C tier only: NOT byte-verified. Produced by tools/ghidra_decompile.py. */
 
-undefined4 FUN_0828329a(void)
+undefined4 ret_const_0__0828329a(void)
 
 {
   return 0;

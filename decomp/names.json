@@ -1,0 +1,3089 @@
+{
+ "0x081ca180": {
+  "confidence": "known",
+  "evidence": "census known",
+  "name": "scatter_copy",
+  "source": "scatter_copy.S",
+  "summary": "Word copy loop: copies words from src (r1) to dst (r2) until dst reaches end (r3); ITTT-predicated body."
+ },
+ "0x081ca190": {
+  "confidence": "known",
+  "evidence": "census known",
+  "name": "scatter_zero",
+  "source": "func_081ca190.S",
+  "summary": "Word zero loop: stores zero words at dst (r2) until dst reaches end (r3); ITTT-predicated body."
+ },
+ "0x081ca424": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_teq_itt_mov_bx__081ca424",
+  "source": "func_081ca424.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ca444": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_teq_itt_mov_bx__081ca444",
+  "source": "func_081ca444.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ca468": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_asr_rrx_lsl__081ca468",
+  "source": "func_081ca468.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cad0c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_orrs_it_bx__081cad0c",
+  "source": "func_081cad0c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cb170": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081cb170",
+  "source": "func_081cb170.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081cb184": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081cb184",
+  "source": "func_081cb184.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081cc0c6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__081cc0c6",
+  "source": "func_081cc0c6.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0x51, 0x50), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x081cc1ca": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__081cc1ca",
+  "source": "func_081cc1ca.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x081cc1d4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__081cc1d4",
+  "source": "func_081cc1d4.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0x48, 0x20, 0x19, 0xf), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x081cc1e6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_orr_orr_str_str__081cc1e6",
+  "source": "func_081cc1e6.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cc200": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_str_str_strb__081cc200",
+  "source": "func_081cc200.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cc228": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xc__081cc228",
+  "source": "func_081cc228.S",
+  "summary": "Stores a value into the u8 field at offset 0xc of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x081cc234": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xd__081cc234",
+  "source": "func_081cc234.S",
+  "summary": "Stores a value into the u8 field at offset 0xd of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x081cc344": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_tst_ite_mov__081cc344",
+  "source": "func_081cc344.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cc354": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_off0x50__081cc354",
+  "source": "func_081cc354.S",
+  "summary": "Loads the u32 field at offset 0x50 (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x081ccebc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_b_cbz_subs__081ccebc",
+  "source": "func_081ccebc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cd37e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_cmp_b_cmp__081cd37e",
+  "source": "func_081cd37e.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081cd3d0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_sub_ldr_str_ldr__081cd3d0",
+  "source": "func_081cd3d0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ce834": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081ce834",
+  "source": "func_081ce834.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081cee8c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081cee8c",
+  "source": "func_081cee8c.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081d035c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_bic_bx__081d035c",
+  "source": "func_081d035c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081d0362": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "arith_orr_r0_r0_imm0x10000000__081d0362",
+  "source": "func_081d0362.S",
+  "summary": "Single arithmetic/logic operation: orr r0, r0, #0x10000000; result returned in r0."
+ },
+ "0x081d4bb8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_b_cmp_mov__081d4bb8",
+  "source": "func_081d4bb8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081da740": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_ldrd_cmp_itee__081da740",
+  "source": "func_081da740.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081da7c6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldr_ldr_add__081da7c6",
+  "source": "func_081da7c6.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081da7dc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldr_ldr_add__081da7dc",
+  "source": "func_081da7dc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081dbb10": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_rsb_lsls_sxth_asr__081dbb10",
+  "source": "func_081dbb10.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081df340": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081df340",
+  "source": "func_081df340.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081df5c0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_it_add_bx__081df5c0",
+  "source": "func_081df5c0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081df5ce": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_add_cmp_it_mov__081df5ce",
+  "source": "func_081df5ce.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e309c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081e309c",
+  "source": "func_081e309c.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081e30ac": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081e30ac",
+  "source": "func_081e30ac.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081e30bc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081e30bc",
+  "source": "func_081e30bc.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081e3964": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e3964",
+  "source": "func_081e3964.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e4488": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e4488",
+  "source": "func_081e4488.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e448c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e448c",
+  "source": "func_081e448c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e44b0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e44b0",
+  "source": "func_081e44b0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e44b4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e44b4",
+  "source": "func_081e44b4.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e4570": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e4570",
+  "source": "func_081e4570.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e4588": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e4588",
+  "source": "func_081e4588.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e458c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e458c",
+  "source": "func_081e458c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e479c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_add_bx__081e479c",
+  "source": "func_081e479c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e4800": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbnz_mov_bx_cmp__081e4800",
+  "source": "func_081e4800.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e48e6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_rsbs_adcs_bx__081e48e6",
+  "source": "func_081e48e6.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e48ee": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_sub_rsbs_adcs_bx__081e48ee",
+  "source": "func_081e48ee.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e48f8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_cmp_ite_mov__081e48f8",
+  "source": "func_081e48f8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e4960": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__081e4960",
+  "source": "func_081e4960.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x081e4ab8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_neg1__081e4ab8",
+  "source": "func_081e4ab8.S",
+  "summary": "Returns the constant -1."
+ },
+ "0x081e68e0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_cbz_ldrb_strb__081e68e0",
+  "source": "func_081e68e0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e934c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_b_subs_cmp__081e934c",
+  "source": "func_081e934c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081e936a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_neg1__081e936a",
+  "source": "func_081e936a.S",
+  "summary": "Returns the constant -1."
+ },
+ "0x081e9370": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_neg1__081e9370",
+  "source": "func_081e9370.S",
+  "summary": "Returns the constant -1."
+ },
+ "0x081e9376": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field_shuffle__081e9376",
+  "source": "func_081e9376.S",
+  "summary": "Short register/field shuffle: moves and/or field accesses with no calls and no loop."
+ },
+ "0x081e937e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_neg1__081e937e",
+  "source": "func_081e937e.S",
+  "summary": "Returns the constant -1."
+ },
+ "0x081e9540": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e9540",
+  "source": "func_081e9540.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081e998a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081e998a",
+  "source": "func_081e998a.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081e9f08": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081e9f08",
+  "source": "func_081e9f08.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081eae90": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081eae90",
+  "source": "func_081eae90.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081ecc76": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_b_subs_cmp__081ecc76",
+  "source": "func_081ecc76.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ece56": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_and_mov__081ece56",
+  "source": "func_081ece56.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ece72": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_uxtb_bx__081ece72",
+  "source": "func_081ece72.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ed034": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_cmp_it_add__081ed034",
+  "source": "func_081ed034.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ed064": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_adds_bx__081ed064",
+  "source": "func_081ed064.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081ed06a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_subs_bx__081ed06a",
+  "source": "func_081ed06a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081f4e84": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081f4e84",
+  "source": "func_081f4e84.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081f6c78": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_ldrb_ldrb_cbnz__081f6c78",
+  "source": "func_081f6c78.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081f6c96": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off4__081f6c96",
+  "source": "func_081f6c96.S",
+  "summary": "Stores a value into the u8 field at offset 4 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x081f70b0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0x10__081f70b0",
+  "source": "func_081f70b0.S",
+  "summary": "Stores a value into the u8 field at offset 0x10 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x081f99ae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_add_pop__081f99ae",
+  "source": "func_081f99ae.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081fae88": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_8__081fae88",
+  "source": "func_081fae88.S",
+  "summary": "Returns the constant 8."
+ },
+ "0x081fae8c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081fae8c",
+  "source": "func_081fae8c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081fb2ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "fill_loop__081fb2ec",
+  "source": "func_081fb2ec.S",
+  "summary": "Loop storing a value repeatedly (fill/zero loop with a backward branch)."
+ },
+ "0x081fb302": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__081fb302",
+  "source": "func_081fb302.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x081fb320": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_asrs_movs_ldr_and__081fb320",
+  "source": "func_081fb320.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081fb374": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__081fb374",
+  "source": "func_081fb374.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x081fb3e8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__081fb3e8",
+  "source": "func_081fb3e8.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x081fce88": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081fce88",
+  "source": "func_081fce88.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081fd168": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_7__081fd168",
+  "source": "func_081fd168.S",
+  "summary": "Returns the constant 7."
+ },
+ "0x081fd2b0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0xff__081fd2b0",
+  "source": "func_081fd2b0.S",
+  "summary": "Returns the constant 0xff."
+ },
+ "0x081fd30a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__081fd30a",
+  "source": "func_081fd30a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x081fd314": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__081fd314",
+  "source": "func_081fd314.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x081fdb2e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__081fdb2e",
+  "source": "func_081fdb2e.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x081fea68": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__081fea68",
+  "source": "func_081fea68.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x081feb4c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081feb4c",
+  "source": "func_081feb4c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x081febf0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__081febf0",
+  "source": "func_081febf0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0820265c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__0820265c",
+  "source": "func_0820265c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08202d5a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08202d5a",
+  "source": "func_08202d5a.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08203004": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08203004",
+  "source": "func_08203004.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0820300a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0820300a",
+  "source": "func_0820300a.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08203e40": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08203e40",
+  "source": "func_08203e40.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082060ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082060ec",
+  "source": "func_082060ec.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0820c1ae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__0820c1ae",
+  "source": "func_0820c1ae.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x0820c266": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__0820c266",
+  "source": "func_0820c266.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x0820e5f0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_it_mov_bx__0820e5f0",
+  "source": "func_0820e5f0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0821338c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_ldrb_bx_mov__0821338c",
+  "source": "func_0821338c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08217088": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_add_pop__08217088",
+  "source": "func_08217088.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082184f8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls_adds_asrs__082184f8",
+  "source": "func_082184f8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08218500": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls_movs__08218500",
+  "source": "func_08218500.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0822b4a8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_6__0822b4a8",
+  "source": "func_0822b4a8.S",
+  "summary": "Returns the constant 6."
+ },
+ "0x0822e704": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0822e704",
+  "source": "func_0822e704.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x08230b68": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_neg1__08230b68",
+  "source": "func_08230b68.S",
+  "summary": "Returns the constant -1."
+ },
+ "0x082313de": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082313de",
+  "source": "func_082313de.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08231964": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__08231964",
+  "source": "func_08231964.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082331d8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_movs_str_str__082331d8",
+  "source": "func_082331d8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082336dc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_add_pop__082336dc",
+  "source": "func_082336dc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082358fc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082358fc",
+  "source": "func_082358fc.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08235c6c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__08235c6c",
+  "source": "func_08235c6c.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0xc, 4, 8, 0x18), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x08235c7e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0x4c__08235c7e",
+  "source": "func_08235c7e.S",
+  "summary": "Stores r1 into the u32 field at offset 0x4c of the struct pointed to by r0."
+ },
+ "0x08235c82": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0x50__08235c82",
+  "source": "func_08235c82.S",
+  "summary": "Stores r1 into the u32 field at offset 0x50 of the struct pointed to by r0."
+ },
+ "0x08235ca8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldrd_cmp_it__08235ca8",
+  "source": "func_08235ca8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08235cc0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_add_ldr_str__08235cc0",
+  "source": "func_08235cc0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08235cd2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field16_store_off0x18__08235cd2",
+  "source": "func_08235cd2.S",
+  "summary": "Stores a value into the u16 field at offset 0x18 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x08235cd8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__08235cd8",
+  "source": "func_08235cd8.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0xc, 0x18), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x08235ce2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_add_ldr_str__08235ce2",
+  "source": "func_08235ce2.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08235cf4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mov_ldrd_subs_subs__08235cf4",
+  "source": "func_08235cf4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08235d06": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mov_ldrd_subs_itt__08235d06",
+  "source": "func_08235d06.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08235d16": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xe1__08235d16",
+  "source": "func_08235d16.S",
+  "summary": "Stores r1 into the u8 field at offset 0xe1 of the struct pointed to by r0."
+ },
+ "0x08235d1c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xe3__08235d1c",
+  "source": "func_08235d1c.S",
+  "summary": "Stores r1 into the u8 field at offset 0xe3 of the struct pointed to by r0."
+ },
+ "0x08235d22": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xe2__08235d22",
+  "source": "func_08235d22.S",
+  "summary": "Stores r1 into the u8 field at offset 0xe2 of the struct pointed to by r0."
+ },
+ "0x08235d28": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0xe8__08235d28",
+  "source": "func_08235d28.S",
+  "summary": "Stores r1 into the u32 field at offset 0xe8 of the struct pointed to by r0."
+ },
+ "0x08235d2e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0xec__08235d2e",
+  "source": "func_08235d2e.S",
+  "summary": "Stores r1 into the u32 field at offset 0xec of the struct pointed to by r0."
+ },
+ "0x08235d34": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field64_store_off0xf0__08235d34",
+  "source": "func_08235d34.S",
+  "summary": "Stores a value into the u64 field at offset 0xf0 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x08235d54": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0xe4__08235d54",
+  "source": "func_08235d54.S",
+  "summary": "Stores r1 into the u32 field at offset 0xe4 of the struct pointed to by r0."
+ },
+ "0x08235d5a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xe0__08235d5a",
+  "source": "func_08235d5a.S",
+  "summary": "Stores r1 into the u8 field at offset 0xe0 of the struct pointed to by r0."
+ },
+ "0x08235d60": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0xe8__08235d60",
+  "source": "func_08235d60.S",
+  "summary": "Returns the constant 0xe8."
+ },
+ "0x08235d64": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mvn_mov__08235d64",
+  "source": "func_08235d64.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08235ed0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xe3__08235ed0",
+  "source": "func_08235ed0.S",
+  "summary": "Stores r1 into the u8 field at offset 0xe3 of the struct pointed to by r0."
+ },
+ "0x08235ed6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mvn_mov__08235ed6",
+  "source": "func_08235ed6.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0823691c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mvn_bx__0823691c",
+  "source": "func_0823691c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08236922": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0xb2__08236922",
+  "source": "func_08236922.S",
+  "summary": "Stores r1 into the u8 field at offset 0xb2 of the struct pointed to by r0."
+ },
+ "0x08238184": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field_shuffle__08238184",
+  "source": "func_08238184.S",
+  "summary": "Short register/field shuffle: moves and/or field accesses with no calls and no loop."
+ },
+ "0x0823818a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_str_movs__0823818a",
+  "source": "func_0823818a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0823819c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0823819c",
+  "source": "func_0823819c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082381a0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082381a0",
+  "source": "func_082381a0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08238e90": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field_shuffle__08238e90",
+  "source": "func_08238e90.S",
+  "summary": "Short register/field shuffle: moves and/or field accesses with no calls and no loop."
+ },
+ "0x08239278": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_movs_str_str__08239278",
+  "source": "func_08239278.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08239288": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__08239288",
+  "source": "func_08239288.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0x34, 0x3c), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x08239344": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08239344",
+  "source": "func_08239344.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0823d970": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_cmp_ite_mov__0823d970",
+  "source": "func_0823d970.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0823fca8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_load_r0_off0x24__0823fca8",
+  "source": "func_0823fca8.S",
+  "summary": "Loads the u8 field at offset 0x24 of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x0823fcae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_r0_off0__0823fcae",
+  "source": "func_0823fcae.S",
+  "summary": "Loads the u32 field at offset 0 of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x0823fcb2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0823fcb2",
+  "source": "func_0823fcb2.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082423f8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082423f8",
+  "source": "func_082423f8.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08244428": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldrb_ldrb_add__08244428",
+  "source": "func_08244428.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08244de4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_movs_strb_movs__08244de4",
+  "source": "func_08244de4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08245274": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08245274",
+  "source": "func_08245274.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082454c8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "fill_loop__082454c8",
+  "source": "func_082454c8.S",
+  "summary": "Loop storing a value repeatedly (fill/zero loop with a backward branch)."
+ },
+ "0x082455ba": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082455ba",
+  "source": "func_082455ba.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08246628": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08246628",
+  "source": "func_08246628.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08246f78": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08246f78",
+  "source": "func_08246f78.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08246f7c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08246f7c",
+  "source": "func_08246f7c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08249f20": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__08249f20",
+  "source": "func_08249f20.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0824ea74": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__0824ea74",
+  "source": "func_0824ea74.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0824ef98": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__0824ef98",
+  "source": "func_0824ef98.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082505ac": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls_str_lsrs__082505ac",
+  "source": "func_082505ac.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08251a5c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_strb_cbz_lsrs__08251a5c",
+  "source": "func_08251a5c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082522b4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_adds_bic_add__082522b4",
+  "source": "func_082522b4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08252500": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_strb_cbz_lsrs__08252500",
+  "source": "func_08252500.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0825262c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_mov_add_pop__0825262c",
+  "source": "func_0825262c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08253972": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__08253972",
+  "source": "func_08253972.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x08253976": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__08253976",
+  "source": "func_08253976.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x08255758": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__08255758",
+  "source": "func_08255758.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x08258f30": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_add_pop__08258f30",
+  "source": "func_08258f30.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0825b8f8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__0825b8f8",
+  "source": "func_0825b8f8.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x0825c4bc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_orrs_b_cbz_clz__0825c4bc",
+  "source": "func_0825c4bc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08260404": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__08260404",
+  "source": "func_08260404.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082655a0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082655a0",
+  "source": "func_082655a0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08265644": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08265644",
+  "source": "func_08265644.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08265648": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08265648",
+  "source": "func_08265648.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0826564c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0826564c",
+  "source": "func_0826564c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08265650": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08265650",
+  "source": "func_08265650.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08265654": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08265654",
+  "source": "func_08265654.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08265bb0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08265bb0",
+  "source": "func_08265bb0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08265bb4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_ite_mov_mov__08265bb4",
+  "source": "func_08265bb4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08265ce0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08265ce0",
+  "source": "func_08265ce0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082669e4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_off8__082669e4",
+  "source": "func_082669e4.S",
+  "summary": "Loads the u32 field at offset 8 (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x08267054": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_movs_str_movs__08267054",
+  "source": "func_08267054.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0826b9cc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_rsbs_adcs_bx__0826b9cc",
+  "source": "func_0826b9cc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0826b9d4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_ldrh_cbz_ldrh__0826b9d4",
+  "source": "func_0826b9d4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0826ba2a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0826ba2a",
+  "source": "func_0826ba2a.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0826ba2e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0826ba2e",
+  "source": "func_0826ba2e.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0826bba8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0826bba8",
+  "source": "func_0826bba8.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0826e548": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0826e548",
+  "source": "func_0826e548.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0826e90c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0x38__0826e90c",
+  "source": "func_0826e90c.S",
+  "summary": "Stores a value into the u8 field at offset 0x38 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x08271178": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08271178",
+  "source": "func_08271178.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08274ed0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrh_ldrh_subs_rsbs__08274ed0",
+  "source": "func_08274ed0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08274edc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrh_ldrh_tst_ite__08274edc",
+  "source": "func_08274edc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08274eea": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrb_ldrb_subs_rsbs__08274eea",
+  "source": "func_08274eea.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08275000": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08275000",
+  "source": "func_08275000.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08275394": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movw_bx__08275394",
+  "source": "func_08275394.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0827898c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldr_bics__0827898c",
+  "source": "func_0827898c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0827946c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__0827946c",
+  "source": "func_0827946c.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082798b4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldr_bic__082798b4",
+  "source": "func_082798b4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08279c94": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__08279c94",
+  "source": "func_08279c94.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x08279e8c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldr_bic__08279e8c",
+  "source": "func_08279e8c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08279e9e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08279e9e",
+  "source": "func_08279e9e.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0827a868": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_ldrh_ands_itt__0827a868",
+  "source": "func_0827a868.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0827bd10": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_it_mov_bx__0827bd10",
+  "source": "func_0827bd10.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0827c5ae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0827c5ae",
+  "source": "func_0827c5ae.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x0827c834": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrh_add_ldrh_subs__0827c834",
+  "source": "func_0827c834.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0827c8b0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0827c8b0",
+  "source": "func_0827c8b0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0828196c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0828196c",
+  "source": "func_0828196c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08281a7a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrb_cmp_ite_ldrb__08281a7a",
+  "source": "func_08281a7a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08281a86": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__08281a86",
+  "source": "func_08281a86.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x08281aa8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__08281aa8",
+  "source": "func_08281aa8.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x08281b34": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__08281b34",
+  "source": "func_08281b34.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 1, 0), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x08281b4c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrb_ldrb_orr_bx__08281b4c",
+  "source": "func_08281b4c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08281ea4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__08281ea4",
+  "source": "func_08281ea4.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x08281ee0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_rsbs_adcs_bx__08281ee0",
+  "source": "func_08281ee0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08281ee8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_subs_rsbs_adcs__08281ee8",
+  "source": "func_08281ee8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08281f50": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldrb_ldrb__08281f50",
+  "source": "func_08281f50.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08282b40": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldr_subs__08282b40",
+  "source": "func_08282b40.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08283292": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08283292",
+  "source": "func_08283292.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08283296": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08283296",
+  "source": "func_08283296.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0828329a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0828329a",
+  "source": "func_0828329a.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0828329e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0828329e",
+  "source": "func_0828329e.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832a2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832a2",
+  "source": "func_082832a2.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832a6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832a6",
+  "source": "func_082832a6.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832aa": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832aa",
+  "source": "func_082832aa.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832ae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832ae",
+  "source": "func_082832ae.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832b2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832b2",
+  "source": "func_082832b2.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832b6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832b6",
+  "source": "func_082832b6.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832ba": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832ba",
+  "source": "func_082832ba.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082832be": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082832be",
+  "source": "func_082832be.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08284138": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_adds_subs_rsbs_adcs__08284138",
+  "source": "func_08284138.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082853b0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "arith_and_r0_r0_imm0xf8__082853b0",
+  "source": "func_082853b0.S",
+  "summary": "Single arithmetic/logic operation: and r0, r0, #0xf8; result returned in r0."
+ },
+ "0x082853b6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "arith_and_r0_r0_imm7__082853b6",
+  "source": "func_082853b6.S",
+  "summary": "Single arithmetic/logic operation: and r0, r0, #7; result returned in r0."
+ },
+ "0x08285804": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08285804",
+  "source": "func_08285804.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08285808": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08285808",
+  "source": "func_08285808.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08287c7e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__08287c7e",
+  "source": "func_08287c7e.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0xc, 0x10, 0x1c), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x0828a434": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_mov_add_pop__0828a434",
+  "source": "func_0828a434.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0828bd68": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_itte_add_uxtb__0828bd68",
+  "source": "func_0828bd68.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0828bf78": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field16_store_off0__0828bf78",
+  "source": "func_0828bf78.S",
+  "summary": "Stores a value into the u16 field at offset 0 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x0828ca04": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_load_r0_off0x1e__0828ca04",
+  "source": "func_0828ca04.S",
+  "summary": "Loads the u8 field at offset 0x1e of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x0828e73a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0828e73a",
+  "source": "func_0828e73a.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x0828e7c0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0828e7c0",
+  "source": "func_0828e7c0.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x0828e9a0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0828e9a0",
+  "source": "func_0828e9a0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0828e9c8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__0828e9c8",
+  "source": "func_0828e9c8.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x0828ea78": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field_shuffle__0828ea78",
+  "source": "func_0828ea78.S",
+  "summary": "Short register/field shuffle: moves and/or field accesses with no calls and no loop."
+ },
+ "0x0828f146": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_load_off0x2c__0828f146",
+  "source": "func_0828f146.S",
+  "summary": "Loads the u8 field at offset 0x2c (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x0828f14e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_load_r0_off0x29__0828f14e",
+  "source": "func_0828f14e.S",
+  "summary": "Loads the u8 field at offset 0x29 of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x08290f44": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_subs_tst_ite__08290f44",
+  "source": "func_08290f44.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08291404": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08291404",
+  "source": "func_08291404.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08291408": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08291408",
+  "source": "func_08291408.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082917cc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082917cc",
+  "source": "func_082917cc.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08291984": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_movs_lsl_ldrh__08291984",
+  "source": "func_08291984.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08291a60": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_ldrh_asr_and__08291a60",
+  "source": "func_08291a60.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082950e8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_subs_rsbs_adcs__082950e8",
+  "source": "func_082950e8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082961ce": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961ce",
+  "source": "func_082961ce.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961d2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961d2",
+  "source": "func_082961d2.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961d6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961d6",
+  "source": "func_082961d6.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961da": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961da",
+  "source": "func_082961da.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961de": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961de",
+  "source": "func_082961de.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961e2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961e2",
+  "source": "func_082961e2.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961e6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961e6",
+  "source": "func_082961e6.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961ea": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961ea",
+  "source": "func_082961ea.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961ee": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961ee",
+  "source": "func_082961ee.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961f2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961f2",
+  "source": "func_082961f2.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961f6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961f6",
+  "source": "func_082961f6.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961fa": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961fa",
+  "source": "func_082961fa.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082961fe": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082961fe",
+  "source": "func_082961fe.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08296202": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08296202",
+  "source": "func_08296202.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08296206": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08296206",
+  "source": "func_08296206.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0829620a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0829620a",
+  "source": "func_0829620a.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0829620e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0829620e",
+  "source": "func_0829620e.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08296212": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08296212",
+  "source": "func_08296212.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08296bbc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0x13__08296bbc",
+  "source": "func_08296bbc.S",
+  "summary": "Returns the constant 0x13."
+ },
+ "0x08296f04": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__08296f04",
+  "source": "func_08296f04.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x08297288": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__08297288",
+  "source": "func_08297288.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x0829728c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__0829728c",
+  "source": "func_0829728c.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x08297290": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__08297290",
+  "source": "func_08297290.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082972c4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082972c4",
+  "source": "func_082972c4.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082972c8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082972c8",
+  "source": "func_082972c8.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082972cc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082972cc",
+  "source": "func_082972cc.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082972d2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082972d2",
+  "source": "func_082972d2.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082972d8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082972d8",
+  "source": "func_082972d8.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082972dc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082972dc",
+  "source": "func_082972dc.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082972e0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082972e0",
+  "source": "func_082972e0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082972ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082972ec",
+  "source": "func_082972ec.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082972f2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082972f2",
+  "source": "func_082972f2.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08297ea4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08297ea4",
+  "source": "func_08297ea4.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08297eb0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08297eb0",
+  "source": "func_08297eb0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08298d5a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08298d5a",
+  "source": "func_08298d5a.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0829b5ce": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field_shuffle__0829b5ce",
+  "source": "func_0829b5ce.S",
+  "summary": "Short register/field shuffle: moves and/or field accesses with no calls and no loop."
+ },
+ "0x0829b5d8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_adds_uxth_bx__0829b5d8",
+  "source": "func_0829b5d8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0829b5de": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0829b5de",
+  "source": "func_0829b5de.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082a35e4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__082a35e4",
+  "source": "func_082a35e4.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082a3794": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082a3794",
+  "source": "func_082a3794.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082a8124": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_ldr_orrs_ldr__082a8124",
+  "source": "func_082a8124.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082abd52": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_mov_movs_strh__082abd52",
+  "source": "func_082abd52.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082abd62": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "arith_adds_r0_imm0xe__082abd62",
+  "source": "func_082abd62.S",
+  "summary": "Single arithmetic/logic operation: adds r0, #0xe; result returned in r0."
+ },
+ "0x082ac82c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082ac82c",
+  "source": "func_082ac82c.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082aeac8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082aeac8",
+  "source": "func_082aeac8.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082b02d4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082b02d4",
+  "source": "func_082b02d4.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082b4748": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__082b4748",
+  "source": "func_082b4748.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082b5480": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrh_add_ldrh_strh__082b5480",
+  "source": "func_082b5480.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082b5f34": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082b5f34",
+  "source": "func_082b5f34.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082b7c30": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldrd_ldrb_subs__082b7c30",
+  "source": "func_082b7c30.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082b9878": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmn_b_cmp_b__082b9878",
+  "source": "func_082b9878.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082bb808": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_load_r0_off0x2e0__082bb808",
+  "source": "func_082bb808.S",
+  "summary": "Loads the u8 field at offset 0x2e0 of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x082c076a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_pop__082c076a",
+  "source": "func_082c076a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082c0baa": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_pop__082c0baa",
+  "source": "func_082c0baa.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082c376c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__082c376c",
+  "source": "func_082c376c.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082cc06c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldr_subs__082cc06c",
+  "source": "func_082cc06c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082cc2b8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_cbz_ldrb_cmp__082cc2b8",
+  "source": "func_082cc2b8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082cf654": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "arith_adds_r0_imm0x1c__082cf654",
+  "source": "func_082cf654.S",
+  "summary": "Single arithmetic/logic operation: adds r0, #0x1c; result returned in r0."
+ },
+ "0x082cf6ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_eor_ubfx_bx__082cf6ec",
+  "source": "func_082cf6ec.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d259e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrh_add_ldrb_cbnz__082d259e",
+  "source": "func_082d259e.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d2604": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082d2604",
+  "source": "func_082d2604.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082d2e0c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__082d2e0c",
+  "source": "func_082d2e0c.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0, 0x10, 4), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x082d2f80": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082d2f80",
+  "source": "func_082d2f80.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082d3114": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_strb_ldrb_strb__082d3114",
+  "source": "func_082d3114.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d3134": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__082d3134",
+  "source": "func_082d3134.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0xc, 0xd, 0xe, 0xf), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x082d32a0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082d32a0",
+  "source": "func_082d32a0.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082d3a9c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082d3a9c",
+  "source": "func_082d3a9c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082d3aa0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082d3aa0",
+  "source": "func_082d3aa0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082d3aa4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off4__082d3aa4",
+  "source": "func_082d3aa4.S",
+  "summary": "Stores a value into the u8 field at offset 4 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x082d3df0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082d3df0",
+  "source": "func_082d3df0.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082d4834": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls_push_lsls__082d4834",
+  "source": "func_082d4834.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d4838": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls_push_lsls__082d4838",
+  "source": "func_082d4838.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d483c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls__082d483c",
+  "source": "func_082d483c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d5124": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__082d5124",
+  "source": "func_082d5124.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x082d55d0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_eors_and_movs_cbnz__082d55d0",
+  "source": "func_082d55d0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082d57ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off2__082d57ec",
+  "source": "func_082d57ec.S",
+  "summary": "Stores a value into the u32 field at offset 2 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x082d7c08": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_uxth_lsls_itt__082d7c08",
+  "source": "func_082d7c08.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082e4706": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082e4706",
+  "source": "func_082e4706.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082e5fd8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_ldrb_lsrs_subs__082e5fd8",
+  "source": "func_082e5fd8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082e6088": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_off0x11c__082e6088",
+  "source": "func_082e6088.S",
+  "summary": "Loads the u32 field at offset 0x11c (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x082e6582": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_1__082e6582",
+  "source": "func_082e6582.S",
+  "summary": "Returns the constant 1."
+ },
+ "0x082e660c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082e660c",
+  "source": "func_082e660c.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082e6e00": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mul_mul_lsls_bx__082e6e00",
+  "source": "func_082e6e00.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082e8368": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0x468__082e8368",
+  "source": "func_082e8368.S",
+  "summary": "Returns the constant 0x468."
+ },
+ "0x082e8ab2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__082e8ab2",
+  "source": "func_082e8ab2.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082e8ac8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__082e8ac8",
+  "source": "func_082e8ac8.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082e8bb0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movw_bx__082e8bb0",
+  "source": "func_082e8bb0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082ec3ac": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mvn_sdiv_bx__082ec3ac",
+  "source": "func_082ec3ac.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082ec7dc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__082ec7dc",
+  "source": "func_082ec7dc.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x082ed6ae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__082ed6ae",
+  "source": "func_082ed6ae.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x082ee9d8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_mov_str_mov__082ee9d8",
+  "source": "func_082ee9d8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x082f7846": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_neg1__082f7846",
+  "source": "func_082f7846.S",
+  "summary": "Returns the constant -1."
+ },
+ "0x08302b78": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "fill_loop__08302b78",
+  "source": "func_08302b78.S",
+  "summary": "Loop storing a value repeatedly (fill/zero loop with a backward branch)."
+ },
+ "0x08302bc0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_subs_subs_itt__08302bc0",
+  "source": "func_08302bc0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08302be8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_r0_off0xc__08302be8",
+  "source": "func_08302be8.S",
+  "summary": "Loads the u32 field at offset 0xc of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x08303ab0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_vmov_bic_vmov_bx__08303ab0",
+  "source": "func_08303ab0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083046e8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_vsqrt.f32_bx__083046e8",
+  "source": "func_083046e8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08305330": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_vmov_vmov_bic_vmov__08305330",
+  "source": "func_08305330.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08305344": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__08305344",
+  "source": "func_08305344.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x0830547c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_it_rsb_bx__0830547c",
+  "source": "func_0830547c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083056a8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__083056a8",
+  "source": "func_083056a8.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x083063e0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__083063e0",
+  "source": "func_083063e0.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x083063e4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__083063e4",
+  "source": "func_083063e4.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x083063fe": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__083063fe",
+  "source": "func_083063fe.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x08308b80": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_cmp_ittet_mov__08308b80",
+  "source": "func_08308b80.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830ac14": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs_movs_movs__0830ac14",
+  "source": "func_0830ac14.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830acfa": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_push_add__0830acfa",
+  "source": "func_0830acfa.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830ad1a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_lsls_movs_lsls__0830ad1a",
+  "source": "func_0830ad1a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830c498": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_str_ldr_str_strb__0830c498",
+  "source": "func_0830c498.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830c4a0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_str_ldr_str_strb__0830c4a0",
+  "source": "func_0830c4a0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830c4ae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__0830c4ae",
+  "source": "func_0830c4ae.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 0, 0), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x0830e48c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_str_ldr_ldr_lsls__0830e48c",
+  "source": "func_0830e48c.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830e848": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0__0830e848",
+  "source": "func_0830e848.S",
+  "summary": "Stores a value into the u8 field at offset 0 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x0830e856": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_strh_strh__0830e856",
+  "source": "func_0830e856.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830f6f0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs__0830f6f0",
+  "source": "func_0830f6f0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0830f7a4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs__0830f7a4",
+  "source": "func_0830f7a4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083101f6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field16_store_off0__083101f6",
+  "source": "func_083101f6.S",
+  "summary": "Stores a value into the u16 field at offset 0 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x083117ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_asrs_cmp_str_mov__083117ec",
+  "source": "func_083117ec.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08315c2e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldr_cmp_add__08315c2e",
+  "source": "func_08315c2e.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083175be": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_adds_movs_movs_movs__083175be",
+  "source": "func_083175be.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083179e6": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_strh_str_ldr_ldr__083179e6",
+  "source": "func_083179e6.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08318558": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_movs__08318558",
+  "source": "func_08318558.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08318dcc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field16_load_off0x1e__08318dcc",
+  "source": "func_08318dcc.S",
+  "summary": "Loads the u16 field at offset 0x1e (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x08319d32": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_subs__08319d32",
+  "source": "func_08319d32.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0831a2be": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_subs_adds_ldr__0831a2be",
+  "source": "func_0831a2be.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0831b23e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_add_add_pop__0831b23e",
+  "source": "func_0831b23e.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0831bbaa": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsls_cmp_ldrh__0831bbaa",
+  "source": "func_0831bbaa.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0831bc3e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs__0831bc3e",
+  "source": "func_0831bc3e.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0831c2c4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "word_copy_loop__0831c2c4",
+  "source": "func_0831c2c4.S",
+  "summary": "Loop copying data word-by-word (load/store pair inside a backward-branch loop, typically ITTT-predicated)."
+ },
+ "0x0831f040": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_strb_ldrb_ldrh__0831f040",
+  "source": "func_0831f040.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08320bae": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field16_load_off0x22__08320bae",
+  "source": "func_08320bae.S",
+  "summary": "Loads the u16 field at offset 0x22 (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x0832121a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_load_off0__0832121a",
+  "source": "func_0832121a.S",
+  "summary": "Loads the s8 field at offset 0 (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x08322304": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_lsls_lsls__08322304",
+  "source": "func_08322304.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08322306": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_lsls__08322306",
+  "source": "func_08322306.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083241f8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs_lsrs_lsrs__083241f8",
+  "source": "func_083241f8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0832925a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_tst_ldrsh_str_lsls__0832925a",
+  "source": "func_0832925a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0832c318": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_str_ldrsh_str_strb__0832c318",
+  "source": "func_0832c318.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0832cf10": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field8_store_off0x1c__0832cf10",
+  "source": "func_0832cf10.S",
+  "summary": "Stores a value into the u8 field at offset 0x1c of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x0832e538": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_movs_lsrs_movs__0832e538",
+  "source": "func_0832e538.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0832f6c0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs__0832f6c0",
+  "source": "func_0832f6c0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08330a98": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs_lsls__08330a98",
+  "source": "func_08330a98.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08333834": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_movs__08333834",
+  "source": "func_08333834.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08334fea": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_lsrs_pop__08334fea",
+  "source": "func_08334fea.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0833a2ea": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_bic_rev_bx__0833a2ea",
+  "source": "func_0833a2ea.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0833a4be": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field16_load_off0xbc__0833a4be",
+  "source": "func_0833a4be.S",
+  "summary": "Loads the u16 field at offset 0xbc (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x0833d9bc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__0833d9bc",
+  "source": "func_0833d9bc.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 8, 4, 0x10, 0), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x0833d9d2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0x10__0833d9d2",
+  "source": "func_0833d9d2.S",
+  "summary": "Stores a value into the u32 field at offset 0x10 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x0833d9d8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_str_ldr_str__0833d9d8",
+  "source": "func_0833d9d8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0833edd2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_store_off0__0833edd2",
+  "source": "func_0833edd2.S",
+  "summary": "Stores a value into the u32 field at offset 0 of the struct pointed to by r0 (with minor value adjustment)."
+ },
+ "0x08340384": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsrs_movs_movs_lsls__08340384",
+  "source": "func_08340384.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08340850": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldm_lsrs__08340850",
+  "source": "func_08340850.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083411fe": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_lsls_asrs__083411fe",
+  "source": "func_083411fe.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08341b74": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_movs_lsls_lsls__08341b74",
+  "source": "func_08341b74.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08341e0e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_subs_subs_subs__08341e0e",
+  "source": "func_08341e0e.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08341e10": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_subs_subs_subs__08341e10",
+  "source": "func_08341e10.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08341e12": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_subs_subs_lsls__08341e12",
+  "source": "func_08341e12.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08341e14": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_subs_lsls_lsls__08341e14",
+  "source": "func_08341e14.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08341e16": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_lsls_lsls_movs__08341e16",
+  "source": "func_08341e16.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083421e4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_movs__083421e4",
+  "source": "func_083421e4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083421fc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_lsls_lsls_lsrs__083421fc",
+  "source": "func_083421fc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08342928": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "fill_loop__08342928",
+  "source": "func_08342928.S",
+  "summary": "Loop storing a value repeatedly (fill/zero loop with a backward branch)."
+ },
+ "0x08343128": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_ldr_ldr_subs__08343128",
+  "source": "func_08343128.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0834312a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_ldr_ldr_subs__0834312a",
+  "source": "func_0834312a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083431a0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_subs_str_movs__083431a0",
+  "source": "func_083431a0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08343214": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_r0_off0x18__08343214",
+  "source": "func_08343214.S",
+  "summary": "Loads the u32 field at offset 0x18 of the struct pointed to by r0 and returns it in r0."
+ },
+ "0x0834328e": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0834328e",
+  "source": "func_0834328e.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x0834580c": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "ret_const_0__0834580c",
+  "source": "func_0834580c.S",
+  "summary": "Returns the constant 0."
+ },
+ "0x08345ca0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movs_movs_cmp_b__08345ca0",
+  "source": "func_08345ca0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08346df4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_off0__08346df4",
+  "source": "func_08346df4.S",
+  "summary": "Loads the u32 field at offset 0 (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x08346dfc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cbz_ldrh_bx_movw__08346dfc",
+  "source": "func_08346dfc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083475ec": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mov_ldr_cmp_itttt__083475ec",
+  "source": "func_083475ec.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08347d26": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_strb_strb_pop__08347d26",
+  "source": "func_08347d26.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0834aa1a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_eor_ubfx_bx__0834aa1a",
+  "source": "func_0834aa1a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0834aa88": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsls_subs_tst_b__0834aa88",
+  "source": "func_0834aa88.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0834b5c0": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_movw_udiv_lsls_uxth__0834b5c0",
+  "source": "func_0834b5c0.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0834fa94": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "field32_load_off8__0834fa94",
+  "source": "func_0834fa94.S",
+  "summary": "Loads the u32 field at offset 8 (via r0-based addressing, possibly through an intermediate register) and returns it in r0."
+ },
+ "0x0834faee": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrb_ldrb_lsrs_and__0834faee",
+  "source": "func_0834faee.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0835b028": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_cmp_it_mov_bic__0835b028",
+  "source": "func_0835b028.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0835bec2": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "scan_loop__0835bec2",
+  "source": "func_0835bec2.S",
+  "summary": "Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0."
+ },
+ "0x0835eab4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_bic_bx__0835eab4",
+  "source": "func_0835eab4.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083611d8": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldrd_mov_umull__083611d8",
+  "source": "func_083611d8.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x083611ee": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldr_ldr_subs_bx__083611ee",
+  "source": "func_083611ee.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08361208": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_mov_ldrd_adds_adc__08361208",
+  "source": "func_08361208.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x0836121a": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrd_ldrd_cmp_it__0836121a",
+  "source": "func_0836121a.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08361230": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_push_ldrd_ldrd_cmp__08361230",
+  "source": "func_08361230.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08362888": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_str_pop__08362888",
+  "source": "func_08362888.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08362d34": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_subs_eor_ubfx_bx__08362d34",
+  "source": "func_08362d34.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08364974": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_lsrs_movs_and_lsls__08364974",
+  "source": "func_08364974.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08364cc4": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "struct_init_fields__08364cc4",
+  "source": "func_08364cc4.S",
+  "summary": "Initialises several fields of the struct pointed to by r0 (stores at offsets 6, 5), zeroing some and storing the r1/r2 arguments into others."
+ },
+ "0x083653dc": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_and_ands_itt_rsb__083653dc",
+  "source": "func_083653dc.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ },
+ "0x08365890": {
+  "confidence": "pattern",
+  "evidence": "instruction pattern",
+  "name": "leaf_ldrd_ldr_add_add__08365890",
+  "source": "func_08365890.S",
+  "summary": "Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+ }
+}

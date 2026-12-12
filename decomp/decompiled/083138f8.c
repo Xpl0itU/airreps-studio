@@ -1,82 +1,94 @@
-/* Ghidra decompilation of flash 0x083138F8 (FUN_083138f8) — S865 CM4 app segment.
+/* fn_083138f8 — flash 0x083138F8, S865 CM4 app segment (Ghidra readable-C tier, NOT byte-verified).
+ *
+ * Four-argument void routine; identity not yet established.
+ * Naming: [confidence: unresolved] — see decomp/STYLE.md. Locals use
+ * the STYLE.md scheme (argN = AAPCS argument N; u32_N/i32_N/...
+ * typed locals; stack_<t>_<off> keeps its stack offset;
+ * g_<t>_<addr> keeps its global's address). Address-bearing
+ * identifiers (DAT_/LAB_/func_0x callees) are annotations and
+ * are never renamed. Cleanup is rename/comment-only, proven by
+ * tools/rename_only_check.py; the Ghidra original header and
+ * warnings follow below.
+ */
+/* Ghidra decompilation of flash 0x083138F8 (fn_083138f8) — S865 CM4 app segment.
  * Readable-C tier only: NOT byte-verified. Produced by tools/ghidra_decompile.py. */
 
-void FUN_083138f8(uint param_1,int param_2,int param_3,uint param_4)
+void fn_083138f8(uint arg1,int arg2,int arg3,uint arg4)
 
 {
-  char cVar1;
-  byte bVar2;
-  undefined2 uVar3;
-  undefined1 uVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  uint uVar8;
+  char chr_1;
+  byte u8_2;
+  undefined2 u32_3;
+  undefined1 u32_4;
+  uint u32_5;
+  int i32_6;
+  int i32_7;
+  uint u32_8;
   int unaff_r4;
   int unaff_r5;
-  int iVar9;
-  int iVar10;
-  int iVar11;
+  int i32_9;
+  int i32_10;
+  int i32_11;
   int unaff_r10;
   code *UNRECOVERED_JUMPTABLE;
   
-  param_1 = (int)param_1 >> (param_1 & 0xff);
-  iVar9 = unaff_r5 + param_1 + (uint)(0x53 < param_4) + unaff_r10;
-  *(int *)(iRam08313a28 + unaff_r4) = iVar9;
-  iVar10 = iRam08313a88;
-  iVar7 = *(int *)(param_3 + iVar9);
-  *(char *)(param_1 + param_2) = (char)param_2;
-  *(char *)(param_1 + iVar10) = (char)param_2;
-  uVar4 = (undefined1)iRam08313a28;
-  *(undefined1 *)(param_1 + iRam08313a28) = uVar4;
-  *(undefined1 *)(param_1 + iVar10 + -0x4f) = uVar4;
-  uVar4 = (undefined1)iRam08313a3c;
-  *(undefined1 *)(param_1 + iRam08313a3c) = uVar4;
-  *(undefined1 *)(param_1 + iVar10 + -0x9e) = uVar4;
-  iVar11 = iRam08313a84;
-  iVar6 = iRam08313a50;
-  iVar9 = iRam08313a48;
-  uVar5 = (int)param_1 >> (param_1 & 0xff);
-  iVar10 = iVar10 + -0xed + uVar5 + (uint)(0x53 < *(ushort *)(param_1 + iVar10 + -0xed)) + unaff_r10
+  arg1 = (int)arg1 >> (arg1 & 0xff);
+  i32_9 = unaff_r5 + arg1 + (uint)(0x53 < arg4) + unaff_r10;
+  *(int *)(g_i32_08313a28 + unaff_r4) = i32_9;
+  i32_10 = g_i32_08313a88;
+  i32_7 = *(int *)(arg3 + i32_9);
+  *(char *)(arg1 + arg2) = (char)arg2;
+  *(char *)(arg1 + i32_10) = (char)arg2;
+  u32_4 = (undefined1)g_i32_08313a28;
+  *(undefined1 *)(arg1 + g_i32_08313a28) = u32_4;
+  *(undefined1 *)(arg1 + i32_10 + -0x4f) = u32_4;
+  u32_4 = (undefined1)g_i32_08313a3c;
+  *(undefined1 *)(arg1 + g_i32_08313a3c) = u32_4;
+  *(undefined1 *)(arg1 + i32_10 + -0x9e) = u32_4;
+  i32_11 = g_i32_08313a84;
+  i32_6 = g_i32_08313a50;
+  i32_9 = g_i32_08313a48;
+  u32_5 = (int)arg1 >> (arg1 & 0xff);
+  i32_10 = i32_10 + -0xed + u32_5 + (uint)(0x53 < *(ushort *)(arg1 + i32_10 + -0xed)) + unaff_r10
   ;
-  *(short *)(iRam08313a74 + iRam08313a48) = (short)iVar10;
-  uVar3 = *(undefined2 *)(iVar7 + iVar10);
-  cVar1 = *(char *)(iVar7 + iVar10);
-  *(int *)(uVar5 + iVar6) = iVar6;
-  *(undefined2 *)(cVar1 + iVar6) = uVar3;
-  iVar6 = iVar6 * iVar6;
-  uVar5 = (int)uVar5 >> (uVar5 & 0xff);
-  iVar10 = iRam08313ad8 + uVar5 + (uint)(0x53 < (uint)(int)cVar1) + unaff_r10;
-  *(short *)(iRam08313a8c + iVar9) = (short)iVar10;
-  bVar2 = *(byte *)(iVar7 + iVar10);
-  *(int *)(uVar5 + iVar6) = iVar6;
-  uVar5 = (int)uVar5 >> (uVar5 & 0xff);
-  iVar9 = iRam08313af0 + uVar5 + (uint)(0x53 < bVar2) + unaff_r10;
-  *(short *)(iRam08313aa4 + iRam08313af0) = (short)iVar9;
-  cVar1 = *(char *)(iVar7 + iVar9);
-  *(int *)(uVar5 + iVar6 * iVar6) = iVar6 * iVar6;
-  uVar8 = (int)cVar1 + 0x5f;
-  *(int *)(iVar11 + 0x44) = iVar7;
-  iVar9 = iRam08313b30;
-  uVar5 = (int)uVar5 >> (uVar5 & 0xff);
-  iVar11 = uVar5 * ((int)(iRam08313b0c + uVar5 + (uint)(0x53 < uVar8) + unaff_r10) >>
-                   (uRam08313ac0 & 0xff));
-  iVar6 = (int)uVar5 >> (uVar5 & 0xff);
-  iVar10 = iVar6 * ((int)(iVar11 + iVar6 + (uint)(0x53 < uVar8) + unaff_r10) >>
-                   (uRam08313ad4 & 0xff));
-  iVar11 = (int)*(short *)(*(short *)(iVar7 + iVar11) + iVar10);
-  uVar4 = (undefined1)iRam08313ac8;
-  *(undefined1 *)(iVar6 + iRam08313ac8) = uVar4;
-  *(undefined1 *)(iVar6 + iVar10) = uVar4;
-  uVar5 = uRam08313ad4;
-  *(short *)(uRam08313ad4 * 2) = (short)iVar9;
-  iVar9 = iVar9 * 2;
-  uVar4 = (undefined1)uVar5;
-  *(undefined1 *)(iVar6 + uVar5) = uVar4;
-  *(undefined1 *)(iVar6 + iVar9) = uVar4;
+  *(short *)(g_i32_08313a74 + g_i32_08313a48) = (short)i32_10;
+  u32_3 = *(undefined2 *)(i32_7 + i32_10);
+  chr_1 = *(char *)(i32_7 + i32_10);
+  *(int *)(u32_5 + i32_6) = i32_6;
+  *(undefined2 *)(chr_1 + i32_6) = u32_3;
+  i32_6 = i32_6 * i32_6;
+  u32_5 = (int)u32_5 >> (u32_5 & 0xff);
+  i32_10 = g_i32_08313ad8 + u32_5 + (uint)(0x53 < (uint)(int)chr_1) + unaff_r10;
+  *(short *)(g_i32_08313a8c + i32_9) = (short)i32_10;
+  u8_2 = *(byte *)(i32_7 + i32_10);
+  *(int *)(u32_5 + i32_6) = i32_6;
+  u32_5 = (int)u32_5 >> (u32_5 & 0xff);
+  i32_9 = g_i32_08313af0 + u32_5 + (uint)(0x53 < u8_2) + unaff_r10;
+  *(short *)(g_i32_08313aa4 + g_i32_08313af0) = (short)i32_9;
+  chr_1 = *(char *)(i32_7 + i32_9);
+  *(int *)(u32_5 + i32_6 * i32_6) = i32_6 * i32_6;
+  u32_8 = (int)chr_1 + 0x5f;
+  *(int *)(i32_11 + 0x44) = i32_7;
+  i32_9 = g_i32_08313b30;
+  u32_5 = (int)u32_5 >> (u32_5 & 0xff);
+  i32_11 = u32_5 * ((int)(g_i32_08313b0c + u32_5 + (uint)(0x53 < u32_8) + unaff_r10) >>
+                   (g_u32_08313ac0 & 0xff));
+  i32_6 = (int)u32_5 >> (u32_5 & 0xff);
+  i32_10 = i32_6 * ((int)(i32_11 + i32_6 + (uint)(0x53 < u32_8) + unaff_r10) >>
+                   (g_u32_08313ad4 & 0xff));
+  i32_11 = (int)*(short *)(*(short *)(i32_7 + i32_11) + i32_10);
+  u32_4 = (undefined1)g_i32_08313ac8;
+  *(undefined1 *)(i32_6 + g_i32_08313ac8) = u32_4;
+  *(undefined1 *)(i32_6 + i32_10) = u32_4;
+  u32_5 = g_u32_08313ad4;
+  *(short *)(g_u32_08313ad4 * 2) = (short)i32_9;
+  i32_9 = i32_9 * 2;
+  u32_4 = (undefined1)u32_5;
+  *(undefined1 *)(i32_6 + u32_5) = u32_4;
+  *(undefined1 *)(i32_6 + i32_9) = u32_4;
                     /* WARNING: Could not recover jumptable at 0x083139e0. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(iVar6,uRam08313aec,iVar11,(int)*(char *)(iVar11 + iVar9 + -0x4f));
+  (*UNRECOVERED_JUMPTABLE)(i32_6,g_u32_08313aec,i32_11,(int)*(char *)(i32_11 + i32_9 + -0x4f));
   return;
 }
 
