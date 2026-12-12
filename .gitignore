@@ -6,3 +6,5 @@ dist/
 __pycache__/
 *.pyc
 .venv/
+# Local FOTA key material (FOTA_KEY_HEX/FOTA_IV_HEX) — never commit
+fota-keys.env
