@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDemoQuery } from "./session";
+import { formatAutoHandshakeError, parseDemoQuery } from "./session";
 
 describe("parseDemoQuery", () => {
   it("returns null when demo param is absent or disabled", () => {
@@ -25,5 +25,27 @@ describe("parseDemoQuery", () => {
     expect(parseDemoQuery("?demo=hl")).toBe("huilian-377h3");
     expect(parseDemoQuery("?demo=hr")).toBe("hr-v53");
     expect(parseDemoQuery("?demo=bullsuper")).toBe("hr-v53");
+  });
+});
+
+describe("formatAutoHandshakeError", () => {
+  it("adds macOS IOBluetooth SL_SPP guidance when an SPP handshake times out on macOS", () => {
+    const msg = formatAutoHandshakeError(
+      "spp",
+      ["Huilian (StarFun): Timeout waiting for Huilian response 0x1"],
+      true,
+    );
+    expect(msg).toContain("IOBluetooth");
+    expect(msg).toContain("SL_SPP");
+    expect(msg).toContain("channel 1 / Handsfree instead of channel 3");
+    expect(msg).toContain("Timeout waiting for Huilian response 0x1");
+  });
+
+  it("omits macOS SL_SPP note on non-macOS hosts or Airoha ports", () => {
+    const winSpp = formatAutoHandshakeError("spp", ["timeout"], false);
+    expect(winSpp).not.toContain("SL_SPP");
+
+    const macAiroha = formatAutoHandshakeError("airoha", ["timeout"], true);
+    expect(macAiroha).not.toContain("SL_SPP");
   });
 });

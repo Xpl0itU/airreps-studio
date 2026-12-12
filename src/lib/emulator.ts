@@ -27,7 +27,7 @@ export function writeEmulatorEnabled(on: boolean): void {
   writeStore(EMULATOR_STORE_KEY, on ? "1" : "0");
 }
 
-export type RealConnectKind = "webserial" | "webbluetooth" | "demo";
+export type RealConnectKind = "webserial" | "webbluetooth" | "bridge" | "demo";
 export type EffectiveConnectKind = RealConnectKind | "emulator";
 
 /**
