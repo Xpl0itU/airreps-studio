@@ -117,20 +117,76 @@ the code evidence and grades).
 
 **Current furthest point (pinned by test):** at instruction
 50,725,665 (~104.7M cycles, ~503 ms modelled) the boot halts with
-`BX/BLX to non-Thumb address 0xEBDF6864 at 0x04024278`. Traced
-cause: a message/list path (writer STM at RAM 0x04003880, called
-from the list-walk at RAM 0x04003961) initialises a record
-{0x04024330, 0x040242A4, 0xC, callback 0x04003961, next} over the
-RAM-segment veneer at 0x04024260 — scatter-copied there from flash
-0x08366A88 and verified intact after the pre-main copy — and a
-later BL through that veneer (from RAM 0x04001BF0) executes the
-record as code. The record address is computed at runtime (no
-initialised image word points at it, and the list context at
-0x14240554 does not hold it); which runtime value produces the
-colliding address — i.e. what hardware state our models still
-serve differently — is the open question that gates further boot
-progress. It is a wall in the open, not papered over: no model
-was bent to step around it.
+`BX/BLX to non-Thumb address 0xEBDF6864 at 0x04024278`. Task AH
+traced the immediate cause to a "record"
+{0x04024330, 0x040242A4, 0xC, callback 0x04003961} appearing over
+the RAM-segment veneer at 0x04024260 — scatter-copied there from
+flash 0x08366A88 and verified intact after the pre-main copy — and
+a later BL through that veneer (from RAM 0x04001BF0) executing it
+as code. Task AH2 resolved the provenance; see the next section.
+
+## The veneer collision was a runaway fatal-assert recursion (Task AH2)
+
+AH2 instrumented the machine with permanent watchpoint/breakpoint
+tooling (`addWatch`/`addBreak` in machine.ts, with per-spec limits
+and core-state predicates, covered by tests in cm4.test.ts) and
+traced the collision to its first value. The answer, in order:
+
+1. **There is no record, and no allocator is involved.** The bytes
+   over the veneer are the `PUSH {r4, r5, r6, lr}` at RAM
+   0x04003880 — the entry of a send function in the RAM-resident
+   host-interface code — saving its caller's registers
+   {0x04024330, 0x040242A4, 0xC, lr = 0x04003961}. The "STM record
+   writer" at 0x040037DC is likewise a function-entry
+   `STMDB sp!, {r4..r8, lr}`. Both are ordinary stack pushes.
+2. **The veneer segment is correctly placed and sized.** The
+   16-byte long-branch veneers at 0x04024200.. (targets include
+   0x081D0EB9 at 0x04024260 and the constant-1 stub 0x081E4960 at
+   0x040242A0) are intact until the stack reaches them. Nothing
+   writes the segment between the pre-main scatter copy
+   (~instruction 517K) and instruction ~50.44M.
+3. **What moves is the main stack.** The firmware runs everything
+   on MSP (PSP stays 0). The send path's entry SP descends
+   linearly from 0x0402FE80 (instruction ~1.07M) to 0x04024248 —
+   a total of 0xBC38 bytes — because the firmware's fatal-assert
+   handler at flash 0x08267E20 (arguments: format, file, line)
+   **recurses without unwinding**: it is entered exactly 343
+   times, each entry exactly 140 bytes deeper than the last
+   (343 levels account for 0xBB30 of the descent; the remainder is
+   the final send chain). Its recoverable exit (the tail-call at
+   0x08267E34) is taken zero times. The handler's dump routine
+   (0x081E55F2) re-enters the handler from its own subtree before
+   returning, every level.
+4. **The first assert** fires at instruction 1,075,079 from the
+   RAM2-resident BT host-interface module (return address
+   0x14205A1D, line argument 1098; its format/file strings live in
+   the 0x0600xxxx window — the BT subsystem's string space, not
+   part of the FOTA image and not yet modelled). The dump routine
+   then asserts again at line 501 (from 0x081D110E, inside
+   0x081D10BC) and that second assert is the one that recurses.
+   Both asserts pass through the firmware's log/fatal gating
+   queries (0x08309770 in the CM4 domain, 0x14206940/0x14206C80
+   in the RAM2 module), which in this model return the "fatal"
+   branch where real hardware — with a live BT controller behind
+   the interface — takes the logging path and continues.
+5. **The endgame is mechanical:** at level 343 the stack reaches
+   the veneer segment; the send function's PUSH at instruction
+   50,725,623 overwrites the veneer at 0x04024260, and 28
+   instructions later the link state machine at RAM 0x04001BF0
+   calls through it and executes the saved registers as code.
+
+So the collision is neither a memory-model sizing error nor
+genuine product behaviour: on hardware the first assert would be
+handled (and, if truly fatal, the handler's own tail — crash
+record, a deliberate store to 0xFFFFFFF1, and a spin — would end
+the boot in the open, not eat the stack). The recursion happens
+because the dump path's logging reaches the same not-yet-modelled
+lower BT interface that produced the first assert. Resolving the
+wall therefore needs no model bending: model the lower
+host/controller interface (the gating queries first) well enough
+that the assert path is not taken, and the stack never descends.
+That is the Step 2 work; the furthest point stays pinned here
+until it moves.
 
 ## Tests
 
@@ -140,6 +196,9 @@ bench mode and entering the UsageFault handler in boot mode,
 corrupted-image rejection, the SoC deadline accounting
 (on-time vs overrun), the two Task AH decoder regressions above
 (synthetic), a 70M-cycle fault-free boot with the engine block in
-use, and the pinned furthest point. Escalation and lockup remain
+use, the pinned furthest point (including the Task AH2 assert
+handler count of 343), and the watchpoint/breakpoint debug
+tooling (scatter-copy watch hits; the first fatal-assert entry's
+instruction, return address and line argument). Escalation and lockup remain
 exercised by the fault-injection tests; the stock boot no longer
 reaches them (see the Task AH section above).

@@ -273,21 +273,78 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
 
   it("furthest point (pinned): boot halts at ~104.7M cycles on a BX through an overwritten veneer", () => {
     // Task AH wall 3, pinned so any change is deliberate: at instruction
-    // 50,725,665 (~503 ms modelled) a message/list path initialises a
-    // record over the RAM-segment veneer at 0x04024260 and a later BL
-    // through that veneer executes the record as code, ending in a BX
-    // to 0xEBDF6864. The record's address is computed at runtime (no
-    // initialised image word points at it); its provenance is the open
-    // Phase 1 question documented in docs/fault-model.md.
+    // 50,725,665 (~503 ms modelled) the boot dies on a BX to 0xEBDF6864
+    // through the RAM veneer at 0x04024260. Task AH2 resolved the
+    // provenance (docs/fault-model.md): the "record" over the veneer is
+    // the PUSH {r4,r5,r6,lr} of the RAM send function at 0x04003880,
+    // executing on a main stack driven ~0xBC38 bytes down by an
+    // unbounded recursion of the firmware's fatal-assert handler
+    // (0x08267E20, entered exactly 343 times, +140 bytes per level)
+    // after an assert from the RAM2 BT host-interface module at
+    // ~1.075M instructions. The assert handler count is pinned here so
+    // the whole causal chain is regression-locked, not just the crash.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
     m.loadImage(pkg, raw);
     m.boot();
+    m.addBreak(0x08267e20, 400);
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(1_000_000);
     expect(m.core.faultInfo).toContain("0xebdf6864");
     expect(m.core.instructions).toBe(50_725_665);
+    expect(m.breakCount(0x08267e20)).toBe(343);
   }, 300_000);
+
+  it("debug tooling: watchpoints record the scatter copy into the veneer segment", () => {
+    // The machine's watchpoint tooling (Task AH2, permanent): watch the
+    // RAM veneer segment [0x04024200, 0x04024380) for writes. The first
+    // writers must be the pre-main scatter copy (store loop at
+    // 0x081CA188); a small per-spec limit caps recording while the
+    // count keeps accruing.
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    const spec = m.addWatch(0x04024200, 0x04024380, { reads: false, writes: true, limit: 8 });
+    while (m.core.cycles < 4_000_000 && spec.count < 90) m.runCycles(100_000);
+    expect(spec.count).toBeGreaterThanOrEqual(90);
+    expect(m.watchHits.length).toBe(8);
+    for (const h of m.watchHits) {
+      expect(h.write).toBe(true);
+      expect(h.addr).toBeGreaterThanOrEqual(0x04024200);
+      expect(h.addr).toBeLessThan(0x04024380);
+      expect(h.pc).toBe(0x081ca188);
+    }
+    m.clearWatches();
+    expect(m.watchCount(0x04024200, 0x04024380)).toBe(0);
+  }, 60_000);
+
+  it("debug tooling: conditional breakpoints pin the first fatal-assert entry (AH2 provenance)", () => {
+    // Task AH2: the first entry into the fatal-assert handler
+    // 0x08267E20 comes from the RAM2 BT host-interface module
+    // (lr = 0x14205A1D) with line argument 1098 (r2), at instruction
+    // 1,075,079. A predicate breakpoint on the RAM send entry
+    // 0x04003880 (fire only once the stack has descended below
+    // 0x0402FF00, i.e. inside the handler's nesting) must also hit.
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    m.addBreak(0x08267e20, 4);
+    m.addBreak(0x04003880, 4, (c) => c.sp < 0x0402ff00);
+    while (m.core.cycles < 10_000_000 && m.breakCount(0x08267e20) < 2) m.runCycles(100_000);
+    const first = m.breakHits.find((h) => h.pc === 0x08267e20);
+    expect(first).toBeDefined();
+    expect(first!.instructions).toBe(1_075_079);
+    expect(first!.regs[14]).toBe(0x14205a1d);
+    expect(first!.regs[2]).toBe(1098);
+    const low = m.breakHits.find((h) => h.pc === 0x04003880);
+    expect(low).toBeDefined();
+    expect(low!.regs[13]).toBeLessThan(0x0402ff00);
+    expect(m.breakCount(0x08267e20)).toBeGreaterThanOrEqual(2);
+  }, 60_000);
 });
 
 describe.skipIf(!haveCorpus || !existsSync(SEG_V150))("MagicPairing SIV (v1.5.0 image)", () => {

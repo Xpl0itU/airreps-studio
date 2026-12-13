@@ -49,6 +49,49 @@ export interface DspEvent {
   value: number;
 }
 
+/**
+ * One recorded watchpoint hit (debug tooling, see addWatch). `regs` is a
+ * snapshot [r0..r12, sp, lr] at the moment of the access. `pc` is the
+ * core's pc at access time: the core advances pc past the instruction
+ * before executing it, so for a plain load/store this reads as the
+ * FOLLOWING instruction's address (accessing instruction = pc - 2 or
+ * pc - 4 by encoding width); for a multi-word store, every element
+ * store reports the same pc.
+ */
+export interface WatchHit {
+  cycle: number;
+  instructions: number;
+  pc: number;
+  addr: number;
+  size: number;
+  write: boolean;
+  value: number;
+  regs: number[];
+}
+
+export interface WatchSpec {
+  lo: number;
+  hi: number; // exclusive
+  reads: boolean;
+  writes: boolean;
+  /** Max hits recorded for this spec (further hits are counted, not stored). */
+  limit: number;
+  count: number;
+  recorded: number;
+}
+
+/** One recorded breakpoint hit: the core was about to execute `pc`. */
+export interface BreakHit {
+  cycle: number;
+  instructions: number;
+  pc: number;
+  regs: number[];
+  /** Stack pointers and current exception number at the hit. */
+  msp: number;
+  psp: number;
+  ipsr: number;
+}
+
 export class BootRejected extends Error {}
 
 type Region =
@@ -82,6 +125,81 @@ export class Ab1571Machine implements Bus {
   mmioOrder: number[] = [];
   faultEvents: FaultEvent[] = [];
   dspEvents: DspEvent[] = [];
+  // ---- debug tooling: watchpoints + breakpoints ---------------------------
+  // Watchpoints are serviced inside read()/write() (any driver); breakpoints
+  // are serviced by runCycles() before each step. Both are inert (zero
+  // per-access cost beyond a length check) until a spec is registered.
+  watchHits: WatchHit[] = [];
+  breakHits: BreakHit[] = [];
+  private watches: WatchSpec[] = [];
+  private breaks = new Map<number, {
+    limit: number; count: number; recorded: number;
+    when: ((core: Cm4Core) => boolean) | null;
+  }>();
+
+  /** Watch all accesses whose byte range intersects [lo, hi). */
+  addWatch(lo: number, hi: number, opts: { reads?: boolean; writes?: boolean; limit?: number } = {}): WatchSpec {
+    const spec: WatchSpec = {
+      lo: lo >>> 0, hi: hi >>> 0,
+      reads: opts.reads ?? true, writes: opts.writes ?? true,
+      limit: opts.limit ?? 4096, count: 0, recorded: 0,
+    };
+    this.watches.push(spec);
+    return spec;
+  }
+
+  clearWatches(): void {
+    this.watches = [];
+    this.watchHits = [];
+  }
+
+  /** Total accesses (recorded + over-limit) counted by specs
+   *  overlapping [lo, hi). Zero once the specs are cleared. */
+  watchCount(lo: number, hi: number): number {
+    let n = 0;
+    for (const w of this.watches) if (w.lo < hi && lo < w.hi) n += w.count;
+    return n;
+  }
+
+  /** Record a hit each time the core is about to execute `pc` (via runCycles).
+   *  `limit` caps the hits recorded FOR THIS breakpoint (count keeps going).
+   *  `when`, if given, gates BOTH counting and recording on a core-state
+   *  predicate (e.g. a stack-pointer window) — the tool for catching the
+   *  one anomalous invocation in a sea of periodic ones. */
+  addBreak(pc: number, limit = 4096, when: ((core: Cm4Core) => boolean) | null = null): void {
+    this.breaks.set(pc >>> 0, { limit, count: 0, recorded: 0, when });
+  }
+
+  /** Total times a breakpoint fired (recorded + over-limit). */
+  breakCount(pc: number): number {
+    return this.breaks.get(pc >>> 0)?.count ?? 0;
+  }
+
+  clearBreaks(): void {
+    this.breaks.clear();
+    this.breakHits = [];
+  }
+
+  private regSnapshot(): number[] {
+    const c = this.core;
+    return [...c.r, c.sp, c.lr];
+  }
+
+  private noteAccess(addr: number, size: number, write: boolean, value: number): void {
+    for (const w of this.watches) {
+      if (write ? !w.writes : !w.reads) continue;
+      if (addr + size <= w.lo || addr >= w.hi) continue;
+      w.count++;
+      if (w.recorded < w.limit) {
+        w.recorded++;
+        this.watchHits.push({
+          cycle: this.core.cycles, instructions: this.core.instructions,
+          pc: this.core.pc, addr, size, write, value: value >>> 0,
+          regs: this.regSnapshot(),
+        });
+      }
+    }
+  }
   resetRequested = false;
   resetCount = 0;
   // SysTick
@@ -240,21 +358,27 @@ export class Ab1571Machine implements Bus {
   read(addr: number, size: 1 | 2 | 4): { value: number; wait: number } {
     addr = addr >>> 0;
     const r = this.region(addr);
+    const note = (value: number): void => {
+      if (this.watches.length) this.noteAccess(addr, size, false, value);
+    };
     switch (r.kind) {
       case "flash": {
         let v = 0;
         for (let i = 0; i < size; i++) v |= this.flashByte(addr + i) << (8 * i);
+        note(v);
         return { value: v >>> 0, wait: 1 }; // flash data-read wait (timing-model §3)
       }
-      case "sysram": return { value: this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size), wait: 0 };
-      case "ram2": return { value: this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size), wait: 0 };
-      case "dsp": return { value: this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size), wait: 0 };
-      case "ppb": return { value: this.ppbRead(addr, size), wait: 0 };
-      case "cachectl": return { value: this.mmioStore.get((addr & ~3) >>> 0) ?? 0, wait: 0 };
+      case "sysram": { const v = this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size); note(v); return { value: v, wait: 0 }; }
+      case "ram2": { const v = this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size); note(v); return { value: v, wait: 0 }; }
+      case "dsp": { const v = this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size); note(v); return { value: v, wait: 0 }; }
+      case "ppb": { const v = this.ppbRead(addr, size); note(v); return { value: v, wait: 0 }; }
+      case "cachectl": { const v = this.mmioStore.get((addr & ~3) >>> 0) ?? 0; note(v); return { value: v, wait: 0 }; }
       case "mmio": {
         this.logMmio(addr, size, false);
         const modelled = this.peripherals.read(addr, this.core.cycles);
-        return { value: modelled ?? (this.mmioStore.get((addr & ~3) >>> 0) ?? 0), wait: 1 };
+        const v = modelled ?? (this.mmioStore.get((addr & ~3) >>> 0) ?? 0);
+        note(v);
+        return { value: v, wait: 1 };
       }
       default:
         throw new BusFault("bus", addr, `Read from unmapped address 0x${addr.toString(16)}`);
@@ -263,6 +387,7 @@ export class Ab1571Machine implements Bus {
 
   write(addr: number, size: 1 | 2 | 4, value: number): { wait: number } {
     addr = addr >>> 0;
+    if (this.watches.length) this.noteAccess(addr, size, true, value);
     const r = this.region(addr);
     switch (r.kind) {
       case "flash": {
@@ -418,6 +543,20 @@ export class Ab1571Machine implements Bus {
     while (this.core.cycles < end) {
       if (this.core.halted) return this.core.halted;
       if (this.resetRequested) return "reset";
+      if (this.breaks.size) {
+        const b = this.breaks.get(this.core.pc);
+        if (b && (b.when === null || b.when(this.core))) {
+          b.count++;
+          if (b.recorded < b.limit) {
+            b.recorded++;
+            this.breakHits.push({
+              cycle: this.core.cycles, instructions: this.core.instructions,
+              pc: this.core.pc, regs: this.regSnapshot(),
+              msp: this.core.msp, psp: this.core.psp, ipsr: this.core.ipsr,
+            });
+          }
+        }
+      }
       const before = this.core.cycles;
       this.core.step();
       this.advanceTimers(before);
