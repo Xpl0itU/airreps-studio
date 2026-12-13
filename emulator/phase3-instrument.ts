@@ -51,6 +51,29 @@
  * flash 0x081E843C via the read entry at 0x081E9326) asserts
  * at line 452 and the handler parks the core.
  *
+ * STATE (2026-12-14, Task BN): the line-501 wall is fully
+ * characterised, and it is not in the NVDM scan — the scan
+ * completes (the stock segment parses cleanly under the
+ * scanner's rules: 14 data units, state byte 0xE0; 18 free
+ * units, state byte 0xFE). Host-init continues into a
+ * factory-configuration init chain whose fourth reader
+ * (flash 0x081D1EE0) asserts because the byte at storage
+ * offset 0x1A3 is 0xFF — and that offset addresses the
+ * flash part's security registers (Read Security
+ * Register, opcode 0x48; register 2, byte 0xA3), a
+ * factory-programmed configuration/calibration space no
+ * corpus artefact holds and no firmware path creates.
+ * Model 7 now implements 0x48 against the machine's
+ * (blank) security-register store, so the byte is
+ * genuinely 0xFF and the assert is the firmware's
+ * designed response to an unprogrammed module: the boot
+ * still parks at instruction 9,935,675 and every suspect
+ * count remains 0. The settling evidence is a hardware
+ * capture of the part's security registers (768 bytes);
+ * with it loaded into the machine's store, this boot
+ * proceeds on genuine state (docs/fault-model.md,
+ * Task BN addendum).
+ *
  * STATE (2026-12-13, Task BM): the BK wall was mislabelled —
  * the "read" is host-init's format of the blank NVDM area at
  * region 7, and the failing operation is its checked Page

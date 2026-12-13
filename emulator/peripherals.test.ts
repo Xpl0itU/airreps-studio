@@ -496,4 +496,90 @@ describe("Cm4Peripherals", () => {
     p.read(ctrl, t + 40 * cyclesPerMicro);
     expect(backing[0x200]).toBe(0xff);
   });
+
+  it("operation block (security registers): Read Security Register (0x48) answers dummy + register byte from the bound space", () => {
+    // Task BN: host-init's factory-config readers issue opcode
+    // 0x48 (the chip-info record's read-security byte) through
+    // the storage layer, one byte per exchange — the mapped
+    // boot's window log shows the staged command words
+    // verbatim: 48 00 10 33 for storage offset 0x33 and
+    // 48 00 20 A3 for offset 0x1A3 (the layer's +0x100 bias is
+    // the address formation's register-1 base nibble). The
+    // exchange is txLen 4 (opcode + 24-bit address), rxLen 2:
+    // the first received byte is the command's dummy cycle
+    // (the device drives no data; the driver discards it) and
+    // the second is the register byte, read at
+    // window + txLen + 1. The address names the register in
+    // bits [15:12] (1..3) with the byte offset in [7:0].
+    const p = new Cm4Peripherals(() => HZ);
+    const sr = new Uint8Array(0x300).fill(0xff);
+    sr[0x033] = 0x50; // register 1, offset 0x33
+    sr[0x1a3] = 0x5a; // register 2, offset 0xA3
+    sr[0x2fe] = 0x11; sr[0x2ff] = 0x22; sr[0x200] = 0x33; // register 3, wrap set
+    const backing = new Uint8Array(0x10000).fill(0xff);
+    const dev = {
+      size: backing.length,
+      program(phys: number, data: number) { backing[phys] = (backing[phys] & data) & 0xff; },
+      erase(phys: number, len: number) { backing.fill(0xff, phys, phys + len); },
+      readSecurityRegister(reg: number, offset: number) { return sr[reg * 0x100 + offset]; },
+    };
+    p.flashDevice = dev;
+    const ctrl = (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET) >>> 0;
+    const ctrl0 = (OP_BLOCK_BASE + OP_CTRL_OFFSET) >>> 0;
+    const txlen = (OP_BLOCK_BASE + 0x10) >>> 0;
+    const rxlen = (OP_BLOCK_BASE + 0x14) >>> 0;
+    const win = (OP_BLOCK_BASE + 0x800) >>> 0;
+    let t = 12_000_000;
+    const exchange = (stream: number[], rx: number) => {
+      for (let i = 0; i < stream.length; i++) p.write(win + i, 1, stream[i], t);
+      p.write(txlen, 4, stream.length, t);
+      p.write(rxlen, 4, rx, t);
+      p.write(ctrl, 4, OP_REQUEST_MASK, t);
+      p.read(ctrl, t + 10 * cyclesPerMicro);
+      p.write(ctrl0, 4, 0xc, t + 20 * cyclesPerMicro);
+      p.read(ctrl0, t + 30 * cyclesPerMicro);
+      p.write(ctrl, 4, 0, t + 40 * cyclesPerMicro);
+      p.read(ctrl, t + 50 * cyclesPerMicro);
+      p.write(ctrl0, 4, 0x8, t + 60 * cyclesPerMicro);
+      p.read(ctrl0, t + 70 * cyclesPerMicro);
+      p.write(ctrl0, 4, 0, t + 80 * cyclesPerMicro);
+      const at = t + 90 * cyclesPerMicro;
+      t += 200 * cyclesPerMicro;
+      return at;
+    };
+    // The boot's own first config read: register 1, offset 0x33.
+    let at = exchange([0x48, 0x00, 0x10, 0x33], 2);
+    expect(p.read(win + 4, at, 1)).toBe(0xff); // dummy cycle: no data driven
+    expect(p.read(win + 5, at, 1)).toBe(0x50);
+    // The read the line-501 assert turns on: register 2, offset 0xA3.
+    at = exchange([0x48, 0x00, 0x20, 0xa3], 2);
+    expect(p.read(win + 4, at, 1)).toBe(0xff);
+    expect(p.read(win + 5, at, 1)).toBe(0x5a);
+    // A longer receive phase streams the register in order,
+    // wrapping within its 256 bytes after the dummy byte.
+    at = exchange([0x48, 0x00, 0x30, 0xfe], 4);
+    expect(p.read(win + 4, at, 1)).toBe(0xff);
+    expect(p.read(win + 5, at, 1)).toBe(0x11);
+    expect(p.read(win + 6, at, 1)).toBe(0x22);
+    expect(p.read(win + 7, at, 1)).toBe(0x33);
+    // An address naming no register (field 0, or above 3)
+    // drives no data at all.
+    at = exchange([0x48, 0x00, 0x00, 0x10], 2);
+    expect(p.read(win + 4, at, 1)).toBe(0xff);
+    expect(p.read(win + 5, at, 1)).toBe(0xff);
+    at = exchange([0x48, 0x00, 0x40, 0x10], 2);
+    expect(p.read(win + 5, at, 1)).toBe(0xff);
+    // With no security-register source bound, the data byte
+    // reads as erased — the blank part.
+    const p2 = new Cm4Peripherals(() => HZ);
+    p2.flashDevice = { size: 0x10000, program() {}, erase() {} };
+    for (let i = 0; i < 4; i++) p2.write(win + i, 1, [0x48, 0x00, 0x20, 0xa3][i], t);
+    p2.write(txlen, 4, 4, t);
+    p2.write(rxlen, 4, 2, t);
+    p2.write(ctrl, 4, OP_REQUEST_MASK, t);
+    p2.read(ctrl, t + 10 * cyclesPerMicro);
+    p2.write(ctrl0, 4, 0xc, t + 20 * cyclesPerMicro);
+    p2.read(ctrl0, t + 30 * cyclesPerMicro);
+    expect(p2.read(win + 5, t + 90 * cyclesPerMicro, 1)).toBe(0xff);
+  });
 });

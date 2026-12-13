@@ -1079,6 +1079,164 @@ verified. What the old gate had actually proven was
 narrower than its wording: the two packages' DSP0 segments
 are byte-identical (already a package-audit fact), since
 the slide never left DSP0 bytes.
+**Addendum (Task BN, 2026-12-14) — the line-501 assert is
+not in the NVDM scan: the scan completes, and the assert is
+a factory-config reader's verdict on a flash space the
+corpus does not hold — the part's security registers.
+Classification: (b) a missing model (the Read Security
+Register command was unimplemented; now modelled) over
+(c) unreproduced genuine state (the registers' factory
+contents, which no corpus artefact contains and no
+firmware path creates).** Characterised with the
+ring-buffer trace, the assert-entry registers and the
+operation block's window-write log on the mapped boot.
+
+The scan, first. Host-init's per-unit walk of region 1
+goes through the storage entry (0x081E9326) with (id 1,
+idx, off): for each of the 32 units it reads the header
+word at offset 4 and the state byte at offset 8 (the
+offset-8 helper at flash 0x081E85E6). The stock segment
+the machine loads — byte-identical to the package's
+(loadAb157xImage verifies every segment's SHA-256) —
+parses cleanly under those rules: every unit carries the
+"NVDM" magic at +0 and 0 at +4; the state byte at +8 is
+0xE0 for units 0..13, whose bodies hold the factory
+record set (the same records decomp/tools/
+nvdm_assemble.py re-serialises with verifying checksums
+for the custom build), and 0xFE for units 14..31, whose
+bodies are entirely erased — data units then a free
+tail, a well-formed segment end by the firmware's own
+rules and by our assembler's. Unit 0x1F's 0xFE is simply
+the last free unit's state byte. The scan's last storage
+read is that byte (entered insn 8,358,241); no storage
+operation of any kind follows it, and the boot moves on
+— the ~1.57M instructions BM left as "the scan's further
+processing" are host-init's ordinary continuation,
+dominated by the syslog port's byte-at-a-time streaming
+through the subsystem mailbox (1,704 byte transfers in
+132 chunks; the poll at flash 0x081CC1CA is the modelled
+subsystem-ready wait inside each transfer, not a list
+walk). The genuine-state hypothesis BM named for the
+segment is therefore REFUTED: nothing in or after the
+segment is malformed, and nothing in the scan asserts.
+
+The assert's true site is later and elsewhere. At insn
+9,777,544 host-init enters a configuration init chain
+(flash 0x081D6A90) that runs some 27 sub-readers in
+sequence. The third (flash 0x081D4EB0) reads storage
+offset 0x33 (3 bytes) through the checked-read wrapper
+(flash 0x081D4DA8) and tolerates what it gets; the fourth
+— the reader at flash 0x081D1EE0 — reads offset 0x1A3
+(1 byte) the same way and does not: its rule is that the
+byte must not be 0xFF (0xFF = "factory never programmed
+this"), and on 0xFF it logs and calls the per-site assert
+stub (flash 0x081D0F54), which materialises line 501 and
+the string pointers (0x0600411D / 0x060040ED — this
+module's file, a different one from the line-452
+assert's) for the common reporter (flash 0x08267E20;
+assert entered insn 9,924,870, r2 = 501). A passing byte
+is split into two nibbles the module caches (high nibble
+to RAM2 0x1420994E, low nibble to its own state byte) —
+a two-field factory configuration value.
+
+The offsets are not NVDM offsets and not flash
+addresses. The checked wrapper (0x081D4DA8) validates
+around the raw read (0x081CF610 → dispatch 0x081CF5A8,
+bounds bias 0x300 / extent 0x100 from the storage
+geometry at RAM2 0x14209558), whose flag-1 backend
+(RAM2 0x142011D0) issues ONE SPI exchange per byte
+through the operation block: it encodes a position
+(offset + 0x100) into a command word, replaces the low
+byte with the chip-info record's opcode byte at +0x15,
+starts the transfer (RAM2 0x14201024), writes the
+command word to the window (0xA0070800), sets txLen 4 /
+rxLen 2, and reads the received byte at window+5 —
+behind one dummy byte. The window log shows the staged
+words verbatim: 48 00 10 33 for offset 0x33,
+48 00 20 A3 for offset 0x1A3. The chip-info record
+(RAM2 0x1420969C) is the firmware's per-chip opcode
+table — RDSR2 0x35 at +0x0F, RDSR 0x05 at +0x10 (both
+as Task BM found them) — and the byte at +0x15 is 0x48:
+**Read Security Register**, the W25Q64-class part's
+command for its three 256-byte one-time-programmable
+security registers, addressed in bits [15:12] (1..3)
+with the byte offset in [7:0] and one dummy byte before
+the data. The storage layer's offset space [0, 0x300)
+is exactly those three pages through the +0x100 bias:
+offsets [0x000, 0x100) / [0x100, 0x200) / [0x200, 0x300)
+are registers 1 / 2 / 3, so offset 0x1A3 is register 2,
+byte 0xA3, and offset 0x33 is register 1, byte 0x33.
+The module this chain belongs to is the factory
+configuration/calibration reader: its neighbours read
+the same space the same way (the reader at flash
+0x081D6ED4 takes offsets 0x14 and 0x19 — five bytes
+each, flag bytes and packed fixed-point fields — the
+shape of RF/crystal calibration records).
+
+The model's gap and the state's absence are separate
+facts. Model 7 answered opcode 0x48 like every
+unmodelled opcode — 0xFF bytes, no data driven — so the
+byte F received was 0xFF for the wrong reason. The
+command is now modelled (peripherals.ts): the response
+is the dummy byte (0xFF, undriven) followed by the
+register byte from the bound device's security-register
+space (OpFlashDevice.readSecurityRegister; the machine
+binds a 0x300-byte store), streaming with wrap within
+the register; an address naming no register drives no
+data. The sibling commands are characterised but not
+modelled: the chip-info record assigns Program Security
+Register 0x42 at +0x14 (Erase is 0x44 in the part's
+command set), and the dispatch's flag-2/flag-3 backends
+(geometry +0xE0 / +0xD8) exist — but a whole-image scan
+for direct calls to the dispatch finds exactly ONE
+caller, the flag-1 read wrapper, so no code in this
+firmware ever programs or erases the registers at
+runtime. There is no first-boot provisioning path to
+drive: on real hardware the module factory writes the
+configuration/calibration data before this firmware
+first runs, and the security registers are outside
+every artefact the corpus holds (not the main array —
+not XIP-visible, not in any FOTA package, not in the
+boot-region capture, which reads the array only). The
+modelled part therefore starts blank (all 0xFF), the
+byte at register 2 offset 0xA3 is genuinely 0xFF in
+emulation, and the assert is the firmware's designed
+response to an unprogrammed module — not an emulator
+defect in the trajectory that reaches it, and not a
+firmware bug: a production bud carries the data, so
+the assert is unreachable there. A diagnostic run
+(scratch only, nothing landed) confirms the wall is
+exactly this one byte: with a single non-0xFF byte
+placed at register offset 0x1A3, F passes (entered
+once, no assert), the whole init chain completes, and
+the boot runs the full 120M-cycle budget with no fault
+— 65,520,543 instructions, still in thread mode at the
+budget's end, channel sends 11, the three Phase-3
+suspects still 0 (no connection lifecycle exists yet
+to move them). The invented byte's nibbles are not the
+genuine configuration, so that trajectory is evidence
+about the wall's composition only, not a genuine
+furthest point.
+
+*Furthest point: unchanged.* With the corpus state the
+boot still parks at the line-501 assert: halted in WFI
+at flash 0x082676D0 (ipsr 6) at instruction 9,935,675
+(cycle 21,668,102), exactly one assert entry, one fault
+event — every bootregion pin stands unmodified, and the
+Phase-3 instrument reports verbatim: host_init_entry 1,
+channel_send_wrapper 9, rhos_retry_check 0,
+aws_mce_role_scan 0, aws_mce_partner_state_update 0.
+What changed is the wall's nature: it is no longer an
+uncharacterised assert but a named missing input. The
+settling evidence is a capture of the real part's
+security registers — 768 bytes, readable on hardware
+only through the 0x48 command itself (a RACE/AT path if
+the firmware exposes one, or an external SPI read of
+the flash) — after which the machine's
+securityRegisters store takes the bytes and this boot
+proceeds on genuine state. The erased configuration is
+unchanged (its trajectory faults at the registry
+search, long before the storage layer runs).
 
 ## Tests
 
@@ -1122,12 +1280,17 @@ nothing) and the Task BM write side (WREN-gated Page
 Program with NOR semantics and 256-byte page wrap, sector
 erase, the latch clearing on completion, RDSR/RDSR2
 answering the modelled status registers, a
-never-finalised transfer executing nothing), and
+never-finalised transfer executing nothing), the Task BN
+security-register read (opcode 0x48 answering the dummy
+byte plus the register byte from the bound space, the
+register selected in address bits [15:12], streaming with
+wrap within the register, a no-register address and an
+unbound space both reading as erased), and
 the second GPT block's counter advancing under model 1.
 Escalation and lockup remain exercised by the fault-injection
 tests; the stock boot no longer reaches them.
 bootregion.test.ts pins the Task AU mapped configuration as
-advanced by Tasks AZ, BI, BK and BM: setBootRegion length validation,
+advanced by Tasks AZ, BI, BK, BM and BN: setBootRegion length validation,
 erased-by-default reads vs mapped registry reads (slot 3 base
 0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
 the boot acceptance — descriptor built=1 / count=11 /
@@ -1136,8 +1299,10 @@ registered keys 6, the first two search(3) hits at insns
 sends, host-init entered once with log-level byte 4, the
 storage probe's completion (descriptor limit 0x800000, ops and
 context populated, gate state byte 0, ID cell EF 60 17),
-exactly one assert entry (the Task BM line-501 wall in the
-NVDM segment scan), the single
+exactly one assert entry (the line-501 wall: Task BM
+placed it in the NVDM segment scan; Task BN characterised
+it as the factory-config reader's verdict on the blank
+security-register space — the pins are unchanged), the single
 fault event at address 0xFFFFFFF1 (the assert handler's
 deliberate crash store), and the furthest-point pin (halted
 in WFI at 9,935,675 instructions, pc 0x082676D0, ipsr 6).

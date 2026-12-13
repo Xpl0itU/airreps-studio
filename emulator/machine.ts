@@ -136,6 +136,18 @@ export class Ab1571Machine implements Bus {
   // output); the region is reconstruction-only and is never a
   // flash target. Null = erased (pre-dump behaviour).
   bootRegionImage: Uint8Array | null = null;
+  // The modelled flash part's security registers (model 7,
+  // Task BN): three 256-byte pages in one 0x300-byte store, a
+  // space separate from the main array — not XIP-visible and
+  // not part of any firmware package. On real hardware the
+  // module factory programs the buds' configuration and
+  // calibration data there, and host-init reads it during
+  // boot through the Read Security Register command (0x48);
+  // no corpus artefact holds a capture of it, so the model
+  // starts from a blank part (the erased state, all 0xFF).
+  // A hardware capture of the registers, when one exists,
+  // loads into this store.
+  securityRegisters = new Uint8Array(0x300).fill(0xff);
   private sysram = new Uint8Array(SYSRAM_SIZE);
   private ram2 = new Uint8Array(RAM2_SIZE);
   private dspRam = new Uint8Array(DSP_SYSRAM_SIZE);
@@ -270,6 +282,7 @@ export class Ab1571Machine implements Bus {
           this.flashWriteByte((FLASH_XIP_BASE + phys + i) >>> 0, 0xff);
         }
       },
+      readSecurityRegister: (reg, offset) => this.securityRegisters[reg * 0x100 + offset],
     };
   }
 

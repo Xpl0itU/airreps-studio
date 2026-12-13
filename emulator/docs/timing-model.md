@@ -276,6 +276,24 @@ Stated plainly, so benchmark results are never over-trusted:
      format at phys 0x7F0000); the erase opcodes are the
      chip-table parts' published command set, the weaker
      grade, recorded as such in peripherals.ts.
+   - **Operation block security-register read** (Task BN) —
+     the data path gains its second data-bearing read
+     command, on the same completion contract (response
+     computed from the window at the finalise commit
+     posting, deposited at +0x800+txLen): Read Security
+     Register (0x48, the firmware chip-info record's opcode
+     byte at +0x15) answers a dummy byte (no data driven,
+     0xFF) followed by bytes from the modelled part's
+     security-register space — three 256-byte pages the
+     24-bit address selects in bits [15:12] (1..3) with the
+     byte offset in [7:0], streaming with wrap within the
+     page. Host-init's factory-config reads issue it one
+     byte per exchange (txLen 4, rxLen 2). The space is
+     genuine state no corpus artefact holds (factory-
+     programmed configuration/calibration, outside the main
+     array); the modelled part starts blank (all 0xFF), so
+     the command is modelled but its data is not — see
+     docs/fault-model.md, Task BN addendum.
 
    **Wait characterisation on the BT bring-up path (Task AH4).**
    The register-wait (flash 0x081D0BFC) takes its timeout in

@@ -89,6 +89,27 @@
  *     0x0600411D/0x060040ED, a different file) during that
  *     scan, parking in the same handler WFI. See
  *     docs/fault-model.md (Task BM addendum).
+ *   - Task BN: the line-501 wall is characterised — and it
+ *     is not in the scan. The scan completes: the stock
+ *     segment parses cleanly under the scanner's own rules
+ *     (header word at +4, state byte at +8 per unit; units
+ *     0..13 data-bearing with state 0xE0, units 14..31 free
+ *     with state 0xFE — a well-formed free tail, the last
+ *     unit's 0xFE included). Host-init continues into a
+ *     factory-configuration init chain whose fourth reader
+ *     (flash 0x081D1EE0) requires the byte at storage offset
+ *     0x1A3 to differ from 0xFF — and that offset is not
+ *     NVDM: the storage layer's checked reads land in the
+ *     flash part's security registers (Read Security
+ *     Register, opcode 0x48; offset 0x1A3 = register 2,
+ *     byte 0xA3), a factory-programmed space no corpus
+ *     artefact holds. Model 7 now implements 0x48 (dummy
+ *     byte + register byte from the machine's
+ *     security-register store); the store starts blank, so
+ *     the byte is genuinely 0xFF, the assert is the
+ *     firmware's designed response to an unprogrammed
+ *     module, and every pin below stands unchanged. See
+ *     docs/fault-model.md (Task BN addendum).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -221,19 +242,28 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // reading header fields at offsets 4 and 8 of each of its
     // 32 units. The scan's last storage read (unit idx 0x1F,
     // offset 8, one byte: 0xFE) entered at instruction
-    // 8,358,241; after the scan's further processing the boot
+    // 8,358,241. Task BN: the scan completes there — the
+    // segment is well-formed under the scanner's rules
+    // (units 0..13 data-bearing, state byte 0xE0; units
+    // 14..31 free, state byte 0xFE) — and host-init
+    // continues for ~1.57M instructions (mostly the syslog
+    // port's byte-streaming) into a factory-configuration
+    // init chain, whose fourth reader (flash 0x081D1EE0)
     // dies on the firmware's own fatal assert at line 501
     // (assert strings at 0x0600411D/0x060040ED — a different
-    // file from the line-452 assert's). The assert is
-    // entered at instruction 9,924,870; the handler
-    // deliberately crashes (store to 0xFFFFFFF1 — the single
-    // fault event) and the core parks in the handler's WFI at
-    // flash 0x082676D0 in the UsageFault context (ipsr 6) at
-    // instruction 9,935,675 — long before the 120M-cycle
-    // budget, so the count is exact. What the scan asserts on
-    // at the segment's last unit is the next wall's question;
-    // it is characterised, not modelled, in the Task BM
-    // addendum.
+    // file from the line-452 assert's): the reader requires
+    // the byte at storage offset 0x1A3 to differ from 0xFF,
+    // and that offset addresses the flash part's security
+    // registers (opcode 0x48; register 2, byte 0xA3) — a
+    // factory-programmed space the corpus does not hold, so
+    // the modelled part is blank and the byte is genuinely
+    // 0xFF. The assert is entered at instruction 9,924,870;
+    // the handler deliberately crashes (store to 0xFFFFFFF1
+    // — the single fault event) and the core parks in the
+    // handler's WFI at flash 0x082676D0 in the UsageFault
+    // context (ipsr 6) at instruction 9,935,675 — long before
+    // the 120M-cycle budget, so the count is exact. See
+    // docs/fault-model.md (Task BN addendum).
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBe("wfi");
     expect(m.core.instructions).toBe(9_935_675);

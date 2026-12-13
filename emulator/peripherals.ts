@@ -313,6 +313,37 @@
  *    0x80 for SR2, read from its chip-info struct in the mapped
  *    boot, Task BM); every other read-class opcode still
  *    answers 0xFF.
+ *
+ *    The read side's second data-bearing command (Task BN):
+ *    host-init's factory-config readers issue Read Security
+ *    Register (0x48 — the chip-info record's opcode byte at
+ *    +0x15, beside RDSR2 at +0x0F and RDSR at +0x10) through
+ *    the storage layer, one byte per exchange: transmit =
+ *    opcode + 24-bit address (txLen 4), receive = a dummy
+ *    byte plus the register byte (rxLen 2, the driver reads
+ *    window + txLen + 1). The address names one of the part's
+ *    three 256-byte security registers in bits [15:12] with
+ *    the byte offset in [7:0]; the storage layer's own offset
+ *    space [0, 0x300) reaches them through a +0x100 bias, so
+ *    its offsets [0x000, 0x100) / [0x100, 0x200) /
+ *    [0x200, 0x300) are registers 1 / 2 / 3. MODELLED: the
+ *    response comes from the bound device's security-register
+ *    space (OpFlashDevice.readSecurityRegister), the dummy
+ *    byte and any no-register address answering 0xFF like
+ *    every undriven byte. The space itself is genuine state
+ *    the corpus does not hold: it is factory-programmed with
+ *    the module's configuration/calibration data, it is not
+ *    part of the main array (not XIP-visible, not in any
+ *    package or the boot-region capture), and the firmware
+ *    image contains no path that programs it (the checked
+ *    dispatch's flag-2 program backend would use the
+ *    chip-info opcode 0x42 at +0x14, and has no caller
+ *    anywhere in the image), so the modelled part starts
+ *    blank (all 0xFF) until a hardware capture of the
+ *    registers is supplied. The sibling program/erase
+ *    commands (0x42 / 0x44) are characterised from the
+ *    chip-info record but NOT modelled: no issuer exists to
+ *    observe them against.
  */
 
 export const GPT_BLOCK_BASE = 0xa2130200;
@@ -401,6 +432,15 @@ export const SPI_SE_OPCODE = 0x20;
 export const SPI_BE_OPCODE = 0xd8;
 /** Chip Erase (model 7 write side, Task BM): chip-table command set, not yet observed. */
 export const SPI_CE_OPCODE = 0xc7;
+/**
+ * Read Security Register (model 7 read side, Task BN): the
+ * opcode the firmware's chip-info table assigns at +0x15 (the
+ * program-status function's RDSR/RDSR2 bytes sit at +0x10/+0x0F
+ * of the same record); observed verbatim in the mapped boot's
+ * window log — host-init's factory-config reads issue it
+ * through the storage layer's checked-read path.
+ */
+export const SPI_READ_SECURITY_OPCODE = 0x48;
 
 /**
  * The modelled SPI flash array behind the operation block
@@ -416,6 +456,17 @@ export interface OpFlashDevice {
   program(phys: number, data: number): void;
   /** Erase [phys, phys+len) back to 0xFF. */
   erase(phys: number, len: number): void;
+  /**
+   * One byte of the part's security registers (model 7,
+   * Task BN): three 256-byte pages (reg 0..2, offset 0..255)
+   * that the Read Security Register command (0x48) addresses —
+   * a space separate from the main array: not XIP-visible,
+   * not part of any firmware package, and on real hardware
+   * factory-programmed with the module's configuration and
+   * calibration data. Absent = the registers read as erased
+   * (0xFF), a blank part.
+   */
+  readSecurityRegister?(reg: number, offset: number): number;
 }
 
 /** A flash-mutating effect of a completed transfer (model 7, Task BM). */
@@ -618,8 +669,11 @@ export class Cm4Peripherals {
    * window currently describes (model 7, Task BK): the transmit
    * stream at +0x800, its length in +0x10, the receive length
    * in +0x14. RDID answers with the modelled JEDEC ID repeated
-   * cyclically; any other opcode is answered with 0xFF bytes
-   * (no data driven). Null when no receive phase is described.
+   * cyclically; RDSR/RDSR2 answer the modelled status registers
+   * (Task BM); Read Security Register answers from the bound
+   * device's security-register space (Task BN); any other
+   * opcode is answered with 0xFF bytes (no data driven). Null
+   * when no receive phase is described.
    */
   private opComputeResponse(): { offset: number; bytes: Uint8Array } | null {
     const txLen = this.opTxLen;
@@ -630,6 +684,34 @@ export class Cm4Peripherals {
       case SPI_RDID_OPCODE:
         for (let i = 0; i < rxLen; i++) bytes[i] = FLASH_JEDEC_ID[i % FLASH_JEDEC_ID.length];
         break;
+      case SPI_READ_SECURITY_OPCODE: {
+        // Read Security Register (Task BN): the 24-bit address
+        // behind the opcode selects one of the part's three
+        // 256-byte security registers in its [15:12] field
+        // (1..3) with the byte offset in [7:0] — the formation
+        // the boot's staged command words show verbatim
+        // (offset 0x33 → address 0x001033, offset 0x1A3 →
+        // 0x0020A3, through the storage layer's +0x100 bias).
+        // The first received byte is the command's dummy
+        // cycle: the device drives no data, modelled 0xFF like
+        // every undriven byte, and the driver discards it (it
+        // reads the byte at window + txLen + 1). From the
+        // second byte the register streams sequentially,
+        // wrapping within its 256 bytes, as the part does. An
+        // address naming no register (field 0 or above 3)
+        // drives no data at all.
+        bytes.fill(0xff);
+        if (txLen >= 4) {
+          const addr24 = ((this.opWindow[1] << 16) | (this.opWindow[2] << 8) | this.opWindow[3]) >>> 0;
+          const reg = ((addr24 >>> 12) & 0xf) - 1;
+          if (reg >= 0 && reg <= 2) {
+            for (let i = 1; i < rxLen; i++) {
+              bytes[i] = this.flashDevice?.readSecurityRegister?.(reg, (addr24 + i - 1) & 0xff) ?? 0xff;
+            }
+          }
+        }
+        break;
+      }
       case SPI_RDSR_OPCODE:
         // Modelled SR1: WIP (bit 0) is 0 — the transfer has
         // completed by the time a response can be observed —
