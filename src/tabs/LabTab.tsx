@@ -18,7 +18,13 @@ import {
 import { asYfy, useSession, errorMessage, type LogEntry } from "../session";
 import { YFY_SETTING_ID } from "../lib/yfy";
 import { fromHex, toHex, RACE_TYPE_INDICATION, RACE_TYPE_REQUEST, RACE_TYPE_RESPONSE } from "../lib/race";
-import { DUMP_PRESETS, dumpFlashRegion, type DumpPreset, type DumpProgress } from "../lib/dumper";
+import {
+  DUMP_PRESETS,
+  dumpFlashRegion,
+  getDumpPresetsForDevice,
+  type DumpPreset,
+  type DumpProgress,
+} from "../lib/dumper";
 import { Button, Card, ProgressBar, Segmented, Switch } from "../components/ui";
 import { copyText, cx, formatBytes, hex16, hex32, parseNvkeyId, raceCmdName } from "../util";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
@@ -431,14 +437,30 @@ function FirmwareDumper() {
   const abortRef = useRef<AbortController | null>(null);
   const yfy = session?.chipset === "yfy" ? session : null;
   const running = state.phase === "running";
-  const preset = DUMP_PRESETS.find((p) => p.id === presetId) ?? DUMP_PRESETS[0];
+  const dumpChipHint = yfy
+    ? [
+        yfy.info.sdkVersion ?? "",
+        yfy.info.fotaModule ?? "",
+        yfy.info.fotaCompany ?? "",
+        ...yfy.info.buildInfo,
+      ].join(" ")
+    : "";
+  const presets = yfy
+    ? getDumpPresetsForDevice(dumpChipHint, yfy.info.firmwareVersion)
+    : DUMP_PRESETS;
+  const usesDefault8MbPresets = presets === DUMP_PRESETS;
+  const preset = presets.find((p) => p.id === presetId) ?? presets[0];
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
   const presetLabel = (p: DumpPreset) =>
-    DUMP_PRESET_KEYS[p.id] ? t(DUMP_PRESET_KEYS[p.id].label) : p.label;
+    usesDefault8MbPresets && DUMP_PRESET_KEYS[p.id]
+      ? t(DUMP_PRESET_KEYS[p.id].label)
+      : p.label;
   const presetDesc = (p: DumpPreset) =>
-    DUMP_PRESET_KEYS[p.id] ? t(DUMP_PRESET_KEYS[p.id].desc) : p.description;
+    usesDefault8MbPresets && DUMP_PRESET_KEYS[p.id]
+      ? t(DUMP_PRESET_KEYS[p.id].desc)
+      : p.description;
 
   const start = async () => {
     if (!yfy || running) return;
@@ -501,8 +523,8 @@ function FirmwareDumper() {
       )}
 
       <div role="radiogroup" aria-label={t("lab.dumperTitle")} className="mt-4 grid gap-2 sm:grid-cols-2">
-        {DUMP_PRESETS.map((p) => {
-          const selected = p.id === presetId;
+        {presets.map((p) => {
+          const selected = p.id === preset.id;
           return (
             <button
               key={p.id}

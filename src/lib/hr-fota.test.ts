@@ -11,9 +11,14 @@ import {
 } from "./hrFota";
 import {
   detectFotaSideHint,
+  flashSingle1562Fota,
   flashSingleFota,
+  isCatalogEntryCompatible,
   parseFotaPackage,
 } from "./fota";
+import fs from "node:fs";
+import path from "node:path";
+import { COMMUNITY_FIRMWARES } from "./models";
 import {
   type ByteTransport,
   RACE_CMD,
@@ -362,6 +367,155 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     await race.close();
   });
 
+  it("flashes AirPods Max AB1561M (H20) single-unit FOTA via libfota1562 wire protocol and handles auto fallback from 2-byte 0x1C00 reply", async () => {
+    // Official FlyCC H20 FotaPackage has no targetChip TLV and `"version_string"` in TLV 0x0013
+    const fotaData = await buildDemoHrFotaPackage({
+      version: "version_string",
+      fillByte: 0x5a,
+    });
+    const written = new Map<number, Uint8Array>();
+    const erased: Array<{ rcpt: number; storage: number; addr: number; len: number }> = [];
+    const seenHeads: number[] = [];
+    const statesWritten: number[] = [];
+    let partQueryPayloads: number[][] = [];
+    let committedPayload: number[] | null = null;
+
+    const dataCbs = new Set<(c: Uint8Array) => void>();
+    const discCbs = new Set<() => void>();
+    const transport: ByteTransport = {
+      kind: "demo",
+      name: "Mock AirPods Max V2 H20 (AB1561M)",
+      connected: true,
+      onData: (cb) => {
+        dataCbs.add(cb);
+        return () => dataCbs.delete(cb);
+      },
+      onDisconnect: (cb) => {
+        discCbs.add(cb);
+        return () => discCbs.delete(cb);
+      },
+      async write(frame) {
+        seenHeads.push(frame[0]);
+        const cmd = frame[4] | (frame[5] << 8);
+        const payload = frame.slice(6);
+        const reply = (out: Uint8Array) =>
+          queueMicrotask(() => {
+            for (const cb of dataCbs) cb(out);
+          });
+
+        if (cmd === RACE_CMD.FOTA_PARTITION_INFO) {
+          partQueryPayloads.push(Array.from(payload));
+          if (payload.length === 1 && payload[0] === 0) {
+            // Exact real H20 AB1561M reply to AB1571-format `0x1C00 [0x00]`: `[status=0, count=0]`
+            reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x00]), RACE_TYPE_INDICATION));
+          } else {
+            // AB1562/AB1561M format `0x1C00 [0x01, 0xFF, 0x00]` -> 13-byte partition reply
+            expect(Array.from(payload)).toEqual([0x01, 0xff, 0x00]);
+            const p = new Uint8Array(13);
+            const dv = new DataView(p.buffer);
+            p[0] = 0x00; // status OK
+            p[1] = 0x01; // count = 1
+            p[2] = 0xff; // recipient = 0xFF
+            p[3] = 0x00; // partitionId = 0
+            p[4] = 0x00; // internal flash
+            dv.setUint32(5, 0x082a4000, true);
+            dv.setUint32(9, 0x00140000, true);
+            reply(buildRaceFrame(cmd, p, RACE_TYPE_INDICATION));
+          }
+        } else if (cmd === RACE_CMD.FOTA_START) {
+          expect(Array.from(payload)).toEqual([0x01, 0xff]);
+          reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x01, 0xff]), RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.FOTA_START_TRANSACTION) {
+          expect(Array.from(payload)).toEqual([0x01, 0xff]);
+          reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x01, 0xff]), RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.STORAGE_LOCK_UNLOCK) {
+          expect(Array.from(payload)).toEqual([0x01, 0xff, 0x00, 0x00]);
+          reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x01, 0xff, 0x00]), RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.STORAGE_PARTITION_ERASE) {
+          const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+          const addr = dv.getUint32(3, true);
+          const len = dv.getUint32(7, true);
+          erased.push({ rcpt: payload[1], storage: payload[2], addr, len });
+          const p = new Uint8Array(12);
+          const rdv = new DataView(p.buffer);
+          p[0] = 0x00;
+          p[1] = 0x01;
+          p[2] = payload[1];
+          p[3] = payload[2];
+          rdv.setUint32(4, addr, true);
+          rdv.setUint32(8, len, true);
+          reply(buildRaceFrame(cmd, p, RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.STORAGE_PAGE_PROGRAM) {
+          expect(payload[1]).toBe(1); // libfota1562 writes 1 page per packet
+          const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+          const addr = dv.getUint32(3, true);
+          written.set(addr, payload.slice(7, 7 + 256));
+          const resp = new Uint8Array(7);
+          const rdv = new DataView(resp.buffer);
+          resp[0] = 0x00;
+          resp[1] = payload[0];
+          resp[2] = 0x01;
+          rdv.setUint32(3, addr, true);
+          reply(buildRaceFrame(cmd, resp, RACE_TYPE_RESPONSE));
+        } else if (cmd === RACE_CMD.FOTA_INTEGRITY_CHECK) {
+          expect(Array.from(payload)).toEqual([0x01, 0xff, 0x00]);
+          reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x01, 0xff, 0x00]), RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.FOTA_WRITE_STATE) {
+          expect(payload[0]).toBe(0x01);
+          expect(payload[1]).toBe(0xff);
+          statesWritten.push(payload[2] | (payload[3] << 8));
+          reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x01, 0xff]), RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.FOTA_COMMIT) {
+          committedPayload = Array.from(payload);
+          reply(buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE));
+          setTimeout(() => {
+            for (const cb of discCbs) cb();
+          }, 15);
+        }
+      },
+      async close() {},
+    };
+
+    const race = new RaceClient(transport);
+    // Test 1: direct `singleProtocol: "ab1562"` with official FlyCC `"version_string"` fallback hint
+    const { commit } = await flashSingleFota(race, fotaData, 90, {
+      allowNonAB1571: true,
+      singleProtocol: "ab1562",
+      expectedDeviceVersion: "V152.6.20.125",
+      expectedDeviceCompany: "H20_cc pro max",
+      fallbackPkgHint: "H20_cc_pro_max_AB1561M_V152.6.20.126_FotaPackage.bin",
+      onProgress: () => {},
+    });
+    expect(seenHeads.every((h) => h === 0x05)).toBe(true);
+    expect(partQueryPayloads).toEqual([[0x01, 0xff, 0x00]]);
+    expect(erased.length).toBe(2);
+    expect(erased[0]).toEqual({ rcpt: 0xff, storage: 0, addr: 0x082a4000, len: 4096 });
+    expect(written.get(0x082a5000)?.[0]).toBe(0x5a);
+    expect(statesWritten).toEqual([0x0211]);
+    await commit();
+    expect(committedPayload).toEqual([0x01, 0xff]);
+
+    // Test 2: `singleProtocol: "auto"` when chip/version don't advertise AB1562 -> falls back after 2-byte `[0, 0]`
+    const unknownChipData = await buildDemoHrFotaPackage({
+      chip: "UNKNOWN_CHIP",
+      version: "V1.0.0.1",
+      fillByte: 0x5a,
+    });
+    partQueryPayloads = [];
+    const { commit: commit2 } = await flashSingleFota(race, unknownChipData, 90, {
+      allowNonAB1571: true,
+      singleProtocol: "auto",
+      onProgress: () => {},
+    });
+    expect(partQueryPayloads).toEqual([
+      [0x00],
+      [0x01, 0xff, 0x00],
+    ]);
+    await commit2();
+    void flashSingle1562Fota;
+    await race.close();
+  });
+
   it("restores saved BullSuper RecoverBean name, serials, icon, and EQ flag", async () => {
     const sent: string[] = [];
     const dataCbs = new Set<(c: Uint8Array) => void>();
@@ -414,5 +568,67 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     expect(sent).toContain("AT+ICON=2");
     expect(sent).toContain("AT+EQE=1");
     await hr.close();
+  });
+
+  it("strictly profile-locks HR iOS 27 community patches by BullSuper deviceType and verifies bundled binaries", async () => {
+    const m03 = COMMUNITY_FIRMWARES.find((f) => f.id === "hr-m03-eq2-v012-ios27");
+    const m05 = COMMUNITY_FIRMWARES.find((f) => f.id === "hrplus-v007-ios27");
+    expect(m03?.hrDeviceType).toBe("A5G_BY_G23_M03_EQ2");
+    expect(m05?.hrDeviceType).toBe("A5G_BY_G23_M05_ST");
+
+    // Exact match passes; cross-board HR (M05, M03_ST, unknown) and TigerBuilder are strictly blocked
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "hr",
+        connectedProject: null,
+        connectedHrDeviceType: "A5G_BY_G23_M03_EQ2",
+        entryChipset: "airoha-hr",
+        entryProject: undefined,
+        entryHrDeviceType: m03?.hrDeviceType,
+      }),
+    ).toBe(true);
+    for (const wrongBoard of ["A5G_BY_G23_M05_ST", "A5G_BY_G23_M03_ST", null]) {
+      expect(
+        isCatalogEntryCompatible({
+          sessionChipset: "hr",
+          connectedProject: null,
+          connectedHrDeviceType: wrongBoard,
+          entryChipset: "airoha-hr",
+          entryProject: undefined,
+          entryHrDeviceType: m03?.hrDeviceType,
+        }),
+      ).toBe(false);
+    }
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "hr",
+        connectedProject: null,
+        connectedHrDeviceType: "A5G_BY_G23_M05_ST",
+        entryChipset: "airoha-hr",
+        entryProject: undefined,
+        entryHrDeviceType: m05?.hrDeviceType,
+      }),
+    ).toBe(true);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "yfy",
+        connectedProject: "S865",
+        entryChipset: "airoha-hr",
+        entryProject: undefined,
+        entryHrDeviceType: m03?.hrDeviceType,
+      }),
+    ).toBe(false);
+
+    // Both bundled HR iOS 27 binaries pass FOTA SHA-256 parsing and HR compatibility checks
+    for (const entry of [m03!, m05!]) {
+      const rel = entry.bundledUrl!.split("?")[0].replace(/^\.\//, "");
+      const bytes = new Uint8Array(
+        fs.readFileSync(path.resolve(process.cwd(), "public", rel)),
+      );
+      const pkg = await parseFotaPackage(bytes);
+      expect(pkg.sha256Valid).toBe(true);
+      expect(pkg.headerSha256).toBe(entry.sha256);
+      expect(checkHrFotaCompatibility(pkg, "AB1562AE", "AB1562AE").ok).toBe(true);
+    }
   });
 });

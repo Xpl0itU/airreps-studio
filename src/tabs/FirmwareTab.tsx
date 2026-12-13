@@ -43,7 +43,7 @@ import {
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
-import { flashHr1562TwsFota } from "../lib/hrFota";
+import { flashHr1562TwsFota, getBullSuperOtaLookup } from "../lib/hrFota";
 import {
   checkFlyccOfficialOta,
   downloadOtaBinary,
@@ -71,7 +71,7 @@ import type { FirmwareVerificationResult } from "../lib/yfy";
 import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
 import { ChipBadge, ModelIcon } from "../components/Chipset";
 import { HuilianFotaCard } from "../components/HuilianFotaCard";
-import { HrFotaCard } from "../components/HrFotaCard";
+import { HrFotaCard, type HrCatalogPackage } from "../components/HrFotaCard";
 import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
@@ -228,6 +228,9 @@ export function FirmwareTab() {
   const [pkg, setPkg] = useState<FotaPackageInfo | null>(null);
   const [catalogEntry, setCatalogEntry] =
     useState<CommunityFirmwareEntry | null>(null);
+  const [hrCatalogPkg, setHrCatalogPkg] = useState<HrCatalogPackage | null>(
+    null,
+  );
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
   const [fetching, setFetching] = useState<{
@@ -271,8 +274,16 @@ export function FirmwareTab() {
     ? getFlyccFotaUrls(info.firmwareVersion, info.fotaCompany)
     : null;
   const connectedProject = urls?.project ?? null;
+  const connectedHrDeviceType = hr
+    ? (getBullSuperOtaLookup(hr.info.otaVersion)?.deviceType ?? null)
+    : null;
   const connectedFilterLabel =
-    connectedProject ?? (hr ? "HR (BullSuper)" : huilian ? "Huilian" : null);
+    connectedProject ??
+    (hr
+      ? (connectedHrDeviceType ?? "HR (BullSuper)")
+      : huilian
+        ? "Huilian"
+        : null);
   const catalogAll = [...COMMUNITY_FIRMWARES, ...CUSTOM_FIRMWARE_ENTRIES];
   const catalogModels = Array.from(
     new Set(catalogAll.map((f) => f.modelId)),
@@ -282,8 +293,10 @@ export function FirmwareTab() {
     return isCatalogEntryCompatible({
       sessionChipset: session?.chipset ?? null,
       connectedProject,
+      connectedHrDeviceType,
       entryChipset: model?.chipset,
       entryProject: entry.targetProject ?? model?.yfyProject,
+      entryHrDeviceType: entry.hrDeviceType,
     });
   };
   const visibleCatalog = catalogAll.filter((fw) => {
@@ -325,6 +338,7 @@ export function FirmwareTab() {
     setOtaError(null);
     setOtaChecking(false);
     setOtaDownloading(null);
+    setHrCatalogPkg(null);
   }, [sessionId]);
 
   const runFlyccOtaCheck = async () => {
@@ -517,6 +531,16 @@ export function FirmwareTab() {
 
   const loadFromCatalog = async (entry: CommunityFirmwareEntry) => {
     if (busy || !hasBundledBinary(entry) || fetching) return;
+    if (!isEntryCompatible(entry)) {
+      toast({
+        tone: "error",
+        title: "Incompatible firmware blocked",
+        body: entry.hrDeviceType
+          ? `This HR patch strictly targets ${entry.hrDeviceType}, not ${connectedFilterLabel ?? "your earbuds"}.`
+          : "This firmware targets a different model or chipset.",
+      });
+      return;
+    }
     setFetching({ id: entry.id, loaded: 0, total: 0 });
     try {
       if (entry.bundledLeftUrl && entry.bundledRightUrl) {
@@ -597,12 +621,22 @@ export function FirmwareTab() {
           const shaMatch =
             !entry.sha256 ||
             parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
+          if (hr && parsed.sha256Valid && shaMatch) {
+            setHrCatalogPkg({
+              entry,
+              fileName: name,
+              bytes,
+              loadedAt: Date.now(),
+            });
+          }
           toast(
             parsed.sha256Valid && shaMatch
               ? {
                   tone: "success",
                   title: `${entry.version} loaded & verified`,
-                  body: "SHA-256 matches the AirReps catalog.",
+                  body: hr
+                    ? "SHA-256 & HR board profile verified — loaded into the HR flasher below."
+                    : "SHA-256 matches the AirReps catalog.",
                 }
               : {
                   tone: "error",
@@ -725,7 +759,13 @@ export function FirmwareTab() {
     </>
   );
   const deviceChipHint = info
-    ? [info.sdkVersion ?? "", info.fotaModule ?? "", ...info.buildInfo].join(" ")
+    ? [
+        info.sdkVersion ?? "",
+        info.fotaModule ?? "",
+        urls?.chip ?? "",
+        view?.model?.chipLabel ?? "",
+        ...info.buildInfo,
+      ].join(" ")
     : "";
   const deviceChipFamily = classifyAirohaChipFamily(deviceChipHint);
   const isDeviceAb1562 = deviceChipFamily === "AB1562";
@@ -763,19 +803,26 @@ export function FirmwareTab() {
     catalogOk;
 
   /**
-   * FlyCC FotaStage_06_Cancel: 0x1C03 [7, 1 = Single / 3 = TWS, reason] (StopReason: 0 cancel, 1 fail).
-   * Leaves the buds' FOTA transaction so the next attempt starts clean.
+   * Cancel active FOTA transaction so the next attempt starts clean:
+   * - `libfota1562` (AB1561M / AB1562 / AB1563): plain `0x05` `0x1C03 [7, 1, 0xFF, reason]`
+   * - `libfota1568` (AB1568 / AB157x): `0x15`-headed `0x1C03 [7, 1 = Single / 3 = TWS, reason]`
    */
   const sendCancel = async (reason: 0 | 1) => {
     if (!yfy) return;
     try {
-      await yfy.race.request(
-        asFotaFrame(
-          buildRaceFrame(
+      const stopFrame = isDeviceAb1562
+        ? buildRaceFrame(
             RACE_CMD.FOTA_STOP,
-            new Uint8Array([0x07, isMaxHeadset ? 0x01 : 0x03, reason]),
-          ),
-        ),
+            new Uint8Array([0x07, 0x01, 0xff, reason]),
+          )
+        : asFotaFrame(
+            buildRaceFrame(
+              RACE_CMD.FOTA_STOP,
+              new Uint8Array([0x07, isMaxHeadset ? 0x01 : 0x03, reason]),
+            ),
+          );
+      await yfy.race.request(
+        stopFrame,
         (f) => f.cmd === RACE_CMD.FOTA_STOP && f.type !== 0x5a,
         3000,
       );
@@ -802,6 +849,8 @@ export function FirmwareTab() {
         signal: ctrl.signal,
         minBatteryPercent: MIN_BATTERY,
         expectedDeviceVersion: yfy.info.firmwareVersion,
+        expectedDeviceCompany: yfy.info.fotaCompany,
+        fallbackPkgHint: file?.name ?? otaResult?.project ?? null,
         onProgress: (p: FotaProgress) => {
           last = p;
           setFlash((prev) =>
@@ -842,7 +891,11 @@ export function FirmwareTab() {
                 yfy.race,
                 data,
                 yfy.info.batteryAgent ?? yfy.info.batteryLeft,
-                { ...flashOpts, allowNonAB1571: true },
+                {
+                  ...flashOpts,
+                  allowNonAB1571: true,
+                  singleProtocol: isDeviceAb1562 ? "ab1562" : "auto",
+                },
               )
             : isDeviceAb1562 && yfy.info.peer
               ? await flashHr1562TwsFota(
@@ -951,9 +1004,13 @@ export function FirmwareTab() {
     className?: string,
   ) => {
     const mine = fetching?.id === entry.id;
-    const loaded = catalogEntry?.id === entry.id && pkg !== null;
+    const loaded =
+      (hr
+        ? hrCatalogPkg?.entry.id === entry.id
+        : catalogEntry?.id === entry.id && pkg !== null);
     const compatible = isEntryCompatible(entry);
-    const entryProj = entry.targetProject ?? modelOf(entry.modelId)?.yfyProject;
+    const entryTarget =
+      entry.hrDeviceType ?? entry.targetProject ?? modelOf(entry.modelId)?.yfyProject;
     const pct =
       mine && fetching.total > 0
         ? Math.round((fetching.loaded / fetching.total) * 100)
@@ -962,11 +1019,13 @@ export function FirmwareTab() {
       return (
         <span
           className={cx("badge badge-warn", className)}
-          title={`This build targets ${entryProj ?? entry.modelId}, while your earbuds are ${connectedFilterLabel ?? "another chipset"}. Cross-model flashing is blocked for safety.`}
+          title={`This build targets ${entryTarget ?? entry.modelId}, while your earbuds are ${connectedFilterLabel ?? "another chipset"}. Cross-model flashing is blocked for safety.`}
         >
           <ShieldAlert size={12} />{" "}
           {t("firmware.forOtherModel", {
-            model: `${modelName(entry.modelId).replace(/^AirPods /, "")}${entryProj ? ` (${entryProj})` : ""}`,
+            model: entry.hrDeviceType
+              ? entry.hrDeviceType
+              : `${modelName(entry.modelId).replace(/^AirPods /, "")}${entryTarget ? ` (${entryTarget})` : ""}`,
           })}
         </span>
       );
@@ -1429,45 +1488,49 @@ export function FirmwareTab() {
           }
           title={t("firmware.catalogTitle")}
           actions={
-            catalogModels.length > 1 ? (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setModelFilter("all")}
-                  className={cx(
-                    "rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
-                    modelFilter === "all"
-                      ? "border-coral/50 bg-coral/15 text-ink"
-                      : "border-line bg-well text-ink-3 hover:text-ink-2",
-                  )}
-                >
-                  {connectedFilterLabel
-                    ? t("firmware.forMyBuds", { target: connectedFilterLabel })
-                    : t("firmware.allModels")}
-                </button>
-                {catalogModels.map((mid) => {
-                  const m = modelOf(mid);
-                  const label = (m?.name ?? mid).replace(/^AirPods /, "");
-                  return (
-                    <button
-                      key={mid}
-                      type="button"
-                      onClick={() => setModelFilter(mid)}
-                      className={cx(
-                        "rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
-                        modelFilter === mid
-                          ? "border-coral/50 bg-coral/15 text-ink"
-                          : "border-line bg-well text-ink-3 hover:text-ink-2",
-                      )}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : undefined
+            <span className="badge font-mono text-[11px]">
+              {visibleCatalog.length}{" "}
+              {visibleCatalog.length === 1 ? "build" : "builds"}
+            </span>
           }
         >
+          {catalogModels.length > 1 && (
+            <div className="mb-3.5 flex flex-wrap items-center gap-1.5 border-b border-line pb-3.5">
+              <button
+                type="button"
+                onClick={() => setModelFilter("all")}
+                className={cx(
+                  "rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                  modelFilter === "all"
+                    ? "border-coral/50 bg-coral/15 text-ink"
+                    : "border-line bg-well text-ink-3 hover:text-ink-2",
+                )}
+              >
+                {connectedFilterLabel
+                  ? t("firmware.forMyBuds", { target: connectedFilterLabel })
+                  : t("firmware.allModels")}
+              </button>
+              {catalogModels.map((mid) => {
+                const m = modelOf(mid);
+                const label = (m?.name ?? mid).replace(/^AirPods /, "");
+                return (
+                  <button
+                    key={mid}
+                    type="button"
+                    onClick={() => setModelFilter(mid)}
+                    className={cx(
+                      "rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                      modelFilter === mid
+                        ? "border-coral/50 bg-coral/15 text-ink"
+                        : "border-line bg-well text-ink-3 hover:text-ink-2",
+                    )}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {visibleCatalog.length === 0 ? (
             <div className="notice notice-info">
               <ShieldAlert size={16} className="mt-0.5 flex-none" />
@@ -1481,7 +1544,7 @@ export function FirmwareTab() {
               </span>
             </div>
           ) : (
-          <div className="space-y-4">
+          <div className="max-h-[540px] space-y-4 overflow-y-auto overscroll-contain pr-2">
             {/* Featured Recommended build(s) */}
             {recommendedCatalog.length > 0 && (
               <div className="space-y-2.5">
@@ -1516,9 +1579,14 @@ export function FirmwareTab() {
                               )}
                             >
                               {fw.channel === "official"
-                                ? "Official"
-                                : "Community mod"}
+                                ? t("firmware.badgeOfficial")
+                                : t("firmware.badgeCommunityMod")}
                             </span>
+                            {fw.experimental && (
+                              <span className="badge badge-warn">
+                                {t("firmware.badgeBeta")}
+                              </span>
+                            )}
                             {model && (
                               <ChipBadge
                                 family={model.chipset}
@@ -1925,7 +1993,14 @@ export function FirmwareTab() {
                               <span className="font-mono text-[13px] font-medium text-ink">
                                 {code}
                               </span>
-                              <span className="badge badge-coral">Mod</span>
+                              <span className="badge badge-coral">
+                                {t("firmware.badgeMod")}
+                              </span>
+                              {fw.experimental && (
+                                <span className="badge badge-warn">
+                                  {t("firmware.badgeBeta")}
+                                </span>
+                              )}
                               {model && (
                                 <ChipBadge
                                   family={model.chipset}
@@ -1938,6 +2013,17 @@ export function FirmwareTab() {
                             </div>
                           </div>
                           <div className="flex flex-none items-center gap-1.5">
+                            {fw.officialUrl && (
+                              <a
+                                className="btn btn-ghost btn-sm"
+                                href={fw.officialUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                title="Community source repository"
+                              >
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
                             {fw.sha256 && (
                               <Button
                                 size="sm"
@@ -2009,10 +2095,12 @@ export function FirmwareTab() {
             )}
           </div>
           )}
-          {connectedProject && modelFilter === "all" && otherModelCount > 0 && (
+          {connectedFilterLabel && modelFilter === "all" && otherModelCount > 0 && (
             <div className="mt-3 text-[12px] text-ink-3">
               Showing builds matched to{" "}
-              <span className="font-mono text-ink-2">{connectedProject}</span>{" "}
+              <span className="font-mono text-ink-2">
+                {connectedFilterLabel}
+              </span>{" "}
               only ({otherModelCount} build{otherModelCount === 1 ? "" : "s"} for
               other models hidden to prevent cross-model flashing).
             </div>
@@ -2041,7 +2129,10 @@ export function FirmwareTab() {
       {/* HR (BullSuper) Dual-Bud FOTA */}
       {hr && (
         <div ref={flashRef} className="scroll-mt-24">
-          <HrFotaCard />
+          <HrFotaCard
+            catalogPackage={hrCatalogPkg}
+            onClearCatalogPackage={() => setHrCatalogPkg(null)}
+          />
         </div>
       )}
 
