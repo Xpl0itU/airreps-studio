@@ -758,9 +758,70 @@ export class Cm4Core {
       this.cycles += 3; return;
     }
 
-    // VFP (load/store 0xEDxx, data-processing 0xEExx, two-reg moves 0xEC4x/0xEC5x)
-    if ((hw0 & 0xfe00) === 0xec00) {
+    // VFP (load/store 0xEDxx, data-processing 0xEExx, two-reg moves 0xEC4x/0xEC5x).
+    // Mask is 0xFC00: the previous 0xFE00 mask excluded the whole 0xEExx
+    // data-processing page (VMOV/VMUL/VDIV/VCVT/VCMP/VMRS), so every such
+    // instruction threw UndefinedInstruction — first hit by the RAM float
+    // delay helper at 0x040009FC (`vmov s16, r0`, EE08 0A10) (Task AH3).
+    if ((hw0 & 0xfc00) === 0xec00) {
       this.execVfp(pc0, hw0, hw1, setPc); return;
+    }
+
+    // Saturating shifts (SSAT/USAT), bitfield (SBFX/BFI/UBFX) (hw0 in 0xF300..0xF3FF)
+    // This group must be dispatched BEFORE the branch/DP-immediate
+    // block below: that block's hw0 mask (0xF000..0xF7FF) also matches
+    // 0xF3xx, so every BFI/SBFX/UBFX/SSAT/USAT with hw1[15]=0 was
+    // misdecoded as a DP-immediate op (e.g. BFI F368 6318 executed
+    // as SBC, scrambling the clock-config register writes at RAM
+    // 0x040011D6..0x040011F2 and wedging the boot in the lock-wait
+    // poll at 0xA2020404 — Task AH3). The 0xF3xx encodings that are
+    // NOT bitfield ops (MRS 0xF3EF, MSR 0xF38x, barriers/hints
+    // 0xF3AF/0xF3BF) stay with the branch block, which handles them.
+    if ((hw0 & 0xff00) === 0xf300 && hw0 !== 0xf3ef && (hw0 & 0xfff0) !== 0xf380 && hw0 !== 0xf3bf && hw0 !== 0xf3af) {
+      // Discriminator is hw0[7:4] (assembler ground truth): SSAT =
+      // 0x0|shiftType, USAT = 0x8|shiftType, SBFX = 0x4, BFI/BFC =
+      // 0x6, UBFX = 0xC. The previous (hw0>>6)&3 grouping conflated
+      // SBFX and BFI (both read as group 1), so BFI executed as SBFX.
+      const sub4 = (hw0 >> 4) & 0xf;
+      const shiftAmt = (((hw1 >> 12) & 7) << 2) | ((hw1 >> 6) & 3);
+      if ((sub4 & 0xc) === 0x0 || (sub4 & 0xc) === 0x8) { // SSAT / USAT
+        const isUsat = (sub4 & 0x8) !== 0;
+        const shiftType = sub4 & 0x3;
+        const satN = hw1 & 0x1f;
+        const [shifted] = this.shiftC(this.getReg(rn), shiftType, shiftAmt);
+        let res: number;
+        if (isUsat) {
+          const max = satN >= 32 ? 0xffffffff : ((1 << satN) - 1); // field stores width for USAT per assembler ground truth
+          const sv = shifted | 0;
+          if (sv < 0) { res = 0; this.q = true; } else if ((sv >>> 0) > max) { res = max; this.q = true; } else res = sv >>> 0;
+        } else {
+          const width = satN + 1;
+          const max = (1 << (width - 1)) - 1, min = -(1 << (width - 1));
+          const sv = shifted | 0;
+          if (sv > max) { res = max >>> 0; this.q = true; } else if (sv < min) { res = min >>> 0; this.q = true; } else res = sv >>> 0;
+        }
+        this.setReg(rd, res); this.cycles += 1; return;
+      }
+      const lsb = shiftAmt;
+      if (sub4 === 0x4) { // SBFX
+        const width = (hw1 & 0x1f) + 1;
+        const field = (this.getReg(rn) >>> lsb) & ((1 << width) - 1);
+        const res = ((field << (32 - width)) >> (32 - width)) >>> 0;
+        this.setReg(rd, res); this.cycles += 1; return;
+      }
+      if (sub4 === 0xc) { // UBFX
+        const width = (hw1 & 0x1f) + 1;
+        const res = (this.getReg(rn) >>> lsb) & ((1 << width) - 1);
+        this.setReg(rd, res >>> 0); this.cycles += 1; return;
+      }
+      if (sub4 !== 0x6) throw new UndefinedInstruction(pc0, hw0, hw1);
+      // BFI / BFC
+      const msb = hw1 & 0x1f;
+      const width = msb - lsb + 1;
+      const mask = ((1 << width) - 1) << lsb;
+      let res = this.getReg(rd) & ~mask;
+      if (rn !== 15) res |= (this.getReg(rn) << lsb) & mask;
+      this.setReg(rd, res >>> 0); this.cycles += 1; return;
     }
 
     // Branches, MSR/MRS, barriers, DP-immediate (hw0 in 0xF000..0xF7FF)
@@ -780,19 +841,24 @@ export class Cm4Core {
       // Barriers / hints (DSB/DMB/ISB/NOP.W)
       if (hw0 === 0xf3bf || hw0 === 0xf3af) { this.cycles += 1; return; }
       if ((hw1 & 0x8000) !== 0) {
-        // B.W / BL are discriminated by hw1[15:12] (ARM ARM Thumb-2 encoding):
-        // 1111 = BL, 1011 = B.W T4 (unconditional), 1010 = B.W T3
-        // (conditional, cond in hw0[9:6]). Discriminating on hw0[9:6] instead
+        // B.W / BL discrimination history: discriminating on hw0[9:6]
         // misdecodes every T4 whose imm10[9:6] < 0xE as a conditional T3 —
         // e.g. the memset tail-branch at 0x081DF5AA (F087 B809) landed in a
         // literal pool at 0x081E65C0 and called strlen(NULL), which was the
         // stock boot's "peripheral wall" (read of unmapped 0x00800000).
-        const hw1Top = (hw1 >> 12) & 0xf;
-        if (hw1Top === 0xf || hw1Top === 0xb || hw1Top === 0xa) {
+        // Discriminate on hw1[15:14] + hw1[12] (ARM ARM): BL = 11x1,
+        // B.W T4 = 10x1, B.W T3 = 10x0, where x = the J1/J2 bits.
+        // Discriminating on hw1[15:12] instead only recognises the
+        // (J1,J2) = (1,1)/(0,0) encodings: a T3 with J1=J2=0
+        // (hw1[15:12] = 0x8, e.g. F000 80E5 at flash 0x081CE0F2) threw
+        // UndefinedInstruction, and a T4 with J1=J2=0 (hw1[15:12] =
+        // 0xA) was misdecoded as a conditional T3 (Task AH3).
+        const hw1Kind = ((hw1 >> 13) & 0x6) | ((hw1 >> 12) & 0x1); // [15:14]<<1 | [12]
+        if (hw1Kind === 0x7 || hw1Kind === 0x5 || hw1Kind === 0x4) {
           const sBitSign = (hw0 >> 10) & 1;
           const j1 = (hw1 >> 13) & 1, j2 = (hw1 >> 11) & 1, imm11 = hw1 & 0x7ff;
           const i1 = (j1 ^ sBitSign ^ 1) & 1, i2 = (j2 ^ sBitSign ^ 1) & 1;
-          if (hw1Top === 0xf) {
+          if (hw1Kind === 0x7) {
             // BL: offset = S:I1:I2:imm10:imm11:0 (25-bit signed)
             const imm10 = hw0 & 0x3ff;
             let off = (sBitSign << 24) | (i1 << 23) | (i2 << 22) | (imm10 << 12) | (imm11 << 1);
@@ -800,12 +866,20 @@ export class Cm4Core {
             this.lr = (pc0 + 4) | 1;
             this.cycles += 3; setPc(pc0 + 4 + off); return;
           }
-          if (hw1Top === 0xa) {
-            // B.W T3 (conditional): offset = S:I1:I2:imm6:imm11:0 (21-bit signed)
+          if (hw1Kind === 0x4) {
+            // B.W T3 (conditional): offset = S:J1:J2:imm6:imm11:0 (21-bit
+            // signed) — in T3 the hw1[13]/hw1[11] bits enter the offset
+            // DIRECTLY (they are not inverted through S as in BL/T4).
+            // Verified empirically against GNU as/objdump (the reference
+            // decoder for this toolchain family): F000 A8E5 encodes
+            // +0xC01CA (J bits set), F000 80E5 encodes +0x1CA (J bits
+            // clear), F43F 871A encodes -0xC01CC (S set, J bits clear).
+            // Applying the BL/T4 NOT(J^S) rule here sent F000 80E5 at
+            // flash 0x081CE0F2 to 0x0824E2C0 instead of 0x081CE2C0.
             const cond = (hw0 >> 6) & 0xf;
             if (cond >= 0xe) throw new UndefinedInstruction(pc0, hw0, hw1);
             const imm6 = hw0 & 0x3f;
-            let off = (sBitSign << 20) | (i1 << 19) | (i2 << 18) | (imm6 << 12) | (imm11 << 1);
+            let off = (sBitSign << 20) | (j1 << 19) | (j2 << 18) | (imm6 << 12) | (imm11 << 1);
             if (off & (1 << 20)) off -= (1 << 21);
             if (this.condPassed(cond)) { this.cycles += 3; setPc(pc0 + 4 + off); }
             else this.cycles += 1;
@@ -858,7 +932,13 @@ export class Cm4Core {
     if ((hw0 & 0xff00) === 0xfa00) {
       const sub = (hw0 >> 4) & 0xf;
       if ((hw1 & 0xf000) === 0xf000) {
-        if (sub === 0x0 || sub === 0x2 || sub === 0x4 || sub === 0x6) { // LSL/LSR/ASR/ROR by register
+        // Shift-by-register requires a real Rn; the sign/zero extends
+        // share sub values 0/4 (SXTH/ASR, SXTB/LSR-slot) but encode
+        // Rn = 1111. Without the Rn discrimination, `sxth.w ip, r4`
+        // (FA0F FC84) executed as `lsl.w ip, pc, r4` and left ip holding
+        // the instruction's own address — the next table load through
+        // [r5, ip, lsl #2] then read unmapped 0xC27FACA8 (Task AH3).
+        if (rn !== 15 && (sub === 0x0 || sub === 0x2 || sub === 0x4 || sub === 0x6)) { // LSL/LSR/ASR/ROR by register
           const type = sub === 0 ? 0 : sub === 2 ? 1 : sub === 4 ? 2 : 3;
           const [res, carry] = this.shiftC(this.getReg(rn), type, this.getReg(rm) & 0xff);
           this.setReg(rd, res); if (sBit) this.logicFlags(res, carry);
@@ -885,8 +965,18 @@ export class Cm4Core {
         if (sub === 0xb) { // CLZ
           this.setReg(rd, Math.clz32(this.getReg(rm))); this.cycles += 1; return;
         }
-        // extends with rotation (SXTB=4, SXTH=?, UXTB=5, UXTH=1 by sub) — fitted: UXTH=1, SXTB=4, UXTB=5
-        if (sub === 1 || sub === 4 || sub === 5 || sub === 0) {
+        if (sub === 0xa) { // SEL (fixed hw1[15:12]=1111 like the rest of this block)
+          let res = 0;
+          const a = this.getReg(rn), b = this.getReg(rm);
+          for (let i = 0; i < 4; i++) {
+            const geBit = (this.ge >> i) & 1;
+            res |= ((geBit ? (a >>> (i * 8)) : (b >>> (i * 8))) & 0xff) << (i * 8);
+          }
+          this.setReg(rd, res >>> 0); this.cycles += 1; return;
+        }
+        // extends with rotation, Rn = 1111 (assembler ground truth):
+        // SXTH sub=0, UXTH sub=1, SXTB sub=4, UXTB sub=5.
+        if (rn === 15 && (sub === 1 || sub === 4 || sub === 5 || sub === 0)) {
           const rot = (((hw1 >> 4) & 0x3) * 8);
           const [, ] = [0];
           const bRaw = this.getReg(rm);
@@ -899,15 +989,6 @@ export class Cm4Core {
           this.setReg(rd, res); this.cycles += 1; return;
         }
         throw new UndefinedInstruction(pc0, hw0, hw1);
-      }
-      if (sub === 0xa) { // SEL
-        let res = 0;
-        const a = this.getReg(rn), b = this.getReg(rm);
-        for (let i = 0; i < 4; i++) {
-          const geBit = (this.ge >> i) & 1;
-          res |= ((geBit ? (a >>> (i * 8)) : (b >>> (i * 8))) & 0xff) << (i * 8);
-        }
-        this.setReg(rd, res >>> 0); this.cycles += 1; return;
       }
       throw new UndefinedInstruction(pc0, hw0, hw1);
     }
@@ -982,49 +1063,6 @@ export class Cm4Core {
       throw new UndefinedInstruction(pc0, hw0, hw1);
     }
 
-    // Saturating shifts (SSAT/USAT), bitfield (SBFX/BFI/UBFX) (hw0 in 0xF300..0xF3FF)
-    if ((hw0 & 0xff00) === 0xf300) {
-      const grp = (hw0 >> 6) & 0x3;
-      const shiftAmt = (((hw1 >> 12) & 7) << 2) | ((hw1 >> 6) & 3);
-      const shiftType = (hw1 >> 4) & 0x3;
-      if (grp === 0) { // SSAT (bit7=0) / USAT (bit7=1)
-        const isUsat = (hw0 >> 7) & 1;
-        const satN = hw1 & 0x1f;
-        const [shifted] = this.shiftC(this.getReg(rn), shiftType, shiftAmt);
-        let res: number;
-        if (isUsat) {
-          const max = satN >= 32 ? 0xffffffff : ((1 << satN) - 1); // field stores width for USAT per assembler ground truth
-          const sv = shifted | 0;
-          if (sv < 0) { res = 0; this.q = true; } else if ((sv >>> 0) > max) { res = max; this.q = true; } else res = sv >>> 0;
-        } else {
-          const width = satN + 1;
-          const max = (1 << (width - 1)) - 1, min = -(1 << (width - 1));
-          const sv = shifted | 0;
-          if (sv > max) { res = max >>> 0; this.q = true; } else if (sv < min) { res = min >>> 0; this.q = true; } else res = sv >>> 0;
-        }
-        this.setReg(rd, res); this.cycles += 1; return;
-      }
-      const lsb = shiftAmt;
-      if (grp === 1) { // SBFX
-        const width = (hw1 & 0x1f) + 1;
-        const field = (this.getReg(rn) >>> lsb) & ((1 << width) - 1);
-        const res = ((field << (32 - width)) >> (32 - width)) >>> 0;
-        this.setReg(rd, res); this.cycles += 1; return;
-      }
-      if (grp === 3) { // UBFX
-        const width = (hw1 & 0x1f) + 1;
-        const res = (this.getReg(rn) >>> lsb) & ((1 << width) - 1);
-        this.setReg(rd, res >>> 0); this.cycles += 1; return;
-      }
-      // BFI / BFC
-      const msb = hw1 & 0x1f;
-      const width = msb - lsb + 1;
-      const mask = ((1 << width) - 1) << lsb;
-      let res = this.getReg(rd) & ~mask;
-      if (rn !== 15) res |= (this.getReg(rn) << lsb) & mask;
-      this.setReg(rd, res >>> 0); this.cycles += 1; return;
-    }
-
     // Load/store single (hw0 in 0xF800..0xFFFF, fitted op-byte decode)
     if ((hw0 & 0xf800) === 0xf800) {
       this.execLoadStoreSingle(pc0, hw0, hw1, setPc); return;
@@ -1035,27 +1073,29 @@ export class Cm4Core {
 
   /** DP operation shared by immediate and register forms. op fitted table (bits[8:5]). */
   private dpLogic(op: number, a: number, b: number, carry: boolean, rd: number, setFlags: boolean, setPc: (t: number) => void): void {
-    let res = 0, write = true, flags = setFlags;
+    let res = 0, write = true;
+    // The ADD/SUB helpers always write the flags. For non-S forms the
+    // architecture leaves N/Z/C/V untouched, so snapshot and restore:
+    // a non-S ADD.W between a flag-setting instruction and its branch
+    // (e.g. `subs; ands.w; add.w r4, r4, #2; bne` in the log-buffer
+    // walk at flash 0x081CE3A4) otherwise destroys the Z the branch
+    // reads, and the loop it guards never terminates (Task AH3).
+    const addFamily = op === 0x8 || op === 0xa || op === 0xb || op === 0xd || op === 0xe;
+    const savedFlags = !setFlags && addFamily ? [this.n, this.z, this.c, this.v] as const : null;
     switch (op) {
       case 0x0: res = (a & b) >>> 0; if (setFlags) this.logicFlags(res, carry); break; // AND / TST
       case 0x1: res = (a & ~b) >>> 0; if (setFlags) this.logicFlags(res, carry); break; // BIC
       case 0x2: res = (a | b) >>> 0; if (setFlags) this.logicFlags(res, carry); break; // ORR / MOV
       case 0x3: res = (~b) >>> 0; if (setFlags) this.logicFlags(res, carry); break; // MVN
       case 0x4: res = (a ^ b) >>> 0; if (setFlags) this.logicFlags(res, carry); break; // EOR / TEQ
-      case 0x8: res = this.addFlags(a, b, 0); flags = true; if (!setFlags) { /* ADD without S: recompute silently */ } break; // ADD / CMN
+      case 0x8: res = this.addFlags(a, b, 0); break; // ADD / CMN
       case 0xa: res = this.addFlags(a, b, this.c ? 1 : 0); break; // ADC
       case 0xb: res = this.subFlags(a, b, this.c ? 1 : 0); break; // SBC
       case 0xd: res = this.subFlags(a, b, 1); break; // SUB / CMP
       case 0xe: res = this.subFlags(b, a, 1); break; // RSB
       default: throw new UndefinedInstruction(this.pc, 0, 0);
     }
-    // ADD/SUB family always computes flags in addFlags/subFlags; for non-S
-    // forms the architectural result must not update flags — restore if !setFlags and op in add-family.
-    if (!setFlags && (op === 0x8 || op === 0xa || op === 0xb || op === 0xd || op === 0xe)) {
-      // Flags were clobbered by the helper; this is a known simplification:
-      // non-S ADD/SUB in hot code is rare in this firmware (compiler sets S
-      // or uses CMP). Documented in timing-model notes.
-    }
+    if (savedFlags) [this.n, this.z, this.c, this.v] = savedFlags;
     if (rd === 15 && write) {
       if (op === 0xd || op === 0x0 || op === 0x4) { write = false; } // CMP/TST/TEQ: Rd=1111 is the flag-test encoding
     }
@@ -1113,8 +1153,16 @@ export class Cm4Core {
     }
     if (kind < 0) throw new UndefinedInstruction(pc0, hw0, hw1);
     const isLoad = kind >= 3;
-    // PLD/PLI: LDRB-family with Rt=1111 → prefetch, no-op
-    if (isLoad && rt === 15 && (kind === 6 || kind === 4)) { this.cycles += 1; return; }
+    // PLD/PLI: in the imm12/literal family only, LDR/LDRB with Rt=1111 is a
+    // prefetch hint (no-op). In the imm8 pre/post-indexed family the same
+    // Rt=1111 is a genuine load to PC — the standard function epilogue
+    // `ldr pc, [sp], #4`. Treating the imm8 form as PLD silently dropped
+    // both the load and the writeback: execution fell through the
+    // epilogue into the following literal pool (e.g. the RAM2 registry
+    // wrapper at 0x142059FC, whose fall-through reached a malloc body
+    // and then the wrapper's own assert path — the spurious first
+    // "fatal assert" of the stock boot, Task AH3).
+    if (immFamily && isLoad && rt === 15 && (kind === 6 || kind === 4)) { this.cycles += 1; return; }
 
     let addr: number;
     if (rn === 15 && immFamily) {
@@ -1166,26 +1214,12 @@ export class Cm4Core {
     const vmD = hw1 & 0xf;
     const vmS = (hw1 & 0xf) * 2 + ((hw1 >> 5) & 1);
 
-    // VLDR / VSTR
-    if ((hw0 & 0xff00) === 0xed00) {
-      const isLoad = (hw0 >> 8) & 1;
-      const rn = hw0 & 0xf;
-      const u = (hw0 >> 7) & 1;
-      const imm = (hw1 & 0xff) * 4;
-      const base = rn === 15 ? ((pc0 + 4) & ~3) : this.getReg(rn);
-      const addr = (base + (u ? imm : -imm)) >>> 0;
-      if (isDouble) {
-        if (isLoad) { const lo = this.rd32(addr), hi = this.rd32(addr + 4); const buf = new ArrayBuffer(8); const uu = new Uint32Array(buf); const ff = new Float64Array(buf); uu[0] = lo; uu[1] = hi; this.setD(vdD, ff[0]); }
-        else { const [lo, hi] = this.dBits(vdD); this.wr32(addr, lo); this.wr32(addr + 4, hi); }
-        this.cycles += 3;
-      } else {
-        if (isLoad) this.setSbits(vdS, this.rd32(addr));
-        else this.wr32(addr, this.sBits(vdS));
-        this.cycles += 2;
-      }
-      return;
-    }
-    // VPUSH / VPOP (single: hw0 ED2D/ECBD with sz=0; double likewise sz=1)
+    // VPUSH / VPOP must be matched BEFORE VLDR/VSTR below: VPUSH's hw0
+    // (0xED2D) also satisfies the VLDR/VSTR mask, so it was decoded as a
+    // load (no stack movement) while its VPOP (0xECBD) popped for real —
+    // an 8-byte stack imbalance per call that overwrote the saved-LR slot
+    // of the RAM float helper at 0x040009F0 and sent its epilogue
+    // `ldr pc, [sp], #4` to address 0 (Task AH3).
     if (hw0 === 0xed2d || hw0 === 0xecbd) {
       const isPush = hw0 === 0xed2d;
       const imm8 = hw1 & 0xff;
@@ -1206,6 +1240,25 @@ export class Cm4Core {
       }
       this.cycles += 1 + imm8; return;
     }
+    // VLDR / VSTR
+    if ((hw0 & 0xff00) === 0xed00) {
+      const isLoad = (hw0 >> 8) & 1;
+      const rn = hw0 & 0xf;
+      const u = (hw0 >> 7) & 1;
+      const imm = (hw1 & 0xff) * 4;
+      const base = rn === 15 ? ((pc0 + 4) & ~3) : this.getReg(rn);
+      const addr = (base + (u ? imm : -imm)) >>> 0;
+      if (isDouble) {
+        if (isLoad) { const lo = this.rd32(addr), hi = this.rd32(addr + 4); const buf = new ArrayBuffer(8); const uu = new Uint32Array(buf); const ff = new Float64Array(buf); uu[0] = lo; uu[1] = hi; this.setD(vdD, ff[0]); }
+        else { const [lo, hi] = this.dBits(vdD); this.wr32(addr, lo); this.wr32(addr + 4, hi); }
+        this.cycles += 3;
+      } else {
+        if (isLoad) this.setSbits(vdS, this.rd32(addr));
+        else this.wr32(addr, this.sBits(vdS));
+        this.cycles += 2;
+      }
+      return;
+    }
     // VMOV two core regs <-> double (EC4x = to FPU, EC5x = to core)
     if ((hw0 & 0xff00) === 0xec00) {
       const toCore = (hw0 >> 8) & 1;
@@ -1217,25 +1270,46 @@ export class Cm4Core {
       else { const buf = new ArrayBuffer(8); const uu = new Uint32Array(buf); const ff = new Float64Array(buf); uu[0] = this.getReg(rt); uu[1] = this.getReg(rt2b); this.setD(dIdx, ff[0]); }
       this.cycles += 1; return;
     }
-    // VMOV single core<->FPU (EE0x = to FPU, EE1x = to core)
+    // VMOV single core<->FPU (EE0x = to FPU, EE1x = to core). The
+    // direction is hw0 bit4 (the page bit itself); bit8 is 0 in both
+    // encodings, so reading it as the direction made `vmov r0, s15`
+    // (EE17) overwrite s15 with r0 instead of loading r0 (Task AH3).
     if ((hw0 & 0xfff0) === 0xee00 || (hw0 & 0xfff0) === 0xee10) {
-      const toCore = (hw0 >> 8) & 1;
+      const toCore = (hw0 >> 4) & 1;
       const rt = (hw1 >> 12) & 0xf;
       if (toCore) this.setReg(rt, this.sBits(vnS));
       else this.setSbits(vnS, this.getReg(rt));
       this.cycles += 1; return;
     }
-    // VFP arithmetic: VMUL 0xEE2_, VADD 0xEE3_, VSUB 0xEEA_ (fitted), VDIV not fitted -> throws below
+    // VFP arithmetic (assembler ground truth): VMUL 0xEE2_, VADD/VSUB
+    // 0xEE3_ (add vs sub is hw1 bit6, NOT a separate 0xEEA_ page — the
+    // earlier fitted VSUB pattern was wrong and unreachable), VDIV 0xEEC_.
     const arith = hw0 & 0xfff0;
-    if (arith === 0xee20 || arith === 0xee30 || arith === 0xeea0) {
+    if (arith === 0xee20 || arith === 0xee30 || arith === 0xeec0) {
+      const isSub = arith === 0xee30 && ((hw1 >> 6) & 1) === 1;
       if (isDouble) {
         const x = this.getD(vnD), y = this.getD(vmD);
-        this.setD(vdD, arith === 0xee30 ? x + y : arith === 0xee20 ? x * y : x - y);
+        this.setD(vdD, arith === 0xeec0 ? x / y : isSub ? x - y : arith === 0xee30 ? x + y : x * y);
       } else {
         const x = this.s[vnS], y = this.s[vmS];
-        const res = arith === 0xee30 ? x + y : arith === 0xee20 ? x * y : x - y;
+        const res = arith === 0xeec0 ? x / y : isSub ? x - y : arith === 0xee30 ? x + y : x * y;
         this.s[vdS] = Math.fround(res);
       }
+      this.cycles += 1; return;
+    }
+    // VCVT integer <-> single float (assembler ground truth):
+    //   int->float: hw0 0xEEB8; source signedness = hw1 bit7 (1 = signed).
+    //   float->int: hw0 0xEEFC (unsigned) / 0xEEFD (signed), round-toward-zero.
+    if (hw0 === 0xeeb8 && !isDouble) {
+      const bits = this.sBits(vmS);
+      this.s[vdS] = Math.fround(((hw1 >> 7) & 1) === 1 ? (bits | 0) : (bits >>> 0));
+      this.cycles += 1; return;
+    }
+    if ((hw0 === 0xeefc || hw0 === 0xeefd) && !isDouble) {
+      const x = this.s[vmS];
+      let v = Number.isNaN(x) ? 0 : Math.trunc(x);
+      if (hw0 === 0xeefd) { v = Math.max(-2147483648, Math.min(2147483647, v)); this.setSbits(vdS, v >>> 0); }
+      else { v = Math.max(0, Math.min(4294967295, v)); this.setSbits(vdS, v >>> 0); }
       this.cycles += 1; return;
     }
     // VCMP / VCMPE (0xEEB4 / 0xEEB4 with E bit hw1 bit7... fitted: vcmp hw1[7]=0, vcmpe hw1[7]=1; both set flags the same here)

@@ -188,17 +188,167 @@ that the assert path is not taken, and the stack never descends.
 That is the Step 2 work; the furthest point stays pinned here
 until it moves.
 
+> Task AH3 note: this section's provenance was itself an
+> emulator artifact — the recursion it describes is real, but
+> the assert that started it was manufactured by a decoder bug.
+> See "The AH2 wall was spurious" below; this section is kept as
+> the record of the AH2-era trajectory.
+
+## The AH2 wall was spurious — seven more decoder bugs (Task AH3)
+
+The Step 2 investigation reversed the AH2 conclusion. The first
+"fatal assert" (RAM2 module, line 1098, insn 1,075,079) never
+happens on a correctly-decoded core: the RAM2 registry wrapper at
+0x142059FC returns through `ldr pc, [sp], #4`, and the core's
+PLD early-return also fired for the imm8 pre/post-indexed family,
+silently dropping that load and its writeback. Execution fell
+through the epilogue into the wrapper's literal pool and a malloc
+body, and re-entered the wrapper's assert path with r0 = 0. The
+343-entry recursion, the stack descent and the veneer collision
+were all downstream of that one dropped load. Six further latent
+decoder bugs were found and fixed on the way through the boot,
+each pinned by a synthetic test in cm4.test.ts:
+
+1. PLD no-op applied to the imm8 load family (above): restricted
+   to the imm12/literal family, where Rt = 1111 is a prefetch.
+2. Non-S ADD/SUB flag clobber: the ADD-family helpers always write
+   N/Z/C/V. A non-S `add.w` between `ands.w` and its `bne` (the
+   bounded log-buffer walk at flash 0x081CE3A4) destroyed the Z
+   the branch reads; the loop overran into unmapped 0x04030001.
+   Non-S ADD-family ops now snapshot/restore the flags.
+3. B.W discrimination on hw1[15:12] only recognised (J1,J2) ∈
+   {(1,1),(0,0)}: a T3 with J1=J2=0 threw UndefinedInstruction and
+   a T4 with J1=J2=0 decoded as conditional T3. Discrimination is
+   now on hw1[15:14]+hw1[12]; in T3 the offset takes I1=J1, I2=J2
+   directly (the NOT(J^S) rule is BL/T4-only), verified against
+   GNU as/objdump (F000 80E5 → +0x1CA, F000 A8E5 → +0xC01CA).
+4. The 0xF300 bitfield group was shadowed by the branch/
+   DP-immediate block (hw0 mask 0xF000..0xF7FF): every
+   BFI/SBFX/UBFX/SSAT/USAT with hw1[15]=0 executed as a
+   DP-immediate op (`bfi` F368 6318 ran as SBC), scrambling the
+   clock-config writes at RAM 0x040011D6..0x040011F2. The group
+   now dispatches first (MRS/MSR/barrier encodings excluded to
+   the branch block), and its internal discriminator is hw0[7:4]
+   per assembler ground truth (SSAT = 0x0|type, USAT = 0x8|type,
+   SBFX = 0x4, BFI/BFC = 0x6, UBFX = 0xC) — the previous
+   (hw0>>6)&3 grouping conflated SBFX and BFI.
+5. The VFP dispatch mask (0xFE00) excluded the whole 0xEExx
+   data-processing page: VMOV/VMUL/VDIV/VCVT/VCMP/VMRS all threw
+   UndefinedInstruction. Mask is now 0xFC00; VDIV (0xEEC_) and
+   VCVT integer↔single (0xEEB8 / 0xEEFC / 0xEEFD) were fitted
+   against assembler ground truth, VADD/VSUB corrected (one
+   0xEE3_ page, hw1 bit6 selects sub), and VMOV-single's
+   direction is hw0 bit4 (reading bit8 made `vmov r0, s15`
+   overwrite s15 with r0).
+6. In the 0xFA00 group, the shift-by-register branch (sub ∈
+   {0,2,4,6}) also claimed the sign/zero extends, which encode
+   Rn = 1111: `sxth.w ip, r4` (FA0F FC84) executed as
+   `lsl.w ip, pc, r4`, leaving ip = the instruction's own
+   address; the next table load through [r5, ip, lsl #2] read
+   unmapped 0xC27FACA8. Shifts now require Rn ≠ 15, extends
+   Rn = 15, and SEL is handled inside the fixed-field block.
+7. VPUSH (0xED2D) matched the VLDR/VSTR mask and decoded as a
+   load — no stack movement — while VPOP (0xECBD) popped for
+   real: an 8-byte imbalance per call that overwrote the RAM
+   float helper's saved LR with 0 and sent its epilogue
+   `ldr pc, [sp], #4` to address 0. VPUSH/VPOP now match first.
+
+With correct decoding the boot needs NO new peripheral model for
+the 0xA2020000 clock block: its +0x404 lock bit (bit 7) is
+software-cleared by the configuring function's own BFI writes,
+and the poll at RAM 0x0400122E exits on its first pass. The block
+stays store-and-return; the earlier "stuck poll" was bug 4's
+scrambled values, not a hardware contract.
+
+## Step 2a — what arms the log gates (evidence-traced)
+
+The level table (RAM2 0x0428FCDC, s8, module×4 stride) is queried
+via RAM 0x040019F8 (module > 1 → −1); the assert handler's gate
+(flash 0x081E4F7A) treats an assert as recoverable iff
+query(0) == 4. The table's context block (RAM2 0x0428FCC0) is
+zeroed early from platform_init's log-init subtree. The setters:
+flash 0x081D0528 (module 0 only, writes the level) is called from
+the power-state function (0x081E1108: levels 3 and 2), from main's
+tail (level 2) and from platform_init (level 1) — none of those
+arms 4. The arming write (0, 4) is made by the RAM-resident host
+stack's own init: sysram function 0x04000120 calls, as its fourth
+step, veneer 0x4023960 → flash 0x081D0528 with (0, 4)
+(observed at insn 1,237,145, lr 0x04000145, on the RAM2 stack).
+The second setter (flash 0x081D053C, sets the level to 1 and
+configures MMIO for module 1) is called only from the CCNI send
+funnel's first-call init (flash 0x081D9326). So on hardware the
+host stack arms its own log gate during its init; no NVDM load
+and no controller-side write is involved.
+
+## Step 2b — the lower interface is the RAM-resident host stack
+
+The "lower BT host/controller interface" is not an external
+transport: there is no HCI framing anywhere on this path. The
+AB1571AM runs a split stack on the one CM4 — the flash-resident
+application talks to a RAM-resident host stack (copied into
+sysram by the movers) through:
+
+- flash veneers into RAM functions (and sysram veneers back into
+  flash helpers — the channel cluster below uses both);
+- a channel/credit API: flash cluster 0x081D0B48–0x081D11xx
+  (per-channel structs, a register-wait at 0x081D0BFC, credit
+  getters at 0x081D0BD8) plus the RAM send state machine at
+  0x04001A0C, which builds 36-byte messages and posts them per
+  channel type (r0 ≤ 2);
+- shared state in RAM2: the channel table at 0x1420979C
+  (142-byte stride; byte 0 & 3 is the channel state, 1 = ready)
+  and the log-level table above;
+- configuration blocks read as data: 0xA2080000 (the table at
+  +0x98 is expanded by the flash function at 0x081DEAC0) and the
+  0xA2020000 clock block.
+
+All of it already executes in the emulator; no permissive stub
+was added. The firmware exercises the interface observably:
+engine-block programming (0xA21E0000, ~1,000 busy-bit polls),
+GPT0/GPT1/GPT2 configuration, clock configuration, and the
+channel send itself.
+
+## Step 2c — new furthest point: a genuine assert, ~600 insns early
+
+The boot now reaches BT-stack bring-up. The flash channel-send
+wrapper (0x081D10BC, entered insn 1,092,128 from a sysram-stack
+task) retries the type-2 send 61 times; the channel is not ready
+because the sysram host init (0x04000120, an RTOS task entry —
+the trampoline at sysram 0x04000240 calls it on task start) has
+not run yet. The wrapper asserts at insn 1,236,537 (line 501,
+format/file in the 0x0600xxxx string window, lr 0x081D110F).
+The init runs at insn 1,236,910 and arms level 4 at 1,237,145 —
+~600 instructions too late — so the handler takes its fatal
+path: crash record to RAM2 0x14240558, deliberate store to
+0xFFFFFFF1 (cycle 2,155,763; the run's only fault event), and
+the UsageFault handler parks in its RAM delay loop for the rest
+of the 120M-cycle budget (54,802,457 instructions, no lockup).
+After the init has run, the type-2 channel state byte reads 1
+(ready), so the assert is an ordering/timing exposure, not a
+missing interface behaviour: on hardware the send's waits are
+real time (61 attempts × 10 ms-class waits) and the init task
+completes inside them. The settling evidence for any fix is
+therefore in the RTOS scheduling/timing model (task-start
+ordering and wait durations), NOT in a channel stub — the
+channel must not be force-readied. Phase 2 (virtual host /
+connection lifecycle) has not begun: the boot has not yet
+crossed BT-stack initialisation proper.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
 unmapped access raising BusFault, undefined instruction throwing in
 bench mode and entering the UsageFault handler in boot mode,
 corrupted-image rejection, the SoC deadline accounting
-(on-time vs overrun), the two Task AH decoder regressions above
-(synthetic), a 70M-cycle fault-free boot with the engine block in
-use, the pinned furthest point (including the Task AH2 assert
-handler count of 343), and the watchpoint/breakpoint debug
-tooling (scatter-copy watch hits; the first fatal-assert entry's
-instruction, return address and line argument). Escalation and lockup remain
+(on-time vs overrun), the two Task AH decoder regressions, the
+seven Task AH3 decoder regressions (synthetic, above), a boot
+that passes the former peripheral wall and reaches BT-stack
+bring-up (one assert entry, one fault event, engine in use), the
+pinned AH3 furthest point (insn 54,802,457 at the 120M-cycle
+budget; assert at insn 1,236,537, line 501; level byte 4; parked
+in the UsageFault delay loop), and the watchpoint/breakpoint
+debug tooling (scatter-copy watch hits; the assert entry's and
+the arming call's instruction, return address and arguments,
+pinning the ordering wall). Escalation and lockup remain
 exercised by the fault-injection tests; the stock boot no longer
-reaches them (see the Task AH section above).
+reaches them.

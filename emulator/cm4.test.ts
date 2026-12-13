@@ -172,6 +172,134 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     expect(() => u.core.step()).toThrow(UndefinedInstruction);
   });
 
+  it("AH3: ldr pc, [sp], #4 (imm8 family) loads PC and writes back, not a PLD no-op", () => {
+    // F85D FB04 is the standard epilogue. The PLD early-return used to
+    // fire for the imm8 family too, silently dropping the load: the
+    // RAM2 registry wrapper at 0x142059FC fell through its epilogue
+    // into its literal pool and a malloc body, manufacturing the
+    // spurious "first fatal assert" of the AH2 boot wall.
+    const { core, mem } = makeCore([...W32(0xf85d, 0xfb04), ...W(0x4770)]);
+    const put32 = (addr: number, v: number) => { for (let i = 0; i < 4; i++) mem.set(addr + i, (v >> (8 * i)) & 0xff); };
+    put32(0x8000, 0x2001);
+    mem.set(0x2000, 0x00); mem.set(0x2001, 0xbf); // nop at target
+    core.sp = 0x8000;
+    core.step();
+    expect(core.pc).toBe(0x2000);
+    expect(core.sp).toBe(0x8004);
+  });
+
+  it("AH3: non-S ADD.W preserves the flags a preceding ANDS.W set (bounded walk terminates)", () => {
+    // The exact sequence from the firmware's bounded log-buffer walk
+    // (flash 0x081CE3A4): subs / ands.w / add.w (non-S) / bne. The
+    // ADD-family helpers always wrote flags, so the non-S ADD.W
+    // destroyed the Z the BNE reads and the loop never terminated.
+    const code = [
+      ...W(0x3d01),             // subs r5, #1
+      ...W32(0xf015, 0x05ff),   // ands.w r5, r5, #0xff
+      ...W32(0xf104, 0x0402),   // add.w r4, r4, #2
+      ...W(0xd1f9),             // bne back to subs
+      ...W(0x4770),             // bx lr
+    ];
+    const { core } = makeCore(code);
+    core.r[5] = 55; core.r[4] = 0;
+    let steps = 0;
+    while (core.pc !== 0x1000 + code.length - 2 && steps < 1000) { core.step(); steps++; }
+    expect(core.r[5]).toBe(0);
+    expect(core.r[4]).toBe(2 * 55); // add.w executes once per decrement, 55 in all
+  });
+
+  it("AH3: B.W discrimination — BL with J1=J2=0 is a BL; T3 uses direct I1/I2 offsets", () => {
+    // BL T1 with J1=J2=0 (hw1[15:12]=1101): I1=I2=1 via NOT(J^S).
+    const bl = makeCore([...W32(0xf000, 0xd000), ...W(0x4770)]);
+    bl.core.step();
+    expect(bl.core.pc).toBe(0x1000 + 4 + 0xc00000);
+    expect(bl.core.lr).toBe(0x1000 + 4 + 1);
+    // B.W T3 (cond EQ) F000 80E5: offset is +0x1CA with I1=J1, I2=J2
+    // used directly (objdump: beq.w +0x1CA); the BL NOT(J^S) rule
+    // targeted a wrong address 0x2000 bytes away.
+    const t3 = makeCore([...W32(0xf000, 0x80e5), ...W(0x4770)]);
+    t3.core.z = true;
+    t3.core.step();
+    expect(t3.core.pc).toBe(0x1000 + 4 + 0x1ca);
+    const t3n = makeCore([...W32(0xf000, 0x80e5), ...W(0x4770)]);
+    t3n.core.z = false;
+    t3n.core.step();
+    expect(t3n.core.pc).toBe(0x1000 + 4);
+  });
+
+  it("AH3: bitfield group (0xF3xx) is not shadowed by the DP-immediate decode", () => {
+    // BFI r3, r8, #16, #1 (F368 4310): was executed as SBC via the
+    // DP-immediate fall-through, scrambling the clock-config writes
+    // at RAM 0x040011D6 and wedging the boot in the 0xA2020404 poll.
+    const bfi = makeCore([...W32(0xf368, 0x4310), ...W(0x4770)]);
+    bfi.core.r[3] = 0xffffffff; bfi.core.r[8] = 0;
+    bfi.core.step();
+    expect(bfi.core.r[3]).toBe(0xfffeffff);
+    // UBFX r1, r1, #4, #13 (F3C1 110C, assembler encoding).
+    const ubfx = makeCore([...W32(0xf3c1, 0x110c), ...W(0x4770)]);
+    ubfx.core.r[1] = 0x12345678;
+    ubfx.core.step();
+    expect(ubfx.core.r[1]).toBe(0x567);
+    // UBFX r1, r1, #24, #6 (F3C1 6105, the firmware's own encoding).
+    const ubfx2 = makeCore([...W32(0xf3c1, 0x6105), ...W(0x4770)]);
+    ubfx2.core.r[1] = 0x12345678;
+    ubfx2.core.step();
+    expect(ubfx2.core.r[1]).toBe(0x12);
+  });
+
+  it("AH3: VFP data-processing page (0xEExx) is reachable — VMOV/VCVT/VDIV", () => {
+    // The dispatch mask excluded the whole 0xEExx page, so the RAM
+    // float delay helper (0x040009F0) died on its first VMOV. The
+    // sequence below is the helper's own arithmetic (assembler bytes).
+    const code = [
+      ...W32(0xee08, 0x0a10),   // vmov s16, r0
+      ...W32(0xeeb8, 0x8a48),   // vcvt.f32.u32 s16, s16
+      ...W32(0xeefc, 0x7ac8),   // vcvt.u32.f32 s15, s16
+      ...W32(0xee17, 0x1a90),   // vmov r1, s15
+      ...W32(0xeec7, 0x7a26),   // vdiv.f32 s15, s14, s13
+      ...W32(0xee17, 0x2a90),   // vmov r2, s15
+      ...W(0x4770),
+    ];
+    const { core } = makeCore(code);
+    core.r[0] = 952;
+    core.s[14] = 32768; core.s[13] = 1000;
+    for (let i = 0; i < 6; i++) core.step();
+    expect(core.r[1]).toBe(952);
+    expect(core.r[2]).toBe(0x4203126f); // f32 bits of 32768/1000 = 32.768
+  });
+
+  it("AH3: SXTH.W (Rn=1111) is not stolen by the shift-by-register group", () => {
+    // FA0F FC84 (sxth.w ip, r4) used to execute as lsl.w ip, pc, r4,
+    // leaving ip = the instruction's own address; the next table load
+    // through [r5, ip, lsl #2] read unmapped 0xC27FACA8.
+    const sx = makeCore([...W32(0xfa0f, 0xfc84), ...W(0x4770)]);
+    sx.core.r[4] = 0x1234f678;
+    sx.core.step();
+    expect(sx.core.r[12]).toBe(0xfffff678);
+    // The genuine shift-by-register form still works (Rn != 1111).
+    const lsl = makeCore([...W32(0xfa00, 0xfc04), ...W(0x4770)]);
+    lsl.core.r[0] = 1; lsl.core.r[4] = 2;
+    lsl.core.step();
+    expect(lsl.core.r[12]).toBe(4);
+  });
+
+  it("AH3: VPUSH {d8} moves SP and saves the register before VLDR/VSTR decode", () => {
+    // VPUSH (ED2D 8B02) matches the VLDR/VSTR mask; decoded as a load
+    // it never pushed, while VPOP popped — an 8-byte imbalance per
+    // call that overwrote the float helper's saved LR with 0.
+    const { core, mem } = makeCore([...W32(0xed2d, 0x8b02), ...W32(0xecbd, 0x8b02), ...W(0x4770)]);
+    core.sp = 0x8000;
+    core.s[16] = 1.5; core.s[17] = 0; // d8 = 1.5
+    core.step();
+    expect(core.sp).toBe(0x8000 - 8);
+    const lo = (mem.get(0x7ff8) ?? 0) | ((mem.get(0x7ff9) ?? 0) << 8) | ((mem.get(0x7ffa) ?? 0) << 16) | ((mem.get(0x7ffb) ?? 0) << 24);
+    expect(lo >>> 0).toBe(0x3fc00000); // f64 1.5 low word
+    core.s[16] = 0; core.s[17] = 0;
+    core.step();
+    expect(core.sp).toBe(0x8000);
+    expect(core.s[16]).toBe(1.5);
+  });
+
   it("faults-as-exceptions: undefined instruction enters the UsageFault handler", () => {
     const { core, mem } = makeCore([...W(0xde00), ...W(0x4770)]); // UDF #0 (permanently undefined)
     // Vector table at 0x2000: UsageFault vector (exc 6) at 0x2000+24.
@@ -251,48 +379,65 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(m.faultEvents.length).toBe(0);
   });
 
-  it("boot passes the former peripheral wall: 70M cycles fault-free, engine block in use", () => {
-    // Task AH: the boot used to die at ~60.5M cycles / 26.2M instructions
-    // (strlen(NULL) after the B.W misdecode, walking to unmapped
-    // 0x00800000). With the decode fixes and the functional peripheral
-    // models (peripherals.ts) it runs the full budget fault-free, well
-    // into RTOS operation, with the 0xA21E0000 engine block in periodic
-    // use (its +0x38 busy register polled by the firmware's wait).
+  it("boot passes the former peripheral wall and reaches BT-stack bring-up (AH3)", () => {
+    // Task AH3: with the seven decoder fixes (docs/fault-model.md) the
+    // boot runs through platform init, clock configuration (the
+    // 0xA2020000 block's software-cleared lock bit needs no model), GPT
+    // and engine programming, and into BT-stack bring-up, where the
+    // flash channel layer's first type-2 send (flash 0x081D10BC) is
+    // exercised. The 0xA21E0000 engine block is in periodic use (its
+    // +0x38 busy register polled by the firmware's wait).
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
     m.loadImage(pkg, raw);
     m.boot();
-    while (!m.core.halted && m.core.cycles < 70_000_000) m.runCycles(1_000_000);
-    expect(m.faultEvents.length).toBe(0);
+    m.addBreak(0x08267e20, 4);
+    while (!m.core.halted && m.core.cycles < 20_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBeGreaterThan(30_000_000);
+    expect(m.core.instructions).toBeGreaterThan(5_000_000);
     const eng = m.mmioLog.get(0xa21e0038);
-    expect(eng && eng.count).toBeGreaterThan(10_000);
+    expect(eng && eng.count).toBeGreaterThan(1_000);
+    // Exactly one assert entry: the genuine channel-send assert pinned
+    // in the next test. Exactly one fault event: the assert handler's
+    // deliberate crash-store to 0xFFFFFFF1.
+    expect(m.breakCount(0x08267e20)).toBe(1);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.faultEvents[0].info).toContain("0xfffffff1");
   }, 180_000);
 
-  it("furthest point (pinned): boot halts at ~104.7M cycles on a BX through an overwritten veneer", () => {
-    // Task AH wall 3, pinned so any change is deliberate: at instruction
-    // 50,725,665 (~503 ms modelled) the boot dies on a BX to 0xEBDF6864
-    // through the RAM veneer at 0x04024260. Task AH2 resolved the
-    // provenance (docs/fault-model.md): the "record" over the veneer is
-    // the PUSH {r4,r5,r6,lr} of the RAM send function at 0x04003880,
-    // executing on a main stack driven ~0xBC38 bytes down by an
-    // unbounded recursion of the firmware's fatal-assert handler
-    // (0x08267E20, entered exactly 343 times, +140 bytes per level)
-    // after an assert from the RAM2 BT host-interface module at
-    // ~1.075M instructions. The assert handler count is pinned here so
-    // the whole causal chain is regression-locked, not just the crash.
+  it("furthest point (pinned, AH3): genuine channel-send assert at insn 1,236,537; handler parks in its delay", () => {
+    // The AH2 wall (343 recursive assert entries from the RAM2 module,
+    // insn 50,725,665, BX to 0xEBDF6864) is unreachable history: it was
+    // manufactured by the PLD misdecode (see the synthetic AH3 tests).
+    // The new furthest point is a GENUINE firmware assert during
+    // BT-stack bring-up: the type-2 channel send (flash wrapper
+    // 0x081D10BC -> RAM send 0x04001A0C) retries 61 times while the
+    // channel is not yet ready and asserts (line 501, lr 0x081D110F).
+    // The sysram host init (0x04000120) that readies the channel and
+    // arms log level 4 runs ~600 instructions later in this
+    // interleaving, so the handler takes its fatal path: crash record,
+    // deliberate store to 0xFFFFFFF1, and the resulting UsageFault
+    // handler parks in its delay loop for the rest of the budget.
+    // Pinned so any change is deliberate.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
     m.loadImage(pkg, raw);
     m.boot();
-    m.addBreak(0x08267e20, 400);
-    while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(1_000_000);
-    expect(m.core.faultInfo).toContain("0xebdf6864");
-    expect(m.core.instructions).toBe(50_725_665);
-    expect(m.breakCount(0x08267e20)).toBe(343);
+    m.addBreak(0x08267e20, 4);
+    while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
+    expect(m.core.lockup).toBeFalsy();
+    expect(m.core.instructions).toBe(54_802_457);
+    expect(m.breakCount(0x08267e20)).toBe(1);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.faultEvents[0].info).toContain("0xfffffff1");
+    // Parked inside the UsageFault handler's RAM delay loop.
+    expect(m.core.ipsr).toBe(6);
+    expect(m.core.pc).toBeGreaterThanOrEqual(0x04000a60);
+    expect(m.core.pc).toBeLessThan(0x04000a80);
+    // The level-4 arming still landed (after the assert): table byte = 4.
+    expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);
 
   it("debug tooling: watchpoints record the scatter copy into the veneer segment", () => {
@@ -320,30 +465,33 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(m.watchCount(0x04024200, 0x04024380)).toBe(0);
   }, 60_000);
 
-  it("debug tooling: conditional breakpoints pin the first fatal-assert entry (AH2 provenance)", () => {
-    // Task AH2: the first entry into the fatal-assert handler
-    // 0x08267E20 comes from the RAM2 BT host-interface module
-    // (lr = 0x14205A1D) with line argument 1098 (r2), at instruction
-    // 1,075,079. A predicate breakpoint on the RAM send entry
-    // 0x04003880 (fire only once the stack has descended below
-    // 0x0402FF00, i.e. inside the handler's nesting) must also hit.
+  it("debug tooling: conditional breakpoints pin the AH3 assert provenance and the arming order", () => {
+    // Task AH3: the only fatal-assert entry of the stock boot comes
+    // from the flash channel-send wrapper (lr = 0x081D110F) with line
+    // argument 501 (r2), at instruction 1,236,537 — the AH2 entry
+    // (lr 0x14205A1D, line 1098, insn 1,075,079) was spurious and no
+    // longer occurs. The log level-4 arming (setter 0x081D0528 with
+    // r1 = 4, called from the sysram host init via lr 0x04000145)
+    // lands at instruction 1,237,145, AFTER the assert: that ordering
+    // is the current wall, pinned here.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
     m.loadImage(pkg, raw);
     m.boot();
     m.addBreak(0x08267e20, 4);
-    m.addBreak(0x04003880, 4, (c) => c.sp < 0x0402ff00);
-    while (m.core.cycles < 10_000_000 && m.breakCount(0x08267e20) < 2) m.runCycles(100_000);
+    m.addBreak(0x081d0528, 8, (c) => c.r[1] === 4);
+    while (m.core.cycles < 10_000_000 && m.breakCount(0x081d0528) < 1) m.runCycles(100_000);
     const first = m.breakHits.find((h) => h.pc === 0x08267e20);
     expect(first).toBeDefined();
-    expect(first!.instructions).toBe(1_075_079);
-    expect(first!.regs[14]).toBe(0x14205a1d);
-    expect(first!.regs[2]).toBe(1098);
-    const low = m.breakHits.find((h) => h.pc === 0x04003880);
-    expect(low).toBeDefined();
-    expect(low!.regs[13]).toBeLessThan(0x0402ff00);
-    expect(m.breakCount(0x08267e20)).toBeGreaterThanOrEqual(2);
+    expect(first!.instructions).toBe(1_236_537);
+    expect(first!.regs[14]).toBe(0x081d110f);
+    expect(first!.regs[2]).toBe(501);
+    const arm = m.breakHits.find((h) => h.pc === 0x081d0528);
+    expect(arm).toBeDefined();
+    expect(arm!.instructions).toBe(1_237_145);
+    expect(arm!.regs[14]).toBe(0x04000145);
+    expect(m.breakCount(0x08267e20)).toBe(1);
   }, 60_000);
 });
 
