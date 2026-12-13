@@ -34,7 +34,15 @@
    "name": "scatter_copy",
    "size": 16,
    "source": "src/startup/scatter_copy.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/startup/scatter_copy.c",
+    "proof": "semantic PASS (gcc13@-Os): 23 seeded input cases (9 skipped): registers + memory writes identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081ca190": {
    "address": 136094096,
@@ -2601,7 +2609,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081c8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081ce834__081ce834.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081ce838": {
    "address": 136112184,
@@ -3981,7 +3997,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_081d0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081d0362__081d0362.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081d0368": {
    "address": 136119144,
@@ -12482,7 +12506,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081d8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081df340__081df340.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081df344": {
    "address": 136180548,
@@ -14392,7 +14424,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e3964__081e3964.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e3968": {
    "address": 136198504,
@@ -14738,7 +14778,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/unassigned/081e4488.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081e448c": {
    "address": 136201356,
@@ -14755,7 +14803,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e448c__081e448c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e4490": {
    "address": 136201360,
@@ -14787,7 +14843,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e44b0__081e44b0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e44b4": {
    "address": 136201396,
@@ -14804,7 +14868,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e44b4__081e44b4.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e44c0": {
    "address": 136201408,
@@ -14834,7 +14906,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e4570__081e4570.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e4574": {
    "address": 136201588,
@@ -14890,7 +14970,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e4588__081e4588.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e458c": {
    "address": 136201612,
@@ -14907,7 +14995,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e458c__081e458c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e45a4": {
    "address": 136201636,
@@ -15248,7 +15344,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e4960__081e4960.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e4964": {
    "address": 136202596,
@@ -16885,7 +16989,15 @@
    "semantic_cases": 320,
    "size": 66,
    "source": "src/nvdm/nvdm_cksum.c",
-   "tier": "semantically-verified-only"
+   "tier": "semantically-verified-only",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/nvdm/nvdm_cksum.c",
+    "proof": "semantic PASS vs ground truth: 320/320 NVDM record checksums (registered harness); generic seeded check: FAIL: case 2: memory writes differ (orig r0=0x00007AE0 cand r0=0x00007AE0)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081e6504": {
    "address": 136209668,
@@ -18190,7 +18302,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e9540__081e9540.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e9544": {
    "address": 136222020,
@@ -18593,7 +18713,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081e9f08__081e9f08.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081e9f0c": {
    "address": 136224524,
@@ -19056,7 +19184,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081eae90__081eae90.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081eae94": {
    "address": 136228500,
@@ -20382,7 +20518,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081ece72__081ece72.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081ece78": {
    "address": 136236664,
@@ -20520,7 +20664,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081ed064__081ed064.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081ed06a": {
    "address": 136237162,
@@ -20538,7 +20690,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081ed06a__081ed06a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081ed070": {
    "address": 136237168,
@@ -24290,7 +24450,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081f4e84__081f4e84.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081f4e94": {
    "address": 136269460,
@@ -27592,7 +27760,15 @@
    "name": null,
    "size": 86,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/rhos_retry_check__081fa390.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081fa404": {
    "address": 136291332,
@@ -27750,7 +27926,15 @@
    "name": null,
    "size": 96,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/rhos_schedule__081fa608.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081fa67c": {
    "address": 136291964,
@@ -27874,7 +28058,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fae88__081fae88.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fae8c": {
    "address": 136294028,
@@ -27892,7 +28084,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/unassigned/081fae8c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081fae90": {
    "address": 136294032,
@@ -29351,7 +29551,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fce88__081fce88.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fce8c": {
    "address": 136302220,
@@ -29563,7 +29771,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fd168__081fd168.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fd16c": {
    "address": 136302956,
@@ -29791,7 +30007,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fd2b0__081fd2b0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fd2c0": {
    "address": 136303296,
@@ -29887,7 +30111,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fd314__081fd314.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fd318": {
    "address": 136303384,
@@ -30265,7 +30497,15 @@
    "name": null,
    "size": 56,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_le_get_local_key_by_handle__081fd750.c",
+    "proof": "semantic PASS (gcc13@-Os): 15 seeded input cases (17 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 15 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x081fd798": {
    "address": 136304536,
@@ -30663,7 +30903,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fdb2e__081fdb2e.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fdb34": {
    "address": 136305460,
@@ -31234,7 +31482,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081fea68__081fea68.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081fea6c": {
    "address": 136309356,
@@ -31278,7 +31534,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081feb4c__081feb4c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081feb50": {
    "address": 136309584,
@@ -31340,7 +31604,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_081febf0__081febf0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x081febf4": {
    "address": 136309748,
@@ -32980,7 +33252,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08202d5a__08202d5a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08202d5e": {
    "address": 136326494,
@@ -33240,7 +33520,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08203004__08203004.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08203008": {
    "address": 136327176,
@@ -33270,7 +33558,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0820300a__0820300a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0820300e": {
    "address": 136327182,
@@ -33871,7 +34167,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08203e40__08203e40.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08203e44": {
    "address": 136330820,
@@ -34750,7 +35054,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082060ec__082060ec.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082060f0": {
    "address": 136339696,
@@ -40439,7 +40751,14 @@
    "name": null,
    "size": 160,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Ladder verdict C-semantic is NOT accepted for this function. The candidate is a knowingly partial rendering: the TBH case bodies for 27 of 28 event indices lie outside the function's 160-byte span and are not reproduced, and the seeded input families effectively only reach the out-of-range/default path, so the differential has no coverage of the dispatched cases. A pass without coverage is not a proof; the function stays asm until the full span (incl. case bodies) is modelled and exercised.",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x08211f48": {
    "address": 136388424,
@@ -51958,7 +52277,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08228000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0822b4a8__0822b4a8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0822b4ac": {
    "address": 136492204,
@@ -53469,7 +53796,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082313de__082313de.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082313e4": {
    "address": 136516580,
@@ -54960,7 +55295,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082358fc__082358fc.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08235900": {
    "address": 136534272,
@@ -55217,7 +55560,15 @@
    "name": null,
    "size": 18,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/unassigned/08235c6c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x08235c7e": {
    "address": 136535166,
@@ -55234,7 +55585,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08235c7e__08235c7e.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08235c82": {
    "address": 136535170,
@@ -55251,7 +55610,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08235c82__08235c82.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08235c86": {
    "address": 136535174,
@@ -55549,7 +55916,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08235d60__08235d60.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08235d64": {
    "address": 136535396,
@@ -56867,7 +57242,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08238000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08238184__08238184.c",
+    "proof": "byte-identical: clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0823818a": {
    "address": 136544650,
@@ -56901,7 +57284,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08238000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0823819c__0823819c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082381a0": {
    "address": 136544672,
@@ -56918,7 +57309,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08238000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082381a0__082381a0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082381a4": {
    "address": 136544676,
@@ -57609,7 +58008,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08238000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08239344__08239344.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08239348": {
    "address": 136549192,
@@ -61022,7 +61429,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08238000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0823fcae__0823fcae.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0823fcb2": {
    "address": 136576178,
@@ -62548,7 +62963,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08240000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/unassigned/082423f8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082423fc": {
    "address": 136586236,
@@ -64393,7 +64816,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08240000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08245274__08245274.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08245278": {
    "address": 136598136,
@@ -64566,7 +64997,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08240000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082455ba__082455ba.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082455be": {
    "address": 136598974,
@@ -64910,7 +65349,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08240000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08246628__08246628.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0824662c": {
    "address": 136603180,
@@ -65238,7 +65685,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08240000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08246f78__08246f78.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08246f7c": {
    "address": 136605564,
@@ -65255,7 +65710,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08240000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08246f7c__08246f7c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08246f80": {
    "address": 136605568,
@@ -69025,7 +69488,15 @@
    "leaf": false,
    "name": null,
    "size": 92,
-   "tier": "identified/bounded"
+   "tier": "identified/bounded",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/ultra/865/stock/volume_swipe_prompts__0824fe24.c",
+    "proof": "semantic PASS (llvm-et@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0824fe80": {
    "address": 136642176,
@@ -70778,7 +71249,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08250000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08253972__08253972.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08253976": {
    "address": 136657270,
@@ -70796,7 +71275,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08250000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08253976__08253976.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0825397a": {
    "address": 136657274,
@@ -76518,7 +77005,15 @@
    "leaf": false,
    "name": null,
    "size": 98,
-   "tier": "identified/bounded"
+   "tier": "identified/bounded",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/ultra/865/stock/popup_is_enabled__0825cdb4.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0825ce28": {
    "address": 136695336,
@@ -80983,7 +81478,15 @@
    "leaf": false,
    "name": null,
    "size": 70,
-   "tier": "identified/bounded"
+   "tier": "identified/bounded",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/ultra/865/stock/apple_mode_gate__08263b0c.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x08263b64": {
    "address": 136723300,
@@ -81205,7 +81708,15 @@
    "name": null,
    "size": 194,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/rho_context_build__082644f0.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 31 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082645d8": {
    "address": 136725976,
@@ -81625,7 +82136,15 @@
    "name": null,
    "size": 224,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_config_read__082651f4.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082652f0": {
    "address": 136729328,
@@ -81820,7 +82339,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082655a0__082655a0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082655a4": {
    "address": 136730020,
@@ -81912,7 +82439,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08265644__08265644.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08265648": {
    "address": 136730184,
@@ -81929,7 +82464,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08265648__08265648.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0826564c": {
    "address": 136730188,
@@ -81946,7 +82489,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0826564c__0826564c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08265650": {
    "address": 136730192,
@@ -81963,7 +82514,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08265650__08265650.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08265654": {
    "address": 136730196,
@@ -81980,7 +82539,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08265654__08265654.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08265658": {
    "address": 136730200,
@@ -82196,7 +82763,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08265bb0__08265bb0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08265bb4": {
    "address": 136731572,
@@ -82314,7 +82889,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08265ce0__08265ce0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08265ce4": {
    "address": 136731876,
@@ -84424,7 +85007,15 @@
    "name": null,
    "size": 16,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/reference/decompiled/unassigned/0826b9d4.c",
+    "proof": "semantic PASS (gcc13@-Os): only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0826b9e4": {
    "address": 136755684,
@@ -84476,7 +85067,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0826ba2a__0826ba2a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0826ba2e": {
    "address": 136755758,
@@ -84493,7 +85092,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0826ba2e__0826ba2e.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0826ba32": {
    "address": 136755762,
@@ -84595,7 +85202,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0826bba8__0826bba8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0826bbac": {
    "address": 136756140,
@@ -84724,7 +85339,15 @@
    "name": null,
    "size": 160,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_hci_connection_destroy__0826bd08.c",
+    "proof": "semantic PASS (gcc13@-Os): 8 seeded input cases (24 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 8 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0826bdc8": {
    "address": 136756680,
@@ -85192,7 +85815,15 @@
    "name": null,
    "size": 104,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_hci_rho_rollback_rx_queue__0826df18.c",
+    "proof": "semantic PASS (gcc13@-Os): 8 seeded input cases (24 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0826dfa0": {
    "address": 136765344,
@@ -85337,7 +85968,15 @@
    "name": null,
    "size": 68,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/hci_rho_rx_enqueue__0826e2a8.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0826e2f8": {
    "address": 136766200,
@@ -85384,7 +86023,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0826e548__0826e548.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0826e54c": {
    "address": 136766796,
@@ -87029,7 +87676,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08271178__08271178.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0827117c": {
    "address": 136778108,
@@ -88239,7 +88894,15 @@
    "name": null,
    "size": 38,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/bt_gap_le_destroy_packet_list__08274398.c",
+    "proof": "byte-identical: gcc13@-Os",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082743c4": {
    "address": 136790980,
@@ -88606,7 +89269,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08275000__08275000.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08275004": {
    "address": 136794116,
@@ -91728,7 +92399,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08279e9e__08279e9e.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08279ea2": {
    "address": 136814242,
@@ -93263,7 +93942,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0827c8b0__0827c8b0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0827c8b4": {
    "address": 136825012,
@@ -94869,7 +95556,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0828196c__0828196c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08281970": {
    "address": 136845680,
@@ -96274,7 +96969,15 @@
    "name": null,
    "size": 2,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08283290__08283290.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08283292": {
    "address": 136852114,
@@ -96291,7 +96994,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08283292__08283292.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08283296": {
    "address": 136852118,
@@ -96308,7 +97019,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08283296__08283296.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0828329a": {
    "address": 136852122,
@@ -96326,7 +97045,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/unassigned/0828329a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0828329e": {
    "address": 136852126,
@@ -96343,7 +97070,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0828329e__0828329e.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832a2": {
    "address": 136852130,
@@ -96360,7 +97095,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832a2__082832a2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832a6": {
    "address": 136852134,
@@ -96377,7 +97120,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832a6__082832a6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832aa": {
    "address": 136852138,
@@ -96394,7 +97145,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832aa__082832aa.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832ae": {
    "address": 136852142,
@@ -96411,7 +97170,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832ae__082832ae.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832b2": {
    "address": 136852146,
@@ -96428,7 +97195,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832b2__082832b2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832b6": {
    "address": 136852150,
@@ -96445,7 +97220,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832b6__082832b6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832ba": {
    "address": 136852154,
@@ -96462,7 +97245,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832ba__082832ba.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832be": {
    "address": 136852158,
@@ -96479,7 +97270,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082832be__082832be.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082832c4": {
    "address": 136852164,
@@ -97347,7 +98146,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082853b0__082853b0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082853b6": {
    "address": 136860598,
@@ -97364,7 +98171,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082853b6__082853b6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082853bc": {
    "address": 136860604,
@@ -97582,7 +98397,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08285804__08285804.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08285808": {
    "address": 136861704,
@@ -97599,7 +98422,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08285808__08285808.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0828580c": {
    "address": 136861708,
@@ -101303,7 +102134,15 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/bt_hfp_util_free_channel__0828bc24.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0828bc50": {
    "address": 136887376,
@@ -102045,7 +102884,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0828ca04__0828ca04.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0828ca18": {
    "address": 136890904,
@@ -103270,7 +104117,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0828e9a0__0828e9a0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0828e9a4": {
    "address": 136898980,
@@ -103302,7 +104157,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0828e9c8__0828e9c8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0828e9cc": {
    "address": 136899020,
@@ -104455,7 +105318,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08291404__08291404.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08291408": {
    "address": 136909832,
@@ -104472,7 +105343,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08291408__08291408.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0829140c": {
    "address": 136909836,
@@ -104722,7 +105601,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082917cc__082917cc.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082917ec": {
    "address": 136910828,
@@ -104817,7 +105704,14 @@
    "name": null,
    "size": 14,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "semantic FAIL: case 1: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x08291bec": {
    "address": 136911852,
@@ -106158,7 +107052,15 @@
    "name": null,
    "size": 46,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_peer_addr_equal__082953fc.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x08295434": {
    "address": 136926260,
@@ -106218,7 +107120,15 @@
    "name": null,
    "size": 26,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/aws_mce_context_reset__0829548c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc15@-Os, gcc15@-O2",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082954b4": {
    "address": 136926388,
@@ -106470,7 +107380,15 @@
    "name": null,
    "size": 188,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_link_proc__08295a78.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x08295b50": {
    "address": 136928080,
@@ -106752,7 +107670,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961ce__082961ce.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961d2": {
    "address": 136929746,
@@ -106769,7 +107695,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961d2__082961d2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961d6": {
    "address": 136929750,
@@ -106787,7 +107721,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/unassigned/082961d6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082961da": {
    "address": 136929754,
@@ -106804,7 +107746,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961da__082961da.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961de": {
    "address": 136929758,
@@ -106821,7 +107771,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961de__082961de.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961e2": {
    "address": 136929762,
@@ -106838,7 +107796,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961e2__082961e2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961e6": {
    "address": 136929766,
@@ -106855,7 +107821,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961e6__082961e6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961ea": {
    "address": 136929770,
@@ -106872,7 +107846,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961ea__082961ea.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961ee": {
    "address": 136929774,
@@ -106889,7 +107871,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961ee__082961ee.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961f2": {
    "address": 136929778,
@@ -106906,7 +107896,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961f2__082961f2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961f6": {
    "address": 136929782,
@@ -106923,7 +107921,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961f6__082961f6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961fa": {
    "address": 136929786,
@@ -106940,7 +107946,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961fa__082961fa.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082961fe": {
    "address": 136929790,
@@ -106957,7 +107971,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082961fe__082961fe.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08296202": {
    "address": 136929794,
@@ -106974,7 +107996,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08296202__08296202.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08296206": {
    "address": 136929798,
@@ -106991,7 +108021,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08296206__08296206.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0829620a": {
    "address": 136929802,
@@ -107008,7 +108046,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0829620a__0829620a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0829620e": {
    "address": 136929806,
@@ -107025,7 +108071,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0829620e__0829620e.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08296212": {
    "address": 136929810,
@@ -107042,7 +108096,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08296212__08296212.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08296218": {
    "address": 136929816,
@@ -107642,7 +108704,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08296bbc__08296bbc.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08296bc0": {
    "address": 136932288,
@@ -107762,7 +108832,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08296f04__08296f04.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08296f08": {
    "address": 136933128,
@@ -107935,7 +109013,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08297288__08297288.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0829728c": {
    "address": 136934028,
@@ -107953,7 +109039,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0829728c__0829728c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08297290": {
    "address": 136934032,
@@ -107970,7 +109064,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08297290__08297290.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08297294": {
    "address": 136934036,
@@ -108055,7 +109157,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972c4__082972c4.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972c8": {
    "address": 136934088,
@@ -108072,7 +109182,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972c8__082972c8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972cc": {
    "address": 136934092,
@@ -108089,7 +109207,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972cc__082972cc.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972d0": {
    "address": 136934096,
@@ -108120,7 +109246,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972d2__082972d2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972d6": {
    "address": 136934102,
@@ -108151,7 +109285,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972d8__082972d8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972dc": {
    "address": 136934108,
@@ -108169,7 +109311,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972dc__082972dc.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972e0": {
    "address": 136934112,
@@ -108186,7 +109336,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972e0__082972e0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972e4": {
    "address": 136934116,
@@ -108255,7 +109413,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972ec__082972ec.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972f0": {
    "address": 136934128,
@@ -108285,7 +109451,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_082972f2__082972f2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082972f6": {
    "address": 136934134,
@@ -108732,7 +109906,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08297ea4__08297ea4.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08297ea8": {
    "address": 136937128,
@@ -108762,7 +109944,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08297eb0__08297eb0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08297eb4": {
    "address": 136937140,
@@ -109361,7 +110551,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08298000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_08298d5a__08298d5a.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08298d60": {
    "address": 136940896,
@@ -110055,7 +111253,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08298000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/func_0829b5d8__0829b5d8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0829b5de": {
    "address": 136951262,
@@ -115036,7 +116242,14 @@
    "name": null,
    "size": 22,
    "source": "src/bt/dm2l/dm2l_event.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "semantic FAIL: case 1: r0 differs (orig r0=0x30000113 cand r0=0x30000110)",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082a35fc": {
    "address": 136984060,
@@ -115079,7 +116292,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/dm2l_event.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/dm2l/func_082a3794__082a3794.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082a3798": {
    "address": 136984472,
@@ -119771,7 +120992,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/hci_cmd_evt.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/dm2l/func_082abd62__082abd62.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082abd66": {
    "address": 137018726,
@@ -120581,7 +121810,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/hci_cmd_evt.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/dm2l/func_082ac82c__082ac82c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082ac880": {
    "address": 137021568,
@@ -134371,7 +135608,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/lm.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/dm2l/func_082cf654__082cf654.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082cf658": {
    "address": 137164376,
@@ -137220,7 +138465,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/dm2l_core.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/dm2l/func_082d3a9c__082d3a9c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082d3aa0": {
    "address": 137181856,
@@ -137237,7 +138490,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/dm2l_core.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/dm2l/func_082d3aa0__082d3aa0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082d3aa4": {
    "address": 137181860,
@@ -138232,7 +139493,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_082d5124__082d5124.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082d5128": {
    "address": 137187624,
@@ -138442,7 +139711,15 @@
    "name": null,
    "size": 24,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/bt/lc/082d55d0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x082d55e8": {
    "address": 137188840,
@@ -143506,7 +144783,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_082e.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_082e6582__082e6582.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x082e6588": {
    "address": 137258376,
@@ -147847,7 +149132,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_08302be8__08302be8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08302bec": {
    "address": 137374700,
@@ -148334,7 +149627,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_08305344__08305344.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08305348": {
    "address": 137384776,
@@ -148795,7 +150096,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_083063e0__083063e0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x083063e4": {
    "address": 137389028,
@@ -174832,7 +176141,15 @@
    "name": null,
    "size": 6,
    "source": "src/bt/lc/lc_0833.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/reference/decompiled/bt/lc/0833d9d2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-ae2.json"
+   }
   },
   "0x0833d9d8": {
    "address": 137615832,
@@ -175766,7 +177083,15 @@
    "name": null,
    "size": 6,
    "source": "src/bt/lc/lc_0833.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_0833edd2__0833edd2.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x0833edd8": {
    "address": 137620952,
@@ -179030,7 +180355,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_0834.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_08343214__08343214.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08343218": {
    "address": 137638424,
@@ -180056,7 +181389,15 @@
    "name": null,
    "size": 4,
    "source": "src/bt/lc/lc_0834.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_0834580c__0834580c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08345810": {
    "address": 137648144,
@@ -181375,7 +182716,15 @@
    "name": null,
    "size": 8,
    "source": "src/bt/lc/lc_0834.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/bt/lc/func_08346df4__08346df4.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc15@-Os, gcc15@-O2",
+    "by": "Task AE2",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-bulk.json"
+   }
   },
   "0x08346dfc": {
    "address": 137653756,

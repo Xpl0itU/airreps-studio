@@ -1,0 +1,13 @@
+{
+ "functions": [
+  {
+   "address": "0x081fd750",
+   "group": "B",
+   "leaf": false,
+   "size": 56,
+   "source": "cwork/sample/bt_gap_le_get_local_key_by_handle__081fd750.c",
+   "status": "STAGED-UNVERIFIED",
+   "symbol": "bt_gap_le_get_local_key_by_handle"
+  }
+ ]
+}

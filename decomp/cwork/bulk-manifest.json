@@ -1,0 +1,1117 @@
+{
+ "purpose": "AE2 bulk tranche: generated candidates for small promoted leaves (pattern translation; proof via ae2_probe ladder)",
+ "functions": [
+  {
+   "address": "0x081ce834",
+   "symbol": "func_081ce834",
+   "source": "cwork/bulk/func_081ce834__081ce834.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081d0362",
+   "symbol": "func_081d0362",
+   "source": "cwork/bulk/func_081d0362__081d0362.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081df340",
+   "symbol": "func_081df340",
+   "source": "cwork/bulk/func_081df340__081df340.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e3964",
+   "symbol": "func_081e3964",
+   "source": "cwork/bulk/func_081e3964__081e3964.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e448c",
+   "symbol": "func_081e448c",
+   "source": "cwork/bulk/func_081e448c__081e448c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e44b0",
+   "symbol": "func_081e44b0",
+   "source": "cwork/bulk/func_081e44b0__081e44b0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e44b4",
+   "symbol": "func_081e44b4",
+   "source": "cwork/bulk/func_081e44b4__081e44b4.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e4570",
+   "symbol": "func_081e4570",
+   "source": "cwork/bulk/func_081e4570__081e4570.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e4588",
+   "symbol": "func_081e4588",
+   "source": "cwork/bulk/func_081e4588__081e4588.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e458c",
+   "symbol": "func_081e458c",
+   "source": "cwork/bulk/func_081e458c__081e458c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e4960",
+   "symbol": "func_081e4960",
+   "source": "cwork/bulk/func_081e4960__081e4960.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e9540",
+   "symbol": "func_081e9540",
+   "source": "cwork/bulk/func_081e9540__081e9540.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081e9f08",
+   "symbol": "func_081e9f08",
+   "source": "cwork/bulk/func_081e9f08__081e9f08.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081eae90",
+   "symbol": "func_081eae90",
+   "source": "cwork/bulk/func_081eae90__081eae90.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081ece72",
+   "symbol": "func_081ece72",
+   "source": "cwork/bulk/func_081ece72__081ece72.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081ed064",
+   "symbol": "func_081ed064",
+   "source": "cwork/bulk/func_081ed064__081ed064.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081ed06a",
+   "symbol": "func_081ed06a",
+   "source": "cwork/bulk/func_081ed06a__081ed06a.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081f4e84",
+   "symbol": "func_081f4e84",
+   "source": "cwork/bulk/func_081f4e84__081f4e84.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fae88",
+   "symbol": "func_081fae88",
+   "source": "cwork/bulk/func_081fae88__081fae88.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fce88",
+   "symbol": "func_081fce88",
+   "source": "cwork/bulk/func_081fce88__081fce88.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fd168",
+   "symbol": "func_081fd168",
+   "source": "cwork/bulk/func_081fd168__081fd168.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fd2b0",
+   "symbol": "func_081fd2b0",
+   "source": "cwork/bulk/func_081fd2b0__081fd2b0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fd314",
+   "symbol": "func_081fd314",
+   "source": "cwork/bulk/func_081fd314__081fd314.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fdb2e",
+   "symbol": "func_081fdb2e",
+   "source": "cwork/bulk/func_081fdb2e__081fdb2e.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081fea68",
+   "symbol": "func_081fea68",
+   "source": "cwork/bulk/func_081fea68__081fea68.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081feb4c",
+   "symbol": "func_081feb4c",
+   "source": "cwork/bulk/func_081feb4c__081feb4c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x081febf0",
+   "symbol": "func_081febf0",
+   "source": "cwork/bulk/func_081febf0__081febf0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08202d5a",
+   "symbol": "func_08202d5a",
+   "source": "cwork/bulk/func_08202d5a__08202d5a.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08203004",
+   "symbol": "func_08203004",
+   "source": "cwork/bulk/func_08203004__08203004.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0820300a",
+   "symbol": "func_0820300a",
+   "source": "cwork/bulk/func_0820300a__0820300a.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08203e40",
+   "symbol": "func_08203e40",
+   "source": "cwork/bulk/func_08203e40__08203e40.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082060ec",
+   "symbol": "func_082060ec",
+   "source": "cwork/bulk/func_082060ec__082060ec.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0822b4a8",
+   "symbol": "func_0822b4a8",
+   "source": "cwork/bulk/func_0822b4a8__0822b4a8.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082313de",
+   "symbol": "func_082313de",
+   "source": "cwork/bulk/func_082313de__082313de.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082358fc",
+   "symbol": "func_082358fc",
+   "source": "cwork/bulk/func_082358fc__082358fc.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08235c7e",
+   "symbol": "func_08235c7e",
+   "source": "cwork/bulk/func_08235c7e__08235c7e.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08235c82",
+   "symbol": "func_08235c82",
+   "source": "cwork/bulk/func_08235c82__08235c82.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08235d60",
+   "symbol": "func_08235d60",
+   "source": "cwork/bulk/func_08235d60__08235d60.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08238184",
+   "symbol": "func_08238184",
+   "source": "cwork/bulk/func_08238184__08238184.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0823819c",
+   "symbol": "func_0823819c",
+   "source": "cwork/bulk/func_0823819c__0823819c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082381a0",
+   "symbol": "func_082381a0",
+   "source": "cwork/bulk/func_082381a0__082381a0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08239344",
+   "symbol": "func_08239344",
+   "source": "cwork/bulk/func_08239344__08239344.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0823fcae",
+   "symbol": "func_0823fcae",
+   "source": "cwork/bulk/func_0823fcae__0823fcae.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08245274",
+   "symbol": "func_08245274",
+   "source": "cwork/bulk/func_08245274__08245274.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082455ba",
+   "symbol": "func_082455ba",
+   "source": "cwork/bulk/func_082455ba__082455ba.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08246628",
+   "symbol": "func_08246628",
+   "source": "cwork/bulk/func_08246628__08246628.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08246f78",
+   "symbol": "func_08246f78",
+   "source": "cwork/bulk/func_08246f78__08246f78.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08246f7c",
+   "symbol": "func_08246f7c",
+   "source": "cwork/bulk/func_08246f7c__08246f7c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08253972",
+   "symbol": "func_08253972",
+   "source": "cwork/bulk/func_08253972__08253972.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08253976",
+   "symbol": "func_08253976",
+   "source": "cwork/bulk/func_08253976__08253976.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082655a0",
+   "symbol": "func_082655a0",
+   "source": "cwork/bulk/func_082655a0__082655a0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08265644",
+   "symbol": "func_08265644",
+   "source": "cwork/bulk/func_08265644__08265644.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08265648",
+   "symbol": "func_08265648",
+   "source": "cwork/bulk/func_08265648__08265648.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0826564c",
+   "symbol": "func_0826564c",
+   "source": "cwork/bulk/func_0826564c__0826564c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08265650",
+   "symbol": "func_08265650",
+   "source": "cwork/bulk/func_08265650__08265650.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08265654",
+   "symbol": "func_08265654",
+   "source": "cwork/bulk/func_08265654__08265654.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08265bb0",
+   "symbol": "func_08265bb0",
+   "source": "cwork/bulk/func_08265bb0__08265bb0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08265ce0",
+   "symbol": "func_08265ce0",
+   "source": "cwork/bulk/func_08265ce0__08265ce0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0826ba2a",
+   "symbol": "func_0826ba2a",
+   "source": "cwork/bulk/func_0826ba2a__0826ba2a.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0826ba2e",
+   "symbol": "func_0826ba2e",
+   "source": "cwork/bulk/func_0826ba2e__0826ba2e.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0826bba8",
+   "symbol": "func_0826bba8",
+   "source": "cwork/bulk/func_0826bba8__0826bba8.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0826e548",
+   "symbol": "func_0826e548",
+   "source": "cwork/bulk/func_0826e548__0826e548.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08271178",
+   "symbol": "func_08271178",
+   "source": "cwork/bulk/func_08271178__08271178.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08275000",
+   "symbol": "func_08275000",
+   "source": "cwork/bulk/func_08275000__08275000.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08279e9e",
+   "symbol": "func_08279e9e",
+   "source": "cwork/bulk/func_08279e9e__08279e9e.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0827c8b0",
+   "symbol": "func_0827c8b0",
+   "source": "cwork/bulk/func_0827c8b0__0827c8b0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0828196c",
+   "symbol": "func_0828196c",
+   "source": "cwork/bulk/func_0828196c__0828196c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08283290",
+   "symbol": "func_08283290",
+   "source": "cwork/bulk/func_08283290__08283290.c",
+   "size": 2,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08283292",
+   "symbol": "func_08283292",
+   "source": "cwork/bulk/func_08283292__08283292.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08283296",
+   "symbol": "func_08283296",
+   "source": "cwork/bulk/func_08283296__08283296.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0828329e",
+   "symbol": "func_0828329e",
+   "source": "cwork/bulk/func_0828329e__0828329e.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832a2",
+   "symbol": "func_082832a2",
+   "source": "cwork/bulk/func_082832a2__082832a2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832a6",
+   "symbol": "func_082832a6",
+   "source": "cwork/bulk/func_082832a6__082832a6.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832aa",
+   "symbol": "func_082832aa",
+   "source": "cwork/bulk/func_082832aa__082832aa.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832ae",
+   "symbol": "func_082832ae",
+   "source": "cwork/bulk/func_082832ae__082832ae.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832b2",
+   "symbol": "func_082832b2",
+   "source": "cwork/bulk/func_082832b2__082832b2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832b6",
+   "symbol": "func_082832b6",
+   "source": "cwork/bulk/func_082832b6__082832b6.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832ba",
+   "symbol": "func_082832ba",
+   "source": "cwork/bulk/func_082832ba__082832ba.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082832be",
+   "symbol": "func_082832be",
+   "source": "cwork/bulk/func_082832be__082832be.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082853b0",
+   "symbol": "func_082853b0",
+   "source": "cwork/bulk/func_082853b0__082853b0.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082853b6",
+   "symbol": "func_082853b6",
+   "source": "cwork/bulk/func_082853b6__082853b6.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08285804",
+   "symbol": "func_08285804",
+   "source": "cwork/bulk/func_08285804__08285804.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08285808",
+   "symbol": "func_08285808",
+   "source": "cwork/bulk/func_08285808__08285808.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0828ca04",
+   "symbol": "func_0828ca04",
+   "source": "cwork/bulk/func_0828ca04__0828ca04.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0828e9a0",
+   "symbol": "func_0828e9a0",
+   "source": "cwork/bulk/func_0828e9a0__0828e9a0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0828e9c8",
+   "symbol": "func_0828e9c8",
+   "source": "cwork/bulk/func_0828e9c8__0828e9c8.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08291404",
+   "symbol": "func_08291404",
+   "source": "cwork/bulk/func_08291404__08291404.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08291408",
+   "symbol": "func_08291408",
+   "source": "cwork/bulk/func_08291408__08291408.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082917cc",
+   "symbol": "func_082917cc",
+   "source": "cwork/bulk/func_082917cc__082917cc.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961ce",
+   "symbol": "func_082961ce",
+   "source": "cwork/bulk/func_082961ce__082961ce.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961d2",
+   "symbol": "func_082961d2",
+   "source": "cwork/bulk/func_082961d2__082961d2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961da",
+   "symbol": "func_082961da",
+   "source": "cwork/bulk/func_082961da__082961da.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961de",
+   "symbol": "func_082961de",
+   "source": "cwork/bulk/func_082961de__082961de.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961e2",
+   "symbol": "func_082961e2",
+   "source": "cwork/bulk/func_082961e2__082961e2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961e6",
+   "symbol": "func_082961e6",
+   "source": "cwork/bulk/func_082961e6__082961e6.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961ea",
+   "symbol": "func_082961ea",
+   "source": "cwork/bulk/func_082961ea__082961ea.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961ee",
+   "symbol": "func_082961ee",
+   "source": "cwork/bulk/func_082961ee__082961ee.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961f2",
+   "symbol": "func_082961f2",
+   "source": "cwork/bulk/func_082961f2__082961f2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961f6",
+   "symbol": "func_082961f6",
+   "source": "cwork/bulk/func_082961f6__082961f6.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961fa",
+   "symbol": "func_082961fa",
+   "source": "cwork/bulk/func_082961fa__082961fa.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082961fe",
+   "symbol": "func_082961fe",
+   "source": "cwork/bulk/func_082961fe__082961fe.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08296202",
+   "symbol": "func_08296202",
+   "source": "cwork/bulk/func_08296202__08296202.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08296206",
+   "symbol": "func_08296206",
+   "source": "cwork/bulk/func_08296206__08296206.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0829620a",
+   "symbol": "func_0829620a",
+   "source": "cwork/bulk/func_0829620a__0829620a.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0829620e",
+   "symbol": "func_0829620e",
+   "source": "cwork/bulk/func_0829620e__0829620e.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08296212",
+   "symbol": "func_08296212",
+   "source": "cwork/bulk/func_08296212__08296212.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08296bbc",
+   "symbol": "func_08296bbc",
+   "source": "cwork/bulk/func_08296bbc__08296bbc.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08296f04",
+   "symbol": "func_08296f04",
+   "source": "cwork/bulk/func_08296f04__08296f04.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08297288",
+   "symbol": "func_08297288",
+   "source": "cwork/bulk/func_08297288__08297288.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0829728c",
+   "symbol": "func_0829728c",
+   "source": "cwork/bulk/func_0829728c__0829728c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08297290",
+   "symbol": "func_08297290",
+   "source": "cwork/bulk/func_08297290__08297290.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972c4",
+   "symbol": "func_082972c4",
+   "source": "cwork/bulk/func_082972c4__082972c4.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972c8",
+   "symbol": "func_082972c8",
+   "source": "cwork/bulk/func_082972c8__082972c8.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972cc",
+   "symbol": "func_082972cc",
+   "source": "cwork/bulk/func_082972cc__082972cc.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972d2",
+   "symbol": "func_082972d2",
+   "source": "cwork/bulk/func_082972d2__082972d2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972d8",
+   "symbol": "func_082972d8",
+   "source": "cwork/bulk/func_082972d8__082972d8.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972dc",
+   "symbol": "func_082972dc",
+   "source": "cwork/bulk/func_082972dc__082972dc.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972e0",
+   "symbol": "func_082972e0",
+   "source": "cwork/bulk/func_082972e0__082972e0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972ec",
+   "symbol": "func_082972ec",
+   "source": "cwork/bulk/func_082972ec__082972ec.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082972f2",
+   "symbol": "func_082972f2",
+   "source": "cwork/bulk/func_082972f2__082972f2.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08297ea4",
+   "symbol": "func_08297ea4",
+   "source": "cwork/bulk/func_08297ea4__08297ea4.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08297eb0",
+   "symbol": "func_08297eb0",
+   "source": "cwork/bulk/func_08297eb0__08297eb0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08298d5a",
+   "symbol": "func_08298d5a",
+   "source": "cwork/bulk/func_08298d5a__08298d5a.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0829b5d8",
+   "symbol": "func_0829b5d8",
+   "source": "cwork/bulk/func_0829b5d8__0829b5d8.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082a3794",
+   "symbol": "func_082a3794",
+   "source": "cwork/bulk/func_082a3794__082a3794.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082abd62",
+   "symbol": "func_082abd62",
+   "source": "cwork/bulk/func_082abd62__082abd62.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082ac82c",
+   "symbol": "func_082ac82c",
+   "source": "cwork/bulk/func_082ac82c__082ac82c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082cf654",
+   "symbol": "func_082cf654",
+   "source": "cwork/bulk/func_082cf654__082cf654.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082d3a9c",
+   "symbol": "func_082d3a9c",
+   "source": "cwork/bulk/func_082d3a9c__082d3a9c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082d3aa0",
+   "symbol": "func_082d3aa0",
+   "source": "cwork/bulk/func_082d3aa0__082d3aa0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082d5124",
+   "symbol": "func_082d5124",
+   "source": "cwork/bulk/func_082d5124__082d5124.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x082e6582",
+   "symbol": "func_082e6582",
+   "source": "cwork/bulk/func_082e6582__082e6582.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08302be8",
+   "symbol": "func_08302be8",
+   "source": "cwork/bulk/func_08302be8__08302be8.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08305344",
+   "symbol": "func_08305344",
+   "source": "cwork/bulk/func_08305344__08305344.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x083063e0",
+   "symbol": "func_083063e0",
+   "source": "cwork/bulk/func_083063e0__083063e0.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0833edd2",
+   "symbol": "func_0833edd2",
+   "source": "cwork/bulk/func_0833edd2__0833edd2.c",
+   "size": 6,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08343214",
+   "symbol": "func_08343214",
+   "source": "cwork/bulk/func_08343214__08343214.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x0834580c",
+   "symbol": "func_0834580c",
+   "source": "cwork/bulk/func_0834580c__0834580c.c",
+   "size": 4,
+   "leaf": true,
+   "group": "bulk"
+  },
+  {
+   "address": "0x08346df4",
+   "symbol": "func_08346df4",
+   "source": "cwork/bulk/func_08346df4__08346df4.c",
+   "size": 8,
+   "leaf": true,
+   "group": "bulk"
+  }
+ ]
+}

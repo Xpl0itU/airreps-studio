@@ -1,0 +1,370 @@
+{
+ "functions": [
+  {
+   "address": "0x081ca180",
+   "gcc13": {
+    "-Os": "PASS",
+    "note": "hand-written C, register variables pinned to the private r1/r2/r3 convention; the Ghidra-view C of the same function FAILs at -Os (15/16 bytes differ)"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 16,
+   "source": "src/startup/scatter_copy.c",
+   "symbol": "scatter_copy",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 23 seeded input cases (9 skipped): registers + memory writes identical"
+  },
+  {
+   "address": "0x081e64c0",
+   "gcc13": {
+    "-O0": "FAIL len 114",
+    "-O1": "FAIL len 52",
+    "-O2": "FAIL len 56",
+    "-Os": "FAIL len 38",
+    "semantic": "PASS 320/320 (programme ground-truth harness)"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 66,
+   "source": "src/nvdm/nvdm_cksum.c",
+   "symbol": "nvdm_cksum_section",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "semantic PASS vs ground truth: 320/320 NVDM record checksums (registered harness); generic seeded check: FAIL: case 2: memory writes differ (orig r0=0x00007AE0 cand r0=0x00007AE0)"
+  },
+  {
+   "address": "0x081e4488",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 4,
+   "source": "src/reference/decompiled/unassigned/081e4488.c",
+   "symbol": "ret_const_0__081e4488",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0"
+  },
+  {
+   "address": "0x081fae8c",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 4,
+   "source": "src/reference/decompiled/unassigned/081fae8c.c",
+   "symbol": "ret_const_0__081fae8c",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0"
+  },
+  {
+   "address": "0x08235c6c",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 18,
+   "source": "src/reference/decompiled/unassigned/08235c6c.c",
+   "symbol": "struct_init_fields__08235c6c",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc15@-Os"
+  },
+  {
+   "address": "0x082423f8",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 4,
+   "source": "src/reference/decompiled/unassigned/082423f8.c",
+   "symbol": "ret_const_0__082423f8",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0"
+  },
+  {
+   "address": "0x0826b9d4",
+   "gcc13": {
+    "-O0": "FAIL len 60",
+    "-O1": "FAIL len 22",
+    "-O2": "FAIL len 24",
+    "-Os": "FAIL len 20, 14/16 overlap bytes differ"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 16,
+   "source": "src/reference/decompiled/unassigned/0826b9d4.c",
+   "symbol": "leaf_ldr_ldrh_cbz_ldrh__0826b9d4",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+  },
+  {
+   "address": "0x0828329a",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 4,
+   "source": "src/reference/decompiled/unassigned/0828329a.c",
+   "symbol": "ret_const_0__0828329a",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0"
+  },
+  {
+   "address": "0x082961d6",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 4,
+   "source": "src/reference/decompiled/unassigned/082961d6.c",
+   "symbol": "ret_const_0__082961d6",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, clang-sys@-O0, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0"
+  },
+  {
+   "address": "0x082a35e4",
+   "gcc13": {
+    "-O0": "FAIL len 72",
+    "-O1": "FAIL len 24",
+    "-O2": "FAIL len 28",
+    "-Os": "FAIL len 26",
+    "semantic": "FAIL (Task Q: original leaves r0 = arg1 + 3, hidden by the void Ghidra signature; the view C is semantically wrong, not just differently compiled)"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 22,
+   "source": "src/reference/decompiled/bt/dm2l/082a35e4.c",
+   "symbol": "word_copy_loop__082a35e4",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "asm (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "semantic FAIL: case 1: r0 differs (orig r0=0x30000113 cand r0=0x30000110)"
+  },
+  {
+   "address": "0x082d55d0",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 24,
+   "source": "src/reference/decompiled/bt/lc/082d55d0.c",
+   "symbol": "leaf_eors_and_movs_cbnz__082d55d0",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc15@-Os"
+  },
+  {
+   "address": "0x0833d9d2",
+   "gcc13": {
+    "-Os": "PASS"
+   },
+   "group": "A",
+   "leaf": true,
+   "size": 6,
+   "source": "src/reference/decompiled/bt/lc/0833d9d2.c",
+   "symbol": "field32_store_off0x10__0833d9d2",
+   "ae2_note": "AE2: build/c-cleanup/ copies were lost with the untracked build tree; the same cleaned candidate lives at this reference path after the Task AD restructure (cleanup was applied in place).",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1"
+  },
+  {
+   "address": "0x08291a60",
+   "group": "B",
+   "leaf": true,
+   "size": 14,
+   "source": "cwork/sample/leaf_cbz_ldrh_asr_and__08291a60.c",
+   "status": "asm (Task AE2, 2026-12-13)",
+   "symbol": "leaf_cbz_ldrh_asr_and",
+   "ae2_tier_detail": "semantic FAIL: case 1: r1 differs (orig r0=0x00000000 cand r0=0x00000000)"
+  },
+  {
+   "address": "0x0829548c",
+   "group": "B",
+   "leaf": false,
+   "size": 26,
+   "source": "cwork/sample/aws_mce_context_reset__0829548c.c",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "symbol": "aws_mce_context_reset",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc13@-O2, gcc15@-Os, gcc15@-O2"
+  },
+  {
+   "address": "0x082953fc",
+   "group": "B",
+   "leaf": false,
+   "size": 46,
+   "source": "cwork/sample/aws_mce_peer_addr_equal__082953fc.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "aws_mce_peer_addr_equal",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+  },
+  {
+   "address": "0x0828bc24",
+   "group": "B",
+   "leaf": false,
+   "size": 34,
+   "source": "cwork/sample/bt_hfp_util_free_channel__0828bc24.c",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "symbol": "bt_hfp_util_free_channel",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os, gcc15@-Os"
+  },
+  {
+   "address": "0x081fd750",
+   "group": "B",
+   "leaf": false,
+   "size": 56,
+   "source": "cwork/sample/bt_gap_le_get_local_key_by_handle__081fd750.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "bt_gap_le_get_local_key_by_handle",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 15 seeded input cases (17 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 15 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x08274398",
+   "group": "B",
+   "leaf": false,
+   "size": 38,
+   "source": "cwork/sample/bt_gap_le_destroy_packet_list__08274398.c",
+   "status": "C-byte (Task AE2, 2026-12-13)",
+   "symbol": "bt_gap_le_destroy_packet_list",
+   "ae2_tier_detail": "byte-identical: gcc13@-Os"
+  },
+  {
+   "address": "0x0826e2a8",
+   "group": "B",
+   "leaf": false,
+   "size": 68,
+   "source": "cwork/sample/hci_rho_rx_enqueue__0826e2a8.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "hci_rho_rx_enqueue",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x081fa390",
+   "group": "B",
+   "leaf": false,
+   "size": 86,
+   "source": "cwork/sample/rhos_retry_check__081fa390.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "rhos_retry_check",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+  },
+  {
+   "address": "0x081fa608",
+   "group": "B",
+   "leaf": false,
+   "note": "size is the ledger code size 96; manifest span incl. literal pool is 116",
+   "size": 116,
+   "source": "cwork/sample/rhos_schedule__081fa608.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "rhos_schedule",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+  },
+  {
+   "address": "0x08263b0c",
+   "group": "B",
+   "leaf": false,
+   "note": "ULTRA-touched function (stock form)",
+   "size": 70,
+   "source": "cwork/sample/apple_mode_gate__08263b0c.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "apple_mode_gate",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+  },
+  {
+   "address": "0x0825cdb4",
+   "group": "B",
+   "leaf": false,
+   "note": "ULTRA-touched function (stock form)",
+   "size": 98,
+   "source": "cwork/sample/popup_is_enabled__0825cdb4.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "popup_is_enabled",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x0824fe24",
+   "group": "B",
+   "leaf": false,
+   "note": "ULTRA-touched function (stock form)",
+   "size": 92,
+   "source": "cwork/sample/volume_swipe_prompts__0824fe24.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "volume_swipe_prompts",
+   "ae2_tier_detail": "semantic PASS (llvm-et@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x0826df18",
+   "group": "B",
+   "leaf": false,
+   "note": "size is the manifest span incl. literal pool; ledger code size 104",
+   "size": 136,
+   "source": "cwork/sample/bt_hci_rho_rollback_rx_queue__0826df18.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "bt_hci_rho_rollback_rx_queue",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 8 seeded input cases (24 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+  },
+  {
+   "address": "0x082115cc",
+   "group": "B",
+   "leaf": false,
+   "note": "TBH jump-table dispatcher; the C switch is a semantic rendering \u2014 byte-match not expected for the table itself",
+   "size": 160,
+   "source": "cwork/sample/hf_event_dispatch__082115cc.c",
+   "status": "asm (Task AE2, 2026-12-13)",
+   "symbol": "hf_event_dispatch",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x08295a78",
+   "group": "B",
+   "leaf": false,
+   "size": 188,
+   "source": "cwork/sample/aws_mce_link_proc__08295a78.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "aws_mce_link_proc",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x082651f4",
+   "group": "B",
+   "leaf": false,
+   "size": 224,
+   "source": "cwork/sample/gap_config_read__082651f4.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "gap_config_read",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x082644f0",
+   "group": "B",
+   "leaf": false,
+   "size": 194,
+   "source": "cwork/sample/rho_context_build__082644f0.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "rho_context_build",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 31 case(s) (not gated, see model note)"
+  },
+  {
+   "address": "0x0826bd08",
+   "group": "B",
+   "leaf": false,
+   "size": 160,
+   "source": "cwork/sample/bt_hci_connection_destroy__0826bd08.c",
+   "status": "C-semantic (Task AE2, 2026-12-13)",
+   "symbol": "bt_hci_connection_destroy",
+   "ae2_tier_detail": "semantic PASS (gcc13@-Os): 8 seeded input cases (24 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 8 case(s) (not gated, see model note)"
+  }
+ ],
+ "image": "unpacked_V310.1.865.10_fota.bin.raw",
+ "purpose": "Phase-1 compiler-feasibility sample for the C-conversion programme (Task AE). 30 functions, stratified by size, leaf/non-leaf, and programme relevance. Group A entries point at candidate C files that already exist in the tree and carry GCC 13.2.1 results measured from on-disk build artefacts (decomp/build/) on 2026-12-13. Group B entries are new readable-C candidates authored from the capstone disassembly of the original bytes, staged in cwork/sample/, status UNVERIFIED: the VM exec sandbox denied all content writes during Task AE, so no compiler could run on them (see cwork/FEASIBILITY.md). They become proven only when tools/cprobe.py runs green on them."
+}
