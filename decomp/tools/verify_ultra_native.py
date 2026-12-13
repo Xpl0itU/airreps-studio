@@ -54,7 +54,24 @@ DECOMP = HERE.parent
 NATIVE_ROOT = DECOMP / "src" / "ultra"
 WORK = DECOMP.parent
 CORPUS = Path.home() / "workspace/airreps/firmware"
-TC = Path.home() / "workspace/airreps/decomp-tools/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin"
+
+
+def _resolve_tc_bin():
+    """Same resolution as pipeline.py: AIRREPS_TC13_BIN (CI) -> the
+    local decomp-tools layout -> PATH. See pipeline._resolve_tc_bin."""
+    env = os.environ.get("AIRREPS_TC13_BIN")
+    if env:
+        return Path(env)
+    local = (Path.home() / "workspace/airreps/decomp-tools"
+             / "arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin")
+    if local.exists():
+        return local
+    import shutil
+    found = shutil.which("arm-none-eabi-objdump")
+    return Path(found).parent if found else local
+
+
+TC = _resolve_tc_bin()
 AS = str(TC / "arm-none-eabi-as")
 LD = str(TC / "arm-none-eabi-ld")
 OBJCOPY = str(TC / "arm-none-eabi-objcopy")

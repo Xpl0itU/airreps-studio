@@ -41,6 +41,7 @@ import argparse
 import datetime
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -58,7 +59,26 @@ IMAGE = Path.home() / "workspace/airreps/firmware/unpacked_V310.1.865.10_fota.bi
 FLASH_OF_RAW0 = 0x08122000
 APP_BASE = 0x081CA000
 
-TC_BIN = Path.home() / "workspace/airreps/decomp-tools/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin"
+def _resolve_tc_bin():
+    """Locate the Arm GNU Toolchain 13.2.Rel1 bin directory.
+
+    Resolution order: AIRREPS_TC13_BIN (CI provisions the pinned
+    toolchain and points this at its bin dir) -> the maintainer's
+    local decomp-tools layout -> PATH. The 13.2 binutils are part of
+    the gates' characterised toolchain; a bare hardcoded home path
+    made every non-local run (CI) crash with FileNotFoundError."""
+    env = os.environ.get("AIRREPS_TC13_BIN")
+    if env:
+        return Path(env)
+    local = (Path.home() / "workspace/airreps/decomp-tools"
+             / "arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin")
+    if local.exists():
+        return local
+    found = shutil.which("arm-none-eabi-objdump")
+    return Path(found).parent if found else local
+
+
+TC_BIN = _resolve_tc_bin()
 CC = str(TC_BIN / "arm-none-eabi-gcc") if (TC_BIN / "arm-none-eabi-gcc").exists() else "arm-none-eabi-gcc"
 OBJCOPY = str(TC_BIN / "arm-none-eabi-objcopy") if (TC_BIN / "arm-none-eabi-objcopy").exists() else "arm-none-eabi-objcopy"
 CPU_FLAGS = ["-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft",

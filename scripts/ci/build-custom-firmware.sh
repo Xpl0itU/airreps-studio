@@ -22,7 +22,10 @@
 #     emulator boot-trace comparison via emulator/cli.ts).
 #
 # Exit codes: 0 = rebuild matches the committed packages + manifest;
-# 3 = secrets missing; anything else = build/audit failure.
+# 3 = secrets missing; 4 = toolchain missing or not the pinned
+# 15.2.x (the rebuild was NOT run — a byte comparison under a
+# substitute compiler is meaningless); anything else = build/audit
+# failure.
 set -euo pipefail
 
 if [ -z "${FOTA_KEY_HEX:-}" ] || [ -z "${FOTA_IV_HEX:-}" ]; then
@@ -34,6 +37,20 @@ if [ -z "${MP_GCC:-}" ] && ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
   echo "arm-none-eabi-gcc not found (set MP_GCC=/path/to/arm-none-eabi-gcc)." >&2
   exit 4
 fi
+
+# The MagicPairing module's byte output is toolchain-pinned: only
+# Arm GCC 15.2.x reproduces the committed packages. Refuse any
+# other compiler rather than reporting its codegen drift as a
+# package mismatch.
+MP_GCC_BIN="${MP_GCC:-arm-none-eabi-gcc}"
+MP_VER="$("$MP_GCC_BIN" -dumpversion 2>/dev/null || true)"
+case "$MP_VER" in
+  15.2*) ;;
+  *)
+    echo "MP_GCC ($MP_GCC_BIN) reports GCC '${MP_VER:-unknown}', not the pinned 15.2.x — refusing to rebuild under a substitute compiler." >&2
+    exit 4
+    ;;
+esac
 
 if ! command -v node >/dev/null 2>&1; then
   echo "node not found — the boot-trace audit cannot run." >&2

@@ -17,9 +17,15 @@
 #             patch bytes into a firmware image, and the deploy serves
 #             the committed public/firmware packages. Needs the
 #             FOTA_KEY_HEX / FOTA_IV_HEX repo secrets (below) and the
-#             pinned Arm GCC 15.2 toolchain. BEST-EFFORT BY DESIGN:
-#             missing secrets or any failure in this job must never
-#             block the deploy.
+#             pinned Arm toolchains (15.2.Rel1 for the MagicPairing
+#             module, 13.2.Rel1 binutils for the segment pipeline).
+#             If a pinned toolchain cannot be obtained in a run, the
+#             job reports a labelled SKIP in its summary and ends
+#             green — the byte-exact gates are meaningless under a
+#             substitute compiler, so they are never run under one
+#             (there is deliberately no distro fallback). BEST-EFFORT
+#             BY DESIGN: missing secrets or any failure in this job
+#             must never block the deploy.
 #   build     npm ci + tests (non-blocking: two protocol fake-timer tests
 #             are known load-flaky, and a test flake must not stop people
 #             testing the site; failures stay visible in the log) + vite
@@ -81,10 +87,17 @@ jobs:
             echo "### Firmware: committed packages (no secrets configured)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Pinned toolchain: Arm GNU Toolchain 15.2.Rel1, cached between runs.
-      # If the download ever fails, fall back to the distro package (older
-      # GCC — the build still works, with a warning) rather than failing:
-      # this job must not block the deploy.
+      # Pinned toolchains, cached between runs:
+      #   15.2.Rel1 — MP_GCC; the MagicPairing module's characterised
+      #     byte output is pinned to it.
+      #   13.2.Rel1 — binutils for the decomp segment pipeline
+      #     (build_segment.py / verify_ultra_native.py resolve them
+      #     via AIRREPS_TC13_BIN).
+      # If either cannot be obtained or fails its version check, the
+      # toolchain step reports ok=false and the gates are SKIPPED
+      # with the reason in the job summary — never run under a
+      # substitute compiler (no distro fallback: a byte-exact gate
+      # under the wrong GCC reports environmental noise as failure).
       - name: Cache Arm GNU Toolchain 15.2
         if: steps.secrets_check.outputs.present == 'true'
         uses: actions/cache@v4
@@ -92,29 +105,67 @@ jobs:
           path: ${{ runner.temp }}/arm-gnu-toolchain-15.2
           key: arm-gnu-toolchain-15.2.rel1-x86_64
 
+      - name: Cache Arm GNU Toolchain 13.2
+        if: steps.secrets_check.outputs.present == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/arm-gnu-toolchain-13.2
+          key: arm-gnu-toolchain-13.2.rel1-x86_64
+
       - id: toolchain
-        name: Install Arm GCC 15.2 (apt fallback)
+        name: Install pinned Arm toolchains (15.2 + 13.2)
         if: steps.secrets_check.outputs.present == 'true'
         run: |
-          TC_DIR="$RUNNER_TEMP/arm-gnu-toolchain-15.2"
-          if [ -x "$TC_DIR/bin/arm-none-eabi-gcc" ]; then
-            echo "MP_GCC=$TC_DIR/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
-          elif curl -fsSL "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz" \
-                 | tar -xJ -C "$TC_DIR" --strip-components=1; then
-            echo "MP_GCC=$TC_DIR/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
+          fetch_tc() {
+            # $1 = dest dir, $2 = download URL, $3 = expected
+            # -dumpversion major.minor. Returns non-zero if the
+            # toolchain cannot be obtained or verified.
+            local dir="$1" url="$2" want="$3"
+            if [ ! -x "$dir/bin/arm-none-eabi-gcc" ]; then
+              # actions/cache does not create the path on a miss, and
+              # tar -C needs the directory to exist first — without
+              # this mkdir the extraction fails instantly on every
+              # cold-cache run (the failure used to be misreported
+              # as a download problem, followed by a distro fallback
+              # whose codegen then "failed" the byte-exact gates).
+              mkdir -p "$dir"
+              local tgz="$RUNNER_TEMP/$(basename "$dir").tar.xz"
+              curl -fsSL -o "$tgz" "$url" || return 1
+              tar -xJf "$tgz" -C "$dir" --strip-components=1 || return 1
+            fi
+            [ "$("$dir/bin/arm-none-eabi-gcc" -dumpversion 2>/dev/null | cut -d. -f1-2)" = "$want" ]
+          }
+          TC15="$RUNNER_TEMP/arm-gnu-toolchain-15.2"
+          TC13="$RUNNER_TEMP/arm-gnu-toolchain-13.2"
+          ok=true
+          reason=""
+          if ! fetch_tc "$TC15" "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz" "15.2"; then
+            ok=false
+            reason="Arm GNU Toolchain 15.2.Rel1 could not be downloaded or did not verify as GCC 15.2"
+          elif ! fetch_tc "$TC13" "https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz" "13.2"; then
+            ok=false
+            reason="Arm GNU Toolchain 13.2.Rel1 could not be downloaded or did not verify as GCC 13.2"
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ "$ok" = true ]; then
+            echo "MP_GCC=$TC15/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
+            echo "AIRREPS_TC13_BIN=$TC13/bin" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Toolchain download failed — falling back to distro gcc-arm-none-eabi (different GCC version; module codegen will differ from the shipped build)."
-            sudo apt-get update -qq && sudo apt-get install -y -qq gcc-arm-none-eabi
-            echo "MP_GCC=$(command -v arm-none-eabi-gcc)" >> "$GITHUB_OUTPUT"
+            echo "::warning::Pinned toolchain unavailable — $reason. The byte-exact gates were NOT run in this run."
+            {
+              echo "### Firmware: SKIPPED — pinned toolchain unavailable"
+              echo "$reason. Byte-exact gates are only meaningful under the characterised toolchains, so they were not run under a substitute compiler. The deploy serves the committed public/firmware packages."
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - id: rebuild
         name: Verify source firmware build
-        if: steps.secrets_check.outputs.present == 'true'
+        if: steps.secrets_check.outputs.present == 'true' && steps.toolchain.outputs.ok == 'true'
         env:
           FOTA_KEY_HEX: ${{ secrets.FOTA_KEY_HEX }}
           FOTA_IV_HEX: ${{ secrets.FOTA_IV_HEX }}
           MP_GCC: ${{ steps.toolchain.outputs.MP_GCC }}
+          AIRREPS_TC13_BIN: ${{ steps.toolchain.outputs.AIRREPS_TC13_BIN }}
         run: |
           ./scripts/ci/verify-source-firmware.sh
           echo "rebuilt=false" >> "$GITHUB_OUTPUT"
@@ -154,6 +205,13 @@ jobs:
             echo "::notice::FOTA_KEY_HEX / FOTA_IV_HEX secrets are not set — skipping the custom-firmware rebuild witness; the committed public/firmware/custom packages stand."
           fi
 
+      # Pinned toolchains, same provisioning as the source-build
+      # witness job above (see its comments): 15.2.Rel1 = MP_GCC for
+      # the MagicPairing module; 13.2.Rel1 binutils via
+      # AIRREPS_TC13_BIN for the segment pipeline the custom build
+      # runs on. No distro fallback; if a pinned toolchain cannot be
+      # obtained, the rebuild is SKIPPED with the reason in the job
+      # summary instead of running under a substitute compiler.
       - name: Cache Arm GNU Toolchain 15.2
         if: steps.secrets_check.outputs.present == 'true'
         uses: actions/cache@v4
@@ -161,29 +219,66 @@ jobs:
           path: ${{ runner.temp }}/arm-gnu-toolchain-15.2
           key: arm-gnu-toolchain-15.2.rel1-x86_64
 
+      - name: Cache Arm GNU Toolchain 13.2
+        if: steps.secrets_check.outputs.present == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/arm-gnu-toolchain-13.2
+          key: arm-gnu-toolchain-13.2.rel1-x86_64
+
       - id: toolchain
-        name: Install Arm GCC 15.2 (apt fallback)
+        name: Install pinned Arm toolchains (15.2 + 13.2)
         if: steps.secrets_check.outputs.present == 'true'
         run: |
-          TC_DIR="$RUNNER_TEMP/arm-gnu-toolchain-15.2"
-          if [ -x "$TC_DIR/bin/arm-none-eabi-gcc" ]; then
-            echo "MP_GCC=$TC_DIR/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
-          elif curl -fsSL "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz" \
-                 | tar -xJ -C "$TC_DIR" --strip-components=1; then
-            echo "MP_GCC=$TC_DIR/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
+          fetch_tc() {
+            # $1 = dest dir, $2 = download URL, $3 = expected
+            # -dumpversion major.minor. Non-zero if unobtainable.
+            local dir="$1" url="$2" want="$3"
+            if [ ! -x "$dir/bin/arm-none-eabi-gcc" ]; then
+              # The cache step does not create the path on a miss;
+              # tar -C needs the directory to exist first.
+              mkdir -p "$dir"
+              local tgz="$RUNNER_TEMP/$(basename "$dir").tar.xz"
+              curl -fsSL -o "$tgz" "$url" || return 1
+              tar -xJf "$tgz" -C "$dir" --strip-components=1 || return 1
+            fi
+            [ "$("$dir/bin/arm-none-eabi-gcc" -dumpversion 2>/dev/null | cut -d. -f1-2)" = "$want" ]
+          }
+          TC15="$RUNNER_TEMP/arm-gnu-toolchain-15.2"
+          TC13="$RUNNER_TEMP/arm-gnu-toolchain-13.2"
+          ok=true
+          reason=""
+          if ! fetch_tc "$TC15" "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz" "15.2"; then
+            ok=false
+            reason="Arm GNU Toolchain 15.2.Rel1 could not be downloaded or did not verify as GCC 15.2"
+          elif ! fetch_tc "$TC13" "https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz" "13.2"; then
+            ok=false
+            reason="Arm GNU Toolchain 13.2.Rel1 could not be downloaded or did not verify as GCC 13.2"
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ "$ok" = true ]; then
+            echo "MP_GCC=$TC15/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
+            echo "AIRREPS_TC13_BIN=$TC13/bin" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Toolchain download failed — falling back to distro gcc-arm-none-eabi (module codegen will differ; the witness will report a hash mismatch rather than hide it)."
-            sudo apt-get update -qq && sudo apt-get install -y -qq gcc-arm-none-eabi
-            echo "MP_GCC=$(command -v arm-none-eabi-gcc)" >> "$GITHUB_OUTPUT"
+            echo "::warning::Pinned toolchain unavailable — $reason. The custom-firmware rebuild was NOT run in this run."
+            {
+              echo "### Custom firmware: SKIPPED — pinned toolchain unavailable"
+              echo "$reason. A rebuild under a substitute compiler cannot reproduce the committed packages, so it was not attempted. The committed public/firmware/custom packages stand."
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # No continue-on-error: this job is a witness outside the
+      # deploy chain, so a genuine rebuild mismatch must show red —
+      # previously the step's failure (including a missing +x bit on
+      # the script) was silently masked and the job reported green
+      # without ever running the rebuild.
       - name: Rebuild custom firmware and compare with committed packages
-        if: steps.secrets_check.outputs.present == 'true'
-        continue-on-error: true
+        if: steps.secrets_check.outputs.present == 'true' && steps.toolchain.outputs.ok == 'true'
         env:
           FOTA_KEY_HEX: ${{ secrets.FOTA_KEY_HEX }}
           FOTA_IV_HEX: ${{ secrets.FOTA_IV_HEX }}
           MP_GCC: ${{ steps.toolchain.outputs.MP_GCC }}
+          AIRREPS_TC13_BIN: ${{ steps.toolchain.outputs.AIRREPS_TC13_BIN }}
         run: |
           ./scripts/ci/build-custom-firmware.sh
           echo "### Custom firmware: rebuild matches the committed packages + manifest" >> "$GITHUB_STEP_SUMMARY"

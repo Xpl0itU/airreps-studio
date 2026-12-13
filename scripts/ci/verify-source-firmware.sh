@@ -26,12 +26,35 @@
 #     toolchain (arm-gnu 13.2) used by the segment build.
 # Exit codes: 0 = all gates that could run passed; 3 = secrets
 # missing (the Pages workflow treats any failure of this job as
-# "committed packages", never as a failed deploy).
+# "committed packages", never as a failed deploy); 4 = a pinned
+# toolchain is missing or is the wrong version — the gates were NOT
+# run, because byte-exact results under a substitute compiler are
+# meaningless (they would report environmental noise as failures).
 set -euo pipefail
 
 if [ -z "${FOTA_KEY_HEX:-}" ] || [ -z "${FOTA_IV_HEX:-}" ]; then
   echo "FOTA_KEY_HEX / FOTA_IV_HEX are not set — cannot verify firmware." >&2
   exit 3
+fi
+
+# Toolchain preflight: refuse to run the byte-exact gates under
+# anything but the characterised toolchains — MP_GCC must be Arm
+# GCC 15.2.x (the MagicPairing module's pinned compiler), and the
+# 13.2.Rel1 binutils must be resolvable the same way pipeline.py
+# resolves them (AIRREPS_TC13_BIN -> local decomp-tools -> PATH).
+MP_GCC_BIN="${MP_GCC:-arm-none-eabi-gcc}"
+MP_VER="$("$MP_GCC_BIN" -dumpversion 2>/dev/null || true)"
+case "$MP_VER" in
+  15.2*) ;;
+  *)
+    echo "MP_GCC ($MP_GCC_BIN) reports GCC '${MP_VER:-unknown}', not the pinned 15.2.x — refusing to run byte-exact gates under a substitute compiler." >&2
+    exit 4
+    ;;
+esac
+TC13_BIN="${AIRREPS_TC13_BIN:-$HOME/workspace/airreps/decomp-tools/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin}"
+if [ ! -x "$TC13_BIN/arm-none-eabi-objdump" ] && ! command -v arm-none-eabi-objdump >/dev/null 2>&1; then
+  echo "Arm GNU Toolchain 13.2.Rel1 binutils not found (looked in $TC13_BIN and on PATH) — cannot run the segment gates." >&2
+  exit 4
 fi
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
