@@ -19,6 +19,15 @@
  *    status PDU), RequestKeys completeness, scoped DeleteKeys.
  *    Optional -DMP_DIAGNOSTICS build mirrors provisioning events to
  *    NVKEY 0xFC21 (analysis tool only, never for release builds).
+ *  - AACP Charging Case Sounds surface (from upstream v1.6.0): after
+ *    AACP 0x000F notification registration, pushes control 0x31
+ *    (In-Case Tone config) + 0x40 (In-Case Tone volume) so iOS enables
+ *    "Charging Case Sounds"; handles incoming 0x0009 writes for
+ *    0x31/0x40 and the 0x3A direct bearer with echo, NVKEY persistence
+ *    and AWS partner sync. State lives in the NV record's spare bytes
+ *    (reserved[1] = case_tone_cfg, pad[0] = case_tone_vol + 1), so the
+ *    100-byte 0xFC20 layout and mp_prov_migrate compatibility are
+ *    unchanged (migration only ever touches reserved[0]).
  * ============================================================================ */
 
 #define MP_NV_MAGIC         0x31504D41u /* 'AMP1' */
@@ -54,6 +63,14 @@
 #define MP_PROV_HAS_KEY   0x01u
 #define MP_PROV_HAS_HINT  0x02u
 #define MP_PROV_MASK      (MP_PROV_HAS_KEY | MP_PROV_HAS_HINT)
+
+/* AACP Charging Case Sounds control IDs (upstream v1.6.0). The setting
+ * is persisted inside mp_nv_record_t's spare bytes: reserved[1] holds
+ * the 0x31 config (0 = default ON, 1 = ON, 2 = OFF) and pad[0] holds
+ * the 0x40 volume + 1 (0 = default 100, 1..101 => 0..100). Zero-filled
+ * records from any earlier build therefore read as the defaults. */
+#define AACP_CTRL_CASE_TONE_CFG 0x31u
+#define AACP_CTRL_CASE_TONE_VOL 0x40u
 
 typedef struct __attribute__((packed)) {
     uint32_t magic;
@@ -201,6 +218,25 @@ static int mp_prov_migrate(mp_state_t *st) {
         return 1;
     }
     return 0;
+}
+
+static uint8_t mp_case_tone_cfg(const mp_state_t *st) {
+    return (st && st->nv.reserved[1] == 0x02u) ? 0x02u : 0x01u;
+}
+
+static uint8_t mp_case_tone_vol(const mp_state_t *st) {
+    if (st && st->nv.pad[0] >= 1u && st->nv.pad[0] <= 101u) {
+        return (uint8_t)(st->nv.pad[0] - 1u);
+    }
+    return 100u;
+}
+
+static void mp_send_aacp_ctrl(uint8_t slot, uint8_t id, uint8_t val) {
+    uint8_t pkt[11] = {
+        0x04u, 0x00u, 0x04u, 0x00u,
+        0x09u, 0x00u, id, val, 0x00u, 0x00u, 0x00u
+    };
+    fw_newton_send_aacp(slot, pkt, (uint16_t)sizeof(pkt));
 }
 
 #ifdef MP_DIAGNOSTICS
@@ -499,13 +535,81 @@ static void mp_send_aacp_keys(mp_state_t *st, uint8_t slot, uint16_t mask) {
     fw_newton_send_aacp(slot, pkt, off);
 }
 
-uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) {
-    if (pkt_len < 6u || pkt[5] != 0x00u) return 0;
-    uint8_t op = pkt[4];
-    if (op != 0x30u && op != 0x31u && op != 0x32u) return 0;
+/* Hooked on the tail of AACP 0x000F notification registration (upstream
+ * v1.6.0): calls the stock post-reg routine, then pushes the 0x31 + 0x40
+ * case-sound state so iOS enables the native "Enable Charging Case
+ * Sounds" toggle. */
+void mp_aacp_post_reg_hook(uint8_t slot) {
+    fw_aacp_post_reg(slot);
+    mp_state_t *st = mp_get_state();
+    if (!st) return;
+    mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, mp_case_tone_cfg(st));
+    mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_VOL, mp_case_tone_vol(st));
+}
+
+/* Hooked on the AACP 0x0009 unknown control-ID fallback (via
+ * mp_aacp_ctrl_trampoline). Handles 0x31 & 0x40 writes with NVKEY
+ * persistence, AWS partner sync, and genuine-style AACP echo.
+ * Returns 1 if handled, 0 to run the stock path. */
+uint32_t mp_aacp_handle_ctrl(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) {
+    if (pkt_len < 8u) return 0;
+    uint8_t id = pkt[6];
+    if (id != AACP_CTRL_CASE_TONE_CFG && id != AACP_CTRL_CASE_TONE_VOL) return 0;
 
     mp_state_t *st = mp_get_state();
     if (!st) return 1;
+
+    if (id == AACP_CTRL_CASE_TONE_CFG) {
+        uint8_t v = pkt[7];
+        if (v == 0x01u || v == 0x02u) {
+            if (st->nv.reserved[1] != v) {
+                st->nv.reserved[1] = v;
+                mp_save_nv(st, 1);
+            }
+            mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, v);
+        } else {
+            mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, mp_case_tone_cfg(st));
+        }
+        return 1;
+    }
+
+    /* id == AACP_CTRL_CASE_TONE_VOL (0x40), clamped 0..100 */
+    uint8_t vol = (pkt[7] > 100u) ? 100u : pkt[7];
+    uint8_t enc = (uint8_t)(vol + 1u);
+    if (st->nv.pad[0] != enc) {
+        st->nv.pad[0] = enc;
+        mp_save_nv(st, 1);
+    }
+    mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_VOL, vol);
+    return 1;
+}
+
+uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) {
+    if (pkt_len < 6u || pkt[5] != 0x00u) return 0;
+    uint8_t op = pkt[4];
+    if (op != 0x30u && op != 0x31u && op != 0x32u && op != 0x3Au) return 0;
+
+    mp_state_t *st = mp_get_state();
+    if (!st) return 1;
+
+    /* op == 0x3A: legacy/direct charging-case-sound bearer (upstream
+     * v1.6.0; 0x00 = on, 0x01 = off). */
+    if (op == 0x3Au) {
+        if (pkt_len >= 7u) {
+            uint8_t setting = (pkt_len >= 11u && pkt[6] == 0x00u && pkt[7] == 0x01u &&
+                               pkt[8] == 0x00u && pkt[9] == 0x08u)
+                                  ? pkt[10] : pkt[6];
+            if (setting == 0x00u || setting == 0x01u) {
+                uint8_t cfg = (setting == 0x00u) ? 0x01u : 0x02u;
+                if (st->nv.reserved[1] != cfg) {
+                    st->nv.reserved[1] = cfg;
+                    mp_save_nv(st, 1);
+                }
+                mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, cfg);
+            }
+        }
+        return 1;
+    }
 
     if (op == 0x30u) {
         if (pkt_len >= 8u) {
