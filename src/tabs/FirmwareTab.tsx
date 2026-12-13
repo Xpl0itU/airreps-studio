@@ -57,6 +57,15 @@ import {
   type ChimePreview,
   type CommunityFirmwareEntry,
 } from "../lib/models";
+import {
+  CUSTOM_AUDIT_VERIFIED,
+  CUSTOM_CHANGES,
+  CUSTOM_FIRMWARE_ENTRIES,
+  CUSTOM_MANIFEST,
+  CUSTOM_STATUS_LINE,
+  customModelManifest,
+  isCustomFirmwareEntry,
+} from "../lib/customFirmware";
 import { RACE_CMD, buildRaceFrame } from "../lib/race";
 import type { FirmwareVerificationResult } from "../lib/yfy";
 import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
@@ -264,8 +273,9 @@ export function FirmwareTab() {
   const connectedProject = urls?.project ?? null;
   const connectedFilterLabel =
     connectedProject ?? (hr ? "HR (BullSuper)" : huilian ? "Huilian" : null);
+  const catalogAll = [...COMMUNITY_FIRMWARES, ...CUSTOM_FIRMWARE_ENTRIES];
   const catalogModels = Array.from(
-    new Set(COMMUNITY_FIRMWARES.map((f) => f.modelId)),
+    new Set(catalogAll.map((f) => f.modelId)),
   );
   const isEntryCompatible = (entry: CommunityFirmwareEntry): boolean => {
     const model = modelOf(entry.modelId);
@@ -276,21 +286,27 @@ export function FirmwareTab() {
       entryProject: entry.targetProject ?? model?.yfyProject,
     });
   };
-  const visibleCatalog = COMMUNITY_FIRMWARES.filter((fw) => {
+  const visibleCatalog = catalogAll.filter((fw) => {
     if (connectedFilterLabel && modelFilter === "all")
       return isEntryCompatible(fw);
     if (modelFilter !== "all") return fw.modelId === modelFilter;
     return true;
   });
   const otherModelCount = connectedFilterLabel
-    ? COMMUNITY_FIRMWARES.filter((fw) => !isEntryCompatible(fw)).length
+    ? catalogAll.filter((fw) => !isEntryCompatible(fw)).length
     : 0;
   const recommendedCatalog = visibleCatalog.filter((fw) => fw.recommended);
   const officialCatalog = visibleCatalog.filter(
     (fw) => !fw.recommended && fw.channel === "official",
   );
   const otherModCatalog = visibleCatalog.filter(
-    (fw) => !fw.recommended && fw.channel !== "official",
+    (fw) =>
+      !fw.recommended &&
+      fw.channel !== "official" &&
+      !isCustomFirmwareEntry(fw),
+  );
+  const customCatalog = visibleCatalog.filter((fw) =>
+    isCustomFirmwareEntry(fw),
   );
   const busy = flash.phase === "flashing" || flash.phase === "committing";
   const locked = busy || flash.phase === "staged";
@@ -1617,6 +1633,207 @@ export function FirmwareTab() {
                     </article>
                   );
                 })}
+              </div>
+            )}
+
+            {/* Our custom source-built firmware (manifest-driven) */}
+            {customCatalog.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="eyebrow flex items-center gap-1.5">
+                  <FlaskConical size={12} /> Custom source-built firmware
+                </div>
+                {customCatalog.map((fw) => {
+                  const model = modelOf(fw.modelId);
+                  const { code, subtitle } = splitVersion(fw.version);
+                  const mm = customModelManifest(fw.id);
+                  const audit = mm?.audit;
+                  return (
+                    <article
+                      key={fw.id}
+                      className="rounded-[14px] border border-teal/40 bg-gradient-to-br from-teal/[0.08] via-well to-coral/[0.04] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        {model && (
+                          <ModelIcon
+                            glyph={model.iconSvg}
+                            family={model.chipset}
+                            size={44}
+                            logo
+                            className="mt-0.5 hidden sm:grid"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="badge badge-teal">
+                              <FlaskConical size={11} /> Custom build
+                            </span>
+                            <span className="badge badge-coral">
+                              Source-built
+                            </span>
+                            {model && (
+                              <ChipBadge
+                                family={model.chipset}
+                                label={model.name.replace(/^AirPods /, "")}
+                              />
+                            )}
+                          </div>
+                          <div className="mt-2 font-mono text-[14px] font-medium tracking-[-0.01em] text-ink">
+                            {code}
+                          </div>
+                          {subtitle && (
+                            <div className="text-[13px] font-medium text-ink-2">
+                              {subtitle}
+                            </div>
+                          )}
+                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">
+                            {fw.notes}
+                          </p>
+                          <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-warn/35 bg-warn/10 px-3 py-2 text-[12px] leading-relaxed text-ink-2">
+                            <ShieldAlert
+                              size={14}
+                              className="mt-0.5 flex-none text-warn"
+                            />
+                            <span>
+                              {CUSTOM_STATUS_LINE}{" "}
+                              {CUSTOM_AUDIT_VERIFIED
+                                ? "The full pre-listing build audit passed for this package — details in the changes listing below."
+                                : "This listing's build audit has not completed yet."}
+                            </span>
+                          </div>
+                          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                            {fw.features.map((f) => (
+                              <span
+                                key={f}
+                                className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                              >
+                                {f}
+                              </span>
+                            ))}
+                          </div>
+                          <details className="group mt-3 rounded-lg border border-line bg-well px-3 py-2">
+                            <summary className="cursor-pointer select-none list-none text-[12px] font-medium text-ink-2 marker:hidden">
+                              <span className="mr-1.5 inline-block transition-transform group-open:rotate-90">
+                                ›
+                              </span>
+                              Full changes in this build
+                            </summary>
+                            <div className="mt-2 space-y-2.5 pb-1">
+                              {CUSTOM_CHANGES.map((sec) => (
+                                <div key={sec.title}>
+                                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                                    {sec.title}
+                                  </div>
+                                  <ul className="mt-1 space-y-0.5">
+                                    {sec.items.map((it) => (
+                                      <li
+                                        key={it}
+                                        className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                                      >
+                                        {it}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                              {mm && (
+                                <div>
+                                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                                    Build audit — {mm.model}
+                                  </div>
+                                  <ul className="mt-1 space-y-0.5">
+                                    <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
+                                      Gate 2 envelope:{" "}
+                                      {audit?.gate2Pass
+                                        ? `${audit.gate2DiffBytesInModuleEnvelope} B inside the MagicPairing module envelope, ${audit.gate2DiffBytesAtHookSites} B at hook sites, ${audit.gate2DiffRangesOutsideEnvelope} ranges outside`
+                                        : "not yet recorded"}
+                                    </li>
+                                    <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
+                                      Byte-diff vs stock:{" "}
+                                      {audit?.cm4DiffVsStockOutsideEnvelope ===
+                                      0
+                                        ? `${audit.cm4DiffVsStockRanges} CM4 ranges, all inside the characterised envelope; NVDM records changed: ${(audit.nvdmRecordDiffVsStock ?? []).join(", ") || "—"}`
+                                        : "not yet recorded"}
+                                    </li>
+                                    <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
+                                      Emulator boot trace:{" "}
+                                      {audit?.bootTraceMatchesShippedV150 &&
+                                      audit.bootTrace
+                                        ? `identical to shipped ULTRA v1.5.0 (${audit.bootTrace.instructions.toLocaleString()} instructions / ${audit.bootTrace.cycles.toLocaleString()} cycles to the same lockup)`
+                                        : "not yet recorded"}
+                                    </li>
+                                    <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
+                                      Package SHA-256:{" "}
+                                      <span className="font-mono text-[11.5px]">
+                                        {mm.packageSha256 ?? "pending build"}
+                                      </span>
+                                    </li>
+                                    <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
+                                      CM4 segment SHA-256:{" "}
+                                      <span className="font-mono text-[11.5px]">
+                                        {mm.segments.cm4.sha256}
+                                      </span>
+                                    </li>
+                                  </ul>
+                                </div>
+                              )}
+                            </div>
+                          </details>
+                          <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                            {hasBundledBinary(fw) ? (
+                              loadButton(fw, "sm")
+                            ) : (
+                              <Button
+                                size="sm"
+                                icon={FileUp}
+                                onClick={() =>
+                                  flashRef.current?.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start",
+                                  })
+                                }
+                              >
+                                Use custom uploader
+                              </Button>
+                            )}
+                            {fw.sha256 && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                icon={Copy}
+                                title={fw.sha256}
+                                onClick={async () => {
+                                  if (await copyText(fw.sha256!))
+                                    toast({
+                                      tone: "info",
+                                      title: "SHA-256 copied",
+                                    });
+                                }}
+                              >
+                                SHA-256 {fw.sha256.slice(0, 8)}…
+                              </Button>
+                            )}
+                          </div>
+                          {fetching?.id === fw.id && (
+                            <ProgressBar
+                              className="mt-3 !h-1.5"
+                              percent={
+                                fetching.total
+                                  ? (fetching.loaded / fetching.total) * 100
+                                  : 8
+                              }
+                              animated
+                            />
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+                {CUSTOM_MANIFEST.followUps.map((note) => (
+                  <p key={note} className="text-[12px] leading-relaxed text-ink-3">
+                    {note}
+                  </p>
+                ))}
               </div>
             )}
 

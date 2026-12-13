@@ -27,6 +27,14 @@ import {
   type CommunityFirmwareEntry,
   SUPPORTED_MODELS,
 } from "./models";
+import { CUSTOM_FIRMWARE_ENTRIES } from "./customFirmware";
+
+/** Community catalog plus our manifest-driven custom builds, so buds
+ * running the source-built firmware verify as a recognised build. */
+const CATALOG_WITH_CUSTOM: CommunityFirmwareEntry[] = [
+  ...COMMUNITY_FIRMWARES,
+  ...CUSTOM_FIRMWARE_ENTRIES,
+];
 
 const YFY_NVKEY_FW_VERSION = 0xfc06;
 
@@ -200,7 +208,7 @@ export async function verifyInstalledFirmware(
   });
 
   const catalogEntries = modelId
-    ? COMMUNITY_FIRMWARES.filter(
+    ? CATALOG_WITH_CUSTOM.filter(
         (e) => e.modelId === modelId && Boolean(e.activePartitions),
       )
     : [];
