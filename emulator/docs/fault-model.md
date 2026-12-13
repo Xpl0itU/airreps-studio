@@ -459,6 +459,27 @@ RHOS/AWS suspects at 0x081FA390 / 0x082966B8 / 0x082954DC,
 addresses re-verified against the image and decomp/names.json;
 all counts are 0 today because the boot parks first).
 
+**Addendum (boot-region dossier, 2026-12-13).** A static census
+of the registry code (docs/boot-region-dossier.md) verifies the
+AH4 claims above — table geometry, descriptor at 0x04024694,
+search at 0x081E5A68, key 3 from the get_base wrapper, corpus
+absence — with two refinements. (1) The scanning function's
+entry is 0x081E5AC8; 0x081E5AD0 above is its third instruction.
+"85 records" is the slot count: at most 84 data records plus
+the terminator. (2) Statically, erased flash does not make the
+*builder* diverge: it counts 85 pseudo-records, builds the
+index, detects duplicate keys (all 0xFFFFFFFF), and returns
+−5 with the built flag clear; the subsequent search for key 3
+then returns −3 and reaches the get_base wrapper's assert
+path. The divergent search observed in the AH4 trace therefore
+reflects the model's descriptor state at that point in the
+run rather than the table format. This is pinned as a
+re-check item for the source-reconstruction landing: with the
+reconstructed region mapped, the boot trace must show the
+build returning 0 and search(3) found, and the erased-flash
+run should be re-examined against the −5/−3 prediction. The
+settling evidence is unchanged.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
