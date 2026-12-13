@@ -20,6 +20,13 @@
 #     toolchain-pinned).
 #   - node >= 22 must be on PATH (the build's audit includes the
 #     emulator boot-trace comparison via emulator/cli.ts).
+#   - a firmware corpus: locally the existing corpus in
+#     ~/workspace/airreps/firmware; in CI, scripts/ci/
+#     stage_corpus.py rebuilds the needed packages + raws from
+#     the committed public/firmware packages (SHA-256 identity
+#     checks first) into a temp dir, exported as
+#     AIRREPS_FIRMWARE_DIR — both scripts/build_custom_firmware.py
+#     and the segment build it drives honour that variable.
 #
 # Exit codes: 0 = rebuild matches the committed packages + manifest;
 # 3 = secrets missing; 4 = toolchain missing or not the pinned
@@ -55,6 +62,39 @@ esac
 if ! command -v node >/dev/null 2>&1; then
   echo "node not found — the boot-trace audit cannot run." >&2
   exit 4
+fi
+
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$REPO_ROOT"
+
+# Corpus staging (see header): the custom build reads the stock +
+# shipped v1.5.0 packages from the corpus, and the segment build
+# it drives reads the stock + ultra150 raws from the same place.
+LOCAL_CORPUS="$HOME/workspace/airreps/firmware"
+if [ -f "$LOCAL_CORPUS/V310.1.865.10_ultra_v150_fota.bin" ] \
+   && [ -f "$LOCAL_CORPUS/unpacked_V310.1.865.10_ultra_v150_fota.bin.raw" ]; then
+  export AIRREPS_FIRMWARE_DIR="$LOCAL_CORPUS"
+  echo "Using local firmware corpus: $LOCAL_CORPUS"
+else
+  CORPUS="$(mktemp -d)/firmware"
+  mkdir -p "$CORPUS"
+  export AIRREPS_FIRMWARE_DIR="$CORPUS"
+  echo "Staging corpus from committed packages into $CORPUS"
+  if ! python3 scripts/ci/stage_corpus.py --dir "$CORPUS" --for custom; then
+    echo "Corpus staging failed — the rebuild was NOT run (see STAGING FAILED above)." >&2
+    exit 1
+  fi
+fi
+
+# The boot-trace audit runs the emulator CLI through vite-node
+# from the repo's node_modules. A CI checkout has none, and the
+# npx fallback cannot resolve the CLI's imports — so install the
+# locked dependencies here (inside this script, like the corpus
+# staging) when they are absent. Locally node_modules exists and
+# this is a no-op.
+if [ ! -x node_modules/.bin/vite-node ]; then
+  echo "Installing node dependencies for the boot-trace audit (npm ci)…"
+  npm ci --no-audit --no-fund
 fi
 
 python3 scripts/build_custom_firmware.py --check

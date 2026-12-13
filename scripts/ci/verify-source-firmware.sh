@@ -4,9 +4,13 @@
 # source-only rule, no CI step may write patch bytes into a firmware
 # image. This script therefore
 #   1. stages a firmware corpus (locally: the existing corpus in
-#      ~/workspace/airreps/firmware; in CI: raws unpacked from the
-#      committed public/firmware packages with the ULTRA oracle's
-#      unpacker — oracles act in their checking role here),
+#      ~/workspace/airreps/firmware; in CI: scripts/ci/stage_corpus.py
+#      rebuilds it from the committed public/firmware packages —
+#      stock and ULTRA v1.5.0 unpacked after SHA-256 identity
+#      checks, the v1.4.x ULTRA images reproduced by the ULTRA
+#      oracle and segment-verified against the shipped values
+#      recorded in decomp/segment-build.md — their ROFS is the
+#      v1.5.0 chime generation and no gate reads it),
 #   2. runs the source build of record (decomp/tools/build_segment.py)
 #      for every model/baseline available: stock and ULTRA v1.4.x
 #      must come out byte-identical, ULTRA v1.5.0 (Gate 2) must pass
@@ -69,34 +73,10 @@ else
   mkdir -p "$CORPUS"
   export AIRREPS_FIRMWARE_DIR="$CORPUS"
   echo "Staging corpus from committed packages into $CORPUS"
-  python3 - "$CORPUS" <<'PY'
-import sys
-from pathlib import Path
-sys.path.insert(0, "decomp/tools")
-import verify_ultra_oracle as bu
-
-corpus = Path(sys.argv[1])
-kv = bu.key_iv()
-jobs = [
-    ("865", "public/firmware/V310.1.865.10_fota.bin",
-     "unpacked_V310.1.865.10_fota.bin.raw"),
-    ("705", "public/firmware/V310.1.705.59_fota.bin",
-     "unpacked_V310.1.705.59_fota.bin.raw"),
-    # The committed *_ultra_fota.bin packages are the shipped
-    # v1.5.0 ULTRA builds (see decomp/tools/verify_ultra_native.py).
-    ("865", "public/firmware/V310.1.865.10_ultra_fota.bin",
-     "unpacked_V310.1.865.10_ultra_v150_fota.bin.raw"),
-    ("705", "public/firmware/V310.1.705.59_ultra_fota.bin",
-     "unpacked_V310.1.705.59_ultra_v150_fota.bin.raw"),
-]
-for model, pkg, raw_name in jobs:
-    cfg = bu.MODELS[model]
-    raw = bu.unpack(Path(pkg).read_bytes(), kv, cfg["bounds"])
-    (corpus / raw_name).write_bytes(raw)
-    print(f"staged {raw_name} from {pkg}")
-PY
-  echo "note: v1.4.x ULTRA raws are not derivable from committed packages;" >&2
-  echo "      the 'ultra' baseline gate is skipped in this environment." >&2
+  if ! python3 scripts/ci/stage_corpus.py --dir "$CORPUS" --for verify; then
+    echo "Corpus staging failed — the segment gates were NOT run (see STAGING FAILED above)." >&2
+    exit 1
+  fi
 fi
 
 # Source build gates.

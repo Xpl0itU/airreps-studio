@@ -53,7 +53,9 @@ HERE = Path(__file__).resolve().parent
 DECOMP = HERE.parent
 NATIVE_ROOT = DECOMP / "src" / "ultra"
 WORK = DECOMP.parent
-CORPUS = Path.home() / "workspace/airreps/firmware"
+CORPUS = Path(os.environ.get(
+    "AIRREPS_FIRMWARE_DIR",
+    str(Path.home() / "workspace/airreps/firmware")))
 
 
 def _resolve_tc_bin():

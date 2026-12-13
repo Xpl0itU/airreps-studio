@@ -66,6 +66,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import struct
 import subprocess
 import sys
@@ -75,7 +76,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SCRIPTS = ROOT / "scripts"
-CORPUS = Path.home() / "workspace/airreps/firmware"
+CORPUS = Path(os.environ.get(
+    "AIRREPS_FIRMWARE_DIR",
+    str(Path.home() / "workspace/airreps/firmware")))
 sys.path.insert(0, str(ROOT / "decomp" / "tools"))
 sys.path.insert(0, str(SCRIPTS))
 import verify_ultra_oracle as bu  # noqa: E402
