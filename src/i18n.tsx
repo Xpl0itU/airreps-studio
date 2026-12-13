@@ -111,6 +111,9 @@ const EN = {
     "macOS Bridge v{version} running · Ready to connect",
   "connect.macHint":
     "On macOS, try BLE (Beta) first (for Airoha AB1562AE & Huilian 0xFFF0), or use the lightweight macOS Bridge for Pro 2 V5.2 TB (#1) and V5.4 Huilian (#6).",
+  "connect.macPickerHintTitle": "Didn’t see your earbuds in Chrome’s picker?",
+  "connect.macPickerHintBody":
+    "On macOS, Chrome’s Bluetooth Serial picker often hides paired replicas (especially after sleep, or on AB1562AE / Huilian). Keep both buds out of the case and try Connect via macOS Bridge or BLE (Beta) below — or quit and reopen Chrome once if they were just paired.",
   "connect.bleHint":
     "BLE (Beta) fallback for Airoha AB1562AE and Huilian 0xFFF0 earbuds. Open the case in pairing mode so Chrome’s BLE picker can see them.",
   "connect.bridgeTitle": "Start the AirReps macOS Bridge",
@@ -1194,6 +1197,9 @@ const ZH: Record<MessageKey, string> = {
   "connect.bridgeDetectedReady": "macOS 蓝牙桥接 v{version} 运行中 · 可直接连接",
   "connect.macHint":
     "在 macOS 上可先尝试 BLE (Beta)（适用于洛达 AB1562AE 及慧联 0xFFF0），或使用轻量级 macOS 蓝牙桥接连接 Pro 2 V5.2 悦虎 (#1) 与 V5.4 慧联 (#6)。",
+  "connect.macPickerHintTitle": "在 Chrome 设备列表中没有看到耳机？",
+  "connect.macPickerHintBody":
+    "在 macOS 上，Chrome 的蓝牙串口选择器经常会隐藏已配对的耳机（尤其是休眠后，或 AB1562AE / 慧联机型）。请将双耳取出充电盒，直接使用下方 macOS 蓝牙桥接或 BLE (Beta) 连接，或在刚配对后完全退出并重新打开 Chrome。",
   "connect.bleHint":
     "BLE (Beta) 备用连接适用于洛达 AB1562AE 与慧联 0xFFF0 耳机。请开盖进入配对模式以便 Chrome BLE 列表发现设备。",
   "connect.bridgeTitle": "启动 AirReps macOS 蓝牙桥接",

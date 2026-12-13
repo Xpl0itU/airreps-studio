@@ -41,6 +41,7 @@ import {
   getFlyccFotaUrls,
   isCatalogEntryCompatible,
   parseFotaPackage,
+  isRofsOnlyFotaPackage,
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
@@ -1005,22 +1006,30 @@ export function FirmwareTab() {
         },
       });
       await commit();
+      const rofsOnly = isRofsOnlyFotaPackage(pkg);
+      const rofsSuffix = rofsOnly
+        ? " Note: ROFS-only chime packs leave the reported OS firmware version (0x1C07) unchanged — check the ROFS hash (0x0431) or listen for the new chimes."
+        : "";
       setFlash({
         phase: "done",
         progress: {
           stage: "complete",
           percent: 100,
           message: isMaxHeadset
-            ? "Firmware installed and rebooting. Wait ~15 seconds for the headset to reconnect."
-            : "Firmware installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
+            ? `${rofsOnly ? "ROFS chime pack" : "Firmware"} installed and rebooting. Wait ~15 seconds for the headset to reconnect.${rofsSuffix}`
+            : `${rofsOnly ? "ROFS chime pack" : "Firmware"} installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.${rofsSuffix}`,
         },
       });
       toast({
         tone: "success",
-        title: "Firmware installed",
+        title: rofsOnly ? "Chime pack installed" : "Firmware installed",
         body: isMaxHeadset
-          ? "Headset verified and rebooting into the new firmware."
-          : "Both buds verified and rebooting into the new firmware.",
+          ? rofsOnly
+            ? "ROFS verified and rebooting. The OS version string stays unchanged."
+            : "Headset verified and rebooting into the new firmware."
+          : rofsOnly
+            ? "ROFS verified and rebooting. The OS version string stays unchanged."
+            : "Both buds verified and rebooting into the new firmware.",
       });
     } catch (e) {
       const cancelled = ctrl.signal.aborted;
@@ -1043,18 +1052,20 @@ export function FirmwareTab() {
     setFlash({ phase: "committing", progress: flash.progress });
     try {
       await commit();
+      const rofsOnly = isRofsOnlyFotaPackage(pkg);
       setFlash({
         phase: "done",
         progress: {
           stage: "complete",
           percent: 100,
-          message:
-            "Firmware committed. Put both buds in the case and close the lid for 5 seconds.",
+          message: rofsOnly
+            ? "ROFS chime pack committed. Put both buds in the case and close the lid for 5 seconds. The reported OS firmware version (0x1C07) intentionally stays unchanged."
+            : "Firmware committed. Put both buds in the case and close the lid for 5 seconds.",
         },
       });
       toast({
         tone: "success",
-        title: "Firmware committed",
+        title: rofsOnly ? "Chime pack committed" : "Firmware committed",
         body: "The earbuds will reboot.",
       });
     } catch (e) {

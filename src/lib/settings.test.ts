@@ -376,6 +376,13 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     expect(resolveModel("V152.6.20.22", { fotaCompany: "H22_cc pro max" })?.id).toBe("max-v3-tb");
     expect(resolveModel("V310.1.865.10.ULTRA")?.id).toBe("pro3-v7-tb");
     expect(resolveModel("V310.1.705.59.ULTRA")?.id).toBe("pro2-v53-tb");
+    expect(
+      resolveModel(null, { modelNumber: "A3063", fotaModule: "AB1563E" })?.id,
+    ).toBe("pro3-v6-tb");
+    expect(
+      resolveModel(null, { modelNumber: "A3065", sdkVersion: "AB1563E_YFY" })
+        ?.id,
+    ).toBe("pro3-v6-tb");
   });
 
   it("reads live EMP status from NVKEY 0xF204 when setting 36 returns 0xFF and polls spatial head-tracking settle", async () => {

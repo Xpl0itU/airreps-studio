@@ -118,6 +118,9 @@ export function resolveModel(
   if (/^(?:A2096|A3184)$/i.test(modelNum)) {
     return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
   }
+  if (/^A306[345]$/i.test(modelNum) && /AB1563/i.test(chipBlob)) {
+    return SUPPORTED_MODELS.find((m) => m.id === "pro3-v6-tb") ?? null;
+  }
   if (
     /^A269[89]$|^A2931$|^A304[789]$/i.test(modelNum) &&
     /AB1562/i.test(chipBlob)

@@ -43,6 +43,7 @@ import {
 } from "./peq";
 import {
   checkFotaProjectMatch,
+  isRofsOnlyFotaPackage,
   crc8Airoha,
   extractProjectCode,
   flashTwsFota,
@@ -754,6 +755,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
           expect(parsed.sha256Valid).toBe(true);
           expect(parsed.isAirohaFotaCompatible).toBe(true);
           expect(parsed.headerSha256).toBe(entry.sha256);
+          expect(isRofsOnlyFotaPackage(parsed)).toBe(entry.id.endsWith("-fs"));
           if (entry.targetProject) {
             expect(parsed.targetProject).toBe(entry.targetProject);
           }
@@ -985,7 +987,7 @@ describe("Huilian (StarFun) protocol & LFSR crypto", () => {
 });
 
 describe("Browser read-only firmware dumper", () => {
-  it("dumps ROFS header region from DemoTransport", async () => {
+  it("dumps ROFS header region from DemoTransport using hardware-true 8-byte 0x0403 header", async () => {
     const transport = new DemoTransport("865.8");
     const race = new RaceClient(transport);
     // Pin the wire layout, not just the round-trip: DemoTransport must

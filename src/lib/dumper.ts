@@ -210,6 +210,7 @@ export async function dumpFlashRegion(
     // address field and the page data; parsing a 7-byte header shifts every
     // dumped page by one byte and drops its true last byte. Proven by the
     // S865 boot-region capture — see docs/boot-region-dossier.md §2.5.
+    // (Upstream v1.10.3's 3af9d66 independently landed the identical parse.)
     if (resp.payload.length < 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
       const statusStr =
