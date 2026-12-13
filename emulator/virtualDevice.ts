@@ -52,11 +52,16 @@ export class VirtualTbDevice implements ByteTransport {
   // --- persistent state (survives simulated reboot) ---
   readonly nvkeys = new Map<number, Uint8Array>();
   readonly peerNvkeys = new Map<number, Uint8Array>();
+  // Index 36 (EMP_MULTIPOINT) is 0xFF, matching the real 865.10/705.59
+  // profile: this firmware exposes no multipoint switch (multipoint is
+  // built in), so YfyDevice.readSettings() falls back to the live EMP
+  // status in NVKEY 0xF204 (seeded [1] below) — the path Studio v1.10.2
+  // added. DemoTransport seeds the same 0xFF for every profile but 865.8.
   readonly settings = new Uint8Array([
     0x0a, 0x01, 0x00, 0x00, 0x02, 0x01, 0x02, 0x02, 0x01, 0x02, 0x50, 0x00,
     0x01, 0x01, 0x01, 0x01, 0x01, 0x4b, 0x4b, 0x20, 0x01, 0x00, 0x01, 0x01,
     0x00, 0x00, 0x00, 0xff, 0x01, 0x01, 0x00, 0x28, 0x28, 0x01, 0x10, 0x00,
-    0x01, 0x00,
+    0xff, 0x00,
   ]);
   private flashByRole: [Map<number, Uint8Array>, Map<number, Uint8Array>] = [new Map(), new Map()];
   private erasedByRole: [Set<number>, Set<number>] = [new Set(), new Set()];
@@ -82,7 +87,7 @@ export class VirtualTbDevice implements ByteTransport {
     this.nvkeys.set(0xf203, enc.encode("AirPods Pro 3"));
     this.nvkeys.set(0xf202, enc.encode("AirPods Pro 3"));
     this.nvkeys.set(0x3901, enc.encode("AirPods Pro 3"));
-    this.nvkeys.set(0xf204, new Uint8Array([1]));
+    this.nvkeys.set(0xf204, new Uint8Array([1])); // EMP live status (1 = multipoint on); read-only to the host
     // Pro DSP Controls (Studio v1.6.0, src/lib/dspControls.ts) stock seeds —
     // without these the UI's initial reads fail and it reports the control
     // "unsupported", even though generic NVKEY write/read-back would work.
