@@ -19,15 +19,22 @@
  *    status PDU), RequestKeys completeness, scoped DeleteKeys.
  *    Optional -DMP_DIAGNOSTICS build mirrors provisioning events to
  *    NVKEY 0xFC21 (analysis tool only, never for release builds).
- *  - AACP Charging Case Sounds surface (from upstream v1.6.0): after
- *    AACP 0x000F notification registration, pushes control 0x31
- *    (In-Case Tone config) + 0x40 (In-Case Tone volume) so iOS enables
- *    "Charging Case Sounds"; handles incoming 0x0009 writes for
- *    0x31/0x40 and the 0x3A direct bearer with echo, NVKEY persistence
- *    and AWS partner sync. State lives in the NV record's spare bytes
- *    (reserved[1] = case_tone_cfg, pad[0] = case_tone_vol + 1), so the
- *    100-byte 0xFC20 layout and mp_prov_migrate compatibility are
- *    unchanged (migration only ever touches reserved[0]).
+ *  - Charging Case Sounds (fork; docs/case-analysis.md D3, borrow item
+ *    B1): the AACP case-tone surface iOS exposes as "Charging Case
+ *    Sounds" — control identifiers 0x31 (config) / 0x40 (volume) —
+ *    which stock TB firmware never presents, so iOS greys the toggle
+ *    out. The module pushes 0x31/0x40 state after AACP registration
+ *    (on the SendKeys-response send path), applies 0x31/0x40 control
+ *    writes with genuine-style echo, and accepts the legacy
+ *    `12 3A 00 01 00 08 [setting]` bearer, keeping both bearers in
+ *    sync. State lives in the NV record's reserved/pad bytes and is
+ *    deliberately NOT aliased to the vendor YFY CASE_CHIME master
+ *    switch (that aliasing is defect D2). The per-event audible
+ *    gating split (B2) is design-only in the case analysis — blocked
+ *    on VP-trigger disassembly — and is not claimed here: this lands
+ *    the iOS settings surface (D3), nothing more. Behaviour follows
+ *    the reference model in emulator/aacpCaseSounds.ts; the Unicorn
+ *    harness asserts the wire bytes against it (--case-sounds).
  * ============================================================================ */
 
 #define MP_NV_MAGIC         0x31504D41u /* 'AMP1' */
@@ -64,13 +71,17 @@
 #define MP_PROV_HAS_HINT  0x02u
 #define MP_PROV_MASK      (MP_PROV_HAS_KEY | MP_PROV_HAS_HINT)
 
-/* AACP Charging Case Sounds control IDs (upstream v1.6.0). The setting
- * is persisted inside mp_nv_record_t's spare bytes: reserved[1] holds
- * the 0x31 config (0 = default ON, 1 = ON, 2 = OFF) and pad[0] holds
- * the 0x40 volume + 1 (0 = default 100, 1..101 => 0..100). Zero-filled
- * records from any earlier build therefore read as the defaults. */
-#define AACP_CTRL_CASE_TONE_CFG 0x31u
-#define AACP_CTRL_CASE_TONE_VOL 0x40u
+/* Case-tone state (D3/B1), stored in the NV record's spare bytes:
+ * reserved[1] carries the flags, pad[0] the volume. Records written
+ * before this feature existed have both zero, which the INIT flag
+ * distinguishes from a stored "off / volume 0" state; mp_case_migrate()
+ * applies the genuine defaults (enabled, volume 100) on load/receipt.
+ * The fields ride inside the existing 100-byte record, so the AWS
+ * partner sync carries them unchanged. */
+#define MP_CASE_INIT      0x01u  /* reserved[1]: case fields are valid */
+#define MP_CASE_ENABLED   0x02u  /* reserved[1]: case tone enabled */
+#define MP_CASE_VOLUME_DEFAULT 100u
+#define MP_EV_CASE_TONE   0x0Fu  /* diagnostics: case-tone write applied */
 
 typedef struct __attribute__((packed)) {
     uint32_t magic;
@@ -220,23 +231,29 @@ static int mp_prov_migrate(mp_state_t *st) {
     return 0;
 }
 
-static uint8_t mp_case_tone_cfg(const mp_state_t *st) {
-    return (st && st->nv.reserved[1] == 0x02u) ? 0x02u : 0x01u;
+/* Case-tone accessors (D3/B1). The volume is clamped at read time as
+ * well as at write time, so a record carrying an out-of-range byte
+ * (e.g. written by a partner on other firmware) can never push an
+ * invalid value to the host. */
+static uint8_t mp_case_enabled(const mp_state_t *st) {
+    return (st->nv.reserved[1] & MP_CASE_ENABLED) ? 1u : 0u;
+}
+static void mp_case_set_enabled(mp_state_t *st, uint8_t on) {
+    if (on) st->nv.reserved[1] |= MP_CASE_ENABLED;
+    else    st->nv.reserved[1] &= (uint8_t)~MP_CASE_ENABLED;
+}
+static uint8_t mp_case_volume(const mp_state_t *st) {
+    return st->nv.pad[0] > 100u ? 100u : st->nv.pad[0];
 }
 
-static uint8_t mp_case_tone_vol(const mp_state_t *st) {
-    if (st && st->nv.pad[0] >= 1u && st->nv.pad[0] <= 101u) {
-        return (uint8_t)(st->nv.pad[0] - 1u);
-    }
-    return 100u;
-}
-
-static void mp_send_aacp_ctrl(uint8_t slot, uint8_t id, uint8_t val) {
-    uint8_t pkt[11] = {
-        0x04u, 0x00u, 0x04u, 0x00u,
-        0x09u, 0x00u, id, val, 0x00u, 0x00u, 0x00u
-    };
-    fw_newton_send_aacp(slot, pkt, (uint16_t)sizeof(pkt));
+/* Apply the genuine defaults to a record that predates the case-tone
+ * fields. Returns 1 if the record changed. Called on NV load and on
+ * AWS partner receipt, like mp_prov_migrate(). */
+static int mp_case_migrate(mp_state_t *st) {
+    if (st->nv.reserved[1] & MP_CASE_INIT) return 0;
+    st->nv.reserved[1] |= (uint8_t)(MP_CASE_INIT | MP_CASE_ENABLED);
+    st->nv.pad[0] = MP_CASE_VOLUME_DEFAULT;
+    return 1;
 }
 
 #ifdef MP_DIAGNOSTICS
@@ -535,81 +552,85 @@ static void mp_send_aacp_keys(mp_state_t *st, uint8_t slot, uint16_t mask) {
     fw_newton_send_aacp(slot, pkt, off);
 }
 
-/* Hooked on the tail of AACP 0x000F notification registration (upstream
- * v1.6.0): calls the stock post-reg routine, then pushes the 0x31 + 0x40
- * case-sound state so iOS enables the native "Enable Charging Case
- * Sounds" toggle. */
-void mp_aacp_post_reg_hook(uint8_t slot) {
-    fw_aacp_post_reg(slot);
-    mp_state_t *st = mp_get_state();
-    if (!st) return;
-    mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, mp_case_tone_cfg(st));
-    mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_VOL, mp_case_tone_vol(st));
+/* ============================================================================
+ * Charging Case Sounds (D3/B1): AACP case-tone surface.
+ * Wire formats are the reference model's (emulator/aacpCaseSounds.ts):
+ * a control packet is 04 00 04 00 | 09 00 | [id][value] 00 00 00;
+ * AACP booleans are 0x01 = on / 0x02 = off; the legacy bearer is
+ * 12 3A 00 01 00 08 [00 = on / 01 = off] (inverted polarity).
+ * ============================================================================ */
+static void mp_send_case_tone_config(mp_state_t *st, uint8_t slot) {
+    uint8_t pkt[11] = { 0x04u, 0x00u, 0x04u, 0x00u, 0x09u, 0x00u, 0x31u,
+                        mp_case_enabled(st) ? 0x01u : 0x02u,
+                        0x00u, 0x00u, 0x00u };
+    fw_newton_send_aacp(slot, pkt, 11u);
 }
 
-/* Hooked on the AACP 0x0009 unknown control-ID fallback (via
- * mp_aacp_ctrl_trampoline). Handles 0x31 & 0x40 writes with NVKEY
- * persistence, AWS partner sync, and genuine-style AACP echo.
- * Returns 1 if handled, 0 to run the stock path. */
-uint32_t mp_aacp_handle_ctrl(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) {
-    if (pkt_len < 8u) return 0;
-    uint8_t id = pkt[6];
-    if (id != AACP_CTRL_CASE_TONE_CFG && id != AACP_CTRL_CASE_TONE_VOL) return 0;
+static void mp_send_case_tone_volume(mp_state_t *st, uint8_t slot) {
+    uint8_t pkt[11] = { 0x04u, 0x00u, 0x04u, 0x00u, 0x09u, 0x00u, 0x40u,
+                        mp_case_volume(st), 0x00u, 0x00u, 0x00u };
+    fw_newton_send_aacp(slot, pkt, 11u);
+}
 
-    mp_state_t *st = mp_get_state();
-    if (!st) return 1;
-
-    if (id == AACP_CTRL_CASE_TONE_CFG) {
-        uint8_t v = pkt[7];
-        if (v == 0x01u || v == 0x02u) {
-            if (st->nv.reserved[1] != v) {
-                st->nv.reserved[1] = v;
-                mp_save_nv(st, 1);
-            }
-            mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, v);
-        } else {
-            mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, mp_case_tone_cfg(st));
-        }
-        return 1;
-    }
-
-    /* id == AACP_CTRL_CASE_TONE_VOL (0x40), clamped 0..100 */
-    uint8_t vol = (pkt[7] > 100u) ? 100u : pkt[7];
-    uint8_t enc = (uint8_t)(vol + 1u);
-    if (st->nv.pad[0] != enc) {
-        st->nv.pad[0] = enc;
-        mp_save_nv(st, 1);
-    }
-    mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_VOL, vol);
-    return 1;
+/* The post-registration state push whose absence is the D3 mechanism:
+ * genuine buds push their current value for every supported control
+ * identifier after the host's 0x000F registration, and iOS builds its
+ * settings UI from that push. */
+static void mp_push_case_tone_state(mp_state_t *st, uint8_t slot) {
+    mp_send_case_tone_config(st, slot);
+    mp_send_case_tone_volume(st, slot);
 }
 
 uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) {
+    /* D3/B1: the legacy 12 3A bearer for the same setting. It does not
+     * carry the AACP header, so it is matched before the header-based
+     * dispatch below. Applying it keeps the 0x31 view in sync: the
+     * answer is the 0x31 config packet with the new state. */
+    if (pkt_len == 7u && pkt[0] == 0x12u && pkt[1] == 0x3Au &&
+        pkt[2] == 0x00u && pkt[3] == 0x01u && pkt[4] == 0x00u &&
+        pkt[5] == 0x08u) {
+        mp_state_t *st = mp_get_state();
+        if (!st) return 1;
+        mp_case_migrate(st);
+        mp_case_set_enabled(st, pkt[6] == 0x00u);
+        mp_save_nv(st, 1);
+        mp_diag_event(st, MP_EV_CASE_TONE);
+        mp_send_case_tone_config(st, slot);
+        return 1;
+    }
+
     if (pkt_len < 6u || pkt[5] != 0x00u) return 0;
     uint8_t op = pkt[4];
-    if (op != 0x30u && op != 0x31u && op != 0x32u && op != 0x3Au) return 0;
+
+    /* D3/B1: control-command writes (opcode 0x0009) for the case-tone
+     * identifiers. Only 0x31/0x40 are claimed; every other identifier
+     * (e.g. the buds' own chime volume 0x1F) returns 0 so stock's
+     * handling is untouched. Writes apply, persist (partner-synced),
+     * and echo with the new state, as genuine buds do. */
+    if (op == 0x09u) {
+        if (pkt_len < 11u) return 0;
+        uint8_t id = pkt[6];
+        if (id != 0x31u && id != 0x40u) return 0;
+        mp_state_t *st = mp_get_state();
+        if (!st) return 1;
+        mp_case_migrate(st);
+        if (id == 0x31u) {
+            mp_case_set_enabled(st, pkt[7] == 0x01u);
+            mp_save_nv(st, 1);
+            mp_send_case_tone_config(st, slot);
+        } else {
+            st->nv.pad[0] = pkt[7] > 100u ? 100u : pkt[7];
+            mp_save_nv(st, 1);
+            mp_send_case_tone_volume(st, slot);
+        }
+        mp_diag_event(st, MP_EV_CASE_TONE);
+        return 1;
+    }
+
+    if (op != 0x30u && op != 0x31u && op != 0x32u) return 0;
 
     mp_state_t *st = mp_get_state();
     if (!st) return 1;
-
-    /* op == 0x3A: legacy/direct charging-case-sound bearer (upstream
-     * v1.6.0; 0x00 = on, 0x01 = off). */
-    if (op == 0x3Au) {
-        if (pkt_len >= 7u) {
-            uint8_t setting = (pkt_len >= 11u && pkt[6] == 0x00u && pkt[7] == 0x01u &&
-                               pkt[8] == 0x00u && pkt[9] == 0x08u)
-                                  ? pkt[10] : pkt[6];
-            if (setting == 0x00u || setting == 0x01u) {
-                uint8_t cfg = (setting == 0x00u) ? 0x01u : 0x02u;
-                if (st->nv.reserved[1] != cfg) {
-                    st->nv.reserved[1] = cfg;
-                    mp_save_nv(st, 1);
-                }
-                mp_send_aacp_ctrl(slot, AACP_CTRL_CASE_TONE_CFG, cfg);
-            }
-        }
-        return 1;
-    }
 
     if (op == 0x30u) {
         if (pkt_len >= 8u) {
@@ -792,6 +813,14 @@ void mp_aacp_send_0031_hook(uint8_t slot, const uint8_t *orig_buf, uint16_t orig
         return;
     }
     mp_send_aacp_keys(st, slot, 0x0005u);
+    /* D3/B1: this send path runs in the post-registration phase of the
+     * AACP session (the host registers with 0x000F, then requests
+     * keys), so append the case-tone state push here: 0x31 + 0x40
+     * with current values, in the same control-packet format as the
+     * rest of the bud's push. Without it iOS has no state to attach
+     * the "Charging Case Sounds" toggle to (the D3 grey-out). */
+    mp_case_migrate(st);
+    mp_push_case_tone_state(st, slot);
     /* Opportunistically sync keys to Partner whenever Agent talks to an Apple host */
     fw_aws_sync_send(MP_AWS_EVENT_ID, &st->nv, (uint16_t)sizeof(st->nv));
 }
@@ -817,6 +846,7 @@ uint32_t mp_aws_rx_handle(const uint8_t *data, uint32_t len) {
         /* A partner on the shipped build syncs records whose
          * provisioning bits were never written; upgrade in place. */
         mp_prov_migrate(st);
+        mp_case_migrate(st);
         mp_save_nv(st, 0); /* Persist locally on Partner; do NOT echo back */
         if (irk_changed) mp_rotate_ble_rpa(st);
     }
@@ -849,8 +879,10 @@ void mp_init_hook(void) {
     if (st->nv.acc_ratchet == 0u) st->nv.acc_ratchet = 1u;
     /* Upgrade a record written by the shipped build (provisioning
      * bits clear, has_cloud_keys set) so the accumulating state
-     * machine starts from the truth the record already claims. */
-    if (mp_prov_migrate(st)) mp_save_nv(st, 0);
+     * machine starts from the truth the record already claims. The
+     * case-tone migration rides the same save: a record predating the
+     * case-tone fields starts from the genuine defaults. */
+    if (mp_prov_migrate(st) | mp_case_migrate(st)) mp_save_nv(st, 0);
 
 #ifdef MP_DIAGNOSTICS
     {

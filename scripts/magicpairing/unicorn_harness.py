@@ -33,6 +33,15 @@ mocks that record everything, and then exercises the real module code:
     mirror in NVKEY 0xFC21. These vectors assert the NEW behaviour;
     they fail against the shipped module by design (that is the gap
     they close), so shipped characterisation runs omit --anydevice;
+  * charging case sounds (docs/case-analysis.md D3/B1; only with
+    --case-sounds) — the AACP case-tone surface (0x31 config / 0x40
+    volume): post-registration state push on the SendKeys send path,
+    control writes with echo, the legacy 12 3A bearer kept in sync,
+    clamping, non-claiming of other control identifiers, and
+    pre-feature record migration to the genuine defaults. Wire bytes
+    are asserted against the reference model
+    emulator/aacpCaseSounds.ts. Also new behaviour: these vectors fail
+    against the shipped module by design;
   * mp_atci_stub + the ATCI table entries (finding F8) when a full CM4
     image is supplied via --cm4.
 
@@ -584,6 +593,8 @@ class Harness:
         pend_key = ref_kdf1(acc_key, host_ratchet - 1)
         siv_key = ref_kdf2(pend_key)
         ok = msg2[0] == 0x02 and msg2[1] == 0x01
+        self.check("Msg2 is the 69-byte TLV-structured form (v1.5.0 format)",
+                   len(msg2) == 69)
         siv_ct = None
         if ok:
             t, ln = struct.unpack_from("<HH", msg2, 3)
@@ -793,6 +804,81 @@ class Harness:
                       f"{'happens to match' if matches else 'does NOT match'} "
                       f"the reference (uninitialised-output path)")
 
+    def test_case_sounds(self):
+        print("== charging case sounds (case-analysis D3/B1) ==")
+        CFG_ON = bytes([0x04, 0x00, 0x04, 0x00, 0x09, 0x00, 0x31, 0x01,
+                        0x00, 0x00, 0x00])
+        CFG_OFF = bytes([0x04, 0x00, 0x04, 0x00, 0x09, 0x00, 0x31, 0x02,
+                         0x00, 0x00, 0x00])
+
+        def vol(v):
+            return bytes([0x04, 0x00, 0x04, 0x00, 0x09, 0x00, 0x40, v,
+                          0x00, 0x00, 0x00])
+
+        def write(pkt):
+            self.sent_aacp.clear()
+            self.put(pkt, self.buf)
+            rc = self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+            return rc, [p for _, p in self.sent_aacp]
+
+        def raw():
+            rec = self._nv_record()
+            return rec["raw"] if rec else b""
+
+        self.check("defaults at init: INIT+ENABLED flags set, volume 100",
+                   len(raw()) == 100 and (raw()[7] & 0x03) == 0x03
+                   and raw()[98] == 100)
+
+        # Post-registration push: keys response, then 0x31, then 0x40.
+        self.sent_aacp.clear()
+        self.call("mp_aacp_send_0031_hook", 0, self.buf, 0)
+        sent = [p for _, p in self.sent_aacp]
+        self.check("push = keys packet, 0x31 config (on), 0x40 volume (100)",
+                   len(sent) == 3 and sent[0][4] == 0x31
+                   and sent[1] == CFG_ON and sent[2] == vol(100),
+                   f"sent={[p.hex() for p in sent]}")
+
+        # Control writes: apply + persist + echo.
+        rc, resp = write(CFG_OFF)
+        self.check("0x31 write off: handled, echoed, persisted",
+                   rc == 1 and resp == [CFG_OFF] and (raw()[7] & 0x02) == 0)
+        rc, resp = write(CFG_ON)
+        self.check("0x31 write on: handled, echoed, persisted",
+                   rc == 1 and resp == [CFG_ON] and (raw()[7] & 0x02) == 0x02)
+        rc, resp = write(vol(150))
+        self.check("0x40 write 150: clamped to 100 in echo and record",
+                   rc == 1 and resp == [vol(100)] and raw()[98] == 100)
+        rc, resp = write(vol(55))
+        self.check("0x40 write 55: echoed and persisted",
+                   rc == 1 and resp == [vol(55)] and raw()[98] == 55)
+
+        # Other control identifiers stay stock's business.
+        rc, resp = write(bytes([0x04, 0x00, 0x04, 0x00, 0x09, 0x00, 0x1F,
+                                0x32, 0x00, 0x00, 0x00]))
+        self.check("0x09 write for identifier 0x1F: NOT claimed",
+                   rc == 0 and resp == [])
+
+        # The legacy 12 3A bearer: applies, and the answer syncs 0x31.
+        rc, resp = write(bytes([0x12, 0x3A, 0x00, 0x01, 0x00, 0x08, 0x01]))
+        self.check("12 3A off: handled, 0x31 config (off) returned, persisted",
+                   rc == 1 and resp == [CFG_OFF] and (raw()[7] & 0x02) == 0)
+        rc, resp = write(bytes([0x12, 0x3A, 0x00, 0x01, 0x00, 0x08, 0x00]))
+        self.check("12 3A on: handled, 0x31 config (on) returned, persisted",
+                   rc == 1 and resp == [CFG_ON] and (raw()[7] & 0x02) == 0x02)
+
+        # The push reflects the CURRENT state, not the defaults.
+        write(CFG_OFF)
+        self.sent_aacp.clear()
+        self.call("mp_aacp_send_0031_hook", 0, self.buf, 0)
+        sent = [p for _, p in self.sent_aacp]
+        self.check("push after writes: 0x31 (off), 0x40 (55)",
+                   len(sent) == 3 and sent[1] == CFG_OFF
+                   and sent[2] == vol(55))
+
+        # Restore defaults for the groups that run after this one.
+        write(CFG_ON)
+        write(vol(100))
+
     def test_ble_adv(self):
         print("== BLE advertisement encryption ==")
         rec = self._nv_record()
@@ -888,6 +974,28 @@ def test_migration(model, module, symbols, cm4):
     return h.failures
 
 
+def test_case_migration(model, module, symbols, cm4):
+    """A record written before the case-tone fields existed
+    (reserved[1]/pad zero) must gain the genuine defaults at init —
+    case tone enabled, volume 100 — without disturbing the rest of
+    the record (D3/B1)."""
+    print("== pre-case-sounds record migration (D3/B1) ==")
+    h = Harness(model, module, symbols, cm4)
+    irk, enc = bytes(range(0x20, 0x30)), bytes(range(0x30, 0x40))
+    rec = bytearray(100)
+    struct.pack_into("<I", rec, 0, 0x31504D41)  # 'AMP1'
+    rec[12:28], rec[28:44] = irk, enc
+    h.nv[0xFC20] = bytes(rec)
+    h.call("mp_init_hook")
+    r = h._nv_record()
+    raw = r["raw"] if r else b""
+    h.check("migration set INIT+ENABLED and volume 100",
+            len(raw) == 100 and (raw[7] & 0x03) == 0x03 and raw[98] == 100)
+    h.check("migration kept identity material",
+            r is not None and r["irk"] == irk and r["enc"] == enc)
+    return h.failures
+
+
 def test_diagnostics(h):
     """Diagnostics build (P6): the provisioning flow above must have
     been mirrored into the scratch NVKEY 0xFC21 ring record."""
@@ -951,6 +1059,11 @@ def main():
                          "these assert the NEW behaviour and fail "
                          "against the shipped module by design — omit "
                          "for shipped-behaviour characterisation runs")
+    ap.add_argument("--case-sounds", action="store_true",
+                    help="also run the charging-case-sounds vectors "
+                         "(case-analysis D3/B1) and the pre-feature "
+                         "record-migration test; new behaviour, fails "
+                         "against the shipped module by design")
     args = ap.parse_args()
 
     with open(args.module, "rb") as f:
@@ -978,6 +1091,8 @@ def main():
     h.test_handshake()
     if args.anydevice:
         h.test_anydevice()
+    if args.case_sounds:
+        h.test_case_sounds()
     h.test_ble_adv()
     h.test_deletekeys(args.expect_deletekeys)
     h.test_atci(atci_cm4)
@@ -987,6 +1102,8 @@ def main():
             test_diagnostics(h)
             failures = list(h.failures)
         failures += test_migration(args.model, module, symbols, cm4)
+    if args.case_sounds:
+        failures += test_case_migration(args.model, module, symbols, cm4)
     print()
     if failures:
         print(f"RESULT: {len(failures)} FAILURE(S): {failures}")
