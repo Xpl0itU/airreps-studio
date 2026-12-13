@@ -74,28 +74,35 @@ registration structure was found in the image. Current state:
   word pairs with `<<1` shifts — **samples on this path are carried
   as 32-bit words**, and 64 is a proven inner-kernel iteration count
   (frame-size evidence, §6.2).
-* **[PROVEN] Boot does not create streams.** In a 10M-instruction
-  boot neither `anc_init` nor the stream init is called; the
-  work-buffer guard `*(0x0456C6C0+0x31C)` stays 0 and ANC struct A
-  stays zeroed. Streams are created on demand (stream-open), not at
-  reset.
-* **Execution status (tranche 8, updated by Tasks AA, AC, AV
-  and BB):** `XtensaCore.callLive` invokes entry points on the
-  booted core. `anc_init` (XIP `0x08065130`) executes **3,717
-  instructions** of real code (the `0x0427AE38` word that
-  stopped it at ~2.9k is the `movra` TIE, settled and
-  implemented by Task AV) and faults inside its registration
-  loop at XIP `0x080651AD` — **not** on an instruction and not
-  on a firmware object: its registration call subtree rotates
-  the windowed register file full-circle into anc_init's own
-  live window and overwrites its a4/a2, because this core
-  never raises the window overflow/underflow exceptions that
-  would spill/refill them (the core's PS_WOE gate tests bit
-  14; the firmware's PS carries WOE at bit 18 — measured in
-  full in xtensa-execution.md, Task BB section). On hardware
-  the spill/fill handlers preserve the registers and anc_init
-  proceeds as coded. `stream_init` (XIP `0x08067368`) executes
-  **1,645 instructions**: its first action, the table slot-0
+* **[PROVEN] Boot does not create streams.** The boot (which
+  since Task BF stops at instruction 399,892 on an unidentified
+  density word, xtensa-execution.md) never calls `anc_init` or
+  the stream init; the work-buffer guard `*(0x0456C6C0+0x31C)`
+  stays 0 and ANC struct A stays zeroed. Streams are created on
+  demand (stream-open), not at reset.
+* **Execution status (tranche 8, updated by Tasks AA, AC, AV,
+  BB and BF):** `XtensaCore.callLive` invokes entry points on
+  the booted core. `anc_init` (XIP `0x08065130`) **completes**
+  (Task BF): on the pre-fix core it executed 3,717 instructions
+  of real code (the `0x0427AE38` word that stopped it at ~2.9k
+  is the `movra` TIE, settled and implemented by Task AV) and
+  faulted inside its registration loop at XIP `0x080651AD` —
+  **not** on an instruction and not on a firmware object: its
+  registration call subtree rotated the windowed register file
+  full-circle into anc_init's own live window and overwrote
+  its a4/a2, because the core never raised the window
+  overflow/underflow exceptions that would spill/refill them
+  (the core's PS_WOE gate tested bit 14; the firmware's PS
+  carries WOE at bit 18 — measured in full in
+  xtensa-execution.md, Task BB section). With PS_WOE
+  corrected to bit 18 (Task BF) the firmware's own spill/fill
+  handlers preserve the registers and anc_init proceeds as
+  coded: 7,404 instructions, 7 overflows / 2 underflows in its
+  subtree, returns 6 (the six registered devices), with the
+  timer handle and six device handles stored in structs A/B
+  exactly as coded. `stream_init` (XIP `0x08067368`) executes
+  **1,711 instructions** (1,645 pre-fix; the endpoint is
+  unchanged): its first action, the table slot-0
   call (XIP `0x08067954`), asks the DSP-middleware parameter
   service for `hw_vivid_pt_default_function_parameter` and
   gets NULL, and the portable layer's assert reporter invokes
@@ -430,7 +437,8 @@ not from this image.
    zero-overhead LOOP semantics (loop-back only on fall-through
    into LEND), which the density work exposed via the framework
    strchr/strtol. stream_init no longer stops on an instruction:
-   it runs 1,645 instructions and ends in the firmware's
+   it runs 1,711 instructions (1,645 on the pre-Task-BF core;
+   same endpoint) and ends in the firmware's
    fatal-error handler — **Task BB named the exact missing
    input**: the DSP-middleware parameter registration for
    `hw_vivid_pt_default_function_parameter` (74 bytes), which
@@ -456,6 +464,13 @@ not from this image.
    (TIE) documentation for this core configuration, a hardware
    differential, or a fully-symbolised in-flow site. Semantics
    deliberately not guessed; the core fails loud on them.
+   Task BF addendum: r=8 is now dynamically confirmed in-flow
+   — the DSP boot, with window exceptions live, reaches the
+   word 0x824D (r=8, s=2, t=4) at XIP 0x0804A7D2 (file
+   0x367D2) inside a fixed-point multiply helper and stops
+   there (instruction 399,892); the site is a genuine in-flow
+   occurrence, not a census artefact, and it is the boot's
+   current furthest point.
 8. **Undecoded instruction at `0x0427AE38`** (tranche 8; localised
    by Task AC) → **CLOSED (Task AV).** The encoding `0xEB1390`
    (RRR space, op1=0xB/op2=0xE, bits[15:12]=1) is the vendor TIE
@@ -475,3 +490,9 @@ not from this image.
    0x40000) is recorded in xtensa-execution.md and deliberately
    deferred to its own regression pass, since it changes every
    windowed execution path including the pinned boot.
+   **Correction applied (Task BF):** PS_WOE = 0x40000 (and
+   the reset PS loads the same constant); anc_init now
+   completes on the booted core (7,404 instructions, returns
+   6, handles stored as coded — §1.2), and the boot's furthest
+   point moved to the unidentified density word in item 7.
+   This item's anc_init blocker is closed.

@@ -107,16 +107,14 @@ export interface AncProcessor {
 
 /**
  * Firmware processor: the bridge-to-SoC wiring point. Status: the
- * Xtensa core boots the DSP firmware to its RTOS steady state and
- * anc_init / stream_init execute on the live core, but the per-frame
- * process entry does not yet run end-to-end — anc_init runs 3,717
- * instructions and faults in its registration loop because the core
- * never raises window overflow/underflow exceptions (its PS_WOE
- * gate tests bit 14; the firmware's PS carries WOE at bit 18), so
- * the registration call subtree wraps the register file and
- * overwrites anc_init's live window; stream_init dies in the
- * hw_vivid portable layer's library-not-loaded fatal (the DSP
- * middleware's parameter registration for
+ * Xtensa core boots the DSP firmware and anc_init now completes
+ * on the live core (Task BF corrected the core's PS_WOE gate to
+ * ISA bit 18, so the firmware's window spill/fill handlers run
+ * and anc_init's registration subtree no longer overwrites its
+ * own live window), but the per-frame process entry does not yet
+ * run end-to-end — stream_init dies in the hw_vivid portable
+ * layer's library-not-loaded fatal (the DSP middleware's
+ * parameter registration for
  * hw_vivid_pt_default_function_parameter, performed by the stream
  * framework's library-load sequence at stream-open, is missing);
  * and the process entry itself (driven with a constructed ctx)
@@ -131,7 +129,7 @@ export class FirmwareAncProcessor implements AncProcessor {
   readonly name = "firmware-dsp (per-frame process blocked: MAC-dialect kernel word at XIP 0x0806764A)";
   process(_frame: FrameSet): AncFrameResult {
     throw new Error(
-      "ANC firmware per-frame path not yet reachable: the DSP boots to its RTOS steady state and anc_init/stream_init run on the live Xtensa core, but anc_init faults in its registration loop (the core's window-exception gate never opens for the firmware's PS layout, so its call subtree overwrites its live window), stream_init dies in the firmware's library-not-loaded fatal (the hw_vivid_pt parameter registration a stream-open library-load performs is missing), and the process entry stops at the unidentified MAC-dialect word 0x601514 at XIP 0x0806764A (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
+      "ANC firmware per-frame path not yet reachable: the DSP boots on the live Xtensa core and anc_init completes there, but stream_init dies in the firmware's library-not-loaded fatal (the hw_vivid_pt parameter registration a stream-open library-load performs is missing), and the process entry stops at the unidentified MAC-dialect word 0x601514 at XIP 0x0806764A (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
     );
   }
 }

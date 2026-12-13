@@ -94,18 +94,34 @@ boot code actually does:
   in the xtensa.ts comment).
 
 **Boot result (S865 DSP0, standalone core):** `boot()` runs the full
-reset path — TLB programming, vector/data init, scatter copy — into
-an RTOS steady state: a small hot-PC set (scheduler/idle polling the
-timer MMIO) with a repeating period, still running at the 12M
-instruction mark, **zero faults, zero window overflow/underflow
-exceptions taken** (the exceptions are in fact never raised in
-this core at all — the PS_WOE gate defect characterised in the
-Task BB section below; the boot's call chains simply never wrap
-the register ring into a live window). The stream-function pointer table at
+reset path — TLB programming, vector/data init, scatter copy — and,
+since Task BF corrected PS_WOE to ISA bit 18 (the gate defect
+characterised in the Task BB section below), the firmware's window
+overflow/underflow exceptions now fire (first overflow at
+instruction 340,760; 10 overflows / 8 underflows over the run).
+Execution is identical to the pre-fix core until that first
+overflow. The deep registration chain that used to wrap the
+register ring and silently corrupt itself now spills/refills
+correctly, completes more of its work (the region-TLB programming
+runs three more times, at instructions ~346,199 / 346,696 /
+346,884 — 48 TLB writes in total), and at instruction 399,459
+enters a fixed-point helper cluster (XIP 0x0804A7xx) that the
+pre-fix boot never reached in 12M instructions (verified by a PC
+watch over a full 12M pre-fix run: never entered). At instruction
+**399,892** the boot stops, fail-loud, on the word **0x824D at
+XIP 0x0804A7D2 (file 0x367D2)** — an unidentified Airoha TIE
+density-group encoding (op0=0xD, sub-opcode **r=8**, s=2, t=4;
+the register-operation class Task AC narrowed r=8/r=9 to),
+inside a small multiply helper (entry XIP 0x0804A7BC:
+entry/l32r/mul16s/addi.n/mulsh/extui/srai/add.n/<0x824D>/...,
+called via callx8 at 0x0804A898). The pre-fix "RTOS steady state
+at 12M, zero faults" result was an artefact of the gate defect:
+the boot only settled because the chain leading here had already
+destroyed its own window. The stream-function pointer table at
 0x045451F0 is populated by the boot's own data initialisation (it is
 initialised image data, file 0xA7900 — see
 anc-audio-interface.md §1.2). Streams are NOT created at boot:
-anc_init and stream_init are never called in 10M instructions.
+anc_init and stream_init are never called during the boot.
 
 **Registration path (static, proven):** stream functions register in
 a static table of 16-byte `{id, 0, fnA, fnB}` records (image file
@@ -156,8 +172,22 @@ method). On the booted core:
   RRR space op1=0xB/op2=0xE — is **settled and implemented**
   (Task AV): it is the vendor TIE return-address rotation insert,
   mnemonic `movra` in this core; see the dedicated section below.
-- `stream_init` (0x08067368) executes **1,645 instructions**
-  (Task AC count; chain identified by Task BB). Its first
+  **Task BF supersedes this bullet's furthest point:** with
+  PS_WOE corrected to ISA bit 18, anc_init **completes** — 7,404
+  instructions (7 window overflows, 2 underflows in its subtree,
+  all handled by the firmware's own handlers) and it returns 6,
+  the six registered devices. Its effects land exactly as coded:
+  the timer-create heap handle (0x0454E7C0) at struct A + 0, six
+  successive heap handles (0x0454E800, 0x0454E840, 0x0454E880,
+  0x0454E8C0, 0x0454E900, 0x0454E940) at struct B + 0x1AC, and
+  the six type bytes (6) at B + 0x1C4 — the same effects the
+  stubbed runFunction test pins independently. Pinned by test.
+- `stream_init` (0x08067368) executes **1,711 instructions**
+  (Task AC count 1,645 on the pre-fix core; Task BF recount —
+  the endpoint is unchanged: the boot now completes more of its
+  registration init before its own stop, and stream_init's
+  subtree takes 6 window overflows on the way to the same
+  fatal). Its first
   action is the stream table slot-0 call (0x08067954), the
   hw_vivid_passthru portable layer's size query. Slot 0 asks
   the DSP-middleware parameter service (RAM 0x046819F8, via
@@ -290,6 +320,29 @@ hot-PC set) before it lands. Until then, callLive drives of
 functions whose call subtrees wrap the register ring will
 fault the way anc_init does, and the tests pin that
 behaviour as the current furthest point.
+
+**Resolved (Task BF):** the correction is applied —
+`PS_WOE = 0x40000` in `emulator/xtensa.ts`, and the reset PS
+now loads the same constant (it previously loaded the wrong
+bit directly). A full audit found no sibling error: every
+other PS field constant (INTLEVEL 0xF, EXCM 0x10, UM 0x20,
+OWB shift 8, CALLINC shift 12) already matched the ISA, and
+all consumers (ENTRY overflow gate, RETW underflow gate,
+RFWO/RFWU OWB restore, RFI's wholesale EPS restore, callLive's
+PS save/restore) go through those constants. The regression
+pass: execution is bit-identical to the pre-fix core until
+the first overflow at instruction 340,760; the boot then
+proceeds into territory the pre-fix boot never reached and
+stops at the unidentified density word 0x824D (r=8) at
+instruction 399,892 — see the boot-result paragraph above for
+the full before/after record. anc_init completes (above);
+stream_init's count moved 1,645 → 1,711 with its endpoint and
+missing input unchanged (above); the process entry's pin
+(228 instructions, MAC word 0x601514 at 0x0806764A) is
+unchanged. The pins that depended on the defect (the 3M/12M
+"steady state" boot, anc_init's 0x1BB fault, the zero window
+counters) were wrong because the behaviour they pinned was
+the bug's, and the tests now pin the corrected execution.
 
 **The vendor TIE return-address rotation insert — IDENTIFIED
 and implemented (Task AV):** the encoding family at RRR

@@ -423,19 +423,39 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
 });
 
 describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () => {
-  it("reset boot reaches the RTOS steady state: TLB programmed, stream vtable populated, no fault", () => {
+  it("reset boot with live window exceptions stops at the unidentified density word 0x824D (Task BF)", () => {
     const { core } = segCore();
     const res = core.boot(3_000_000);
-    // The boot never halts: it settles into the scheduler/idle loop and
-    // is still running when the instruction budget ends.
-    expect(res.status).toBe("instruction-limit");
-    expect(res.faultInfo).toBeNull();
-    expect(res.instructions).toBe(3_000_000);
-    // Region TLB: 8 regions x I/D sides; region 4 carries PTE 2 (the
-    // cached alias of region 0), the rest are identity.
-    expect(core.tlbWriteLog.length).toBe(16);
+    // Task BF (PS_WOE corrected to ISA bit 18): the boot now takes
+    // window overflow/underflow exceptions (10 / 8 over the run; the
+    // first overflow fires at instruction 340,760). The deep
+    // registration chain that used to wrap the register ring and
+    // silently corrupt itself now spills/refills correctly and
+    // completes more of its work — the region-TLB programming runs
+    // three more times (ins ~346,199 / 346,696 / 346,884) — and at
+    // instruction 399,892 execution reaches a fixed-point helper
+    // (entry XIP 0x0804A7BC, file 0x367BC: entry/l32r/mul16s/
+    // addi.n/mulsh/extui/srai/add.n/...) whose next word, 0x824D at
+    // XIP 0x0804A7D2 (file 0x367D2), is an unidentified Airoha TIE
+    // density-group encoding (op0=0xD, sub-opcode r=8, s=2, t=4)
+    // and faults fail-loud. On the pre-fix core this whole cluster
+    // was unreachable in a 12M-instruction boot (verified by a PC
+    // watch: never entered) — the boot only "reached a steady
+    // state" because the chain leading here destroyed its own
+    // window first. Full evidence: dsp-emu/docs/xtensa-execution.md
+    // (Task BF section).
+    expect(res.status).toBe("fault");
+    expect(res.faultInfo).toContain("0x804a7d2");
+    expect(res.instructions).toBe(399_892);
+    expect(core.windowOverflows).toBe(10);
+    expect(core.windowUnderflows).toBe(8);
+    // Region TLB: 8 regions x I/D sides per programming pass, four
+    // passes total (one at reset init, three more from the
+    // registration chain); region 4 carries PTE 2 (the cached alias
+    // of region 0) in every pass, the rest are identity.
+    expect(core.tlbWriteLog.length).toBe(48);
     const r4 = core.tlbWriteLog.filter((w) => w.region === 4);
-    expect(r4.length).toBe(2);
+    expect(r4.length).toBe(6);
     expect(r4.every((w) => w.pte === 2)).toBe(true);
     // The stream-function pointer table at 0x045451F0 is populated by
     // the boot's own data initialisation (initialised image data, file
@@ -467,45 +487,41 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     expect(core.halted).toBeNull();
   });
 
-  it("callLive anc_init / stream_init / process entry on the booted core stop at the characterised points (Task BB)", () => {
+  it("callLive anc_init completes on the booted core; process entry stops at the MAC word (Tasks BB/BF)", () => {
     const { core } = segCore();
     core.boot(3_000_000);
-    // ---- anc_init: 3,717 instructions, then a store through a
-    // register the window wraparound destroyed (Task BB re-run after
-    // Task AV's movra implementation; the 0xEB1390 word at file
-    // 0x15F38 no longer stops anything). anc_init's own work all
-    // executes: the struct A/B/C memsets and the timer-create call
-    // (literal 0x5110C -> RAM 0x042799D4), which returns a heap
-    // handle (0x04548150) stored at struct A + 0. Inside the
-    // device-registration loop, the second call to the same RAM
-    // function descends eight further call8 levels; with every
-    // window live, a ninth frame (helper at RAM 0x04680A9C) ENTRYs
-    // into window 56 — anc_init's own window — and its movi.n
-    // writes (a4 := 0xF at 0x04680AA2, a2 := 0 at 0x04680AD3) land
-    // in anc_init's physical registers. No window overflow or
-    // underflow exception is raised to spill/refill them: this
-    // core gates both on PS_WOE = 0x4000 (bit 14), while the
-    // firmware's running PS (0x00042024) carries WOE at bit 18
-    // (0x40000) with bit 14 clear, so the gate never passes in
-    // real firmware execution (counters stay 0 across boot and
-    // drive; a synthetic probe with bit 14 set does raise
-    // overflow-8, VECBASE+0x80, EXCCAUSE 0x11). anc_init resumes
-    // with a4 = 0xF instead of struct B (0x04562E20, verified live
-    // mid-run) and the handle-array store at XIP 0x080651AD goes
-    // to a7 = 0xF + 0x1AC = 0x1BB. On hardware the overflow-8
-    // handler spills anc_init's a0-a7 and the underflow-8 handler
-    // refills them, and the store lands at struct B + 0x1AC as
-    // coded: the missing input is the emulator's PS_WOE gate,
-    // not a firmware framework object. Full evidence:
-    // dsp-emu/docs/xtensa-execution.md (Task BB section).
+    // ---- anc_init COMPLETES (Task BF, PS_WOE = ISA bit 18).
+    // Task BB characterised the pre-fix behaviour exactly: 3,717
+    // instructions, then a store to 0x1BB — anc_init's own a4,
+    // destroyed when its registration subtree (nine call8 levels)
+    // wrapped the 64-register ring into anc_init's still-live
+    // window (window 56) because the core's PS_WOE gate tested
+    // bit 14 while the firmware's PS (0x00042024) carries WOE at
+    // bit 18, so no spill/refill ever fired. With the gate
+    // corrected, the firmware's overflow-8 handler spills
+    // anc_init's a0-a7 and the underflow-8 handler refills them:
+    // anc_init runs 7,404 instructions (7 overflows, 2 underflows
+    // in its subtree) and RETURNS 6 — the six registered devices.
+    // Its work lands as coded: the timer-create call's heap handle
+    // (0x0454E7C0) at struct A + 0, six successive heap handles at
+    // struct B + 0x1AC, and the six type bytes (6) at B + 0x1C4 —
+    // the same effects the stubbed runFunction test above pins.
     const ov0 = core.windowOverflows, un0 = core.windowUnderflows;
     const ins0 = core.instructions;
     const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
-    expect(r1.status).toBe("fault");
-    expect(r1.faultInfo).toContain("0x1bb");
-    expect(r1.instructions - ins0).toBe(3717);
-    expect(core.windowOverflows - ov0).toBe(0);
-    expect(core.windowUnderflows - un0).toBe(0);
+    expect(r1.status).toBe("returned");
+    expect(r1.returnValue).toBe(6);
+    expect(r1.instructions - ins0).toBe(7404);
+    expect(core.windowOverflows - ov0).toBe(7);
+    expect(core.windowUnderflows - un0).toBe(2);
+    const A = 0x04561e7c, B = 0x04562e20;
+    expect(core.memory.read(A + 0, 4)).toBe(0x0454e7c0);
+    const handles: number[] = [];
+    for (let i = 0; i < 6; i++) handles.push(core.memory.read(B + 0x1ac + i * 4, 4));
+    expect(handles).toEqual([0x0454e800, 0x0454e840, 0x0454e880, 0x0454e8c0, 0x0454e900, 0x0454e940]);
+    const types: number[] = [];
+    for (let i = 0; i < 6; i++) types.push(core.memory.read(B + 0x1c4 + i, 1));
+    expect(types).toEqual([6, 6, 6, 6, 6, 6]);
     // ---- process entry (stream id 0x89 fnB, XIP 0x08067608),
     // driven with a deterministically constructed ctx (labelled as
     // such: zeroed ctx in scratch RAM, buffer bases at ctx+76/80/84
@@ -535,7 +551,14 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
   it("callLive stream_init on the booted core dies in the portable layer's library-not-loaded fatal (Task BB)", () => {
     const { core } = segCore();
     core.boot(3_000_000);
-    // stream_init (XIP 0x08067368) executes 1,645 instructions.
+    // stream_init (XIP 0x08067368) executes 1,711 instructions.
+    // (Task BF: was 1,645 on the pre-fix core. The endpoint is
+    // unchanged — same fatal, same origin — the count moved
+    // because the boot now completes more of its registration
+    // init before its own stop, and stream_init's subtree now
+    // takes 6 window overflows (spill/refill) on the way instead
+    // of silently wrapping. The missing input below is exactly
+    // as Task BB named it.)
     // Its first action is the stream table slot-0 call (XIP
     // 0x08067954), the hw_vivid_passthru portable layer's size
     // query. Slot 0 asks the DSP-middleware parameter service
@@ -565,7 +588,7 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     const r2 = core.callLive(0x08067368, [], { maxInstructions: 2_000_000 });
     expect(r2.status).toBe("fault");
     expect(r2.faultInfo).toContain("0xfffffff1");
-    expect(r2.instructions - ins0).toBe(1645);
+    expect(r2.instructions - ins0).toBe(1711);
     const fatalCall = r2.calls.find((c) => c.target === 0x0803e870);
     expect(fatalCall?.from).toBe(0x0805951f);
   }, 60_000);

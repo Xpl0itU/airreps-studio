@@ -363,7 +363,15 @@ export const PS_EXCM = 0x0010;
 export const PS_UM = 0x0020;
 export const PS_OWB_SHIFT = 8;
 export const PS_CALLINC_SHIFT = 12;
-export const PS_WOE = 0x4000;
+// PS.WOE is bit 18 (Xtensa ISA), like every other field above matches
+// its ISA position. The firmware's running PS is 0x00042024 — WOE set
+// at bit 18, bit 14 clear (observed at the callLive hijack point and
+// passed around by the firmware as its canonical PS value, Task BB).
+// This constant was 0x4000 (bit 14) until Task BF; with that value the
+// window-exception gate never passed in real firmware execution, so
+// no window was ever spilled or refilled (see
+// dsp-emu/docs/xtensa-execution.md, Task BB/BF sections).
+export const PS_WOE = 0x40000;
 
 /**
  * Exception vector offsets from VECBASE for THIS core configuration,
@@ -669,7 +677,7 @@ export class XtensaCore implements EmulatorCore {
     this.br.fill(0);
     this.sr.fill(0);
     this.ur.fill(0);
-    this.sr[SR.PS] = 0x4000; // WOE (window overflow enabled) bit
+    this.sr[SR.PS] = PS_WOE; // WOE (window overflow enabled), ISA bit 18
     this.sr[SR.WINDOWSTART] = 1;
     this.pc = 0;
     this.cycles = 0;
