@@ -26,14 +26,47 @@ with them, and do not add behaviour to them.
 ## Named exceptions
 
 - **E-605 — S605 has no source segment build.** `build_segment.py`
-  covers S865/S705. S605 (AirPods 4 V3 TB) has no census, no ledger
-  and no promoted source yet — the same prerequisite S705 already
-  passed through (census first). Until an S605 census + promotion
-  tranche exists, the 605 ULTRA effect is specified by the catalogue
-  and reproduced by the oracles, and **no source build claims it**.
-  Unblock: S605 census run against the decrypted S605 image, then
-  the standard tranche pipeline; the MagicPairing TARGET_605 module
-  already compiles from the same `decomp/src/magicpairing/` sources.
+  covers S865/S705. The census prerequisite landed 2026-12-13
+  (Task BH): `decomp/census-s605.json` + `decomp/ledger-s605.json`
+  (11,631 functions — 1,362 confirmed / 9,084 probable / 1,185
+  heuristic; 91.4% of them content-match an S865 census function
+  under the normalised instruction-stream metric), produced by
+  `decomp/tools/census_s605.py` against the decrypted S605 image
+  with the segment bounds proven by the package's region SHA-256s.
+  The census cross-checks are clean: the registry scanner cluster
+  is structurally identical to S865's (build_index counterpart at
+  0x081E5B00), and every TARGET_605 address lands on a census
+  function start except ADDR_L2CAP_WRITE_U32LE, a real leaf the
+  census method misses on both models (recorded in the census).
+  What remains before an S605 segment build, precisely:
+  (1) a `605` entry in `build_segment.py`'s MODELS plus per-model
+  APP_RAW — the S605 CM4 segment sits at raw 0xBE000, not the
+  0xA8000 the tool's single constant assumes for 865/705;
+  (2) the 605 ULTRA stock-form functions as source (gate
+  0x08261EE0, the popup functions containing 0x0825B8B6 /
+  0x0825B912, the swipe function at 0x0824E2CC) under
+  `decomp/src/ultra/605/native/` with a NATIVE table entry — the
+  §12 catalogue delta is their specification and the census now
+  bounds their extents;
+  (3) a `targets.json` placement entry in the 605 cave form
+  (module linked at the AT+EAUDIO cave 0x0822FBF8, one ATCI
+  pointer redirect at 0x0830D8CC) — structurally different from
+  the 865/705 stub-and-branch form, so the placement machinery
+  must learn it; the Unicorn harness already targets 605 and the
+  module already compiles from `decomp/src/magicpairing/`;
+  (4) a `fota_pack.py` MODELS entry for 605 (raw bounds
+  0 / 0xBE000 / 0x257000 / 0x277000 / 0x2A9000, stock SHA-256
+  a7f2fe02…, tag V310.1.605.27) and a `build_custom_firmware.py`
+  605 model entry, including 605 NVDM defaults (357 records;
+  stock names "cc ultimate" / "AirPods ") and the ROFS asset
+  decision.
+  The promotion tranche proper (census → promoted source at
+  coverage) remains the long pole, shared with S705's own gap;
+  a baseline build in the 705 mould does not require it (705
+  builds at 4-function coverage), but coverage parity does.
+  Until (1)–(4) land, the 605 ULTRA effect is specified by the
+  catalogue and reproduced by the oracles, and **no source build
+  claims it**.
 - **E-MAX — the Max / AB1562 / AB1563 chime & name packs are
   data-only packs for models with no source build.** Their effects
   are ROFS file contents and NVKEY default-name records — data, not

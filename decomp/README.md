@@ -53,6 +53,7 @@ track that means, without exception:
 | `tools/bootregion_census.py`, `tools/bootregion_gen.py`, `tools/bootregion_build.py` | Boot-region source side: census → source generator (`src/boot/`, the registry asset, the ledger) → **the build of record for the region** (assembles the .S bands, emits the registry from the asset, composes exactly 0x14000 bytes; `--verify` gates byte-identity against the recovered reconstruction). The build reads no capture/corpus file |
 | `ledger.json`, `names.json`, `census-s865.json` | Data of record: promotion ledger, name registry, S865 census. `census-s865.json` is consumed by the pipeline/build tools; do not hand-edit |
 | `ledger-bootregion.json`, `census-bootregion.json` | The boot region's ledger and census (same schemas as the app segment's, kept separate: different evidence basis — a hardware capture with 109 not-uniquely-determined bytes, enumerated per function in the ledger) |
+| `ledger-s605.json`, `census-s605.json` | The S605 CM4 app segment's ledger and census (same schemas as the S865 pair, kept per-model; produced by `tools/census_s605.py`, which shares census.py's traversal engine and validates it by reproducing `census-s865.json` exactly before writing) |
 | `build/` | All generated output (segment builds, harness results, staging) — gitignored, never committed. There is no tracked `results/` directory anymore (removed 2026-12-13, Task AD) |
 
 ## Toolchain (as installed 2026-12-12)
