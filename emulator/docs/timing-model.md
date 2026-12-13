@@ -217,6 +217,31 @@ Stated plainly, so benchmark results are never over-trusted:
      alone). This was the Task AU furthest point (the poll at
      sysram 0x04001696); with it modelled, both operations the
      boot issues complete, twice over, in the trace.
+   - **Operation block data path** (Task BK) — the same block's
+     window (+0x800) and length registers (+0x10 transmit,
+     +0x14 receive) are the transfer contract of the RAM2 flash
+     layer's transfer function (RAM2 0x14200F2C): it stages a
+     transmit stream in the window, writes both lengths, runs
+     start/finalise/stop, then copies the receive bytes out of
+     the window at +0x800+txLen — an operation is a bus
+     exchange with the SPI flash behind the block. MODELLED:
+     the window is byte-accurate, the lengths are stored and
+     observed, and when a start's acknowledge posts, the
+     modelled flash's response is deposited at +0x800+txLen
+     (no extra latency beyond the acknowledge's own 10 µs
+     MODELLED posting — the transfer's data is ready when its
+     completion is). The JEDEC RDID command (0x9F) answers
+     with the modelled chip's ID repeated cyclically; any
+     other opcode answers 0xFF (no data driven). The modelled
+     chip is the corpus device's 8 MiB part: the firmware's
+     chip table (flash 0x0830C6C0) holds three 8 MiB entries
+     (EF 60 17 / C8 60 17 / 20 41 17) whose geometry records
+     are identical apart from the ID bytes, so the choice is
+     unobservable in derived state; the model uses the first,
+     EF 60 17. This was the Task BI furthest point (the
+     storage probe aborted on the store-and-return ID); with
+     the data path modelled the probe completes and the
+     descriptor populates (limit 0x800000).
 
    **Wait characterisation on the BT bring-up path (Task AH4).**
    The register-wait (flash 0x081D0BFC) takes its timeout in

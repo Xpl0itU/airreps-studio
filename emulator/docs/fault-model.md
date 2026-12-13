@@ -728,6 +728,147 @@ we do not model, lives in a boot phase the machine skips
 has not reached. Nothing is modelled or supplied for it
 here: inventing the limit would be invented state.
 
+**Addendum (Task BK, 2026-12-13) — the descriptor's
+initialiser is the flash driver's own probe, and it was
+hardware-gated on the operation block's unmodelled data
+path; modelled, and the furthest point has moved again.**
+The nine literal pools resolve to eight cluster functions
+plus one distant consumer, and the descriptor's structure
+is fully mapped from the code that uses it. The
+descriptor (RAM2 0x142094D4) is the flash storage driver's
+device object: +0x00 is the total-size limit (read by the
+get-size helper at flash 0x081CF58C, by the big read/write
+entry at 0x081CF2D0's entry check, by the checked
+operation at 0x081CF08C, and by the RAM2 bounded-read
+service itself); +0x04 is the ops-table pointer (RAM2
+0x1420964C); +0x08 is the context pointer (the device
+object at RAM2 0x14209558, passed as the first argument
+to every ops method); +0x0C is a second limit the ops
+table's init method writes (ensure-init at flash
+0x081CF068 calls ops[+0] with (ctx, descriptor + 0xC);
+the checked dispatch at 0x081CF1B2 range-checks against
+it); +0x80 is the initialised flag (ensure-init sets it
+to 1 when the init method returns ≥ 0; every checked
+operation calls ensure-init first when it reads 0). Two
+neighbours belong to the same object family: the word at
+descriptor − 4 holds a pointer into the matched geometry
+record (+8), and the record's geometry pair list is
+copied to descriptor − 0x14. Of the nine pools, exactly
+one function WRITES the object: the constructor at flash
+0x081CEF64 (pool 0x081CF028) stores the limit at +0
+(0x081CEFD4), the ops pointer and context at +4/+8
+(0x081CF010), and the flag at +0x80. The rest only read or
+pass the pointer: the probe gate at 0x081CF1F4 (pool
+0x081CF21C), the ops dispatcher at 0x081CF220 (pool
+0x081CF22C, reads +8), the big entry 0x081CF2D0 (pool
+0x081CF458, reads +0), the read shim 0x081CF478 (pool
+0x081CF494), the erase entry 0x081CF498 (pool
+0x081CF578), the get-size helper 0x081CF58C (pool
+0x081CF5A4, reads +0), the write shim 0x081CF610 (pool
+0x081CF634), and a device-state consumer at 0x08344044
+(pool 0x0834411C, reads +8). The RAM2 service holds no
+literal for it — it receives the pointer as an argument,
+which is why the flash-side census is complete.
+
+The writer's chain, traced live: the RAM2 storage-init
+wrapper (0x14200C88) calls the probe gate through its
+import stub (the gate's only caller; the gate's address
+also occupies a sysram veneer slot at flash 0x0834014C,
+which is the RAM2 module's route to it) at insn 1,423,691.
+The gate fires because its state byte (RAM2 0x14206D5A)
+reads −5 — and that byte is **scatter-loaded initialised
+data, not a handoff**: the boot's only write to the state
+word (0x14206D58) is the copy-table processor's at insn
+573,966, value 0x00FBFFFF (the ID-state halfword −1, "not
+read", and the gate byte −5, "not probed"). The
+first-stage handoff (classification ii) is therefore
+refuted, as is an unreached task (iii): the chain runs in
+the ordinary course. The gate calls the constructor
+(insn 1,423,698), whose first step reads the SPI flash's
+JEDEC ID (chip-ID function at flash 0x081CEDC8, insn
+1,423,704): it issues two transfers through the operation
+block's engine (transfer function RAM2 0x14200F2C) —
+opcode 0xAF at insn 1,423,768 (an ID pre-check, validated
+against the same table, RDID on any mismatch) and opcode
+0x9F (RDID) at insn 1,427,823 — and matches the three
+response bytes against the firmware's own chip table at
+flash 0x0830C6C0 (seven entries, stride 0xA:
+Winbond/GigaDevice/Micron parts at 4, 8 and 16 MiB). On a
+match the constructor copies the matched geometry
+record's pair list (records of 0x28 bytes at flash
+0x0830C728, indexed by chip) to the geometry cell,
+computes the limit as the pairs' count×size sum (fn
+0x081CEE8C), and populates the object.
+
+In emulation the probe aborted at the match: the engine's
+data window was store-and-return at word granularity, so
+each response byte read back the stored command word —
+the ID cell ended as 0x009F9F9F, no entry matched, the
+chip index stayed −1, the constructor returned 1, and the
+descriptor was never populated. Classification (i), of
+the same family as the AZ completion contract but one
+layer down: the completion status was modelled, the
+transfer's DATA was not. Model 7 now carries the data
+path (peripherals.ts): the window (+0x800) is
+byte-accurate, the length registers (+0x10/+0x14) are
+stored and observed, and when a start's acknowledge posts
+the modelled flash's response is deposited at
++0x800+txLen, where the transfer function's copy-out
+reads it. RDID answers with the modelled chip's JEDEC ID
+repeated cyclically; any other opcode answers 0xFF (no
+data driven). The modelled chip is the corpus device's
+8 MiB part: the table's three 8 MiB entries (EF 60 17,
+C8 60 17, 20 41 17) have identical geometry records and
+entry data apart from the ID bytes, so every derived
+state is the same for any of them; the model uses the
+first (EF 60 17) and the manufacturer byte is observable
+only in the ID cell, which no boot-path code consumes.
+What the real chip answers opcode 0xAF is not determined
+by the corpus; the firmware's designed fallback (any
+mismatch → RDID) makes the choice unobservable in derived
+state, and the model states it rather than guessing a
+device behaviour.
+
+*New furthest point (mapped configuration).* The probe
+now completes: chip index 0, the geometry pairs
+(0x800000 × 1) copied, the descriptor populated — limit
+**0x800000**, ops 0x1420964C, context 0x14209558, the init
+method's fields at +0xC/+0x10 reading 0x800/0x1000, the
+gate's state byte back to 0, ensure-init run from the
+gate's tail at insn 1,497,451. The region-7 read succeeds
+(wrapper entered at insn 2,748,351; the checked operation
+at 0x081CF08C also runs against region 7 at insn
+2,757,016), and bring-up performs sixteen registry
+searches in total (eight more than the AZ/BI trajectory —
+the storage/NVDM paths use the registry too). The boot
+then dies on the firmware's own fatal assert in the
+**NVDM read path**: the wrapper at flash 0x081E843C
+issues a 4-byte read of the "NVDM" key through the read
+entry at flash 0x081E9326, whose subtree logs and asserts
+at line 452 (format/file strings at 0x0601B203 /
+0x0601B1CD — the corpus-missing BT string window again),
+assert entered at insn 2,838,999; the handler's
+deliberate crash store is the run's single fault event,
+and the trajectory ends halted in WFI at flash 0x082676D0
+(ipsr 6) at instruction **2,849,804** (cycle 5,844,919),
+exactly one assert entry. The neighbouring validator
+(flash 0x081E8474) shows what the NVDM path checks — the
+"NVDM" magic, a +4 field neither 0 nor −1, byte +0xA
+equal to 1, the +8 halfword against 0xFFFE — so the next
+wall's settling observation is what the read entry
+actually loads for that key and which check the assert
+guards; it is named here, not modelled. The erased
+configuration is unchanged (its pins pass unmodified:
+its trajectory faults at the registry search, and its
+pinned end state does not depend on the probe). The
+Phase-3 instrument on the new boot reports, verbatim:
+host_init_entry 1, channel_send_wrapper 9,
+rhos_retry_check 0, aws_mce_role_scan 0,
+aws_mce_partner_state_update 0 — host-init still does not
+complete, so no connection lifecycle exists yet; the wall
+in front of it is now the NVDM assert, not the storage
+probe.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -758,19 +899,26 @@ peripherals.test.ts pins the four AH4 peripheral contracts
 ready status, upload completion status), the Task AZ operation-
 block contract (model 7: +0x44 request/acknowledge, the posted
 done bits, the +0x00 posted-result bit, firmware RMWs unable to
-latch hardware bits, a withdrawn request never posting), and
+latch hardware bits, a withdrawn request never posting), the
+Task BK transfer contract (model 7's data path: an RDID
+exchange deposits the modelled JEDEC ID behind the transmit
+stream only once the acknowledge posts, unmodelled opcodes
+answer 0xFF, RDID repeats cyclically over a longer receive
+phase, a withdrawn request deposits nothing), and
 the second GPT block's counter advancing under model 1.
 Escalation and lockup remain exercised by the fault-injection
 tests; the stock boot no longer reaches them.
 bootregion.test.ts pins the Task AU mapped configuration as
-advanced by Tasks AZ and BI: setBootRegion length validation,
+advanced by Tasks AZ, BI and BK: setBootRegion length validation,
 erased-by-default reads vs mapped registry reads (slot 3 base
 0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
 the boot acceptance — descriptor built=1 / count=11 /
 registered keys 6, the first two search(3) hits at insns
-1,421,852 and 1,421,899 (eight searches in total), nine channel
-sends, host-init entered once with log-level byte 4, exactly
-one assert entry (the Task BI region-7 read wall), the single
+1,421,852 and 1,421,899 (sixteen searches in total), nine channel
+sends, host-init entered once with log-level byte 4, the
+storage probe's completion (descriptor limit 0x800000, ops and
+context populated, gate state byte 0, ID cell EF 60 17),
+exactly one assert entry (the Task BK NVDM read wall), the single
 fault event at address 0xFFFFFFF1 (the assert handler's
 deliberate crash store), and the furthest-point pin (halted
-in WFI at 2,700,357 instructions, pc 0x082676D0, ipsr 6).
+in WFI at 2,849,804 instructions, pc 0x082676D0, ipsr 6).

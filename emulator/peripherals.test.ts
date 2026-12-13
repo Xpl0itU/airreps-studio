@@ -296,4 +296,96 @@ describe("Cm4Peripherals", () => {
     expect(p.read(ctrl, t0 + 100 * cyclesPerMicro)).toBe(0);
     expect(p.read(stat2, t0 + 100 * cyclesPerMicro)).toBe(0);
   });
+
+  it("operation block (transfer): an RDID exchange deposits the modelled JEDEC ID behind the transmit stream", () => {
+    // Task BK: the transfer contract of the RAM2 flash layer's
+    // transfer function (RAM2 0x14200F2C) — transmit bytes are
+    // staged in the window at +0x800, the transmit length goes
+    // to +0x10 and the receive length to +0x14, start runs the
+    // operation, and the response is copied out of the window
+    // at +0x800+txLen after stop. The storage probe's RDID
+    // transfer (opcode 0x9F, txLen 1, rxLen 3) is the boot's
+    // data-bearing use; the modelled flash answers with its
+    // JEDEC ID (the firmware chip table's first 8 MiB entry).
+    const p = new Cm4Peripherals(() => HZ);
+    const ctrl = (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET) >>> 0;
+    const txlen = (OP_BLOCK_BASE + 0x10) >>> 0;
+    const rxlen = (OP_BLOCK_BASE + 0x14) >>> 0;
+    const win = (OP_BLOCK_BASE + 0x800) >>> 0;
+    const t0 = 9_000_000;
+    // Stage the RDID transfer exactly as the transfer function does.
+    expect(p.write(win, 1, 0x9f, t0)).toBe(true);
+    expect(p.write(txlen, 4, 1, t0)).toBe(true);
+    expect(p.write(rxlen, 4, 3, t0)).toBe(true);
+    expect(p.read(txlen, t0)).toBe(1);
+    expect(p.read(rxlen, t0)).toBe(3);
+    // Start: the response is not in the window before the
+    // acknowledge posts (the firmware cannot observe it early:
+    // it polls +0x44 first).
+    p.write(ctrl, 4, OP_REQUEST_MASK, t0);
+    expect(p.read(win + 1, t0 + 5 * cyclesPerMicro, 1)).toBe(0);
+    expect(p.read(ctrl, t0 + 10 * cyclesPerMicro)! & OP_ACK_MASK).toBe(OP_ACK_MASK);
+    // After the posting the ID sits behind the transmit byte,
+    // byte-readable exactly as the copy-out reads it.
+    expect(p.read(win + 1, t0 + 10 * cyclesPerMicro, 1)).toBe(0xef);
+    expect(p.read(win + 2, t0 + 10 * cyclesPerMicro, 1)).toBe(0x60);
+    expect(p.read(win + 3, t0 + 10 * cyclesPerMicro, 1)).toBe(0x17);
+    // The transmit byte itself is untouched, and a word read of
+    // the window assembles the staged bytes little-endian.
+    expect(p.read(win, t0 + 10 * cyclesPerMicro, 1)).toBe(0x9f);
+    expect(p.read(win, t0 + 10 * cyclesPerMicro)).toBe(0x1760ef9f);
+  });
+
+  it("operation block (transfer): unmodelled opcodes answer 0xFF, RDID repeats cyclically, a withdrawn request deposits nothing", () => {
+    // Task BK: the probe's first transfer (opcode 0xAF) is an
+    // ID pre-check the firmware validates against its chip
+    // table and falls back to RDID on any mismatch; the model
+    // answers every opcode it does not implement with 0xFF
+    // bytes (the device drives no data), which is what sends
+    // the firmware down that designed fallback.
+    const p = new Cm4Peripherals(() => HZ);
+    const ctrl = (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET) >>> 0;
+    const txlen = (OP_BLOCK_BASE + 0x10) >>> 0;
+    const rxlen = (OP_BLOCK_BASE + 0x14) >>> 0;
+    const win = (OP_BLOCK_BASE + 0x800) >>> 0;
+    const t0 = 10_000_000;
+    const run = (at: number) => {
+      p.write(ctrl, 4, OP_REQUEST_MASK, at);
+      p.read(ctrl, at + 10 * cyclesPerMicro); // apply the posting
+      p.write(ctrl, 4, 0, at + 20 * cyclesPerMicro); // stop
+      p.read(ctrl, at + 30 * cyclesPerMicro);
+    };
+    // 0xAF pre-check: 0xFF bytes behind the transmit byte.
+    p.write(win, 1, 0xaf, t0);
+    p.write(txlen, 4, 1, t0);
+    p.write(rxlen, 4, 3, t0);
+    run(t0);
+    expect(p.read(win + 1, t0 + 40 * cyclesPerMicro, 1)).toBe(0xff);
+    expect(p.read(win + 2, t0 + 40 * cyclesPerMicro, 1)).toBe(0xff);
+    expect(p.read(win + 3, t0 + 40 * cyclesPerMicro, 1)).toBe(0xff);
+    // RDID with a longer receive phase repeats the ID cyclically.
+    const t1 = t0 + 100 * cyclesPerMicro;
+    p.write(win, 1, 0x9f, t1);
+    p.write(rxlen, 4, 7, t1);
+    run(t1);
+    const cyc = [0xef, 0x60, 0x17, 0xef, 0x60, 0x17, 0xef];
+    for (let i = 0; i < cyc.length; i++) {
+      expect(p.read(win + 1 + i, t1 + 40 * cyclesPerMicro, 1)).toBe(cyc[i]);
+    }
+    // No receive phase (rxLen 0): nothing is deposited.
+    const t2 = t1 + 100 * cyclesPerMicro;
+    p.write(win, 1, 0x9f, t2);
+    p.write(rxlen, 4, 0, t2);
+    run(t2);
+    expect(p.read(win + 1, t2 + 40 * cyclesPerMicro, 1)).toBe(0xef); // stale from the previous transfer
+    // A request withdrawn before the latency runs no transfer:
+    // the window keeps whatever previous exchanges left there.
+    const t3 = t2 + 100 * cyclesPerMicro;
+    p.write(win, 1, 0xaf, t3);
+    p.write(rxlen, 4, 3, t3);
+    p.write(ctrl, 4, OP_REQUEST_MASK, t3);
+    p.write(ctrl, 4, 0, t3 + 5 * cyclesPerMicro);
+    p.read(ctrl, t3 + 40 * cyclesPerMicro);
+    expect(p.read(win + 1, t3 + 40 * cyclesPerMicro, 1)).toBe(0xef);
+  });
 });

@@ -224,15 +224,56 @@
  *    poll is satisfied by 0, so it is not posted (the same
  *    disposition as model 4's +0x260). Bits 0 and 1 are
  *    masked out of the stored +0x00 word, like +0x44's
- *    status positions. The block's data window (+0x800) and
- *    plain config registers (+0x04/+0x10/+0x14/+0x28) stay
- *    store-and-return.
+ *    status positions.
  *    +0x04 bit 0 is a status input start reads (it conditions
  *    one bit of the +0x00 value it commits); the bootloader
  *    manages that flag, it reads 0 in the app trajectory, and
  *    the conditional is therefore not taken — stated, not
  *    modelled. The block's identity is not asserted (no name
  *    is guessed from the register shape alone).
+ *
+ *    The block's data path (Task BK): the window at +0x800 and
+ *    the length registers +0x10/+0x14 are the transfer
+ *    contract of the RAM2 flash layer's transfer function
+ *    (RAM2 0x14200F2C, reached from every flash-command helper
+ *    in that module): it copies a transmit stream into the
+ *    window, writes the transmit length to +0x10 and the
+ *    receive length to +0x14, runs start/finalise/stop (above),
+ *    then copies the receive bytes out of the window at
+ *    +0x800+txLen. So an operation on this block is a bus
+ *    exchange with the SPI flash behind it: the transmit stream
+ *    is clocked out and the device clocks the response into
+ *    the window behind it. MODELLED as such (the window is
+ *    byte-accurate in the model; +0x10/+0x14 are stored and
+ *    observed): when a start request posts its acknowledge,
+ *    the response to the window's transmit stream is deposited
+ *    at +0x800+txLen, where the transfer function's copy-out
+ *    reads it after stop. The modelled flash answers the
+ *    JEDEC RDID command (0x9F, the only data-bearing command
+ *    the characterised boot flows issue — the storage probe's
+ *    two transfers, at insns 1,423,768 and 1,427,823 of the
+ *    mapped boot) with the modelled chip's ID, repeated
+ *    cyclically; every other opcode is answered with 0xFF
+ *    bytes (the device drives no data). The modelled chip is
+ *    the 8 MiB part the corpus device carries (the package
+ *    layout and the boot registry both span 8 MiB): the
+ *    firmware's own chip table (flash 0x0830C6C0) holds three
+ *    8 MiB entries — JEDEC EF 60 17, C8 60 17, 20 41 17 —
+ *    whose geometry records and entry data are identical
+ *    apart from the ID bytes themselves, so every state the
+ *    firmware derives (the geometry copy, the limit
+ *    0x800000, the matched index's record) is the same for
+ *    any of them; the model uses the table's first 8 MiB
+ *    entry, EF 60 17, and the manufacturer byte is observable
+ *    only in the firmware's ID cell (RAM2 0x142094BC), which
+ *    no boot-path code consumes. The probe's first transfer
+ *    (opcode 0xAF, an ID pre-check the firmware validates
+ *    against the same table and falls back to RDID on any
+ *    mismatch) is answered 0xFF like any unmodelled opcode:
+ *    what the real chip answers 0xAF is not determined by the
+ *    corpus, and the fallback makes the choice unobservable
+ *    in derived state — the RDID response decides the probe
+ *    either way. +0x04/+0x28 stay store-and-return.
  */
 
 export const GPT_BLOCK_BASE = 0xa2130200;
@@ -295,6 +336,22 @@ export const OP_CTRL_COMMIT_BIT = 2;
 export const OP_HW_BITS_00 = (1 << OP_CTRL_DONE_BIT) | 1;
 /** Modelled status-posting latency: 10 µs of modelled time. */
 export const OP_POST_MICROS = 10;
+/** Offset of the operation block's transmit-length register (model 7, Task BK). */
+export const OP_TXLEN_OFFSET = 0x10;
+/** Offset of the operation block's receive-length register (model 7, Task BK). */
+export const OP_RXLEN_OFFSET = 0x14;
+/** Offset of the operation block's data window (model 7, Task BK). */
+export const OP_WINDOW_OFFSET = 0x800;
+/** Modelled extent of the data window (+0x800..+0x1000). */
+export const OP_WINDOW_SIZE = 0x800;
+/** The JEDEC RDID opcode: the one data-bearing command the characterised flows issue. */
+export const SPI_RDID_OPCODE = 0x9f;
+/**
+ * The modelled SPI flash's JEDEC ID: the firmware chip table's
+ * first 8 MiB entry (see model 7's data-path note — the three
+ * 8 MiB entries differ only in these bytes).
+ */
+export const FLASH_JEDEC_ID = [0xef, 0x60, 0x17] as const;
 
 /**
  * A "settle status" model (models 5 and 6 share the mechanism): a
@@ -354,6 +411,18 @@ export class Cm4Peripherals {
   private opCtrlTarget = false;
   /** Cycle at which the pending +0x00 transition applies; -1 = none. */
   private opCtrlChangeAt = -1;
+  /** Stored transmit length (+0x10) of the operation block (model 7, Task BK). */
+  private opTxLen = 0;
+  /** Stored receive length (+0x14) of the operation block (model 7, Task BK). */
+  private opRxLen = 0;
+  /** The operation block's data window, byte-accurate (model 7, Task BK). */
+  private readonly opWindow = new Uint8Array(OP_WINDOW_SIZE);
+  /**
+   * Response bytes computed at a start request, deposited into
+   * the window when the acknowledge posts (model 7, Task BK);
+   * dropped if the request is withdrawn first.
+   */
+  private opPendingResp: { offset: number; bytes: Uint8Array } | null = null;
   /** Settle-status models (5 and 6); lastWrite = -1 until first write. */
   private readonly settleModels: SettleModel[] = [
     ...SUBSYS_BLOCK_BASES.map((base) => ({
@@ -416,7 +485,23 @@ export class Cm4Peripherals {
     if (this.opAckChangeAt >= 0 && cycles >= this.opAckChangeAt) {
       this.opAckChangeAt = -1;
       this.opAckPosted = this.opAckTarget;
-      if (this.opAckPosted) this.opDoneLatched = true;
+      if (this.opAckPosted) {
+        this.opDoneLatched = true;
+        // The transfer completes with the acknowledge: the
+        // device response lands in the window behind the
+        // transmit stream, where the transfer function's
+        // copy-out reads it after stop (model 7, Task BK).
+        if (this.opPendingResp) {
+          const { offset, bytes } = this.opPendingResp;
+          for (let i = 0; i < bytes.length && offset + i < OP_WINDOW_SIZE; i++) {
+            this.opWindow[offset + i] = bytes[i];
+          }
+          this.opPendingResp = null;
+        }
+      } else {
+        // Request withdrawn before posting: no transfer ran.
+        this.opPendingResp = null;
+      }
     }
     if (this.opCtrlChangeAt >= 0 && cycles >= this.opCtrlChangeAt) {
       this.opCtrlChangeAt = -1;
@@ -425,12 +510,53 @@ export class Cm4Peripherals {
   }
 
   /**
+   * Compute the modelled flash's response to the transfer the
+   * window currently describes (model 7, Task BK): the transmit
+   * stream at +0x800, its length in +0x10, the receive length
+   * in +0x14. RDID answers with the modelled JEDEC ID repeated
+   * cyclically; any other opcode is answered with 0xFF bytes
+   * (no data driven). Null when no receive phase is described.
+   */
+  private opComputeResponse(): { offset: number; bytes: Uint8Array } | null {
+    const txLen = this.opTxLen;
+    const rxLen = this.opRxLen;
+    if (txLen <= 0 || rxLen <= 0 || txLen >= OP_WINDOW_SIZE) return null;
+    const bytes = new Uint8Array(rxLen);
+    if (this.opWindow[0] === SPI_RDID_OPCODE) {
+      for (let i = 0; i < rxLen; i++) bytes[i] = FLASH_JEDEC_ID[i % FLASH_JEDEC_ID.length];
+    } else {
+      bytes.fill(0xff);
+    }
+    return { offset: txLen, bytes };
+  }
+
+  /**
    * Read overlay for the modelled registers. Returns the value to return,
    * or null when the address is not modelled (caller falls back to the
-   * generic store-and-return MMIO).
+   * generic store-and-return MMIO). `size` is the access size in
+   * bytes (default 4, the historical call form): for the
+   * operation block's registers and data window, sub-word reads
+   * return the addressed slice/bytes (model 7's copy-out is
+   * byte-wise, Task BK); other models keep the word form.
    */
-  read(addr: number, cycles: number): number | null {
+  read(addr: number, cycles: number, size: 1 | 2 | 4 = 4): number | null {
     const aligned = (addr & ~3) >>> 0;
+    const slice = (word: number): number => {
+      if (size === 4) return word >>> 0;
+      const shift = 8 * (addr & 3);
+      return (word >>> shift) & (size === 1 ? 0xff : 0xffff);
+    };
+    if (addr >= OP_BLOCK_BASE + OP_WINDOW_OFFSET && addr + size <= OP_BLOCK_BASE + OP_WINDOW_OFFSET + OP_WINDOW_SIZE) {
+      // Operation block data window (model 7, Task BK):
+      // byte-accurate; the response deposit lands here.
+      this.updateOp(cycles);
+      const off = addr - (OP_BLOCK_BASE + OP_WINDOW_OFFSET);
+      let v = 0;
+      for (let i = 0; i < size; i++) v |= this.opWindow[off + i] << (8 * i);
+      return v >>> 0;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_TXLEN_OFFSET)) return slice(this.opTxLen);
+    if (aligned === (OP_BLOCK_BASE + OP_RXLEN_OFFSET)) return slice(this.opRxLen);
     if (aligned === (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET)) {
       // Operation block +0x44 (model 7): firmware-owned bits from
       // the store, hardware-owned status bits overlaid.
@@ -438,7 +564,7 @@ export class Cm4Peripherals {
       let v = this.opStored44;
       if (this.opAckPosted) v |= OP_ACK_MASK;
       if (this.opDoneLatched) v |= 1 << OP_DONE_BIT;
-      return v >>> 0;
+      return slice(v);
     }
     if (aligned === (OP_BLOCK_BASE + OP_STATUS2_OFFSET)) {
       // Operation block +0x08 (model 7): bit 8 is the block's
@@ -446,7 +572,7 @@ export class Cm4Peripherals {
       this.updateOp(cycles);
       let v = this.opStored08;
       if (this.opDoneLatched) v |= 1 << OP_READY_BIT;
-      return v >>> 0;
+      return slice(v);
     }
     if (aligned === (OP_BLOCK_BASE + OP_CTRL_OFFSET)) {
       // Operation block +0x00 (model 7): bit 1 is the block's
@@ -456,7 +582,7 @@ export class Cm4Peripherals {
       this.updateOp(cycles);
       let v = this.opStored00;
       if (this.opCtrlPosted) v |= 1 << OP_CTRL_DONE_BIT;
-      return v >>> 0;
+      return slice(v);
     }
     if (aligned === GPT_COUNTER_ADDR || aligned === GPT2_COUNTER_ADDR) return this.gptCounter(cycles);
     if (aligned === CKSYS_SWITCH_ADDR) {
@@ -494,6 +620,27 @@ export class Cm4Peripherals {
    */
   write(addr: number, size: 1 | 2 | 4, value: number, cycles: number): boolean {
     const aligned = (addr & ~3) >>> 0;
+    if (addr >= OP_BLOCK_BASE + OP_WINDOW_OFFSET && addr + size <= OP_BLOCK_BASE + OP_WINDOW_OFFSET + OP_WINDOW_SIZE) {
+      // Operation block data window (model 7, Task BK): the
+      // transfer function stages its transmit stream here with
+      // byte and word stores; stored byte-accurately.
+      const off = addr - (OP_BLOCK_BASE + OP_WINDOW_OFFSET);
+      for (let i = 0; i < size; i++) this.opWindow[off + i] = (value >>> (8 * i)) & 0xff;
+      return true;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_TXLEN_OFFSET) && size === 4) {
+      // Operation block +0x10 (model 7, Task BK): the transfer's
+      // transmit length, written by the transfer function
+      // immediately before every start.
+      this.opTxLen = value >>> 0;
+      return true;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_RXLEN_OFFSET) && size === 4) {
+      // Operation block +0x14 (model 7, Task BK): the transfer's
+      // receive length, likewise.
+      this.opRxLen = value >>> 0;
+      return true;
+    }
     if (aligned === (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET) && size === 4) {
       // Operation block +0x44 (model 7): a write whose request
       // field [25:24] changes state starts the block's posting
@@ -506,6 +653,12 @@ export class Cm4Peripherals {
         this.opAckTarget = req;
         const perMicro = Math.max(1, this.clockHz() / 1_000_000);
         this.opAckChangeAt = cycles + OP_POST_MICROS * perMicro;
+        // A start request runs the transfer the window and the
+        // length registers currently describe: compute the
+        // device response now; it is deposited when the
+        // acknowledge posts (model 7, Task BK). A withdrawal
+        // drops it (in updateOp).
+        if (req) this.opPendingResp = this.opComputeResponse();
       }
       this.opStored44 = (value & ~OP_HW_BITS_44) >>> 0;
       return true;

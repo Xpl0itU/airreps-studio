@@ -39,6 +39,30 @@
  *     the descriptor's initialiser is the named next question.
  *     The erased configuration converges to the same park
  *     through its MemManage fault (cm4.test.ts).
+ *   - Task BK: the descriptor's initialiser is identified and
+ *     the wall is gone. The initialiser is the flash driver's
+ *     probe chain — RAM2 storage-init wrapper (0x14200C88) →
+ *     probe gate (flash 0x081CF1F4, armed by its scatter-loaded
+ *     state byte −5) → constructor (flash 0x081CEF64), which
+ *     reads the SPI flash's JEDEC ID through the operation
+ *     block's transfer engine (RAM2 0x14200F2C), matches it
+ *     against the firmware's own chip table (flash
+ *     0x0830C6C0), and populates the descriptor from the
+ *     matched geometry record (limit = 0x800000). It ran in
+ *     emulation all along; it aborted because the engine's
+ *     data path was store-and-return, so the ID read back as
+ *     the command byte (0x9F) and matched nothing. Model 7 now
+ *     carries the transfer contract (peripherals.ts, Task BK):
+ *     the window is byte-accurate and the modelled flash
+ *     deposits its response when the acknowledge posts (RDID
+ *     answers the modelled chip's JEDEC ID, EF 60 17). The
+ *     probe completes, the descriptor populates, the region-7
+ *     read succeeds, and the boot advances ~150K instructions
+ *     to a new wall: an NVDM read (wrapper at flash
+ *     0x081E843C, key "NVDM", via the read entry at
+ *     0x081E9326) asserts at line 452 and the run parks in the
+ *     same handler WFI. See docs/fault-model.md (Task BK
+ *     addendum).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -93,7 +117,7 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x08000210, 4).value).toBe(0x4d4d5544);
   });
 
-  it("boot acceptance: index builds, search(3) found, op block crossed, host-init reached, furthest point is the fatal-assert park (Tasks AZ/BI)", () => {
+  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, furthest point is the fatal-assert park (Tasks AZ/BI/BK)", () => {
     const m = bootedMachine();
     m.addBreak(0x081e5a68, 16); // registry search entries
     m.addBreak(0x08267e20, 4); // assert entry
@@ -112,54 +136,68 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // search(3) ran twice (get_base, then get_size) and did not
     // fault — the AH4 MemManage fault is gone in this configuration.
     // Bring-up performs six further searches after the operation
-    // block is crossed (Task AZ): eight entries in total.
+    // block is crossed (Task AZ), and with the storage layer
+    // alive the NVDM/storage paths perform eight more (Task BK):
+    // sixteen entries in total.
     const searches = m.breakHits.filter((h) => h.pc === 0x081e5a68);
-    expect(searches.length).toBe(8);
+    expect(searches.length).toBe(16);
     expect(searches[0].instructions).toBe(1_421_852);
     expect(searches[0].regs[0]).toBe(3);
     expect(searches[0].regs[14]).toBe(0x081e5c03);
     expect(searches[1].instructions).toBe(1_421_899);
     expect(searches[1].regs[14]).toBe(0x081e5c2b);
-    // Exactly one assert in the whole run: the Task BI wall
-    // (region-7 read, line 437) pinned below — not at the
+    // The storage probe completed (Task BK): the descriptor's
+    // limit word holds the matched geometry's total (0x800000),
+    // its ops/context fields are populated, the probe gate's
+    // state byte is back to 0 (probed), and the ID cell holds
+    // the modelled chip's JEDEC ID (EF 60 17, byte 3 unused).
+    expect(m.read(0x142094d4, 4).value).toBe(0x800000);
+    expect(m.read(0x142094d8, 4).value).toBe(0x1420964c);
+    expect(m.read(0x142094dc, 4).value).toBe(0x14209558);
+    expect(m.read(0x14206d5a, 1).value).toBe(0);
+    expect(m.read(0x142094bc, 4).value).toBe(0x001760ef);
+    // Exactly one assert in the whole run: the Task BK wall
+    // (NVDM read, line 452) pinned below — not at the
     // searches, which all succeed.
     expect(m.breakCount(0x08267e20)).toBe(1);
 
     // All nine type-2 channel sends completed (AH4 milestone kept).
     expect(m.breakCount(0x081d10bc)).toBe(9);
 
-    // Furthest point (pinned, Task BI): the 0xA0070044 poll is
+    // Furthest point (pinned, Task BK): the 0xA0070044 poll is
     // crossed (model 7) and the second GPT block's counter is
     // modelled (model 1), so bring-up reaches the sysram
     // host-init task (one entry, log level armed to 4). The
     // Task AZ wall — a fetch at address 0x50 inside calloc —
     // is gone: it was the core's CMN misdecode (see the file
     // header), and calloc + the heap allocator's first-call
-    // path now complete. Host-init runs ~97K further
-    // instructions and dies on the firmware's own fatal
-    // assert: a 12-byte read at registry region 7's base
-    // (0x087F0000, wrapper at flash 0x081E5FBC, entered at
-    // instruction 2,657,543) goes through the flash shim at
-    // 0x081CF478 to the RAM2 bounded-read service at
-    // 0x14200C3C, whose range check compares the address
-    // against its descriptor's limit word (RAM2 0x142094D4).
-    // That word is 0 — BSS-cleared and never written nonzero
-    // in the entire run (watchpoint-verified) — so the service
-    // returns error 2, the shim maps it to -3, and the wrapper
-    // logs and asserts at line 437 (assert strings at
-    // 0x0601B169/0x0601B133, in the corpus-missing BT string
-    // window). The assert handler deliberately crashes (store
-    // to 0xFFFFFFF1 — the single fault event) and the core
-    // parks in the handler's WFI at flash 0x082676D0 in the
-    // UsageFault context (ipsr 6) at instruction 2,700,357 —
-    // long before the 120M-cycle budget, so the count is
-    // exact. Characterised in docs/fault-model.md (Task BI
-    // addendum). What initialises the descriptor's limit on
-    // hardware is the named next question; it is not an MMIO
-    // completion contract, so nothing is modelled for it.
+    // path now complete. The Task BI wall behind it — the
+    // bounded-read range check against a never-initialised
+    // limit word — is also gone: the storage probe that
+    // initialises the descriptor now completes, because model
+    // 7 carries the operation block's transfer data path and
+    // the modelled flash answers the probe's JEDEC ID read
+    // (see the file header and docs/fault-model.md, Task BK
+    // addendum). The 12-byte read at registry region 7's base
+    // (0x087F0000) now succeeds (entered at instruction
+    // 2,748,351 through the same wrapper/shim/service chain),
+    // and the boot runs ~90K instructions further before it
+    // dies on the firmware's own fatal assert in the NVDM
+    // read path: the wrapper at flash 0x081E843C issues a
+    // 4-byte read of the "NVDM" key through the read entry at
+    // flash 0x081E9326, whose subtree logs and asserts at
+    // line 452 (assert strings at 0x0601B203/0x0601B1CD, in
+    // the corpus-missing BT string window). The assert
+    // handler deliberately crashes (store to 0xFFFFFFF1 — the
+    // single fault event) and the core parks in the handler's
+    // WFI at flash 0x082676D0 in the UsageFault context
+    // (ipsr 6) at instruction 2,849,804 — long before the
+    // 120M-cycle budget, so the count is exact. What the NVDM
+    // read path asserts on is the next wall's question; it is
+    // characterised, not modelled, in the Task BK addendum.
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBe("wfi");
-    expect(m.core.instructions).toBe(2_700_357);
+    expect(m.core.instructions).toBe(2_849_804);
     expect(m.core.pc).toBe(0x082676d0);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);

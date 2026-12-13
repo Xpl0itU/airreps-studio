@@ -421,7 +421,7 @@ export class Ab1571Machine implements Bus {
       case R_CACHECTL: { const v = this.mmioStore.get((addr & ~3) >>> 0) ?? 0; if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
       case R_MMIO: {
         this.logMmio(addr, size, false);
-        const modelled = this.peripherals.read(addr, this.core.cycles);
+        const modelled = this.peripherals.read(addr, this.core.cycles, size);
         const v = modelled ?? (this.mmioStore.get((addr & ~3) >>> 0) ?? 0);
         if (watched) this.noteAccess(addr, size, false, v);
         return { value: v, wait: 1 };

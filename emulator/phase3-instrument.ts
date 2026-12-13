@@ -20,7 +20,7 @@
  * Milestones: the sysram host-init entry (0x04000120) and the
  * flash channel-send wrapper (0x081D10BC).
  *
- * STATE (2026-12-13, Task BI): the corpus gap is closed — the
+ * STATE (2026-12-13, Task BK): the corpus gap is closed — the
  * maintainer's dump of flash phys [0, 0x14000) was taken, the
  * region was rebuilt from source (decomp/src/boot/ +
  * decomp/src/data/bootregion-registry.json), and this runner now
@@ -36,18 +36,25 @@
  * emulator defect (dpLogic omitted CMN from the Rd=1111
  * discard set; calloc's `cmn.w r0, #81` wrote to the PC) —
  * fixed in Task BI, and calloc plus the heap allocator's
- * first-call path now complete. Host-init runs ~97K further
- * instructions and dies on the firmware's fatal assert: a
- * 12-byte read at registry region 7's base fails the RAM2
- * bounded-read service's range check because its descriptor's
- * limit word (RAM2 0x142094D4) is never initialised above
- * zero in emulation (docs/fault-model.md, Task BI addendum).
- * Still before any connection lifecycle exists, so every
- * suspect count remains 0 for now. The runner prints the
- * counts either way: extend the milestone set with the
- * connection-lifecycle functions as they are characterised,
- * and the suspects' first hits become the reproduction
- * evidence.
+ * first-call path now complete. The bounded-read wall behind
+ * it (Task BI) is also gone: the descriptor's initialiser is
+ * the flash driver's own probe (gate at flash 0x081CF1F4 →
+ * constructor at 0x081CEF64), which reads the SPI flash's
+ * JEDEC ID through the operation block's transfer engine and
+ * populates the descriptor from the matched chip-table
+ * geometry (limit 0x800000). It aborted in emulation because
+ * the engine's data path was store-and-return; model 7 now
+ * carries the transfer contract and the modelled flash
+ * answers RDID with its JEDEC ID (docs/fault-model.md, Task
+ * BK addendum). The region-7 read succeeds and the boot runs
+ * to instruction 2,849,804, where an NVDM read (wrapper at
+ * flash 0x081E843C via the read entry at 0x081E9326) asserts
+ * at line 452 and the handler parks the core — still before
+ * any connection lifecycle exists, so every suspect count
+ * remains 0 for now. The runner prints the counts either
+ * way: extend the milestone set with the connection-lifecycle
+ * functions as they are characterised, and the suspects'
+ * first hits become the reproduction evidence.
  *
  * Usage: node phase3-instrument.mjs [budgetCycles]
  * (bundle with esbuild like the other emulator tools).
