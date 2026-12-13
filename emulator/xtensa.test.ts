@@ -467,40 +467,107 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     expect(core.halted).toBeNull();
   });
 
-  it("callLive anc_init / stream_init on the booted core reach real framework code and stop at the localised blockers", () => {
+  it("callLive anc_init / stream_init / process entry on the booted core stop at the characterised points (Task BB)", () => {
     const { core } = segCore();
     core.boot(3_000_000);
-    // anc_init runs ~3.7k instructions of real code (ANC config path,
-    // framework registration, the CCNI callback-pool init and the
-    // in-image RTOS list code) — the word 0xEB1390 at file 0x15F38 that
-    // stopped it here is the vendor TIE "movra" (op1=0xB/op2=0xE,
-    // bits[15:12]=1), settled and implemented in Task AV (see the
-    // synthetic movra tests above and dsp-emu/docs/xtensa-execution.md).
-    // It now stops inside anc_init itself, at XIP 0x080651AD
-    // (s32i.n a10, [a7, 0] with a7 = 0x1BB): a registration loop stores
-    // a valid pointer through a base-plus-offset whose base is a small
-    // sentinel value rather than the framework object pointer a real
-    // bring-up supplies — the same missing-framework-state class as
-    // the stream_init blocker below, not an unidentified instruction.
-    // Pinned as the current furthest point.
+    // ---- anc_init: 3,717 instructions, then a store through a
+    // register the window wraparound destroyed (Task BB re-run after
+    // Task AV's movra implementation; the 0xEB1390 word at file
+    // 0x15F38 no longer stops anything). anc_init's own work all
+    // executes: the struct A/B/C memsets and the timer-create call
+    // (literal 0x5110C -> RAM 0x042799D4), which returns a heap
+    // handle (0x04548150) stored at struct A + 0. Inside the
+    // device-registration loop, the second call to the same RAM
+    // function descends eight further call8 levels; with every
+    // window live, a ninth frame (helper at RAM 0x04680A9C) ENTRYs
+    // into window 56 — anc_init's own window — and its movi.n
+    // writes (a4 := 0xF at 0x04680AA2, a2 := 0 at 0x04680AD3) land
+    // in anc_init's physical registers. No window overflow or
+    // underflow exception is raised to spill/refill them: this
+    // core gates both on PS_WOE = 0x4000 (bit 14), while the
+    // firmware's running PS (0x00042024) carries WOE at bit 18
+    // (0x40000) with bit 14 clear, so the gate never passes in
+    // real firmware execution (counters stay 0 across boot and
+    // drive; a synthetic probe with bit 14 set does raise
+    // overflow-8, VECBASE+0x80, EXCCAUSE 0x11). anc_init resumes
+    // with a4 = 0xF instead of struct B (0x04562E20, verified live
+    // mid-run) and the handle-array store at XIP 0x080651AD goes
+    // to a7 = 0xF + 0x1AC = 0x1BB. On hardware the overflow-8
+    // handler spills anc_init's a0-a7 and the underflow-8 handler
+    // refills them, and the store lands at struct B + 0x1AC as
+    // coded: the missing input is the emulator's PS_WOE gate,
+    // not a firmware framework object. Full evidence:
+    // dsp-emu/docs/xtensa-execution.md (Task BB section).
+    const ov0 = core.windowOverflows, un0 = core.windowUnderflows;
+    const ins0 = core.instructions;
     const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
     expect(r1.status).toBe("fault");
     expect(r1.faultInfo).toContain("0x1bb");
-    expect(r1.instructions).toBeGreaterThan(3_002_950);
-    // stream_init runs ~1.6k instructions: the registration-table
-    // call, then repeated strtol parses through the string framework
-    // (the r=4/r=2 density loads and the strchr LOOP idiom all
-    // execute correctly since Tasks AA/AC), until a framework
-    // function invokes the firmware's fatal-error handler (XIP
-    // 0x0803E870, called from 0x0805951F): the handler records its
-    // context at RAM 0x04547718, disables interrupts, then stores
-    // through address -15 on its designed crash path — which is the
-    // fault pinned here. The remaining blocker is framework state a
-    // real stream-open supplies, not an unidentified instruction.
+    expect(r1.instructions - ins0).toBe(3717);
+    expect(core.windowOverflows - ov0).toBe(0);
+    expect(core.windowUnderflows - un0).toBe(0);
+    // ---- process entry (stream id 0x89 fnB, XIP 0x08067608),
+    // driven with a deterministically constructed ctx (labelled as
+    // such: zeroed ctx in scratch RAM, buffer bases at ctx+76/80/84
+    // pointed at scratch buffers, shared u16 offset at ctx+126 =
+    // 0 — the layout decoded in anc-audio-interface.md §1.2). It
+    // executes 228 instructions through its getters and the
+    // copy-helper call and stops at the word 0x601514 at XIP
+    // 0x0806764A — the narrowed-but-unsettled MAC-dialect TIE
+    // (Task AV) — failing loud as an unimplemented instruction,
+    // exactly as before movra. (Driven here directly because
+    // stream_init does not return; see below.)
+    const M = core.memory;
+    const CTX = 0x04562000;
+    for (let i = 0; i < 256; i += 4) M.write(CTX + i, 4, 0);
+    M.write(CTX + 76, 4, 0x04570000);
+    M.write(CTX + 80, 4, 0x04571000);
+    M.write(CTX + 84, 4, 0x04572000);
+    M.write(CTX + 126, 2, 0);
+    const insP = core.instructions;
+    const rp = core.callLive(0x08067608, [CTX], { maxInstructions: 2_000_000 });
+    expect(rp.status).toBe("fault");
+    expect(rp.instructions - insP).toBe(228);
+    expect(core.lastFault?.pc).toBe(0x0806764a);
+    expect(core.lastFault?.mnemonic).toBe("unknown");
+  }, 60_000);
+
+  it("callLive stream_init on the booted core dies in the portable layer's library-not-loaded fatal (Task BB)", () => {
+    const { core } = segCore();
+    core.boot(3_000_000);
+    // stream_init (XIP 0x08067368) executes 1,645 instructions.
+    // Its first action is the stream table slot-0 call (XIP
+    // 0x08067954), the hw_vivid_passthru portable layer's size
+    // query. Slot 0 asks the DSP-middleware parameter service
+    // (RAM 0x046819F8, via the dsp_mw object at 0x080B7A5C) for
+    // the parameter named "hw_vivid_pt_default_function_parameter"
+    // (size 74, type 3) and gets NULL: nothing in the booted state
+    // has registered that parameter — on hardware the stream
+    // framework's library-load sequence registers the hw_vivid_pt
+    // library's default function-parameter block when the stream
+    // is opened, before dispatching this init. Slot 0 forwards the
+    // NULL to the portable layer's assert reporter (XIP
+    // 0x080594E4), which parses the line number (75) out of its
+    // file-line string (".../hw_vivid_passthru_portable.c:75 0" —
+    // the strtol work on this path) and calls the system fatal
+    // handler (XIP 0x0803E870) from 0x0805951F with the message
+    // "function point is NULL!!! hw_vivid_pt library not load or
+    // had been unload!!!". The handler records its context at RAM
+    // 0x04547718, disables interrupts, then stores through
+    // address -15 on its designed crash path — the fault pinned
+    // here. stream_init never reaches its own work-buffer guard
+    // or memset: slot 0 is called first and the fatal fires
+    // inside it. The exact missing input is the parameter
+    // registration named above; no harness value is supplied for
+    // it (the registry entry and the 74 default bytes are not in
+    // the corpus — inventing them is not an option).
+    const ins0 = core.instructions;
     const r2 = core.callLive(0x08067368, [], { maxInstructions: 2_000_000 });
     expect(r2.status).toBe("fault");
     expect(r2.faultInfo).toContain("0xfffffff1");
-    expect(r2.instructions).toBeGreaterThan(500);
+    expect(r2.instructions - ins0).toBe(1645);
+    const fatalCall = r2.calls.find((c) => c.target === 0x0803e870);
+    expect(fatalCall?.from).toBe(0x0805951f);
   }, 60_000);
 
   it("density-group proofs on the real image: setter (r=6), strtol battery (r=2 + LOOP), interleave/deinterleave (r=3/r=7)", () => {

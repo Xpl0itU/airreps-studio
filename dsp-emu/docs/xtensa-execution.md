@@ -98,7 +98,10 @@ reset path — TLB programming, vector/data init, scatter copy — into
 an RTOS steady state: a small hot-PC set (scheduler/idle polling the
 timer MMIO) with a repeating period, still running at the 12M
 instruction mark, **zero faults, zero window overflow/underflow
-exceptions taken**. The stream-function pointer table at
+exceptions taken** (the exceptions are in fact never raised in
+this core at all — the PS_WOE gate defect characterised in the
+Task BB section below; the boot's call chains simply never wrap
+the register ring into a live window). The stream-function pointer table at
 0x045451F0 is populated by the boot's own data initialisation (it is
 initialised image data, file 0xA7900 — see
 anc-audio-interface.md §1.2). Streams are NOT created at boot:
@@ -117,33 +120,81 @@ frame on the booted core without resetting it — debugger-style; the
 interrupted context is abandoned, not resumed (documented in the
 method). On the booted core:
 
-- `anc_init` (0x08065130) executes **3,718 instructions** of real
+- `anc_init` (0x08065130) executes **3,717 instructions** of real
   code — through the ANC config path (0x0803F4xx), framework
   registration calls, the CCNI callback-pool path and the in-image
-  RTOS list code — and now stops **inside anc_init itself**, at
-  XIP 0x080651AD (`s32i.n a10, [a7, 0]` with a7 = 0x1BB): a
-  registration loop stores a valid pointer (a10 = 0x04548190)
-  through a base-plus-offset whose base is a small sentinel value
-  rather than the framework object pointer a real bring-up
-  supplies. That is the same missing-framework-state class as the
-  stream_init blocker below, not an unidentified instruction.
+  RTOS list code — and faults on the 3,718th step, **inside
+  anc_init itself**, at XIP 0x080651AD (`s32i.n a10, [a7, 0]` with
+  a7 = 0x1BB). Task BB characterisation (superseding the
+  "framework object pointer" reading recorded after Task AV):
+  anc_init's own work all executes — the struct A/B/C memsets,
+  and the timer-create call (literal 0x5110C -> RAM 0x042799D4)
+  returns a heap handle (0x04548150) that is stored at struct
+  A + 0. In the registration loop, the second call to the same
+  RAM function descends eight further call8 levels; with every
+  window live (WINDOWSTART = 0x5555 at that moment), a ninth
+  frame (helper at RAM 0x04680A9C, called from XIP 0x0803F394)
+  ENTRYs into window 56 — anc_init's own window — and its
+  `movi.n` writes (a4 := 0xF at 0x04680AA2, a2 := 0 at
+  0x04680AD3) land in anc_init's physical registers (measured by
+  a physical-register watch over the run). No spill/refill
+  restores them, for the reason in the Task BB section below:
+  this core never raises window overflow/underflow exceptions
+  in real firmware execution. anc_init resumes with a4 = 0xF
+  instead of struct B (0x04562E20 — loaded from its literal
+  pool at 0x08065143 and verified live mid-run), so the store
+  goes to 0xF + 0x1AC = 0x1BB. On hardware the helper's ENTRY
+  raises window-overflow-8, the firmware's own handler (vector
+  at VECBASE+0x80) spills anc_init's a0–a7 to the save area
+  atop the intervening frame's stack, and the underflow-8
+  handler refills them before anc_init resumes — the store
+  then lands at struct B + 0x1AC = 0x04562FCC as coded. The
+  missing input is therefore an emulator correction (the
+  PS_WOE gate, below), **not** a firmware framework object.
   Furthest point, pinned by test. The previous blocker at this
   point — the word 0xEB1390 at file 0x15F38 (RAM 0x0427AE38),
   RRR space op1=0xB/op2=0xE — is **settled and implemented**
   (Task AV): it is the vendor TIE return-address rotation insert,
   mnemonic `movra` in this core; see the dedicated section below.
 - `stream_init` (0x08067368) executes **1,645 instructions**
-  (Task AC): the table slot call (0x08067954), then repeated
-  strtol parses through the string framework — the r=4 and r=2
-  density loads and the strchr LOOP idiom all execute correctly
-  (below) — until a framework function (called from 0x0805951F)
-  invokes the firmware's **fatal-error handler** at 0x0803E870:
-  the handler records its context into the fixed record at RAM
-  0x04547718 (+576..+588), disables interrupts (RSIL 4), then
-  stores through address −15 on its designed crash path, which
-  is the fault the test pins. The remaining blocker is framework
-  state a real stream-open sequence supplies, not an
-  unidentified instruction. Furthest point, pinned by test.
+  (Task AC count; chain identified by Task BB). Its first
+  action is the stream table slot-0 call (0x08067954), the
+  hw_vivid_passthru portable layer's size query. Slot 0 asks
+  the DSP-middleware parameter service (RAM 0x046819F8, via
+  the `dsp_mw` object at 0x080B7A5C) for the parameter named
+  **`hw_vivid_pt_default_function_parameter`** (size 74,
+  type 3) and gets NULL: nothing in the booted state has
+  registered that parameter. Slot 0 forwards the NULL to the
+  portable layer's assert reporter (XIP 0x080594E4), which
+  parses the line number (75) out of its file-line string
+  (`.../hw_vivid_passthru_portable.c:75 0` — the strtol work
+  on this path is the reporter's line extraction, not
+  parameter parsing by stream_init) and calls the firmware's
+  **fatal-error handler** at 0x0803E870 from 0x0805951F with
+  the message `function point is NULL!!! hw_vivid_pt library
+  not load or had been unload!!!`. The handler records its
+  context into the fixed record at RAM 0x04547718, disables
+  interrupts (RSIL), then stores through address −15 on its
+  designed crash path, which is the fault the test pins.
+  stream_init never reaches its own work-buffer guard
+  (0x0456C6C0 + 0x31C) or its memset: slot 0 is called first
+  and the fatal fires inside it. **The exact missing input is
+  the registration of the hw_vivid_pt library's default
+  function-parameter block** (the name above, 74 bytes) in the
+  DSP middleware's parameter registry — performed on hardware
+  by the stream framework's library-load sequence when the
+  hw_vivid stream is opened, before the framework dispatches
+  this init function. The boot never runs that sequence
+  (streams are created on demand), and the only main-image
+  reference to the parameter name is the consumer in slot 0,
+  so no corpus source names the registrar and the harness
+  supplies no value for it (the registry entry and the 74
+  default bytes are not in the corpus; inventing them is not
+  an option). Closing step: identify the framework's
+  stream-open / library-load entry — the caller of the
+  registration table's fnA — and drive it, or identify the
+  library's registration function and call it with its proven
+  arguments. Furthest point, pinned by test.
 - The per-frame **process entry** (0x08067608), driven via
   `callLive` with a deterministically constructed ctx (labelled as
   such: buffer bases at ctx+76/80/84 pointed at scratch RAM, shared
@@ -198,7 +249,47 @@ method). On the booted core:
   built with. The identical kernel byte-pattern exists in the
   S605 DSP0 at file 0x5671A, so the dialect is shared across
   builds. Until one of those lands, no real audio frame can
-  run and none is claimed.
+  run and none is claimed. (Re-confirmed on the post-movra
+  core by Task BB: the same constructed-ctx drive still runs
+  exactly 228 instructions and faults at 0x0806764A with the
+  core's fail-loud `unknown` fault; now pinned by test.)
+
+**The window-exception gate never opens in real firmware
+execution (Task BB):** the anc_init wraparound above is a
+core defect, localised as follows. This core raises window
+overflow/underflow exceptions only when
+`(PS & (PS_WOE | PS_EXCM)) === PS_WOE`, with `PS_WOE = 0x4000`
+(bit 14) in `emulator/xtensa.ts`. The firmware's running PS
+is **0x00042024** — observed at the callLive hijack point,
+and passed around by the firmware itself as its canonical PS
+value (e.g. as an argument at XIP 0x0803F4AF). In that value,
+bit 14 is clear and bit 18 (0x40000) is set. Bit 18 is the
+position the Xtensa ISA assigns to PS.WOE, and it is the
+reading consistent with this core's own other PS field
+constants — PS_INTLEVEL 0xF, PS_EXCM 0x10, PS_UM 0x20,
+PS_OWB shift 8, PS_CALLINC shift 12 all match the ISA layout
+exactly; PS_WOE is the outlier. Measured consequences:
+`windowOverflows` and `windowUnderflows` stay **0 across the
+entire 3M-instruction boot and across both callLive drives**,
+so no window is ever spilled or refilled, and any call chain
+that rotates the 64-register file full-circle (anc_init's
+registration subtree is nine call8 levels deep) silently
+overwrites the oldest live window. A synthetic probe proves
+the spill machinery itself works when the gate passes: with
+bit 14 set in PS, an ENTRY into a live window raises
+overflow-8 exactly as designed (PC -> VECBASE+0x80,
+EXCCAUSE 0x11). The boot is unaffected only because no boot
+call chain wraps the ring into a still-live window before
+unwinding. **The fix is one constant (PS_WOE = 0x40000), and
+it is deliberately NOT applied in Task BB:** with the gate
+open, the firmware's own spill/fill handlers will fire
+throughout the boot and every windowed path, which changes
+execution globally — it needs its own regression pass
+against the pinned boot numbers (12M instructions, TLB log,
+hot-PC set) before it lands. Until then, callLive drives of
+functions whose call subtrees wrap the register ring will
+fault the way anc_init does, and the tests pin that
+behaviour as the current furthest point.
 
 **The vendor TIE return-address rotation insert — IDENTIFIED
 and implemented (Task AV):** the encoding family at RRR
@@ -240,7 +331,8 @@ any other variant keeps faulting, per the fail-loud rule.
 Synthetic tests pin the insert, the source masking, and the
 unobserved-variant fault; the differential proof is anc_init
 itself, which now executes through the RTOS list function
-(3,718 instructions, above).
+(3,717 instructions to the window-gate fault characterised
+above, Task BB).
 
 **The Airoha TIE density group — sub-opcode r=4 IDENTIFIED
 (Task AA):** the op0=0xD space outside the stock assignments

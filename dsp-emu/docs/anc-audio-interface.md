@@ -79,38 +79,50 @@ registration structure was found in the image. Current state:
   work-buffer guard `*(0x0456C6C0+0x31C)` stays 0 and ANC struct A
   stays zeroed. Streams are created on demand (stream-open), not at
   reset.
-* **Execution status (tranche 8, updated by Tasks AA and AC):**
-  `XtensaCore.callLive` invokes entry points on the booted core.
-  `anc_init` (XIP `0x08065130`) executes ~2.9k instructions of real
-  code and stops at an **undecoded instruction at RAM
-  `0x0427AE38`** (bytes `90 13 EB`, reached by a jump from the
-  OS-glue function at `0x0427AEC4`; Task AC localised it to file
-  `0x15F38` inside an RTOS list function — see §8 item 8).
-  `stream_init` (XIP `0x08067368`) executes **1,645
-  instructions**: the table slot call, then repeated strtol
-  parses through the framework string layer — every density
-  sub-opcode on that path (r=4 `l16ui.n`, r=2 `l16si.n`, both
-  identified and implemented with dynamic proofs, as are r=3/r=6/
-  r=7) and the strchr LOOP idiom execute correctly — until a
-  framework function invokes the firmware's fatal-error handler
-  (XIP `0x0803E870`): the remaining stream_init blocker is the
-  framework state a real stream-open supplies, not an
-  instruction. The process entry's first callee `0x04684B30`
-  (the r=4 getter) executes end-to-end, and the process entry
-  itself, driven with a deterministically constructed ctx
-  (labelled as such), runs 228 instructions through its getters
-  and copy-helper call and stops at the word `0x601514` at XIP
-  `0x0806764A` — a MAC-dialect TIE encoding shared with the S605
-  build, with no constructor in this core or in Ghidra's Sleigh.
-  Task AV narrowed that dialect (vendor TIE in the MAC16 space;
-  the s field is a streaming pointer and the op plays an
-  LDINC-role in MAC kernels, but the M-register target and
-  increment are unpinned and the kernel body contains a further
-  unidentified word, 0xFE860F — see xtensa-execution.md) and
-  settled the `0x0427AE38` word (the `movra` TIE, implemented).
-  The still-unidentified encodings (r=5/r=8/r=9, the `0x601514`
-  dialect) are **not guessed** — the core keeps failing loud on
-  them (mnemonic `dens?` / faulting stub).
+* **Execution status (tranche 8, updated by Tasks AA, AC, AV
+  and BB):** `XtensaCore.callLive` invokes entry points on the
+  booted core. `anc_init` (XIP `0x08065130`) executes **3,717
+  instructions** of real code (the `0x0427AE38` word that
+  stopped it at ~2.9k is the `movra` TIE, settled and
+  implemented by Task AV) and faults inside its registration
+  loop at XIP `0x080651AD` — **not** on an instruction and not
+  on a firmware object: its registration call subtree rotates
+  the windowed register file full-circle into anc_init's own
+  live window and overwrites its a4/a2, because this core
+  never raises the window overflow/underflow exceptions that
+  would spill/refill them (the core's PS_WOE gate tests bit
+  14; the firmware's PS carries WOE at bit 18 — measured in
+  full in xtensa-execution.md, Task BB section). On hardware
+  the spill/fill handlers preserve the registers and anc_init
+  proceeds as coded. `stream_init` (XIP `0x08067368`) executes
+  **1,645 instructions**: its first action, the table slot-0
+  call (XIP `0x08067954`), asks the DSP-middleware parameter
+  service for `hw_vivid_pt_default_function_parameter` and
+  gets NULL, and the portable layer's assert reporter invokes
+  the firmware's fatal-error handler (XIP `0x0803E870`, called
+  from 0x0805951F) with its own diagnosis — `function point is
+  NULL!!! hw_vivid_pt library not load or had been unload!!!`
+  (hw_vivid_passthru_portable.c:75). The exact missing input
+  is that parameter's registration, performed on hardware by
+  the stream framework's library-load sequence at stream-open
+  (see §8 item 4); stream_init never reaches its own
+  work-buffer guard. The process entry's first callee
+  `0x04684B30` (the r=4 getter) executes end-to-end, and the
+  process entry itself, driven with a deterministically
+  constructed ctx (labelled as such), runs 228 instructions
+  through its getters and copy-helper call and stops at the
+  word `0x601514` at XIP `0x0806764A` — a MAC-dialect TIE
+  encoding shared with the S605 build, with no constructor in
+  this core or in Ghidra's Sleigh (re-confirmed by Task BB on
+  the post-movra core; now pinned by test). Task AV narrowed
+  that dialect (vendor TIE in the MAC16 space; the s field is
+  a streaming pointer and the op plays an LDINC-role in MAC
+  kernels, but the M-register target and increment are
+  unpinned and the kernel body contains a further unidentified
+  word, 0xFE860F — see xtensa-execution.md). The
+  still-unidentified encodings (r=5/r=8/r=9, the `0x601514`
+  dialect) are **not guessed** — the core keeps failing loud
+  on them (mnemonic `dens?` / faulting stub).
 * **Who calls it / how often [still INFERRED]:** by framework
   construction the process entry is called once per audio frame by
   the DSP stream task; call cadence = frame cadence (§6), not yet
@@ -123,7 +135,10 @@ such) has now been driven through the entry's getters and
 copy-helper call (Task AA); real frames still cannot be run through
 it until (a) the kernel-setup word at `0x0806764A` is identified so
 the entry's MAC kernel can execute, and (b) a real stream-open
-sequence supplies the framework state the getters read (the
+sequence supplies the framework state the getters read — whose
+first missing piece Task BB named exactly: the library-load
+registration of `hw_vivid_pt_default_function_parameter`, without
+which the stream's own init fatals in its slot-0 query (the
 constructed ctx only proves the entry's prologue path). The audio
 bridge (`emulator/audioBridge.ts`) therefore still fails honestly
 for the firmware processor instead of substituting the lab model.
@@ -396,7 +411,12 @@ not from this image.
 4. **FF/FB buffer addresses** → stream-open port descriptors; the
    getters' ctx layout (`ctx+76/80/84` bases, `ctx+126` shared
    offset) is decoded (§1.2), so a stream-open trace or a labelled
-   constructed ctx can now supply them.
+   constructed ctx can now supply them. Task BB refinement: the
+   stream-open sequence must first clear the library-load step
+   stream_init's slot 0 depends on — the registration of
+   `hw_vivid_pt_default_function_parameter` in the DSP
+   middleware's parameter registry (§1.2, §8 item 7) — without
+   which the init itself fatals before any port is assigned.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
@@ -410,11 +430,14 @@ not from this image.
    zero-overhead LOOP semantics (loop-back only on fall-through
    into LEND), which the density work exposed via the framework
    strchr/strtol. stream_init no longer stops on an instruction:
-   it runs its full parsing path (1,645 instructions) and ends
-   in the firmware's fatal-error handler — the remaining
-   stream_init blocker is the framework state a real stream-open
-   sequence supplies (item 4's stream-open trace is now the
-   closing step). Still open: r=5 (strong [+2] zero-extending
+   it runs 1,645 instructions and ends in the firmware's
+   fatal-error handler — **Task BB named the exact missing
+   input**: the DSP-middleware parameter registration for
+   `hw_vivid_pt_default_function_parameter` (74 bytes), which
+   the stream framework's library-load sequence performs at
+   stream-open before dispatching the init (item 4's
+   stream-open trace — specifically its library-load step — is
+   the closing step). Still open: r=5 (strong [+2] zero-extending
    hypothesis, undynamised), r=8 (register-op class; the
    load/store reading is refuted at the strongest site), r=9
    (register-op class; load/store readings excluded), and the
@@ -440,9 +463,15 @@ not from this image.
    `a_t := (a_t & 0x3FFFFFFF) | ((a_s & 3) << 30)`, proven from
    four independent RTOS call-site data flows and implemented
    with synthetic tests (xtensa-execution.md). anc_init now runs
-   3,718 instructions through the list function and stops
-   instead inside anc_init itself (XIP 0x080651AD, a store
-   through a sentinel-valued base) — the remaining anc_init
-   blocker is framework allocation state a real bring-up
-   supplies, the same class as item 4's stream-open state, not
-   an instruction.
+   3,717 instructions through the list function and faults
+   inside anc_init itself (XIP 0x080651AD, a store through
+   a7 = 0x1BB) — **characterised by Task BB**: the base register
+   is anc_init's own a4, destroyed by window wraparound in its
+   registration call subtree because the emulator never raises
+   the window overflow/underflow exceptions (the core's PS_WOE
+   gate tests bit 14; the firmware's PS, 0x00042024, carries
+   WOE at bit 18). It is an emulator defect, not firmware
+   framework state; the one-constant correction (PS_WOE =
+   0x40000) is recorded in xtensa-execution.md and deliberately
+   deferred to its own regression pass, since it changes every
+   windowed execution path including the pinned boot.
