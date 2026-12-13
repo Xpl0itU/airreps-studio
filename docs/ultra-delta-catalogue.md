@@ -484,10 +484,14 @@ its hook sites.
 
 4,770 B total, again module + hooks only. The 605 module lives in
 the AT+EAUDIO `.text` cave at flash 0x08171BF8 (§12); upstream's
-v1.6.0 builder expresses its 605 addresses **offset +0xBE000 from
-the true flash VMAs** — verified at all ten hook sites and the
-cave base (e.g. builder "cave 0x0822FBF8" = flash 0x08171BF8,
-builder "post-reg hook 0x08259564" = flash 0x0819B564). The module
+v1.6.0 builder mixes two address spaces: the cave base is expressed
+in unpacked-raw-image space ("cave 0x0822FBF8" = flash 0x08171BF8;
+0xBE000 is the CM4 segment's offset within the raw image), while
+the hook sites are expressed in true flash VMAs. Correction (per
+docs/v160-regression-analysis.md): both D3 hook words sit at their
+intended flash VMAs (0x08259564 / 0x0825961A) with correct in-cave
+targets — there is no +0xBE000 misplacement in the packages; an
+earlier phrasing of this section conflated the two spaces. The module
 **grew**: v1.5.0 occupied up to ~0x081729DA (0xFF beyond), v1.6.0
 extends to ~0x08172F2C, still inside the cave's free space. Eight
 v1.5.0 hook sites retargeted (2 B each: gap-key pointer
