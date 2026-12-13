@@ -330,6 +330,68 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     expect(lsl.core.r[12]).toBe(4);
   });
 
+  it("BI: CMN.W immediate (F110 0F51) sets flags and discards the result — no write to PC", () => {
+    // Task BI: dpLogic's Rd=1111 discard set named CMP/TST/TEQ but
+    // omitted CMN (op 0x8, the test form of ADD), so this exact
+    // encoding — calloc's overflow check at RAM2 0x142047BA,
+    // `cmn.w r0, #81` with r0 = 0 — wrote r0+81 = 0x51 to the PC
+    // and branched to 0x50, raising the UsageFault that parked
+    // host-init (docs/fault-model.md, Task BI addendum). The
+    // encoding is assembler-verified (arm-none-eabi-as: cmn.w
+    // r0, #81 = f110 0f51).
+    const { core } = makeCore([...W32(0xf110, 0x0f51), ...W(0x4770)]);
+    core.r[0] = 0;
+    core.step();
+    expect(core.pc).toBe(0x1004); // fell through, did not branch to 0x50
+    expect(core.r[0]).toBe(0); // result discarded, Rn untouched
+    expect(core.n).toBe(false);
+    expect(core.z).toBe(false);
+    expect(core.c).toBe(false); // 0 + 81 produces no carry
+    expect(core.v).toBe(false);
+    // Carry case: 0xFFFFFFFF + 81 wraps to 0x50 with carry out.
+    const t2 = makeCore([...W32(0xf110, 0x0f51), ...W(0x4770)]);
+    t2.core.r[0] = 0xffffffff;
+    t2.core.step();
+    expect(t2.core.pc).toBe(0x1004);
+    expect(t2.core.c).toBe(true);
+    expect(t2.core.z).toBe(false);
+    expect(t2.core.r[0]).toBe(0xffffffff);
+  });
+
+  it("BI: CMN.W register form (EB10 0F01) also discards; BHI after CMN follows the flags", () => {
+    // The register path (0xEA00 block) funnels into the same
+    // dpLogic, so the same omission applied: cmn.w r0, r1 =
+    // eb10 0f01 (assembler-verified). 5 + (-5) = 0 -> Z=1, C=1.
+    const { core } = makeCore([...W32(0xeb10, 0x0f01), ...W(0x4770)]);
+    core.r[0] = 5; core.r[1] = 0xfffffffb;
+    core.step();
+    expect(core.pc).toBe(0x1004);
+    expect(core.z).toBe(true);
+    expect(core.c).toBe(true);
+    expect(core.r[0]).toBe(5);
+    // The calloc sequence itself: cmn.w r0, #81 ; bhi err.
+    // Layout: cmn ; bhi -> marker2 ; movs r1,#1 ; b -> end ;
+    // marker2: movs r1,#2 ; end: bx lr.
+    const seqCode = [
+      ...W32(0xf110, 0x0f51), // 0x1000 cmn.w r0, #81
+      ...W(0xd801), // 0x1004 bhi +2 -> 0x100a
+      ...W(0x2101), // 0x1006 movs r1, #1 (fall-through)
+      ...W(0xe000), // 0x1008 b +0 -> 0x100c
+      ...W(0x2102), // 0x100a movs r1, #2 (bhi target)
+      ...W(0x4770), // 0x100c bx lr
+    ];
+    // r0 = 0 -> C=0 -> BHI not taken, fall-through marker runs.
+    const seq = makeCore(seqCode);
+    seq.core.r[0] = 0;
+    expect(seq.core.run({ maxCycles: 100 })).toBe("returned");
+    expect(seq.core.r[1]).toBe(1);
+    // r0 = 0xFFFFFFFF -> C=1, Z=0 -> BHI taken.
+    const seq2 = makeCore(seqCode);
+    seq2.core.r[0] = 0xffffffff;
+    expect(seq2.core.run({ maxCycles: 100 })).toBe("returned");
+    expect(seq2.core.r[1]).toBe(2);
+  });
+
   it("AH3: VPUSH {d8} moves SP and saves the register before VLDR/VSTR decode", () => {
     // VPUSH (ED2D 8B02) matches the VLDR/VSTR mask; decoded as a load
     // it never pushed, while VPOP popped — an 8-byte imbalance per

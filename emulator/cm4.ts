@@ -51,6 +51,25 @@ export class BusFault extends Error {
 
 export type HaltReason = "budget" | "breakpoint" | "returned" | "wfi" | "fault";
 
+/**
+ * One instruction recorded by the ring-buffer trace (see
+ * Cm4Core.startTrace). `insn` is the number of instructions the core
+ * had completed when this one was fetched — the same convention as
+ * the machine's breakpoint hits, so a trace entry and a break hit
+ * for the same instruction carry the same number. `regs` is the
+ * register state BEFORE the instruction executes:
+ * [r0..r12, sp, lr]. `hw` is the raw encoding (hw0 in the low half,
+ * hw1 in the high half for a 32-bit instruction); it stays 0 when
+ * the fetch itself faulted, so a faulting fetch still leaves an
+ * entry naming the address that could not be fetched.
+ */
+export interface TraceEntry {
+  insn: number;
+  pc: number;
+  hw: number;
+  regs: number[];
+}
+
 const N_BIT = 1 << 31, Z_BIT = 1 << 30, C_BIT = 1 << 29, V_BIT = 1 << 28, Q_BIT = 1 << 27;
 
 export class Cm4Core {
@@ -90,6 +109,41 @@ export class Cm4Core {
   onFault: ((exc: number, addr: number, info: string) => void) | null = null;
   lockup = false;
   private excStack: number[] = [];
+  // Ring-buffer instruction trace (debug tooling, Task BI). Null =
+  // disabled; stepInner pays one null check per instruction when
+  // off, and recording never touches cycles/instructions/register
+  // state, so pinned runs are bit-identical with the facility
+  // present, on or off. The buffer survives resetAt() (it is a
+  // debugger facility, like the machine's breakpoints).
+  private traceBuf: TraceEntry[] | null = null;
+  private traceHead = 0; // next write slot
+  private traceLen = 0; // entries currently valid (<= capacity)
+
+  /** Start recording the last `capacity` executed instructions. */
+  startTrace(capacity: number): void {
+    this.traceBuf = new Array(Math.max(1, capacity | 0));
+    this.traceHead = 0;
+    this.traceLen = 0;
+  }
+
+  /** Stop recording (recorded entries are discarded). */
+  stopTrace(): void {
+    this.traceBuf = null;
+    this.traceHead = 0;
+    this.traceLen = 0;
+  }
+
+  get tracing(): boolean { return this.traceBuf !== null; }
+
+  /** The recorded entries, oldest first. Empty when disabled. */
+  traceEntries(): TraceEntry[] {
+    if (!this.traceBuf) return [];
+    const cap = this.traceBuf.length;
+    const out: TraceEntry[] = [];
+    const start = (this.traceHead - this.traceLen + cap) % cap;
+    for (let i = 0; i < this.traceLen; i++) out.push(this.traceBuf[(start + i) % cap]);
+    return out;
+  }
 
   constructor(public bus: Bus) {}
 
@@ -383,12 +437,27 @@ export class Cm4Core {
 
   private stepInner(): void {
     const pc0 = this.pc;
+    // Trace recording (Task BI): snapshot BEFORE the fetch, so an
+    // instruction whose fetch or execution faults still leaves an
+    // entry; the encoding is filled in once fetched. Read-only —
+    // no effect on cycles, registers or control flow.
+    let traceEntry: TraceEntry | null = null;
+    if (this.traceBuf !== null) {
+      traceEntry = {
+        insn: this.instructions, pc: pc0, hw: 0,
+        regs: [...this.r, this.sp, this.lr],
+      };
+      this.traceBuf[this.traceHead] = traceEntry;
+      this.traceHead = (this.traceHead + 1) % this.traceBuf.length;
+      if (this.traceLen < this.traceBuf.length) this.traceLen++;
+    }
     const inIt = (this.itState & 0xf) !== 0;
     const itCond = inIt ? (this.itState >> 4) & 0xf : -1;
     const hw0 = this.bus.fetch16(pc0);
     const is32 = (hw0 >> 13) === 0x7 && ((hw0 >> 11) & 0x3) !== 0;
     const len = is32 ? 4 : 2;
     const hw1 = is32 ? this.bus.fetch16(pc0 + 2) : 0;
+    if (traceEntry) traceEntry.hw = (hw0 | (hw1 << 16)) >>> 0;
     this.instructions++;
     if (inIt && !this.condPassed(itCond)) {
       // Condition failed inside an IT block: instruction is a NOP, 1 cycle.
@@ -1097,7 +1166,14 @@ export class Cm4Core {
     }
     if (savedFlags) [this.n, this.z, this.c, this.v] = savedFlags;
     if (rd === 15 && write) {
-      if (op === 0xd || op === 0x0 || op === 0x4) { write = false; } // CMP/TST/TEQ: Rd=1111 is the flag-test encoding
+      // CMP/TST/TEQ/CMN: Rd=1111 is the flag-test encoding — the
+      // result is discarded, only the flags are written. CMN (op
+      // 0x8, the test form of ADD) was missing from this set, so
+      // `cmn.w r0, #81` (F110 0F51) in calloc's overflow check
+      // (RAM2 0x142047BA) wrote r0+81 to the PC and branched to
+      // 0x50, raising the UsageFault that parked host-init
+      // (Task BI; docs/fault-model.md).
+      if (op === 0xd || op === 0x0 || op === 0x4 || op === 0x8) { write = false; }
     }
     if (!write) { this.cycles += 1; return; }
     if (rd === 15) { this.cycles += 3; setPc(res & ~1); return; }

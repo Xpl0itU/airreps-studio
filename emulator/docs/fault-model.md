@@ -612,6 +612,122 @@ reports host_init_entry 1, channel_send_wrapper 9, all three
 RHOS/AWS suspects still 0 — the connection lifecycle is still
 ahead, behind this park.
 
+**Addendum (Task BI, 2026-12-13) — the 0x50 fetch is an
+emulator defect (CMN misdecoded as a PC write); fixed. The
+AZ addendum's open question is settled, against both of its
+candidates: neither the allocator's lock call nor its
+heap-state initialisation was ever reached — the branch to
+0x50 happens inside calloc itself, eleven instructions after
+its entry, before it ever calls the allocator.** The
+settling observation AZ named now exists: `Cm4Core` grew a
+ring-buffer instruction trace (`startTrace(capacity)` /
+`stopTrace()` / `traceEntries()`, `emulator/cm4.ts`). Each
+entry records the instruction address, its raw encoding and a
+pre-execution snapshot of r0–r12, sp and lr, with `insn`
+counted exactly as the machine's breakpoint hits count, so
+trace entries and break hits interleave. Recording happens
+before the fetch, so a faulting fetch still leaves its entry
+(encoding 0). The facility is off by default (a null buffer);
+when off, the only cost is one null check per instruction and
+recording touches no architectural state — proven by the
+pinned boot tests passing unchanged with the facility present
+but off, and by a trace-on run of the mapped boot reproducing
+the AZ-pinned end state exactly (halted WFI, 2,602,848
+instructions, cycle 5,310,597, pc 0x082676D0, ipsr 6, the
+single fault event at 0x50) before the fix below was applied.
+
+The trace (capacity 32768, armed at boot) captures the whole
+calloc window: calloc is entered at insn 2,592,154 — exactly
+AZ's breakpoint bound — and the faulting fetch at address
+0x50 is insn 2,592,165. The eleven instructions between are
+calloc's own prologue and overflow check (RAM2 0x142047A0,
+disassembly from the assembler ground truth): `stmdb
+sp!,{r3-r9,lr}`; the argument shuffles; `cbz` on the count;
+`umull r3, r9, r0, r1` (the size-overflow product); `cmp.w
+r9, #0`; `bne` to the error return; `muls r0, r1` (r0 =
+1 × 0 = 0); then at 0x142047BA **`cmn.w r0, #81`, encoding
+F110 0F51**, followed by `bhi` to the error return and the
+`bl malloc` the check guards. The core misdecoded the CMN:
+in `dpLogic` the Rd==15 discard set — the encodings where
+Rd=1111 is the flag-test form and the result must be thrown
+away — named CMP (op 0xD), TST (op 0x0) and TEQ (op 0x4) but
+omitted CMN (op 0x8, the test form of ADD, whose own case
+comment already read "ADD / CMN"). The core therefore
+computed r0 + 81 = 0x51 and wrote it to the PC; the fetch at
+0x51 & ~1 = 0x50 read the masked-alias erased word and
+raised the UsageFault. Classification (a), an emulator
+defect — the eleventh decoder-honesty instance in this
+programme's pattern, and the first in the data-processing
+logic rather than in decode dispatch. The fix adds op 0x8
+to the discard set; both data-processing paths (immediate
+and register) funnel into `dpLogic`, so one line covers
+`cmn.w r0, #81` and `cmn.w r0, r1` (EB10 0F01) alike — both
+encodings assembler-verified, both pinned by synthetic
+regressions in cm4.test.ts, including the calloc sequence
+itself (CMN then BHI, taken and not taken). A genuine ADD
+to PC is not affected: in this encoding space Rd=1111 with
+op 0x8 is either CMN (S=1) or unpredictable (S=0); no
+assembler emits an ADD-to-PC in the wide form.
+
+*New furthest point (mapped configuration).* With the fix,
+calloc completes: `malloc(80)` enters the sysram allocator
+at 0x04002514, whose first-call path runs as coded — the
+lock call (bl 0x04000680 at 0x04002522), the heap-state
+initialisation writing the pool descriptors from its literal
+pool, the walk at 0x04002566 — and host-init continues for
+~97K instructions past the old wall. It dies on the
+firmware's own fatal assert, at a wall of a different kind.
+At insn 2,657,543 a host-init routine calls the read helper
+at flash 0x081E8568, which reads 12 bytes at **0x087F0000 —
+registry region id 7's XIP base** — into a stack buffer,
+through the asserting wrapper at flash 0x081E5FBC. The
+wrapper calls the flash shim at 0x081CF478, which masks the
+address to physical 0x7F0000 and tail-calls (via the veneer
+at 0x0830A2E0) the RAM2 bounded-read service at 0x14200C3C
+with a descriptor pointer (0x142094D4), the physical address,
+the buffer and the length. The service is a range check
+against the descriptor: it loads the limit word at
+[descriptor + 0] and returns error 2 unless `addr < limit`,
+`len <= limit` and `addr + len <= limit`. **The limit word
+is 0.** A watchpoint over the whole boot records the only
+writes to 0x142094D4 as the image's BSS clears (value 0, at
+insns 4,757 and 587,770, from the copy/zero table processor
+at 0x081CA196); nothing ever writes a nonzero value, so the
+check fails on its first comparison, the shim's error
+mapper (flash 0x081CF230) converts error 2 to −3, and the
+wrapper logs and tail-calls the assert at line 437 (its
+file/message strings sit at 0x0601B169 / 0x0601B133 — the
+corpus-missing BT string window again, so the assert's text
+is not recoverable from the corpus). The assert handler
+deliberately crashes (an unaligned store to 0xFFFFFFF1, the
+run's single fault event) and the core parks in the same
+handler WFI: halted at instruction **2,700,357** (cycle
+5,534,365), pc 0x082676D0, ipsr 6, exactly one assert entry.
+The erased configuration is unaffected (its MemManage fault
+at insn 1,439,079 precedes host-init entirely; its pins are
+unchanged). The Phase-3 instrument on the new boot reports
+the same milestones — host_init_entry 1, channel_send_wrapper
+9 — and all three suspects still 0: host-init did not
+complete, so no connection lifecycle exists yet.
+
+This wall is not a decoder defect and not an MMIO
+completion contract: the emulator faithfully executed a
+range check against state the firmware expects to have been
+initialised. What writes the descriptor's limit on hardware
+— and what it sources the value from (flash geometry, a
+registry record, a constant) — is the named next question.
+The candidate loci are enumerable from the corpus: the
+descriptor address 0x142094D4 appears in exactly nine
+literal pools in the image, eight in the flash storage
+cluster around the shim (XIP 0x081CF028–0x081CF634) and one
+at XIP 0x0834411C; identifying which of those functions
+writes [descriptor + 0], and tracing it on the next run,
+settles whether the initialiser is gated on hardware state
+we do not model, lives in a boot phase the machine skips
+(the first-stage handoff), or runs in a task the scheduler
+has not reached. Nothing is modelled or supplied for it
+here: inventing the limit would be invented state.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -620,6 +736,10 @@ bench mode and entering the UsageFault handler in boot mode,
 corrupted-image rejection, the SoC deadline accounting
 (on-time vs overrun), the two Task AH decoder regressions, the
 seven Task AH3 decoder regressions (synthetic, above), the Task
+BI CMN regressions (synthetic: CMN.W immediate F110 0F51 and
+register EB10 0F01 set flags and discard the result — no PC
+write — plus the calloc CMN→BHI sequence taken and not taken),
+the Task
 AH4 VFP destination-bit regressions (synthetic: VCVT both
 directions at both destination parities, even-destination VDIV,
 odd-destination VMUL/VADD, odd-destination VCMP), a boot that
@@ -643,12 +763,14 @@ the second GPT block's counter advancing under model 1.
 Escalation and lockup remain exercised by the fault-injection
 tests; the stock boot no longer reaches them.
 bootregion.test.ts pins the Task AU mapped configuration as
-advanced by Task AZ: setBootRegion length validation,
+advanced by Tasks AZ and BI: setBootRegion length validation,
 erased-by-default reads vs mapped registry reads (slot 3 base
 0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
 the boot acceptance — descriptor built=1 / count=11 /
 registered keys 6, the first two search(3) hits at insns
 1,421,852 and 1,421,899 (eight searches in total), nine channel
-sends, host-init entered once with log-level byte 4, the single
-UsageFault at address 0x50, and the furthest-point pin (halted
-in WFI at 2,602,848 instructions, pc 0x082676D0, ipsr 6).
+sends, host-init entered once with log-level byte 4, exactly
+one assert entry (the Task BI region-7 read wall), the single
+fault event at address 0xFFFFFFF1 (the assert handler's
+deliberate crash store), and the furthest-point pin (halted
+in WFI at 2,700,357 instructions, pc 0x082676D0, ipsr 6).

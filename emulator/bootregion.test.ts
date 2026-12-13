@@ -10,24 +10,35 @@
  *     count 11, the six registered keys recorded);
  *   - the formerly faulting registry search (key 3) succeeds —
  *     twice, from get_base and get_size — and the boot continues
- *     past it with zero asserts;
+ *     past it;
  *   - Task AZ: the status poll that parked this configuration
  *     in Task AU (the sysram loop at 0x04001696 polling MMIO
  *     0xA0070044) is crossed — the operation block at
  *     0xA0070000 is peripheral model 7, and the second GPT
  *     block's counter (0xA2130418) is modelled with model 1.
- *     Bring-up now reaches the sysram host-init task in the
- *     ordinary course (it arms log level 4), performs further
- *     registry searches (eight in total), and the boot's new
- *     furthest point is the firmware's fault-handler park: a
- *     fetch at address 0x50 in the host-init start path
- *     (RAM2 object constructor → calloc → the sysram heap
- *     allocator's first-call path) raises a UsageFault, and
- *     the handler leaves the core in its WFI park at flash
- *     0x082676D0 (ipsr 6) — characterised, not modelled, in
- *     docs/fault-model.md (Task AZ addendum). The erased
- *     configuration converges to the same park through its
- *     MemManage fault (cm4.test.ts).
+ *     Bring-up reaches the sysram host-init task in the
+ *     ordinary course (it arms log level 4) and performs
+ *     further registry searches (eight in total).
+ *   - Task BI: the fetch at address 0x50 that then stopped
+ *     host-init (RAM2 object constructor → calloc → the sysram
+ *     heap allocator's first-call path) was an emulator defect,
+ *     not firmware behaviour: dpLogic's Rd=1111 discard set
+ *     omitted CMN, so calloc's `cmn.w r0, #81` wrote r0+81 to
+ *     the PC. Fixed in cm4.ts (synthetic regressions in
+ *     cm4.test.ts); calloc and the allocator's first-call path
+ *     now complete. The boot's new furthest point is the
+ *     firmware's own fatal-assert path ~97K instructions later:
+ *     host-init reads 12 bytes at registry region 7's base
+ *     (0x087F0000) through the RAM2 bounded-read service, whose
+ *     range check fails because its descriptor's limit word
+ *     (RAM2 0x142094D4) is never initialised above zero in
+ *     emulation; the wrapper asserts (line 437) and the assert
+ *     handler's deliberate crash store (0xFFFFFFF1) parks the
+ *     core in the same WFI park at flash 0x082676D0 (ipsr 6).
+ *     Characterised in docs/fault-model.md (Task BI addendum);
+ *     the descriptor's initialiser is the named next question.
+ *     The erased configuration converges to the same park
+ *     through its MemManage fault (cm4.test.ts).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -82,7 +93,7 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x08000210, 4).value).toBe(0x4d4d5544);
   });
 
-  it("boot acceptance: index builds, search(3) found, op block crossed, host-init reached, furthest point is the fault-handler park (Task AZ)", () => {
+  it("boot acceptance: index builds, search(3) found, op block crossed, host-init reached, furthest point is the fatal-assert park (Tasks AZ/BI)", () => {
     const m = bootedMachine();
     m.addBreak(0x081e5a68, 16); // registry search entries
     m.addBreak(0x08267e20, 4); // assert entry
@@ -109,31 +120,51 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(searches[0].regs[14]).toBe(0x081e5c03);
     expect(searches[1].instructions).toBe(1_421_899);
     expect(searches[1].regs[14]).toBe(0x081e5c2b);
-    expect(m.breakCount(0x08267e20)).toBe(0);
+    // Exactly one assert in the whole run: the Task BI wall
+    // (region-7 read, line 437) pinned below — not at the
+    // searches, which all succeed.
+    expect(m.breakCount(0x08267e20)).toBe(1);
 
     // All nine type-2 channel sends completed (AH4 milestone kept).
     expect(m.breakCount(0x081d10bc)).toBe(9);
 
-    // Furthest point (pinned, Task AZ): the 0xA0070044 poll is
+    // Furthest point (pinned, Task BI): the 0xA0070044 poll is
     // crossed (model 7) and the second GPT block's counter is
     // modelled (model 1), so bring-up reaches the sysram
-    // host-init task (one entry, log level armed to 4). The boot
-    // then ends in the firmware's fault-handler park: a fetch
-    // at address 0x50 in the host-init start path raised a
-    // UsageFault (the single fault event), and the handler
-    // leaves the core halted in WFI at flash 0x082676D0 in the
-    // UsageFault context (ipsr 6) at instruction 2,602,848 —
-    // long before the 120M-cycle budget, so the count is exact.
-    // Characterised in docs/fault-model.md (Task AZ addendum);
-    // not an MMIO completion contract, so not modelled.
+    // host-init task (one entry, log level armed to 4). The
+    // Task AZ wall — a fetch at address 0x50 inside calloc —
+    // is gone: it was the core's CMN misdecode (see the file
+    // header), and calloc + the heap allocator's first-call
+    // path now complete. Host-init runs ~97K further
+    // instructions and dies on the firmware's own fatal
+    // assert: a 12-byte read at registry region 7's base
+    // (0x087F0000, wrapper at flash 0x081E5FBC, entered at
+    // instruction 2,657,543) goes through the flash shim at
+    // 0x081CF478 to the RAM2 bounded-read service at
+    // 0x14200C3C, whose range check compares the address
+    // against its descriptor's limit word (RAM2 0x142094D4).
+    // That word is 0 — BSS-cleared and never written nonzero
+    // in the entire run (watchpoint-verified) — so the service
+    // returns error 2, the shim maps it to -3, and the wrapper
+    // logs and asserts at line 437 (assert strings at
+    // 0x0601B169/0x0601B133, in the corpus-missing BT string
+    // window). The assert handler deliberately crashes (store
+    // to 0xFFFFFFF1 — the single fault event) and the core
+    // parks in the handler's WFI at flash 0x082676D0 in the
+    // UsageFault context (ipsr 6) at instruction 2,700,357 —
+    // long before the 120M-cycle budget, so the count is
+    // exact. Characterised in docs/fault-model.md (Task BI
+    // addendum). What initialises the descriptor's limit on
+    // hardware is the named next question; it is not an MMIO
+    // completion contract, so nothing is modelled for it.
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBe("wfi");
-    expect(m.core.instructions).toBe(2_602_848);
+    expect(m.core.instructions).toBe(2_700_357);
     expect(m.core.pc).toBe(0x082676d0);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].exc).toBe(6);
-    expect(m.faultEvents[0].addr).toBe(0x50);
+    expect(m.faultEvents[0].addr).toBe(0xfffffff1);
     expect(m.breakCount(0x04000120)).toBe(1);
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);

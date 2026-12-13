@@ -20,7 +20,7 @@
  * Milestones: the sysram host-init entry (0x04000120) and the
  * flash channel-send wrapper (0x081D10BC).
  *
- * STATE (2026-12-13, Task AZ): the corpus gap is closed — the
+ * STATE (2026-12-13, Task BI): the corpus gap is closed — the
  * maintainer's dump of flash phys [0, 0x14000) was taken, the
  * region was rebuilt from source (decomp/src/boot/ +
  * decomp/src/data/bootregion-registry.json), and this runner now
@@ -30,15 +30,24 @@
  * the boot in Task AU (MMIO 0xA0070044) is crossed — the
  * operation block is peripheral model 7 and the second GPT
  * block's counter is modelled with model 1 (docs/fault-model.md,
- * Task AZ addendum). Bring-up now reaches the host-init task
- * (milestone count 1, log level 4 armed) and ends in the
- * firmware's fault-handler park after a UsageFault from a
- * fetch at address 0x50 in the host-init start path — still
- * before any connection lifecycle exists, so every suspect
- * count remains 0 for now. The runner prints the counts either
- * way: extend the milestone set with the connection-lifecycle
- * functions as they are characterised, and the suspects' first
- * hits become the reproduction evidence.
+ * Task AZ addendum). Bring-up reaches the host-init task
+ * (milestone count 1, log level 4 armed). The UsageFault from
+ * a fetch at address 0x50 that then stopped host-init was an
+ * emulator defect (dpLogic omitted CMN from the Rd=1111
+ * discard set; calloc's `cmn.w r0, #81` wrote to the PC) —
+ * fixed in Task BI, and calloc plus the heap allocator's
+ * first-call path now complete. Host-init runs ~97K further
+ * instructions and dies on the firmware's fatal assert: a
+ * 12-byte read at registry region 7's base fails the RAM2
+ * bounded-read service's range check because its descriptor's
+ * limit word (RAM2 0x142094D4) is never initialised above
+ * zero in emulation (docs/fault-model.md, Task BI addendum).
+ * Still before any connection lifecycle exists, so every
+ * suspect count remains 0 for now. The runner prints the
+ * counts either way: extend the milestone set with the
+ * connection-lifecycle functions as they are characterised,
+ * and the suspects' first hits become the reproduction
+ * evidence.
  *
  * Usage: node phase3-instrument.mjs [budgetCycles]
  * (bundle with esbuild like the other emulator tools).
