@@ -1,5 +1,10 @@
 /**
- * Layer C — AB1562 loader (implemented + tested; execution still a stub).
+ * Layer C — AB1562 loader (implemented + tested). Execution: this
+ * file's CpuCore stub stays a stub (no boot is modelled — boot needs
+ * the stage-1 region-TLB programming the core cannot yet represent),
+ * but function-level execution of the real image on the Xtensa core
+ * exists and is verified: see emulator/ab1562mp.test.ts and
+ * dsp-emu/docs/xtensa-execution.md (Task BA section).
  *
  * IMPORTANT CORRECTION vs the AB157x layer: the AB1562 application is NOT
  * ARM Cortex-M code. Byte-level evidence from the unpacked S505/S305/S45
@@ -93,8 +98,10 @@ export class StubXtensaCore implements CpuCore {
   }
   step(): never {
     throw new UnimplementedExecution(
-      "Xtensa execution not implemented: no public AB1562 register/MMIO map exists and the " +
-      "entry point is unknown. Loader + memory map are implemented and tested; execution is not faked.",
+      "Boot-level execution not implemented here: the stage-1 stub's region-TLB programming " +
+      "exceeds the core's memory model (see dsp-emu/docs/xtensa-execution.md, Task BA). " +
+      "Function-level execution of this image on XtensaCore is implemented and verified " +
+      "(emulator/ab1562mp.test.ts); this CpuCore stub remains the honest boot placeholder.",
     );
   }
 }

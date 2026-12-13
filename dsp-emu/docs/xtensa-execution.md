@@ -445,6 +445,52 @@ identifications).
   the two known load-flaky protocol fake-timer tests (35/35
   standalone).
 
+## AB1562 application image (Task BA) — function-level execution + the region-TLB gap
+
+The same core now also executes the AB1562 (S505) application image
+at function level (`emulator/ab1562mp.test.ts`, 26 tests, against
+the .190 images). The image is loaded at its runtime base
+(flash 0x08015000 ↔ VMA 0x28015000); every mask-ROM/firmware callee
+is intercepted by a recording stub at its exact address, so real
+compiled code runs end to end. Verified executing: the five stock
+L2CAP channel getters, upstream's Xtensa MagicPairing module
+(all ten relay-reachable entry points), its CID 0x0001/CID 0x0030
+handlers, and the two inline hook blocks driven in situ. Verdicts
+live in `docs/upstream-v180-v182-inventory.md` §3.4 (Task BA
+addendum).
+
+Two findings about the platform model, recorded for the next core
+pass:
+
+- **The stock source/sink getters are not direct ROM calls.** They
+  first `callx8` through a registered ops callback at
+  `*(0x04506810 + 24)` (arguments: table base, 1, a per-wrapper ROM
+  descriptor 0x06062A40/0x06062B00, 1, cid — no out_id), and only
+  afterwards call the ROM accessor (0x0430B9A4/0x0430BA80) directly
+  with (cid, out_id). The callback is registered by the BT stack at
+  runtime; the package alone does not name it. The harness registers
+  a stub there that answers like the corresponding ROM getter
+  (selected by the descriptor argument). The module's replacement
+  getters bypass this indirection entirely — one of the behavioural
+  differences the dynamic pass makes visible.
+- **Core gap — real region-TLB translation.** The AB1562 stage-1
+  boot stub at the segment base (0x28015000) executes 403
+  instructions on this core: it programs region 0 ITLB/DTLB
+  (PTE 0x4, representable) and then, at PC 0x2801513B, writes
+  region 1 → physical 0x0 — the mapping that places flash phys
+  0x15000 at VMA 0x28015000. `XtensaSparseMemory` represents only
+  identity mappings plus the region-4 cached alias, so `writeTlb`
+  faults there and the boot honestly stops. Both the stock and the
+  beta image stop at the identical instruction (the module does not
+  perturb the stub's executed prefix). Closing this gap means
+  making address translation stateful (per-core programmed region
+  tables consulted by the store) — an architectural change to the
+  memory model, deliberately NOT done in Task BA; the DSP0 boot
+  above depends on the current canonicalisation. Until then, a
+  full AB1562 boot is out of reach and function-level execution
+  (which addresses the image at its post-TLB VMA directly) is the
+  honest ceiling.
+
 ## Cycle model
 
 MODELLED per-class costs in the DSP clock domain (loads/stores 2,

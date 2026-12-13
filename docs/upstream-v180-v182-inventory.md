@@ -204,6 +204,99 @@ completeness.
   now historical for S505/H25, and follow-up (a) gains a second job:
   reproduce or refute the reported settings-channel loss with the
   module active.**
+- **Addendum (Task BA, 2026-12-13): follow-up (a) is DONE for S505 —
+  dynamic verification in our Xtensa core
+  (`emulator/ab1562mp.test.ts`, 26 tests, all passing; beta + sibling
+  images loaded at VMA 0x28015000, every ROM/firmware callee stubbed
+  at its exact address with recording stubs).** Per-claim verdicts:
+
+  *Placement (static claims, dynamically confirmed):* the shared-
+  prefix diff re-measures at exactly **230 bytes**, and every diff
+  byte falls inside the builder's enumerated patch sites (no
+  unexplained ranges, again). The partition table pins the module
+  extent at **0x1524 bytes** at VMA 0x28167000 (PT[1] size
+  0x151F38 → 0x153524, CRC16 verified), followed by 0xFF padding.
+  All five getter trampolines sit exactly at fn+3 behind the intact
+  `entry`; the 9-byte hooks replaced whole stock instructions and
+  resync cleanly; the 11-byte hooks are terminal (`retw.n`) — they
+  need no fall-through boundary, and the 2 bytes after them are the
+  dead tail of the replaced stock prologue, byte-identical to stock.
+  All ten relay-bank entries decode as `l32r`/`jx` stubs whose
+  literal words land inside the module on `entry` instructions.
+  The three call-site retargets (AACP TX, link-key, BLE ADV encrypt)
+  point at the relay entries; the AACP RX (27 B) and AWS RX (38 B)
+  inline blocks decode as the builder's exact sequences with the
+  catalogued drop labels.
+
+  *Execution (the part the catalogue could not see):* every hooked
+  path was run end to end — wrapper → trampoline → relay → module →
+  stubbed ROM/firmware service → return. The module's getters answer
+  CID 0x0030 from its own state (handler slot, MTU 672, remote CID
+  0x0030, always-zero rx lock), capture the ROM CID 0x0001 handler on
+  first source lookup and return the wrapper slot, and resolve
+  dynamic CIDs 79..81 through the same RAM tables stock uses. For
+  every unclaimed CID tested (0x0002, 0x0040, 0x1234, and the dynamic
+  range), the beta image's answers are **identical to the stock
+  image's** across all five getters. The module entry points execute
+  their designs: the SendKeys hook generates/persists an AMP1 NVKEY
+  record and answers with exactly those keys; the link-key hook
+  falls through to the stock lookup on a cache miss and injects on a
+  seeded hit; the BLE ADV encrypt hook runs its lazy init (ADV
+  pause, HCI 0x2005 with an RPA-form address, ADV resume) and hands
+  the crypto the byte-reversed generated EncKey; the AACP RX hook
+  passes foreign packets and consumes/answers a RequestKeys; the
+  CID 0x0030 handler answers an unprovisioned Msg1 with a
+  KEY_NOT_FOUND status PDU. Both inline blocks, driven in situ,
+  take the correct exit (consumed → drop label; foreign →
+  fall-through), including the AACP block's conn+26 counter bump.
+
+  *The settings-channel exercise (§17.4's second job):* the module's
+  CID 0x0001 wrapper was fed live signaling traffic. InfoReq
+  ExtFeatures/FixedChannels are answered by the module itself
+  (bit 48 advertised), exactly as designed. Everything else —
+  including a Connection Request, the PDU class that establishes
+  every other L2CAP channel, the RACE/YFY bearers among them —
+  forwards transparently to the captured ROM handler **once the
+  capture has happened**, with the ROM handler's return value passed
+  through untouched. **But on a fresh state, before any source-getter
+  call has captured the ROM handler, the same Connection Request is
+  silently dropped**: the handler creates its anchor, finds
+  `orig_cid1_hdlr == NULL`, and returns "handled" without forwarding
+  anything (dynamically confirmed; InfoReq answering is unaffected,
+  it never needed the capture). That is a concrete candidate
+  mechanism for the hardware report — a channel-establishment PDU
+  that reaches the wrapper before the capture is lost, and the
+  settings channel's bearer is established by exactly such PDUs.
+  What emulation cannot decide is whether that ordering occurs on
+  real hardware: it depends on the stock stack's call order during
+  connection setup (whether anything resolves CID 0x0001's source
+  handler before the first inbound signaling PDU is dispatched),
+  which no package artifact records. The settling observation is a
+  hardware one: a failing unit's early-connection signaling trace
+  (or the stock stack's init order from a symbolised build). Within
+  emulation's limits the verdict is therefore: **placement and
+  pass-through verified; the reported loss is NOT reproduced in the
+  steady state, and a precise pre-capture drop hazard is confirmed
+  in the compiled artifact as the standing candidate.** Two
+  adjacent observations for the record: the module's getters bypass
+  the registered ops-callback indirection the stock getters use
+  (see `dsp-emu/docs/xtensa-execution.md`, Task BA section) — a
+  behavioural difference, not a defect on this evidence; and the
+  BLE ADV hook performs full first-boot provisioning (NVKEY write,
+  TRNG, RPA rotation with HCI traffic) inside an encryption
+  callback on its first call — heavy work in a timing-sensitive
+  path, noted as a candidate contributor to the reported
+  *instability* (distinct from the settings loss), likewise not
+  decidable in emulation.
+
+  *Platform result:* the AB1562 loader was re-verified against the
+  .190 packages; the stock image's stage-1 boot stub executes 403
+  instructions on the current core and stops at a named core gap
+  (region-1 TLB translation — see the xtensa-execution.md section),
+  identically with and without the module. Follow-up (b) (the three
+  C modules under `decomp/src/` conventions with a harness battery)
+  remains open and is now the only unverified-by-us item for this
+  family.
 
 ---
 
