@@ -717,8 +717,12 @@ export class Cm4Core {
         return;
       }
       // bit6 = 1: dual / exclusive / table branch
-      if ((hw0 & 0xfff0) === 0xe8d0 && (hw1 & 0xffe0) === 0) {
-        // TBB (hw1 bit4=0) / TBH (bit4=1)
+      if ((hw0 & 0xfff0) === 0xe8d0 && (hw1 & 0xffe0) === 0xf000) {
+        // TBB (hw1 bit4=0) / TBH (bit4=1). hw1 is 1111 0000 000x Rm: the
+        // compare value is 0xF000, not 0 — with ===0 no TBB/TBH ever
+        // matched and execution fell into the LDRD/STRD decode below
+        // (e.g. TBB at RAM 0x04001CFA / flash 0x08344522 raised a spurious
+        // "unaligned multi-word access" UsageFault in the boot path).
         const isHalf = (hw1 >> 4) & 1;
         const idx = this.getReg(rm);
         const tableBase = (rn === 15) ? (pc0 + 4) >>> 0 : this.getReg(rn);
@@ -776,33 +780,47 @@ export class Cm4Core {
       // Barriers / hints (DSB/DMB/ISB/NOP.W)
       if (hw0 === 0xf3bf || hw0 === 0xf3af) { this.cycles += 1; return; }
       if ((hw1 & 0x8000) !== 0) {
-        // B.W / BL — distinct offset layouts; BL is hw1[14:13]==0b11.
-        const sBitSign = (hw0 >> 10) & 1;
-        const j1 = (hw1 >> 13) & 1, j2 = (hw1 >> 11) & 1, imm11 = hw1 & 0x7ff;
-        const i1 = (j1 ^ sBitSign ^ 1) & 1, i2 = (j2 ^ sBitSign ^ 1) & 1;
-        if (((hw1 >> 14) & 0x1) === 0x1) {
-          // BL: offset = S:I1:I2:imm10:imm11:0 (25-bit signed)
+        // B.W / BL are discriminated by hw1[15:12] (ARM ARM Thumb-2 encoding):
+        // 1111 = BL, 1011 = B.W T4 (unconditional), 1010 = B.W T3
+        // (conditional, cond in hw0[9:6]). Discriminating on hw0[9:6] instead
+        // misdecodes every T4 whose imm10[9:6] < 0xE as a conditional T3 —
+        // e.g. the memset tail-branch at 0x081DF5AA (F087 B809) landed in a
+        // literal pool at 0x081E65C0 and called strlen(NULL), which was the
+        // stock boot's "peripheral wall" (read of unmapped 0x00800000).
+        const hw1Top = (hw1 >> 12) & 0xf;
+        if (hw1Top === 0xf || hw1Top === 0xb || hw1Top === 0xa) {
+          const sBitSign = (hw0 >> 10) & 1;
+          const j1 = (hw1 >> 13) & 1, j2 = (hw1 >> 11) & 1, imm11 = hw1 & 0x7ff;
+          const i1 = (j1 ^ sBitSign ^ 1) & 1, i2 = (j2 ^ sBitSign ^ 1) & 1;
+          if (hw1Top === 0xf) {
+            // BL: offset = S:I1:I2:imm10:imm11:0 (25-bit signed)
+            const imm10 = hw0 & 0x3ff;
+            let off = (sBitSign << 24) | (i1 << 23) | (i2 << 22) | (imm10 << 12) | (imm11 << 1);
+            if (off & (1 << 24)) off -= (1 << 25);
+            this.lr = (pc0 + 4) | 1;
+            this.cycles += 3; setPc(pc0 + 4 + off); return;
+          }
+          if (hw1Top === 0xa) {
+            // B.W T3 (conditional): offset = S:I1:I2:imm6:imm11:0 (21-bit signed)
+            const cond = (hw0 >> 6) & 0xf;
+            if (cond >= 0xe) throw new UndefinedInstruction(pc0, hw0, hw1);
+            const imm6 = hw0 & 0x3f;
+            let off = (sBitSign << 20) | (i1 << 19) | (i2 << 18) | (imm6 << 12) | (imm11 << 1);
+            if (off & (1 << 20)) off -= (1 << 21);
+            if (this.condPassed(cond)) { this.cycles += 3; setPc(pc0 + 4 + off); }
+            else this.cycles += 1;
+            return;
+          }
+          // B.W T4 (unconditional): imm10 layout, same as BL but no link.
           const imm10 = hw0 & 0x3ff;
           let off = (sBitSign << 24) | (i1 << 23) | (i2 << 22) | (imm10 << 12) | (imm11 << 1);
           if (off & (1 << 24)) off -= (1 << 25);
-          this.lr = (pc0 + 4) | 1;
           this.cycles += 3; setPc(pc0 + 4 + off); return;
         }
-        const cond = (hw0 >> 6) & 0xf;
-        if (cond < 0xe) {
-          // B.W T3 (conditional): offset = S:I1:I2:imm6:imm11:0 (21-bit signed)
-          const imm6 = hw0 & 0x3f;
-          let off = (sBitSign << 20) | (i1 << 19) | (i2 << 18) | (imm6 << 12) | (imm11 << 1);
-          if (off & (1 << 20)) off -= (1 << 21);
-          if (this.condPassed(cond)) { this.cycles += 3; setPc(pc0 + 4 + off); }
-          else this.cycles += 1;
-          return;
-        }
-        // B.W T4 (unconditional): imm10 layout, same as BL but no link.
-        const imm10 = hw0 & 0x3ff;
-        let off = (sBitSign << 24) | (i1 << 23) | (i2 << 22) | (imm10 << 12) | (imm11 << 1);
-        if (off & (1 << 24)) off -= (1 << 25);
-        this.cycles += 3; setPc(pc0 + 4 + off); return;
+        // hw1[15]=1 with any other hw1[15:12] in this hw0 group is not a
+        // branch encoding this core implements — fail faithfully rather
+        // than falling into the DP-immediate decode below.
+        throw new UndefinedInstruction(pc0, hw0, hw1);
       }
       // DP immediate
       const op = (hw0 >> 5) & 0xf;

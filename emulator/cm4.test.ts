@@ -119,6 +119,44 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     expect(() => b.core.step()).toThrow(BusFault);
   });
 
+  it("B.W T4 is discriminated by hw1[15:12]=1011, not by the hw0 condition field", () => {
+    // Regression (Task AH): the stock firmware's memset tail-branch at
+    // 0x081DF5AA is F087 B809 — B.W T4 to +0x87012. Its hw0[9:6]=0b0010
+    // reads as condition CS in the T3 layout, so a decoder that picks
+    // T3-vs-T4 from hw0[9:6] either branches to the T3 target (+0x7012,
+    // a literal pool, when CS passes) or drops the branch (when it
+    // fails). That misdecode was the stock boot's "peripheral wall":
+    // execution landed mid-NVDM-function and called strlen(NULL).
+    // The T4 target must be taken regardless of the flags.
+    for (const carry of [true, false]) {
+      const base = 0x1000;
+      const target = base + 4 + 0x87012;
+      const { core, mem } = makeCore([...W32(0xf087, 0xb809)], base);
+      mem.set(target, 0x70); mem.set(target + 1, 0x47); // bx lr at the target
+      core.loadXpsr(carry ? 0x20000000 : 0); // xPSR C bit
+      core.step();
+      expect(core.pc).toBe(target);
+    }
+  });
+
+  it("TBB [pc, Rm] branches through the byte table (E8DF F0Rm)", () => {
+    // Regression (Task AH): hw1 for TBB is 1111 0000 000x Rm, so the
+    // match is (hw1 & 0xFFE0) === 0xF000. With a ===0 compare no TBB
+    // ever matched and the instruction fell into the LDRD/STRD decode,
+    // raising a spurious unaligned-access UsageFault — the stock
+    // boot's second wall (TBB at RAM 0x04001CFA / flash 0x08344522).
+    // tbb [pc, r0] at 0x1000; byte table at 0x1004: {0x02, 0x06}.
+    const code = [...W32(0xe8df, 0xf000), 0x02, 0x06];
+    const a = makeCore(code);
+    a.core.r[0] = 0;
+    a.core.step();
+    expect(a.core.pc).toBe(0x1008); // 0x1004 + 2*2
+    const b = makeCore(code);
+    b.core.r[0] = 1;
+    b.core.step();
+    expect(b.core.pc).toBe(0x1010); // 0x1004 + 6*2
+  });
+
   it("unmapped read raises BusFault; undefined instruction throws", () => {
     // Bus that faults on any data access (models unmapped space).
     const faultBus: Bus = {
@@ -212,6 +250,44 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(m.core.pc).toBe(MAIN);
     expect(m.faultEvents.length).toBe(0);
   });
+
+  it("boot passes the former peripheral wall: 70M cycles fault-free, engine block in use", () => {
+    // Task AH: the boot used to die at ~60.5M cycles / 26.2M instructions
+    // (strlen(NULL) after the B.W misdecode, walking to unmapped
+    // 0x00800000). With the decode fixes and the functional peripheral
+    // models (peripherals.ts) it runs the full budget fault-free, well
+    // into RTOS operation, with the 0xA21E0000 engine block in periodic
+    // use (its +0x38 busy register polled by the firmware's wait).
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    while (!m.core.halted && m.core.cycles < 70_000_000) m.runCycles(1_000_000);
+    expect(m.faultEvents.length).toBe(0);
+    expect(m.core.lockup).toBeFalsy();
+    expect(m.core.instructions).toBeGreaterThan(30_000_000);
+    const eng = m.mmioLog.get(0xa21e0038);
+    expect(eng && eng.count).toBeGreaterThan(10_000);
+  }, 180_000);
+
+  it("furthest point (pinned): boot halts at ~104.7M cycles on a BX through an overwritten veneer", () => {
+    // Task AH wall 3, pinned so any change is deliberate: at instruction
+    // 50,725,665 (~503 ms modelled) a message/list path initialises a
+    // record over the RAM-segment veneer at 0x04024260 and a later BL
+    // through that veneer executes the record as code, ending in a BX
+    // to 0xEBDF6864. The record's address is computed at runtime (no
+    // initialised image word points at it); its provenance is the open
+    // Phase 1 question documented in docs/fault-model.md.
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(1_000_000);
+    expect(m.core.faultInfo).toContain("0xebdf6864");
+    expect(m.core.instructions).toBe(50_725_665);
+  }, 300_000);
 });
 
 describe.skipIf(!haveCorpus || !existsSync(SEG_V150))("MagicPairing SIV (v1.5.0 image)", () => {

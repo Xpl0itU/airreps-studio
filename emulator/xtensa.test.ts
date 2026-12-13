@@ -371,7 +371,15 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     const solo = new Ab1571Machine();
     solo.loadImage(pkg, raw);
     solo.boot();
-    while (!solo.core.lockup && solo.core.cycles < 70_000_000) solo.runCycles(1_000_000);
+    // The solo run must use the SoC's own 1024-cycle quantum chunking:
+    // runCycles stops at the first step past each chunk boundary, so a
+    // different chunk size stops at a different point of the (now
+    // long-running, timing-sensitive) boot and the traces diverge by
+    // boundary effects alone. While the boot died at the old peripheral
+    // wall both runs stopped at the same fault and any chunking matched;
+    // since the wall fell (Task AH) the chunking has to match for the
+    // bit-identical comparison to mean "the DSP changed nothing".
+    while (!solo.core.lockup && solo.core.cycles < 70_000_000) solo.runCycles(1024);
     expect(rep.cm4.instructions).toBe(solo.core.instructions);
     expect(rep.cm4.cycles).toBe(solo.core.cycles);
     expect(rep.cm4.pc).toBe(solo.core.pc);

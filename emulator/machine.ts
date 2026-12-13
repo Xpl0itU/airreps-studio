@@ -12,6 +12,7 @@
 import { Cm4Core, BusFault, type Bus } from "./cm4";
 import { parseFotaPackageEmu, type EmuFotaPackage } from "./fotaPackage";
 import { loadAb157xImage, type Ab157xImage } from "./ab157x";
+import { Cm4Peripherals } from "./peripherals";
 
 // Region geometry (docs/timing-model.md §2)
 export const FLASH_XIP_BASE = 0x08000000;
@@ -62,6 +63,13 @@ type Region =
 
 export class Ab1571Machine implements Bus {
   core: Cm4Core;
+  /**
+   * Modelled CM4 clock for the functional peripheral models
+   * (peripherals.ts). Defaults to the 208 MHz top operating point
+   * (timing-model.md); the SoC may override it from its ClockTree.
+   */
+  clockHz = 208_000_000;
+  readonly peripherals = new Cm4Peripherals(() => this.clockHz);
   image: Ab157xImage | null = null;
   pkg: EmuFotaPackage | null = null;
   rawImage: Uint8Array | null = null;
@@ -243,7 +251,11 @@ export class Ab1571Machine implements Bus {
       case "dsp": return { value: this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size), wait: 0 };
       case "ppb": return { value: this.ppbRead(addr, size), wait: 0 };
       case "cachectl": return { value: this.mmioStore.get((addr & ~3) >>> 0) ?? 0, wait: 0 };
-      case "mmio": this.logMmio(addr, size, false); return { value: this.mmioStore.get((addr & ~3) >>> 0) ?? 0, wait: 1 };
+      case "mmio": {
+        this.logMmio(addr, size, false);
+        const modelled = this.peripherals.read(addr, this.core.cycles);
+        return { value: modelled ?? (this.mmioStore.get((addr & ~3) >>> 0) ?? 0), wait: 1 };
+      }
       default:
         throw new BusFault("bus", addr, `Read from unmapped address 0x${addr.toString(16)}`);
     }
@@ -267,7 +279,9 @@ export class Ab1571Machine implements Bus {
       case "cachectl": this.mmioStore.set((addr & ~3) >>> 0, value >>> 0); return { wait: 0 };
       case "mmio":
         this.logMmio(addr, size, true);
-        this.mmioStore.set((addr & ~3) >>> 0, value >>> 0);
+        if (!this.peripherals.write(addr, size, value, this.core.cycles)) {
+          this.mmioStore.set((addr & ~3) >>> 0, value >>> 0);
+        }
         return { wait: 1 };
       default:
         throw new BusFault("bus", addr, `Write to unmapped address 0x${addr.toString(16)}`);

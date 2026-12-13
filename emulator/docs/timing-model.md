@@ -111,7 +111,29 @@ Stated plainly, so benchmark results are never over-trusted:
    cycle-modelled). Code that busy-polls a peripheral status bit will
    either proceed immediately (stub returns ready) or be reported as a
    spin by the emulator's stall detector — either way it is flagged, not
-   silently mistimed.
+   silently mistimed. Two exceptions were promoted to functional models
+   in Task AH because the stock boot's progress depends on their
+   *behaviour*, with the contract taken from the firmware code itself
+   (implementation and full evidence in `emulator/peripherals.ts`):
+   - **GPT counter at 0xA2130218** — a getter in the RAM segment
+     (`ldr r0,[r0,#24]; bx lr` with r0 = 0xA2130200) proves it is the
+     free-running time source the firmware's wait loops compare
+     against (FIRMWARE-PROVEN as a time source). Its rate is UNKNOWN
+     (a conversion helper scales by 32768/1000, consistent with a
+     millisecond-domain counter, but the read path applies no
+     scaling); MODELLED as microseconds at the core clock, the same
+     choice as the DSP endpoint's model of this register.
+   - **Engine block at 0xA21E0000, busy bit +0x38 bit 0** — the
+     block's driver configures it and writes 1 to +0x38 to start an
+     operation; the shared register-wait (flash 0x081D0BFC, selector
+     2 = this register) polls bit 0 until it reads 0, returning 0 on
+     success and −1 on timeout (FIRMWARE-PROVEN contract). The
+     completion latency is MODELLED at 10 µs of modelled time — far
+     below the wait's timeout, so the success path taken is the one
+     hardware takes; an unmodelled busy bit elsewhere now degrades
+     to the firmware's own timeout path instead of an emulator spin.
+     The block's identity is not asserted (no name is guessed from
+     the register shape alone).
 7. **DVFS**: if the firmware changes the core clock at runtime, one
    wall-clock number cannot describe a long run. The emulator reports
    cycles; conversion is per-benchmark at a stated clock.
