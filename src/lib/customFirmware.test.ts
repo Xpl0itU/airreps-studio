@@ -64,12 +64,17 @@ describe("custom firmware catalog entries", () => {
     expect(titles).toContain("Feature set — our implementations");
     expect(titles).toContain("Our own chime and prompt set");
     // The v1.6.0 scope update: case sounds (D3) landed as our source;
-    // the other two behaviours are named placeholders, not claims.
+    // the other two behaviours were placeholders until the v1.6.0
+    // catalogue (ultra-delta-catalogue.md §13) landed — it shows
+    // both are already implemented here (Mac-first = our P1–P6
+    // superset; BLE ID rotation = our F3 mechanism), so the listing
+    // resolves them as such and must not claim them as pending.
     expect(titles).toContain("Charging Case Sounds — the iOS surface (D3)");
     expect(titles).toContain(
-      "From the reference firmware's v1.6.0 set — in progress",
+      "The reference firmware's v1.6.0 set — reconciled against our build",
     );
-    expect(allItems).toContain("named placeholder");
+    expect(allItems).not.toContain("named placeholder");
+    expect(allItems).toContain("already implemented here");
     expect(allItems).toContain("NOT changed here");
     expect(CUSTOM_MANIFEST.features).toContain(
       "iOS Charging Case Sounds surface (D3)",
