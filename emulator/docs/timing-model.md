@@ -134,6 +134,64 @@ Stated plainly, so benchmark results are never over-trusted:
      to the firmware's own timeout path instead of an emulator spin.
      The block's identity is not asserted (no name is guessed from
      the register shape alone).
+   - **Engine command/status register +0x0C** (Task AH4) — the
+     completion half of the same block's contract: the channel
+     dispatcher writes the command 0x00010101 (its op 1) before
+     setting the busy bit, and the flash credit check (0x081D08B4)
+     afterwards requires the register to read exactly 1 (bit 8 →
+     −3, bit 16 → −2, anything else → −4). A full-boot census
+     shows no firmware write ever posts the 1: it is the engine's
+     own completion status, posted by the same completion event
+     that clears the busy bit (FIRMWARE-PROVEN contract; latency
+     MODELLED 10 µs as above). Without it the type-2 channel send
+     could never succeed in the model — that, not wait duration,
+     was the AH3 wall (see fault-model.md, Task AH4).
+   - **CKSYS clock-switch busy bits at 0xA2020250** (Task AH4) —
+     four sibling switch functions (one per mux field of +0x230)
+     each set their domain's bit in +0x250 (bits 0/8/16/24) and
+     poll until hardware clears it, then poll the same-position
+     status bit in +0x260 (FIRMWARE-PROVEN contract from the
+     functions' own code; completion MODELLED at 10 µs). +0x260
+     itself needs no model: its stored 0 already satisfies the
+     second poll.
+   - **Subsystem block family at 0xA0040000/0xA0050000/0xA0060000**
+     (Task AH4) — a generic commit helper (flash 0x081CC1CA)
+     polls status +0x28 bit 5 before writing the block's +0x04
+     register; +0x28 is never written by firmware (census-proven),
+     so bit 5 is the block's own ready status, posted after its
+     configuration settles (MODELLED: any write to the block's
+     register span restarts a 10 µs settle timer).
+   - **Upload/control block at 0xA2110000** (Task AH4) — the boot
+     uploads a program through its address/data ports (+0x330/
+     +0x334), issues command words at +0x318, then polls status
+     +0x9E4 bit 9 (read only by that poll, never written —
+     census-proven), MODELLED with the same settle mechanism
+     (10 µs after the last write).
+
+   **Wait characterisation on the BT bring-up path (Task AH4).**
+   The register-wait (flash 0x081D0BFC) takes its timeout in
+   GPT-counter units: it chunks elapsed time by 100 units
+   (refreshing its start stamp from the get-time service, RAM
+   0x04000920) and fails when the chunk count exceeds
+   timeout/100, so the total timeout is the argument in counter
+   units. The channel send's two waits per attempt both use
+   timeout 10000. Measured under the AH3 model state: one failed
+   send attempt cost 2,364 instructions / 4,899 cycles (≈23.6 µs
+   at 208 MHz), of which the second wait's polling on the engine
+   busy bit is the modelled 10 µs completion; the first wait
+   exits on its first poll (bit already clear). The send
+   wrapper's retry loop contains NO delay — a failed attempt
+   retries immediately — so AH3's "61 attempts × 10 ms-class
+   waits" framing is not supported by the code: the 61 attempts
+   together consumed ≈1.44 ms of modelled time, and the loop
+   could only ever exit via the credit check, never via timing. Each register-wait
+   poll iteration also runs inside a critical-section pair
+   (RAM 0x040005B0/0x040005F4) whose exit half flags sections
+   longer than 70 counter units — never approached on this path.
+   The GPT counter's rate remains UNKNOWN (see the GPT bullet
+   above); no wait on this path times out under the modelled
+   rate, so the rate does not gate any current wall — the waits
+   exit on their success polls, exactly as the code specifies.
 7. **DVFS**: if the firmware changes the core clock at runtime, one
    wall-clock number cannot describe a long run. The emulator reports
    cycles; conversion is per-benchmark at a stated clock.

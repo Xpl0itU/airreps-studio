@@ -1283,37 +1283,54 @@ export class Cm4Core {
     }
     // VFP arithmetic (assembler ground truth): VMUL 0xEE2_, VADD/VSUB
     // 0xEE3_ (add vs sub is hw1 bit6, NOT a separate 0xEEA_ page — the
-    // earlier fitted VSUB pattern was wrong and unreachable), VDIV 0xEEC_.
-    const arith = hw0 & 0xfff0;
-    if (arith === 0xee20 || arith === 0xee30 || arith === 0xeec0) {
+    // earlier fitted VSUB pattern was wrong and unreachable), VDIV 0xEE8_.
+    // The opcode match masks 0xFFB0: hw0 bits [3:0] are the Vn field
+    // and hw0 bit 6 is the destination register's low bit (vdS bit 0,
+    // see the extraction above). Task AH4: AH3's patterns were fitted
+    // to instances — VDIV's base was recorded as 0xEEC0, an
+    // odd-destination instance value, so even-destination VDIV and
+    // odd-destination VMUL/VADD fell through to UndefinedInstruction
+    // (assembler matrix: vdiv s14 = EE80, vdiv s15 = EEC6, vmul s15
+    // = EE60, vadd s15 = EE70).
+    const arith = hw0 & 0xffb0;
+    if (arith === 0xee20 || arith === 0xee30 || arith === 0xee80) {
       const isSub = arith === 0xee30 && ((hw1 >> 6) & 1) === 1;
       if (isDouble) {
         const x = this.getD(vnD), y = this.getD(vmD);
-        this.setD(vdD, arith === 0xeec0 ? x / y : isSub ? x - y : arith === 0xee30 ? x + y : x * y);
+        this.setD(vdD, arith === 0xee80 ? x / y : isSub ? x - y : arith === 0xee30 ? x + y : x * y);
       } else {
         const x = this.s[vnS], y = this.s[vmS];
-        const res = arith === 0xeec0 ? x / y : isSub ? x - y : arith === 0xee30 ? x + y : x * y;
+        const res = arith === 0xee80 ? x / y : isSub ? x - y : arith === 0xee30 ? x + y : x * y;
         this.s[vdS] = Math.fround(res);
       }
       this.cycles += 1; return;
     }
-    // VCVT integer <-> single float (assembler ground truth):
-    //   int->float: hw0 0xEEB8; source signedness = hw1 bit7 (1 = signed).
-    //   float->int: hw0 0xEEFC (unsigned) / 0xEEFD (signed), round-toward-zero.
-    if (hw0 === 0xeeb8 && !isDouble) {
+    // VCVT integer <-> single float (assembler ground truth). hw0
+    // bit 6 is again the destination's low bit, so the matches mask
+    // it (0xFFBF): int->float base 0xEEB8 (EEF8 for odd vdS — the
+    // boot's vcvt.f32.u32 s13, s15 at flash 0x081E19A8 faulted on
+    // AH3's exact-value match); source signedness = hw1 bit7
+    // (1 = signed). float->int bases 0xEEBC (unsigned) / 0xEEBD
+    // (signed), round-toward-zero (EEFC/EEFD are their odd-vdS
+    // forms; AH3's exact matches missed the even forms EEBC/EEBD).
+    if ((hw0 & 0xffbf) === 0xeeb8 && !isDouble) {
       const bits = this.sBits(vmS);
       this.s[vdS] = Math.fround(((hw1 >> 7) & 1) === 1 ? (bits | 0) : (bits >>> 0));
       this.cycles += 1; return;
     }
-    if ((hw0 === 0xeefc || hw0 === 0xeefd) && !isDouble) {
+    if (((hw0 & 0xffbf) === 0xeebc || (hw0 & 0xffbf) === 0xeebd) && !isDouble) {
       const x = this.s[vmS];
       let v = Number.isNaN(x) ? 0 : Math.trunc(x);
-      if (hw0 === 0xeefd) { v = Math.max(-2147483648, Math.min(2147483647, v)); this.setSbits(vdS, v >>> 0); }
+      if ((hw0 & 0xffbf) === 0xeebd) { v = Math.max(-2147483648, Math.min(2147483647, v)); this.setSbits(vdS, v >>> 0); }
       else { v = Math.max(0, Math.min(4294967295, v)); this.setSbits(vdS, v >>> 0); }
       this.cycles += 1; return;
     }
-    // VCMP / VCMPE (0xEEB4 / 0xEEB4 with E bit hw1 bit7... fitted: vcmp hw1[7]=0, vcmpe hw1[7]=1; both set flags the same here)
-    if ((hw0 & 0xfff0) === 0xeeb0) {
+    // VCMP / VCMPE (base 0xEEB4, hw0 bit 6 masked as above; the E
+    // bit is hw1 bit7 — vcmp hw1[7]=0, vcmpe hw1[7]=1; both set
+    // flags the same here). AH4 tightened AH3's 0xFFF0/0xEEB0 match,
+    // which also swallowed the unfitted VCVT float<->float forms
+    // (0xEEB7/0xEEF7) as compares; those now fall through honestly.
+    if ((hw0 & 0xffbf) === 0xeeb4) {
       const withReg = ((hw1 >> 4) & 0xf) !== 0 || (hw1 & 0xf) !== 0;
       let cmp: number;
       if (isDouble) { const x = this.getD(vdD), y = withReg ? this.getD(vmD) : 0; cmp = Number.isNaN(x) || Number.isNaN(y) ? 2 : x < y ? -1 : x > y ? 1 : 0; }

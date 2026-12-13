@@ -268,6 +268,53 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     expect(core.r[2]).toBe(0x4203126f); // f32 bits of 32768/1000 = 32.768
   });
 
+  it("AH4: VFP opcode matches mask the destination low bit (hw0 bit 6)", () => {
+    // AH3's VFP patterns were fitted to instances and embedded the
+    // destination register's low bit (hw0 bit 6): VDIV's base was
+    // recorded as the odd-destination value 0xEEC0, VCVT int->float
+    // matched only even destinations, float->int only odd ones, and
+    // VMUL/VADD/VCMP only even ones. The stock boot's percentage
+    // helper (flash 0x081E19A8) died on vcvt.f32.u32 s13, s15
+    // (EEF8 6A67). All encodings below are assembler ground truth.
+    // vcvt.f32.u32 s13, s15 (the boot's own instruction). The
+    // source register's bits are set via a float view (the value
+    // is the f32 whose bits are 0xFFFFFFF0; only the bits matter).
+    const cvt = makeCore([...W32(0xeef8, 0x6a67), ...W(0x4770)]);
+    const bitView = new DataView(new ArrayBuffer(4));
+    bitView.setUint32(0, 0xfffffff0);
+    cvt.core.s[15] = bitView.getFloat32(0);
+    cvt.core.step();
+    expect(cvt.core.s[13]).toBe(4294967296); // fround(4294967280)
+    // vcvt.u32.f32 s0, s0 (EEBC — even destination, previously
+    // missed). The result lands in the register's BITS, so read
+    // them back through the view (42.0 as a float is 5.9e-44).
+    const cvt2 = makeCore([...W32(0xeebc, 0x0ac0), ...W(0x4770)]);
+    cvt2.core.s[0] = 42.9;
+    cvt2.core.step();
+    bitView.setFloat32(0, cvt2.core.s[0]);
+    expect(bitView.getUint32(0)).toBe(42);
+    // vdiv.f32 s14, s13, s12 (EE86 7086 — even destination).
+    const div = makeCore([...W32(0xee86, 0x7086), ...W(0x4770)]);
+    div.core.s[13] = 100; div.core.s[12] = 8;
+    div.core.step();
+    expect(div.core.s[14]).toBe(12.5);
+    // vmul.f32 s15, s0, s0 (EE60 — odd destination) and
+    // vadd.f32 s15, s0, s0 (EE70 — odd destination).
+    const mul = makeCore([...W32(0xee60, 0x7a00), ...W(0x4770)]);
+    mul.core.s[0] = 3;
+    mul.core.step();
+    expect(mul.core.s[15]).toBe(9);
+    const add = makeCore([...W32(0xee70, 0x7a00), ...W(0x4770)]);
+    add.core.s[0] = 3;
+    add.core.step();
+    expect(add.core.s[15]).toBe(6);
+    // vcmp.f32 s15, s13 (EEF4 — odd destination) sets the FPSCR flags.
+    const cmp = makeCore([...W32(0xeef4, 0x7a66), ...W(0x4770)]);
+    cmp.core.s[15] = 5; cmp.core.s[13] = 5;
+    cmp.core.step();
+    expect(cmp.core.fpscrZ).toBe(true);
+  });
+
   it("AH3: SXTH.W (Rn=1111) is not stolen by the shift-by-register group", () => {
     // FA0F FC84 (sxth.w ip, r4) used to execute as lsl.w ip, pc, r4,
     // leaving ip = the instruction's own address; the next table load
@@ -379,14 +426,19 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(m.faultEvents.length).toBe(0);
   });
 
-  it("boot passes the former peripheral wall and reaches BT-stack bring-up (AH3)", () => {
-    // Task AH3: with the seven decoder fixes (docs/fault-model.md) the
-    // boot runs through platform init, clock configuration (the
-    // 0xA2020000 block's software-cleared lock bit needs no model), GPT
-    // and engine programming, and into BT-stack bring-up, where the
-    // flash channel layer's first type-2 send (flash 0x081D10BC) is
-    // exercised. The 0xA21E0000 engine block is in periodic use (its
-    // +0x38 busy register polled by the firmware's wait).
+  it("boot passes the former peripheral wall and crosses BT-stack bring-up (AH4)", () => {
+    // Task AH4: with the engine completion-status half of the
+    // 0xA21E0000 contract modelled (peripherals.ts model 3 — the
+    // credit check at flash 0x081D08B4 requires +0x0C to read exactly
+    // 1 after the operation completes; no firmware write ever posts
+    // it), the type-2 channel send (flash 0x081D10BC) SUCCEEDS on its
+    // first attempt and the AH3 retry/assert wall is gone. The boot
+    // continues through the CKSYS clock switch (model 4), the
+    // subsystem block family's ready commit (model 5) and the
+    // upload/control block's completion poll (model 6) — see
+    // docs/fault-model.md. The engine busy register is still polled
+    // by the firmware's waits (two genuine waits per send), just no
+    // longer 61 times per send.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
@@ -397,28 +449,35 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.instructions).toBeGreaterThan(5_000_000);
     const eng = m.mmioLog.get(0xa21e0038);
-    expect(eng && eng.count).toBeGreaterThan(1_000);
-    // Exactly one assert entry: the genuine channel-send assert pinned
-    // in the next test. Exactly one fault event: the assert handler's
-    // deliberate crash-store to 0xFFFFFFF1.
-    expect(m.breakCount(0x08267e20)).toBe(1);
+    expect(eng && eng.count).toBeGreaterThan(200);
+    // No assert entry anywhere in the window: the AH3 channel-send
+    // assert no longer occurs. Exactly one fault event: the
+    // registry-search MemManage fault pinned in the next test.
+    expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
-    expect(m.faultEvents[0].info).toContain("0xfffffff1");
+    expect(m.faultEvents[0].info).toContain("0x1c20b608");
   }, 180_000);
 
-  it("furthest point (pinned, AH3): genuine channel-send assert at insn 1,236,537; handler parks in its delay", () => {
-    // The AH2 wall (343 recursive assert entries from the RAM2 module,
-    // insn 50,725,665, BX to 0xEBDF6864) is unreachable history: it was
-    // manufactured by the PLD misdecode (see the synthetic AH3 tests).
-    // The new furthest point is a GENUINE firmware assert during
-    // BT-stack bring-up: the type-2 channel send (flash wrapper
-    // 0x081D10BC -> RAM send 0x04001A0C) retries 61 times while the
-    // channel is not yet ready and asserts (line 501, lr 0x081D110F).
-    // The sysram host init (0x04000120) that readies the channel and
-    // arms log level 4 runs ~600 instructions later in this
-    // interleaving, so the handler takes its fatal path: crash record,
-    // deliberate store to 0xFFFFFFF1, and the resulting UsageFault
-    // handler parks in its delay loop for the rest of the budget.
+  it("furthest point (pinned, AH4): BT init crossed; registry search faults on the corpus-missing phys-0 resource table", () => {
+    // The AH3 wall (channel-send assert at insn 1,236,537) is gone:
+    // the send succeeds and BT-stack bring-up completes its
+    // synchronous work. The sysram host-init task (0x04000120) now
+    // runs in the ordinary scheduler course and arms log level 4
+    // (insn 1,428,696) — no crash is needed to give it a slice.
+    // The new furthest point is a corpus gap, not a model defect:
+    // a bring-up routine builds a sorted index over a resource
+    // table in flash phys [0, 0xFF0) (85 records of 0x30 bytes,
+    // terminated by a "DUMMYEND" record, scanned by the function at
+    // flash 0x081E5AD0) — a region below every mover destination
+    // that no package in the corpus contains, so it reads back as
+    // erased flash (all keys 0xFFFFFFFF). The binary search
+    // (flash 0x081E5A68, key 3, from lr 0x081E5C03) over the
+    // all-erased index loses its invariant, walks out of bounds,
+    // and its probe load at 0x081E5A82 reads 0x1C20B608: a
+    // MemManage fault. The handler's path gives the host-init task
+    // its slice (it arms the gate), then parks in its RAM delay
+    // loop for the rest of the budget. Settling evidence: a dump
+    // of flash phys [0, 0x14000) from a real AB1571AM device.
     // Pinned so any change is deliberate.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
@@ -428,15 +487,15 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     m.addBreak(0x08267e20, 4);
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(54_802_457);
-    expect(m.breakCount(0x08267e20)).toBe(1);
+    expect(m.core.instructions).toBe(54_784_592);
+    expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
-    expect(m.faultEvents[0].info).toContain("0xfffffff1");
-    // Parked inside the UsageFault handler's RAM delay loop.
-    expect(m.core.ipsr).toBe(6);
+    expect(m.faultEvents[0].info).toContain("0x1c20b608");
+    // Parked inside the MemManage handler's RAM delay loop.
+    expect(m.core.ipsr).toBe(5);
     expect(m.core.pc).toBeGreaterThanOrEqual(0x04000a60);
     expect(m.core.pc).toBeLessThan(0x04000a80);
-    // The level-4 arming still landed (after the assert): table byte = 4.
+    // The level-4 arming landed (host init ran): table byte = 4.
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);
 
@@ -465,33 +524,48 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(m.watchCount(0x04024200, 0x04024380)).toBe(0);
   }, 60_000);
 
-  it("debug tooling: conditional breakpoints pin the AH3 assert provenance and the arming order", () => {
-    // Task AH3: the only fatal-assert entry of the stock boot comes
-    // from the flash channel-send wrapper (lr = 0x081D110F) with line
-    // argument 501 (r2), at instruction 1,236,537 — the AH2 entry
-    // (lr 0x14205A1D, line 1098, insn 1,075,079) was spurious and no
-    // longer occurs. The log level-4 arming (setter 0x081D0528 with
-    // r1 = 4, called from the sysram host init via lr 0x04000145)
-    // lands at instruction 1,237,145, AFTER the assert: that ordering
-    // is the current wall, pinned here.
+  it("debug tooling: conditional breakpoints pin the AH4 ordering — search fault, init slice, gate arming", () => {
+    // Task AH4: the ordering that replaces AH3's. The registry
+    // search (flash 0x081E5A68) is entered at instruction 1,428,164
+    // with key 3 (r0) from lr 0x081E5C03; its out-of-bounds probe
+    // faults (see the pinned furthest-point test); the scheduler's
+    // context-restore trampoline (sysram 0x04000240) runs at
+    // 1,428,346 and the sysram host-init task (0x04000120, entered
+    // from lr 0x040002B3) at 1,428,386; the log level-4 arming
+    // (setter 0x081D0528 with r1 = 4, from lr 0x04000145) lands at
+    // 1,428,696. No fatal assert occurs anywhere (count 0) — under
+    // AH3 the arming landed only after the send assert, ~600
+    // instructions too late; under AH4 the send succeeded long
+    // before, and init runs because bring-up completed, not
+    // because anything crashed.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
     m.loadImage(pkg, raw);
     m.boot();
     m.addBreak(0x08267e20, 4);
+    m.addBreak(0x081e5a68, 4);
+    m.addBreak(0x04000240, 4);
+    m.addBreak(0x04000120, 4);
     m.addBreak(0x081d0528, 8, (c) => c.r[1] === 4);
     while (m.core.cycles < 10_000_000 && m.breakCount(0x081d0528) < 1) m.runCycles(100_000);
-    const first = m.breakHits.find((h) => h.pc === 0x08267e20);
-    expect(first).toBeDefined();
-    expect(first!.instructions).toBe(1_236_537);
-    expect(first!.regs[14]).toBe(0x081d110f);
-    expect(first!.regs[2]).toBe(501);
+    const search = m.breakHits.find((h) => h.pc === 0x081e5a68);
+    expect(search).toBeDefined();
+    expect(search!.instructions).toBe(1_428_164);
+    expect(search!.regs[0]).toBe(3);
+    expect(search!.regs[14]).toBe(0x081e5c03);
+    const tramp = m.breakHits.find((h) => h.pc === 0x04000240);
+    expect(tramp).toBeDefined();
+    expect(tramp!.instructions).toBe(1_428_346);
+    const init = m.breakHits.find((h) => h.pc === 0x04000120);
+    expect(init).toBeDefined();
+    expect(init!.instructions).toBe(1_428_386);
+    expect(init!.regs[14]).toBe(0x040002b3);
     const arm = m.breakHits.find((h) => h.pc === 0x081d0528);
     expect(arm).toBeDefined();
-    expect(arm!.instructions).toBe(1_237_145);
+    expect(arm!.instructions).toBe(1_428_696);
     expect(arm!.regs[14]).toBe(0x04000145);
-    expect(m.breakCount(0x08267e20)).toBe(1);
+    expect(m.breakCount(0x08267e20)).toBe(0);
   }, 60_000);
 });
 

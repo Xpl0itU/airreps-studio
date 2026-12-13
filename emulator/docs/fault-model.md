@@ -334,6 +334,131 @@ channel must not be force-readied. Phase 2 (virtual host /
 connection lifecycle) has not begun: the boot has not yet
 crossed BT-stack initialisation proper.
 
+## The AH3 wall was a missing peripheral contract half (Task AH4)
+
+AH3's verdict — an ordering/timing exposure — was the best
+reading of the evidence then available, and it was wrong about
+the mechanism. Task AH4 traced the send path end to end and the
+wall dissolved into a peripheral-model gap of the AH class:
+
+**Step 1 — the wait/timing characterisation.** The send wrapper
+(flash 0x081D10BC) has NO delay in its retry loop. Each attempt
+runs the RAM send (0x04001A0C) in full: the channel state check
+passes from the start (the AH3 framing's "channel not ready"
+was wrong — the state byte was never the blocker), both
+register-waits succeed (the second genuinely waits out the
+engine busy bit), the message posts — and the attempt then
+fails at the CREDIT check (flash 0x081D08B4) and returns −4
+via the cleanup path (RAM 0x04001BDC), 61 times out of 61.
+Per-attempt cost: 2,364 instructions / 4,899 cycles; the 61
+attempts together ≈1.44 ms of modelled time — there are no
+"10 ms-class waits" (the register-wait's timeout argument is
+10000 GPT-counter units, chunked by 100; see timing-model.md).
+No RTOS scheduling change was needed or made: everything on
+this path runs on MSP stacks (psp = 0 at every hit), no SysTick
+register is ever written, and the init task was never starved
+of time — the send simply could not succeed, so only the
+crash ever yielded the context.
+
+**The missing half.** The credit check for channel type 2
+reads the engine block's +0x0C register: bit 8 set → −3,
+bit 16 set → −2, value == 1 → 0 (credit), else −4. The only
+firmware writer of +0x0C is the channel dispatcher's op 1,
+which writes the command 0x00010101 once per attempt — whose
+bit 8 then makes every credit check return −3 (the RAM send's
+outer failure surfaces as −4). A full-boot census proves no
+firmware code ever writes 1 (or anything but the command) to
++0x0C: +0x0C is a command/status pair, and the success value
+is posted by the engine itself when the operation completes —
+the same completion event the AH model already posted for the
++0x38 busy bit, whose status half AH's model lacked. Modelled
+as such (peripherals.ts model 3): the send now succeeds on its
+first attempt (wrapper returns 0 at insn 1,093,786), the
+assert never fires, and the boot proceeds. This is not a
+force-ready: the channel state, the credit arithmetic and all
+firmware logic are untouched; the engine model gained the
+second half of its own firmware-proven contract.
+
+**Three more completion contracts of the same class** fell in
+sequence as the boot advanced, each proven by a full access
+census before modelling (peripherals.ts models 4–6):
+the CKSYS clock-switch busy bits at 0xA2020250 (bits
+0/8/16/24, set by the four sibling switch functions and polled
+until hardware clears them); the subsystem block family at
+0xA0040000/0xA0050000/0xA0060000 (commit helper at flash
+0x081CC1CA polls status +0x28 bit 5, a register no firmware
+code writes); and the upload/control block at 0xA2110000
+(the boot uploads a program through its +0x330/+0x334 ports,
+issues commands at +0x318, then polls status +0x9E4 bit 9 —
+again read only by the poll, never written). All latencies
+are MODELLED at 10 µs; no code path measures them, it only
+polls for completion.
+
+**One more decoder defect class (the tenth).** Past the
+upload poll, the boot faulted on `vcvt.f32.u32 s13, s15`
+(EEF8 6A67) in a percentage helper (flash 0x081E19A8). AH3's
+VFP patterns were fitted to instances and embedded hw0 bit 6
+— the destination register's low bit — in the matched values:
+VCVT int→float matched only even destinations (0xEEB8),
+float→int only odd ones (0xEEFC/0xEEFD), VDIV's base was an
+odd-destination instance (0xEEC0 for base 0xEE80), and
+VMUL/VADD/VCMP had the mirror-image gaps. The assembler matrix
+(s0/s7/s8/s13/s14/s15/s16/s31 across the family) now grounds
+the matches: the opcode comparisons mask bit 6 (and, for the
+arithmetic group, the Vn nibble). Synthetic regressions pin
+each previously-faulting form. The tightened VCMP match also
+stops swallowing the unfitted VCVT float↔float forms
+(0xEEB7/0xEEF7), which now fault honestly if reached.
+
+**Step 2 — BT-stack initialisation is crossed.** With the
+send succeeding, bring-up completes its synchronous work
+(nine type-2 sends, all successful), the scheduler's
+context-restore trampoline (sysram 0x04000240) runs at insn
+1,428,346 in the ordinary course, the sysram host-init task
+(0x04000120) starts at insn 1,428,386 on its RAM2 stack, and
+it arms log level 4 at insn 1,428,696 (setter 0x081D0528 from
+lr 0x04000145) — the arming AH3 saw land ~600 instructions
+after a fatal assert now lands with no assert anywhere in
+the run.
+
+**New furthest point — a corpus gap, not a model defect.**
+Immediately before the init slice, a bring-up routine builds
+a sorted index over a resource table in flash phys
+[0, 0xFF0): 85 records of 0x30 bytes terminated by a record
+whose first words are the magics 0x4D4D5544 / 0x444E4559
+("DUMMYEND"), scanned and indexed by the function at flash
+0x081E5AD0 (descriptor in sysram 0x04024694; index array in
+RAM2 at 0x1420B610). That region lies below every mover
+destination (the first is 0x14000) and is contained in NO
+package in the corpus — a full-corpus search for the
+terminator magic finds nothing — so in the model it reads
+back as erased flash and every record key is 0xFFFFFFFF.
+The binary search over that index (flash 0x081E5A68, entered
+insn 1,428,164 with key 3 from lr 0x081E5C03) then loses its
+invariant: with every key greater than the sought key, the
+high bound collapses to −1, the loop-head unsigned check
+cannot exit, the midpoint diverges, and the probe load at
+0x081E5A82 reads 0x1C20B608 (cycle 2,616,361) — a MemManage
+fault. (The search's compare/IT machinery was verified
+correct in isolation; the divergence is in the data, not the
+core.) The handler's path passes through the trampoline,
+gives the host-init task its slice (above), and then parks
+in its RAM delay loop (pc in [0x04000A60, 0x04000A80),
+ipsr 5, on the init task's stack) for the rest of the
+120M-cycle budget: 54,784,592 instructions, no lockup, zero
+assert entries, exactly one fault event. **Settling
+evidence:** a dump of flash phys [0, 0x14000) from a real
+AB1571AM device — the table at [0, 0xFF0) specifically. With
+those bytes mapped at XIP 0x08000000 the index build and
+search can be re-run and the boot followed past this point.
+Phase 2 (virtual host / connection lifecycle) therefore
+still has not begun — there is as yet no running BT stack
+for a host to connect to — but the Phase 3 instrumentation
+is armed and ready (emulator/phase3-instrument.ts: the three
+RHOS/AWS suspects at 0x081FA390 / 0x082966B8 / 0x082954DC,
+addresses re-verified against the image and decomp/names.json;
+all counts are 0 today because the boot parks first).
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -341,14 +466,20 @@ unmapped access raising BusFault, undefined instruction throwing in
 bench mode and entering the UsageFault handler in boot mode,
 corrupted-image rejection, the SoC deadline accounting
 (on-time vs overrun), the two Task AH decoder regressions, the
-seven Task AH3 decoder regressions (synthetic, above), a boot
-that passes the former peripheral wall and reaches BT-stack
-bring-up (one assert entry, one fault event, engine in use), the
-pinned AH3 furthest point (insn 54,802,457 at the 120M-cycle
-budget; assert at insn 1,236,537, line 501; level byte 4; parked
-in the UsageFault delay loop), and the watchpoint/breakpoint
-debug tooling (scatter-copy watch hits; the assert entry's and
-the arming call's instruction, return address and arguments,
-pinning the ordering wall). Escalation and lockup remain
-exercised by the fault-injection tests; the stock boot no longer
-reaches them.
+seven Task AH3 decoder regressions (synthetic, above), the Task
+AH4 VFP destination-bit regressions (synthetic: VCVT both
+directions at both destination parities, even-destination VDIV,
+odd-destination VMUL/VADD, odd-destination VCMP), a boot that
+passes the former peripheral wall and crosses BT-stack bring-up
+(no assert entry, one fault event, engine in use), the pinned
+AH4 furthest point (insn 54,784,592 at the 120M-cycle budget;
+the registry-search MemManage fault on 0x1C20B608; level byte 4;
+parked in the MemManage delay loop), and the watchpoint/breakpoint
+debug tooling (scatter-copy watch hits; the search entry's, the
+trampoline's, the init entry's and the arming call's instruction,
+return address and arguments, pinning the AH4 ordering).
+peripherals.test.ts pins the four AH4 peripheral contracts
+(engine +0x0C completion status, CKSYS switch bits, subsystem
+ready status, upload completion status). Escalation and lockup
+remain exercised by the fault-injection tests; the stock boot no
+longer reaches them.
