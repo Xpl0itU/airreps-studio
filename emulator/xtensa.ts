@@ -18,9 +18,10 @@
  *    FLIX, CUST0/CUST1, and the still-unidentified density encodings
  *    of the Airoha TIE group in the op0=0xD space (decoded as `dens?`,
  *    length 2 — the length is architectural — and faulted on
- *    execution). One sub-opcode of that group (r=4) is identified and
- *    implemented as `l16ui.n`; see the decode site and
- *    dsp-emu/docs/xtensa-execution.md.
+ *    execution). Five sub-opcodes of that group are identified and
+ *    implemented so far (r=4 `l16ui.n` [+0], r=2 `l16si.n` [+0],
+ *    r=3 `l16si.n` [+2], r=6 `s16i.n` [+0], r=7 `s16i.n` [+2]);
+ *    see the decode site and dsp-emu/docs/xtensa-execution.md.
  *  - Phase 2 (fuller boot) implements, with the grading stated at each
  *    site: the region TLB the reset code programs (8 x 512 MiB
  *    regions, identity except the 0x80000000 cached alias onto
@@ -222,8 +223,8 @@ export function loadXtensaElf(mem: XtensaSparseMemory, elf: Uint8Array, bias: nu
  */
 export const XTENSA_CYCLE_MODEL: Record<string, number> = {
   // loads / stores / literal loads: 2
-  l32r: 2, l8ui: 2, l16ui: 2, "l16ui.n": 2, l16si: 2, l32i: 2, "l32i.n": 2, l32ai: 2, l32e: 2,
-  s8i: 2, s16i: 2, s32i: 2, "s32i.n": 2, s32e: 2, s32c1i: 2, s32ri: 2,
+  l32r: 2, l8ui: 2, l16ui: 2, "l16ui.n": 2, l16si: 2, "l16si.n": 2, l32i: 2, "l32i.n": 2, l32ai: 2, l32e: 2,
+  s8i: 2, s16i: 2, "s16i.n": 2, s32i: 2, "s32i.n": 2, s32e: 2, s32c1i: 2, s32ri: 2,
   lsi: 2, lsiu: 2, ssi: 2, ssiu: 2, lsx: 2, lsxu: 2, ssx: 2, ssxu: 2,
   ldinc: 2, lddec: 2,
   // multiply / MAC16: 2
@@ -393,6 +394,13 @@ export class XtensaCore implements EmulatorCore {
   callStubs = new Map<number, XtensaCallStub>();
   callLog: XtensaCallRecord[] = [];
   loopArmed = false;
+  /**
+   * The address the previously executed instruction would have
+   * fallen through to (its addr + size). The zero-overhead loop
+   * wrap in stepOne fires only when LEND is reached through this
+   * fall-through — never when a control transfer targets LEND.
+   */
+  loopFallNext: number | null = null;
   /**
    * Region TLB state: 8 entries per side, indexed by vaddr[31:29],
    * holding the raw PTE value the firmware wrote (null = never
@@ -615,6 +623,7 @@ export class XtensaCore implements EmulatorCore {
     this.lastReturnValue = null;
     this.callLog = [];
     this.loopArmed = false;
+    this.loopFallNext = null;
     this.itlb = new Array(8).fill(null);
     this.dtlb = new Array(8).fill(null);
     this.tlbWriteLog = [];
@@ -690,6 +699,49 @@ export class XtensaCore implements EmulatorCore {
           // `dens?` and keep faulting — see
           // dsp-emu/docs/xtensa-execution.md.
           if (nr === 4) { ins.mnemonic = "l16ui.n"; break; }
+          // Sub-opcode r=2: the sign-extending twin of r=4 —
+          // `l16si.n`: a_t = *(i16 *)(a_s), no offset. Proof (Task AC):
+          // it is a halfword load (paired with the r=6 store in the
+          // 16-bit copy loops, pointers advancing by 2; the strtol
+          // digit-table sites compute the entry address with addx2),
+          // and it is not the zero-extending form — in the field-copy
+          // function at file 0x36A68 an r=2 load and an r=4 load feed
+          // adjacent 32-bit stack slots in the same idiom, so the two
+          // encodings must differ in the only dimension a halfword
+          // load has left: extension. See
+          // dsp-emu/docs/xtensa-execution.md.
+          if (nr === 2) { ins.mnemonic = "l16si.n"; break; }
+          // Sub-opcode r=6: narrow halfword store, no offset —
+          // `s16i.n`: *(u16 *)(a_s) = a_t. Proof (Task AC): the
+          // setter sibling of the proven r=4 getter (file 0x4CF0)
+          // computes ctx+offset in a_s, holds the value in a_t, sets
+          // the boolean return BEFORE the site, and nothing else in
+          // the function can write the field; the 16-bit copy loops
+          // pair it with the r=2 load (loaded value flows into its
+          // t operand, s is the destination pointer). Dynamic
+          // confirmation on the booted core: xtensa.test.ts (the
+          // setter writes exactly the addressed halfword, guard
+          // semantics intact).
+          if (nr === 6) { ins.mnemonic = "s16i.n"; break; }
+          // Sub-opcodes r=3 / r=7: the [+2] partners of r=2 / r=6 —
+          // `l16si.n` / `s16i.n` with a fixed +2 byte offset carried
+          // in the immediate field (the sub-opcode encodes it; there
+          // is no immediate in the encoding). Proof (Task AC): in the
+          // packed-pair deinterleave at file 0x4AD6-0x4ADC an r=2 load
+          // and an r=3 load feed the two output streams of one loop
+          // whose source pointer advances 4 bytes per iteration with
+          // no other adjustment, so r=3 must read [a_s + 2]; the
+          // interleave at file 0x59FE8 stores its second source
+          // stream through r=7 into a destination advancing 4 bytes
+          // per iteration, so r=7 must write [a_s + 2]. Both are
+          // confirmed dynamically on a fresh core in xtensa.test.ts
+          // (the two firmware functions executed end-to-end on
+          // constructed buffers produce exactly the interleaved /
+          // deinterleaved halfword streams). r=3's extension follows
+          // r=2 (its pair); no observed site discriminates it
+          // independently — see dsp-emu/docs/xtensa-execution.md.
+          if (nr === 3) { ins.mnemonic = "l16si.n"; ins.imm = 2; break; }
+          if (nr === 7) { ins.mnemonic = "s16i.n"; ins.imm = 2; break; }
           if (nr === 15 && nt === 2) { ins.mnemonic = "break.n"; ins.imm = ns; break; }
           if (nr === 15 && ns === 0) {
             if (nt === 0) ins.mnemonic = "ret.n";
@@ -1376,11 +1428,11 @@ export class XtensaCore implements EmulatorCore {
       case "l32r": sA(ins.t, this.load(ins.literalAddress, 4)); return;
       case "l8ui": sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 1)); return;
       case "l16ui": case "l16ui.n": sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 2)); return;
-      case "l16si": sA(ins.t, sext(this.load((A(ins.s) + ins.imm) >>> 0, 2), 16)); return;
+      case "l16si": case "l16si.n": sA(ins.t, sext(this.load((A(ins.s) + ins.imm) >>> 0, 2), 16)); return;
       case "l32i": case "l32i.n": case "l32ai": case "l32e":
         sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 4)); return;
       case "s8i": this.store((A(ins.s) + ins.imm) >>> 0, 1, A(ins.t)); return;
-      case "s16i": this.store((A(ins.s) + ins.imm) >>> 0, 2, A(ins.t)); return;
+      case "s16i": case "s16i.n": this.store((A(ins.s) + ins.imm) >>> 0, 2, A(ins.t)); return;
       case "s32i": case "s32i.n": case "s32ri": case "s32e":
         this.store((A(ins.s) + ins.imm) >>> 0, 4, A(ins.t)); return;
       case "s32c1i": {
@@ -1614,9 +1666,20 @@ export class XtensaCore implements EmulatorCore {
       this.halted = "returned";
       return 0;
     }
-    // Zero-overhead loop wrap: checked at the LEND boundary.
+    // Zero-overhead loop wrap: checked at the LEND boundary, and
+    // only when LEND is reached by sequential fall-through from the
+    // loop body's last instruction. A taken branch/jump/call/return
+    // whose target is LEND is the compiler's early loop exit (the
+    // strchr idiom in the DSP framework: `beq match, LEND` with the
+    // epilogue at LEND) and must NOT wrap — loop-back is suppressed
+    // for control transfers into LEND, and the firmware relies on
+    // it. Proof: under the previous any-arrival wrap, the booted
+    // core's strchr returned a match only when the match coincided
+    // with count exhaustion ('z' in a 36-count scan, '9' in a
+    // 10-count scan), which falsified the strtol battery; see
+    // dsp-emu/docs/xtensa-execution.md.
     if (this.loopArmed && this.pc === this.sr[SR.LEND]) {
-      if (this.sr[SR.LCOUNT] > 0) {
+      if (this.loopFallNext === this.pc && this.sr[SR.LCOUNT] > 0) {
         this.sr[SR.LCOUNT]--;
         this.pc = this.sr[SR.LBEG];
       } else {
@@ -1639,6 +1702,7 @@ export class XtensaCore implements EmulatorCore {
     const cost = xtensaCycleCost(ins.mnemonic);
     this.cycles += cost;
     this.instructions++;
+    this.loopFallNext = (ins.addr + ins.size) >>> 0;
     if (this.pc === this.returnTrap) this.halted = "returned";
     return cost;
   }
@@ -1751,6 +1815,7 @@ export class XtensaCore implements EmulatorCore {
     const savedWindowBase = this.sr[SR.WINDOWBASE];
     const savedTrap = this.returnTrap;
     const savedLoop = this.loopArmed;
+    const savedLoopFall = this.loopFallNext;
     this.returnTrap = (opts.returnTrap ?? 0x0f000000) >>> 0;
     this.halted = null;
     this.faultInfo = null;
@@ -1781,6 +1846,7 @@ export class XtensaCore implements EmulatorCore {
     this.sr[SR.WINDOWBASE] = savedWindowBase;
     this.returnTrap = savedTrap;
     this.loopArmed = savedLoop;
+    this.loopFallNext = savedLoopFall;
     this.halted = null;
     this.faultInfo = null;
     return result;

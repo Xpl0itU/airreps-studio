@@ -110,11 +110,12 @@ export interface AncProcessor {
  * Xtensa core boots the DSP firmware to its RTOS steady state and
  * anc_init / stream_init execute on the live core, but the per-frame
  * process entry does not yet run end-to-end — anc_init stops at an
- * undecoded instruction in the OS-glue region (RAM 0x0427AE38),
- * stream_init at an unidentified density sub-opcode inside a
- * framework string function (RAM 0x0468CF0D), and the process entry
- * itself (driven with a constructed ctx) at an unidentified
- * MAC16-space word at XIP 0x0806764A; all are pinned by tests in
+ * unidentified RRR-space encoding in RTOS list code (RAM
+ * 0x0427AE38), stream_init now runs its full string-parsing path
+ * and ends in the firmware's fatal-error handler (framework state
+ * a real stream-open supplies is missing), and the process entry
+ * itself (driven with a constructed ctx) stops at an unidentified
+ * MAC-dialect word at XIP 0x0806764A; all are pinned by tests in
  * emulator/xtensa.test.ts and documented in
  * dsp-emu/docs/xtensa-execution.md. Until the process entry runs,
  * process() throws this precise status error — the fail-honest
@@ -125,7 +126,7 @@ export class FirmwareAncProcessor implements AncProcessor {
   readonly name = "firmware-dsp (per-frame process blocked: tranche-8 blockers)";
   process(_frame: FrameSet): AncFrameResult {
     throw new Error(
-      "ANC firmware per-frame path not yet reachable: the DSP boots to its RTOS steady state and anc_init/stream_init run on the live Xtensa core, but anc_init stops at an undecoded instruction at RAM 0x0427AE38, stream_init at an unidentified density encoding at RAM 0x0468CF0D, and the process entry at an unidentified encoding at XIP 0x0806764A (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
+      "ANC firmware per-frame path not yet reachable: the DSP boots to its RTOS steady state and anc_init/stream_init run on the live Xtensa core, but anc_init stops at an unidentified encoding at RAM 0x0427AE38, stream_init ends in the firmware's fatal-error handler for want of stream-open framework state, and the process entry stops at an unidentified MAC-dialect encoding at XIP 0x0806764A (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
     );
   }
 }

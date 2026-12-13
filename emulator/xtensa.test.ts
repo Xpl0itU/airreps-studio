@@ -66,14 +66,74 @@ describe("xtensa decoder (synthetic + census patterns)", () => {
 
   it("decodes an unidentified density pattern as dens? (size 2) and faults on execution", () => {
     const core = new XtensaCore();
-    // Death-site case study bytes (DSO00 @ 0x3A6D): ED 29 2D
-    core.memory.loadBytes(0x1000, new Uint8Array([0xed, 0x29, 0x2d, 0x00]));
+    // Sub-opcode r=9 of the TIE density group (word 0x922D) is still
+    // unidentified (Task AC: a register-operation class; every
+    // load/store reading is excluded by the read-modify-write site at
+    // file 0xF090). The DSO00 death-site bytes used here previously
+    // (ED 29) turned out to be sub-opcode r=2, identified in Task AC
+    // as l16si.n — see the test below.
+    core.memory.loadBytes(0x1000, new Uint8Array([0x2d, 0x92, 0x2d, 0x00]));
     const ins = core.decodeAt(0x1000);
     expect(ins.mnemonic).toBe("dens?");
     expect(ins.size).toBe(2);
     const res = core.runFunction(0x1000, [], { callMode: "call0" });
     expect(res.status).toBe("fault");
     expect(res.faultInfo).toContain("unidentified density");
+  });
+
+  it("decodes the TIE density r=2 pattern as l16si.n and sign-extends", () => {
+    const core = new XtensaCore();
+    // entry a1,32 ; l16si.n (0x222d: a2 = *(i16*)a2) ; retw.n
+    core.memory.loadBytes(0x1000, new Uint8Array([0x36, 0x41, 0x00, 0x2d, 0x22, 0x1d, 0xf0]));
+    const ins = core.decodeAt(0x1003);
+    expect(ins.mnemonic).toBe("l16si.n");
+    expect(ins.size).toBe(2);
+    expect(ins.s).toBe(2);
+    expect(ins.t).toBe(2);
+    const target = 0x2000;
+    core.memory.loadBytes(target, new Uint8Array([0x01, 0x80])); // i16 0x8001
+    const res = core.runFunction(0x1000, [target]);
+    expect(res.status).toBe("returned");
+    // sign-extended: the r=2 form is the sign-extending twin of r=4
+    expect(res.returnValue).toBe(0xffff8001);
+  });
+
+  it("decodes the TIE density r=6 pattern as s16i.n and stores a halfword", () => {
+    const core = new XtensaCore();
+    // entry a1,32 ; s16i.n (0x623d: *(u16*)a2 = a3) ; retw.n
+    core.memory.loadBytes(0x1000, new Uint8Array([0x36, 0x41, 0x00, 0x3d, 0x62, 0x1d, 0xf0]));
+    const ins = core.decodeAt(0x1003);
+    expect(ins.mnemonic).toBe("s16i.n");
+    expect(ins.size).toBe(2);
+    expect(ins.s).toBe(2);
+    expect(ins.t).toBe(3);
+    const target = 0x2000;
+    core.memory.loadBytes(target, new Uint8Array([0xee, 0xee, 0xee, 0xee]));
+    const res = core.runFunction(0x1000, [target, 0xbeef]);
+    expect(res.status).toBe("returned");
+    expect(core.memory.read(target, 2)).toBe(0xbeef);
+    // exactly two bytes written: the neighbouring halfword is untouched
+    expect(core.memory.read(target + 2, 2)).toBe(0xeeee);
+  });
+
+  it("executes the firmware's own strchr bytes: a LOOP early exit to LEND does not wrap", () => {
+    // Regression pin for the zero-overhead-loop semantics fix (Task
+    // AC): loop-back fires only when LEND is reached by fall-through.
+    // The framework strchr (file 0xF630, RAM 0x0468F490) exits its
+    // LOOP by branching to LEND on a match; under the previous
+    // any-arrival wrap it returned a match only when the match
+    // coincided with count exhaustion, which falsified strtol.
+    const { core, bytes } = segCore();
+    const strchr = bytes.subarray(0xf630, 0xf630 + 0x1e);
+    core.memory.loadBytes(0x1000, strchr);
+    const alpha = new TextEncoder().encode("0123456789abcdefghijklmnopqrstuvwxyz\0");
+    core.memory.loadBytes(0x2000, alpha);
+    const hit = core.runFunction(0x1000, [0x2000, 0x39, 36]); // '9', index 9 of 36
+    expect(hit.status).toBe("returned");
+    expect(hit.returnValue).toBe(0x2009);
+    const miss = core.runFunction(0x1000, [0x2000, 0x21, 36]); // '!' not in alphabet
+    expect(miss.status).toBe("returned");
+    expect(miss.returnValue).toBe(0);
   });
 
   it("decodes the Airoha TIE density r=4 pattern as l16ui.n and loads a halfword", () => {
@@ -368,25 +428,95 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     const { core } = segCore();
     core.boot(3_000_000);
     // anc_init runs ~2.9k instructions of real code (ANC config path,
-    // framework registration) before a jump lands on an undecoded
-    // instruction in the OS-glue region at 0x0427AE38. Pinned as the
+    // framework registration) before a jump from the OS-glue function
+    // lands on an unidentified instruction at RAM 0x0427AE38 (file
+    // 0x15F38, word 0xEB1390: RRR space, op1=0xB/op2=0xE — the FP
+    // compare row at an unallocated slot; in-image RTOS list code,
+    // not mis-mapped data and not a runtime DSO). Pinned as the
     // current furthest point; see dsp-emu/docs/xtensa-execution.md.
     const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
     expect(r1.status).toBe("fault");
     expect(r1.faultInfo).toContain("0x427ae38");
     expect(r1.instructions).toBeGreaterThan(1_000);
-    // stream_init runs ~1.4k instructions (vtable slot call, string/
-    // format framework layer). The density encoding at 0x0468CE78 that
-    // used to stop it is the Airoha TIE group sub-opcode r=4,
-    // identified as a narrow halfword load (`l16ui.n`) and implemented
-    // (Task AA); the string function now runs past its ctype loop and
-    // stops deeper in its conversion tail at the still-unidentified
-    // r=2 sub-opcode (word 0x22BD) at 0x0468CF0D. Same pin discipline.
+    // stream_init runs ~1.6k instructions: the registration-table
+    // call, then repeated strtol parses through the string framework
+    // (the r=4/r=2 density loads and the strchr LOOP idiom all
+    // execute correctly since Tasks AA/AC), until a framework
+    // function invokes the firmware's fatal-error handler (XIP
+    // 0x0803E870, called from 0x0805951F): the handler records its
+    // context at RAM 0x04547718, disables interrupts, then stores
+    // through address -15 on its designed crash path — which is the
+    // fault pinned here. The remaining blocker is framework state a
+    // real stream-open supplies, not an unidentified instruction.
     const r2 = core.callLive(0x08067368, [], { maxInstructions: 2_000_000 });
     expect(r2.status).toBe("fault");
-    expect(r2.faultInfo).toContain("dens?");
-    expect(r2.faultInfo).toContain("0x468cf0d");
+    expect(r2.faultInfo).toContain("0xfffffff1");
     expect(r2.instructions).toBeGreaterThan(500);
+  }, 60_000);
+
+  it("density-group proofs on the real image: setter (r=6), strtol battery (r=2 + LOOP), interleave/deinterleave (r=3/r=7)", () => {
+    const { core } = segCore();
+    core.boot(3_000_000);
+    const M = core.memory;
+    // r=6 dynamic proof: the setter sibling of the proven r=4 getter
+    // (RAM 0x04684B50) writes exactly the addressed halfword.
+    const CTX = 0x04561000;
+    for (let i = 0; i < 256; i += 2) M.write(CTX + i, 2, 0xeeee);
+    M.write(CTX + 112, 2, 0xffff); // guard: any value passes
+    const set = core.callLive(0x04684b50, [CTX, 0x8001], { maxInstructions: 100_000 });
+    expect(set.status).toBe("returned");
+    expect(set.returnValue).toBe(1);
+    expect(M.read(CTX + 114, 2)).toBe(0x8001);
+    expect(M.read(CTX + 116, 2)).toBe(0xeeee);
+    expect(M.read(CTX + 118, 2)).toBe(0xeeee);
+    // guard-fail: returns 0 and writes nothing
+    for (let i = 0; i < 256; i += 2) M.write(CTX + i, 2, 0xeeee);
+    M.write(CTX + 112, 2, 0x0010);
+    const blocked = core.callLive(0x04684b50, [CTX, 0x1234], { maxInstructions: 100_000 });
+    expect(blocked.status).toBe("returned");
+    expect(blocked.returnValue).toBe(0);
+    expect(M.read(CTX + 114, 2)).toBe(0xeeee);
+    expect(M.read(CTX + 118, 2)).toBe(0xeeee);
+    // r=2 + LOOP semantics: the framework strtol (RAM 0x0468CE50)
+    // produces exact results across sign, prefix and base cases.
+    const STR = 0x04562000, ENDP = 0x04562100;
+    const strtol = (s: string, base: number): [number, number] => {
+      for (let i = 0; i < s.length; i++) M.write(STR + i, 1, s.charCodeAt(i));
+      M.write(STR + s.length, 1, 0);
+      M.write(ENDP, 4, 0xdeadbeef);
+      const r = core.callLive(0x0468ce50, [STR, ENDP, base, 0], { maxInstructions: 500_000 });
+      expect(r.status).toBe("returned");
+      return [r.returnValue ?? 0, M.read(ENDP, 4) - STR];
+    };
+    expect(strtol("123", 10)).toEqual([123, 3]);
+    expect(strtol("-42", 10)).toEqual([-42 >>> 0, 3]);
+    expect(strtol("  0x1f", 0)).toEqual([31, 6]);
+    expect(strtol("12abc", 10)).toEqual([12, 2]);
+    expect(strtol("zzz", 36)).toEqual([46655, 3]);
+    expect(strtol("777", 8)).toEqual([511, 3]);
+    // r=7/r=3 dynamic proofs on a fresh (reset) core: the firmware's
+    // own interleave (file 0x59FE8) and packed-pair deinterleave
+    // (file 0x4AB4, mode != 1 path) run end-to-end on constructed
+    // buffers; the [+2] forms are the only readings that produce the
+    // exact output streams.
+    const { core: c2 } = segCore();
+    const M2 = c2.memory;
+    const S1 = 0x2000, S2 = 0x2100, DST = 0x2200;
+    [0x8001, 0x2222].forEach((v, i) => M2.write(S1 + i * 2, 2, v));
+    [0x3333, 0xf444].forEach((v, i) => M2.write(S2 + i * 2, 2, v));
+    for (let i = 0; i < 16; i += 2) M2.write(DST + i, 2, 0xeeee);
+    const inter = c2.runFunction(0x59fe8, [DST, S1, S2, 2], { maxInstructions: 100_000 });
+    expect(inter.status).toBe("returned");
+    expect([0, 1, 2, 3, 4].map((i) => M2.read(DST + i * 2, 2)))
+      .toEqual([0x8001, 0x3333, 0x2222, 0xf444, 0xeeee]);
+    const SRC = 0x2000, D1 = 0x2200, D2 = 0x2400;
+    M2.write(SRC + 0, 4, 0xaaaabbbb);
+    M2.write(SRC + 4, 4, 0xccccdddd);
+    for (let i = 0; i < 16; i += 2) { M2.write(D1 + i, 2, 0xeeee); M2.write(D2 + i, 2, 0xeeee); }
+    const deinter = c2.runFunction(0x4ab4, [SRC, D1, D2, 2, 2], { maxInstructions: 100_000 });
+    expect(deinter.status).toBe("returned");
+    expect([0, 1, 2].map((i) => M2.read(D1 + i * 2, 2))).toEqual([0xbbbb, 0xdddd, 0xeeee]);
+    expect([0, 1, 2].map((i) => M2.read(D2 + i * 2, 2))).toEqual([0xaaaa, 0xcccc, 0xeeee]);
   }, 60_000);
 });
 

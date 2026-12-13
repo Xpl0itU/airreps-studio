@@ -24,7 +24,7 @@ interpreter is implemented per-mnemonic, counted once:
 |---|---|---|
 | T1 (40 mn) | control flow + calls | implemented |
 | T2 (15) | loads/stores + L32R | implemented |
-| T3 (12) | density `.n` forms + `dens?` | implemented; `dens?` decodes (length 2, architectural) and faults on execution — except the Airoha TIE sub-opcode r=4, identified as `l16ui.n` and implemented (Task AA, see below) |
+| T3 (12) | density `.n` forms + `dens?` | implemented; `dens?` decodes (length 2, architectural) and faults on execution — except the Airoha TIE sub-opcodes identified and implemented so far: r=4 `l16ui.n` (Task AA) and r=2/r=3 `l16si.n`, r=6/r=7 `s16i.n` (Task AC, see below) |
 | T4 (42) | integer ALU + shifts + moves | implemented |
 | T5 (33) | multiply/divide + MAC16 | implemented |
 | T6 (3) | zero-overhead loops | implemented (LOOP/LOOPNEZ/LOOPGTZ) |
@@ -121,24 +121,48 @@ method). On the booted core:
   code — through the ANC config path (0x0803F4xx) and framework
   registration calls — then a jump from the OS-glue function at
   0x0427AEC4 lands on an **undecoded instruction at 0x0427AE38**
-  (bytes `90 13 EB`). Furthest point, pinned by test.
-- `stream_init` (0x08067368) executes through the table slot call
-  (0x08067954) and the framework string/format layer, **past** the
-  density site at 0x0468CE78 that used to stop it (identified and
-  implemented as `l16ui.n`, below), through the string function's
-  character-class loop, and now stops deeper in the same function's
-  conversion tail at the still-unidentified **r=2 sub-opcode**
-  (word 0x22BD) at **0x0468CF0D**. Furthest point, pinned by test.
+  (bytes `90 13 EB`). Furthest point, pinned by test. Task AC
+  localisation: the address is file 0x15F38 of the DSP0 image,
+  inside a legible RTOS list-manipulation function (the linear
+  decode from file 0x15F00 stays in sync through it) — in-image
+  code, not mis-mapped data and not a runtime-loaded DSO. The
+  encoding 0xEB1390 sits in RRR space at op1=0xB/op2=0xE (the FP
+  compare row's unallocated slot); a sibling family 0xEB13x0 with
+  varying t exists at ≥6 sites, so it is a real, used encoding —
+  most likely another vendor TIE register operation. Semantics
+  undetermined; it stays faulting. Settling observation: a dynamic
+  differential on the containing list function with a constructed
+  list, or the same encoding in a symbolised function.
+- `stream_init` (0x08067368) executes **1,645 instructions**
+  (Task AC): the table slot call (0x08067954), then repeated
+  strtol parses through the string framework — the r=4 and r=2
+  density loads and the strchr LOOP idiom all execute correctly
+  (below) — until a framework function (called from 0x0805951F)
+  invokes the firmware's **fatal-error handler** at 0x0803E870:
+  the handler records its context into the fixed record at RAM
+  0x04547718 (+576..+588), disables interrupts (RSIL 4), then
+  stores through address −15 on its designed crash path, which
+  is the fault the test pins. The remaining blocker is framework
+  state a real stream-open sequence supplies, not an
+  unidentified instruction. Furthest point, pinned by test.
 - The per-frame **process entry** (0x08067608), driven via
   `callLive` with a deterministically constructed ctx (labelled as
   such: buffer bases at ctx+76/80/84 pointed at scratch RAM, shared
-  offset at ctx+126 = 0), now executes its first callee
-  (0x04684B30), the three port getters and the copy-helper call,
-  and stops at the word **0x601514 at 0x0806764A** — MAC16 op0=4
-  space (op2=6, op1=0), for which neither this core nor Ghidra's
-  Sleigh has a constructor (possibly a HiFi-Mini 40-bit bundle
-  start; unproven). Identifying it is the process entry's next
-  unblock.
+  offset at ctx+126 = 0), executes **228 instructions** — its first
+  callee (0x04684B30), the three port getters and the copy-helper
+  call — and stops at the word **0x601514 at 0x0806764A** — MAC16
+  op0=4 space (op2=6, op1=0), for which neither this core nor
+  Ghidra's Sleigh has a constructor. Task AC narrowing: it is NOT
+  a FLIX/bundle head (FLIX requires op0=0xE) and NOT a stock
+  MAC16 form (the op2=6/op1=0 slot is the nonexistent "UMUL.DA"
+  position, and the word violates mul.da's field constraints);
+  the identical kernel byte-pattern (0x601514 … 0x34FC24 …
+  0x624504 … 0x601514) exists in the S605 DSP0 at file
+  0x5671A–0x5672B, so the kernel dialect is a shared framework
+  DSP feature across builds — an Airoha/HiFi TIE MAC variant
+  whose field layout differs from stock. Identifying it is the
+  process entry's next unblock; until then no real audio frame
+  can run and none is claimed.
 
 **The Airoha TIE density group — sub-opcode r=4 IDENTIFIED
 (Task AA):** the op0=0xD space outside the stock assignments
@@ -189,18 +213,71 @@ an r=4-loaded value with bit 15 set in a sign-sensitive way would
 settle it. The remaining sub-opcodes stay `dens?` and keep
 faulting, per the fail-loud rule:
 
-- **r=6** — strong hypothesis: the narrow halfword **store**
-  counterpart (`*(u16 *)(a_s) = a_t`). The setter sibling
-  0x04684B50 (guard field at ctx+112 ≥ arg, flag-selected offset
-  118/114, value preset, bool return) and a field-clearing site
-  at file 0x4558 fit no load reading. Not proven; not implemented.
-- **r=2** — hypothesis: another narrow load (the DSO00 case-study
-  stream and a sample-loop site at file 0x1C880 fit a load with
-  destination t). Now the stream_init blocker (above). Not
-  proven; not implemented.
-- **r=8** — hypothesis: a narrow load, possibly sign-extending
-  (sites in the buffer-processing function at file 0x4370 test
-  the t register signed-ly afterwards). Not proven.
+- **r=6** — **IDENTIFIED (Task AC): the narrow halfword store,
+  no offset: `*(u16 *)(a_s) = a_t`**, implemented as `s16i.n`.
+  Proof: the setter sibling 0x04684B50 computes ctx+offset in
+  a_s, holds the value in a_t, presets its boolean return before
+  the site, and nothing else in the function can write the
+  field; the 16-bit copy loops pair it with the r=2 load (the
+  loaded value flows into its t operand, s is the destination
+  pointer). Dynamic confirmation on the booted core (pinned by
+  test): the setter called with guard 0xFFFF and value 0x8001
+  returns 1 and writes exactly ctx+114 = 0x8001, neighbours
+  untouched; with guard 0x10 < value it returns 0 and writes
+  nothing.
+- **r=2** — **IDENTIFIED (Task AC): the sign-extending narrow
+  halfword load, no offset: `a_t = *(i16 *)(a_s)`**, implemented
+  as `l16si.n`. Proof: it is a halfword load (paired with the
+  r=6 store in the ±2-pointer copy loops; the strtol digit loop
+  computes entry addresses with `addx2`); it is not the
+  zero-extending form — in the field-copy function at file
+  0x36A68 an r=2 load and an r=4 load feed adjacent 32-bit stack
+  slots in the same idiom, so the two encodings must differ in
+  extension. Dynamic corroboration: with r=2 implemented and
+  the LOOP fix below, the firmware's own strtol (0x0468CE50)
+  produces exact results on the booted core across a battery
+  (sign, whitespace, 0x prefix, bases 8/10/16/36, partial
+  consumption), and stream_init advances past both r=2 sites.
+  Residual ambiguity (mirroring r=4's): the strtol table entries
+  are all < 0x8000, so extension is not discriminated there; the
+  sign-extending reading rests on the pair argument above.
+- **r=3 / r=7** — **IDENTIFIED (Task AC): the [+2] partners —
+  `l16si.n` / `s16i.n` with a fixed +2 byte offset carried by
+  the sub-opcode** (implemented via the immediate field). Proof:
+  in the packed-pair deinterleave at file 0x4AD6–0x4ADC an r=2
+  load and an r=3 load feed two output streams from one loop
+  whose source advances 4 bytes/iteration with no other
+  adjustment (r=3 must read [a_s + 2]); the interleave at file
+  0x59FE8 stores its second source stream through r=7 into a
+  destination advancing 4 bytes/iteration (r=7 must write
+  [a_s + 2]). Dynamic confirmation (pinned by test): both
+  firmware functions executed end-to-end on constructed buffers
+  produce exactly the deinterleaved/interleaved halfword
+  streams. r=3's extension follows its pair (r=2); no observed
+  site discriminates it independently.
+- **r=5** — strong hypothesis: the zero-extending [+2] load (the
+  [+2] partner of r=4), completing the group's pair pattern
+  (2,3 signed [+0,+2]; 4,5 unsigned [+0,+2]; 6,7 stores
+  [+0,+2]). Support: at file 0xF0F3 and 0xF107 the r=5 load sits
+  in a fallback chain that reads field +4 (l16ui), then the r=5
+  field, then field +0 (`l16ui.n`) into the same destination —
+  the [+2] reading makes the chain descend +4, +2, +0; a [+0]
+  reading would duplicate the last step. NOT dynamically
+  confirmed, so — per the fail-loud rule — it stays `dens?` and
+  keeps faulting. Settling observation: a dynamic run of the
+  containing function with a sentinel struct, or an r=5 site in
+  a fully-symbolised function. It blocks no known path.
+- **r=8** — hypothesis narrowed (Task AC): **not** a load/store
+  through a_s. At the strongest site (file 0xBB88) the encoding
+  sits immediately before `retw.n` with a_s ∈ {0, 1} on every
+  converging path (a_t holds the object pointer) — any
+  dereference of a_s is impossible there, so r=8 is a
+  register-operation class (a small-value/status transform
+  feeding the return path). The file 0x4370 sites (result tested
+  signed-ly, in a range-processing function with interleaved
+  r=9 sites) are consistent with a register op. Not proven; not
+  implemented. Settling observation: a hardware differential on
+  an r=8 site, or an r=8 site in a fully-symbolised function.
 - **r=9** — **open**. A read-modify-write site at file 0xF07C
   excludes every load/store reading (neither field register
   holds an address there — both are the value being updated and
@@ -208,9 +285,26 @@ faulting, per the fail-loud rule:
   an op whose operands are not both in the s/t fields. The
   settling observation is a hardware differential on an r=9 site
   or an r=9 site inside a fully-symbolised function.
-- r ∈ {3,5,7} sites exist in the census streams but are
-  dominated by literal-pool/padding noise in the samples
-  reviewed; no clean in-flow site was characterised.
+
+**Zero-overhead LOOP semantics — branch-to-LEND fix (Task AC):**
+identifying r=2 was initially falsified by the strtol battery
+(digit-leading strings returned 0). Single-stepping the
+framework strchr (0x0468F490) showed the fault was in this
+core, not in the r=2 reading: strchr exits its LOOP by
+branching to LEND on a match, and the core's wrap check fired
+on **any** arrival at LEND, so a match was honoured only when
+it coincided with count exhaustion (the observed pattern —
+'z' found in a 36-count scan, '9' in a 10-count scan, '7' in
+an 8-count scan — is exactly that signature). Loop-back now
+fires only when LEND is reached by sequential fall-through
+from the loop body's last instruction (`loopFallNext` in
+stepOne); a control transfer into LEND is the loop exit.
+Proof: with the fix, the firmware's own strtol battery is
+exact on every case (above), the boot still reaches its
+steady state with zero faults, and the real strchr bytes are
+pinned by a synthetic test. Any firmware loop with an
+early-exit branch to its end was previously mis-executed the
+same way; loops without one are unaffected.
 
 The per-frame process entry is therefore executable up to its
 kernel-setup word (above); the audio bridge keeps failing
@@ -228,7 +322,18 @@ unchanged on the Ghidra stream (85,107/85,183 mnemonic agreement —
 the 75 `or`-vs-`mov` labelling mismatches predate Task AA and are
 unaffected by it; size agreement stays 100%) and the main-image
 death sites now classify 37 as `dens?` (5 of the former 42 were
-r=4 sites, now decoded as `l16ui.n`).
+r=4 sites, now decoded as `l16ui.n`). Task AC addendum: with
+r=2/r=3/r=6/r=7 implemented and the LOOP branch-to-LEND fix in,
+the xtensa suite passes 27/27 (new pins: synthetic `l16si.n` /
+`s16i.n`, the real-bytes strchr loop regression, the setter /
+strtol / interleave / deinterleave dynamic proofs, the
+stream_init pin moved to the fatal-handler crash), the DSP boot
+still reaches its steady state at 12M instructions with zero
+faults and zero window exceptions, the decoder differential is
+again unchanged (85,107/85,183, size 100%; DSO mismatch classes
+unchanged in composition), and the main-image death sites now
+classify 26 as `dens?` (11 more reclassified by the Task AC
+identifications).
 
 ## Verification
 
@@ -245,8 +350,9 @@ r=4 sites, now decoded as `l16ui.n`).
   result). Audio DSOs: 99.0–99.7% per module
   (tools/xtensa_decode_check_dsos.ts; residuals are Ghidra
   force-decodes of ELF header/data bytes). All 2,587 main-image
-  death sites decode without throwing; 37 classify as `dens?`
-  (42 before Task AA; the 5 reclassified were r=4 sites).
+  death sites decode without throwing; 26 classify as `dens?`
+  (42 before Task AA, 37 after it; the Task AC identifications
+  reclassified 11 more).
 - **Execution vs Ghidra P-code:** `tools/pcode-diff/` — the setters
   w1 and w4 (guard set and clear) agree on stub arguments, stub hit
   counts/order, and return-value propagation: **3/3 cases**. Note the

@@ -79,33 +79,32 @@ registration structure was found in the image. Current state:
   work-buffer guard `*(0x0456C6C0+0x31C)` stays 0 and ANC struct A
   stays zeroed. Streams are created on demand (stream-open), not at
   reset.
-* **Execution status (tranche 8, updated by Task AA):**
+* **Execution status (tranche 8, updated by Tasks AA and AC):**
   `XtensaCore.callLive` invokes entry points on the booted core.
   `anc_init` (XIP `0x08065130`) executes ~2.9k instructions of real
   code and stops at an **undecoded instruction at RAM
   `0x0427AE38`** (bytes `90 13 EB`, reached by a jump from the
-  OS-glue function at `0x0427AEC4`). `stream_init` (XIP
-  `0x08067368`) executes through the table slot call and the
-  framework string/format layer (`0x0468D184`, `0x0468F540`,
-  `0x0468F4D8`) and **past** the density site at RAM `0x0468CE78`
-  (word `0x466D`, inside the framework string function at
-  `0x0468CE50`): that encoding is the Airoha TIE density group's
-  sub-opcode r=4, **identified as a narrow halfword load
-  (`l16ui.n`: `a_t = *(u16 *)(a_s)`, zero-extended, no offset) and
-  implemented** — proof and the remaining sub-opcode hypotheses
-  are in xtensa-execution.md. stream_init now stops deeper in the
-  same string function's conversion tail at the still-unidentified
-  r=2 sub-opcode (word `0x22BD`) at RAM `0x0468CF0D`. The process
-  entry's first callee `0x04684B30` (word `0x422D` at
-  `0x04684B46`, the same r=4 sub-opcode) now executes end-to-end —
-  dynamically confirmed on the booted core with sentinel
-  halfwords — and the process entry itself, driven with a
-  deterministically constructed ctx (labelled as such), runs
-  through its getters and copy-helper call and stops at the word
-  `0x601514` at XIP `0x0806764A` (MAC16-space encoding with no
-  constructor in this core or in Ghidra's Sleigh). The remaining
-  density sub-opcodes are **not guessed** — the core keeps failing
-  loud on them (mnemonic `dens?`).
+  OS-glue function at `0x0427AEC4`; Task AC localised it to file
+  `0x15F38` inside an RTOS list function — see §8 item 8).
+  `stream_init` (XIP `0x08067368`) executes **1,645
+  instructions**: the table slot call, then repeated strtol
+  parses through the framework string layer — every density
+  sub-opcode on that path (r=4 `l16ui.n`, r=2 `l16si.n`, both
+  identified and implemented with dynamic proofs, as are r=3/r=6/
+  r=7) and the strchr LOOP idiom execute correctly — until a
+  framework function invokes the firmware's fatal-error handler
+  (XIP `0x0803E870`): the remaining stream_init blocker is the
+  framework state a real stream-open supplies, not an
+  instruction. The process entry's first callee `0x04684B30`
+  (the r=4 getter) executes end-to-end, and the process entry
+  itself, driven with a deterministically constructed ctx
+  (labelled as such), runs 228 instructions through its getters
+  and copy-helper call and stops at the word `0x601514` at XIP
+  `0x0806764A` — a MAC-dialect TIE encoding shared with the S605
+  build, with no constructor in this core or in Ghidra's Sleigh.
+  The still-unidentified encodings (r=5/r=8/r=9, the `0x601514`
+  dialect, the `0x0427AE38` word) are **not guessed** — the core
+  keeps failing loud on them (mnemonic `dens?` / faulting stub).
 * **Who calls it / how often [still INFERRED]:** by framework
   construction the process entry is called once per audio frame by
   the DSP stream task; call cadence = frame cadence (§6), not yet
@@ -395,22 +394,38 @@ not from this image.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
-7. **Unidentified density encodings** (tranche 8; partially
-   closed by Task AA) → sub-opcode r=4 of the Airoha TIE density
-   group is identified as `l16ui.n` and implemented (proof in
-   xtensa-execution.md); the sites that blocked stream_init
-   (`0x0468CE78`) and the process entry's first callee
-   (`0x04684B30`) are closed. Still open: r=2 (now the
-   stream_init blocker at `0x0468CF0D`), r=6 (store hypothesis),
-   r=8 (possibly sign-extending load), r=9 (register-op class;
-   load/store readings excluded by a read-modify-write site), and
-   the process entry's kernel-setup word `0x601514` at
-   `0x0806764A`. Settling each needs the vendor (TIE)
-   documentation for this core configuration, a hardware
+7. **Unidentified density encodings** (tranche 8; closed for
+   r=4 by Task AA, for r=2/r=3/r=6/r=7 by Task AC) → the Airoha
+   TIE density group is now identified and implemented for
+   r=4 (`l16ui.n` [+0]), r=2 (`l16si.n` [+0]), r=3 (`l16si.n`
+   [+2]), r=6 (`s16i.n` [+0]) and r=7 (`s16i.n` [+2]), each with
+   static proof plus dynamic confirmation on the booted core
+   (proofs in xtensa-execution.md); Task AC also fixed the
+   zero-overhead LOOP semantics (loop-back only on fall-through
+   into LEND), which the density work exposed via the framework
+   strchr/strtol. stream_init no longer stops on an instruction:
+   it runs its full parsing path (1,645 instructions) and ends
+   in the firmware's fatal-error handler — the remaining
+   stream_init blocker is the framework state a real stream-open
+   sequence supplies (item 4's stream-open trace is now the
+   closing step). Still open: r=5 (strong [+2] zero-extending
+   hypothesis, undynamised), r=8 (register-op class; the
+   load/store reading is refuted at the strongest site), r=9
+   (register-op class; load/store readings excluded), and the
+   process entry's kernel word `0x601514` at `0x0806764A` — now
+   narrowed to a shared cross-build MAC-dialect TIE encoding
+   (not FLIX, not stock MAC16; the identical kernel pattern
+   exists in the S605 DSP0). Settling each needs the vendor
+   (TIE) documentation for this core configuration, a hardware
    differential, or a fully-symbolised in-flow site. Semantics
    deliberately not guessed; the core fails loud on them.
-8. **Undecoded instruction at `0x0427AE38`** (tranche 8) → decode the
-   OS-glue region around `0x0427AEC4` with the correct entry points
-   (the jump target may be a mid-function entry our linear decode
-   misaligns) or observe the same call on hardware. Blocks:
-   anc_init completion on the live core.
+8. **Undecoded instruction at `0x0427AE38`** (tranche 8; localised
+   by Task AC) → the address is file `0x15F38` of the DSP0 image,
+   inside a legible RTOS list-manipulation function — in-image
+   code, not mis-mapped data and not a runtime DSO. The encoding
+   `0xEB1390` is RRR space at op1=0xB/op2=0xE (unallocated in
+   stock references), with a sibling family `0xEB13x0` at ≥6
+   sites. Closing step: a dynamic differential on the containing
+   list function with a constructed list, or the same encoding
+   in a symbolised function. Blocks: anc_init completion on the
+   live core.
