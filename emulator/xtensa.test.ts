@@ -117,6 +117,7 @@ describe("xtensa decoder (synthetic + census patterns)", () => {
   });
 
   it("executes the firmware's own strchr bytes: a LOOP early exit to LEND does not wrap", () => {
+    if (!haveSeg) return;
     // Regression pin for the zero-overhead-loop semantics fix (Task
     // AC): loop-back fires only when LEND is reached by fall-through.
     // The framework strchr (file 0xF630, RAM 0x0468F490) exits its
