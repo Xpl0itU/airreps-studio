@@ -87,6 +87,22 @@ STOCK = {
         l2cap_list=0x1424102A, adv_buf=0x14208513, stock_enc_key=0x0830FEC6,
         atci_fields=[0x08309A54, 0x08309AD4],
     ),
+    # S605 (AirPods 4 V3 TB, V310.1.605.27) — TARGET_605 addresses from
+    # airoha_targets.h, verified against the decrypted stock image by
+    # verify_605_targets.py (patch-site bytes, hook branch targets, and
+    # function-entry disassembly all check out). The module cave is the
+    # AT+EAUDIO .text at 0x0822FBF8 (0x1B7C bytes, airoha_605.ld) and
+    # there is a single ATCI table entry (0x0830D8CC), not two.
+    "605": dict(
+        module_base=0x0822FBF8,
+        aes=0x081FD0BC, gen_random=0x081FCFFC, nvkey_read=0x081E6418,
+        nvkey_write=0x081E6444, malloc=0x083055A8, local_bdaddr=0x08275D50,
+        find_acl=0x0827364C, alloc_pkt=0x0827FEC8, l2cap_send=0x08278D8C,
+        write_u32le=0x0827FF14, newton_send=0x08258A70, newton_init=0x0825C87C,
+        orig_link_key=0x0821F16C, aws_send=0x08258EC4, ble_set_raddr=0x082720B4,
+        l2cap_list=0x1424100A, adv_buf=0x14207F13, stock_enc_key=0x08313DE2,
+        atci_fields=[0x0830D8CC],
+    ),
 }
 
 # Recovered shipped symbol offsets from the module base (both models).
@@ -890,7 +906,7 @@ def test_diagnostics(h):
             0x05 in events[:count] and 0x09 in events[:count])
 
 
-def load_symbols(elf):
+def load_symbols(elf, base_addr=None):
     import shutil
     import subprocess
     nm = os.environ.get("MP_NM") or shutil.which("arm-none-eabi-nm")
@@ -899,15 +915,15 @@ def load_symbols(elf):
     out = subprocess.run([nm, "--print-size", elf],
                          capture_output=True, text=True, check=True)
     syms = {}
-    base = None
+    base = base_addr
     for line in out.stdout.splitlines():
         p = line.split()
         if len(p) == 4 and p[2] in "tT":
             syms[p[3]] = int(p[0], 16)
-            if p[3] == "xor16":
+            if base is None and p[3] == "xor16":
                 base = int(p[0], 16)
     if base is None:
-        raise SystemExit(f"xor16 not found in {elf}")
+        raise SystemExit(f"xor16 not found in {elf} and no base given")
     return {k: v - base for k, v in syms.items()}
 
 
@@ -949,7 +965,12 @@ def main():
             atci_cm4 = f.read()
     elif not args.elf:
         atci_cm4 = cm4  # shipped module: its own CM4 carries its entries
-    symbols = load_symbols(args.elf) if args.elf else dict(SHIPPED_SYMBOLS)
+    # Anchor ELF symbols at the model's module base: the 865/705 link
+    # (pinned LINK_ORDER) happens to place xor16 there, but the S605
+    # link orders functions by source file, so xor16 sits mid-module
+    # and only the link base itself is a sound anchor.
+    symbols = (load_symbols(args.elf, STOCK[args.model]["module_base"])
+               if args.elf else dict(SHIPPED_SYMBOLS))
 
     h = Harness(args.model, module, symbols, cm4)
     h.test_crypto()

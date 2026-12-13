@@ -18,6 +18,11 @@ import {
   RaceStreamParser, buildRaceFrame, fromHex, type ByteTransport,
 } from "../src/lib/race";
 import { crc8Airoha } from "../src/lib/fota";
+import {
+  ANC_RUNTIME_GAIN_SUBCMD, DEFAULT_ANC_STATUS_RAW, ENV_DETECT_TYPE_AMBIENT,
+  ENV_DETECT_TYPE_WIND, NVKEY_A2DP_LATENCY, NVKEY_ANC_STATUS,
+  NVKEY_CHIME_VOLUME, STOCK_A2DP_LATENCY_RAW, STOCK_CHIME_VOLUME_RAW,
+} from "../src/lib/dspControls";
 import { COMMUNITY_FIRMWARES } from "../src/lib/models";
 import { parseFotaPackageEmu } from "./fotaPackage";
 
@@ -59,6 +64,8 @@ export class VirtualTbDevice implements ByteTransport {
   private fotaState: [number, number] = [0, 0];
   private pagesProgrammed = 0;
   private peqGroup = 0;
+  /** Live (non-persisted) ANC/PassThru runtime gain from RACE 0x0E06 subcmd 0x0F, in dB. */
+  liveAncGainDb = 0;
   readonly peerConnected: boolean;
   /** Highest staging offset written per role, for commit-time image assembly. */
   private stagedHigh: [number, number] = [0, 0];
@@ -76,6 +83,15 @@ export class VirtualTbDevice implements ByteTransport {
     this.nvkeys.set(0xf202, enc.encode("AirPods Pro 3"));
     this.nvkeys.set(0x3901, enc.encode("AirPods Pro 3"));
     this.nvkeys.set(0xf204, new Uint8Array([1]));
+    // Pro DSP Controls (Studio v1.6.0, src/lib/dspControls.ts) stock seeds —
+    // without these the UI's initial reads fail and it reports the control
+    // "unsupported", even though generic NVKEY write/read-back would work.
+    this.nvkeys.set(0x1002, enc.encode("AB1571AM\0")); // chip name (PeqController.resolveChipFamily)
+    this.nvkeys.set(NVKEY_A2DP_LATENCY, STOCK_A2DP_LATENCY_RAW.slice());
+    this.nvkeys.set(NVKEY_ANC_STATUS, DEFAULT_ANC_STATUS_RAW.slice());
+    this.nvkeys.set(NVKEY_CHIME_VOLUME, STOCK_CHIME_VOLUME_RAW.slice());
+    // Real 865.10 PEQ audio-path map: numPaths=1, pathId 0 (A2DP) -> subset 0xE402.
+    this.nvkeys.set(0xe401, new Uint8Array([0x01, 0x00, 0x00, 0x00, 0x02, 0xe4]));
     for (const [k, v] of this.nvkeys) this.peerNvkeys.set(k, v.slice());
     const entry = COMMUNITY_FIRMWARES.find((f) => f.id === (opts.catalogEntryId ?? "s865-865.10-official"));
     if (entry?.activePartitions) {
@@ -223,8 +239,39 @@ export class VirtualTbDevice implements ByteTransport {
     if (cmd === RACE_CMD.HOSTAUDIO_MMI_SET_ENUM && payload.length >= 3) {
       this.peqGroup = payload[2]; this.respond(cmd, new Uint8Array([0, 0, 0])); return;
     }
-    if (cmd === RACE_CMD.HOSTAUDIO_MMI_GET_ENUM) { this.respond(cmd, new Uint8Array([0, 0, this.peqGroup])); return; }
+    // PeqController.getGroupIndex (v1.6.0) requires >=4 bytes: [module u16=0, status=0, index].
+    if (cmd === RACE_CMD.HOSTAUDIO_MMI_GET_ENUM) { this.respond(cmd, new Uint8Array([0, 0, 0, this.peqGroup])); return; }
     if (cmd === RACE_CMD.DSP_REALTIME_PEQ) { this.respond(cmd, new Uint8Array([0])); return; }
+    if (cmd === RACE_CMD.GET_AUDIO_CHANNEL) { this.respond(cmd, new Uint8Array([0, 0])); return; } // agent = left
+    // Live ANC/PassThru runtime gain (dspControls.setAncRuntimeGain): payload [0x00, 0x0F, gainLo, gainHi].
+    if (cmd === RACE_CMD.DSP_REALTIME_ANC && payload.length >= 4 && payload[1] === ANC_RUNTIME_GAIN_SUBCMD) {
+      const raw = payload[2] | (payload[3] << 8);
+      this.liveAncGainDb = (raw >= 0x8000 ? raw - 0x10000 : raw) / 100;
+      this.respond(cmd, new Uint8Array([0, ANC_RUNTIME_GAIN_SUBCMD, payload[2], payload[3]])); return;
+    }
+    // Ear Tip Fit / leakage test: ack, then a 15-byte indication (payload[13]=agent, [14]=partner; 0 = good seal).
+    if (cmd === RACE_CMD.DSP_REALTIME_LEAKAGE) {
+      this.respond(cmd, new Uint8Array([0]));
+      if (payload.length >= 2 && payload[1] === 0x01) {
+        setTimeout(() => this.respond(cmd, new Uint8Array(15), RACE_TYPE_INDICATION), 10);
+      }
+      return;
+    }
+    // Ambient / wind telemetry: payloads exactly as dspControls' parsers expect
+    // (DemoTransport's 7-byte ambient reply does NOT parse — do not copy it).
+    if (cmd === RACE_CMD.DSP_REALTIME_ENV_DETECT || cmd === RACE_CMD.DSP_REALTIME_ENV_DETECT_1562) {
+      if (payload[0] === ENV_DETECT_TYPE_WIND) {
+        this.respond(cmd, new Uint8Array([0, ENV_DETECT_TYPE_WIND, 0, 0])); // windGain 0.00 dB = no wind
+      } else if (payload[0] === ENV_DETECT_TYPE_AMBIENT) {
+        const out = new Uint8Array(11); const dv = new DataView(out.buffer);
+        out[1] = ENV_DETECT_TYPE_AMBIENT;
+        dv.setInt16(2, -450, true); dv.setInt16(4, 125, true); // FF -4.50 dB, FB +1.25 dB
+        out[6] = 2; // environment level
+        dv.setInt16(7, -52, true); dv.setInt16(9, -54, true); // agent / partner noise
+        this.respond(cmd, out);
+      }
+      return;
+    }
 
     // Storage
     if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {

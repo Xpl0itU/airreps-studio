@@ -38,12 +38,12 @@ describe("models.ts — verified TB model map", () => {
     expect(modelByProject("S45")).toMatchObject({ tbName: "V1E", retailModel: "AirPods (3rd generation)", chip: "AB1562E", confidence: "confirmed" });
   });
 
-  it("keeps S605's retail model unknown instead of guessing", () => {
+  it("resolves S605 as AirPods 4 V3 TB (settled by upstream v1.7.0)", () => {
     const s605 = modelByProject("S605");
     expect(s605).toBeDefined();
-    expect(s605!.retailModel).toBeNull();
-    expect(s605!.tbName).toBeNull();
-    expect(s605!.confidence).toBe("unknown");
+    expect(s605!.retailModel).toBe("AirPods 4");
+    expect(s605!.tbName).toBe("V3 TB");
+    expect(s605!.confidence).toBe("confirmed");
     expect(s605!.firmwareVersions).toContain("V310.1.605.27");
   });
 

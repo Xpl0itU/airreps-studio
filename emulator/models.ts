@@ -73,19 +73,12 @@ export const TB_MODELS: TbModel[] = [
     sources: ["AirFirmwareDL inventory", "airpodsreplicas.com version-info/airpods-3", "unpacked S45 plaintext (AB1562E_ENC+_L)"],
   },
   {
-    tbName: null, retailModel: null, project: "S605", chip: "AB1571AM",
+    tbName: "V3 TB", retailModel: "AirPods 4", project: "S605", chip: "AB1571AM",
     packageChip: "AB1571AM_Earbuds", companionApp: "FlyCC",
     firmwareVersions: ["V310.1.605.27"], compressionType: 2,
-    confidence: "unknown",
-    confidenceNote: "Project/chip/firmware confirmed from the FOTA host + package in hand; NO source names a retail model or TB name for S605. Deliberately not inferred from the numeric sequence.",
-    sources: ["FOTA host manifest S605", "package V310.1.605.27.CC in hand", "src/lib/fota.ts getFlyccFotaUrls (S605 -> AB1571AM)"],
-  },
-  {
-    tbName: "V3 TB", retailModel: "AirPods 4", project: null, chip: "AB1571AM",
-    packageChip: null, companionApp: "FlyCC",
-    firmwareVersions: [], compressionType: null,
-    confidence: "confirmed", confidenceNote: "Retail model + chip confirmed; no project code found in any source.",
-    sources: ["airpodsreplicas.com FlyCC guide", "airpodsreplicas.com version-info/airpods"],
+    confidence: "confirmed",
+    confidenceNote: "Settled 2026-12-13 from upstream v1.7.0: the Studio catalog binds S605 to airpods4-v3-tb (yfyProject/targetProject), the 605 ULTRA builder and TARGET_605 are titled AirPods 4 V3 TB, and the chip TLV matches AB1571AM_Earbuds. See docs/model-map.md (S605 note). Previously held as unknown — deliberately not inferred from the numeric sequence.",
+    sources: ["FOTA host manifest S605", "package V310.1.605.27.CC in hand", "src/lib/fota.ts getFlyccFotaUrls (S605 -> AB1571AM)", "src/lib/models.ts airpods4-v3-tb (upstream v1.7.0)", "scripts/build_airpods4_605_ultra.py", "airpodsreplicas.com FlyCC guide", "airpodsreplicas.com version-info/airpods"],
   },
   {
     tbName: "V6 TB", retailModel: "AirPods Pro 3", project: null, chip: "1563E",

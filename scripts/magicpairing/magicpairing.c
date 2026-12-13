@@ -157,7 +157,16 @@ static mp_state_t *mp_get_state(void) {
     bt_l2cap_fixed_node_t *node = *(bt_l2cap_fixed_node_t * volatile *)L2CAP_EDR_USER_LIST_ADDR;
     for (int guard = 0; node && guard < 16; guard++) {
         if (node->cid == MP_CID) {
+            /* Overlay by design (l2cap_node is at offset 0, above): the
+             * stock allocator's nodes are word-aligned, so viewing one
+             * as mp_state_t is sound. The scoped pragma states that
+             * intent and keeps -Werror=address-of-packed-member builds
+             * (the S605 model builder) clean; diagnostics only, no
+             * codegen effect. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Waddress-of-packed-member"
             mp_state_t *st = (mp_state_t *)node;
+#pragma GCC diagnostic pop
             return (st->magic == MP_NV_MAGIC) ? st : NULL;
         }
         node = (bt_l2cap_fixed_node_t *)node->next;

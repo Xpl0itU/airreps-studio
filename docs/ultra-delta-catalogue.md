@@ -335,3 +335,86 @@ Further checks on the from-source v1.5.0 builds:
 - **DSP0:** nothing to port — ULTRA never modifies it (verified
   byte-identical in every pair diffed, including across ULTRA
   generations).
+
+## 12. Addendum (2026-12-13): S605 ULTRA — upstream v1.7.0
+
+Upstream v1.7.0 added the third AB157x ULTRA: **S605 (AirPods 4 V3 TB),
+`V310.1.605.27.ULTRA.v1.5.0`** (shipped package SHA-256 `e7a3e5a0…`;
+stock `V310.1.605.27` SHA-256 `a7f2fe02…`, the provenance-verified
+corpus package, also now bundled by Studio). S605's identity is
+settled in `docs/model-map.md` (CONFIRMED: AirPods 4 V3 TB). The delta
+was catalogued with the same method as §2–§6; **zero unexplained
+ranges**:
+
+| Segment | Stock → shipped ULTRA | Classification |
+|---|---|---|
+| DSP0 (0xBE000) | **byte-identical** | ULTRA never touches DSP0 — holds on the third model too |
+| CM4 (0x199000) | 119 ranges / 7,011 B | MagicPairing cave + 8 sites; gate; popup ×2; swipe ×3; name rodata ×2 + 4 NAME_RESET immediates |
+| NVDM (0x20000) | 258 ranges / 2,556 B raw | exactly **4 of 357 records** (3901/F202/F203 name, FC06 tag); the rest is sector-rebuild layout fallout, as on 865/705 |
+| ROFS (0x32000) | 1,928 ranges / 192,708 B | wholesale segment replacement — see below |
+
+Model-specific shape, vs the 865/705 pattern:
+
+- **MagicPairing placement differs structurally:** no carved stub
+  region — the module compiles into the **AT+EAUDIO `.text` cave at
+  `0x0822FBF8..0x08231774` (7,036 B)** and only ONE ATCI table entry
+  (`0x0830D8CC`) is redirected. Eight patch sites total (link-key
+  table `0x0821F224`, AACP unknown-op `0x08259590`, AACP send
+  `0x08259944`, init call `0x08259A3E`, AWS RX `0x0825A560`, BLE ADV
+  `0x0825DEC0`, InfoRsp `0x082799C8`, ATCI `0x0830D8CC`). The AACP
+  0x0002 caps packet is deliberately kept 100% stock (upstream
+  builder asserts its header/tail).
+- **Name port:** ULTRA name is **"AirPods"** (not "Pro"). Stock
+  carries two default-name strings — mode-1 `"AirPods "` (trailing
+  space is stock's own) at `0x083136A4` and mode-0 `"cc ultimate"` at
+  `0x083136AD` — plus four NAME_RESET write-length immediates
+  (`0x0825A872/87E` from 8, `0x0825A8A8/8B2` from 11, all → 7).
+- **Code patches:** gate at `0x08261EE0` (same 4-byte unlock; its
+  0xFC04 cache is `0x14208080`), popup fallbacks at `0x0825B8B6` /
+  `0x0825B912`, swipe/volume-click handler at `0x0824E2E8` +
+  branches `0x0824E30A` / `0x0824E326` — same classes as §3.
+- **ROFS is a transplant, not an entry-level rebuild:** the shipped
+  segment is the shared ULTRA chime ROFS (SHA-256 `82edc4e2…`, the
+  same segment the 705 ULTRA carries) replacing the stock segment
+  verbatim. The §6 entry-level method does not apply here and the
+  port layer does not pretend otherwise.
+
+### 12.1 Reconciliation + port verification (2026-12-13)
+
+- **TARGET_605 addresses verified independently** against the
+  decrypted stock image (`scripts/magicpairing/verify_605_targets.py`,
+  all checks pass): every patch site's stock bytes, both pointer
+  sites, the three decodable BL targets vs `airoha_targets.h`, and
+  function-entry disassembly for the 11 sampled `ADDR_*` values.
+- **One source, three targets:** the merged tree's MagicPairing
+  source (F3/F5 fixes + P1–P6 any-device) now builds for 605 too.
+  One reconciliation fix was needed: upstream's 605 compile uses
+  `-Werror`, which rejects the intentional `mp_state_t` overlay cast
+  in `mp_get_state`; the cast is now wrapped in a scoped
+  `-Waddress-of-packed-member` pragma (diagnostics only, no codegen
+  effect). Our module occupies 4,704 of the 7,036 cave bytes.
+- **Harness:** `unicorn_harness.py` gained the 605 target (single
+  ATCI field; `load_symbols` now anchors ELF symbols at the model's
+  module base — the 605 link orders functions by source file, so
+  the old `xor16` anchor pointed mid-module). The full battery
+  (crypto, F5-fixed, handshake, any-device, BLE ADV, DeleteKeys-fixed,
+  ATCI, migration) **passes on 605**; 865/705 batteries re-run
+  unchanged and pass, and diff confinement vs the shipped v1.5.0
+  CM4s is again 0 ranges outside module + hook sites.
+- **Port:** `scripts/ultra/build_ultra.py` gained the 605 model
+  (per-model raw/flash mapping, 357-record NVDM, 605 name port,
+  605 MagicPairing port, ROFS transplant). The `ultra150` build is
+  **byte-identical to upstream's own model builder run on the same
+  source** (package SHA-256 `29727a39…` from both paths), and vs the
+  shipped ULTRA package: DSP0 / NVDM / ROFS byte-identical, CM4
+  160 ranges / 4,558 B **all inside the MagicPairing envelope**
+  (cave + 8 sites — our source fixes + local toolchain codegen).
+  The 865 `ultra14` byte-exactness gate was re-run after these
+  changes: still byte-identical (`46beacca…`).
+- **CI note:** `scripts/ci/build-ultra-magicpairing.sh` still
+  rebuilds only 865/705 (via `build_magicpairing.py patch`, which
+  has no 605 model). A 605 CI step would instead run
+  `scripts/build_airpods4_605_ultra.py` (stock package + shipped
+  ULTRA package as ROFS source) and would need the `cryptography`
+  pip package in the CI image, which the current job does not
+  install. Not changed here — flagged for the maintainer's review.

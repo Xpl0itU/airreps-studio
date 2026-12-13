@@ -68,12 +68,32 @@ MODELS = {
         "stock_sha": "47e72be03d235be7607bf3ec632df9a8120a7c6a1815623709a33dbfcad44615",
         "stock_tag": b"V310.1.865.10",
         "name_rodata_raw": 0x1F588C,  # flash 0x831788c
+        "raw_per_flash": 0x08122000,
+        "nvdm_records": 320,
+        "ultra_name": "AirPods Pro",
     },
     "705": {
         "bounds": (0x000000, 0x0A8000, 0x23D000, 0x25D000, 0x28F000),
         "stock_sha": "0fcdac7dcb2796e792811268cc6e22719f26db4f516f4b474ae1f727161d30d9",
         "stock_tag": b"V310.1.705.59",
         "name_rodata_raw": 0x1ED7A0,  # flash 0x830f7a0
+        "raw_per_flash": 0x08122000,
+        "nvdm_records": 320,
+        "ultra_name": "AirPods Pro",
+    },
+    # S605 (AirPods 4 V3 TB), added with upstream v1.7.0. Layout, patch
+    # sites and the MagicPairing cave come from upstream's
+    # build_airpods4_605_ultra.py; every address was re-verified against
+    # the decrypted stock image by scripts/magicpairing/
+    # verify_605_targets.py (all checks pass). The stock package is the
+    # provenance-verified corpus package (also bundled by Studio).
+    "605": {
+        "bounds": (0x000000, 0x0BE000, 0x257000, 0x277000, 0x2A9000),
+        "stock_sha": "a7f2fe024271b0df3f1f760646da9ad94a3ea207690155368405ba96432dc0d8",
+        "stock_tag": b"V310.1.605.27",
+        "raw_per_flash": 0x0810C000,
+        "nvdm_records": 357,
+        "ultra_name": "AirPods",
     },
 }
 
@@ -111,6 +131,21 @@ CODE_SITES = {
                         "01d1342300e02e230021009368460123019302910391"),
             (0x824C982, "efe7", "f1e7"),
             (0x824C99E, "e1e7", "e3e7"),
+        ],
+    },
+    "605": {
+        "gate": [  # 0xFC04 Apple-mode gate at 0x8261ee0
+            (0x8261EE0, "37b5114d", "01207047"),
+        ],
+        "popup": [  # fallbacks inside 0x825b864 / 0x825b8d8 (cache 0x14207ca6)
+            (0x825B8B6, "2e700022a9f0edfc0020", "00222a70a9f0edfc0120"),
+            (0x825B912, "25700022", "00222270"),
+        ],
+        "swipe": [  # volume click handler 0x824e2cc: up -> prompt 0x2E
+            (0x824E2E8, "1cd134230021009368460123cde901110391adf80430",
+                        "01d1342300e02e230021009368460123019302910391"),
+            (0x824E30A, "efe7", "f1e7"),
+            (0x824E326, "e1e7", "e3e7"),
         ],
     },
 }
@@ -169,8 +204,9 @@ def pack(header, raw, kv, bounds, version_tag):
 
 # ---------------------------------------------------------------- code ports
 def patch_code_sites(raw, model, which):
+    rpf = MODELS[model]["raw_per_flash"]
     for addr, old_hex, new_hex in CODE_SITES[model][which]:
-        i = addr - RAW_PER_FLASH
+        i = addr - rpf
         old, new = bytes.fromhex(old_hex), bytes.fromhex(new_hex)
         require(len(old) == len(new) and raw[i:i + len(old)] == old,
                 f"Unexpected stock bytes for {which} at {addr:#x}")
@@ -185,6 +221,29 @@ def patch_bt_name_rodata(raw, model, new_name):
     raw[off + len(new_name)] = 0
 
 
+def patch_bt_name_605(raw, new_name):
+    """S605 name port (upstream build_airpods4_605_ultra.py): the stock
+    image carries TWO default-name strings — mode-1 "AirPods " (the
+    trailing space is stock's own wart) at 0x083136A4 and mode-0
+    "cc ultimate" at 0x083136AD — plus four NAME_RESET write-length
+    immediates that must all become len(new_name) (7 for "AirPods")."""
+    rpf = MODELS["605"]["raw_per_flash"]
+    require(len(new_name) <= 11, "BT name too long for the 605 slots")
+    m1 = 0x083136A4 - rpf
+    require(raw[m1:m1 + 9] == b"AirPods \0", "Unexpected 605 mode-1 name")
+    raw[m1:m1 + 9] = new_name.ljust(9, b"\0")
+    m0 = 0x083136AD - rpf
+    require(raw[m0:m0 + 12] == OLD_NAME + b"\0", "Unexpected 605 mode-0 name")
+    raw[m0:m0 + 12] = new_name.ljust(12, b"\0")
+    for addr, orig_imm in ((0x0825A872, 8), (0x0825A87E, 8),
+                           (0x0825A8A8, 11), (0x0825A8B2, 11)):
+        i = addr - rpf
+        # movs r2, #imm8: halfword 0x22ii, little-endian bytes [imm, 0x22]
+        require(raw[i] == orig_imm and raw[i + 1] == 0x22,
+                f"Unexpected NAME_RESET length imm at {addr:#x}")
+        raw[i] = len(new_name)
+
+
 def patch_magicpairing(raw, model, bounds):
     sys.path.insert(0, str(SCRIPTS / "magicpairing"))
     import build_magicpairing as bmp
@@ -193,6 +252,92 @@ def patch_magicpairing(raw, model, bounds):
         module, symbols = bmp.build_module(model, td)
     patched = bmp.apply_patches(bytes(raw[s:e]), model, module, symbols)
     raw[s:e] = patched
+
+
+# S605 MagicPairing: the module compiles from the same source with
+# -DTARGET_605 into the AT+EAUDIO cave (airoha_605.ld), per upstream's
+# model builder; the eight patch sites below are upstream's verified
+# table (stock bytes re-verified by verify_605_targets.py).
+MP605_CAVE = (0x0822FBF8, 0x1B7C)  # flash start, length
+MP605_SITES = [  # (flash addr, expected stock bytes hex or "ptr:<orig>")
+    (0x0821F224, "ptr:0821f16d"),   # link-key table -> mp_gap_get_link_key|1
+    (0x08259590, "00935049"),       # AACP unknown-op -> B.W trampoline
+    (0x08259944, "fff794f8"),       # AACP 0x0031 send -> BL hook
+    (0x08259A3E, "02f01dff"),       # newton_sub_init call -> BL mp_init_hook
+    (0x0825A560, "70b50d46"),       # AWS RX prologue -> B.W trampoline
+    (0x0825DEC0, "70b50023"),       # BLE ADV prologue -> B.W mp_ble_adv_encrypt
+    (0x082799C8, "06f0a4fa"),       # InfoRsp hi write -> BL mp_write_info_rsp_hi
+    (0x0830D8CC, "ptr:0822fbf9"),   # ATCI entry -> mp_atci_stub|1
+]
+MP605_BRANCH_SYMS = {  # site -> (symbol, link?)
+    0x08259590: ("mp_aacp_hook_trampoline", False),
+    0x08259944: ("mp_aacp_send_0031_hook", True),
+    0x08259A3E: ("mp_init_hook", True),
+    0x0825A560: ("mp_aws_rx_trampoline", False),
+    0x0825DEC0: ("mp_ble_adv_encrypt", False),
+    0x082799C8: ("mp_write_info_rsp_hi", True),
+}
+MP605_PTR_SYMS = {0x0821F224: "mp_gap_get_link_key", 0x0830D8CC: "mp_atci_stub"}
+
+
+def patch_magicpairing_605(raw):
+    sys.path.insert(0, str(SCRIPTS / "magicpairing"))
+    import build_magicpairing as bmp
+    mp_dir = SCRIPTS / "magicpairing"
+    rpf = MODELS["605"]["raw_per_flash"]
+    cave_addr, cave_len = MP605_CAVE
+    with tempfile.TemporaryDirectory() as td:
+        elf = Path(td) / "mp_605.elf"
+        binp = Path(td) / "mp_605.bin"
+        required = ["mp_init_hook", "mp_write_info_rsp_hi",
+                    "mp_gap_get_link_key", "mp_ble_adv_encrypt",
+                    "mp_aacp_send_0031_hook", "mp_aacp_hook_trampoline",
+                    "mp_aws_rx_trampoline", "mp_atci_stub"]
+        gcc = bmp.find_tool("arm-none-eabi-gcc")[0]
+        require(gcc, "arm-none-eabi-gcc not found (needed for the 605 module)")
+        cmd = [gcc, "-mcpu=cortex-m4", "-mthumb", "-Os", "-Wall", "-Wextra",
+               "-Werror", "-ffreestanding", "-fno-builtin", "-fno-common",
+               "-fdata-sections", "-ffunction-sections", "-DTARGET_605",
+               "-T", str(mp_dir / "airoha_605.ld"), "-nostdlib",
+               "-Wl,--gc-sections"]
+        cmd += [f"-Wl,-u,{s}" for s in required]
+        cmd += [str(mp_dir / "magicpairing.c"), str(mp_dir / "siv_crypto.c"),
+                str(mp_dir / "trampoline.S"), "-o", str(elf)]
+        bmp.run(cmd)
+        objcopy = bmp.find_tool("arm-none-eabi-objcopy")[0]
+        bmp.run([objcopy, "-O", "binary", str(elf), str(binp)])
+        payload = binp.read_bytes()
+        require(0 < len(payload) <= cave_len,
+                f"605 module payload {len(payload)} exceeds cave {cave_len}")
+        nm = bmp.find_tool("arm-none-eabi-nm")[0]
+        out = bmp.run([nm, "-n", str(elf)]).stdout
+        symbols = {}
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) >= 3 and parts[1] in ("T", "t"):
+                symbols[parts[2]] = int(parts[0], 16)
+    for sym in MP605_BRANCH_SYMS.values():
+        require(sym[0] in symbols, f"missing 605 module symbol {sym[0]}")
+    for sym in MP605_PTR_SYMS.values():
+        require(sym in symbols, f"missing 605 module symbol {sym}")
+
+    ci = cave_addr - rpf
+    require(raw[ci:ci + 8] == bytes.fromhex("2de9f0470546a8b0"),
+            "Unexpected AT+EAUDIO prologue at the 605 cave")
+    raw[ci:ci + cave_len] = payload + b"\xff" * (cave_len - len(payload))
+    for addr, expect in MP605_SITES:
+        i = addr - rpf
+        if expect.startswith("ptr:"):
+            orig = int(expect[4:], 16)
+            require(struct.unpack_from("<I", raw, i)[0] == orig,
+                    f"Unexpected pointer at 605 site {addr:#x}")
+            struct.pack_into("<I", raw, i, symbols[MP605_PTR_SYMS[addr]] | 1)
+        else:
+            old = bytes.fromhex(expect)
+            require(raw[i:i + len(old)] == old,
+                    f"Unexpected stock bytes at 605 site {addr:#x}")
+            sym, link = MP605_BRANCH_SYMS[addr]
+            raw[i:i + 4] = bmp.encode_branch(addr, symbols[sym] & ~1, link)
 
 
 # ---------------------------------------------------------------- NVDM port
@@ -204,7 +349,8 @@ def nvdm_checksum(record):
     return bytes(sum(sum(b[k::2]) for b in sections) % 256 for k in (0, 1))
 
 
-def patch_nvdm(raw, bounds, *, do_name, do_version, new_name, new_version, stock_tag):
+def patch_nvdm(raw, bounds, *, do_name, do_version, new_name, new_version,
+               stock_tag, expected_records=320):
     nvdm_start, rofs_start = bounds[2], bounds[3]
     changed = set()
     checked = 0
@@ -242,7 +388,7 @@ def patch_nvdm(raw, bounds, *, do_name, do_version, new_name, new_version, stock
         sectors_parsed.append(parsed)
 
     expected = (NAME_RECORDS if do_name else set()) | ({VERSION_RECORD} if do_version else set())
-    require(checked == 320 and changed == expected,
+    require(checked == expected_records and changed == expected,
             f"Unexpected NVDM patch set: checked={checked} changed={changed}")
 
     last_active = max(i for i, recs in enumerate(sectors_parsed) if recs)
@@ -338,6 +484,19 @@ def patch_rofs(raw, bounds, asset_raw, asset_bounds):
     raw[rofs_start:bounds[4]] = out
 
 
+def patch_rofs_transplant(raw, bounds, asset_raw, asset_bounds):
+    """S605 ROFS port: unlike 865/705 (entry-level content swap), the
+    shipped 605 ULTRA ROFS is the shared ULTRA chime ROFS transplanted
+    wholesale — upstream's builder replaces mover[3] with the verified
+    segment (SHA-256 82edc4e2...). We do the same: the asset package's
+    ROFS segment replaces the stock segment verbatim."""
+    s, e = bounds[3], bounds[4]
+    a_s, a_e = asset_bounds[3], asset_bounds[4]
+    require(e - s == a_e - a_s, "ROFS segment length mismatch")
+    require(asset_raw[a_s:a_s + 4] == b"ROFS", "Asset segment is not ROFS")
+    raw[s:e] = asset_raw[a_s:a_e]
+
+
 # ---------------------------------------------------------------- verify
 def diff_ranges(a, b):
     out, start = [], None
@@ -366,6 +525,23 @@ def verify_against(built_raw, ref_raw, model, bounds):
         nbytes = sum(en - st for st, en in rs)
         print(f"  {names[si]}: {len(rs)} diff ranges, {nbytes} diff bytes")
         if names[si] == "CM4":
+            if model == "605":
+                moff = MP605_CAVE[0] - CM4_FLASH_BASE
+                mlen = MP605_CAVE[1]
+                sites = {a - CM4_FLASH_BASE for a, _ in MP605_SITES}
+                outside = [(st, en) for st, en in rs
+                           if not (moff <= st and en <= moff + mlen)
+                           and not any(abs(st - x) <= 4 and en <= x + 4
+                                       for x in sites)]
+                if outside:
+                    ok = False
+                    for st, en in outside[:10]:
+                        print(f"    OUTSIDE MagicPairing envelope: "
+                              f"{CM4_FLASH_BASE + st:#x}..{CM4_FLASH_BASE + en:#x}")
+                else:
+                    print("    all CM4 diffs inside the MagicPairing envelope "
+                          "(605 cave + hook sites)")
+                continue
             cfg = bmp.MODELS[model]
             moff = cfg["module_base"] - CM4_FLASH_BASE
             sites = {x - CM4_FLASH_BASE for x, _, _ in cfg["branches"]} \
@@ -397,7 +573,9 @@ def main():
     ap.add_argument("--profile", choices=("ultra150", "ultra14", "stock"),
                     default="ultra150")
     ap.add_argument("--version-tag", help="override the version tag (bytes, no NUL)")
-    ap.add_argument("--bt-name", default="AirPods Pro")
+    ap.add_argument("--bt-name", default=None,
+                    help="default name port (default: per-model ULTRA name — "
+                         "\"AirPods Pro\" for 865/705, \"AirPods\" for 605)")
     ap.add_argument("--rofs-assets-from",
                     help="shipped ULTRA package to take ROFS contents from "
                          "(default for ultra150: the committed public/firmware "
@@ -450,6 +628,7 @@ def main():
             "Input is not the verified stock package for this model")
     raw = bytearray(unpack(stock_pkg, kv, bounds))
 
+    bt_name = (args.bt_name or cfg["ultra_name"]).encode()
     if toggles["gate"]:
         patch_code_sites(raw, args.model, "gate")
     if toggles["popup"]:
@@ -457,14 +636,21 @@ def main():
     if toggles["swipe"]:
         patch_code_sites(raw, args.model, "swipe")
     if toggles["bt_name_port"]:
-        patch_bt_name_rodata(raw, args.model, args.bt_name.encode())
+        if args.model == "605":
+            patch_bt_name_605(raw, bt_name)
+        else:
+            patch_bt_name_rodata(raw, args.model, bt_name)
     if toggles["magicpairing"]:
-        patch_magicpairing(raw, args.model, bounds)
+        if args.model == "605":
+            patch_magicpairing_605(raw)
+        else:
+            patch_magicpairing(raw, args.model, bounds)
     if toggles["nvdm_name"] or toggles["nvdm_version"]:
         patch_nvdm(raw, bounds, do_name=toggles["nvdm_name"],
                    do_version=toggles["nvdm_version"],
-                   new_name=args.bt_name.encode(), new_version=version_tag,
-                   stock_tag=stock_tag)
+                   new_name=bt_name, new_version=version_tag,
+                   stock_tag=stock_tag,
+                   expected_records=cfg["nvdm_records"])
     if toggles["rofs"]:
         assets_pkg = args.rofs_assets_from
         if assets_pkg is None:
@@ -473,7 +659,10 @@ def main():
             assets_pkg = str(SCRIPTS.parent / "public" / "firmware" /
                              (stock_tag.decode() + "_ultra_fota.bin"))
         asset_raw = unpack(Path(assets_pkg).read_bytes(), kv, bounds)
-        patch_rofs(raw, bounds, asset_raw, bounds)
+        if args.model == "605":
+            patch_rofs_transplant(raw, bounds, asset_raw, bounds)
+        else:
+            patch_rofs(raw, bounds, asset_raw, bounds)
 
     raw = bytes(raw)
     result = pack(stock_pkg[:0x1000], raw, kv, bounds, version_tag)
