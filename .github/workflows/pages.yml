@@ -243,6 +243,12 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
+    # The implicit success() check looks at the whole transitive needs
+    # graph, so a failed firmware witness would skip the deploy even
+    # though the build succeeded. Gate on the build result only: the
+    # firmware jobs are witnesses, never deploy blockers.
+    if: >-
+      always() && !cancelled() && needs.build.result == 'success'
     needs: build
     runs-on: ubuntu-latest
     environment:
