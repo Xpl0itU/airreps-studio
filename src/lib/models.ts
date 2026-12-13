@@ -347,19 +347,19 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s705-705.59-ultra",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.6.0 (iCloud Connect + Mac-First + Case Sounds + Chimes)",
+    version: "V310.1.705.59.ULTRA.v1.5.0 (iCloud Connect + Popup + Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: adds Apple iCloud Connect (MagicPairing CID 0x0030 with Mac-first / any-device provisioning, scoped DeleteKeys + full BLE identity rotation on forget, Ping/Ratchet support, L/R AWS sync, and BLE RPA rotation — integrating Xpl0itU / DaThinkingChair improvements), enables the native iOS Charging Case Sounds AACP surface (0x31/0x40 + 0x3A), keeps all Pro 2 ANC/acoustic drivers and Live Translation untouched, upgrades 14 chimes to -1.5 dB padded 48 kHz AirPods Pro tones with directional volume clicks, fixes \"cc ultimate\" to \"AirPods Pro\", and makes popup default ON.",
-    sha256: "0f0eb53749e5f184c72168f4b6178432e3b9c7e125fce0e23be4613e1e94e7fd",
+      "Built specifically from official Pro 2 V5.3 TB (S705) 705.59: adds Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS key sync, and BLE RPA rotation), keeps all Pro 2 ANC/acoustic drivers and stock HFP/SCO Live Translation compatibility untouched, upgrades 14 chimes to 15% gentler (-1.5 dB) padded zero-cutoff 48 kHz AirPods Pro tones, adds directional up/down volume clicks, fixes the \"cc ultimate\" default name, and makes the iOS popup default ON.",
+    sha256: "bfbd4a7ef6f36d8b154837185b111bd355b777373b8f8baeba1098e98ddf1c18",
     activePartitions: {
       cm4: {
         addr: 0x001ca000,
         length: 0x00195000,
         sha256:
-          "746d26892db544b58ca27305bc7f5dc07f60697fce9e83e37594b736323ce259",
+          "9ee2c4efb55f0269c81ef31e15faa5b3a2e019127e40b119e9122167ab5e98da",
       },
       rofs: {
         addr: 0x0046f000,
@@ -368,7 +368,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e",
       },
     },
-    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=0f0eb537",
+    bundledUrl: "./firmware/V310.1.705.59_ultra_fota.bin?v=bfbd4a7e",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
@@ -383,9 +383,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
     features: [
-      "Apple iCloud Connect (iPhone + Mac-first)",
-      "Scoped Forget-Device & BLE ID rotation",
-      "iOS Charging Case Sounds AACP surface",
+      "Apple iCloud Connect (MagicPairing)",
       "Pro 2 V5.3 TB (S705) native",
       "Padded zero-cutoff 48 kHz chimes",
       "Directional up/down volume clicks",
@@ -394,16 +392,10 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
     releaseNotes: [
       {
-        title: "Apple iCloud Connect (MagicPairing v1.6.0)",
+        title: "Apple iCloud Connect (MagicPairing)",
         items: [
-          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV (including streaming >80 B S2V), key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation.",
-          "NEW (credit: Xpl0itU / DaThinkingChair): Mac-first & any-device first pairing via multi-packet accumulating provisioning, CID 0x0030 Ping/Ratchet responses, full RequestKeys, scoped DeleteKeys, and full BLE identity rotation when forgetting the buds from iCloud.",
-        ],
-      },
-      {
-        title: "iOS Charging Case Sounds (D3 Surface)",
-        items: [
-          "NEW: Pushes AACP 0x31 (In-Case Tone config) + 0x40 (In-Case Tone volume) after 0x000F registration and handles incoming 0x0009 (0x31/0x40) & 0x3A writes with echo, NVKEY persistence, and L/R AWS sync so iOS un-greys the native Charging Case Sounds toggle.",
+          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain for seamless switching.",
+          "Per-unit random MagicAccIRK & MagicAccEncKey generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep iCloud keys in sync), with BLE privacy-address (RPA) rotation.",
         ],
       },
       {
@@ -418,7 +410,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "iPhone & Identity",
         items: [
           "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation).",
-          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, with explicit V310.1.705.59.ULTRA.v1.6.0 revision tag in both FOTA header and NVDM 0xFC06.",
+          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, with explicit V310.1.705.59.ULTRA.v1.5.0 revision tag in both FOTA header and NVDM 0xFC06.",
           "Popup card unlocked unconditionally (0xFC04 gate bypassed so NVDM resets never lock popup off) and defaults ON while preserving the FlyCC/Studio toggle.",
         ],
       },
@@ -426,7 +418,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "Install",
         items: [
           "Targets S705 (AirPods Pro 2 V5.3 TB) only — Studio blocks flashing onto Pro 3 V7 TB (S865) and vice versa.",
-          "Both buds are SHA-256 verified and reboot automatically into V310.1.705.59.ULTRA.v1.6.0.",
+          "Both buds are SHA-256 verified and reboot automatically into V310.1.705.59.ULTRA.v1.5.0.",
         ],
       },
     ],
@@ -466,19 +458,19 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s865-865.10-ultra",
     modelId: "pro3-v7-tb",
-    version: "V310.1.865.10.ULTRA.v1.6.0 (iCloud Connect + Mac-First + Case Sounds + Chimes)",
+    version: "V310.1.865.10.ULTRA.v1.5.0 (iCloud Connect + Popup + Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "The ultimate V7 TB build: official 865.10 upgraded with Apple iCloud Connect (MagicPairing CID 0x0030 with Mac-first / any-device pairing, scoped DeleteKeys + full BLE identity rotation on forget, Ping/Ratchet support, L/R AWS sync, and BLE RPA rotation — integrating Xpl0itU / DaThinkingChair improvements), native iOS Charging Case Sounds AACP surface (0x31/0x40 + 0x3A), Live Translation verified working, popup restored (default ON), 15% gentler (-1.5 dB) padded zero-cutoff 48 kHz AirPods Pro chimes, directional up/down volume clicks, and \"AirPods Pro\" default name fix.",
-    sha256: "dbeb445f59d016077a7306d1ce2d07987358a67c9bfca508fa489e16c9a66dce",
+      "The firmware these buds deserve: official 865.10 upgraded with real Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), Live Translation verified working, popup restored (default ON), 15% gentler (-1.5 dB) padded zero-cutoff 48 kHz AirPods Pro chimes, directional up/down volume clicks, and the \"cc ultimate\" default name fixed to \"AirPods Pro\".",
+    sha256: "b3338c11501c75234e7951f665732349230c578405b9600715e8bd7d61bf7264",
     activePartitions: {
       cm4: {
         addr: 0x001ca000,
         length: 0x0019d000,
         sha256:
-          "1ae9708204e05df707380b97af5176915822fc7b89c65de2fa2c6443ce1e9828",
+          "3b9599afaa52ee55b763e5a5cda70655aa6c5ebd516bb3c7a18e71ad71ac93f6",
       },
       rofs: {
         addr: 0x0046f000,
@@ -487,7 +479,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e",
       },
     },
-    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=dbeb445f",
+    bundledUrl: "./firmware/V310.1.865.10_ultra_fota.bin?v=b3338c11",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
@@ -502,9 +494,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
     features: [
-      "Apple iCloud Connect (iPhone + Mac-first)",
-      "Scoped Forget-Device & BLE ID rotation",
-      "iOS Charging Case Sounds AACP surface",
+      "Apple iCloud Connect (MagicPairing)",
       "Live Translation verified",
       "Padded zero-cutoff 48 kHz chimes",
       "Directional up/down volume clicks",
@@ -514,16 +504,10 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
     releaseNotes: [
       {
-        title: "Apple iCloud Connect (MagicPairing v1.6.0)",
+        title: "Apple iCloud Connect (MagicPairing)",
         items: [
-          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV (including streaming >80 B S2V), key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation.",
-          "NEW (credit: Xpl0itU / DaThinkingChair): Mac-first & any-device first pairing via multi-packet accumulating provisioning, CID 0x0030 Ping/Ratchet responses, full RequestKeys, scoped DeleteKeys, and full BLE identity rotation when forgetting the buds from iCloud.",
-        ],
-      },
-      {
-        title: "iOS Charging Case Sounds (D3 Surface)",
-        items: [
-          "NEW: Pushes AACP 0x31 (In-Case Tone config) + 0x40 (In-Case Tone volume) after 0x000F registration and handles incoming 0x0009 (0x31/0x40) & 0x3A writes with echo, NVKEY persistence, and L/R AWS sync so iOS un-greys the native Charging Case Sounds toggle.",
+          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain for smooth automatic switching.",
+          "Per-unit random MagicAccIRK & MagicAccEncKey generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep iCloud keys in sync), with BLE privacy-address (RPA) rotation.",
         ],
       },
       {
@@ -540,7 +524,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         items: [
           "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, Live Translation verified working on iOS).",
           "Popup card unlocked unconditionally on all stock FlyCC V7 TB units (0xFC04 gate bypassed + 0xFB03 default ON) while preserving the FlyCC/Studio toggle.",
-          "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, with explicit V310.1.865.10.ULTRA.v1.6.0 revision tag in both FOTA header and NVDM 0xFC06.",
+          "Fixed default Bluetooth name from \"cc ultimate\" to \"AirPods Pro\" across all 4 firmware locations, with explicit V310.1.865.10.ULTRA.v1.5.0 revision tag in both FOTA header and NVDM 0xFC06.",
         ],
       },
       {
@@ -658,19 +642,19 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     id: "s605-605.27-ultra",
     modelId: "airpods4-v3-tb",
     targetProject: "S605",
-    version: "V310.1.605.27.ULTRA.v1.6.0 (iCloud Connect + Mac-First + Case Sounds + Chimes)",
+    version: "V310.1.605.27.ULTRA.v1.5.0 (iCloud Connect + Popup + Chimes)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
     notes:
-      "Built natively from official AirPods 4 V3 TB (S605) 605.27: adds Apple iCloud Connect (MagicPairing CID 0x0030 with Mac-first / any-device provisioning, scoped DeleteKeys + full BLE identity rotation on forget, Ping/Ratchet support, L/R AWS sync, and BLE RPA rotation — integrating Xpl0itU / DaThinkingChair improvements), enables the native iOS Charging Case Sounds AACP surface (0x31/0x40 + 0x3A), unlocks iOS popup (default ON), upgrades 14 chimes to padded 48 kHz AirPods tones, fixes default name to \"AirPods\", and keeps stock S605 DSP/ANC 100% bit-identical.",
-    sha256: "de19355f1c502f0b25bbee5595d1bcfe5b90ff77380d9750d3ecef03f63d1290",
+      "Built natively from official AirPods 4 V3 TB (S605) 605.27: adds real Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), unlocks iOS popup (default ON), upgrades 14 chimes to padded zero-cutoff 48 kHz AirPods tones, fixes the default Bluetooth name to \"AirPods\", and keeps stock S605 DSP/ANC 100% bit-identical.",
+    sha256: "be717533814403b6129b1bec3486d35f3594c1bde00ce4c9638afded317d6bae",
     activePartitions: {
       cm4: {
         addr: 0x001ca000,
         length: 0x00199000,
         sha256:
-          "8218184e1d3f21e9d5eea06ee7168721707c643315df90745e81f55d34056f4d",
+          "dc58f7f478cad6b99ed997500fdad33b54059c13804adc6c1cca5c934447eadc",
       },
       rofs: {
         addr: 0x0046f000,
@@ -679,7 +663,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e",
       },
     },
-    bundledUrl: "./firmware/V310.1.605.27_ultra_fota.bin?v=de19355f",
+    bundledUrl: "./firmware/V310.1.605.27_ultra_fota.bin?v=be717533",
     chimePreviews: [
       { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
       { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
@@ -691,9 +675,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=82edc4e2" },
     ],
     features: [
-      "Apple iCloud Connect (iPhone + Mac-first)",
-      "Scoped Forget-Device & BLE ID rotation",
-      "iOS Charging Case Sounds AACP surface",
+      "Apple iCloud Connect (MagicPairing)",
       "AirPods 4 V3 TB (S605) native",
       "Padded zero-cutoff 48 kHz chimes",
       "Popup unlocked & defaults ON",
@@ -702,17 +684,16 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
     releaseNotes: [
       {
-        title: "Apple iCloud Connect (MagicPairing v1.6.0)",
+        title: "Apple iCloud Connect (MagicPairing)",
         items: [
-          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation.",
-          "NEW (credit: Xpl0itU / DaThinkingChair): Mac-first & any-device first pairing, CID 0x0030 Ping/Ratchet responses, scoped DeleteKeys, and full BLE identity rotation when forgetting the buds.",
+          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain.",
         ],
       },
       {
-        title: "iOS Charging Case Sounds & Identity",
+        title: "Sound & Identity",
         items: [
-          "NEW: Pushes AACP 0x31/0x40 case-sound state after 0x000F registration and handles 0x0009 (0x31/0x40) & 0x3A writes with NVKEY persistence & partner sync.",
-          "14 chimes upgraded to 48 kHz AirPods tones (-1.5 dB gentler, padded zero-cutoff tails); default name fixed from \"cc ultimate\" to \"AirPods\"; NVDM 0xFC06 tagged V310.1.605.27.ULTRA.v1.6.0.",
+          "14 chimes upgraded to 48 kHz AirPods tones (-1.5 dB gentler, padded zero-cutoff tails).",
+          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods\" across rodata and NVDM, with popup unlocked & default ON and NVDM 0xFC06 tagged V310.1.605.27.ULTRA.v1.5.0.",
         ],
       },
     ],

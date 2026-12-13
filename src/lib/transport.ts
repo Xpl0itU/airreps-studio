@@ -163,23 +163,27 @@ interface NavigatorBluetoothLike {
 
 /** Keep a module-global handle so page unload or HMR never orphans an exclusive Bluetooth link. */
 let activeGlobalTransport: ByteTransport | null = null;
+/** Secondary channels (e.g. HR Airoha RACE OTA opened alongside HR AT SPP) that must NOT kill the primary session. */
+const activeSecondaryTransports = new Set<ByteTransport>();
+
+function closeAllTransports(): void {
+  void activeGlobalTransport?.close();
+  activeGlobalTransport = null;
+  for (const t of activeSecondaryTransports) {
+    void t.close();
+  }
+  activeSecondaryTransports.clear();
+}
 
 if (typeof window !== "undefined") {
-  window.addEventListener("pagehide", () => {
-    void activeGlobalTransport?.close();
-    activeGlobalTransport = null;
-  });
+  window.addEventListener("pagehide", closeAllTransports);
 }
 
 // Dev server only: release the RFCOMM port before Vite reloads the page or swaps this
 // module, otherwise Chromium keeps it locked until the browser is restarted.
 if (import.meta.hot) {
-  const release = () => {
-    void activeGlobalTransport?.close();
-    activeGlobalTransport = null;
-  };
-  import.meta.hot.on("vite:beforeFullReload", release);
-  import.meta.hot.dispose(release);
+  import.meta.hot.on("vite:beforeFullReload", closeAllTransports);
+  import.meta.hot.dispose(closeAllTransports);
 }
 
 /**
@@ -206,8 +210,11 @@ export class WebSerialTransport implements ByteTransport {
     return this._connected;
   }
 
-  private static async openPort(port: SerialPortLike): Promise<void> {
-    if (activeGlobalTransport) {
+  private static async openPort(
+    port: SerialPortLike,
+    secondary = false,
+  ): Promise<void> {
+    if (!secondary && activeGlobalTransport) {
       try {
         await activeGlobalTransport.close();
       } catch {
@@ -241,7 +248,10 @@ export class WebSerialTransport implements ByteTransport {
     throw new Error(formatWebSerialOpenError(base, svc));
   }
 
-  static async connect(): Promise<WebSerialTransport> {
+  static async connect(
+    opts?: { secondary?: boolean },
+  ): Promise<WebSerialTransport> {
+    const secondary = Boolean(opts?.secondary);
     const support = checkWebSerialSupport();
     if (!support.supported) {
       throw new Error(support.reason);
@@ -253,9 +263,13 @@ export class WebSerialTransport implements ByteTransport {
       allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
       filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
     });
-    await WebSerialTransport.openPort(port);
+    await WebSerialTransport.openPort(port, secondary);
     const transport = new WebSerialTransport(port, "Bluetooth RFCOMM (RACE)");
-    activeGlobalTransport = transport;
+    if (secondary) {
+      activeSecondaryTransports.add(transport);
+    } else {
+      activeGlobalTransport = transport;
+    }
     transport.startReading();
     await new Promise((r) => setTimeout(r, 150));
     return transport;
@@ -367,6 +381,8 @@ export class WebSerialTransport implements ByteTransport {
   private handleDisconnect(): void {
     if (!this._connected) return;
     this._connected = false;
+    if (activeGlobalTransport === this) activeGlobalTransport = null;
+    activeSecondaryTransports.delete(this);
     for (const cb of this.discListeners) cb();
   }
 
@@ -420,6 +436,8 @@ export const BLE_GATT_DISCOVERY_TIMEOUT_MS = 10_000;
 export interface WebBluetoothConnectOptions {
   connectTimeoutMs?: number;
   discoveryTimeoutMs?: number;
+  /** When true (e.g. HR RACE OTA opened alongside HR AT SPP), do not close the primary session transport. */
+  secondary?: boolean;
 }
 
 class BleStageTimeoutError extends Error {
@@ -550,12 +568,13 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     const bt = (
       navigator as unknown as { bluetooth: NavigatorBluetoothLike }
     ).bluetooth;
+    const secondary = Boolean(opts.secondary);
     // Call requestDevice synchronously as the first await to preserve Chrome's user gesture.
     const device = await bt.requestDevice({
       acceptAllDevices: true,
       optionalServices: [AIROHA_GATT_SERVICE_UUID, HUILIAN_GATT_SERVICE_UUID],
     });
-    if (activeGlobalTransport) {
+    if (!secondary && activeGlobalTransport) {
       try {
         await activeGlobalTransport.close();
       } catch {
@@ -638,7 +657,11 @@ export class WebBluetoothRaceTransport implements ByteTransport {
           void lateTransport.close();
         },
       );
-      activeGlobalTransport = transport;
+      if (secondary) {
+        activeSecondaryTransports.add(transport);
+      } else {
+        activeGlobalTransport = transport;
+      }
       await new Promise((r) => setTimeout(r, 120));
       return transport;
     } catch (e) {
@@ -667,6 +690,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       this.onGattDisconnect,
     );
     if (activeGlobalTransport === this) activeGlobalTransport = null;
+    activeSecondaryTransports.delete(this);
     for (const cb of this.discListeners) cb();
   }
 

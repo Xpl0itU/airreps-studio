@@ -17,7 +17,7 @@ import Network
 //
 // Listens strictly on loopback 127.0.0.1:47321 and checks Origin headers.
 
-let BRIDGE_VERSION = "1.9.1"
+let BRIDGE_VERSION = "1.9.2"
 let DEFAULT_PORT: UInt16 = 47321
 
 let AIROHA_GATT_SERVICE = CBUUID(string: "5052494D-2DAB-0341-6972-6F6861424C45")
