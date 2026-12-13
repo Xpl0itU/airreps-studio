@@ -13,6 +13,27 @@ import {
 
 export const RACE_STORAGE_READ_PAGE = 0x0403;
 
+/**
+ * The AB1571AM boot region: flash phys [0x00000, 0x14000) — the first-stage
+ * bootloader / resource-table area. No FOTA package covers it (every mover
+ * destination starts at 0x14000), so the only way to obtain it is a live
+ * read from a real bud. The fork's firmware emulator needs exactly this
+ * region to carry the stock boot past its resource-table scan.
+ */
+export const BOOT_REGION_START_ADDR = 0x00000000;
+export const BOOT_REGION_LENGTH = 0x00014000;
+export const BOOT_REGION_FILE_NAME = "flash-boot-region_0x00000-0x14000.bin";
+
+/** Preset-shaped descriptor for the dedicated boot-region dump button. */
+export const BOOT_REGION_PRESET: DumpPreset = {
+  id: "boot-region",
+  label: "Dump boot region (0x0–0x14000)",
+  description:
+    "0x000000 · 80 KB (~3 sec) — the first 80 KB of flash; the region FOTA packages don't cover",
+  startAddr: BOOT_REGION_START_ADDR,
+  length: BOOT_REGION_LENGTH,
+};
+
 export interface DumpProgress {
   pagesRead: number;
   pagesTotal: number;
@@ -217,4 +238,23 @@ export async function dumpFlashRegion(
   // Keep unused import clean if needed
   void RACE_CMD;
   return out.subarray(0, length);
+}
+
+/**
+ * The handler behind the Lab tab's dedicated boot-region button: reads
+ * exactly flash phys [0, 0x14000) — 320 single-page `STORAGE_READ_PAGE`
+ * requests, first at address 0, last covering 0x13F00–0x13FFF — and nothing
+ * else. Read-only, like every dump in this module: it issues no program or
+ * erase command. The result is exactly `BOOT_REGION_LENGTH` bytes, saved by
+ * the UI under `BOOT_REGION_FILE_NAME`.
+ */
+export async function dumpBootRegion(
+  race: RaceClient,
+  options: {
+    storageType?: number;
+    signal?: AbortSignal;
+    onProgress: (p: DumpProgress) => void;
+  },
+): Promise<Uint8Array> {
+  return dumpFlashRegion(race, BOOT_REGION_START_ADDR, BOOT_REGION_LENGTH, options);
 }

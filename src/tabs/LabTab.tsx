@@ -19,7 +19,10 @@ import { asYfy, useSession, errorMessage, type LogEntry } from "../session";
 import { YFY_SETTING_ID } from "../lib/yfy";
 import { fromHex, toHex, RACE_TYPE_INDICATION, RACE_TYPE_REQUEST, RACE_TYPE_RESPONSE } from "../lib/race";
 import {
+  BOOT_REGION_FILE_NAME,
+  BOOT_REGION_PRESET,
   DUMP_PRESETS,
+  dumpBootRegion,
   dumpFlashRegion,
   getDumpPresetsForDevice,
   type DumpPreset,
@@ -44,6 +47,7 @@ const DUMP_PRESET_KEYS: Record<string, { label: MessageKey; desc: MessageKey }> 
   "nvdm-config": { label: "lab.dumpPreset.nvdm-config", desc: "lab.dumpPreset.nvdm-configDesc" },
   bootloader: { label: "lab.dumpPreset.bootloader", desc: "lab.dumpPreset.bootloaderDesc" },
   "full-8mb": { label: "lab.dumpPreset.full-8mb", desc: "lab.dumpPreset.full-8mbDesc" },
+  "boot-region": { label: "lab.bootRegionBtn", desc: "lab.bootRegionDesc" },
 };
 
 function HexDump({ bytes }: { bytes: Uint8Array }) {
@@ -428,6 +432,33 @@ type DumpState =
   | { phase: "done"; preset: DumpPreset; bytes: Uint8Array; fileName: string; seconds: number }
   | { phase: "error"; preset: DumpPreset; message: string };
 
+/**
+ * Dedicated one-click dump of the AB1571AM boot region — flash phys
+ * [0x00000, 0x14000), the first 80 KB that no FOTA package covers. A
+ * first-class action next to the preset list, not a preset value: one click
+ * reads exactly that region (via {@link dumpBootRegion}) and saves it as
+ * `flash-boot-region_0x00000-0x14000.bin`. Read-only, like the whole dumper.
+ */
+export function BootRegionDumpButton({
+  disabled,
+  onDump,
+}: {
+  disabled: boolean;
+  onDump: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="mt-4 rounded-xl border border-teal/45 bg-teal/[0.07] px-3.5 py-3">
+      <Button variant="primary" icon={Download} disabled={disabled} onClick={onDump}>
+        {t("lab.bootRegionBtn")}
+      </Button>
+      <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
+        {t("lab.bootRegionDesc")}
+      </p>
+    </div>
+  );
+}
+
 /** Read-only SPI flash dumper over RACE 0x0403 (never writes). */
 function FirmwareDumper() {
   const { session, toast } = useSession();
@@ -462,11 +493,10 @@ function FirmwareDumper() {
       ? t(DUMP_PRESET_KEYS[p.id].desc)
       : p.description;
 
-  const start = async () => {
+  const runDump = async (p: DumpPreset, fileName: string, bootRegion: boolean) => {
     if (!yfy || running) return;
     const ctrl = new AbortController();
     abortRef.current = ctrl;
-    const p = preset;
     const pages = Math.ceil(p.length / 256);
     const startedAt = Date.now();
     setState({
@@ -475,13 +505,14 @@ function FirmwareDumper() {
       progress: { pagesRead: 0, pagesTotal: pages, bytesRead: 0, bytesTotal: pages * 256, percent: 0, etaSeconds: null },
     });
     try {
-      const bytes = await dumpFlashRegion(yfy.race, p.startAddr, p.length, {
+      const opts = {
         signal: ctrl.signal,
-        onProgress: (progress) =>
+        onProgress: (progress: DumpProgress) =>
           setState((prev) => (prev.phase === "running" ? { ...prev, progress } : prev)),
-      });
-      const fw = (yfy.info.firmwareVersion ?? "airoha").replace(/[^a-z0-9.]+/gi, "-");
-      const fileName = `airreps-${fw}-${p.id}-${hex32(p.startAddr)}.bin`;
+      };
+      const bytes = bootRegion
+        ? await dumpBootRegion(yfy.race, opts)
+        : await dumpFlashRegion(yfy.race, p.startAddr, p.length, opts);
       triggerDownload(bytes, fileName);
       setState({ phase: "done", preset: p, bytes, fileName, seconds: Math.round((Date.now() - startedAt) / 1000) });
       toast({ tone: "success", title: t("lab.dumpComplete"), body: `${fileName} · ${formatBytes(bytes.length)}` });
@@ -495,6 +526,17 @@ function FirmwareDumper() {
     } finally {
       abortRef.current = null;
     }
+  };
+
+  const start = () => {
+    if (!yfy) return;
+    const p = preset;
+    const fw = (yfy.info.firmwareVersion ?? "airoha").replace(/[^a-z0-9.]+/gi, "-");
+    void runDump(p, `airreps-${fw}-${p.id}-${hex32(p.startAddr)}.bin`, false);
+  };
+
+  const startBootRegion = () => {
+    void runDump(BOOT_REGION_PRESET, BOOT_REGION_FILE_NAME, true);
   };
 
   return (
@@ -555,6 +597,10 @@ function FirmwareDumper() {
         })}
       </div>
 
+      {usesDefault8MbPresets && (
+        <BootRegionDumpButton disabled={!yfy || running} onDump={startBootRegion} />
+      )}
+
       <div className="mt-5">
         {state.phase === "running" ? (
           <div>
@@ -581,7 +627,7 @@ function FirmwareDumper() {
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="primary" icon={Download} disabled={!yfy} onClick={() => void start()}>
+            <Button variant="primary" icon={Download} disabled={!yfy} onClick={() => start()}>
               {t("lab.dumpBtn", { size: formatBytes(preset.length) })}
             </Button>
             <span className="font-mono text-[11.5px] text-ink-3">

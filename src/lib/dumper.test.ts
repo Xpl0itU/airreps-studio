@@ -1,0 +1,184 @@
+/**
+ * Boot-region dump (Lab tab's dedicated button) — proof that it does
+ * exactly what its label says:
+ *
+ *   - `dumpBootRegion` (the handler the button calls) issues ONLY
+ *     STORAGE_PAGE_READ (0x0403) requests — no program, no erase, nothing
+ *     else — recorded verbatim off the wire by a tap transport.
+ *   - The reads cover flash phys [0, 0x14000) exactly: first read at
+ *     address 0, contiguous 256-byte pages, last page at 0x13F00, total
+ *     exactly 0x14000 bytes, no read outside the range.
+ *   - The returned bytes match, byte-for-byte, an address-derived pattern
+ *     seeded into the virtual device's flash through the device's own
+ *     erase/program protocol path (so the check runs against the same
+ *     flash model a real dump exercises).
+ */
+import { describe, expect, it } from "vitest";
+import {
+  RACE_CMD,
+  RACE_TYPE_INDICATION,
+  RACE_TYPE_RESPONSE,
+  RaceClient,
+  RaceStreamParser,
+  buildRaceFrame,
+  type ByteTransport,
+} from "./race";
+import { crc8Airoha } from "./fota";
+import {
+  BOOT_REGION_FILE_NAME,
+  BOOT_REGION_LENGTH,
+  BOOT_REGION_START_ADDR,
+  dumpBootRegion,
+  type DumpProgress,
+} from "./dumper";
+import { VirtualTbDevice } from "../../emulator/virtualDevice";
+
+/** ByteTransport wrapper that records every host→device chunk verbatim. */
+class TapTransport implements ByteTransport {
+  readonly kind = "demo" as const;
+  readonly name = "tap";
+  readonly tx: Uint8Array[] = [];
+  constructor(private readonly inner: VirtualTbDevice) {}
+  get connected() {
+    return this.inner.connected;
+  }
+  onData(cb: (c: Uint8Array) => void) {
+    return this.inner.onData(cb);
+  }
+  onDisconnect(cb: () => void) {
+    return this.inner.onDisconnect(cb);
+  }
+  async write(data: Uint8Array): Promise<void> {
+    this.tx.push(data.slice());
+    return this.inner.write(data);
+  }
+  async close(): Promise<void> {
+    return this.inner.close();
+  }
+}
+
+/** Recognisable address-derived pattern: every byte is a function of its address. */
+const patternByte = (addr: number): number =>
+  (addr * 7 + (addr >> 8) * 13 + 0x3c) & 0xff;
+
+function bootRegionPattern(): Uint8Array {
+  const out = new Uint8Array(BOOT_REGION_LENGTH);
+  for (let a = 0; a < out.length; a++) out[a] = patternByte(a);
+  return out;
+}
+
+/**
+ * Seed `bytes` into the device's flash at [0, bytes.length) using only the
+ * real protocol path a FOTA would use: STORAGE_DUAL_ERASE per 4 KB sector,
+ * then STORAGE_PAGE_PROGRAM per 256-byte page (CRC-8 checked by the device).
+ */
+async function seedFlash(device: VirtualTbDevice, bytes: Uint8Array): Promise<void> {
+  const race = new RaceClient(device);
+  for (let base = 0; base < bytes.length; base += 4096) {
+    const payload = new Uint8Array(18);
+    const dv = new DataView(payload.buffer);
+    payload[0] = 0; // storage type
+    dv.setUint32(1, 4096, true); // agent erase length
+    dv.setUint32(5, base, true); // agent sector address
+    payload[9] = 0;
+    dv.setUint32(10, 0, true); // partner: erase nothing
+    dv.setUint32(14, 0, true);
+    await race.request(
+      buildRaceFrame(RACE_CMD.STORAGE_DUAL_ERASE, payload),
+      (f) => f.cmd === RACE_CMD.STORAGE_DUAL_ERASE && f.type === RACE_TYPE_INDICATION,
+      5000,
+    );
+  }
+  for (let addr = 0; addr < bytes.length; addr += 256) {
+    const data = bytes.subarray(addr, addr + 256);
+    const payload = new Uint8Array(2 + 261);
+    const dv = new DataView(payload.buffer);
+    payload[0] = 0; // storage type
+    payload[1] = 1; // one page
+    payload[2] = crc8Airoha(data);
+    dv.setUint32(3, addr, true);
+    payload.set(data, 7);
+    const resp = await race.request(
+      buildRaceFrame(RACE_CMD.STORAGE_PAGE_PROGRAM, payload),
+      (f) => f.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && f.type === RACE_TYPE_RESPONSE,
+      5000,
+    );
+    expect(resp.payload[0]).toBe(0); // program status OK
+  }
+}
+
+describe("boot region constants", () => {
+  it("pin the region to flash phys [0, 0x14000) and the self-describing file name", () => {
+    expect(BOOT_REGION_START_ADDR).toBe(0x00000000);
+    expect(BOOT_REGION_LENGTH).toBe(0x00014000);
+    expect(BOOT_REGION_FILE_NAME).toBe("flash-boot-region_0x00000-0x14000.bin");
+  });
+});
+
+describe("dumpBootRegion — the Lab tab boot-region button's handler", () => {
+  it(
+    "reads exactly [0, 0x14000) with read commands only, returning the seeded bytes verbatim",
+    async () => {
+      const expected = bootRegionPattern();
+      const device = new VirtualTbDevice();
+      await seedFlash(device, expected);
+      // Sanity: the pattern really landed in the device's flash model.
+      expect(device.readFlash(0, 0, BOOT_REGION_LENGTH)).toEqual(expected);
+
+      const tap = new TapTransport(device);
+      const race = new RaceClient(tap);
+      const progress: DumpProgress[] = [];
+      const out = await dumpBootRegion(race, {
+        onProgress: (p) => progress.push(p),
+      });
+
+      // Decode every host→device frame the handler emitted.
+      const parser = new RaceStreamParser();
+      const frames = tap.tx.flatMap((chunk) => parser.feed(chunk));
+
+      // (2) Read-only: every single frame is a STORAGE_PAGE_READ — so no
+      // program (0x0402), erase (0x0432), or any other command was issued.
+      expect(frames.length).toBe(BOOT_REGION_LENGTH / 256);
+      for (const f of frames) {
+        expect(f.cmd).toBe(RACE_CMD.STORAGE_PAGE_READ);
+        expect(f.cmd).not.toBe(RACE_CMD.STORAGE_PAGE_PROGRAM);
+        expect(f.cmd).not.toBe(RACE_CMD.STORAGE_DUAL_ERASE);
+      }
+
+      // (1) Exact coverage of [0, 0x14000): first read at 0, one page per
+      // request, contiguous, last page at 0x13F00 (final byte 0x13FFF),
+      // and — by construction of this list — no read outside the range.
+      const addrs = frames.map((f) => {
+        expect(f.payload[0]).toBe(0); // storage type 0
+        expect(f.payload[1]).toBe(1); // exactly one page per request
+        return new DataView(f.payload.buffer, f.payload.byteOffset).getUint32(2, true);
+      });
+      expect(addrs[0]).toBe(0);
+      expect(addrs[addrs.length - 1]).toBe(BOOT_REGION_LENGTH - 256);
+      for (let i = 1; i < addrs.length; i++) {
+        expect(addrs[i]).toBe(addrs[i - 1] + 256);
+      }
+      expect(Math.min(...addrs)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(...addrs) + 256).toBe(BOOT_REGION_LENGTH);
+
+      // Progress reported the full region as the total.
+      expect(progress[progress.length - 1].bytesTotal).toBe(BOOT_REGION_LENGTH);
+      expect(progress[progress.length - 1].percent).toBe(100);
+
+      // (3) The produced file: exactly 0x14000 bytes, byte-for-byte the
+      // seeded pattern, first and last 16 bytes checked explicitly.
+      expect(out.length).toBe(BOOT_REGION_LENGTH);
+      expect(out).toEqual(expected);
+      expect(Array.from(out.subarray(0, 16))).toEqual(
+        Array.from(expected.subarray(0, 16)),
+      );
+      expect(Array.from(out.subarray(BOOT_REGION_LENGTH - 16))).toEqual(
+        Array.from(expected.subarray(BOOT_REGION_LENGTH - 16)),
+      );
+      // Spot-check the pattern function itself at the boundaries.
+      expect(out[0]).toBe(patternByte(0));
+      expect(out[0x13fff]).toBe(patternByte(0x13fff));
+    },
+    60_000,
+  );
+});

@@ -718,6 +718,9 @@ const EN = {
   "lab.dumpPreset.full-8mb": "Full 8 MB Flash Image",
   "lab.dumpPreset.full-8mbDesc":
     "0x000000 · 8 MB (~2–4 min) — complete firmware backup for modding",
+  "lab.bootRegionBtn": "Dump boot region (0x0–0x14000)",
+  "lab.bootRegionDesc":
+    "The first 80 KB of flash (0x00000–0x13FFF) — the region FOTA packages don't cover.",
   "lab.dumpBtn": "Dump {size} to .bin",
   "lab.readingRegion": "Reading {label}…",
   "lab.pagesProgress": "{read}/{total} pages",
@@ -1750,6 +1753,9 @@ const ZH: Record<MessageKey, string> = {
   "lab.dumpPreset.full-8mb": "完整 8 MB Flash 镜像",
   "lab.dumpPreset.full-8mbDesc":
     "0x000000 · 8 MB（约 2–4 分钟）—— 完整固件备份，适合逆向与改包",
+  "lab.bootRegionBtn": "提取启动区域 (0x0–0x14000)",
+  "lab.bootRegionDesc":
+    "Flash 的前 80 KB (0x00000–0x13FFF) —— FOTA 固件包未覆盖的区域。",
   "lab.dumpBtn": "提取 {size} 为 .bin",
   "lab.readingRegion": "正在读取「{label}」…",
   "lab.pagesProgress": "{read}/{total} 页",
