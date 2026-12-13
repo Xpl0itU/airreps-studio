@@ -28,6 +28,7 @@ import {
   buildRaceFrame,
 } from "./race";
 import { HrClient } from "./hr";
+import { WebSerialTransport } from "./transport";
 
 describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
   it("extracts BullSuper OTA deviceType and lookup URL from VER=", () => {
@@ -629,6 +630,87 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
       expect(pkg.sha256Valid).toBe(true);
       expect(pkg.headerSha256).toBe(entry.sha256);
       expect(checkHrFotaCompatibility(pkg, "AB1562AE", "AB1562AE").ok).toBe(true);
+    }
+  });
+
+  it("keeps the primary HR AT SPP transport open when opening a secondary RACE OTA channel", async () => {
+    const makeMockPort = () => {
+      let open = false;
+      let cancelRead: (() => void) | null = null;
+      return {
+        closedCount: 0,
+        get readable() {
+          if (!open) return null;
+          return new ReadableStream<Uint8Array>({
+            start() {},
+            cancel() {
+              cancelRead?.();
+            },
+          });
+        },
+        get writable() {
+          return open ? new WritableStream<Uint8Array>() : null;
+        },
+        async open() {
+          open = true;
+        },
+        async close() {
+          this.closedCount++;
+          open = false;
+          cancelRead?.();
+        },
+      };
+    };
+
+    const primaryPort = makeMockPort();
+    const racePort = makeMockPort();
+    let reqIdx = 0;
+    const origNav = globalThis.navigator;
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: {
+        serial: {
+          async requestPort() {
+            return reqIdx++ === 0 ? primaryPort : racePort;
+          },
+        },
+      },
+    });
+    const origWin = globalThis.window;
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: { isSecureContext: true },
+    });
+
+    try {
+      const primary = await WebSerialTransport.connectSpp(
+        "00001101-0000-1000-8000-00805f9b34fb",
+      );
+      let primaryDisconnected = false;
+      primary.onDisconnect(() => {
+        primaryDisconnected = true;
+      });
+
+      const secondary = await WebSerialTransport.connect({ secondary: true });
+      expect(primary.connected).toBe(true);
+      expect(primaryDisconnected).toBe(false);
+      expect(primaryPort.closedCount).toBe(0);
+      expect(secondary.connected).toBe(true);
+
+      await secondary.close();
+      expect(primary.connected).toBe(true);
+      expect(primaryDisconnected).toBe(false);
+
+      await primary.close();
+    } finally {
+      Object.defineProperty(globalThis, "navigator", {
+        configurable: true,
+        value: origNav,
+      });
+      Object.defineProperty(globalThis, "window", {
+        configurable: true,
+        value: origWin,
+      });
     }
   });
 });

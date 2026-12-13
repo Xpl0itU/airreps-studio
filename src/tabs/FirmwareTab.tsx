@@ -602,16 +602,12 @@ export function FirmwareTab() {
         const name =
           entry.bundledUrl.split("?")[0].split("/").pop() ||
           `${entry.version}.bin`;
-        const parsed = await loadBytes(
-          new File([bytes], name, { type: "application/octet-stream" }),
-          bytes,
-          entry,
-        );
-        if (parsed) {
+        if (hr) {
+          const parsed = await parseFotaPackage(bytes);
           const shaMatch =
             !entry.sha256 ||
             parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
-          if (hr && parsed.sha256Valid && shaMatch) {
+          if (parsed.sha256Valid && shaMatch) {
             setHrCatalogPkg({
               entry,
               fileName: name,
@@ -624,9 +620,7 @@ export function FirmwareTab() {
               ? {
                   tone: "success",
                   title: `${entry.version} loaded & verified`,
-                  body: hr
-                    ? "SHA-256 & HR board profile verified — loaded into the HR flasher below."
-                    : "SHA-256 matches the AirReps catalog.",
+                  body: "SHA-256 & HR board profile verified — loaded into the HR flasher below.",
                 }
               : {
                   tone: "error",
@@ -634,6 +628,30 @@ export function FirmwareTab() {
                   body: "This download doesn’t match the catalog hash. Don’t flash it.",
                 },
           );
+        } else {
+          const parsed = await loadBytes(
+            new File([bytes], name, { type: "application/octet-stream" }),
+            bytes,
+            entry,
+          );
+          if (parsed) {
+            const shaMatch =
+              !entry.sha256 ||
+              parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
+            toast(
+              parsed.sha256Valid && shaMatch
+                ? {
+                    tone: "success",
+                    title: `${entry.version} loaded & verified`,
+                    body: "SHA-256 matches the AirReps catalog.",
+                  }
+                : {
+                    tone: "error",
+                    title: "Verification failed",
+                    body: "This download doesn’t match the catalog hash. Don’t flash it.",
+                  },
+            );
+          }
         }
       }
       window.setTimeout(

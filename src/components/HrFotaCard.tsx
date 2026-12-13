@@ -453,10 +453,12 @@ export function HrFotaCard({
         });
         client = new RaceClient(transport);
       } else if (kind === "spp") {
-        const transport = await WebSerialTransport.connect();
+        const transport = await WebSerialTransport.connect({ secondary: true });
         client = new RaceClient(transport);
       } else if (kind === "ble") {
-        const transport = await WebBluetoothRaceTransport.connect();
+        const transport = await WebBluetoothRaceTransport.connect({
+          secondary: true,
+        });
         client = new RaceClient(transport);
       } else {
         const probed = await probeLocalBridge();
