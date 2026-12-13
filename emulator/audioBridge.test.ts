@@ -98,10 +98,10 @@ describe("audio bridge (Phase 1)", () => {
     expect(leak20ms).toBeLessThan(leak1ms - 4.5);
   });
 
-  it("Phase 1 firmware processor fails honestly instead of substituting a model", () => {
+  it("firmware processor fails honestly instead of substituting a model", () => {
     const p = new FirmwareAncProcessor();
-    expect(p.name).toContain("phase 2 pending");
+    expect(p.name).toContain("per-frame process blocked");
     expect(() => p.process({ ff: new Float32Array(32), fb: new Float32Array(32), frameIndex: 0 }))
-      .toThrowError(/Phase 1/);
+      .toThrowError(/not yet reachable/);
   });
 });

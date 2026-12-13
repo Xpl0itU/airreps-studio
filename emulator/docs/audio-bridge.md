@@ -20,18 +20,25 @@ emulator/audioBridge.ts.
 
 ## Phase status
 
-- **Phase 1 (this delivery)**: bridge + WAV loader + frame mapping +
-  measurements + deadline accounting, all test-ready. The firmware
-  processor (`FirmwareAncProcessor`) is wired to the SoC's DSP
-  endpoint contract and throws a precise status error: the endpoint
-  models CCNI/timing but does not execute Xtensa code yet
-  (timing-model.md §5), and no modelled substitute is silently
-  swapped in for the real firmware path.
-- **Phase 2**: when the Xtensa core lands behind the `EmulatorCore`
-  interface, `FirmwareAncProcessor.process` posts frames through the
-  CCNI mailbox to the real DSP ANC functions and collects the
-  anti-noise from shared SYSRAM — the bridge, measurements and
-  deadline accounting do not change.
+- **Phase 1**: bridge + WAV loader + frame mapping + measurements +
+  deadline accounting, all test-ready.
+- **Tranche 8 (current)**: the Xtensa core executes the DSP firmware
+  (timing-model.md §5): the reset boot reaches the RTOS steady
+  state, the stream registration table and the per-frame process
+  entry (file `0x53608`) are located, and anc_init / stream_init run
+  on the booted core via `XtensaCore.callLive` — but both stop at
+  localised unimplemented points (an undecoded instruction at RAM
+  `0x0427AE38`; an unidentified density encoding at RAM
+  `0x0468CE78`, also inside the process entry's first callee), so
+  the process entry is not yet reachable.
+  `FirmwareAncProcessor` therefore still throws a precise status
+  error naming those blockers, and no modelled substitute is
+  silently swapped in for the real firmware path.
+- **Next**: resolve the unidentified density encoding (vendor TIE
+  documentation or a hardware differential) and drive a stream-open
+  (or a labelled constructed ctx) so `FirmwareAncProcessor.process`
+  can call the real process entry per frame — the bridge,
+  measurements and deadline accounting do not change.
 
 ## Transient test set
 

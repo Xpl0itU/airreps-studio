@@ -269,7 +269,7 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     expect(res.returnValue).toBe(0xcafebabe);
   });
 
-  it.skipIf(!havePkg)("doorbell release boots the Xtensa core; the stock reset path runs to the WITLB stub", () => {
+  it.skipIf(!havePkg)("doorbell release boots the Xtensa core; the tranche-8 TLB model carries the reset path past WITLB", () => {
     const soc = new Ab1571Soc();
     soc.loadImage(new Uint8Array(readFileSync(PKG)), new Uint8Array(readFileSync(RAW)));
     soc.boot();
@@ -278,7 +278,10 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     expect(soc.dsp.xtensaBooted).toBe(true);
     const st = soc.dsp.status();
     expect(st.instructions).toBeGreaterThan(900);
-    expect(st.faultInfo).toContain("witlb");
+    // Phase 1 stopped here: the reset path's WITLB faulted as a stub.
+    // The tranche-8 region-TLB model (xtensa.ts) executes it, so the
+    // boot no longer dies at that instruction.
+    expect(st.faultInfo ?? "").not.toContain("witlb");
   });
 
   it.skipIf(!havePkg)("the stock CM4 boot trace is identical with the DSP core attached", () => {
@@ -299,14 +302,89 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
   }, 120_000);
 });
 
+describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () => {
+  it("reset boot reaches the RTOS steady state: TLB programmed, stream vtable populated, no fault", () => {
+    const { core } = segCore();
+    const res = core.boot(3_000_000);
+    // The boot never halts: it settles into the scheduler/idle loop and
+    // is still running when the instruction budget ends.
+    expect(res.status).toBe("instruction-limit");
+    expect(res.faultInfo).toBeNull();
+    expect(res.instructions).toBe(3_000_000);
+    // Region TLB: 8 regions x I/D sides; region 4 carries PTE 2 (the
+    // cached alias of region 0), the rest are identity.
+    expect(core.tlbWriteLog.length).toBe(16);
+    const r4 = core.tlbWriteLog.filter((w) => w.region === 4);
+    expect(r4.length).toBe(2);
+    expect(r4.every((w) => w.pte === 2)).toBe(true);
+    // The stream-function pointer table at 0x045451F0 is populated by
+    // the boot's own data initialisation (initialised image data, file
+    // offset 0xA7900), not by any harness write: slots 0..6 share the
+    // default handler, slot 7 differs.
+    for (let i = 0; i < 7; i++) expect(core.memory.read(0x045451f0 + i * 4, 4)).toBe(0x08067954);
+    expect(core.memory.read(0x045451f0 + 28, 4)).toBe(0x0803f820);
+    // Streams are created on demand: neither anc_init (0x08065130) nor
+    // the stream-init function (0x08067368) runs during boot.
+    const targets = new Set(res.calls.map((c) => c.target));
+    expect(targets.has(0x08065130)).toBe(false);
+    expect(targets.has(0x08067368)).toBe(false);
+  }, 60_000);
+
+  it("callLive invokes a function on the live core without resetting state", () => {
+    const { core } = segCore();
+    // entry a1,0x20 ; s32i.n a2,a1,0 ; retw.n  (same bytes as the
+    // windowed-ABI synthetic test) placed in RAM.
+    core.memory.loadBytes(0x04600000, new Uint8Array([0x36, 0x41, 0x00, 0x29, 0x01, 0x1d, 0xf0]));
+    const sentinel = 0x04561000;
+    core.memory.write(sentinel, 4, 0x11223344);
+    core.pc = 0x1234; // pretend the core was in the middle of something
+    const res = core.callLive(0x04600000, [0xdeadbeef]);
+    expect(res.status).toBe("returned");
+    expect(core.memory.read(0x045ff000 - 0x20, 4)).toBe(0xdeadbeef);
+    // No reset happened: unrelated memory survives and PC is restored.
+    expect(core.memory.read(sentinel, 4)).toBe(0x11223344);
+    expect(core.pc).toBe(0x1234);
+    expect(core.halted).toBeNull();
+  });
+
+  it("callLive anc_init / stream_init on the booted core reach real framework code and stop at the localised blockers", () => {
+    const { core } = segCore();
+    core.boot(3_000_000);
+    // anc_init runs ~2.9k instructions of real code (ANC config path,
+    // framework registration) before a jump lands on an undecoded
+    // instruction in the OS-glue region at 0x0427AE38. Pinned as the
+    // current furthest point; see dsp-emu/docs/xtensa-execution.md.
+    const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
+    expect(r1.status).toBe("fault");
+    expect(r1.faultInfo).toContain("0x427ae38");
+    expect(r1.instructions).toBeGreaterThan(1_000);
+    // stream_init runs ~1.4k instructions (vtable slot call, string/
+    // format framework layer) before the unidentified density encoding
+    // at 0x0468CE78 inside a framework string function. Same pin.
+    const r2 = core.callLive(0x08067368, [], { maxInstructions: 2_000_000 });
+    expect(r2.status).toBe("fault");
+    expect(r2.faultInfo).toContain("dens?");
+    expect(r2.faultInfo).toContain("0x468ce78");
+    expect(r2.instructions).toBeGreaterThan(500);
+  }, 60_000);
+});
+
 describe("xtensa fault model", () => {
-  it("an unimplemented SR/system instruction faults instead of NOPing", () => {
+  it("WAITI is an honest idle halt, not a fault (tranche 8)", () => {
     const core = new XtensaCore();
     // waiti 0: op0=0, op1=0, op2=0, r=7, s=0, t=0
     core.memory.loadBytes(0x4000, new Uint8Array([0x00, 0x70, 0x00]));
     const res = core.runFunction(0x4000, [], { callMode: "call0" });
+    expect(res.status).toBe("idle-waiti");
+  });
+
+  it("an unimplemented instruction still faults instead of NOPing", () => {
+    const core = new XtensaCore();
+    core.memory.loadBytes(0x4000, new Uint8Array([0xff, 0xff, 0xff]));
+    expect(core.decodeAt(0x4000).mnemonic).toBe("ill");
+    const res = core.runFunction(0x4000, [], { callMode: "call0" });
     expect(res.status).toBe("fault");
-    expect(res.faultInfo).toContain("waiti");
+    expect(res.faultInfo).toContain("ill");
   });
 
   it("reports cycles in its own clock domain and honours the step budget", () => {

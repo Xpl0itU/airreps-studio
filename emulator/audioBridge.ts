@@ -9,12 +9,17 @@
  * transient onset — the part of the sound the chain physically cannot
  * cancel because of its latency, timing-model.md §7).
  *
- * Phase split (honest): the REAL firmware ANC path runs on the DSP, and
- * DSP instruction execution does not exist yet (timing-model.md §5). The
- * AncProcessor interface is the integration point: FirmwareAncProcessor
- * is wired to the integrated SoC's DSP endpoint and reports its Phase-1
- * status; when the Xtensa core lands behind the EmulatorCore interface,
- * the same bridge drives real firmware frames with no API change.
+ * Phase split (honest): the REAL firmware ANC path runs on the DSP.
+ * The Xtensa core now executes it (tranche 8): the DSP reset boot
+ * reaches the RTOS steady state, the stream-function table is
+ * populated by the boot itself, and anc_init / stream_init run on the
+ * live core via XtensaCore.callLive — but both currently stop at
+ * localised unimplemented points inside framework code (see
+ * dsp-emu/docs/xtensa-execution.md), so the per-frame process entry
+ * (stream id 0x89, file offset 0x53608) is not yet reachable and
+ * FirmwareAncProcessor still fails honestly rather than substituting
+ * a model. When the process entry runs, this bridge drives real
+ * firmware frames with no API change.
  */
 
 export interface WavData {
@@ -101,18 +106,24 @@ export interface AncProcessor {
 }
 
 /**
- * Phase-1 firmware processor: the bridge-to-SoC wiring point. The DSP
- * endpoint (dspCore.ts) services mailbox messages but does not execute
- * the firmware's ANC code, so process() throws a precise status error —
- * the fail-honest behaviour: no modelled substitute is silently swapped
- * in for the real firmware path. Phase 2 (real Xtensa execution behind
- * the EmulatorCore interface) implements this method.
+ * Firmware processor: the bridge-to-SoC wiring point. Tranche-8 status:
+ * the Xtensa core boots the DSP firmware to its RTOS steady state and
+ * anc_init / stream_init execute on the live core, but the per-frame
+ * process entry is not yet reachable — anc_init stops at an undecoded
+ * instruction in the OS-glue region (RAM 0x0427AE38) and stream_init
+ * stops at an unidentified density encoding inside a framework string
+ * function (RAM 0x0468CE78); both are pinned by tests in
+ * emulator/xtensa.test.ts and documented in
+ * dsp-emu/docs/xtensa-execution.md. Until the process entry runs,
+ * process() throws this precise status error — the fail-honest
+ * behaviour: no modelled substitute is silently swapped in for the
+ * real firmware path.
  */
 export class FirmwareAncProcessor implements AncProcessor {
-  readonly name = "firmware-dsp (phase 2 pending)";
+  readonly name = "firmware-dsp (per-frame process blocked: tranche-8 blockers)";
   process(_frame: FrameSet): AncFrameResult {
     throw new Error(
-      "ANC firmware path unavailable in Phase 1: the DSP endpoint models the CCNI/timing contract but does not execute Xtensa code yet (timing-model.md §5). The bridge, measurements and deadline accounting are ready for the Phase-2 core.",
+      "ANC firmware per-frame path not yet reachable: the DSP boots to its RTOS steady state and anc_init/stream_init run on the live Xtensa core, but anc_init stops at an undecoded instruction at RAM 0x0427AE38 and stream_init at an unidentified density encoding at RAM 0x0468CE78 (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
     );
   }
 }

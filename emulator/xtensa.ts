@@ -14,11 +14,21 @@
  * Fail-faithful rules (docs/fault-model.md):
  *  - An instruction that decodes but is not implemented here FAULTS
  *    (XtensaFault, kind "unimplemented") — it never silently NOPs.
- *    This covers the tranche-8/10/11 residue that phase 1 deliberately
- *    leaves as stubs: TLB maintenance, RER/WER external registers,
- *    exception returns, WAITI/SYSCALL, FLIX, CUST0/CUST1, and the
- *    unidentified density encodings (decoded as `dens?`, length 2 —
- *    the length is architectural — and faulted on execution).
+ *    This covers the remaining tranche-8/11 residue: SYSCALL/SIMCALL,
+ *    FLIX, CUST0/CUST1, and the unidentified density encodings
+ *    (decoded as `dens?`, length 2 — the length is architectural —
+ *    and faulted on execution).
+ *  - Phase 2 (fuller boot) implements, with the grading stated at each
+ *    site: the region TLB the reset code programs (8 x 512 MiB
+ *    regions, identity except the 0x80000000 cached alias onto
+ *    physical 0 — FIRMWARE-PROVEN from the reset code's own WITLB/
+ *    WDTLB operand values), WindowStart maintenance with window
+ *    overflow/underflow exceptions into the firmware's own handlers
+ *    (vector layout FIRMWARE-PROVEN from the scatter-copy trampoline:
+ *    overflow4/underflow4/overflow8/underflow8/overflow12/underflow12
+ *    at VECBASE+0x00/0x40/0x80/0xC0/0x100/0x140 — interleaved, NOT the
+ *    generic Xtensa layout), RFWO/RFWU/RFE/RFI/RFUE returns, WAITI as
+ *    an idle stop, and RER/WER as a modelled external-register file.
  *  - Cache-maintenance and synchronisation instructions (MEMW, ISYNC,
  *    the DHI/IPF family, …) have no architectural state in this model;
  *    they execute as documented no-ops, exactly as the Sleigh pcodeops
@@ -32,10 +42,14 @@
  * encoded return address into a[n] and sets PS.CALLINC; ENTRY rotates
  * by CALLINC*4 and derives the callee stack pointer from the caller's
  * a1; RETW rotates back by the amount encoded in the return address).
- * NUM_AREGS 32 vs 64 is not decidable from the census; 64 is modelled
- * and the difference only matters for call depths that overflow 32
- * registers, which the window-overflow exception path would spill —
- * window overflow/underflow exceptions are NOT modelled (documented).
+ * NUM_AREGS 32 vs 64 is not decidable from the census; 64 is modelled.
+ * Window overflow/underflow exceptions ARE modelled (phase 2): ENTRY
+ * that would rotate the 16-register window over a live window takes
+ * the overflow exception into the firmware's spill handler, RETW back
+ * into a spilled window takes the underflow exception into its fill
+ * handler. With NUM_AREGS wrong the spill/fill traffic would differ
+ * from hardware but stay self-consistent; the count is reported in
+ * the boot trace so the assumption stays visible.
  *
  * Cycle model: per-mnemonic-class MODELLED costs (see
  * XTENSA_CYCLE_MODEL below and docs/timing-model.md §5). These are
@@ -78,12 +92,30 @@ const PAGE_SIZE = 1 << PAGE_BITS;
  * External ranges (e.g. the SoC's shared DSP SYSRAM window) can be
  * registered and take precedence over local pages.
  */
+/**
+ * Canonicalise a DSP virtual address to the physical address the
+ * sparse store is keyed by. The reset code programs the region TLB
+ * (see XtensaCore.writeTlb) as identity for every 512 MiB region
+ * except region 4 (0x80000000-0x9FFFFFFF), which maps onto physical
+ * 0x00000000-0x1FFFFFFF — the cached alias of the low address space
+ * (e.g. the HAL descriptor table at 0x8428F220 is the same sysram as
+ * 0x0428F220). The store applies exactly that one alias, for host
+ * accesses and core accesses alike, so the two can never diverge;
+ * programming any other non-identity region mapping faults in
+ * writeTlb rather than silently mistranslating here.
+ */
+export function xtensaCanonicalAddress(addr: number): number {
+  addr = addr >>> 0;
+  if (addr >= 0x80000000 && addr < 0xa0000000) return (addr - 0x80000000) >>> 0;
+  return addr;
+}
+
 export class XtensaSparseMemory implements XtensaMemory {
   private pages = new Map<number, Uint8Array>();
   private external: { base: number; size: number; mem: XtensaMemory }[] = [];
 
   addExternal(base: number, size: number, mem: XtensaMemory): void {
-    this.external.push({ base: base >>> 0, size, mem });
+    this.external.push({ base: xtensaCanonicalAddress(base), size, mem });
   }
 
   private ext(addr: number): { mem: XtensaMemory; addr: number } | null {
@@ -104,6 +136,7 @@ export class XtensaSparseMemory implements XtensaMemory {
   }
 
   loadBytes(base: number, bytes: Uint8Array): void {
+    base = xtensaCanonicalAddress(base);
     for (let i = 0; i < bytes.length; i++) {
       const p = this.page(base + i, true)!;
       p[(base + i) % PAGE_SIZE] = bytes[i];
@@ -111,6 +144,7 @@ export class XtensaSparseMemory implements XtensaMemory {
   }
 
   mapZero(base: number, size: number): void {
+    base = xtensaCanonicalAddress(base);
     for (let a = base; a < base + size; a += PAGE_SIZE) this.page(a, true);
   }
 
@@ -126,7 +160,7 @@ export class XtensaSparseMemory implements XtensaMemory {
   }
 
   read(addr: number, size: 1 | 2 | 4): number {
-    addr = addr >>> 0;
+    addr = xtensaCanonicalAddress(addr);
     const e = this.ext(addr);
     if (e) return e.mem.read(addr, size);
     let v = 0;
@@ -135,7 +169,7 @@ export class XtensaSparseMemory implements XtensaMemory {
   }
 
   write(addr: number, size: 1 | 2 | 4, value: number): void {
-    addr = addr >>> 0;
+    addr = xtensaCanonicalAddress(addr);
     const e = this.ext(addr);
     if (e) { e.mem.write(addr, size, value); return; }
     for (let i = 0; i < size; i++) this.byteWrite(addr + i, (value >>> (8 * i)) & 0xff);
@@ -143,6 +177,7 @@ export class XtensaSparseMemory implements XtensaMemory {
 
   /** Raw byte dump for tests/harness diffs; faults on unmapped pages. */
   readBytes(addr: number, len: number): Uint8Array {
+    addr = xtensaCanonicalAddress(addr);
     const out = new Uint8Array(len);
     for (let i = 0; i < len; i++) out[i] = this.byteRead(addr + i);
     return out;
@@ -250,13 +285,61 @@ const SYNC_OPS = new Set(["isync", "rsync", "esync", "dsync", "memw", "extw", "e
 export const SR = {
   LBEG: 0, LEND: 1, LCOUNT: 2, SAR: 3, BR: 4, LITBASE: 5, SCOMPARE1: 12,
   ACCLO: 16, ACCHI: 17, M0: 32, WINDOWBASE: 72, WINDOWSTART: 73,
-  PS: 230, CCOUNT: 234,
+  PTEVADDR: 83, RASID: 90, ITLBCFG: 91, DTLBCFG: 92,
+  MEMCTL: 97, CACHEATTR: 98, ATOMCTL: 99,
+  EPC1: 177, EPC2: 178, EPC3: 179, EPC4: 180, EPC5: 181, EPC6: 182, EPC7: 183,
+  DEPC: 192, EPS2: 194, EPS3: 195, EPS4: 196, EPS5: 197, EPS6: 198, EPS7: 199,
+  EXCSAVE1: 209, EXCSAVE2: 210, EXCSAVE3: 211, EXCSAVE4: 212,
+  EXCSAVE5: 213, EXCSAVE6: 214, EXCSAVE7: 215,
+  CPENABLE: 224, INTERRUPT: 225, INTSET: 226, INTCLEAR: 227, INTENABLE: 228,
+  PS: 230, VECBASE: 231, EXCCAUSE: 232, DEBUGCAUSE: 233, CCOUNT: 234,
+  PRID: 235, EXCVADDR: 238,
 } as const;
+
+// PS fields used by the exception/window model.
+export const PS_INTLEVEL = 0x000f;
+export const PS_EXCM = 0x0010;
+export const PS_UM = 0x0020;
+export const PS_OWB_SHIFT = 8;
+export const PS_CALLINC_SHIFT = 12;
+export const PS_WOE = 0x4000;
+
+/**
+ * Exception vector offsets from VECBASE for THIS core configuration,
+ * read off the firmware itself: the scatter-copy trampoline copies
+ * image file 0x1A8..0x420 verbatim to VECBASE (0x04680000), and the
+ * handler bodies in that section are, in order, window-overflow4
+ * (spill a0-a3, RFWO), window-underflow4 (fill a0-a3, RFWU),
+ * overflow8, underflow8, overflow12, underflow12 at 0x40 spacing,
+ * then eight 0x20-spaced stubs saving a0 to EXCSAVE2/3/4/6/6/1/1/6
+ * (interrupt levels 2-6, kernel, user, double — identities INFERRED
+ * from the EXCSAVE numbers; the window offsets are FIRMWARE-PROVEN).
+ * This interleaved layout is a core-configuration choice and differs
+ * from the generic Xtensa vector table; do not "correct" it.
+ */
+export const XTENSA_VECTORS = {
+  windowOverflow: { 4: 0x00, 8: 0x80, 12: 0x100 } as Record<number, number>,
+  windowUnderflow: { 4: 0x40, 8: 0xc0, 12: 0x140 } as Record<number, number>,
+  level2Interrupt: 0x17c,
+  level3Interrupt: 0x19c,
+  level4Interrupt: 0x1bc,
+  level5Interrupt: 0x1dc,
+  level6Interrupt: 0x1fc,
+  kernelException: 0x21c,
+  userException: 0x23c,
+  doubleException: 0x25c,
+} as const;
+
+// EXCCAUSE values for the window exceptions (Xtensa ISA).
+export const EXCCAUSE_WINDOW_OVERFLOW4 = 0x10;
+export const EXCCAUSE_WINDOW_UNDERFLOW4 = 0x13;
 
 // ---------------------------------------------------------------- core
 
 export interface XtensaCallRecord {
   target: number;
+  /** Address of the call instruction itself. */
+  from: number;
   args: number[];
   returnValue: number | null;
   stubbed: boolean;
@@ -282,10 +365,8 @@ export interface XtensaRunOptions {
 
 const FAULT_STUB_MNEMONICS = new Set([
   "dens?", "flix", "cust0", "cust1", "unknown", "ill", "ill.n",
-  "divn.s", "maddn.s", "rer", "wer", "waiti", "syscall", "simcall",
-  "rfe", "rfi", "rfde", "rfme", "rfue", "rfwo", "rfwu",
-  "pdtlb", "pitlb", "rdtlb0", "rdtlb1", "ritlb0", "ritlb1",
-  "idtlb", "iitlb", "wdtlb", "witlb",
+  "divn.s", "maddn.s", "syscall", "simcall",
+  "rfde", "rfme",
 ]);
 
 export class XtensaCore implements EmulatorCore {
@@ -309,6 +390,25 @@ export class XtensaCore implements EmulatorCore {
   callStubs = new Map<number, XtensaCallStub>();
   callLog: XtensaCallRecord[] = [];
   loopArmed = false;
+  /**
+   * Region TLB state: 8 entries per side, indexed by vaddr[31:29],
+   * holding the raw PTE value the firmware wrote (null = never
+   * written). Translation itself is the canonicalisation in
+   * XtensaSparseMemory; writeTlb faults on any mapping that model
+   * cannot represent.
+   */
+  itlb: (number | null)[] = new Array(8).fill(null);
+  dtlb: (number | null)[] = new Array(8).fill(null);
+  /** Every TLB write the firmware performed, in order (boot evidence). */
+  tlbWriteLog: { side: "i" | "d"; region: number; pte: number; pc: number }[] = [];
+  /** RER/WER external-register file (MODELLED: stored and read back). */
+  externalRegs = new Map<number, number>();
+  externalRegLog: { write: boolean; addr: number; value: number; pc: number }[] = [];
+  /** Window exception traffic (visible NUM_AREGS assumption). */
+  windowOverflows = 0;
+  windowUnderflows = 0;
+  /** WAITI level when halted idle, else null. */
+  waitiLevel: number | null = null;
   private fview = new DataView(new ArrayBuffer(4));
 
   constructor(clockHz = 416_000_000, memory?: XtensaSparseMemory) {
@@ -318,20 +418,73 @@ export class XtensaCore implements EmulatorCore {
     // state structs and a stack at the top of the modelled 2 MiB window.
     this.memory.mapZero(0x04000000, 0x800000);
     this.memory.mapZero(0x06000000, 0x200000);
+    this.installTimerMmio();
     this.reset();
+  }
+
+  /**
+   * Peripheral MMIO window 0xA0000000-0xB0000000 (MODELLED, mirroring
+   * the CM4 machine's store-and-return MMIO with an access log).
+   * Boot evidence: clock/power init reads the 0xA211xxxx block, and a
+   * delay loop polls the word at 0xA2130218 through a getter
+   * (entry; memw; l32i.n a2,[a2,24]; retw with a2 = 0xA2130200),
+   * looping while (now - start) <= duration — so that word is a
+   * free-running timer counter. Its rate is UNKNOWN; modelled as
+   * microseconds at the core clock (cycles / (clockHz/1e6)), which
+   * makes delay durations behave as microsecond delays. Every other
+   * address stores and reads back; accesses are logged in mmioLog
+   * (capped) so unmodelled side effects stay visible rather than
+   * silently succeeding. A poll on a status bit this model never
+   * sets will spin and show up as a hot PC in the boot trace.
+   */
+  mmioLog: { write: boolean; addr: number; value: number }[] = [];
+  private timerMmioStore = new Map<number, number>();
+
+  private installTimerMmio(): void {
+    const core = this;
+    this.memory.addExternal(0xa0000000, 0x10000000, {
+      read(addr: number, size: 1 | 2 | 4): number {
+        let v: number;
+        if (addr === 0xa2130218) {
+          v = Math.floor(core.cycles / Math.max(1, core.clockHz / 1_000_000)) >>> 0;
+        } else {
+          v = core.timerMmioStore.get(addr & ~3) ?? 0;
+          if (size < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * size)) - 1);
+        }
+        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: false, addr, value: v });
+        return v;
+      },
+      write(addr: number, size: 1 | 2 | 4, value: number): void {
+        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: true, addr, value });
+        const base = addr & ~3;
+        if (size === 4) core.timerMmioStore.set(base, value >>> 0);
+        else {
+          const old = core.timerMmioStore.get(base) ?? 0;
+          const shift = 8 * (addr & 3);
+          const mask = ((1 << (8 * size)) - 1) << shift;
+          core.timerMmioStore.set(base, ((old & ~mask) | ((value << shift) & mask)) >>> 0);
+        }
+      },
+    });
   }
 
   // ---- image loading -------------------------------------------------
 
-  /** Load the DSP0 segment at file-offset base 0 plus its runtime views. */
+  /** Load the DSP0 segment at file-offset base 0 plus its XIP view. */
   loadSegment(bytes: Uint8Array): void {
     this.memory.loadBytes(0, bytes);
-    // Runtime address views proven by L32R string-xref counting
-    // (dsp-emu/docs/anc-control-path.md). Order matters: the +0x08014000
-    // view is checked first for fetches/data in the alias ranges.
+    // Flash XIP view: the segment's mover destination is flash
+    // 0x14000 and the DSP executes it at 0x08014000 (the reset code's
+    // scatter copies read their sources from 0x08014xxx, and literal
+    // pools throughout the image carry 0x080xxxxx code addresses at
+    // file_offset + 0x08014000). The +0x08010000 string view noted in
+    // dsp-emu/docs/anc-control-path.md is NOT loaded as a copy: it
+    // would overwrite the XIP view with shifted bytes, and no executed
+    // code path has needed it; if one does, its reads fault loudly
+    // instead of silently fetching the wrong bytes. The 0x84xxxxxx
+    // cached alias needs no copy either — the memory store
+    // canonicalises it onto the low physical space.
     this.memory.loadBytes(0x08014000, bytes);
-    this.memory.loadBytes(0x08010000, bytes);
-    this.memory.loadBytes(0x841f0000, bytes);
   }
 
   registerCallStub(target: number, stub: XtensaCallStub): void {
@@ -459,6 +612,16 @@ export class XtensaCore implements EmulatorCore {
     this.lastReturnValue = null;
     this.callLog = [];
     this.loopArmed = false;
+    this.itlb = new Array(8).fill(null);
+    this.dtlb = new Array(8).fill(null);
+    this.tlbWriteLog = [];
+    this.externalRegs = new Map();
+    this.externalRegLog = [];
+    this.windowOverflows = 0;
+    this.windowUnderflows = 0;
+    this.waitiLevel = null;
+    this.mmioLog = [];
+    this.timerMmioStore = new Map();
   }
 
   status(): CoreStatus {
@@ -726,7 +889,10 @@ export class XtensaCore implements EmulatorCore {
               break;
             }
             case 1: ins.mnemonic = "and"; break;
-            case 2: ins.mnemonic = s === t ? "mov" : "or"; break;
+            // OR ar,as,at; the s==t form is the assembler's MOV ar,as.
+            // Keep the mnemonic "or" so execution writes ar (the
+            // narrow mov.n encoding writes its t field instead).
+            case 2: ins.mnemonic = "or"; break;
             case 3: ins.mnemonic = "xor"; break;
             case 4: {
               const byR: Record<number, string> = {
@@ -761,6 +927,20 @@ export class XtensaCore implements EmulatorCore {
         }
         if (op1 === 2) {
           if (op2 <= 4) ins.mnemonic = ["andb", "andbc", "orb", "orbc", "xorb"][op2];
+          else if (op2 === 6 || op2 === 7) {
+            // Custom set-less-than encodings (not in Ghidra's Sleigh
+            // language; 331 + 33 death sites in the main image).
+            // Semantics INFERRED from use sites: ar = (as < at) ? 1:0,
+            // consumed by movnez/moveqz selects, boolean or/xor
+            // combines, shift-amount (ssr) and direct return. The
+            // signed/unsigned assignment follows the ISA's
+            // even=unsigned/odd=signed pairing in this encoding group
+            // (quou/quos, muluh/mulsh) and the unsigned-branch
+            // contexts around op2=6 sites; a swap would only show on
+            // operands straddling the sign bit, which no observed
+            // site exercises — flagged here rather than hidden.
+            ins.mnemonic = op2 === 6 ? "sltu" : "slt";
+          }
           else {
             const byOp2: Record<number, string> = {
               8: "mull", 10: "muluh", 11: "mulsh", 12: "quou", 13: "quos", 14: "remu", 15: "rems",
@@ -842,7 +1022,7 @@ export class XtensaCore implements EmulatorCore {
       }
       const rv = (stub(this, args) ?? 0) >>> 0;
       this.setA(callinc === 0 ? 2 : callinc + 2, rv);
-      this.callLog.push({ target, args, returnValue: rv, stubbed: true });
+      this.callLog.push({ target, from: insAddr, args, returnValue: rv, stubbed: true });
       this.pc = retNext;
       return;
     }
@@ -852,14 +1032,102 @@ export class XtensaCore implements EmulatorCore {
       if (idx > 15) break;
       args.push(this.A(idx));
     }
-    this.callLog.push({ target, args, returnValue: null, stubbed: false });
+    this.callLog.push({ target, from: insAddr, args, returnValue: null, stubbed: false });
     if (callinc === 0) {
       this.setA(0, retNext);
     } else {
       this.setPsCallInc(callinc / 4);
-      this.setA(callinc, (((insAddr + 3) & 0x0fffffff) | ((callinc / 4) << 30)) >>> 0);
+      this.setA(callinc, (((insAddr + 3) & 0x3fffffff) | ((callinc / 4) << 30)) >>> 0);
     }
     this.pc = target;
+  }
+
+  // ---- window exceptions / TLB --------------------------------------
+
+  private windowLive(wb: number): boolean {
+    return ((this.sr[SR.WINDOWSTART] >>> ((wb & 63) / 4)) & 1) !== 0;
+  }
+
+  private setWindowLive(wb: number, live: boolean): void {
+    const bit = 1 << ((wb & 63) / 4);
+    this.sr[SR.WINDOWSTART] = (live
+      ? this.sr[SR.WINDOWSTART] | bit
+      : this.sr[SR.WINDOWSTART] & ~bit) >>> 0;
+  }
+
+  /**
+   * Enter a window overflow/underflow exception: EPC1 = the ENTRY/RETW
+   * that could not complete (it re-executes after RFWO/RFWU), PS.OWB =
+   * WindowBase before the exception, PS.EXCM = 1, WindowBase = the
+   * window the handler spills/fills, PC = the firmware's handler.
+   */
+  private enterWindowException(kind: "overflow" | "underflow", size: number, handlerWb: number, insAddr: number): void {
+    const ps = this.sr[SR.PS];
+    this.sr[SR.EPC1] = insAddr >>> 0;
+    this.sr[SR.EXCCAUSE] = (kind === "overflow" ? EXCCAUSE_WINDOW_OVERFLOW4 : EXCCAUSE_WINDOW_UNDERFLOW4) + (size / 4 - 1);
+    this.sr[SR.PS] = ((ps & ~(0xf << PS_OWB_SHIFT)) | (((this.sr[SR.WINDOWBASE] & 63) / 4) << PS_OWB_SHIFT) | PS_EXCM) >>> 0;
+    this.sr[SR.WINDOWBASE] = handlerWb & 63;
+    const offset = kind === "overflow"
+      ? XTENSA_VECTORS.windowOverflow[size]
+      : XTENSA_VECTORS.windowUnderflow[size];
+    this.pc = (this.sr[SR.VECBASE] + offset) >>> 0;
+    if (kind === "overflow") this.windowOverflows++; else this.windowUnderflows++;
+  }
+
+  /**
+   * ENTRY window check. Rotating to newWb claims the 16-register
+   * window [newWb, newWb+16); if a live frame window starts inside
+   * [newWb, newWb+12] the oldest such frame must spill first. The
+   * spill size is the distance from that frame to the next live
+   * frame (the call size it used: 4, 8 or 12), which is exactly the
+   * register count the firmware's overflow handlers store, using
+   * a(size+1) — the next frame's stack pointer — as the spill base.
+   * Returns true when the exception was entered (ENTRY not done).
+   */
+  private entryWindowOverflow(newWb: number, insAddr: number): boolean {
+    if ((this.sr[SR.PS] & (PS_WOE | PS_EXCM)) !== PS_WOE) return false;
+    for (const off of [0, 4, 8, 12]) {
+      const f = (newWb + off) & 63;
+      if (!this.windowLive(f)) continue;
+      // Distance to the next live frame determines the spill size.
+      let size = 4;
+      for (const d of [4, 8, 12]) {
+        if (this.windowLive((f + d) & 63)) { size = d; break; }
+        size = d;
+      }
+      this.enterWindowException("overflow", size, f, insAddr);
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Write a region-TLB entry. The firmware programs 8 regions of
+   * 512 MiB (index = as[31:29]); the PTE in at carries the physical
+   * region base in [31:29] and attribute bits below (observed values
+   * 2 and 4 — cacheability encoding UNKNOWN, recorded, no behavioural
+   * effect in a model with no caches). Only mappings the memory
+   * store can represent are accepted: identity, plus region 4 onto
+   * physical 0 (the cached alias). Anything else faults loudly
+   * instead of silently mistranslating. Ghidra's Sleigh defines these
+   * as bodiless pcodeops, so no P-code differential oracle exists;
+   * the semantics here are the ISA region model reconciled with the
+   * reset code's operand values (FIRMWARE-PROVEN mapping).
+   */
+  private writeTlb(side: "i" | "d", pte: number, as: number, insAddr: number): void {
+    const region = (as >>> 29) & 7;
+    const physBase = pte & 0xe0000000;
+    const identity = physBase === (region << 29);
+    const cachedAlias = region === 4 && physBase === 0;
+    if (!identity && !cachedAlias) {
+      throw new XtensaFault(
+        "unimplemented", insAddr,
+        `Xtensa w${side}tlb at 0x${insAddr.toString(16)}: region ${region} -> physical 0x${physBase.toString(16)} is not a mapping the memory model can represent (identity / cached alias only)`,
+        null, `w${side}tlb`,
+      );
+    }
+    (side === "i" ? this.itlb : this.dtlb)[region] = pte >>> 0;
+    this.tlbWriteLog.push({ side, region, pte: pte >>> 0, pc: insAddr });
   }
 
   private exec(ins: XtensaInstruction): void {
@@ -915,16 +1183,106 @@ export class XtensaCore implements EmulatorCore {
       case "entry": {
         const callSP = A(1);
         const rot = this.psCallInc() * 4;
-        this.sr[SR.WINDOWBASE] = (this.sr[SR.WINDOWBASE] + rot) & 63;
+        const newWb = (this.sr[SR.WINDOWBASE] + rot) & 63;
+        if (rot !== 0 && this.entryWindowOverflow(newWb, ins.addr)) return;
+        this.sr[SR.WINDOWBASE] = newWb;
+        if (rot !== 0) this.setWindowLive(newWb, true);
         sA(ins.s, (callSP - ins.imm) >>> 0);
         return;
       }
       case "retw": case "retw.n": {
         const enc = A(0);
-        this.lastReturnValue = A(2);
         const back = (enc >>> 30) * 4;
-        this.sr[SR.WINDOWBASE] = (this.sr[SR.WINDOWBASE] - back) & 63;
+        const targetWb = (this.sr[SR.WINDOWBASE] - back) & 63;
+        if (
+          back !== 0 &&
+          (this.sr[SR.PS] & (PS_WOE | PS_EXCM)) === PS_WOE &&
+          !this.windowLive(targetWb)
+        ) {
+          // Caller window was spilled: fill it via the firmware's
+          // underflow handler, then re-execute this RETW.
+          this.enterWindowException("underflow", back, targetWb, ins.addr);
+          return;
+        }
+        this.lastReturnValue = A(2);
+        if (back !== 0) this.setWindowLive(this.sr[SR.WINDOWBASE], false);
+        this.sr[SR.WINDOWBASE] = targetWb;
         this.pc = ((enc & 0x3fffffff) | (ins.addr & 0xc0000000)) >>> 0;
+        return;
+      }
+      case "rfwo": case "rfwu": {
+        // Return from window overflow/underflow: the handler window
+        // is marked spilled (rfwo) or live again (rfwu), WindowBase
+        // returns to PS.OWB, EXCM clears, and the ENTRY/RETW at EPC1
+        // re-executes. (Sleigh: PS_EXCM=0, rfwo()/rfwu() pcodeop,
+        // return EPC1 — the pcodeop body is supplied here.)
+        this.setWindowLive(this.sr[SR.WINDOWBASE], m === "rfwu");
+        this.sr[SR.WINDOWBASE] = ((this.sr[SR.PS] >>> PS_OWB_SHIFT) & 0xf) * 4;
+        this.sr[SR.PS] = (this.sr[SR.PS] & ~PS_EXCM) >>> 0;
+        this.pc = this.sr[SR.EPC1];
+        return;
+      }
+      case "rfe": case "rfue": {
+        // Return from kernel/user exception. The firmware handler
+        // restores PS/EPC1 from its stack frame before RFE (seen in
+        // the image's exception tail), so the instruction itself only
+        // clears EXCM and jumps to EPC1.
+        this.sr[SR.PS] = (this.sr[SR.PS] & ~PS_EXCM) >>> 0;
+        this.pc = this.sr[SR.EPC1];
+        return;
+      }
+      case "rfi": {
+        const level = ins.imm & 0xf;
+        if (level >= 2 && level <= 7) {
+          this.sr[SR.PS] = this.sr[SR.EPS2 + (level - 2)];
+          this.pc = this.sr[SR.EPC1 + (level - 1)];
+        } else {
+          throw new XtensaFault("unimplemented", ins.addr, `Xtensa rfi ${level} at 0x${ins.addr.toString(16)}: level outside 2-7`, null, m);
+        }
+        return;
+      }
+      case "waiti": {
+        // Idle until an interrupt at/above the level. No interrupt
+        // source is modelled yet, so this is an honest idle stop
+        // (the RTOS idle task reaching WAITI is a boot milestone,
+        // not a fault). PS.INTLEVEL takes the wait level.
+        this.waitiLevel = ins.imm & 0xf;
+        this.sr[SR.PS] = ((this.sr[SR.PS] & ~PS_INTLEVEL) | this.waitiLevel) >>> 0;
+        this.halted = "idle-waiti";
+        return;
+      }
+      // -- region TLB maintenance (see writeTlb for grading)
+      case "witlb": this.writeTlb("i", A(ins.t), A(ins.s), ins.addr); return;
+      case "wdtlb": this.writeTlb("d", A(ins.t), A(ins.s), ins.addr); return;
+      case "iitlb": this.itlb[(A(ins.s) >>> 29) & 7] = null; return;
+      case "idtlb": this.dtlb[(A(ins.s) >>> 29) & 7] = null; return;
+      case "ritlb1": sA(ins.t, this.itlb[(A(ins.s) >>> 29) & 7] ?? 0); return;
+      case "rdtlb1": sA(ins.t, this.dtlb[(A(ins.s) >>> 29) & 7] ?? 0); return;
+      case "ritlb0": case "rdtlb0":
+        // Virtual entry: region base (ASID bits MODELLED as zero).
+        sA(ins.t, A(ins.s) & 0xe0000000);
+        return;
+      case "pitlb": case "pdtlb": {
+        const table = m === "pitlb" ? this.itlb : this.dtlb;
+        const region = (A(ins.s) >>> 29) & 7;
+        // Probe: region index on hit, all-ones on miss (MODELLED).
+        sA(ins.t, table[region] === null ? 0xffffffff : region);
+        return;
+      }
+      // -- external registers (MODELLED register file; side effects of
+      //    the real external space are UNKNOWN, accesses are logged)
+      case "rer": {
+        const addr = A(ins.s);
+        const value = this.externalRegs.get(addr) ?? 0;
+        this.externalRegLog.push({ write: false, addr, value, pc: ins.addr });
+        sA(ins.t, value);
+        return;
+      }
+      case "wer": {
+        const addr = A(ins.s);
+        const value = A(ins.t);
+        this.externalRegs.set(addr, value);
+        this.externalRegLog.push({ write: true, addr, value, pc: ins.addr });
         return;
       }
       case "ret": case "ret.n":
@@ -1105,6 +1463,8 @@ export class XtensaCore implements EmulatorCore {
       case "mull": sA(ins.r, Math.imul(A(ins.s), A(ins.t))); return;
       case "muluh": sA(ins.r, Number((BigInt(A(ins.s)) * BigInt(A(ins.t))) >> 32n)); return;
       case "mulsh": sA(ins.r, Number((BigInt(s32(A(ins.s))) * BigInt(s32(A(ins.t)))) >> 32n)); return;
+      case "sltu": sA(ins.r, A(ins.s) < A(ins.t) ? 1 : 0); return;
+      case "slt": sA(ins.r, s32(A(ins.s)) < s32(A(ins.t)) ? 1 : 0); return;
       case "mul16s": sA(ins.r, sext(A(ins.s), 16) * sext(A(ins.t), 16)); return;
       case "mul16u": sA(ins.r, (A(ins.s) & 0xffff) * (A(ins.t) & 0xffff)); return;
       case "quou": sA(ins.r, A(ins.t) === 0 ? 0 : Math.floor(A(ins.s) / A(ins.t))); return;
@@ -1281,6 +1641,39 @@ export class XtensaCore implements EmulatorCore {
    * External callees are intercepted only when a stub is registered for
    * their exact target value; unstubbed calls into unmapped space fault.
    */
+  /**
+   * Boot from reset (PC = image base, as the ROM/preloader release
+   * leaves it) until the core halts/faults/idles or the instruction
+   * budget runs out. This is the fuller-boot path: reset code, TLB
+   * programming, scatter copy, RTOS start.
+   */
+  boot(maxInstructions = 10_000_000): XtensaRunResult & {
+    windowOverflows: number;
+    windowUnderflows: number;
+    waitiLevel: number | null;
+  } {
+    this.reset();
+    this.returnTrap = 0x0f000000;
+    this.pc = 0;
+    let n = 0;
+    while (!this.halted && n < maxInstructions) {
+      if (this.stepOne() === 0 && !this.halted) break;
+      n++;
+    }
+    if (!this.halted && n >= maxInstructions) this.halted = "instruction-limit";
+    return {
+      status: this.halted ?? "running",
+      returnValue: this.lastReturnValue,
+      cycles: this.cycles,
+      instructions: this.instructions,
+      faultInfo: this.faultInfo,
+      calls: this.callLog,
+      windowOverflows: this.windowOverflows,
+      windowUnderflows: this.windowUnderflows,
+      waitiLevel: this.waitiLevel,
+    };
+  }
+
   runFunction(entry: number, args: number[] = [], opts: XtensaRunOptions = {}): XtensaRunResult {
     const max = opts.maxInstructions ?? 1_000_000;
     const stackTop = (opts.stackTop ?? 0x045ff000) >>> 0;
@@ -1289,7 +1682,7 @@ export class XtensaCore implements EmulatorCore {
     if ((opts.callMode ?? "call8") === "call8") {
       this.setPsCallInc(2);
       this.setA(1, stackTop);
-      this.setA(8, ((this.returnTrap & 0x0fffffff) | 0x80000000) >>> 0);
+      this.setA(8, ((this.returnTrap & 0x3fffffff) | 0x80000000) >>> 0);
       args.forEach((v, i) => { if (i < 6) this.setA(10 + i, v); });
     } else {
       this.setA(0, this.returnTrap);
@@ -1313,5 +1706,66 @@ export class XtensaCore implements EmulatorCore {
       faultInfo: this.faultInfo,
       calls: this.callLog,
     };
+  }
+
+  /**
+   * Invoke a firmware entry point on the LIVE (already booted) core,
+   * debugger-style: builds the same synthetic CALL8 frame runFunction
+   * uses, but WITHOUT reset() — memory, TLB state, SRs and every
+   * firmware data structure the boot built stay in place, which is
+   * what stream/ANC entry points require (they operate on state the
+   * boot initialised). The interrupted context is ABANDONED, not
+   * resumed: the callee's window rotations and spills proceed exactly
+   * as firmware code dictates (overflow/underflow vectors are the
+   * firmware's own), but this method does not restore the interrupted
+   * task's register window afterwards — it restores only PC, PS,
+   * windowBase and the return trap so the core object stays coherent
+   * for inspection and further callLive invocations. The stack is
+   * harness scratch (default: top of the modelled SYSRAM window, the
+   * same region runFunction uses on a fresh core); callers that need
+   * the region provably untouched must check it before calling.
+   * Status/fault reporting matches runFunction.
+   */
+  callLive(entry: number, args: number[] = [], opts: XtensaRunOptions = {}): XtensaRunResult {
+    const max = opts.maxInstructions ?? 1_000_000;
+    const stackTop = (opts.stackTop ?? 0x045ff000) >>> 0;
+    const savedPc = this.pc;
+    const savedPs = this.sr[SR.PS];
+    const savedWindowBase = this.sr[SR.WINDOWBASE];
+    const savedTrap = this.returnTrap;
+    const savedLoop = this.loopArmed;
+    this.returnTrap = (opts.returnTrap ?? 0x0f000000) >>> 0;
+    this.halted = null;
+    this.faultInfo = null;
+    this.lastFault = null;
+    this.lastReturnValue = null;
+    this.setPsCallInc(2);
+    this.setA(1, stackTop);
+    this.setA(8, ((this.returnTrap & 0x3fffffff) | 0x80000000) >>> 0);
+    args.forEach((v, i) => { if (i < 6) this.setA(10 + i, v); });
+    this.pc = entry >>> 0;
+    let n = 0;
+    while (!this.halted && n < max) {
+      if (this.stepOne() === 0 && !this.halted) break;
+      n++;
+    }
+    if (!this.halted && n >= max) this.halted = "instruction-limit";
+    const result: XtensaRunResult = {
+      status: this.halted ?? "running",
+      returnValue: this.lastReturnValue,
+      cycles: this.cycles,
+      instructions: this.instructions,
+      faultInfo: this.faultInfo,
+      calls: this.callLog,
+    };
+    // Restore control state (not the register window — see docstring).
+    this.pc = savedPc;
+    this.sr[SR.PS] = savedPs;
+    this.sr[SR.WINDOWBASE] = savedWindowBase;
+    this.returnTrap = savedTrap;
+    this.loopArmed = savedLoop;
+    this.halted = null;
+    this.faultInfo = null;
+    return result;
   }
 }

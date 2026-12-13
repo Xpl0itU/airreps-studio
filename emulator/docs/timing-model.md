@@ -116,7 +116,7 @@ Stated plainly, so benchmark results are never over-trusted:
    wall-clock number cannot describe a long run. The emulator reports
    cycles; conversion is per-benchmark at a stated clock.
 
-## 5. DSP timing (Xtensa) — Route E execution core (phase 1)
+## 5. DSP timing (Xtensa) — Route E execution core (phase 1 + tranche 8)
 
 - Clock: 416 MHz maximum (PUBLIC-DOC); operating point in this firmware
   UNKNOWN (programmed from the CM4 side; not yet traced). DSP RAM
@@ -135,22 +135,45 @@ Stated plainly, so benchmark results are never over-trusted:
   zero-overhead loops, multiply/divide + MAC16, the FP coprocessor,
   boolean registers, and the SR subset the firmware uses (SAR, BR,
   LBEG/LEND/LCOUNT, ACC/M regs, WindowBase/WindowStart, PS, CCOUNT).
-  The stock DSP reset path executes from image offset 0 for 966
-  instructions; the ANC control path executes end-to-end with runtime
-  callees stubbed at their literal-pool targets (anc_init, the four
+  The ANC control path executes end-to-end with runtime callees
+  stubbed at their literal-pool targets (anc_init, the four
   coefficient setters, the OMIX switch, the CCNI pool init — see
   emulator/xtensa.test.ts).
-- **What remains stubbed (fail-loud, never NOP):** tranche 8/11
-  residue — TLB maintenance (the stock reset path stops at a WITLB),
-  RER/WER external registers, exception returns, WAITI/SYSCALL,
-  FLIX, CUST0/CUST1 (the anc_get_device_by_mic_enum error tail reaches
-  one CUST0 and faults there, as modelled), the unidentified density
-  encodings (`dens?`: decoded at their architectural length 2 and
-  faulted on execution), and DIVN.S/MADDN.S (decoded from Capstone's
-  patterns; Ghidra's language defines no semantics for them, so they
-  fault rather than guess). Cache/sync instructions (MEMW, ISYNC,
-  DHI/IPF family) execute as no-ops, matching their Sleigh pcodeop
-  treatment. Window overflow/underflow exceptions are NOT modelled.
+- **Tranche 8 (system behaviour) — implemented in this pass:**
+  the region TLB (firmware writes recorded; translation modelled as
+  identity plus the region-4 cached alias of physical 0 — the only
+  two forms the firmware writes; anything else faults in
+  `writeTlb`), window overflow/underflow exceptions with the
+  firmware-proven vector layout and RFWO/RFWU/RFE/RFI/RFUE, WAITI
+  as an honest idle halt, RER/WER as a stored-and-read-back
+  external-register file with an access log, and the
+  0xA0000000–0xB0000000 MMIO window (store-and-return + log; the
+  0xA2130218 word is a free-running timer, rate MODELLED as
+  microseconds at core clock). **The stock DSP reset boot now runs
+  from image offset 0 through TLB programming, scatter copy and
+  RTOS start into the scheduler steady state** (still running, zero
+  faults, at a 12M-instruction budget; phase 1 stopped at
+  instruction 966 on the reset path's WITLB). The stream-function
+  table at 0x045451F0 turns out to be initialised image data copied
+  by the boot itself; streams are created on demand, not at boot.
+  `XtensaCore.callLive` invokes entry points on the booted core;
+  anc_init and stream_init then run thousands of instructions of
+  real framework code and stop at the two localised points in the
+  next bullet (pinned by tests; dsp-emu/docs/xtensa-execution.md).
+- **What remains stubbed (fail-loud, never NOP):** tranche 11
+  residue — SYSCALL, FLIX, CUST0/CUST1 (the
+  anc_get_device_by_mic_enum error tail reaches one CUST0 and
+  faults there, as modelled), the unidentified density encodings
+  (`dens?`: decoded at their architectural length 2 and faulted on
+  execution — one sits inside stream_init's framework string layer
+  at RAM 0x0468CE78 and inside the ANC process entry's first callee
+  at 0x04684B30; see dsp-emu/docs/anc-audio-interface.md §1.2), an
+  undecoded instruction in the OS-glue region at RAM 0x0427AE38
+  (anc_init's furthest point), and DIVN.S/MADDN.S (decoded from
+  Capstone's patterns; Ghidra's language defines no semantics for
+  them, so they fault rather than guess). Cache/sync instructions
+  (MEMW, ISYNC, DHI/IPF family) execute as no-ops, matching their
+  Sleigh pcodeop treatment.
 - **Verification:** the decoder agrees with Ghidra's census decode on
   85,182/85,183 main-image instructions (100% on size; the single
   mismatch is a Ghidra naming quirk — its `mula.da.ll.ldinc`

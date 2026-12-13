@@ -11,12 +11,15 @@
  *  - Route E execution (emulator/xtensa.ts): when the SoC loads a
  *    firmware image, attachXtensa() gives the endpoint a real Xtensa
  *    interpreter core loaded with the DSP0 segment. The doorbell
- *    release boots it at the image base (its stock reset path executes
- *    on real code until the first tranche-8 system instruction, which
- *    faults as a documented stub), and runDspFunction() executes the
- *    ANC control path (anc_init, coefficient setters, OMIX switch,
- *    CCNI pool init) on real code. With no image attached the endpoint
- *    is the original contract-only model, unchanged.
+ *    release boots it at the image base; with the tranche-8 system
+ *    model (region TLB, window exceptions, WAITI idle, timer MMIO)
+ *    the stock reset path now runs through scatter copy and RTOS
+ *    start into the scheduler steady state, and runDspFunction()
+ *    executes the ANC control path (anc_init, coefficient setters,
+ *    OMIX switch, CCNI pool init) on real code, while
+ *    XtensaCore.callLive() invokes entry points (anc_init,
+ *    stream_init) against the booted state. With no image attached
+ *    the endpoint is the original contract-only model, unchanged.
  *
  *  - Clock: the DSP runs on the shared clock tree (416 MHz PUBLIC-DOC
  *    maximum; operating point UNKNOWN). A held-in-reset DSP consumes no
@@ -124,9 +127,9 @@ export class DspEndpoint implements EmulatorCore {
    * quantum boundaries); the segment is additionally mapped at its
    * file-offset base and runtime views inside the core's own space.
    * The core boots when the doorbell releases the DSP: its reset path
-   * executes from image offset 0 on real code (phase 1: it runs until
-   * the first tranche-8 system instruction — a WITLB in the stock
-   * reset path — which faults as a documented stub).
+   * executes from image offset 0 on real code, and with the tranche-8
+   * system model it proceeds past the reset path's WITLB (phase 1
+   * faulted there) through scatter copy and RTOS start.
    */
   attachXtensa(segment: Uint8Array): void {
     const bus = this.bus;
@@ -154,6 +157,32 @@ export class DspEndpoint implements EmulatorCore {
   runDspFunction(entry: number, args: number[] = [], opts: XtensaRunOptions = {}): XtensaRunResult {
     if (!this.xtensa) throw new Error("DspEndpoint.runDspFunction: no DSP image attached (call attachXtensa via Ab1571Soc.loadImage first)");
     return this.xtensa.runFunction(entry, args, opts);
+  }
+
+  /**
+   * Boot the attached Xtensa core from reset (XtensaCore.boot) — the
+   * fuller-boot path: reset code, TLB programming, scatter copy, RTOS
+   * start, ending in the scheduler steady state (status
+   * "instruction-limit" when the budget ends with the core still
+   * running). Throws when no image has been attached.
+   */
+  bootXtensa(maxInstructions = 10_000_000): ReturnType<XtensaCore["boot"]> {
+    if (!this.xtensa) throw new Error("DspEndpoint.bootXtensa: no DSP image attached (call attachXtensa via Ab1571Soc.loadImage first)");
+    const res = this.xtensa.boot(maxInstructions);
+    this.xtensaBooted = true;
+    return res;
+  }
+
+  /**
+   * Invoke a firmware entry point on the BOOTED Xtensa core
+   * (XtensaCore.callLive): anc_init, stream_init and the stream
+   * process entries operate on state the boot built, so they must be
+   * called this way rather than through runDspFunction's fresh reset.
+   * Throws when no image has been attached.
+   */
+  callDspFunctionLive(entry: number, args: number[] = [], opts: XtensaRunOptions = {}): XtensaRunResult {
+    if (!this.xtensa) throw new Error("DspEndpoint.callDspFunctionLive: no DSP image attached (call attachXtensa via Ab1571Soc.loadImage first)");
+    return this.xtensa.callLive(entry, args, opts);
   }
 
   /** SoC reports a CM4-side write inside the DSP SYSRAM window. */

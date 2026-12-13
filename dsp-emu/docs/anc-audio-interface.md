@@ -34,46 +34,84 @@ as constants to hard-code from this document.
 | Mic-enum → device descriptor | `0x46590` | Names itself `anc_get_device_by_mic_enum` in its error path | PROVEN |
 | Per-device ANC parameter setters (×4 wrappers) | `0x2B0D8`, `0x2B0FC`, `0x2B120`, `0x2B148` | Reference `hal_audio_device_set_anc` name string | PROVEN (role) |
 
-### 1.2 Per-frame processing entry — **[UNKNOWN]**
+### 1.2 Per-frame processing entry — **LOCATED (tranche 8); execution blocked at two localised points**
 
-The per-sample/per-frame *filtering* entry of the ANC path (the
-function that consumes FF/FB samples and emits anti-noise) was **not
-located** in this pass. What is known:
+The dynamic step proposed in the previous pass has now been taken —
+the image boots under the Route E Xtensa core
+(`dsp-emu/docs/xtensa-execution.md`, tranche 8) — and the static
+registration structure was found in the image. Current state:
 
-* **[PROVEN]** The stream-framework initialise entry is `0x53368`
-  (`stream_function_hw_vivid_passthru_initialize`). It obtains its
-  context through a vtable pointer at DSP RAM `0x045451F0` and calls
-  vtable slots `+0x00` (a buffer-size getter) and `+0x10`. In the
-  Airoha DSP stream framework, a stream function registers
-  init/process/deinit callbacks; the process callback is therefore
-  reachable from the registration structure this init belongs to — but
-  that structure is built at runtime in DSP RAM and is **not** laid out
-  statically in the image in a form this pass could follow.
-* **[PROVEN]** No proven-delta `L32R` xref exists in the main region to
-  the strings `hal_anc_set_fir_biquad_coef` (`0x9EE6D`) or the
-  `[ADAP_PT] … iir1_current_gain_value / fir1_current_gain_value` log
-  (`0x9F2C8`). The adaptive filtering code that logs those gains is
-  therefore also unlocated; it may live in a runtime-loaded module or
-  be referenced through an address view not yet proven.
-* **Who calls it / how often [UNKNOWN]:** by framework construction the
-  process entry is called once per audio frame by the DSP stream task
-  (`dsp_stream_task.c` path string at file `0x9E446`; its own xref'd
-  function at file `0x3A72C` is a buffer-pool allocator, not the task
-  loop). Call cadence = frame cadence (§6); neither is proven.
-* **Dynamic step that resolves this:** run the image under an Xtensa
-  instruction-set simulator with the stream framework's registration
-  calls trapped (the framework functions called from `0x53368` are
-  known runtime addresses — `0x0804E9BC` log, `0x0806E510` memset-class,
-  `0x08067428`, and the vtable at `0x045451F0`), record the callback
-  pointer registered for the hw_vivid_passthru stream, and that pointer
-  *is* the process entry. Alternatively, decode the NVDM/ROFS-side
-  stream-configuration tables if they enumerate stream functions by
-  address.
+* **[PROVEN] Stream registration table.** The stream framework's
+  registration table is static image data: 16-byte records
+  `{id, 0, fnA, fnB}` at file offset ~`0xA4740` (runtime RAM base
+  ~`0x04542030`). The hw_vivid_passthru stream is **id `0x89`**
+  (record at file `0xA47B0`, RAM `0x045420A0`): fnA = `0x08067368`
+  (the init at file `0x53368`, its only xref in the image is this
+  record) and **fnB = `0x08067608` (file `0x53608`) — the per-frame
+  process entry**. Neighbouring records: id `0x82` has fnA
+  `0x0806E008` / fnB `0x0804A368`; ids `0x83`–`0x88` and `0x8A`–`0x8D`
+  carry null callbacks.
+* **[PROVEN] The `0x045451F0` table is initialised data, not a
+  runtime-built vtable.** Its contents (slots 0..6 =
+  `0x08067954`, slot 7 = `0x0803F820`) are the image's initialised
+  data at file `0xA7900` (data-view delta file `0xA7900` ↔ RAM
+  `0x045451F0`), present in RAM before instruction 200k of the boot
+  because the boot's own scatter/data init copies them. The init at
+  `0x53368` calls slot `+0x00` (a size query) and slot `+0x10`
+  through this table base directly (the first word is the base of
+  the pointer table itself, not a pointer to one).
+* **[PROVEN] Process-entry shape (static decode of file `0x53608`).**
+  It takes the stream context in arg0 and immediately queries the
+  framework through RAM-resident helpers: `0x04684B30` (a
+  flag-dependent field accessor) and the port-buffer getters at
+  `0x0468B854` / `0x0468B864` / `0x0468B874`, which compute
+  `*(u32*)(ctx+76|80|84) + *(u16*)(ctx+126)` — three buffer base
+  pointers in the ctx plus a shared halfword offset/index at
+  `ctx+126`. It references the ANC header struct `0x0456C6C0` and
+  calls the buffer copy/convert helper at `0x0468F398`. Its kernel
+  contains a zero-overhead LOOP of count 64 over `mul.ad.ll` MAC16
+  operations with 32-bit (`s32i`) stores, plus a second loop copying
+  word pairs with `<<1` shifts — **samples on this path are carried
+  as 32-bit words**, and 64 is a proven inner-kernel iteration count
+  (frame-size evidence, §6.2).
+* **[PROVEN] Boot does not create streams.** In a 10M-instruction
+  boot neither `anc_init` nor the stream init is called; the
+  work-buffer guard `*(0x0456C6C0+0x31C)` stays 0 and ANC struct A
+  stays zeroed. Streams are created on demand (stream-open), not at
+  reset.
+* **Execution status (tranche 8):** `XtensaCore.callLive` invokes
+  entry points on the booted core. `anc_init` (XIP `0x08065130`)
+  executes ~2.9k instructions of real code and stops at an
+  **undecoded instruction at RAM `0x0427AE38`** (bytes `90 13 EB`,
+  reached by a jump from the OS-glue function at `0x0427AEC4`).
+  `stream_init` (XIP `0x08067368`) executes ~1.4k instructions —
+  through the table slot call and the framework string/format layer
+  (`0x0468D184`, `0x0468F540`, `0x0468F4D8`) — and stops at an
+  **unidentified density encoding at RAM `0x0468CE78`** (word
+  `0x466D`, inside a framework string function at `0x0468CE50` whose
+  surrounding code is a `+`/`-`-sign character parser). The same
+  unidentified encoding family (density op0 `0xD`, field r ∈
+  {4,5,6,8,9}, ~2,395 occurrences corpus-wide per the census) also
+  sits inside the process entry's first callee `0x04684B30` (word
+  `0x422D` at `0x04684B46`). It is in neither the stock Xtensa
+  density table, Ghidra's Sleigh, Capstone, nor the open decoders
+  checked; its semantics is **not guessed** — the core keeps failing
+  loud on it (mnemonic `dens?`). Closing it needs the vendor (TIE)
+  instruction documentation for this core configuration or a
+  hardware differential.
+* **Who calls it / how often [still INFERRED]:** by framework
+  construction the process entry is called once per audio frame by
+  the DSP stream task; call cadence = frame cadence (§6), not yet
+  observed dynamically because stream-open has not been driven.
 
-**Emulator consequence:** the emulator can already stub the interface
-at the *stream* boundary (§2–§5) and swap in the real process entry
-when it is identified; it cannot yet call the real filtering code,
-because the entry address is the one missing fact.
+**Emulator consequence:** the process entry's address — previously
+the one missing fact — is now known, and its ctx layout is partially
+decoded (above). Real frames cannot be run through it until (a) the
+unidentified density encoding is resolved and (b) a stream-open
+sequence (or a deterministically constructed ctx, labelled as such)
+supplies the framework state the getters read. The audio bridge
+(`emulator/audioBridge.ts`) therefore still fails honestly for the
+firmware processor instead of substituting the lab model.
 
 ## 2. Input buffers (FF mic / FB mic)
 
@@ -97,14 +135,15 @@ because the entry address is the one missing fact.
     `0x31C`), struct C at `0x04562B30` (376 B, `0x178`), struct B at
     `0x04562E20` with handle array at `+0x1AC` and type bytes at
     `+0x1C4` (evidence: decompiled `0x51130`).
-* **Sample format: [UNKNOWN].** Nothing in the decompiled ANC
-  functions performs per-sample loads/stores (they are control code),
-  so bit depth / signedness / Q-format of the *audio* samples cannot be
-  read off them. Framework-typical values must **not** be assumed.
-  **Dynamic step:** when the process entry is identified (§1.2), its
-  load/store widths (`l16si`/`l32i`/`ee.*` HiFi ops) and any
-  shift/saturation sequences settle format and scaling directly from
-  the instruction stream.
+* **Sample format: [PARTIALLY PROVEN, tranche 8].** The process
+  entry (file `0x53608`, §1.2) moves samples as **32-bit words**
+  (`s32i` stores in its MAC kernel; word-pair copies with `<<1`
+  shifts) and accumulates with MAC16 (`mul.ad.ll`) operations — so
+  the stream-framework buffers on this path carry 32-bit sample
+  words with 16-bit multiply operands. Signedness/Q-format of the
+  stored words is still **[UNKNOWN]** (needs the full kernel decode
+  or a dynamic run). Framework-typical values must **not** be
+  assumed for the parts still open.
 * **Channel layout / interleaving: [UNKNOWN]** for samples.
   **[PROVEN]** for control: six mic/device channels exist, hardware
   indices `{0,1,2,3,6,7}`, mic enums `0–5` and `8–13` valid, `6`
@@ -329,15 +368,31 @@ not from this image.
 
 ## 8. Open items and the exact step that closes each
 
-1. **Process entry address** → trap stream-registration calls from
-   `0x53368` under an Xtensa ISS and record the registered callback.
-2. **Sample format / rate / frame size** → read the process entry's
-   load/store widths and loop counts once (1) lands; rate additionally
-   from CM4 codec config.
+1. **Process entry address** → **CLOSED (tranche 8)**: registration
+   table record id `0x89`, process entry = file `0x53608`
+   (XIP `0x08067608`); see §1.2.
+2. **Sample format / rate / frame size** → **partially closed
+   (tranche 8)**: the process entry's kernel stores 32-bit words and
+   its inner MAC loop runs 64 iterations (§1.2); sample *rate* still
+   open → CM4 codec config.
 3. **`0x06007xxx` table layout (taps/sections/Q)** → prove that data
    view's file mapping from the header region table at file `0x48`,
    then dump and parse the eleven tables.
-4. **FF/FB buffer addresses** → stream-open port descriptors, via (1).
+4. **FF/FB buffer addresses** → stream-open port descriptors; the
+   getters' ctx layout (`ctx+76/80/84` bases, `ctx+126` shared
+   offset) is decoded (§1.2), so a stream-open trace or a labelled
+   constructed ctx can now supply them.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
+7. **Unidentified density encoding** (tranche 8) → vendor (TIE)
+   instruction documentation for this core configuration, or a
+   hardware differential. Blocks: stream_init completion
+   (`0x0468CE78`), the process entry's first callee (`0x04684B30`),
+   and ~2,395 census decode sites. Semantics deliberately not
+   guessed; the core fails loud on it.
+8. **Undecoded instruction at `0x0427AE38`** (tranche 8) → decode the
+   OS-glue region around `0x0427AEC4` with the correct entry points
+   (the jump target may be a mid-function entry our linear decode
+   misaligns) or observe the same call on hardware. Blocks:
+   anc_init completion on the live core.
