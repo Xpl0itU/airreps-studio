@@ -636,16 +636,13 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
   it("keeps the primary HR AT SPP transport open when opening a secondary RACE OTA channel", async () => {
     const makeMockPort = () => {
       let open = false;
-      let cancelRead: (() => void) | null = null;
       return {
         closedCount: 0,
         get readable() {
           if (!open) return null;
           return new ReadableStream<Uint8Array>({
             start() {},
-            cancel() {
-              cancelRead?.();
-            },
+            cancel() {},
           });
         },
         get writable() {
@@ -657,7 +654,6 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         async close() {
           this.closedCount++;
           open = false;
-          cancelRead?.();
         },
       };
     };
