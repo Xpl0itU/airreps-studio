@@ -20,20 +20,25 @@
  * Milestones: the sysram host-init entry (0x04000120) and the
  * flash channel-send wrapper (0x081D10BC).
  *
- * STATE (2026-12-13, Task AU): the corpus gap is closed — the
+ * STATE (2026-12-13, Task AZ): the corpus gap is closed — the
  * maintainer's dump of flash phys [0, 0x14000) was taken, the
  * region was rebuilt from source (decomp/src/boot/ +
  * decomp/src/data/bootregion-registry.json), and this runner now
  * maps the BUILD OUTPUT (decomp/build/bootregion/bootregion.bin)
  * when it exists. The registry fault is gone: the index builds,
- * the searches succeed, and the boot's furthest point is now a
- * status poll in sysram (0x04001696 polls MMIO 0xA0070044; see
- * docs/fault-model.md, Task AU addendum) — still before any
- * connection lifecycle exists, so every suspect count remains 0
- * for now. The runner prints the counts either way: extend the
- * milestone set with the connection-lifecycle functions as they
- * are characterised, and
- * the suspects' first hits become the reproduction evidence.
+ * the searches succeed, and the sysram status poll that parked
+ * the boot in Task AU (MMIO 0xA0070044) is crossed — the
+ * operation block is peripheral model 7 and the second GPT
+ * block's counter is modelled with model 1 (docs/fault-model.md,
+ * Task AZ addendum). Bring-up now reaches the host-init task
+ * (milestone count 1, log level 4 armed) and ends in the
+ * firmware's fault-handler park after a UsageFault from a
+ * fetch at address 0x50 in the host-init start path — still
+ * before any connection lifecycle exists, so every suspect
+ * count remains 0 for now. The runner prints the counts either
+ * way: extend the milestone set with the connection-lifecycle
+ * functions as they are characterised, and the suspects' first
+ * hits become the reproduction evidence.
  *
  * Usage: node phase3-instrument.mjs [budgetCycles]
  * (bundle with esbuild like the other emulator tools).

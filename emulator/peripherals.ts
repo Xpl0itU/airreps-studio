@@ -9,19 +9,39 @@
  * behaviour), MODELLED (a chosen value inside the range the code tolerates),
  * UNKNOWN (stated, not guessed).
  *
- * 1) GPT free-running counter, block base 0xA2130200, counter at +0x18
- *    (0xA2130218). FIRMWARE-PROVEN as a free-running time source: a getter
- *    in the RAM segment (flash 0x08343214) is `ldr r0,[r0,#24]; bx lr`
- *    with r0 = 0xA2130200, and wait loops read it through that getter and
- *    compare (now - start) against durations (e.g. the register-wait at
- *    flash 0x081D0BFC, whose timeout only advances when this counter
- *    does). The counter's rate is UNKNOWN (a conversion helper at flash
- *    0x08343218 scales a value by 32768/1000, consistent with a
- *    millisecond-domain counter converted to 32.768 kHz ticks, but the
- *    raw read path applies no scaling); modelled as microseconds at the
- *    core clock — the same choice, and the same stated uncertainty, as
- *    the DSP endpoint's model of this register (xtensa.ts). Monotonic
- *    advance is the property the firmware's timeouts depend on.
+ * 1) GPT free-running counters, block bases 0xA2130200 and
+ *    0xA2130400, counter at +0x18 (0xA2130218 / 0xA2130418).
+ *    FIRMWARE-PROVEN as free-running time sources: a getter in
+ *    the RAM segment (flash 0x08343214) is `ldr r0,[r0,#24];
+ *    bx lr` with r0 = 0xA2130200, and wait loops read it through
+ *    that getter and compare (now - start) against durations
+ *    (e.g. the register-wait at flash 0x081D0BFC, whose timeout
+ *    only advances when this counter does). The host stack
+ *    runs one wait service per block (sysram 0x040009BC for
+ *    block 0, 0x04000988 for block 1, which first programs its
+ *    block via the helper at sysram 0x04000A4E: control 0x301
+ *    at +0x00, a period value at +0x08) over a shared delay
+ *    loop (sysram 0x04000A66) that spins until
+ *    (counter - start) exceeds the requested ticks — a
+ *    zero-tick delay still needs the counter to advance once,
+ *    which is what parked the boot at the second block before
+ *    it was modelled (Task AZ). The counters' unit domain is
+ *    FIRMWARE-PROVEN to be 32.768 kHz: block 1's service
+ *    converts its millisecond argument to ticks with the
+ *    helper at sysram 0x040009F0 (arg × 32768 / 1000, in
+ *    float), the same 32768/1000 scaling as block 0's
+ *    conversion helper (flash 0x08343218). The modelled rate
+ *    nevertheless stays microseconds at the core clock
+ *    (≈30.5× fast): no wait on the boot path is rate-gated —
+ *    the register-waits exit on their success polls and the
+ *    delays exit on elapsed ticks at any rate — and the choice
+ *    is shared with the DSP endpoint's model of this register
+ *    (xtensa.ts); correcting the rate is a deliberate future
+ *    re-pinning, not a boot blocker. Monotonic advance is the
+ *    property the firmware's timeouts depend on. A third base,
+ *    0xA2130C00, appears in the images (with a +0x18 literal in
+ *    the flash app) but no wait service or trajectory read
+ *    characterises it, so it is NOT modelled.
  *
  * 2) Engine block at 0xA21E0000, status/control register at +0x38.
  *    FIRMWARE-PROVEN contract for bit 0 of +0x38: the block's driver (RAM
@@ -140,10 +160,85 @@
  *    since the last write, 0 before any write; other bits read 0.
  *    What the uploaded program is, and what core executes it, is
  *    not asserted — only the completion contract is modelled.
+ *
+ * 7) Operation block at 0xA0070000, register +0x44: a request/
+ *    acknowledge handshake in one word, plus two further status
+ *    bits the same start sequence waits for. FIRMWARE-PROVEN
+ *    contract from the RAM host stack's engine helpers (sysram
+ *    copies: "start" at 0x0400168C, "stop" at 0x040016CC; twins
+ *    in RAM2 at 0x142012EA / 0x142014B2 / 0x1420103C): start
+ *    reads +0x44, sets the request field bits [25:24]
+ *    (ORR 0x03000000), writes it back, then polls +0x44 until
+ *    bits [28:27] both read 1 (AND 0x18000000, compare equal);
+ *    stop clears [25:24] (BIC 0x03000000) and polls until
+ *    [28:27] both read 0. Before committing its result to
+ *    +0x00, start waits for two more status bits: +0x44 bit 13
+ *    and +0x08 bit 8 (both shift tests). A full census of every
+ *    image — the block's base literal sits in 46 literal pools
+ *    across the bootloader, the flash app, sysram and RAM2, and
+ *    every referencing function was classified — shows the
+ *    ONLY writes to +0x44 anywhere are start's/stop's [25:24]
+ *    read-modify-writes and one flash config function
+ *    (0x081CF2B6) that ORs bits [20:18]; no firmware writes
+ *    bits [28:27] or bit 13, so they are the block's own posted
+ *    status. The ONLY writes to +0x08 are the bootloader's (a
+ *    bit-4 read-modify-write at 0x08006E36 and a parameter-
+ *    record store at 0x08007078, both before the app runs); no
+ *    app-side code writes +0x08, and nothing anywhere sets or
+ *    clears its bit 8, which start polls as a pure status
+ *    input. MODELLED: the firmware-owned bits of both
+ *    registers are stored (the hardware-owned positions are
+ *    masked out of the stored word, so a firmware read-modify-
+ *    write cannot latch them); when a write sets the request
+ *    field the block posts [28:27], bit 13 and +0x08 bit 8
+ *    after OP_POST_MICROS of modelled time, and when a write
+ *    clears the request field [28:27] clear after the same
+ *    latency. Bit 13 and +0x08 bit 8 are not polled after a
+ *    stop by any code, so their post-stop state is unobserved;
+ *    the model leaves them latched once posted.
+ *    The same census proves a second status bit in +0x00
+ *    (Task AZ, the wall immediately behind the +0x44 poll):
+ *    the finalise helper (sysram 0x04001714, called by the
+ *    stop wrapper after every operation) writes +0x00 with
+ *    bits 2 and 3 set (ORR 0xC, plus bit 28 when its argument
+ *    is 1), then polls +0x00 bit 1 until it reads 1, then bit
+ *    0 until it reads 0; stop's first action is a +0x00 write
+ *    clearing bits 28/2/4, after which it polls +0x00 bit 1
+ *    until it reads 0, then clears bit 3 and polls it back.
+ *    No firmware anywhere sets +0x00 bit 1 or bit 0 (every
+ *    app-side +0x00 write is a read-modify-write that
+ *    preserves them; the only full-word store is the
+ *    bootloader's parameter-record programming, before the
+ *    app runs), so bit 1 is the block's "result posted"
+ *    status: it follows the commit state of +0x00 with the
+ *    same latency — posted while the operation is committed,
+ *    cleared once stop's release write lands. Stop's poll
+ *    order (bit 1 must clear BEFORE bit 3 is cleared) proves
+ *    bit 3 alone cannot be the trigger; the model keys the
+ *    posting on bit 2 of the last +0x00 write, the one bit
+ *    whose set/clear transitions separate the two polls in
+ *    every observed flow (bits 2 and 3 are written together
+ *    by the finalise helper, so keying on the pair is
+ *    indistinguishable — stated, not hidden). Bit 0 is never
+ *    observed set in any image or trajectory and its only
+ *    poll is satisfied by 0, so it is not posted (the same
+ *    disposition as model 4's +0x260). Bits 0 and 1 are
+ *    masked out of the stored +0x00 word, like +0x44's
+ *    status positions. The block's data window (+0x800) and
+ *    plain config registers (+0x04/+0x10/+0x14/+0x28) stay
+ *    store-and-return.
+ *    +0x04 bit 0 is a status input start reads (it conditions
+ *    one bit of the +0x00 value it commits); the bootloader
+ *    manages that flag, it reads 0 in the app trajectory, and
+ *    the conditional is therefore not taken — stated, not
+ *    modelled. The block's identity is not asserted (no name
+ *    is guessed from the register shape alone).
  */
 
 export const GPT_BLOCK_BASE = 0xa2130200;
 export const GPT_COUNTER_ADDR = 0xa2130218;
+/** Counter of the second GPT block (model 1, Task AZ). */
+export const GPT2_COUNTER_ADDR = 0xa2130418;
 export const ENGINE_BLOCK_BASE = 0xa21e0000;
 export const ENGINE_STATUS_ADDR = 0xa21e0038;
 export const ENGINE_CMD_STATUS_ADDR = 0xa21e000c;
@@ -171,6 +266,35 @@ export const UPLOAD_STATUS_OFFSET = 0x9e4;
 export const UPLOAD_DONE_BIT = 9;
 /** Modelled upload-command completion latency: 10 µs of modelled time. */
 export const UPLOAD_DONE_MICROS = 10;
+/** Base of the operation block (model 7). */
+export const OP_BLOCK_BASE = 0xa0070000;
+/** Offset of the operation block's request/acknowledge register. */
+export const OP_CTRL_STATUS_OFFSET = 0x44;
+/** The request field of +0x44: bits [25:24], set/cleared by firmware. */
+export const OP_REQUEST_MASK = 0x03000000;
+/** The acknowledge field of +0x44: bits [28:27], posted by the block. */
+export const OP_ACK_MASK = 0x18000000;
+/** Bit of +0x44 the start sequence waits for after the acknowledge. */
+export const OP_DONE_BIT = 13;
+/** Offset of the operation block's second status register (+0x08). */
+export const OP_STATUS2_OFFSET = 0x08;
+/** Bit of +0x08 the start sequence waits for after the acknowledge. */
+export const OP_READY_BIT = 8;
+/** Hardware-owned bits of +0x44 (never stored from a firmware write). */
+export const OP_HW_BITS_44 = OP_ACK_MASK | (1 << OP_DONE_BIT);
+/** Offset of the operation block's control register (+0x00). */
+export const OP_CTRL_OFFSET = 0x00;
+/** Bit of +0x00 the finalise helper waits for: the posted result. */
+export const OP_CTRL_DONE_BIT = 1;
+/**
+ * Bit of +0x00 whose set/clear transitions drive the done bit's
+ * posting (see model 7: stop's poll order refutes bit 3 alone).
+ */
+export const OP_CTRL_COMMIT_BIT = 2;
+/** Hardware-owned bits of +0x00 (never stored from a firmware write). */
+export const OP_HW_BITS_00 = (1 << OP_CTRL_DONE_BIT) | 1;
+/** Modelled status-posting latency: 10 µs of modelled time. */
+export const OP_POST_MICROS = 10;
 
 /**
  * A "settle status" model (models 5 and 6 share the mechanism): a
@@ -203,6 +327,33 @@ export class Cm4Peripherals {
   private cksysSwitchStored = 0;
   /** Per-switch-bit busy start cycles (model 4); -1 when idle. */
   private readonly cksysBusySince: Record<number, number> = { 0: -1, 8: -1, 16: -1, 24: -1 };
+  /** Firmware-owned bits of the operation block's +0x44 (model 7). */
+  private opStored44 = 0;
+  /** Firmware-owned bits of the operation block's +0x08 (model 7). */
+  private opStored08 = 0;
+  /** Current request state of +0x44 bits [25:24] (model 7). */
+  private opRequested = false;
+  /** Currently visible acknowledge state of +0x44 bits [28:27]. */
+  private opAckPosted = false;
+  /** Acknowledge state after the pending transition (model 7). */
+  private opAckTarget = false;
+  /** Cycle at which the pending acknowledge transition applies; -1 = none. */
+  private opAckChangeAt = -1;
+  /**
+   * +0x44 bit 13 and +0x08 bit 8, posted with the first acknowledge
+   * and latched (no code polls them after a stop; see model 7).
+   */
+  private opDoneLatched = false;
+  /** Firmware-owned bits of the operation block's +0x00 (model 7). */
+  private opStored00 = 0;
+  /** Commit state (bit 2) of the last +0x00 write (model 7). */
+  private opCtrlCommit = false;
+  /** Currently visible posted state of +0x00 bit 1 (model 7). */
+  private opCtrlPosted = false;
+  /** Posted state of +0x00 bit 1 after the pending transition. */
+  private opCtrlTarget = false;
+  /** Cycle at which the pending +0x00 transition applies; -1 = none. */
+  private opCtrlChangeAt = -1;
   /** Settle-status models (5 and 6); lastWrite = -1 until first write. */
   private readonly settleModels: SettleModel[] = [
     ...SUBSYS_BLOCK_BASES.map((base) => ({
@@ -255,13 +406,59 @@ export class Cm4Peripherals {
   }
 
   /**
+   * Apply the operation block's pending acknowledge transition if
+   * its modelled latency has elapsed (model 7): the visible
+   * acknowledge follows the request state OP_POST_MICROS after
+   * the request last changed, and the first posting latches the
+   * two further status bits (+0x44 bit 13, +0x08 bit 8).
+   */
+  private updateOp(cycles: number): void {
+    if (this.opAckChangeAt >= 0 && cycles >= this.opAckChangeAt) {
+      this.opAckChangeAt = -1;
+      this.opAckPosted = this.opAckTarget;
+      if (this.opAckPosted) this.opDoneLatched = true;
+    }
+    if (this.opCtrlChangeAt >= 0 && cycles >= this.opCtrlChangeAt) {
+      this.opCtrlChangeAt = -1;
+      this.opCtrlPosted = this.opCtrlTarget;
+    }
+  }
+
+  /**
    * Read overlay for the modelled registers. Returns the value to return,
    * or null when the address is not modelled (caller falls back to the
    * generic store-and-return MMIO).
    */
   read(addr: number, cycles: number): number | null {
     const aligned = (addr & ~3) >>> 0;
-    if (aligned === GPT_COUNTER_ADDR) return this.gptCounter(cycles);
+    if (aligned === (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET)) {
+      // Operation block +0x44 (model 7): firmware-owned bits from
+      // the store, hardware-owned status bits overlaid.
+      this.updateOp(cycles);
+      let v = this.opStored44;
+      if (this.opAckPosted) v |= OP_ACK_MASK;
+      if (this.opDoneLatched) v |= 1 << OP_DONE_BIT;
+      return v >>> 0;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_STATUS2_OFFSET)) {
+      // Operation block +0x08 (model 7): bit 8 is the block's
+      // posted status; all other bits are firmware-owned.
+      this.updateOp(cycles);
+      let v = this.opStored08;
+      if (this.opDoneLatched) v |= 1 << OP_READY_BIT;
+      return v >>> 0;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_CTRL_OFFSET)) {
+      // Operation block +0x00 (model 7): bit 1 is the block's
+      // posted result status; bit 0 is never posted (reads 0,
+      // the only value any trajectory observes); all other
+      // bits are firmware-owned.
+      this.updateOp(cycles);
+      let v = this.opStored00;
+      if (this.opCtrlPosted) v |= 1 << OP_CTRL_DONE_BIT;
+      return v >>> 0;
+    }
+    if (aligned === GPT_COUNTER_ADDR || aligned === GPT2_COUNTER_ADDR) return this.gptCounter(cycles);
     if (aligned === CKSYS_SWITCH_ADDR) {
       this.updateCksys(cycles);
       let v = this.cksysSwitchStored;
@@ -297,6 +494,44 @@ export class Cm4Peripherals {
    */
   write(addr: number, size: 1 | 2 | 4, value: number, cycles: number): boolean {
     const aligned = (addr & ~3) >>> 0;
+    if (aligned === (OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET) && size === 4) {
+      // Operation block +0x44 (model 7): a write whose request
+      // field [25:24] changes state starts the block's posting
+      // latency in that direction; the hardware-owned status
+      // positions are masked out of the stored word so a
+      // firmware read-modify-write cannot latch them.
+      const req = (value & OP_REQUEST_MASK) === OP_REQUEST_MASK;
+      if (req !== this.opRequested) {
+        this.opRequested = req;
+        this.opAckTarget = req;
+        const perMicro = Math.max(1, this.clockHz() / 1_000_000);
+        this.opAckChangeAt = cycles + OP_POST_MICROS * perMicro;
+      }
+      this.opStored44 = (value & ~OP_HW_BITS_44) >>> 0;
+      return true;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_STATUS2_OFFSET) && size === 4) {
+      // Operation block +0x08 (model 7): bit 8 is hardware-owned
+      // and masked out of the stored word; the rest is stored.
+      this.opStored08 = (value & ~(1 << OP_READY_BIT)) >>> 0;
+      return true;
+    }
+    if (aligned === (OP_BLOCK_BASE + OP_CTRL_OFFSET) && size === 4) {
+      // Operation block +0x00 (model 7): the posted-result bit
+      // follows the write's commit bit (bit 2) with the posting
+      // latency in both directions — the finalise helper's
+      // commit write posts it, stop's release write clears it.
+      // Bits 0 and 1 are masked out of the stored word.
+      const commit = (value & (1 << OP_CTRL_COMMIT_BIT)) !== 0;
+      if (commit !== this.opCtrlCommit) {
+        this.opCtrlCommit = commit;
+        this.opCtrlTarget = commit;
+        const perMicro = Math.max(1, this.clockHz() / 1_000_000);
+        this.opCtrlChangeAt = cycles + OP_POST_MICROS * perMicro;
+      }
+      this.opStored00 = (value & ~OP_HW_BITS_00) >>> 0;
+      return true;
+    }
     // Settle-status blocks (models 5 and 6): a write anywhere in a
     // block's register span restarts its settle timer. The write
     // itself is NOT claimed — the blocks' config registers keep
@@ -340,5 +575,10 @@ export class Cm4Peripherals {
   /** Test/debug view: is the engine modelled busy right now? */
   get engineBusy(): boolean {
     return this.engineBusySinceCycle >= 0;
+  }
+
+  /** Test/debug view: the operation block's request state (model 7). */
+  get opRequestedNow(): boolean {
+    return this.opRequested;
   }
 }

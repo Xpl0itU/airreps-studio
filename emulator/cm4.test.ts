@@ -447,7 +447,15 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     m.addBreak(0x08267e20, 4);
     while (!m.core.halted && m.core.cycles < 20_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBeGreaterThan(5_000_000);
+    // Task AZ: the run now halts inside this window — the
+    // fault handler's RAM delay waited on the second GPT
+    // block's counter (0xA2130418), unmodelled until AZ
+    // extended model 1 to it; the delay completes and the
+    // handler reaches its WFI park (see the pinned test
+    // below), so the instruction count is the exact halt
+    // point rather than a lower bound.
+    expect(m.core.instructions).toBe(1_439_079);
+    expect(m.core.halted).toBe("wfi");
     const eng = m.mmioLog.get(0xa21e0038);
     expect(eng && eng.count).toBeGreaterThan(200);
     // No assert entry anywhere in the window: the AH3 channel-send
@@ -475,20 +483,26 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // all-erased index loses its invariant, walks out of bounds,
     // and its probe load at 0x081E5A82 reads 0x1C20B608: a
     // MemManage fault. The handler's path gives the host-init task
-    // its slice (it arms the gate), then parks in its RAM delay
-    // loop for the rest of the budget. Settling evidence was a
-    // dump of flash phys [0, 0x14000) from a real AB1571AM device:
-    // it has since been taken and the region rebuilt from source
-    // (Task AU) — this pin covers the ERASED configuration (the
-    // machine default, no region mapped), which is unchanged; the
-    // mapped configuration is pinned in bootregion.test.ts (the
-    // search succeeds there, and the boot's furthest point moves
-    // to a status poll in sysram). Task AU also resolved why the
-    // search runs at all here: build_index DID fail cleanly
-    // (returned -5, built flag 0) but left count=85 and a valid
-    // index pointer in the descriptor at 0x04024694, and the
-    // consumer path that calls search(3) does not gate on the
-    // built flag. Pinned so any change is deliberate.
+    // its slice (it arms the gate), then delays in its RAM delay
+    // loop. Task AZ resolved what that delay waits on: the second
+    // GPT block's counter (0xA2130418) — the same unmodelled
+    // counter that parked the mapped configuration's host-init
+    // wait service. With model 1 extended to that block, the
+    // delay completes and the handler proceeds to its WFI park
+    // at flash 0x082676D0, halting at instruction 1,439,079 —
+    // this configuration's new furthest point, convergent with
+    // the mapped configuration's park (bootregion.test.ts, via
+    // a UsageFault in the host-init start path). Settling
+    // evidence for the table itself was a dump of flash phys
+    // [0, 0x14000) from a real AB1571AM device: it has since
+    // been taken and the region rebuilt from source (Task AU);
+    // the mapped configuration is pinned in bootregion.test.ts.
+    // Task AU also resolved why the search runs at all here:
+    // build_index DID fail cleanly (returned -5, built flag 0)
+    // but left count=85 and a valid index pointer in the
+    // descriptor at 0x04024694, and the consumer path that calls
+    // search(3) does not gate on the built flag. Pinned so any
+    // change is deliberate.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
@@ -497,14 +511,16 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     m.addBreak(0x08267e20, 4);
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(54_784_592);
+    expect(m.core.instructions).toBe(1_439_079);
     expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b608");
-    // Parked inside the MemManage handler's RAM delay loop.
+    // Parked in the MemManage handler's WFI park (Task AZ: the
+    // handler's RAM delay completed once the second GPT block
+    // was modelled — it no longer consumes the budget).
+    expect(m.core.halted).toBe("wfi");
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBeGreaterThanOrEqual(0x04000a60);
-    expect(m.core.pc).toBeLessThan(0x04000a80);
+    expect(m.core.pc).toBe(0x082676d0);
     // The level-4 arming landed (host init ran): table byte = 4.
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);

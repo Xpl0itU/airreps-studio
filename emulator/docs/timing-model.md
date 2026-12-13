@@ -123,6 +123,27 @@ Stated plainly, so benchmark results are never over-trusted:
      millisecond-domain counter, but the read path applies no
      scaling); MODELLED as microseconds at the core clock, the same
      choice as the DSP endpoint's model of this register.
+   - **Second GPT block counter at 0xA2130418** (Task AZ) — the
+     sibling block at 0xA2130400 runs the same contract: the host
+     stack has one wait service per block (sysram 0x040009BC for
+     block 0, 0x04000988 for block 1) over a shared delay loop
+     (sysram 0x04000A66) that spins until (counter − start)
+     exceeds the requested ticks, so even a zero-tick delay needs
+     the counter to advance once. Unmodelled, this counter read
+     back as 0 and parked both the mapped boot (host-init start,
+     via block 1's service) and the erased boot (the MemManage
+     handler's delay). MODELLED with the same counter function as
+     block 0. The counters' unit domain is now FIRMWARE-PROVEN to
+     be 32.768 kHz — block 1's service converts its millisecond
+     argument to ticks with the helper at sysram 0x040009F0
+     (arg × 32768/1000, in float), the same scaling as block 0's
+     conversion helper — so the modelled rate (microseconds at the
+     core clock) is a known ≈30.5×-fast approximation, kept
+     because no wait on the boot path is rate-gated and the rate
+     is shared with the DSP endpoint's model; correcting it is a
+     deliberate future re-pinning. A third base, 0xA2130C00,
+     appears in the images but is not characterised by any wait
+     service or trajectory read, so it is NOT modelled.
    - **Engine block at 0xA21E0000, busy bit +0x38 bit 0** — the
      block's driver configures it and writes 1 to +0x38 to start an
      operation; the shared register-wait (flash 0x081D0BFC, selector
@@ -167,6 +188,35 @@ Stated plainly, so benchmark results are never over-trusted:
      +0x9E4 bit 9 (read only by that poll, never written —
      census-proven), MODELLED with the same settle mechanism
      (10 µs after the last write).
+   - **Operation block at 0xA0070000** (Task AZ) — the RAM-resident
+     BT host stack's engine driver runs operations through this
+     block (data window at +0x800, length at +0x10, operation
+     selector at +0x14). Its start helper (sysram 0x0400168C)
+     writes the request field of the control/status register
+     +0x44 (bits [25:24]) and polls until the acknowledge field
+     (bits [28:27]) reads back equal, then polls +0x44 bit 13 and
+     status register +0x08 bit 8; its stop counterpart (sysram
+     0x040016CC) withdraws the request and polls the acknowledge
+     back to zero, and a finalise helper (sysram 0x04001714)
+     commits control register +0x00 bits 2+3 and polls +0x00
+     bit 1 set / bit 0 clear. A census of all 46 literal pools
+     referencing the block base across the bootloader, flash
+     app, sysram and RAM2 images classifies every user: no
+     firmware write ever posts the acknowledge field, +0x44
+     bit 13, +0x08 bit 8, or +0x00 bit 1 — they are the block's
+     own completion status (FIRMWARE-PROVEN contract; the only
+     other +0x44 writer, a flash configuration function, owns
+     field [20:18] and starts no request). MODELLED: the
+     acknowledge follows the request state, the two done bits
+     latch with the first acknowledge, and +0x00 bit 1 follows
+     the commit bit, all with the 10 µs MODELLED latency of the
+     other completion models; hardware-owned positions are
+     masked out of the stored value so firmware read-modify-
+     writes cannot latch them. The block's identity is not
+     asserted (no name is guessed from the register shape
+     alone). This was the Task AU furthest point (the poll at
+     sysram 0x04001696); with it modelled, both operations the
+     boot issues complete, twice over, in the trace.
 
    **Wait characterisation on the BT bring-up path (Task AH4).**
    The register-wait (flash 0x081D0BFC) takes its timeout in
@@ -188,10 +238,12 @@ Stated plainly, so benchmark results are never over-trusted:
    poll iteration also runs inside a critical-section pair
    (RAM 0x040005B0/0x040005F4) whose exit half flags sections
    longer than 70 counter units — never approached on this path.
-   The GPT counter's rate remains UNKNOWN (see the GPT bullet
-   above); no wait on this path times out under the modelled
-   rate, so the rate does not gate any current wall — the waits
-   exit on their success polls, exactly as the code specifies.
+   The GPT counters' unit domain is 32.768 kHz (Task AZ, see
+   the second-GPT bullet above); the modelled rate stays
+   microseconds at the core clock, and no wait on this path
+   times out under it, so the rate does not gate any current
+   wall — the waits exit on their success polls, exactly as
+   the code specifies.
 7. **DVFS**: if the firmware changes the core clock at runtime, one
    wall-clock number cannot describe a long run. The emulator reports
    cycles; conversion is per-benchmark at a stated clock.

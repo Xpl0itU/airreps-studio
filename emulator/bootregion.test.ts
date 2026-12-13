@@ -10,19 +10,28 @@
  *     count 11, the six registered keys recorded);
  *   - the formerly faulting registry search (key 3) succeeds —
  *     twice, from get_base and get_size — and the boot continues
- *     past it with zero faults and zero asserts;
- *   - the new furthest point is a status poll: after the nine
- *     type-2 channel sends complete, the boot settles into the
- *     sysram loop at 0x04001696 that polls MMIO 0xA0070044,
- *     whose completion condition the peripheral models do not
- *     yet post. The sysram host-init task is NOT reached in this
- *     configuration within the budget: under the erased
- *     configuration (cm4.test.ts, AH4 pins) it ran only because
- *     the registry fault's handler path scheduled it; with the
- *     table present, bring-up reaches this poll first.
+ *     past it with zero asserts;
+ *   - Task AZ: the status poll that parked this configuration
+ *     in Task AU (the sysram loop at 0x04001696 polling MMIO
+ *     0xA0070044) is crossed — the operation block at
+ *     0xA0070000 is peripheral model 7, and the second GPT
+ *     block's counter (0xA2130418) is modelled with model 1.
+ *     Bring-up now reaches the sysram host-init task in the
+ *     ordinary course (it arms log level 4), performs further
+ *     registry searches (eight in total), and the boot's new
+ *     furthest point is the firmware's fault-handler park: a
+ *     fetch at address 0x50 in the host-init start path
+ *     (RAM2 object constructor → calloc → the sysram heap
+ *     allocator's first-call path) raises a UsageFault, and
+ *     the handler leaves the core in its WFI park at flash
+ *     0x082676D0 (ipsr 6) — characterised, not modelled, in
+ *     docs/fault-model.md (Task AZ addendum). The erased
+ *     configuration converges to the same park through its
+ *     MemManage fault (cm4.test.ts).
  *
- * The erased configuration's pins are unchanged (machine default:
- * no boot region mapped) and stay in cm4.test.ts.
+ * The erased configuration's pins stay in cm4.test.ts; Task AZ
+ * re-pinned its end state there for the same model-1 reason
+ * (the handler's own delay waited on the second GPT block).
  *
  * Skip-if-absent: needs the corpus (package + raw) and the build
  * output (run decomp/tools/bootregion_build.py first).
@@ -73,7 +82,7 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x08000210, 4).value).toBe(0x4d4d5544);
   });
 
-  it("boot acceptance: index builds, search(3) found, zero faults, furthest point is the 0xA0070044 status poll", () => {
+  it("boot acceptance: index builds, search(3) found, op block crossed, host-init reached, furthest point is the fault-handler park (Task AZ)", () => {
     const m = bootedMachine();
     m.addBreak(0x081e5a68, 16); // registry search entries
     m.addBreak(0x08267e20, 4); // assert entry
@@ -91,29 +100,41 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
 
     // search(3) ran twice (get_base, then get_size) and did not
     // fault — the AH4 MemManage fault is gone in this configuration.
+    // Bring-up performs six further searches after the operation
+    // block is crossed (Task AZ): eight entries in total.
     const searches = m.breakHits.filter((h) => h.pc === 0x081e5a68);
-    expect(searches.length).toBe(2);
+    expect(searches.length).toBe(8);
     expect(searches[0].instructions).toBe(1_421_852);
     expect(searches[0].regs[0]).toBe(3);
     expect(searches[0].regs[14]).toBe(0x081e5c03);
     expect(searches[1].instructions).toBe(1_421_899);
     expect(searches[1].regs[14]).toBe(0x081e5c2b);
-    expect(m.faultEvents.length).toBe(0);
     expect(m.breakCount(0x08267e20)).toBe(0);
 
     // All nine type-2 channel sends completed (AH4 milestone kept).
     expect(m.breakCount(0x081d10bc)).toBe(9);
 
-    // Furthest point (pinned, Task AU): the boot parks in the
-    // sysram status-poll loop at 0x0400169C (thread mode), polling
-    // MMIO 0xA0070044 — it consumes the rest of the budget there,
-    // so the instruction count at 120M cycles is exact. Host-init
-    // is not reached in this configuration (see file header).
+    // Furthest point (pinned, Task AZ): the 0xA0070044 poll is
+    // crossed (model 7) and the second GPT block's counter is
+    // modelled (model 1), so bring-up reaches the sysram
+    // host-init task (one entry, log level armed to 4). The boot
+    // then ends in the firmware's fault-handler park: a fetch
+    // at address 0x50 in the host-init start path raised a
+    // UsageFault (the single fault event), and the handler
+    // leaves the core halted in WFI at flash 0x082676D0 in the
+    // UsageFault context (ipsr 6) at instruction 2,602,848 —
+    // long before the 120M-cycle budget, so the count is exact.
+    // Characterised in docs/fault-model.md (Task AZ addendum);
+    // not an MMIO completion contract, so not modelled.
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(60_120_648);
-    expect(m.core.pc).toBe(0x0400169c);
-    expect(m.core.ipsr).toBe(0);
-    expect(m.breakCount(0x04000120)).toBe(0);
-    expect(m.read(0x0428fcdc, 1).value).toBe(1);
+    expect(m.core.halted).toBe("wfi");
+    expect(m.core.instructions).toBe(2_602_848);
+    expect(m.core.pc).toBe(0x082676d0);
+    expect(m.core.ipsr).toBe(6);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.faultEvents[0].exc).toBe(6);
+    expect(m.faultEvents[0].addr).toBe(0x50);
+    expect(m.breakCount(0x04000120)).toBe(1);
+    expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);
 });

@@ -537,6 +537,81 @@ on all three RHOS/AWS suspects — no connection lifecycle
 exists yet for them to fire on, but the wall in front of it
 is now this poll, not the registry.
 
+**Addendum (Task AZ, 2026-12-13) — the 0xA0070044 contract is
+characterised and modelled; host-init is reached; the furthest
+point is now a fault-handler park.** The poll AU left behind is
+the start helper (sysram 0x0400168C) of the RAM-resident BT host
+stack's engine driver, running operations through the block at
+0xA0070000 (data window +0x800, length +0x10, selector +0x14).
+The contract, read off the code: start writes the request field
+of +0x44 (bits [25:24]) and polls until the acknowledge field
+(bits [28:27]) reads back equal, then polls +0x44 bit 13 and
++0x08 bit 8; stop (sysram 0x040016CC) clears +0x00 bits 28/2/4,
+polls +0x00 bit 1 clear, clears bit 3, withdraws the request and
+polls the acknowledge back to zero; a finalise helper (sysram
+0x04001714), called after every operation, commits +0x00 bits
+2+3 and polls +0x00 bit 1 set / bit 0 clear. The census behind
+the model: the block base literal (0xA0070000) sits in 46
+literal pools across the bootloader, the flash app, sysram and
+RAM2, and every referencing function was classified — no
+firmware write in any image posts the acknowledge field,
++0x44 bit 13, +0x08 bit 8 or +0x00 bit 1 (the only other +0x44
+writer is a flash configuration function owning field [20:18];
+the only +0x08 writers are the bootloader's, pre-app; the
+bootloader's apparent +0x44 store is to 0xA0040044, a different
+block). They are the block's own completion status, so
+peripherals.ts model 7 posts them following the firmware-owned
+state (acknowledge follows request, the done bits latch with
+the first acknowledge, +0x00 bit 1 follows the commit bit),
+10 µs MODELLED latency, hardware-owned positions masked out of
+the stored value. In the trace the +0x44 poll exits after 261
+iterations and the whole operation — start, finalise, stop —
+completes **twice**.
+
+The wall immediately behind it was the same family in another
+register file: host-init's start path calls the second wait
+service (sysram 0x04000988), whose delay loop (sysram
+0x04000A66) spins on the **second GPT block's counter**
+(0xA2130418) — unmodelled, it read back as the generic store's
+0, and even the service's zero-tick delay (its argument 1 ms
+converts to 32 ticks via the helper at sysram 0x040009F0,
+arg × 32768/1000 — which also proves the counters' unit domain
+is 32.768 kHz) requires the counter to advance once. Model 1
+now covers both blocks' counters. The erased configuration's
+AH4 park turns out to have been this same counter: the
+MemManage handler's delay is a block-1 delay, so the erased
+run's end state moved too (re-pinned in cm4.test.ts: the delay
+completes and the handler reaches its WFI park).
+
+*New furthest point (both configurations).* Bring-up now
+reaches the sysram host-init task in the ordinary course — one
+entry, log level armed to 4 — and performs eight registry
+searches in the mapped configuration. The boot then ends at
+the firmware's fault-handler park: in the mapped configuration
+a fetch at **address 0x50** in the host-init start path (flash
+0x081E60AD → RAM2 object constructor 0x14204978 → calloc
+(RAM2 0x142047A0) → the sysram heap allocator at 0x04002514,
+on its first-call path) raises a UsageFault at insn 2,592,165;
+the handler dispatches host-init on a fresh stack and the
+trajectory ends halted in WFI at flash 0x082676D0 in the
+UsageFault context (ipsr 6) at instruction 2,602,848 (cycle
+5,310,597), the run's single fault event and zero asserts. In
+the erased configuration the same park is reached through the
+registry MemManage fault (ipsr 5) at instruction 1,439,079.
+The allocator veneer is exonerated (its live literal is the
+allocator's sysram address, 0x04002515); what exactly in the
+allocator's first-call path — its lock call (sysram 0x04000680)
+or the heap-state initialisation — branches to 0x50 is NOT
+settled: the settling observation is a single-step trace of
+the ~40 instructions from calloc's entry, which needs a ring-
+buffer instruction trace in the core (the breakpoint snapshots
+bound the window but do not resolve the branch). This wall is
+not an MMIO completion contract, so nothing was modelled for
+it. The Phase-3 instrument on the mapped configuration now
+reports host_init_entry 1, channel_send_wrapper 9, all three
+RHOS/AWS suspects still 0 — the connection lifecycle is still
+ahead, behind this park.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -550,23 +625,30 @@ directions at both destination parities, even-destination VDIV,
 odd-destination VMUL/VADD, odd-destination VCMP), a boot that
 passes the former peripheral wall and crosses BT-stack bring-up
 (no assert entry, one fault event, engine in use), the pinned
-AH4 furthest point (insn 54,784,592 at the 120M-cycle budget;
-the registry-search MemManage fault on 0x1C20B608; level byte 4;
-parked in the MemManage delay loop), and the watchpoint/breakpoint
+AH4 furthest point as re-pinned by Task AZ (the run halts at
+insn 1,439,079; the registry-search MemManage fault on
+0x1C20B608; level byte 4; parked in the MemManage handler's
+WFI park at flash 0x082676D0 after its block-1 GPT delay
+completed), and the watchpoint/breakpoint
 debug tooling (scatter-copy watch hits; the search entry's, the
 trampoline's, the init entry's and the arming call's instruction,
 return address and arguments, pinning the AH4 ordering).
 peripherals.test.ts pins the four AH4 peripheral contracts
 (engine +0x0C completion status, CKSYS switch bits, subsystem
-ready status, upload completion status). Escalation and lockup
-remain exercised by the fault-injection tests; the stock boot no
-longer reaches them.
-bootregion.test.ts pins the Task AU mapped configuration:
-setBootRegion length validation, erased-by-default reads vs
-mapped registry reads (slot 3 base 0x081CA000 at phys 0x9C,
-terminator magic at phys 0x210), and the boot acceptance —
-descriptor built=1 / count=11 / registered keys 6, the two
-search(3) hits at insns 1,421,852 and 1,421,899, nine channel
-sends, zero faults, and the furthest-point pin (60,120,648
-instructions at the 120M-cycle budget, parked at 0x0400169C,
-host-init not entered, log-level byte 1).
+ready status, upload completion status), the Task AZ operation-
+block contract (model 7: +0x44 request/acknowledge, the posted
+done bits, the +0x00 posted-result bit, firmware RMWs unable to
+latch hardware bits, a withdrawn request never posting), and
+the second GPT block's counter advancing under model 1.
+Escalation and lockup remain exercised by the fault-injection
+tests; the stock boot no longer reaches them.
+bootregion.test.ts pins the Task AU mapped configuration as
+advanced by Task AZ: setBootRegion length validation,
+erased-by-default reads vs mapped registry reads (slot 3 base
+0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
+the boot acceptance — descriptor built=1 / count=11 /
+registered keys 6, the first two search(3) hits at insns
+1,421,852 and 1,421,899 (eight searches in total), nine channel
+sends, host-init entered once with log-level byte 4, the single
+UsageFault at address 0x50, and the furthest-point pin (halted
+in WFI at 2,602,848 instructions, pc 0x082676D0, ipsr 6).
