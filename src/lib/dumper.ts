@@ -183,8 +183,9 @@ export async function dumpFlashRegion(
       3000,
     );
 
-    // Response payload: [status(1), storageType(1), pageCount(1), addr(4), data(256)]
-    if (resp.payload.length < 7 + 256 || resp.payload[0] !== 0) {
+    // Response payload: [status(1), storageType(1), pageCount(1), addr(4), reserved(1), data(256)]
+    // Real Airoha hardware sends an 8-byte header (reserved byte 0x00 at offset 7 before the 256-byte page).
+    if (resp.payload.length < 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
       const statusStr =
         status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";
@@ -196,7 +197,7 @@ export async function dumpFlashRegion(
         `Flash read failed at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
       );
     }
-    out.set(resp.payload.subarray(7, 7 + 256), i * 256);
+    out.set(resp.payload.subarray(8, 8 + 256), i * 256);
 
     if (i % 8 === 0 || i + 1 === pageCount) {
       const done = i + 1;

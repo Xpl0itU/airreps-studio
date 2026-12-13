@@ -985,14 +985,25 @@ describe("Huilian (StarFun) protocol & LFSR crypto", () => {
 });
 
 describe("Browser read-only firmware dumper", () => {
-  it("dumps ROFS header region from DemoTransport", async () => {
+  it("dumps ROFS header region from DemoTransport using hardware-true 8-byte 0x0403 header", async () => {
     const transport = new DemoTransport("865.8");
     const race = new RaceClient(transport);
+    const responses: { cmd: number; type: number; payload: Uint8Array }[] = [];
+    race.onFrame((f) => {
+      if (f.cmd === RACE_CMD.STORAGE_PAGE_READ && f.type === 0x5b) {
+        responses.push(f);
+      }
+    });
     const bytes = await dumpFlashRegion(race, 0x0046f000, 512, {
       onProgress: () => {},
     });
     expect(bytes.length).toBe(512);
     expect(new TextDecoder().decode(bytes.subarray(0, 4))).toBe("ROFS");
+    expect(responses.length).toBe(2);
+    for (const f of responses) {
+      expect(f.payload.length).toBe(8 + 256);
+      expect(f.payload[7]).toBe(0x00);
+    }
     await race.close();
   });
 
