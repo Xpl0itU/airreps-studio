@@ -126,9 +126,11 @@ FUNCTIONS = [
 # NOTE on generations: the corpus files named unpacked_*_ultra_fota.bin.raw
 # are the v1.4.x-era ULTRA (NVDM tag "...ULTRA"), NOT v1.5.0. The baseline
 # "ultra" images below are therefore unpacked here from the shipped
-# v1.5.0 packages in public/firmware/; the v1.4.x corpus raws are kept
-# as a second reference because the §3 code patches are byte-identical
-# across generations (catalogue §7), so the native forms must match both.
+# v1.5.0 packages preserved in public/firmware/ultra-v150/ (upstream
+# v1.9.0 replaced the top-level *_ultra_fota.bin packages with ULTRA
+# v1.6.0); the v1.4.x corpus raws are kept as a second reference
+# because the §3 code patches are byte-identical across generations
+# (catalogue §7), so the native forms must match both.
 IMAGES = {
     ("865", "stock"): CORPUS / "unpacked_V310.1.865.10_fota.bin.raw",
     ("865", "ultra14"): CORPUS / "unpacked_V310.1.865.10_ultra_fota.bin.raw",
@@ -136,8 +138,8 @@ IMAGES = {
     ("705", "ultra14"): CORPUS / "unpacked_V310.1.705.59_ultra_fota.bin.raw",
 }
 ULTRA150_PKG = {
-    "865": WORK / "public/firmware/V310.1.865.10_ultra_fota.bin",
-    "705": WORK / "public/firmware/V310.1.705.59_ultra_fota.bin",
+    "865": WORK / "public/firmware/ultra-v150/V310.1.865.10_ultra_fota.bin",
+    "705": WORK / "public/firmware/ultra-v150/V310.1.705.59_ultra_fota.bin",
 }
 
 
@@ -225,8 +227,8 @@ def build_ultra_unpacked(model: str, workdir: Path) -> bytes:
         "705": WORK / "public/firmware/V310.1.705.59_fota.bin",
     }[model]
     ultra_pkg = {
-        "865": WORK / "public/firmware/V310.1.865.10_ultra_fota.bin",
-        "705": WORK / "public/firmware/V310.1.705.59_ultra_fota.bin",
+        "865": WORK / "public/firmware/ultra-v150/V310.1.865.10_ultra_fota.bin",
+        "705": WORK / "public/firmware/ultra-v150/V310.1.705.59_ultra_fota.bin",
     }[model]
     out_pkg = workdir / f"ultra14_{model}.bin"
     out_raw = workdir / f"ultra14_{model}.raw"

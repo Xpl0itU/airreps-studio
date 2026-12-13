@@ -277,3 +277,137 @@ and their profile-locked UI ship as upstream catalog data, untouched.
 - Upstream head after this merge: `8459557b6670764a38c8c34e67117dc99a83eaf7`
   (v1.8.2) — the sync state file's `last_integrated_upstream_sha` should
   advance to it.
+
+---
+
+# Part II — Upstream v1.9.0 → v1.9.1 + PEQ fix
+
+Scope: upstream range `8459557` (v1.8.2, last integrated) →
+`14acf9e5f39a14d597b4f5f796ed6bb53b67d414`. Upstream commits:
+`1de5dea` (v1.9.0), `79cd71e` (v1.9.1), `14acf9e` (PEQ fix, PR #7).
+Merged into fork main under the standing rule. Range totals:
+17 files, +1,817 / −590. The ULTRA v1.6.0 firmware catalogue for
+this range is in `docs/ultra-delta-catalogue.md` §13.
+
+## 7. The three commits at a glance
+
+### v1.9.0 (`1de5dea`) — ULTRA v1.6.0
+
+| Class | Files |
+|---|---|
+| Payload | 3 replaced packages: `public/firmware/V310.1.{865.10,705.59,605.27}_ultra_fota.bin` (ULTRA v1.5.0 → v1.6.0; +1,024 / +1,024 / +768 bytes) |
+| Builder | `scripts/build_ultra_v160.py` (+334), `scripts/verify_ultra_v160.py` (+506) — catalogued, not adopted (§9) |
+| Builder source | `scripts/magicpairing/{magicpairing.c, siv_crypto.c, trampoline.S, airoha_targets.h}` — rename-merged by git into our `decomp/src/magicpairing/` (§8) |
+| Catalog data | `src/lib/models.ts` (v1.6.0 version strings, release notes, header-SHA `sha256` fields) |
+| Host | `bridge/macos/AirRepsBridge.swift`, `package.json` (version bumps) |
+
+### v1.9.1 (`79cd71e`) — compact collapsible Firmware Catalog
+
+| Class | Files |
+|---|---|
+| UI/host | `src/tabs/FirmwareTab.tsx` (562 lines changed: catalog groups become compact collapsible rows — chevron header, expand-on-click detail block) + version bumps |
+
+### `14acf9e` — PEQ activation fix (PR #7)
+
+| Class | Files |
+|---|---|
+| UI/host | `src/lib/peq.ts` (`saveCustomSlot()` now delegates to a new `saveCustomSlotDetailed()` returning `{ok, groupIndex, activated}`; activation failure is caught, not thrown), `src/tabs/EqTab.tsx` (save flow activates the registered hardware group and syncs the UI from the result), `src/lib/dspControls.test.ts` (+77), `src/i18n.tsx` (+3 keys) |
+
+## 8. Merge notes (Part II)
+
+Three content conflicts, all resolved as unions:
+
+- **`src/tabs/FirmwareTab.tsx` (1 hunk).** Upstream's collapsible
+  row header replaced our old card header mid-region, and our
+  separate "Official Stock" list is superseded by upstream's
+  unified groups (official is now a group). Resolution: upstream's
+  structure taken whole; the fork's **Custom source-built
+  firmware** section (200 lines: badges, audit block, changes
+  listing, follow-ups, Load → flash path) re-inserted immediately
+  after the unified groups list. Custom entries still join
+  `catalogAll`, are split out by `isCustomFirmwareEntry` into
+  `customCatalog` (excluded from `otherModCatalog`), and render
+  only in the Custom section — no double rendering (custom entries
+  are `channel: "community-mod"`, never `recommended`).
+- **`decomp/src/magicpairing/magicpairing.c` (23 hunks) and
+  `siv_crypto.c` (4 hunks).** Git rename-detected upstream's
+  `scripts/magicpairing/` changes onto our relocated source —
+  which is exactly the adaptation surface. The union is our
+  815-line F3/F5/P1–P6 module **plus** upstream's case-sounds
+  surface (+104 lines: `mp_case_tone_cfg/vol`,
+  `mp_send_aacp_ctrl`, `mp_aacp_post_reg_hook`,
+  `mp_aacp_handle_ctrl`, the 0x3A branch in
+  `mp_aacp_handle_ext`), stored in the FC20 record's spare bytes
+  so the 100-byte layout and `mp_prov_migrate` are untouched.
+  Kept ours where upstream is a subset or older: the CID 0x0030
+  handshake framing/status codes, scoped DeleteKeys + P6
+  diagnostics, periodic RPA rotation, SIV entirely (upstream's
+  `siv_crypto.c` change is cosmetic — comment wording and a
+  ternary carry form; ours is the shipped-binary-verified form,
+  kept byte-for-byte). Validation: segment build Gate 2 PASS on
+  both models (module 5,052 B of the 8,064 B cave), Unicorn
+  harness 66/66 on both models (incl. the 27 any-device + 4
+  migration checks), targeted case-sound checks 7/7 per model
+  (post-reg pushes defaults 0x31=0x01 / 0x40=100; writes echo,
+  persist and AWS-sync; unknown ID falls back to stock; 0x3A
+  bearer handled).
+- **`airoha_targets.h` / `trampoline.S` auto-merged cleanly**:
+  upstream's new case-sound addresses (`ADDR_AACP_POST_REG`,
+  `ADDR_AACP_UNK_CTRL_RESUME/FMT` for all three targets) and
+  trampolines landed; our DID legacy-vendor defines survived.
+
+**Adaptation — v1.5.0 package preservation.** The merge replaced
+the top-level `*_ultra_fota.bin` packages our tooling treats as
+the shipped v1.5.0 (Gate-2 oracle baselines in
+`decomp/tools/verify_ultra_native.py`, the oracle's default ROFS
+asset source in `verify_ultra_oracle.py`, CI corpus staging in
+`scripts/ci/stage_corpus.py`). The v1.5.0 packages are preserved
+verbatim at `public/firmware/ultra-v150/` (SHA-256s match
+catalogue §1: 865 `917cc531…`, 705 `feea187a…`, 605 `e7a3e5a0…`)
+and all three consumers were repointed. CI staging and the custom
+build therefore behave exactly as before the merge.
+
+**CUSTOM.v1 flags.** No claim in the CUSTOM.v1 listing changes
+(it is a v1.5.0-baseline build and says so). Noted for the next
+custom build: the listing should gain Charging Case Sounds (now
+in our source via this union), and the Gate-2 oracle baseline
+needs a conscious v1.5.0-vs-new-module decision.
+
+## 9. Dispositions (Part II)
+
+- `build_ultra_v160.py` / `verify_ultra_v160.py`: **catalogued,
+  not adopted** — reference/verification material under the
+  source-only + independence rules, same status as upstream's
+  other builders. (The verifier also cannot run against our union
+  module as-is: it expects upstream's tree layout and Msg
+  framing.)
+- ULTRA v1.6.0 behaviours: Mac-first provisioning and
+  Forget-Device rotation were already ours in superset form
+  (catalogue §13.3); case sounds were **ported** by adopting
+  upstream's implementation into our source module in this merge
+  (it is our own D3 design, §13.3c) and harness-validated there.
+- The three v1.6.0 packages ship as upstream catalog data,
+  merged as-is.
+
+## 10. PEQ fix (`14acf9e`) — virtual-device follow-up assessment
+
+The fix is host-side orchestration: `saveCustomSlotDetailed()`
+returns the registered 1-based group index (0xE402 table) and
+whether activation via RACE `HOSTAUDIO_MMI_SET_ENUM` (payload
+`[0,0,index]`, success = response `payload[2] === 0`) succeeded;
+EqTab's save flow now activates and syncs from that result.
+
+**No matching change is needed in our virtual device**
+(`emulator/virtualDevice.ts`). It already models exactly this
+surface: on `HOSTAUDIO_MMI_SET_ENUM` it stores `peqGroup =
+payload[2]` and responds `[0,0,0]`; on `HOSTAUDIO_MMI_GET_ENUM`
+it responds `[0,0,0,peqGroup]` (the ≥4-byte form
+`PeqController.getGroupIndex` requires); the NVKEY coefficient
+writes, 0xE402 group-table writes and peer relay that the save
+path performs were already answered by the earlier DSP-controls
+work. EqTab's new sync reads the activation result from the save
+call's return value — it issues no new device traffic beyond the
+SET_ENUM the device already handled. Upstream's own new
+`dspControls.test.ts` mock implements the same SET_ENUM/GET_ENUM
+behaviour, which cross-confirms the device model. Follow-up:
+none.

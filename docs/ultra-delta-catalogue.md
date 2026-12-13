@@ -420,3 +420,153 @@ Model-specific shape, vs the 865/705 pattern:
   (`decomp/tools/verify_magicpairing_oracle.py`,
   `decomp/tools/oracle_upstream/`). The 605 source build itself is
   named exception E-605 in `decomp/tools/oracle_upstream/README.md`.
+
+## 13. Addendum (2026-12-13): ULTRA v1.6.0 — upstream v1.9.0
+
+Upstream v1.9.0 replaced the three top-level `*_ultra_fota.bin`
+packages with ULTRA **v1.6.0** (whole-file SHA-256: S865
+`ffb9b5fb…`, S705 `a276647f…`, S605 `0b0fe392…`; sizes 1,613,568 /
+1,591,552 / 1,667,840). Header TLV 0x0013 and NVDM FC06 both read
+`…ULTRA.v1.6.0`. Measured with the repo unpacker (header + segment
+SHAs verify on all three). The v1.5.0 packages are preserved at
+`public/firmware/ultra-v150/` — our Gate-2 oracle, CI staging and
+the CUSTOM.v1 build inputs still reference that generation, and
+`scripts/ci/stage_corpus.py`, `decomp/tools/verify_ultra_native.py`
+and `decomp/tools/verify_ultra_oracle.py` were repointed at the
+preserved copies in the same merge.
+
+Headline: **v1.6.0 is a MagicPairing-module-only release.** DSP0 and
+ROFS are byte-identical to v1.5.0 on all three models (ROFS SHA-256
+`82edc4e2…`, the §6 chime set); NVDM differs from v1.5.0 in exactly
+**2 bytes** (the FC06 version-tag digit `5`→`6` plus the record's
+checksum byte, +1). Everything else is the recompiled module and
+its hook sites.
+
+### 13.1 CM4 delta vs v1.5.0 (S865 / S705)
+
+- Module cave (0x1F80 at 0x0822F300 / 0x0822F2E0): recompiled from
+  the v1.6.0 source — 4,757 B (865) / 4,758 B (705) differ inside
+  the cave.
+- Outside the cave, **only hook sites**: the nine v1.5.0 sites with
+  retargeted branch/pointer encodings (1–3 B each, incl. the two
+  ATCI stub pointers), plus **two new D3 sites**:
+  - BL at 0x0825AA46 (865) / 0x082574FA (705): stock instruction
+    (`01f0e3fb` / `01f0a3fb`) → `mp_aacp_post_reg_hook`.
+  - B at 0x0825AB06 (865) / 0x082575B2 (705): stock bytes
+    `31490097` → `mp_aacp_ctrl_trampoline`.
+- Vs stock the totals are 8,028 B / 141 ranges (865) and 8,024 B /
+  145 ranges (705): the §3 + §4 v1.5.0 delta with the module
+  recompiled and the two D3 hooks added. The three code patches
+  (gate / popup / swipe) and the name rodata are unchanged from
+  v1.5.0 — no outside-cave diff beyond the hook sites.
+
+### 13.2 CM4 delta vs v1.5.0 (S605)
+
+4,770 B total, again module + hooks only. The 605 module lives in
+the AT+EAUDIO `.text` cave at flash 0x08171BF8 (§12); upstream's
+v1.6.0 builder expresses its 605 addresses **offset +0xBE000 from
+the true flash VMAs** — verified at all ten hook sites and the
+cave base (e.g. builder "cave 0x0822FBF8" = flash 0x08171BF8,
+builder "post-reg hook 0x08259564" = flash 0x0819B564). The module
+**grew**: v1.5.0 occupied up to ~0x081729DA (0xFF beyond), v1.6.0
+extends to ~0x08172F2C, still inside the cave's free space. Eight
+v1.5.0 hook sites retargeted (2 B each: gap-key pointer
+0x08161224, AACP trampoline 0x0819B592, send-0031 0x0819B946,
+init 0x0819BA40, AWS RX 0x0819C562, BLE adv 0x0819FEC2, info-rsp
+0x081BB9CA, ATCI pointer 0x0824F8CC) plus the two new D3 sites
+(BL 0x0819B564, was `01f084fb`; B 0x0819B61A, was `31490097`).
+
+### 13.3 The three headline behaviours
+
+**(a) Mac-first iCloud Connect.** The v1.6.0 SendKeys handler
+accumulates provisioning TLVs across multiple 0x0031 packets /
+connections (accKey-only → inert, accHint-only → provisioned),
+adopts the host ratchet TLV in all forms, keeps scoped DeleteKeys
+and the complete RequestKeys mask handling. This is our P1–P4
+design, re-implemented upstream (the builder docstring credits
+it). Divergences from our P1–P6 source: upstream's CID 0x0030
+Msg1→Msg3 handshake keeps the v1.5.0-era framing and status
+numbering (ours was reworked and is the harness-proven superset);
+upstream has no P6 diagnostics (NVKEY 0xFC21 event mirror); record
+migration exists on both sides (theirs `mp_prov_migrate`, same
+shape); link-key cache is 8 slots (theirs) vs 4 (ours). No
+Mac-first case was found that our implementation lacks.
+
+**(b) Forget-Device BLE ID rotation.** On a full DeleteKeys
+(0x0032, untyped / full class): zero the FC-cloud wire key and
+master address, regenerate IRK + EncKey (the F3 behaviour), clear
+the link-key cache, and rotate the current BLE RPA from the new
+IRK (`mp_rotate_ble_rpa`: fresh 3-byte prand, `ah(IRK, prand)`,
+set random address). The BLE identity rotation is a direct
+consequence of IRK regeneration — there is no separate identity
+record or store. Trigger is host Forget; scoped (P4) deletes do
+not rotate. Our F3 already did all of this, plus periodic RPA
+rotation ours adds in `mp_ble_adv_encrypt`; nothing new to port.
+
+**(c) iOS Charging Case Sounds — our D3, implemented upstream.**
+Upstream implemented exactly the mechanism our
+`docs/case-analysis.md` §4/D3 root-caused and §5/B1 + §7 designed
+(the builder docstring credits the "D3 surface fix"):
+
+- **State push:** a BL hook at the tail of the AACP 0x000F
+  notification-registration path calls `mp_aacp_post_reg_hook`,
+  which runs the stock post-reg routine, then pushes AACP control
+  packets for **0x31** (case-tone config) and **0x40** (case-tone
+  volume) in the format `04 00 04 00 09 00 <id> <val> 00 00 00` —
+  byte-for-byte the shape our emulator model
+  (`emulator/aacpCaseSounds.ts`) specified. This is the push whose
+  absence greyed out the iOS toggle.
+- **Writes:** a B hook on the AACP 0x0009 unknown-control fallback
+  (`mp_aacp_ctrl_trampoline` → `mp_aacp_handle_ctrl`): 0x31 accepts
+  0x01 (on) / 0x02 (off) — any other value re-pushes the current
+  state; 0x40 clamps 0..100. Writes apply, echo in genuine style,
+  persist, and AWS-sync to the partner bud. Unknown control IDs
+  fall through to the stock unknown-control path.
+- **Second bearer:** opcode 0x3A in `mp_aacp_handle_ext` accepts
+  the direct case-sound packet — both the short form and the long
+  `12 3A 00 01 00 08 [setting]` form from the protocol record —
+  with 0x00 = on / 0x01 = off mapped onto the same 0x31 state and
+  echoed on the control bearer: the cross-bearer sync our model
+  required.
+- **State:** the FC20 record's spare bytes, as our §7 proposed —
+  `reserved[1]` = tone config (0/1 = on, 2 = off), `pad[0]` =
+  volume + 1 (0 = default 100). The record stays exactly 100
+  bytes, so v1.5.0 records are compatible and zero-filled legacy
+  bytes read as the defaults (on / 100).
+
+**Verdict: this validates the D3 analysis** — the root cause (no
+post-registration 0x31/0x40 state push), the packet bytes, the
+values, both bearers, and the persistence design all match.
+Differences are of degree, not kind: (1) hook point — upstream
+hooks the registration tail and calls the stock routine first,
+where our §7.2 sketched appending to the stock push blob; the
+wire result is the same and upstream's is cleaner; (2) upstream
+AWS-syncs tone state to the partner bud, which our design left
+local; (3) scope — v1.6.0 fixes the iOS *surface* only. The
+audible gating of our B2 (per-event VP gating on 0x31) and B3
+(lid-open silence) is **not** in v1.6.0, exactly the limit §7.4
+stated for a B1-only fix; B2/B3 remain design-only on both sides.
+
+**Port status:** the case-sounds surface was adopted into our
+source module (`decomp/src/magicpairing/`) as part of the v1.9.x
+merge union and validated there (Gate 2 PASS, harness 66/66,
+targeted case-sound checks 7/7 per model) — our tree now carries
+D3 as source. The rest of v1.6.0 needed no port: (a) and (b) were
+already ours in superset form.
+
+### 13.4 Dispositions
+
+- `scripts/build_ultra_v160.py` / `scripts/verify_ultra_v160.py`:
+  catalogued reference only, never build paths (source-only rule).
+  Note the verifier targets upstream's own tree layout and Msg
+  framing, so it cannot verify our union module as-is; the fork's
+  segment build + Unicorn harness are the applicable gates.
+- `models.ts` `sha256` for the v1.6.0 entries is again the package
+  **header SHA field**, not the whole-file SHA-256 (verified on
+  all three) — the v1.8.0 quirk persists upstream.
+- CUSTOM.v1 is unaffected: it is a v1.5.0-baseline build and its
+  listing says so; no claim in it changes. Two flags for the next
+  custom build: its listing should gain case sounds (now in our
+  source), and the Gate-2 oracle baseline (v1.5.0 vs the new
+  module) needs a conscious decision, since the module envelope
+  now legitimately differs from v1.5.0 by the D3 additions.

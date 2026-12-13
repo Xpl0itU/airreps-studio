@@ -16,10 +16,13 @@ directory, so this helper rebuilds it from what the repo commits:
       (the value the build itself asserts) before it is unpacked.
 
   ULTRA v1.5.0 S865/S705 raws
-      Unpacked from the committed public/firmware/*_ultra_fota.bin
-      packages (those files ARE the shipped v1.5.0 builds). Each
-      package's SHA-256 must equal the value recorded in
-      docs/ultra-delta-catalogue.md §1 before it is unpacked.
+      Unpacked from the committed public/firmware/ultra-v150/
+      *_ultra_fota.bin packages (those files ARE the shipped
+      v1.5.0 builds, preserved under ultra-v150/ when upstream
+      v1.9.0 replaced the top-level *_ultra_fota.bin packages
+      with ULTRA v1.6.0). Each package's SHA-256 must equal the
+      value recorded in docs/ultra-delta-catalogue.md §1 before
+      it is unpacked.
 
   ULTRA v1.4.x S865/S705 raws  (--for verify only)
       The shipped v1.4.x packages are not committed anywhere in
@@ -222,7 +225,7 @@ def main():
             cfg = bu.MODELS[model]
             tag = cfg["stock_tag"].decode()
             stock_rel = f"public/firmware/{tag}_fota.bin"
-            ultra150_rel = f"public/firmware/{tag}_ultra_fota.bin"
+            ultra150_rel = f"public/firmware/ultra-v150/{tag}_ultra_fota.bin"
 
             stock_pkg = read_verified_pkg(
                 stock_rel, cfg["stock_sha"], f"{model} stock")

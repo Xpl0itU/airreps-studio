@@ -595,8 +595,9 @@ def main():
                          "\"AirPods Pro\" for 865/705, \"AirPods\" for 605)")
     ap.add_argument("--rofs-assets-from",
                     help="shipped ULTRA package to take ROFS contents from "
-                         "(default for ultra150: the committed public/firmware "
-                         "ULTRA package of the same model)")
+                         "(default for ultra150: the committed "
+                         "public/firmware/ultra-v150 ULTRA v1.5.0 package "
+                         "of the same model)")
     ap.add_argument("--verify-against", help="reference package to diff against")
     ap.add_argument("--verify-only", action="store_true",
                     help="only run --verify-against on --out (no build)")
@@ -674,6 +675,7 @@ def main():
             require(args.profile == "ultra150",
                     "--rofs-assets-from is required for this profile")
             assets_pkg = str(SCRIPTS.parent / "public" / "firmware" /
+                             "ultra-v150" /
                              (stock_tag.decode() + "_ultra_fota.bin"))
         asset_raw = unpack(Path(assets_pkg).read_bytes(), kv, bounds)
         if args.model == "605":
