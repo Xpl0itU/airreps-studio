@@ -18,6 +18,7 @@ const EN = {
   "common.left": "Left",
   "common.right": "Right",
   "common.case": "Case",
+  "common.headphones": "Headphones",
   "common.center": "Center",
   "common.primary": "Primary",
   "common.partner": "Partner",
@@ -169,6 +170,7 @@ const EN = {
   "hero.lowBattery": "Low · {items}",
   "hero.lrGap": "L/R differ by {gap} pts",
   "hero.bothLinked": "Both buds linked. Changes reach left and right.",
+  "hero.singleUnitConnected": "Single-unit headset connected.",
   "hero.partnerNotLinked":
     "Partner bud not linked. Settings reach the primary bud only; take both buds out.",
   "hero.stopChime": "Stop chime",
@@ -305,6 +307,12 @@ const EN = {
   "controls.empCaptionOn": "Multipoint on · up to two devices",
   "controls.empCaptionOff": "Multipoint off · one device at a time",
   "controls.empCaptionUnknown": "Second-device support not reported",
+  "controls.empCaptionBuiltIn": "Multipoint built in · always on (2–3 devices)",
+  "controls.empAlwaysOn": "Always on",
+  "controls.empOnBadge": "On",
+  "controls.empOffBadge": "Off",
+  "controls.empBuiltInNotice":
+    "Multipoint is built in and always on with this firmware (865.10 / S865 / ULTRA builds). Setting 36 has no off-switch here, so the earbuds report 0xFF and keep 2–3 device multipoint and iCloud Connect active automatically. There’s nothing to toggle: just pair your second device from its Bluetooth settings.",
   "controls.switchingSetup": "Switching setup",
   "controls.switchingSetupDesc":
     "One click {steps}. Settings this firmware doesn’t expose are skipped.",
@@ -361,6 +369,11 @@ const EN = {
   "controls.spatialAudio": "Spatial Audio",
   "controls.htHeadTracked": "Head Tracked",
   "controls.htFixed": "Fixed",
+  "controls.htBothBudsHint":
+    "Wear both earbuds first. The firmware ignores spatial audio changes while a bud is out of your ear.",
+  "controls.htNotSwitched": "Spatial audio didn’t switch to {label}",
+  "controls.htNotSwitchedBody":
+    "The earbuds stayed on {kept}. Put both earbuds in your ears and try again; the firmware ignores spatial audio changes while a bud is out of your ear.",
   "controls.headGestures": "Head Gestures",
   "controls.headGesturesDesc": "Nod to accept, shake to decline.",
   "controls.headGesturesHrDesc": "Nod or shake your head to answer calls.",
@@ -396,7 +409,15 @@ const EN = {
 
   "controls.pressSensTiming": "Press Sensitivity & Timing",
   "controls.pressSensDesc":
-    "How firmly the stems respond to a squeeze. Saves a moment after you stop dragging.",
+    "How hard you need to squeeze the stems. Higher % = more sensitive, so a lighter press registers; lower % needs a firmer press. Default is 75%. Saves automatically when you let go of the slider, no Apply button needed.",
+  "controls.pressSaved": "{side} press sensitivity saved · {value}%",
+  "controls.pressResetDone": "{side} press sensitivity reset to {value}%",
+  "controls.pressNotApplied": "{side} press sensitivity didn’t change",
+  "controls.pressNotAppliedBody":
+    "The earbuds still report {value}%. Make sure both buds are connected, then try again.",
+  "controls.pressResetBtn": "Reset ({value}%)",
+  "controls.pressResetTitle": "Reset {side} to the {value}% default",
+  "controls.pressDefaultMark": "Default ({value}%)",
   "controls.leftStem": "Left stem",
   "controls.rightStem": "Right stem",
   "controls.light": "Light",
@@ -489,7 +510,11 @@ const EN = {
   "dsp.latencyFailed": "Couldn’t update latency",
   "dsp.chimeTitle": "Global Chime & Prompt Volume",
   "dsp.chimeDesc":
-    "Adjust loudness of all connect, ANC, and battery chimes live on both buds (NVKEY 0xE084, stock 13/15).",
+    "Sets the loudness of every connect, noise-control and low-battery chime on both buds (NVKEY 0xE084, stock 13/15). Lower it to tame loud firmware sound effects; the change applies immediately, no reflash needed.",
+  "dsp.chimeHowTo":
+    "Drag the slider, then press Save. Toggle noise control to hear the new level.",
+  "dsp.chimeQuiet": "Quiet (0)",
+  "dsp.chimeLoud": "Loud (15)",
   "dsp.chimeUnsupported": "Not reported on this firmware.",
   "dsp.chimeLevel": "Chime level",
   "dsp.saveChimeLevel": "Save Chime Level",
@@ -1078,6 +1103,7 @@ const ZH: Record<MessageKey, string> = {
   "common.left": "左耳",
   "common.right": "右耳",
   "common.case": "充电仓",
+  "common.headphones": "耳机",
   "common.center": "中置",
   "common.primary": "主耳",
   "common.partner": "副耳",
@@ -1227,6 +1253,7 @@ const ZH: Record<MessageKey, string> = {
   "hero.lowBattery": "低电量 · {items}",
   "hero.lrGap": "左右耳电量差 {gap}%",
   "hero.bothLinked": "双耳已互联，修改将同步写入左右耳。",
+  "hero.singleUnitConnected": "单机头戴式耳机已连接。",
   "hero.partnerNotLinked":
     "副耳未连接，设置仅作用于主耳，请取出双耳。",
   "hero.stopChime": "停止发声",
@@ -1359,6 +1386,12 @@ const ZH: Record<MessageKey, string> = {
   "controls.empCaptionOn": "一拖二已开启 · 最多同时连接两台设备",
   "controls.empCaptionOff": "一拖二已关闭 · 仅连接单台设备",
   "controls.empCaptionUnknown": "当前固件未上报一拖二状态",
+  "controls.empCaptionBuiltIn": "一拖二已内置 · 始终开启（2–3 台设备）",
+  "controls.empAlwaysOn": "始终开启",
+  "controls.empOnBadge": "已开启",
+  "controls.empOffBadge": "已关闭",
+  "controls.empBuiltInNotice":
+    "该固件（865.10 / S865 / ULTRA 版本）内置一拖二并始终开启。设置项 36 在此固件上没有开关，因此返回 0xFF，耳机会自动保持 2–3 台设备连接与 iCloud 互联。无需任何设置，直接在第二台设备的蓝牙设置中配对即可。",
   "controls.switchingSetup": "一键配置一拖二切换",
   "controls.switchingSetupDesc":
     "一键执行：{steps}。固件不支持的项会自动跳过。",
@@ -1414,6 +1447,11 @@ const ZH: Record<MessageKey, string> = {
   "controls.spatialAudio": "空间音频",
   "controls.htHeadTracked": "头部追踪",
   "controls.htFixed": "固定空间",
+  "controls.htBothBudsHint":
+    "请先佩戴好双耳。耳机未入耳时，固件会忽略空间音频切换。",
+  "controls.htNotSwitched": "空间音频未切换至「{label}」",
+  "controls.htNotSwitchedBody":
+    "耳机仍保持「{kept}」。请将双耳都戴入耳中后重试；耳机未入耳时固件会忽略空间音频切换。",
   "controls.headGestures": "头部手势 (点头/摇头)",
   "controls.headGesturesDesc": "点头接听来电，摇头拒接。",
   "controls.headGesturesHrDesc": "来电时点头或摇头控制接听/拒接。",
@@ -1448,7 +1486,14 @@ const ZH: Record<MessageKey, string> = {
 
   "controls.pressSensTiming": "按压力度与响应速度",
   "controls.pressSensDesc":
-    "调节捏按耳柄的触发灵敏度，松手后自动保存至耳机。",
+    "调节捏按耳柄所需的力度。数值越高越灵敏，轻按即可触发；数值越低需要越用力按压。默认 75%。松开滑块后自动保存，无需点击应用。",
+  "controls.pressSaved": "{side}按压灵敏度已保存 · {value}%",
+  "controls.pressResetDone": "{side}按压灵敏度已重置为 {value}%",
+  "controls.pressNotApplied": "{side}按压灵敏度未改变",
+  "controls.pressNotAppliedBody": "耳机仍上报 {value}%。请确认双耳均已连接后重试。",
+  "controls.pressResetBtn": "重置（{value}%）",
+  "controls.pressResetTitle": "将{side}重置为默认 {value}%",
+  "controls.pressDefaultMark": "默认（{value}%）",
   "controls.leftStem": "左耳柄",
   "controls.rightStem": "右耳柄",
   "controls.light": "轻按",
@@ -1538,7 +1583,10 @@ const ZH: Record<MessageKey, string> = {
   "dsp.latencyFailed": "延迟更新失败",
   "dsp.chimeTitle": "全局提示音音量",
   "dsp.chimeDesc":
-    "实时调整双耳连接、切换降噪与低电量提示音的响度（NVKEY 0xE084，原厂默认 13/15）。",
+    "调整双耳连接、切换降噪与低电量等全部提示音的响度（NVKEY 0xE084，原厂默认 13/15）。可降低固件过响的提示音，立即生效，无需重新刷机。",
+  "dsp.chimeHowTo": "拖动滑块后点击保存。切换一次降噪模式即可试听新音量。",
+  "dsp.chimeQuiet": "最小 (0)",
+  "dsp.chimeLoud": "最大 (15)",
   "dsp.chimeUnsupported": "当前固件未上报该参数。",
   "dsp.chimeLevel": "提示音档位",
   "dsp.saveChimeLevel": "保存提示音音量",

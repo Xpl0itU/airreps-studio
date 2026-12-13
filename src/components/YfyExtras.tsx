@@ -139,6 +139,15 @@ export function YfyExtras({
     timersRef.current[key] = window.setTimeout(run, 450);
   };
 
+  /** Pointer-up / key-up on the slider: write right away instead of waiting for the debounce. */
+  const flushInEarSens = (side: "L" | "R") => {
+    const key = `inEarSens${side}`;
+    const run = pendingWritesRef.current[key];
+    if (!run) return;
+    window.clearTimeout(timersRef.current[key]);
+    run();
+  };
+
   const resetInEarSide = (side: "L" | "R") => {
     const key = `inEarSens${side}`;
     window.clearTimeout(timersRef.current[key]);
@@ -262,19 +271,19 @@ export function YfyExtras({
                     return (
                       <div key={side}>
                         <div className="mb-2 flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-2.5 text-[13.5px] font-medium">
+                          <span className="flex min-w-0 items-center gap-2.5 text-[13.5px] font-medium">
                             {!settings.isAirPodsMax && (
-                              <span className="grid size-7 place-items-center rounded-lg border border-line bg-well text-ink-2">
+                              <span className="grid size-7 flex-none place-items-center rounded-lg border border-line bg-well text-ink-2">
                                 <BudGlyph side={side} size={16} />
                               </span>
                             )}
                             {label}
                           </span>
-                          <span className="flex items-center gap-2">
+                          <span className="flex flex-none items-center gap-2">
                             <span className="font-mono text-[13px] tabular-nums text-ink-2">
                               {busy && (
                                 <span className="mr-1.5 text-[11px] text-ink-3">
-                                  saving…
+                                  {t("common.saving")}
                                 </span>
                               )}
                               {val}%
@@ -287,7 +296,7 @@ export function YfyExtras({
                               title={`Reset ${label.toLowerCase()} to ${IN_EAR_SENSITIVITY_DEFAULT}%`}
                               onClick={() => resetInEarSide(side)}
                             >
-                              Reset
+                              {t("common.reset")}
                             </Button>
                           </span>
                         </div>
@@ -297,8 +306,9 @@ export function YfyExtras({
                           max={100}
                           value={val}
                           onChange={(v) => scheduleInEarSens(side, v)}
+                          onCommit={() => flushInEarSens(side)}
                         />
-                        <div className="mt-1 flex justify-between text-[11px] text-ink-3">
+                        <div className="mt-1 flex justify-between gap-2 text-[11px] text-ink-3">
                           <span>Less sensitive (0%)</span>
                           <span>Default ({IN_EAR_SENSITIVITY_DEFAULT}%)</span>
                           <span>More sensitive (100%)</span>

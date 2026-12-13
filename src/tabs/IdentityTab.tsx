@@ -135,9 +135,11 @@ function PassportCard({ session }: { session: Session }) {
           )}
           <dt>{t("identity.battery")}</dt>
           <dd>
-            {b.hasLR
-              ? `${t("common.left")} ${pct(b.left)} · ${t("common.right")} ${pct(b.right)} · ${t("common.case")} ${pct(b.case)}`
-              : `${t("common.primary")} ${pct(b.primary)} · ${t("common.partner")} ${pct(b.partner)}${b.case !== null ? ` · ${t("common.case")} ${pct(b.case)}` : ""}`}
+            {v.singleUnit
+              ? `${t("common.headphones")} ${pct(b.right ?? b.left ?? b.primary)}`
+              : b.hasLR
+                ? `${t("common.left")} ${pct(b.left)} · ${t("common.right")} ${pct(b.right)} · ${t("common.case")} ${pct(b.case)}`
+                : `${t("common.primary")} ${pct(b.primary)} · ${t("common.partner")} ${pct(b.partner)}${b.case !== null ? ` · ${t("common.case")} ${pct(b.case)}` : ""}`}
           </dd>
         </dl>
       </div>

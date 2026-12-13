@@ -1511,6 +1511,40 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
       ).ok,
     ).toBe(false);
   });
+
+  it("resolves AirPods Max V2 TB (H23 & H21 / AB1561M) OTA URLs, dump presets, and cross-model guards", () => {
+    const h23Urls = getFlyccFotaUrls("152.6.23.41");
+    expect(h23Urls?.project).toBe("H23");
+    expect(h23Urls?.chip).toBe("AB1561M");
+    expect(h23Urls?.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/headset_fota_bin/H23/AB1561M/fota",
+    );
+
+    const h21Urls = getFlyccFotaUrls("V152.6.21.124");
+    expect(h21Urls?.project).toBe("H21");
+    expect(h21Urls?.chip).toBe("AB1561M");
+    expect(h21Urls?.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/headset_fota_bin/H21/AB1561M/fota",
+    );
+
+    expect(
+      checkFotaProjectMatch(
+        "152.6.23.41",
+        "version_string",
+        "H23_cc pro max_AB1561M_V152.6.23.50_FotaPackage.bin",
+      ).ok,
+    ).toBe(true);
+    expect(
+      checkFotaProjectMatch(
+        "152.6.23.41",
+        "version_string",
+        "H22_cc pro max_AB1561M_V152.6.22.131_FotaPackage.bin",
+      ).ok,
+    ).toBe(false);
+
+    const presets = getDumpPresetsForDevice(undefined, "152.6.23.41");
+    expect(presets.find((p) => p.id === "full-4mb")?.length).toBe(0x00400000);
+  });
 });
 
 void RACE_TYPE_RESPONSE;

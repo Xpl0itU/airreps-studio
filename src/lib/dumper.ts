@@ -156,7 +156,7 @@ export function getDumpPresetsForDevice(
   versionHint?: string | null,
 ): DumpPreset[] {
   const hint = `${chipHint ?? ""} ${versionHint ?? ""}`.toUpperCase();
-  if (/AB1561|\bV?152\.|\bH20\b|\bH22\b|\bH230\b/.test(hint)) {
+  if (/AB1561|\bV?152\.|\bH20\b|\bH21\b|\bH22\b|\bH23\b|\bH230\b/.test(hint)) {
     return DUMP_PRESETS_AB1561M;
   }
   if (

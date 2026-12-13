@@ -6,7 +6,6 @@ import {
   Bell,
   Check,
   CircleCheck,
-  Crosshair,
   CircleHelp,
   CircleOff,
   Ear,
@@ -18,8 +17,8 @@ import {
   MessageCircle,
   Mic,
   MonitorSmartphone,
-  RefreshCw,
   Rotate3d,
+  RotateCcw,
   Timer,
   TouchpadOff,
   ShieldCheck,
@@ -42,6 +41,7 @@ import {
 } from "../session";
 import type { HrAncMode, HrClient, HrSettings } from "../lib/hr";
 import {
+  PRESS_SENSITIVITY_DEFAULT,
   YFY_SETTING_ID,
   type AncMode,
   type EmpSwitchMode,
@@ -84,14 +84,39 @@ import { useI18n, type MessageKey } from "../i18n";
 /* Option tables                                                       */
 /* ------------------------------------------------------------------ */
 
-/** What the EMP diagram shows: on/off from setting 36, or "unknown" when it reads 0xFF. */
-type EmpLinkState = "on" | "off" | "unknown";
+/**
+ * What the EMP diagram shows:
+ *   - "on" / "off": reported by the firmware (setting 36, or a future NVKEY read)
+ *   - "builtin": setting 36 reads 0xFF on a build where multipoint is known to be
+ *     always on (865.10 / S865 / ULTRA): there is no off-switch to report
+ *   - "unknown": setting 36 reads 0xFF on any other firmware
+ */
+type EmpLinkState = "on" | "off" | "builtin" | "unknown";
 
 const EMP_CAPTION_KEY: Record<EmpLinkState, MessageKey> = {
   on: "controls.empCaptionOn",
   off: "controls.empCaptionOff",
+  builtin: "controls.empCaptionBuiltIn",
   unknown: "controls.empCaptionUnknown",
 };
+
+/**
+ * 865.10-family builds (incl. S865 and ULTRA variants) keep 2–3 device multipoint
+ * and iCloud Connect permanently active and answer 0xFF for setting 36.
+ */
+const MULTIPOINT_BUILTIN_FW = /865\.10\b|\bS865/i;
+
+function isMultipointBuiltInFirmware(info: YfySession["info"]): boolean {
+  const tags = [
+    info.firmwareVersion,
+    info.fotaCompany,
+    info.modelNumber,
+    ...(info.buildInfo ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return MULTIPOINT_BUILTIN_FW.test(tags);
+}
 
 const HL_DOUBLE_TAP: SelectOption<string>[] = HUILIAN_DOUBLE_TAP_OPTIONS.map(
   (o) => ({ value: o.code, label: o.label }),
@@ -255,7 +280,7 @@ function EmpLink({ state }: { state: EmpLinkState }) {
       <span
         className={cx(
           "absolute inset-0 rounded-full bg-teal transition-opacity duration-300",
-          state === "on" ? "opacity-100" : "opacity-0",
+          state === "on" || state === "builtin" ? "opacity-100" : "opacity-0",
         )}
       />
       <span
@@ -409,8 +434,8 @@ function YfyControls({ session }: { session: YfySession }) {
   const [switchSetup, setSwitchSetup] = useState<
     "confirmed" | "unconfirmed" | null
   >(null);
-  const [pressL, setPressL] = useState(75);
-  const [pressR, setPressR] = useState(75);
+  const [pressL, setPressL] = useState(PRESS_SENSITIVITY_DEFAULT);
+  const [pressR, setPressR] = useState(PRESS_SENSITIVITY_DEFAULT);
   const pressTimers = useRef<Record<string, number>>({});
   const settings = session.settings;
   const view = describeSession(session);
@@ -535,6 +560,34 @@ function YfyControls({ session }: { session: YfySession }) {
   const num = (key: string, id: number) => (v: number) =>
     void write(key, (y) => y.setSetting(id, v));
 
+  const pressSideLabel = (side: "L" | "R") =>
+    side === "L" ? t("controls.leftStem") : t("controls.rightStem");
+
+  /** Confirms a press-sensitivity write with a brief toast (or a warning if it didn't stick). */
+  const reportPress = (
+    side: "L" | "R",
+    requested: number,
+    next: YfySettings | undefined | null,
+    reset = false,
+  ) => {
+    if (!next) return;
+    const actual = side === "L" ? next.pressSensitivityL : next.pressSensitivityR;
+    if (actual !== requested) {
+      toast({
+        tone: "warning",
+        title: t("controls.pressNotApplied", { side: pressSideLabel(side) }),
+        body: t("controls.pressNotAppliedBody", { value: actual }),
+      });
+      return;
+    }
+    toast({
+      tone: "success",
+      title: reset
+        ? t("controls.pressResetDone", { side: pressSideLabel(side), value: actual })
+        : t("controls.pressSaved", { side: pressSideLabel(side), value: actual }),
+    });
+  };
+
   const schedulePress = (side: "L" | "R", v: number) => {
     if (side === "L") setPressL(v);
     else setPressR(v);
@@ -542,25 +595,52 @@ function YfyControls({ session }: { session: YfySession }) {
     window.clearTimeout(pressTimers.current[key]);
     const run = () => {
       delete pressPending.current[key];
-      const id =
-        side === "L"
-          ? YFY_SETTING_ID.PRESS_SENSITIVITY_L
-          : YFY_SETTING_ID.PRESS_SENSITIVITY_R;
-      void write(key, (y) => y.setSetting(id, v));
+      delete pressTimers.current[key];
+      void write(key, (y) => y.setPressSensitivity(side, v)).then((next) =>
+        reportPress(side, v, next),
+      );
     };
     pressPending.current[key] = run;
     pressTimers.current[key] = window.setTimeout(run, 450);
   };
 
-  // Setting 36 reads 0xFF on builds like 865.10: the firmware doesn't say whether
-  // multipoint exists or is on, so show "unknown" rather than a guessed state.
+  /** Pointer-up / key-up on the slider: write right away instead of waiting for the debounce. */
+  const flushPress = (side: "L" | "R") => {
+    const key = `press${side}`;
+    const run = pressPending.current[key];
+    if (!run) return;
+    window.clearTimeout(pressTimers.current[key]);
+    run();
+  };
+
+  const resetPress = (side: "L" | "R") => {
+    const key = `press${side}`;
+    window.clearTimeout(pressTimers.current[key]);
+    delete pressTimers.current[key];
+    delete pressPending.current[key];
+    if (side === "L") setPressL(PRESS_SENSITIVITY_DEFAULT);
+    else setPressR(PRESS_SENSITIVITY_DEFAULT);
+    void write(key, (y) => y.resetPressSensitivity(side)).then((next) =>
+      reportPress(side, PRESS_SENSITIVITY_DEFAULT, next, true),
+    );
+  };
+
+  // Setting 36 reads 0xFF on builds like 865.10: the firmware has no multipoint
+  // switch to report. On 865.10 / S865 / ULTRA builds multipoint is always on;
+  // anywhere else show "unknown" rather than a guessed state. A reported
+  // empEnabled (setting 36 or a future NVKEY read) always wins.
   const empKnown =
     settings.empSwitchSupported && settings.empEnabled !== null;
-  const empState: EmpLinkState = !empKnown
-    ? "unknown"
-    : settings.empEnabled
+  const empReported = settings.empEnabled !== null;
+  const multipointBuiltIn =
+    !empReported && isMultipointBuiltInFirmware(session.info);
+  const empState: EmpLinkState = empReported
+    ? settings.empEnabled
       ? "on"
-      : "off";
+      : "off"
+    : multipointBuiltIn
+      ? "builtin"
+      : "unknown";
 
   // One-click setup: only offered when Smart EMP exists and something is left to write.
   const multipointOff = settings.empSwitchSupported && settings.empEnabled === false;
@@ -842,8 +922,25 @@ function YfyControls({ session }: { session: YfySession }) {
               disabled={Boolean(pending.switchSetup)}
               onChange={(v) => void write("emp", (y) => y.setEmpMultipoint(v))}
             />
+          ) : empState === "builtin" ? (
+            <span className="badge badge-ok whitespace-nowrap">
+              {t("controls.empAlwaysOn")}
+            </span>
+          ) : empState === "on" || empState === "off" ? (
+            <span
+              className={cx(
+                "badge whitespace-nowrap",
+                empState === "on" && "badge-ok",
+              )}
+            >
+              {empState === "on"
+                ? t("controls.empOnBadge")
+                : t("controls.empOffBadge")}
+            </span>
           ) : (
-            <span className="badge">{t("common.notReported")}</span>
+            <span className="badge whitespace-nowrap">
+              {t("common.notReported")}
+            </span>
           )
         }
       >
@@ -926,7 +1023,15 @@ function YfyControls({ session }: { session: YfySession }) {
             </span>
           </div>
         )}
-        {!empKnown && !showSwitchSetupResult && (
+        {!empKnown &&
+          !showSwitchSetupResult &&
+          (empState === "builtin" || empState === "on") && (
+            <div className="notice notice-ok mb-5">
+              <CircleCheck size={16} className="mt-0.5 flex-none" />
+              <span>{t("controls.empBuiltInNotice")}</span>
+            </div>
+          )}
+        {!empKnown && !showSwitchSetupResult && empState === "unknown" && (
           <div className="notice notice-info mb-5">
             <CircleHelp size={16} className="mt-0.5 flex-none" />
             <span>{t("controls.empUnknownNotice")}</span>
@@ -949,7 +1054,7 @@ function YfyControls({ session }: { session: YfySession }) {
                 : t("controls.normalEmpHint")}
               {empState === "unknown"
                 ? t("controls.empUnknownSuffix")
-                : settings.empMode === "smart"
+                : settings.empMode === "smart" && empState !== "builtin"
                   ? t("controls.empSmartSuffix")
                   : ""}
             </p>
@@ -975,7 +1080,7 @@ function YfyControls({ session }: { session: YfySession }) {
             : "lg:col-span-12"
         }
         icon={Rotate3d}
-        eyebrow="Settings 20, 30, 34 & gyro"
+        eyebrow="Settings 20, 30 & 34"
         title={t("controls.spatialAndFeatures")}
       >
         {settings.headTrackingSupported && (
@@ -988,8 +1093,29 @@ function YfyControls({ session }: { session: YfySession }) {
               options={htOptions}
               value={settings.headTracking}
               pending={pending.ht}
-              onChange={(m) => void write("ht", (y) => y.setHeadTracking(m))}
+              onChange={(m) =>
+                void write("ht", async (y) => {
+                  const next = await y.setHeadTracking(m);
+                  if (next.headTracking !== m) {
+                    const label =
+                      htOptions.find((o) => o.value === m)?.label ?? m;
+                    const kept =
+                      htOptions.find((o) => o.value === next.headTracking)
+                        ?.label ?? next.headTracking;
+                    toast({
+                      tone: "warning",
+                      title: t("controls.htNotSwitched", { label }),
+                      body: t("controls.htNotSwitchedBody", { kept }),
+                    });
+                  }
+                  return next;
+                })
+              }
             />
+            <p className="mt-1.5 flex items-start gap-1.5 text-[11.5px] leading-snug text-ink-3">
+              <Ear size={12} className="mt-[2px] flex-none" />
+              <span>{t("controls.htBothBudsHint")}</span>
+            </p>
           </>
         )}
         <div
@@ -1079,78 +1205,28 @@ function YfyControls({ session }: { session: YfySession }) {
             )}
           </div>
         </div>
-        {(settings.headGesturesSupported || settings.headTrackingSupported) && (
+        {settings.headGesturesSupported && (
           <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
-            {settings.headGesturesSupported && (
-              <div>
-                <div className="eyebrow mb-2.5">
-                  {t("controls.answerCallsWith")}
-                </div>
-                <Segmented
-                  label={t("controls.answerCallsWith")}
-                  options={gestureAcceptOptions}
-                  value={settings.headGestureAcceptShake ? "shake" : "nod"}
-                  pending={pending.gestureAccept}
-                  disabled={!settings.headGestures}
-                  onChange={(v) =>
-                    void write("gestureAccept", (y) =>
-                      y.setHeadGestureAccept(v === "shake", settings.headGesturesRaw),
-                    )
-                  }
-                />
-                <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  {t("controls.otherMotionDeclines")}
-                </p>
+            <div>
+              <div className="eyebrow mb-2.5">
+                {t("controls.answerCallsWith")}
               </div>
-            )}
-            {settings.headTrackingSupported && (
-              <div>
-                <div className="eyebrow mb-2.5">
-                  {t("controls.headTrackingGyros")}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    size="sm"
-                    icon={Crosshair}
-                    loading={pending.gyroCal}
-                    onClick={() =>
-                      void write("gyroCal", (y) => y.calibrateGyro()).then(
-                        (r) =>
-                          r &&
-                          toast({
-                            tone: "success",
-                            title: t("controls.gyroCalibrated"),
-                            body: t("controls.gyroCalibratedBody"),
-                          }),
-                      )
-                    }
-                  >
-                    {t("controls.calibrate")}
-                  </Button>
-                  <Button
-                    size="sm"
-                    icon={RefreshCw}
-                    loading={pending.gyroSync}
-                    onClick={() =>
-                      void write("gyroSync", (y) => y.syncGyro()).then(
-                        (r) =>
-                          r &&
-                          toast({
-                            tone: "success",
-                            title: t("controls.gyrosSynced"),
-                            body: t("controls.gyrosSyncedBody"),
-                          }),
-                      )
-                    }
-                  >
-                    {t("controls.syncBothBuds")}
-                  </Button>
-                </div>
-                <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  {t("controls.gyroHint")}
-                </p>
-              </div>
-            )}
+              <Segmented
+                label={t("controls.answerCallsWith")}
+                options={gestureAcceptOptions}
+                value={settings.headGestureAcceptShake ? "shake" : "nod"}
+                pending={pending.gestureAccept}
+                disabled={!settings.headGestures}
+                onChange={(v) =>
+                  void write("gestureAccept", (y) =>
+                    y.setHeadGestureAccept(v === "shake", settings.headGesturesRaw),
+                  )
+                }
+              />
+              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                {t("controls.otherMotionDeclines")}
+              </p>
+            </div>
           </div>
         )}
       </Card>
@@ -1174,37 +1250,64 @@ function YfyControls({ session }: { session: YfySession }) {
                     ["L", t("controls.leftStem"), pressL],
                     ["R", t("controls.rightStem"), pressR],
                   ] as const
-                ).map(([side, label, val]) => (
+                ).map(([side, label, val]) => {
+                  const busy = Boolean(pending[`press${side}`]);
+                  return (
                   <div key={side}>
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="flex items-center gap-2.5 text-[13.5px] font-medium">
-                        <span className="grid size-7 place-items-center rounded-lg border border-line bg-well text-ink-2">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="flex min-w-0 items-center gap-2.5 text-[13.5px] font-medium">
+                        <span className="grid size-7 flex-none place-items-center rounded-lg border border-line bg-well text-ink-2">
                           <BudGlyph side={side} size={16} />
                         </span>
-                        {label}
+                        <span className="truncate">{label}</span>
                       </span>
-                      <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
-                        {pending[`press${side}`] && (
-                          <span className="text-[11px] text-ink-3">
-                            {t("common.saving")}
-                          </span>
-                        )}
-                        {val}%
+                      <span className="flex flex-none items-center gap-2">
+                        <span className="font-mono text-[13px] tabular-nums text-ink-2">
+                          {busy && (
+                            <span className="mr-1.5 text-[11px] text-ink-3">
+                              {t("common.saving")}
+                            </span>
+                          )}
+                          {val}%
+                        </span>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          icon={RotateCcw}
+                          disabled={busy || val === PRESS_SENSITIVITY_DEFAULT}
+                          title={t("controls.pressResetTitle", {
+                            side: label,
+                            value: PRESS_SENSITIVITY_DEFAULT,
+                          })}
+                          onClick={() => resetPress(side)}
+                        >
+                          {t("controls.pressResetBtn", {
+                            value: PRESS_SENSITIVITY_DEFAULT,
+                          })}
+                        </Button>
                       </span>
                     </div>
                     <RangeSlider
-                      label={label}
+                      label={`${label} · ${t("controls.pressSensTiming")}`}
                       min={1}
                       max={100}
                       value={val}
                       onChange={(v) => schedulePress(side, v)}
+                      onCommit={() => flushPress(side)}
                     />
-                    <div className="mt-1 flex justify-between text-[11px] text-ink-3">
-                      <span>{t("controls.light")}</span>
-                      <span>{t("controls.firm")}</span>
+                    {/* 1% = firmest press, 100% = lightest press (FlyCC, verified on Pro 3 V7 TB). */}
+                    <div className="mt-1 flex justify-between gap-2 text-[11px] text-ink-3">
+                      <span>{t("controls.firm")} (1%)</span>
+                      <span>
+                        {t("controls.pressDefaultMark", {
+                          value: PRESS_SENSITIVITY_DEFAULT,
+                        })}
+                      </span>
+                      <span>{t("controls.light")} (100%)</span>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </>
           )}

@@ -138,8 +138,22 @@ const FLYCC_PROJECTS: Readonly<Record<string, FlyccProjectSpec>> = {
     mode: "single-rofs",
     needsFilesystem: true,
   },
+  H23: {
+    project: "H23",
+    chip: "AB1561M",
+    baseDir: "headset_fota_bin",
+    mode: "single-rofs",
+    needsFilesystem: true,
+  },
   H22: {
     project: "H22",
+    chip: "AB1561M",
+    baseDir: "headset_fota_bin",
+    mode: "single-rofs",
+    needsFilesystem: true,
+  },
+  H21: {
+    project: "H21",
     chip: "AB1561M",
     baseDir: "headset_fota_bin",
     mode: "single-rofs",

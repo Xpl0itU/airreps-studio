@@ -439,7 +439,9 @@ export function getFlyccFotaUrls(
     S45: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
     S235: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
     H230: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+    H23: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
     H22: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+    H21: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
     H20: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
   };
   const known = knownChipByProject[project];

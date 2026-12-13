@@ -177,7 +177,7 @@ export function BatteryRing({
 }: {
   label: string;
   value: number | null;
-  kind: "L" | "R" | "case";
+  kind: "L" | "R" | "case" | "max";
   size?: number;
   /** true = charging, false = discharging, null = not reported. */
   charging?: boolean | null;
@@ -224,7 +224,13 @@ export function BatteryRing({
           )}
         </svg>
         <span className={cx("relative grid place-items-center", value === null ? "text-ink-3/60" : "text-ink")}>
-          {kind === "case" ? <CaseGlyph size={size * 0.3} /> : <BudGlyph side={kind} size={size * 0.42} />}
+          {kind === "case" ? (
+            <CaseGlyph size={size * 0.3} />
+          ) : kind === "max" ? (
+            <Glyph src={BUD_IMAGES.maxGlyph} width={size * 0.44} height={size * 0.44} />
+          ) : (
+            <BudGlyph side={kind} size={size * 0.42} />
+          )}
         </span>
         {isCharging && (
           <span

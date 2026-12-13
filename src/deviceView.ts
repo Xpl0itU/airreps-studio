@@ -34,6 +34,8 @@ export interface DeviceView {
     partner: number | null;
   };
   linked: boolean;
+  /** True for single-unit over-ear headsets (e.g. AB1561M AirPods Max H20/H21/H22/H23/H230). */
+  singleUnit: boolean;
   verifiedLabel: string;
   isDemo: boolean;
   /** Session is the in-Studio emulator's virtual device (no real hardware). */
@@ -94,6 +96,7 @@ export function describeSession(s: Session): DeviceView {
         partner: i.batteryRight,
       },
       linked: i.leftConnected && i.rightConnected,
+      singleUnit: false,
       verifiedLabel: "BullSuper HR AT+CB handshake verified",
       isDemo: s.kind === "demo",
       isEmulator: s.kind === "emulator",
@@ -127,6 +130,7 @@ export function describeSession(s: Session): DeviceView {
         partner: i.batteryRight,
       },
       linked: i.leftConnected && i.rightConnected,
+      singleUnit: false,
       verifiedLabel: "Huilian LFSR handshake verified",
       isDemo: s.kind === "demo",
       isEmulator: s.kind === "emulator",
@@ -142,6 +146,10 @@ export function describeSession(s: Session): DeviceView {
     fotaModule: i.fotaModule,
   });
   const build = i.buildInfo.find((x) => /\d{4}\/\d{2}\/\d{2}/.test(x)) ?? null;
+  const singleUnit = Boolean(
+    (s.settings.isAirPodsMax || model?.category === "max") &&
+      (!i.peer || (i.batteryLeft === null) !== (i.batteryRight === null)),
+  );
   return {
     chipset: "yfy",
     family: model?.chipset ?? "airoha-yfy",
@@ -167,6 +175,7 @@ export function describeSession(s: Session): DeviceView {
       partner: i.batteryPartner,
     },
     linked: Boolean(i.peer),
+    singleUnit,
     verifiedLabel: "YFY 0x2100 handshake verified",
     isDemo: s.kind === "demo",
       isEmulator: s.kind === "emulator",

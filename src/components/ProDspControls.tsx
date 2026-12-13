@@ -274,6 +274,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
 
   return (
     <Card
+      className="min-w-0 lg:col-span-12"
       icon={SlidersHorizontal}
       eyebrow={t("dsp.eyebrow")}
       title={t("dsp.title")}
@@ -291,9 +292,9 @@ export function ProDspControls({ session }: { session: YfySession }) {
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* 1 · ANC & Transparency Runtime Gain */}
-        <div className="space-y-3.5 rounded-2xl border border-line bg-well p-4">
+        <div className="space-y-3.5 min-w-0 rounded-2xl border border-line bg-well p-4">
           <div className="flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <div className="text-[13.5px] font-semibold text-ink">
                 {t("dsp.gainTitle")}
               </div>
@@ -357,9 +358,9 @@ export function ProDspControls({ session }: { session: YfySession }) {
         </div>
 
         {/* 2 · Low-Latency A2DP Tuner */}
-        <div className="space-y-3.5 rounded-2xl border border-line bg-well p-4">
+        <div className="space-y-3.5 min-w-0 rounded-2xl border border-line bg-well p-4">
           <div className="flex items-start justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
                 <Gauge size={14} className="text-teal" /> {t("dsp.latencyTitle")}
               </div>
@@ -463,11 +464,13 @@ export function ProDspControls({ session }: { session: YfySession }) {
         </div>
 
         {/* 3 · Global Chime / Prompt Volume */}
-        <div className="space-y-3 rounded-2xl border border-line bg-well p-4">
+        <div className="space-y-3 min-w-0 rounded-2xl border border-line bg-well p-4">
           <div className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
             <Volume2 size={14} className="text-coral" /> {t("dsp.chimeTitle")}
           </div>
-          <div className="text-[12px] text-ink-3">{t("dsp.chimeDesc")}</div>
+          <div className="text-[12px] leading-snug text-ink-3">
+            {t("dsp.chimeDesc")}
+          </div>
           {!chimeSupported && loaded ? (
             <div className="text-[12.5px] text-ink-3">
               {t("dsp.chimeUnsupported")}
@@ -490,7 +493,14 @@ export function ProDspControls({ session }: { session: YfySession }) {
                   disabled={savingChime}
                   onChange={setChimeLevel}
                 />
+                <div className="mt-1 flex justify-between gap-2 text-[11px] text-ink-3">
+                  <span>{t("dsp.chimeQuiet")}</span>
+                  <span>{t("dsp.chimeLoud")}</span>
+                </div>
               </div>
+              <p className="text-[11.5px] leading-snug text-ink-3">
+                {t("dsp.chimeHowTo")}
+              </p>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
                   size="sm"
@@ -515,7 +525,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
         </div>
 
         {/* 4 · Ear Tip Fit Test & Live Ambient / Wind Sensors */}
-        <div className="space-y-3 rounded-2xl border border-line bg-well p-4">
+        <div className="space-y-3 min-w-0 rounded-2xl border border-line bg-well p-4">
           <div className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
             <Ear size={14} className="text-teal" /> {t("dsp.fitTitle")}
           </div>

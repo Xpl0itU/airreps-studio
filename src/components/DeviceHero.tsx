@@ -198,9 +198,23 @@ export function DeviceHero() {
   const rings: Array<{
     label: string;
     value: number | null;
-    kind: "L" | "R" | "case";
+    kind: "L" | "R" | "case" | "max";
     charging: boolean | null;
-  }> = b.hasLR
+  }> = view.singleUnit
+    ? [
+        {
+          label: t("common.headphones"),
+          value: b.right ?? b.left ?? b.primary,
+          kind: "max",
+          charging:
+            b.right !== null
+              ? charging.right
+              : b.left !== null
+                ? charging.left
+                : null,
+        },
+      ]
+    : b.hasLR
     ? [
         { label: t("common.left"), value: b.left, kind: "L", charging: charging.left },
         { label: t("common.right"), value: b.right, kind: "R", charging: charging.right },
@@ -251,6 +265,7 @@ export function DeviceHero() {
       r.value !== null && r.value <= LOW_BATTERY_PERCENT && r.charging !== true,
   );
   const gap =
+    !view.singleUnit &&
     b.hasLR &&
     b.left !== null &&
     b.right !== null &&
@@ -460,21 +475,25 @@ export function DeviceHero() {
         <div
           className={cx(
             "flex min-w-0 items-center gap-2 text-[12.5px]",
-            view.linked ? "text-ink-2" : "text-warn",
+            view.singleUnit || view.linked ? "text-ink-2" : "text-warn",
           )}
         >
           <span
             className={cx(
               "grid size-6 flex-none place-items-center rounded-full border",
-              view.linked
+              view.singleUnit || view.linked
                 ? "border-teal/40 bg-teal/10 text-teal"
                 : "border-warn/40 bg-warn/10 text-warn",
             )}
           >
-            {view.linked ? <Link2 size={12} /> : <Unlink size={12} />}
+            {view.singleUnit || view.linked ? <Link2 size={12} /> : <Unlink size={12} />}
           </span>
           <span className="min-w-0">
-            {view.linked ? t("hero.bothLinked") : t("hero.partnerNotLinked")}
+            {view.singleUnit
+              ? t("hero.singleUnitConnected")
+              : view.linked
+                ? t("hero.bothLinked")
+                : t("hero.partnerNotLinked")}
           </span>
           <span className="hidden items-center gap-1 text-ink-3 xl:inline-flex">
             · <BadgeCheck size={13} className="text-ok" /> {view.verifiedLabel}
