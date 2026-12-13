@@ -1,0 +1,236 @@
+{
+ "main_s865": {
+  "XCHAL_HAVE_WINDOWED": {
+   "value": true,
+   "evidence": {
+    "entry": 2093,
+    "retw.n": 2788,
+    "rotw": 6
+   }
+  },
+  "XCHAL_NUM_AREGS": {
+   "value": "32 or 64 (windowed; not directly countable)",
+   "evidence": "entry/retw present; rotw count 6"
+  },
+  "XCHAL_HAVE_DENSITY": {
+   "value": true,
+   "evidence": {
+    "movi.n": 10918,
+    "l32i.n": 8039,
+    "s32i.n": 4339,
+    "add.n": 2142,
+    "mov.n": 6639,
+    "beqz.n": 1281,
+    "bnez.n": 488,
+    "addi.n": 2418,
+    "ret.n": 11,
+    "retw.n": 2788,
+    "nop.n": 9,
+    "dens?": 1429
+   }
+  },
+  "XCHAL_HAVE_LOOPS": {
+   "value": true,
+   "evidence": {
+    "loop": 246,
+    "loopnez": 28,
+    "loopgtz": 1
+   }
+  },
+  "XCHAL_HAVE_MUL32": {
+   "value": true,
+   "evidence": {
+    "mull": 309
+   }
+  },
+  "XCHAL_HAVE_MUL32_HIGH": {
+   "value": true,
+   "evidence": {
+    "muluh": 124,
+    "mulsh": 66
+   }
+  },
+  "XCHAL_HAVE_DIV32": {
+   "value": true,
+   "evidence": {
+    "quou": 57,
+    "quos": 51,
+    "remu": 65,
+    "rems": 11
+   }
+  },
+  "XCHAL_HAVE_MUL16": {
+   "value": true,
+   "evidence": {
+    "mul16u": 37,
+    "mul16s": 115
+   }
+  },
+  "XCHAL_HAVE_MAC16": {
+   "value": true,
+   "evidence": {
+    "mul.ad.lh": 22,
+    "mula.dd.hh.ldinc": 7,
+    "mul.s": 4,
+    "mula.dd.ll.ldinc": 4,
+    "lddec": 4,
+    "mula.dd.ll.lddec": 3,
+    "muls.ad.ll": 3,
+    "umul.aa.ll": 2,
+    "mula.dd.hh.lddec": 2,
+    "muls.aa.ll": 2,
+    "mul.ad.ll": 2,
+    "muls.da.ll": 1,
+    "mula.ad.hh": 1,
+    "mul.aa.ll": 1,
+    "mula.dd.hl.lddec": 1,
+    "mula.dd.lh.lddec": 1,
+    "mula.da.hh.ldinc": 1,
+    "mula.da.lh.lddec": 1,
+    "mula.da.hh.lddec": 1,
+    "mula.da.ll.ldinc": 1,
+    "umul.aa.lh": 1,
+    "mula.da.lh.ldinc": 1
+   }
+  },
+  "XCHAL_HAVE_S32C1I (atomics)": {
+   "value": true,
+   "evidence": {
+    "s32c1i": 6
+   }
+  },
+  "XCHAL_HAVE_FP (single-precision CP0)": {
+   "value": true,
+   "evidence": {
+    "round.s": 97,
+    "divn.s": 70,
+    "add.s": 45,
+    "un.s": 15,
+    "sub.s": 7,
+    "maddn.s": 6,
+    "floor.s": 6,
+    "trunc.s": 6,
+    "ufloat.s": 5,
+    "moveqz.s": 5,
+    "mov.s": 5,
+    "olt.s": 4,
+    "ule.s": 4,
+    "mul.s": 4,
+    "ult.s": 3,
+    "ceil.s": 3,
+    "ole.s": 3,
+    "ueq.s": 3,
+    "utrunc.s": 2,
+    "madd.s": 2,
+    "movgez.s": 2,
+    "float.s": 2,
+    "msub.s": 1,
+    "movltz.s": 1,
+    "movt.s": 1,
+    "oeq.s": 1,
+    "movf.s": 1
+   }
+  },
+  "XCHAL_HAVE_FP_DIV": {
+   "value": false,
+   "evidence": {}
+  },
+  "XCHAL_HAVE_FP_SQRT": {
+   "value": false,
+   "evidence": {}
+  },
+  "XCHAL_HAVE_FP_RSQRT": {
+   "value": false,
+   "evidence": {}
+  },
+  "XCHAL_HAVE_BOOLEAN": {
+   "value": true,
+   "evidence": {
+    "andb": 131,
+    "orb": 27,
+    "andbc": 17,
+    "orbc": 8,
+    "xorb": 4,
+    "all4": 4,
+    "any4": 4,
+    "all8": 5,
+    "any8": 1,
+    "movt": 3,
+    "movf": 4,
+    "bf": 1
+   }
+  },
+  "XCHAL_HAVE_MINMAX": {
+   "value": true,
+   "evidence": {
+    "min": 46,
+    "max": 15,
+    "minu": 47,
+    "maxu": 24
+   }
+  },
+  "XCHAL_HAVE_SEXT": {
+   "value": true,
+   "evidence": {
+    "sext": 42
+   }
+  },
+  "XCHAL_HAVE_CLAMPS": {
+   "value": true,
+   "evidence": {
+    "clamps": 5
+   }
+  },
+  "XCHAL_HAVE_NSA": {
+   "value": true,
+   "evidence": {
+    "nsa": 5,
+    "nsau": 21
+   }
+  },
+  "XCHAL_HAVE_ABS": {
+   "value": true,
+   "evidence": {
+    "abs": 24
+   }
+  },
+  "XCHAL_HAVE_MMU/TLB": {
+   "value": true,
+   "evidence": {
+    "witlb": 11,
+    "wdtlb": 10
+   }
+  },
+  "XCHAL_HAVE_EXTERN_REGS": {
+   "value": true,
+   "evidence": {
+    "rer": 47,
+    "wer": 73
+   }
+  },
+  "XCHAL_HAVE_CACHE (icache/dcache ops)": {
+   "value": true,
+   "evidence": {
+    "dii": 2,
+    "ihi": 1,
+    "dhwb": 1,
+    "dhwbi": 1
+   }
+  },
+  "XCHAL_HAVE_DEBUG": {
+   "value": true,
+   "evidence": {
+    "break": 7
+   }
+  },
+  "Coprocessors beyond CP0(FP)": {
+   "value": "none evidenced: no CP1+ load/store (ldec/ldip/sdec-class) or AE register ops decoded",
+   "evidence": {}
+  },
+  "XCHAL_HAVE_AE (HiFi audio extension)": {
+   "value": false,
+   "evidence": "zero ae_* mnemonics in any decoder output; see ae_inventory.json"
+  }
+ },
+ "note": "Derived from decoded-instruction evidence in the merged census (Ghidra reference + Capstone density-completion). 'value' is the option's presence as *used by this firmware*, which is what the Route E core must implement; a core may implement more than the firmware uses."
+}

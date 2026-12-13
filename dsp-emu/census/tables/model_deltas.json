@@ -1,0 +1,14 @@
+{
+ "main_s705": {
+  "region_bytes_differing_vs_s865": 0,
+  "region_bytes": 370700,
+  "histogram_distance_insns": 26091,
+  "note": "capstone/densx-only decode for this model (no Ghidra pass, no function seed list), so instruction counts are lower bounds and not directly comparable to main_s865's merged numbers."
+ },
+ "main_s605": {
+  "region_bytes_differing_vs_s865": 345916,
+  "region_bytes": 370700,
+  "histogram_distance_insns": 32864,
+  "note": "capstone/densx-only decode for this model (no Ghidra pass, no function seed list), so instruction counts are lower bounds and not directly comparable to main_s865's merged numbers."
+ }
+}

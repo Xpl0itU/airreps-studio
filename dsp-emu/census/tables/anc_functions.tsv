@@ -1,0 +1,12 @@
+func_entry	insns	histogram
+0xaab8	28	{"l32r": 7, "movi.n": 4, "callx8": 4, "beqz.n": 3, "retw.n": 3, "l32i.n": 2, "entry": 1, "l32i": 1, "bltz": 1, "addi.n": 1, "s32i.n": 1}
+0x29880	149	{"l32r": 48, "movi.n": 28, "callx8": 21, "j": 13, "l32i.n": 8, "beqi": 5, "movi": 5, "mov.n": 4, "s32i.n": 4, "bnei": 4, "bnez": 3, "slli": 2, "entry": 1, "beqz": 1, "l8ui": 1, "retw.n": 1}
+0x2b0d8	10	{"l32r": 2, "mov.n": 2, "entry": 1, "movi.n": 1, "mul16s": 1, "add.n": 1, "callx8": 1, "retw.n": 1}
+0x2b0fc	7	{"l32r": 2, "entry": 1, "movi.n": 1, "mul16s": 1, "mov.n": 1, "add.n": 1}
+0x2b120	9	{"l32r": 2, "entry": 1, "movi.n": 1, "mul16s": 1, "mov.n": 1, "add.n": 1, "callx8": 1, "retw.n": 1}
+0x2b148	19	{"l32r": 4, "mov.n": 4, "callx8": 2, "retw.n": 2, "entry": 1, "movi.n": 1, "mul16s": 1, "add.n": 1, "memw": 1, "l32i.n": 1, "beqz.n": 1}
+0x322f4	37	{"l32r": 10, "callx8": 5, "movi.n": 5, "movi": 3, "beqz": 2, "l32i.n": 2, "beqz.n": 2, "retw.n": 2, "entry": 1, "l16ui": 1, "bnez.n": 1, "s32i.n": 1, "mov.n": 1, "j": 1}
+0x3a72c	33	{"l32r": 7, "movi": 3, "l32i.n": 3, "callx8": 3, "bnei": 2, "slli": 2, "addi.n": 2, "movi.n": 2, "mov.n": 2, "entry": 1, "j": 1, "addi": 1, "s32i": 1, "bnez.n": 1, "l32i": 1, "retw.n": 1}
+0x46590	77	{"movi.n": 13, "l32r": 12, "mov.n": 11, "callx8": 8, "s32i.n": 7, "addi": 4, "l32i.n": 4, "j": 2, "movi": 2, "bltui": 2, "movnez": 2, "retw.n": 2, "entry": 1, "bnei": 1, "beqz": 1, "extui": 1, "srli": 1, "ssl": 1, "sll": 1, "cust0": 1}
+0x51130	92	{"l32r": 23, "movi.n": 17, "callx8": 12, "s32i.n": 8, "addi.n": 7, "movi": 6, "mov.n": 6, "add.n": 3, "slli": 2, "entry": 1, "l32i.n": 1, "s8i": 1, "bnez": 1, "srli": 1, "moveqz": 1, "bnei": 1, "retw.n": 1}
+0x53368	50	{"l32r": 16, "movi.n": 9, "callx8": 8, "mov.n": 4, "l32i.n": 2, "beqz.n": 2, "retw.n": 2, "entry": 1, "l32i": 1, "l8ui": 1, "j": 1, "s32i": 1, "bltu": 1, "movi": 1}

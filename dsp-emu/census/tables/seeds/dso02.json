@@ -1,0 +1,55 @@
+{
+ "image": "dso02",
+ "kind": "elf",
+ "file": "/home/hatch/workspace/airreps/firmware/dsp0_elf_02_at_0x72640.so",
+ "ghidra_base": 65536,
+ "text_vaddr": [
+  0,
+  5273
+ ],
+ "text_fileoff": 256,
+ "func_seeds": [
+  0,
+  128,
+  152,
+  204,
+  240,
+  276,
+  328,
+  432,
+  588,
+  712,
+  724,
+  732,
+  924,
+  948,
+  1068,
+  2148,
+  2192,
+  2200,
+  2208,
+  3120,
+  3140,
+  3160,
+  4728,
+  5164,
+  5228,
+  5260
+ ],
+ "extra_seeds": [
+  2,
+  13,
+  42,
+  166,
+  232,
+  1030,
+  4152,
+  4806
+ ],
+ "seed_counts": {
+  "rela_addend_seeds": 36,
+  "pointer_scan_seeds": 19,
+  "entry_scan_seeds": 27,
+  "elf_entry": 5164
+ }
+}

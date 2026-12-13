@@ -1,0 +1,247 @@
+{
+ "ae_mnemonics_found": {},
+ "per_image": {
+  "main_s865": {
+   "ae_mnemonics": {},
+   "dens?": 1429,
+   "cust0": 10,
+   "cust1": 5,
+   "flix": 17,
+   "ill_nonzero": null,
+   "total_insns": 102713,
+   "distinct_mnemonics": 226
+  },
+  "main_s705": {
+   "ae_mnemonics": {},
+   "dens?": 2615,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0,
+   "ill_nonzero": null,
+   "total_insns": 79028,
+   "distinct_mnemonics": 174
+  },
+  "main_s605": {
+   "ae_mnemonics": {},
+   "dens?": 2163,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0,
+   "ill_nonzero": null,
+   "total_insns": 71373,
+   "distinct_mnemonics": 167
+  },
+  "dso00": {
+   "ae_mnemonics": {},
+   "dens?": 95,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 6,
+   "ill_nonzero": null,
+   "total_insns": 5455,
+   "distinct_mnemonics": 114
+  },
+  "dso01": {
+   "ae_mnemonics": {},
+   "dens?": 61,
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 2,
+   "ill_nonzero": null,
+   "total_insns": 3831,
+   "distinct_mnemonics": 98
+  },
+  "dso02": {
+   "ae_mnemonics": {},
+   "dens?": 31,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 1,
+   "ill_nonzero": null,
+   "total_insns": 591,
+   "distinct_mnemonics": 65
+  },
+  "dso03": {
+   "ae_mnemonics": {},
+   "dens?": 30,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0,
+   "ill_nonzero": null,
+   "total_insns": 763,
+   "distinct_mnemonics": 68
+  },
+  "dso04": {
+   "ae_mnemonics": {},
+   "dens?": 34,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 1,
+   "ill_nonzero": null,
+   "total_insns": 722,
+   "distinct_mnemonics": 71
+  },
+  "dso05": {
+   "ae_mnemonics": {},
+   "dens?": 25,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 3,
+   "ill_nonzero": null,
+   "total_insns": 1504,
+   "distinct_mnemonics": 64
+  },
+  "dso06": {
+   "ae_mnemonics": {},
+   "dens?": 68,
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 9,
+   "ill_nonzero": null,
+   "total_insns": 2247,
+   "distinct_mnemonics": 93
+  },
+  "dso07": {
+   "ae_mnemonics": {},
+   "dens?": 511,
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 5,
+   "ill_nonzero": null,
+   "total_insns": 7598,
+   "distinct_mnemonics": 114
+  },
+  "dso08": {
+   "ae_mnemonics": {},
+   "dens?": 42,
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 0,
+   "ill_nonzero": null,
+   "total_insns": 834,
+   "distinct_mnemonics": 69
+  },
+  "dso09": {
+   "ae_mnemonics": {},
+   "dens?": 57,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0,
+   "ill_nonzero": null,
+   "total_insns": 1326,
+   "distinct_mnemonics": 64
+  },
+  "dso10": {
+   "ae_mnemonics": {},
+   "dens?": 12,
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0,
+   "ill_nonzero": null,
+   "total_insns": 339,
+   "distinct_mnemonics": 35
+  }
+ },
+ "unmodelled_classes": {
+  "dens?": {
+   "total_merged": 7173,
+   "per_image": {
+    "main_s865": 1429,
+    "main_s705": 2615,
+    "main_s605": 2163,
+    "dso00": 95,
+    "dso01": 61,
+    "dso02": 31,
+    "dso03": 30,
+    "dso04": 34,
+    "dso05": 25,
+    "dso06": 68,
+    "dso07": 511,
+    "dso08": 42,
+    "dso09": 57,
+    "dso10": 12
+   },
+   "what": "16-bit code-density encodings (op0 in 8..D) that neither Ghidra 11.4.2's Sleigh model nor Capstone 6's LLVM-derived backend names. Length (2 bytes) is architectural. The density major space cannot encode AE instructions (all AE formats are 24-bit RRR/RRI), so this class is a base-ISA completeness gap, not hidden AE."
+  },
+  "cust0/cust1": {
+   "total": 19,
+   "what": "Ghidra's placeholders for TIE/custom opcode space. The only decoded slots where a config-specific (potentially AE) encoding could hide mislabelled; enumerated per image, 19 instructions total."
+  },
+  "flix": {
+   "total": 44,
+   "what": "Ghidra FLIX bundle headers; bundles pack base-ISA slots on this core class. 44 occurrences, all in the main image; slots decode as base mnemonics."
+  }
+ },
+ "cust_flix": {
+  "main_s865": {
+   "cust0": 10,
+   "cust1": 5,
+   "flix": 17
+  },
+  "main_s705": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0
+  },
+  "main_s605": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0
+  },
+  "dso00": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 6
+  },
+  "dso01": {
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 2
+  },
+  "dso02": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 1
+  },
+  "dso03": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0
+  },
+  "dso04": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 1
+  },
+  "dso05": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 3
+  },
+  "dso06": {
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 9
+  },
+  "dso07": {
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 5
+  },
+  "dso08": {
+   "cust0": 1,
+   "cust1": 0,
+   "flix": 0
+  },
+  "dso09": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0
+  },
+  "dso10": {
+   "cust0": 0,
+   "cust1": 0,
+   "flix": 0
+  }
+ }
+}

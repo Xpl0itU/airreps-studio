@@ -1,0 +1,50 @@
+{
+ "main_s865": {
+  "insns": 85183,
+  "distinct": 175
+ },
+ "dso00": {
+  "insns": 4467,
+  "distinct": 100
+ },
+ "dso01": {
+  "insns": 2979,
+  "distinct": 86
+ },
+ "dso02": {
+  "insns": 324,
+  "distinct": 44
+ },
+ "dso03": {
+  "insns": 612,
+  "distinct": 63
+ },
+ "dso04": {
+  "insns": 427,
+  "distinct": 45
+ },
+ "dso05": {
+  "insns": 1257,
+  "distinct": 61
+ },
+ "dso06": {
+  "insns": 1683,
+  "distinct": 86
+ },
+ "dso07": {
+  "insns": 4077,
+  "distinct": 94
+ },
+ "dso08": {
+  "insns": 511,
+  "distinct": 52
+ },
+ "dso09": {
+  "insns": 1195,
+  "distinct": 59
+ },
+ "dso10": {
+  "insns": 204,
+  "distinct": 31
+ }
+}

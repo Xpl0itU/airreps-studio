@@ -1,0 +1,44 @@
+{
+ "image": "dso03",
+ "kind": "elf",
+ "file": "/home/hatch/workspace/airreps/firmware/dsp0_elf_03_at_0x751cc.so",
+ "ghidra_base": 65536,
+ "text_vaddr": [
+  0,
+  3437
+ ],
+ "text_fileoff": 256,
+ "func_seeds": [
+  0,
+  124,
+  148,
+  200,
+  224,
+  264,
+  296,
+  360,
+  812,
+  864,
+  1144,
+  1216,
+  1228,
+  1324,
+  1516,
+  2980,
+  3392,
+  3424
+ ],
+ "extra_seeds": [
+  1,
+  2,
+  134,
+  240,
+  3032
+ ],
+ "seed_counts": {
+  "rela_addend_seeds": 33,
+  "pointer_scan_seeds": 17,
+  "entry_scan_seeds": 18,
+  "elf_entry": 296
+ }
+}

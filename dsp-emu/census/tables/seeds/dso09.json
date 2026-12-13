@@ -1,0 +1,51 @@
+{
+ "image": "dso09",
+ "kind": "elf",
+ "file": "/home/hatch/workspace/airreps/firmware/dsp0_elf_09_at_0x924e8.so",
+ "ghidra_base": 65536,
+ "text_vaddr": [
+  0,
+  7481
+ ],
+ "text_fileoff": 256,
+ "func_seeds": [
+  0,
+  136,
+  160,
+  212,
+  304,
+  340,
+  372,
+  4688,
+  4696,
+  5832,
+  5860,
+  5968,
+  6424,
+  6588,
+  6676,
+  6728,
+  6760,
+  6820,
+  7468
+ ],
+ "extra_seeds": [
+  7,
+  10,
+  20,
+  96,
+  240,
+  255,
+  390,
+  988,
+  1606,
+  4648,
+  6248
+ ],
+ "seed_counts": {
+  "rela_addend_seeds": 33,
+  "pointer_scan_seeds": 23,
+  "entry_scan_seeds": 22,
+  "elf_entry": 6676
+ }
+}

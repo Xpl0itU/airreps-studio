@@ -1,0 +1,343 @@
+{
+ "main_s865": {
+  "region": [
+   0,
+   370700
+  ],
+  "region_bytes": 370700,
+  "ghidra_insns": 85183,
+  "capstone_insns": 96197,
+  "merged_insns": 102713,
+  "distinct_mnemonics": 226,
+  "insn_bytes": 222348,
+  "data_bytes": 40777,
+  "capstone_only_insn_bytes": 39113,
+  "undecided_bytes": 68462,
+  "coverage_insn_pct": 59.98,
+  "coverage_accounted_pct": 81.53,
+  "functions_by_ghidra": 2216,
+  "top_functions": [
+   [
+    "0x47184",
+    784
+   ],
+   [
+    "0x4ede0",
+    678
+   ],
+   [
+    "0x484f0",
+    595
+   ],
+   [
+    "0x2d2d4",
+    585
+   ],
+   [
+    "0x50814",
+    584
+   ],
+   [
+    "0x31408",
+    519
+   ],
+   [
+    "0x4c910",
+    512
+   ],
+   [
+    "0x350d4",
+    450
+   ],
+   [
+    "0x4dc70",
+    446
+   ],
+   [
+    "0x3915b",
+    419
+   ],
+   [
+    "0x2f30",
+    362
+   ],
+   [
+    "0x39e30",
+    338
+   ],
+   [
+    "0x3c648",
+    337
+   ],
+   [
+    "0x2de88",
+    307
+   ],
+   [
+    "0x1ae3c",
+    305
+   ],
+   [
+    "0x38d54",
+    290
+   ],
+   [
+    "0x395f8",
+    279
+   ],
+   [
+    "0x547d0",
+    273
+   ],
+   [
+    "0x337b8",
+    268
+   ],
+   [
+    "0x44b2c",
+    266
+   ],
+   [
+    "0x294b0",
+    255
+   ],
+   [
+    "0x2c4e0",
+    251
+   ],
+   [
+    "0x35e88",
+    251
+   ],
+   [
+    "0x231e0",
+    247
+   ],
+   [
+    "0x88dc",
+    233
+   ]
+  ]
+ },
+ "main_s705": {
+  "region": [
+   0,
+   370700
+  ],
+  "region_bytes": 370700,
+  "ghidra_insns": 0,
+  "capstone_insns": 79028,
+  "merged_insns": 79028,
+  "distinct_mnemonics": 174,
+  "insn_bytes": 0,
+  "data_bytes": 38037,
+  "capstone_only_insn_bytes": 202285,
+  "undecided_bytes": 130378,
+  "coverage_insn_pct": 0.0,
+  "coverage_accounted_pct": 64.83
+ },
+ "main_s605": {
+  "region": [
+   0,
+   370700
+  ],
+  "region_bytes": 370700,
+  "ghidra_insns": 0,
+  "capstone_insns": 71373,
+  "merged_insns": 71373,
+  "distinct_mnemonics": 167,
+  "insn_bytes": 0,
+  "data_bytes": 37733,
+  "capstone_only_insn_bytes": 184043,
+  "undecided_bytes": 148924,
+  "coverage_insn_pct": 0.0,
+  "coverage_accounted_pct": 59.83
+ },
+ "dso00": {
+  "region": [
+   65536,
+   100729
+  ],
+  "region_bytes": 35193,
+  "ghidra_insns": 4467,
+  "capstone_insns": 4799,
+  "merged_insns": 5455,
+  "distinct_mnemonics": 114,
+  "insn_bytes": 11789,
+  "data_bytes": 437,
+  "capstone_only_insn_bytes": 2260,
+  "undecided_bytes": 20707,
+  "coverage_insn_pct": 33.5,
+  "coverage_accounted_pct": 41.16
+ },
+ "dso01": {
+  "region": [
+   65536,
+   80553
+  ],
+  "region_bytes": 15017,
+  "ghidra_insns": 2979,
+  "capstone_insns": 3495,
+  "merged_insns": 3831,
+  "distinct_mnemonics": 98,
+  "insn_bytes": 7585,
+  "data_bytes": 273,
+  "capstone_only_insn_bytes": 2089,
+  "undecided_bytes": 5070,
+  "coverage_insn_pct": 50.51,
+  "coverage_accounted_pct": 66.24
+ },
+ "dso02": {
+  "region": [
+   65536,
+   70809
+  ],
+  "region_bytes": 5273,
+  "ghidra_insns": 324,
+  "capstone_insns": 573,
+  "merged_insns": 591,
+  "distinct_mnemonics": 65,
+  "insn_bytes": 864,
+  "data_bytes": 62,
+  "capstone_only_insn_bytes": 646,
+  "undecided_bytes": 3701,
+  "coverage_insn_pct": 16.39,
+  "coverage_accounted_pct": 29.81
+ },
+ "dso03": {
+  "region": [
+   65536,
+   68973
+  ],
+  "region_bytes": 3437,
+  "ghidra_insns": 612,
+  "capstone_insns": 529,
+  "merged_insns": 763,
+  "distinct_mnemonics": 68,
+  "insn_bytes": 1621,
+  "data_bytes": 72,
+  "capstone_only_insn_bytes": 367,
+  "undecided_bytes": 1377,
+  "coverage_insn_pct": 47.16,
+  "coverage_accounted_pct": 59.94
+ },
+ "dso04": {
+  "region": [
+   65536,
+   71353
+  ],
+  "region_bytes": 5817,
+  "ghidra_insns": 427,
+  "capstone_insns": 693,
+  "merged_insns": 722,
+  "distinct_mnemonics": 71,
+  "insn_bytes": 1121,
+  "data_bytes": 58,
+  "capstone_only_insn_bytes": 693,
+  "undecided_bytes": 3945,
+  "coverage_insn_pct": 19.27,
+  "coverage_accounted_pct": 32.18
+ },
+ "dso05": {
+  "region": [
+   65536,
+   74169
+  ],
+  "region_bytes": 8633,
+  "ghidra_insns": 1257,
+  "capstone_insns": 1373,
+  "merged_insns": 1504,
+  "distinct_mnemonics": 64,
+  "insn_bytes": 3288,
+  "data_bytes": 246,
+  "capstone_only_insn_bytes": 591,
+  "undecided_bytes": 4508,
+  "coverage_insn_pct": 38.09,
+  "coverage_accounted_pct": 47.78
+ },
+ "dso06": {
+  "region": [
+   65536,
+   92345
+  ],
+  "region_bytes": 26809,
+  "ghidra_insns": 1683,
+  "capstone_insns": 2068,
+  "merged_insns": 2247,
+  "distinct_mnemonics": 93,
+  "insn_bytes": 4460,
+  "data_bytes": 347,
+  "capstone_only_insn_bytes": 1353,
+  "undecided_bytes": 20649,
+  "coverage_insn_pct": 16.64,
+  "coverage_accounted_pct": 22.98
+ },
+ "dso07": {
+  "region": [
+   65536,
+   102913
+  ],
+  "region_bytes": 37377,
+  "ghidra_insns": 4077,
+  "capstone_insns": 7254,
+  "merged_insns": 7598,
+  "distinct_mnemonics": 114,
+  "insn_bytes": 10645,
+  "data_bytes": 1388,
+  "capstone_only_insn_bytes": 8752,
+  "undecided_bytes": 16592,
+  "coverage_insn_pct": 28.48,
+  "coverage_accounted_pct": 55.61
+ },
+ "dso08": {
+  "region": [
+   65536,
+   69977
+  ],
+  "region_bytes": 4441,
+  "ghidra_insns": 511,
+  "capstone_insns": 809,
+  "merged_insns": 834,
+  "distinct_mnemonics": 69,
+  "insn_bytes": 1308,
+  "data_bytes": 77,
+  "capstone_only_insn_bytes": 790,
+  "undecided_bytes": 2266,
+  "coverage_insn_pct": 29.45,
+  "coverage_accounted_pct": 48.98
+ },
+ "dso09": {
+  "region": [
+   65536,
+   73017
+  ],
+  "region_bytes": 7481,
+  "ghidra_insns": 1195,
+  "capstone_insns": 1013,
+  "merged_insns": 1326,
+  "distinct_mnemonics": 64,
+  "insn_bytes": 3124,
+  "data_bytes": 82,
+  "capstone_only_insn_bytes": 265,
+  "undecided_bytes": 4010,
+  "coverage_insn_pct": 41.76,
+  "coverage_accounted_pct": 46.4
+ },
+ "dso10": {
+  "region": [
+   65536,
+   66897
+  ],
+  "region_bytes": 1361,
+  "ghidra_insns": 204,
+  "capstone_insns": 314,
+  "merged_insns": 339,
+  "distinct_mnemonics": 35,
+  "insn_bytes": 529,
+  "data_bytes": 78,
+  "capstone_only_insn_bytes": 323,
+  "undecided_bytes": 431,
+  "coverage_insn_pct": 38.87,
+  "coverage_accounted_pct": 68.33
+ }
+}
