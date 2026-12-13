@@ -245,8 +245,8 @@
  *    is clocked out and the device clocks the response into
  *    the window behind it. MODELLED as such (the window is
  *    byte-accurate in the model; +0x10/+0x14 are stored and
- *    observed): when a start request posts its acknowledge,
- *    the response to the window's transmit stream is deposited
+ *    observed): when the finalise commit posts its result
+ *    bit, the response to the window's transmit stream is deposited
  *    at +0x800+txLen, where the transfer function's copy-out
  *    reads it after stop. The modelled flash answers the
  *    JEDEC RDID command (0x9F, the only data-bearing command
@@ -274,6 +274,45 @@
  *    corpus, and the fallback makes the choice unobservable
  *    in derived state — the RDID response decides the probe
  *    either way. +0x04/+0x28 stay store-and-return.
+ *
+ *    The data path's write side (Task BM): the boot's NVDM
+ *    initialisation issues, through the same transfer
+ *    contract, a WREN (0x06) and then a Page Program (0x02)
+ *    whose transmit stream is the command word (opcode +
+ *    24-bit address 0x7F0000) followed by the 4 payload bytes
+ *    — observed verbatim in the mapped boot's window writes
+ *    (insns 2,766,111 and 2,768,878–2,768,892). The driver
+ *    then verifies by data-polling: it reads the last byte
+ *    back through the XIP window and fails the operation
+ *    unless it equals the last byte programmed. MODELLED:
+ *    a completed transfer now also applies its command's
+ *    effect to the modelled flash array (through the
+ *    OpFlashDevice the machine binds): WREN/WRDI set/clear
+ *    the write-enable latch; Page Program, gated on the
+ *    latch, stores its data bytes with NOR semantics (a
+ *    program can only clear bits) and the 256-byte page
+ *    wrap the chip-table parts implement, then clears the
+ *    latch. The erase commands of the same command set
+ *    (Sector Erase 0x20, Block Erase 0xD8, Chip Erase 0xC7)
+ *    are modelled the same way — that half is the chip-table
+ *    parts' published command set, NOT yet observed in a
+ *    trajectory, and is recorded as the weaker grade here.
+ *    Effects apply at the finalise commit posting, with the
+ *    response deposit — the commit, not the +0x44 start, is
+ *    the execution point: the boot's window log shows the
+ *    transfer function staging every stream after its start
+ *    request (this sequence's WREN included), which only
+ *    the commit-execution reading explains. Status reads are
+ *    modelled to the same completion contract: RDSR (0x05)
+ *    answers the modelled SR1 — WIP (bit 0) always 0, since a
+ *    modelled transfer has completed before any response can
+ *    be observed, and WEL (bit 1) following the latch — and
+ *    RDSR2 (0x35) answers 0x00, no modelled state setting any
+ *    SR2 bit. Those are exactly the bits the driver's
+ *    program-status function gates on (masks 0x01 for SR1 and
+ *    0x80 for SR2, read from its chip-info struct in the mapped
+ *    boot, Task BM); every other read-class opcode still
+ *    answers 0xFF.
  */
 
 export const GPT_BLOCK_BASE = 0xa2130200;
@@ -346,6 +385,44 @@ export const OP_WINDOW_OFFSET = 0x800;
 export const OP_WINDOW_SIZE = 0x800;
 /** The JEDEC RDID opcode: the one data-bearing command the characterised flows issue. */
 export const SPI_RDID_OPCODE = 0x9f;
+/** Read Status Register 1 (model 7, Task BM): the program-status function's first read. */
+export const SPI_RDSR_OPCODE = 0x05;
+/** Read Status Register 2 (model 7, Task BM): the program-status function's second read. */
+export const SPI_RDSR2_OPCODE = 0x35;
+/** Write Enable (model 7 write side, Task BM): observed in the boot trajectory. */
+export const SPI_WREN_OPCODE = 0x06;
+/** Write Disable (model 7 write side, Task BM): same command set as WREN. */
+export const SPI_WRDI_OPCODE = 0x04;
+/** Page Program (model 7 write side, Task BM): observed in the boot trajectory. */
+export const SPI_PP_OPCODE = 0x02;
+/** Sector Erase, 4 KiB (model 7 write side, Task BM): chip-table command set, not yet observed. */
+export const SPI_SE_OPCODE = 0x20;
+/** Block Erase, 64 KiB (model 7 write side, Task BM): chip-table command set, not yet observed. */
+export const SPI_BE_OPCODE = 0xd8;
+/** Chip Erase (model 7 write side, Task BM): chip-table command set, not yet observed. */
+export const SPI_CE_OPCODE = 0xc7;
+
+/**
+ * The modelled SPI flash array behind the operation block
+ * (model 7 write side, Task BM): the machine binds this to its
+ * XIP flash store, so a programmed byte is exactly what later
+ * XIP reads — including the driver's data-polling verify —
+ * observe. Addresses are physical flash offsets.
+ */
+export interface OpFlashDevice {
+  /** Modelled part size in bytes (the probe-matched geometry: 8 MiB). */
+  readonly size: number;
+  /** Program one byte: NOR semantics, bits can only clear (new = old & data). */
+  program(phys: number, data: number): void;
+  /** Erase [phys, phys+len) back to 0xFF. */
+  erase(phys: number, len: number): void;
+}
+
+/** A flash-mutating effect of a completed transfer (model 7, Task BM). */
+type OpPendingAction =
+  | { kind: "wel"; value: boolean }
+  | { kind: "program"; addr: number; data: Uint8Array }
+  | { kind: "erase"; addr: number; len: number };
 /**
  * The modelled SPI flash's JEDEC ID: the firmware chip table's
  * first 8 MiB entry (see model 7's data-path note — the three
@@ -418,11 +495,20 @@ export class Cm4Peripherals {
   /** The operation block's data window, byte-accurate (model 7, Task BK). */
   private readonly opWindow = new Uint8Array(OP_WINDOW_SIZE);
   /**
-   * Response bytes computed at a start request, deposited into
-   * the window when the acknowledge posts (model 7, Task BK);
-   * dropped if the request is withdrawn first.
+   * The modelled SPI flash array (model 7 write side, Task BM):
+   * bound by the machine to its XIP flash store; null in
+   * standalone peripheral tests that do not bind one (transfers
+   * then mutate nothing, as before this model half existed).
    */
-  private opPendingResp: { offset: number; bytes: Uint8Array } | null = null;
+  flashDevice: OpFlashDevice | null = null;
+  /** The modelled flash's write-enable latch (model 7, Task BM). */
+  private opWel = false;
+  /**
+   * Flash-mutating effect of the transfer whose acknowledge is
+   * posting, planned and applied inside updateOp (model 7,
+   * Task BM); never set outside that completion point.
+   */
+  private opPendingAction: OpPendingAction | null = null;
   /** Settle-status models (5 and 6); lastWrite = -1 until first write. */
   private readonly settleModels: SettleModel[] = [
     ...SUBSYS_BLOCK_BASES.map((base) => ({
@@ -487,25 +573,43 @@ export class Cm4Peripherals {
       this.opAckPosted = this.opAckTarget;
       if (this.opAckPosted) {
         this.opDoneLatched = true;
-        // The transfer completes with the acknowledge: the
-        // device response lands in the window behind the
-        // transmit stream, where the transfer function's
-        // copy-out reads it after stop (model 7, Task BK).
-        if (this.opPendingResp) {
-          const { offset, bytes } = this.opPendingResp;
-          for (let i = 0; i < bytes.length && offset + i < OP_WINDOW_SIZE; i++) {
-            this.opWindow[offset + i] = bytes[i];
-          }
-          this.opPendingResp = null;
-        }
-      } else {
-        // Request withdrawn before posting: no transfer ran.
-        this.opPendingResp = null;
       }
+      // A request withdrawn before posting never reaches this
+      // branch with a posting: no transfer ran, nothing to drop.
     }
     if (this.opCtrlChangeAt >= 0 && cycles >= this.opCtrlChangeAt) {
       this.opCtrlChangeAt = -1;
       this.opCtrlPosted = this.opCtrlTarget;
+      if (this.opCtrlPosted) {
+        // The finalise commit posting is the transfer's
+        // execution point (model 7, Tasks BK/BM): the device
+        // response lands in the window behind the transmit
+        // stream — where the transfer function's copy-out
+        // reads it after stop — and the transfer's effect on
+        // the modelled flash array lands with it. Both are
+        // computed from the window and length registers as
+        // they stand HERE, not at the +0x44 request: the
+        // window log of the mapped boot (Task BM) shows the
+        // transfer function staging its stream AFTER the
+        // start request in every one of its exchanges (the
+        // start handshake engages the block; the commit runs
+        // the transfer — the reading AZ's "+0x00 bit 1 is the
+        // result-posted status" already implied). Task BK
+        // deposited at the acknowledge posting, which the
+        // same log refutes: the NVDM program sequence's WREN
+        // is staged ~1,000 instructions after its start
+        // request, past the acknowledge latency, so an
+        // acknowledge-time snapshot executes the previous
+        // exchange's stream.
+        const resp = this.opComputeResponse();
+        if (resp) {
+          for (let i = 0; i < resp.bytes.length && resp.offset + i < OP_WINDOW_SIZE; i++) {
+            this.opWindow[resp.offset + i] = resp.bytes[i];
+          }
+        }
+        this.opPendingAction = this.opPlanAction();
+        this.opApplyAction();
+      }
     }
   }
 
@@ -522,12 +626,88 @@ export class Cm4Peripherals {
     const rxLen = this.opRxLen;
     if (txLen <= 0 || rxLen <= 0 || txLen >= OP_WINDOW_SIZE) return null;
     const bytes = new Uint8Array(rxLen);
-    if (this.opWindow[0] === SPI_RDID_OPCODE) {
-      for (let i = 0; i < rxLen; i++) bytes[i] = FLASH_JEDEC_ID[i % FLASH_JEDEC_ID.length];
-    } else {
-      bytes.fill(0xff);
+    switch (this.opWindow[0]) {
+      case SPI_RDID_OPCODE:
+        for (let i = 0; i < rxLen; i++) bytes[i] = FLASH_JEDEC_ID[i % FLASH_JEDEC_ID.length];
+        break;
+      case SPI_RDSR_OPCODE:
+        // Modelled SR1: WIP (bit 0) is 0 — the transfer has
+        // completed by the time a response can be observed —
+        // and WEL (bit 1) follows the modelled latch. No
+        // modelled state sets any other SR1 bit.
+        bytes.fill(this.opWel ? 0x02 : 0x00);
+        break;
+      case SPI_RDSR2_OPCODE:
+        // Modelled SR2: no modelled state sets any bit; in
+        // particular the suspend bit (bit 7) the driver's
+        // program-status function gates on reads 0.
+        bytes.fill(0x00);
+        break;
+      default:
+        bytes.fill(0xff);
+        break;
     }
     return { offset: txLen, bytes };
+  }
+
+  /**
+   * Compute the modelled flash's state effect of the transfer
+   * the window currently describes (model 7 write side,
+   * Task BM): the command byte at +0x800, for addressed
+   * commands the 24-bit address in the three bytes behind it,
+   * for Page Program the payload behind those. WREN/WRDI move
+   * the write-enable latch; program/erase effects are gated
+   * on the latch when applied (opApplyAction), as the part
+   * gates them. Anything else has no state effect.
+   */
+  private opPlanAction(): OpPendingAction | null {
+    const txLen = this.opTxLen;
+    if (txLen <= 0 || txLen > OP_WINDOW_SIZE) return null;
+    const addr24 = txLen >= 4
+      ? ((this.opWindow[1] << 16) | (this.opWindow[2] << 8) | this.opWindow[3]) >>> 0
+      : 0;
+    switch (this.opWindow[0]) {
+      case SPI_WREN_OPCODE: return { kind: "wel", value: true };
+      case SPI_WRDI_OPCODE: return { kind: "wel", value: false };
+      case SPI_PP_OPCODE:
+        if (txLen <= 4) return null;
+        return { kind: "program", addr: addr24, data: this.opWindow.slice(4, txLen) };
+      case SPI_SE_OPCODE: return { kind: "erase", addr: (addr24 & ~0xfff) >>> 0, len: 0x1000 };
+      case SPI_BE_OPCODE: return { kind: "erase", addr: (addr24 & ~0xffff) >>> 0, len: 0x10000 };
+      case SPI_CE_OPCODE: return { kind: "erase", addr: 0, len: this.flashDevice?.size ?? 0 };
+      default: return null;
+    }
+  }
+
+  /**
+   * Apply the pending transfer effect at the finalise commit
+   * posting (model 7 write side, Task BM): the latch moves
+   * unconditionally; a program/erase runs only with the latch
+   * set and a device bound, and completing one clears the
+   * latch, as the part does. Page Program wraps its address
+   * within the 256-byte page, per the chip-table parts.
+   */
+  private opApplyAction(): void {
+    const a = this.opPendingAction;
+    this.opPendingAction = null;
+    if (!a) return;
+    if (a.kind === "wel") {
+      this.opWel = a.value;
+      return;
+    }
+    const dev = this.flashDevice;
+    if (!dev || !this.opWel) return;
+    if (a.kind === "program") {
+      const pageBase = (a.addr & ~0xff) >>> 0;
+      for (let i = 0; i < a.data.length; i++) {
+        const phys = (pageBase | ((a.addr + i) & 0xff)) >>> 0;
+        if (phys < dev.size) dev.program(phys, a.data[i]);
+      }
+    } else {
+      const len = Math.min(a.len, Math.max(0, dev.size - a.addr));
+      if (len > 0) dev.erase(a.addr, len);
+    }
+    this.opWel = false;
   }
 
   /**
@@ -653,12 +833,12 @@ export class Cm4Peripherals {
         this.opAckTarget = req;
         const perMicro = Math.max(1, this.clockHz() / 1_000_000);
         this.opAckChangeAt = cycles + OP_POST_MICROS * perMicro;
-        // A start request runs the transfer the window and the
-        // length registers currently describe: compute the
-        // device response now; it is deposited when the
-        // acknowledge posts (model 7, Task BK). A withdrawal
-        // drops it (in updateOp).
-        if (req) this.opPendingResp = this.opComputeResponse();
+        // A start request engages the block for the transfer
+        // the window and the length registers will describe;
+        // the transfer itself executes at the finalise commit
+        // posting (in updateOp), which is where the response
+        // and the flash-array effect are computed (model 7,
+        // Tasks BK/BM).
       }
       this.opStored44 = (value & ~OP_HW_BITS_44) >>> 0;
       return true;

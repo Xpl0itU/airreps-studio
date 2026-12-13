@@ -868,6 +868,141 @@ aws_mce_partner_state_update 0 — host-init still does not
 complete, so no connection lifecycle exists yet; the wall
 in front of it is now the NVDM assert, not the storage
 probe.
+**Addendum (Task BM, 2026-12-13) — the BK wall was not a
+read: it is the NVDM area format's checked Page Program,
+and it failed because model 7's data path never mutated
+the flash array. Classification (b) — a missing model of
+real behaviour — with one execution-point correction to
+BK's deposit that the trajectory forces.** Characterised
+with the ring-buffer trace and MMIO watchpoints on the
+mapped boot: host-init (caller LR 0x081E8A63) formats the
+NVDM area. Its 12-byte header read at region 7's base
+(via the RAM2 bounded-read service) returned all 0xFF —
+the area is blank in this boot configuration, region 7
+being the reserved tail of the flash (phys
+[0x7F0000, 0x800000), registry id 7) — so the header
+validator's struct check failed by design and init took
+its format branch: the wrapper at flash 0x081E843C (the
+BK addendum's "read wrapper"; the label was wrong) builds
+the u32 magic 0x4D44564E ("NVDM") in a 4-byte stack buffer
+and calls the entry at 0x081E9326 with (id 0, idx 0,
+off 0, buf, 4). Stage 1 (0x081E6378) resolves the address
+from the RAM2 region table (entry 0: base 0x87F0000,
+unit 0x1000, count 0x10) to 0x87F0000; stage 2 (0x081E6004)
+routes through the storage shim (0x081CF498 — the BK
+addendum's "erase entry" label for this address was also
+wrong; it is the shared checked-op shim) to the checked
+operation at 0x081CF08C, whose range checks PASS
+(descriptor limit 0x800000, flag 1; phys 0x7F0000, len 4),
+dispatching to the ops table's program method
+(0x142015E5). The method's SPI sequence through the
+operation block is RDSR (0x05), RDSR2 (0x35), WREN (0x06),
+Page Program (0x02) carrying address bytes 7F 00 00 and
+the payload "NVDM", then RDSR again. Five independent
+observations make it a write: the verify-by-data-polling
+against the buffer's last byte; the 0x02 stream carrying
+the buffer's bytes; WREN preceding it; the wrapper
+pre-loading the buffer with the value written; and the
+validator existing for the read side (it was never called
+in this boot). The failing check is the program method's
+verify poll (RAM2 0x14201294): it data-polls the last
+programmed byte through the XIP window (flash byte at
+0x87F0003) and requires 0x4D ('M'). In emulation it read
+0xFF — model 7's data path modelled read responses only,
+so the modelled Page Program never landed. Mismatch →
+the poll returns −1 → the checked op's error map
+(−1 → 5) → the shim's mapper → stage 2 logs and asserts
+line 452 (assert entered at insn 2,838,999, exactly as
+BK pinned). The backing the path expects is therefore
+not the package's NVDM segment (phys 0x408000 — that is
+region 1, scanned later) and not a RAM-side cache: it is
+the real SPI flash array at region 7, which the format
+writes precisely because it is blank; on hardware the
+program lands and the poll passes.
+
+Model 7 now carries the write side (peripherals.ts),
+bound by the machine to its own XIP flash store
+(OpFlashDevice: program with NOR semantics, erase to
+0xFF), so a programmed byte is exactly what later XIP
+reads — including the verify poll — observe. WREN/WRDI
+move a write-enable latch; Page Program (latch-gated,
+256-byte page wrap, latch clears on completion), Sector
+Erase 0x20, Block Erase 0xD8 and Chip Erase 0xC7 apply
+at the transfer's execution point. The WREN/PP half is
+trajectory-observed grade; the erase opcodes are the
+chip-table parts' published command set, recorded as
+the weaker grade in the model comment. Effects and the
+response deposit share that execution point — and it is
+NOT BK's acknowledge posting. The boot's window-write
+log shows both transfer-function families (RAM2
+0x14200F2C; sysram 0x040017E8, the status function's
+route via veneer 0x14206C30) staging every stream AFTER
+its +0x44 start request and before the finalise helper's
++0x00 commit (bits 3+2): the NVDM sequence's WREN is
+staged ~1,063 instructions after its start, past the
+acknowledge latency, so an acknowledge-time snapshot
+executes the previous exchange's stream (first BM
+implementation: the latch never set and the program
+stayed gated off). BK's deposit survived its own
+trajectory only by accident: for the sysram transfer
+function the staging word write (window+0) overwrote the
+acknowledge-time deposit at window+1 with the command
+word's byte 1 (0x00) — which is the value the driver's
+program-status function needed. That function
+(0x14201420) is now fully characterised: it reads SR1
+(command byte [chipinfo+0x10] = 0x05) and SR2 (command
+byte [chipinfo+0xF] = 0x35) and gates on masks read from
+its chip-info struct ([ctx+0xAC]+0 = 0x01 for SR1 — the
+WIP bit; +2|+3 = 0x80 for SR2 — the suspend bit),
+returning −121 (retry) while either is set. With
+commit-time execution the deposited byte survives
+staging, so the status reads are modelled to the same
+completion contract the deposit implies: RDSR answers
+the modelled SR1 (WIP always 0 — a modelled transfer has
+completed before any response can be observed — and WEL
+following the latch; no other SR1 bit is set by any
+modelled state) and RDSR2 answers 0x00 (no modelled
+state sets any SR2 bit). No value beyond the two gated
+bits and the latch is asserted. BK's peripherals pins
+were re-pinned to the commit flow with this reason
+recorded in the tests; new pins cover the write side
+(latch gating, NOR semantics, page wrap, sector erase,
+the RDSR/RDSR2 answers, a never-finalised transfer
+executing nothing).
+
+*New furthest point (mapped configuration).* The
+program lands ('M' verified), the format completes —
+48 wrapper entries and 240 storage operations in the
+instrumented run — and host-init goes on to scan the
+stock NVDM segment: region 1 (table entry 1: base
+0x8408000 = XIP of phys 0x408000, the package's NVDM
+segment; unit 0x1000, count 0x20), reading header fields
+at offsets 4 and 8 of each of its 32 units. The scan's
+last storage read (unit idx 0x1F, offset 8, one byte:
+0xFE; entered at insn 8,358,241) succeeds; after the
+scan's further processing the boot dies on the
+firmware's own fatal assert at **line 501** (format/file
+strings at 0x0600411D / 0x060040ED — a different source
+file from the line-452 assert's strings), assert entered
+at insn 9,924,870; the handler's deliberate crash store
+is the run's single fault event, and the trajectory ends
+halted in WFI at flash 0x082676D0 (ipsr 6) at
+instruction **9,935,675** (cycle 21,668,102), exactly
+one assert entry. What the scan asserts on — whether
+the stock segment's last unit holds data the scan's
+invariants reject (a genuine-state question about the
+captured segment), a further missing model, or a real
+firmware bug — is the next wall's question; it is named
+here, not modelled. The erased configuration is
+unchanged (its trajectory faults at the registry search,
+before the storage layer runs; its pins pass
+unmodified). The Phase-3 instrument on the new boot
+reports, verbatim: host_init_entry 1,
+channel_send_wrapper 9, rhos_retry_check 0,
+aws_mce_role_scan 0, aws_mce_partner_state_update 0 —
+host-init still does not complete, so no connection
+lifecycle exists yet; the wall in front of it is now the
+line-501 assert in the NVDM segment scan.
 **Addendum (Task BL, 2026-12-13) — the S605 boot stop at
 instruction 473 was an image-placement defect in the
 machine, not an unimplemented instruction; fixed. No
@@ -976,16 +1111,23 @@ ready status, upload completion status), the Task AZ operation-
 block contract (model 7: +0x44 request/acknowledge, the posted
 done bits, the +0x00 posted-result bit, firmware RMWs unable to
 latch hardware bits, a withdrawn request never posting), the
-Task BK transfer contract (model 7's data path: an RDID
-exchange deposits the modelled JEDEC ID behind the transmit
-stream only once the acknowledge posts, unmodelled opcodes
-answer 0xFF, RDID repeats cyclically over a longer receive
-phase, a withdrawn request deposits nothing), and
+Task BK transfer contract as re-pinned by Task BM (model
+7's data path: an RDID exchange deposits the modelled
+JEDEC ID behind the transmit stream only once the
+finalise commit posts — the execution point both
+transfer-function families' staging order proves —
+unmodelled opcodes answer 0xFF, RDID repeats cyclically
+over a longer receive phase, a withdrawn request deposits
+nothing) and the Task BM write side (WREN-gated Page
+Program with NOR semantics and 256-byte page wrap, sector
+erase, the latch clearing on completion, RDSR/RDSR2
+answering the modelled status registers, a
+never-finalised transfer executing nothing), and
 the second GPT block's counter advancing under model 1.
 Escalation and lockup remain exercised by the fault-injection
 tests; the stock boot no longer reaches them.
 bootregion.test.ts pins the Task AU mapped configuration as
-advanced by Tasks AZ, BI and BK: setBootRegion length validation,
+advanced by Tasks AZ, BI, BK and BM: setBootRegion length validation,
 erased-by-default reads vs mapped registry reads (slot 3 base
 0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
 the boot acceptance — descriptor built=1 / count=11 /
@@ -994,10 +1136,11 @@ registered keys 6, the first two search(3) hits at insns
 sends, host-init entered once with log-level byte 4, the
 storage probe's completion (descriptor limit 0x800000, ops and
 context populated, gate state byte 0, ID cell EF 60 17),
-exactly one assert entry (the Task BK NVDM read wall), the single
+exactly one assert entry (the Task BM line-501 wall in the
+NVDM segment scan), the single
 fault event at address 0xFFFFFFF1 (the assert handler's
 deliberate crash store), and the furthest-point pin (halted
-in WFI at 2,849,804 instructions, pc 0x082676D0, ipsr 6).
+in WFI at 9,935,675 instructions, pc 0x082676D0, ipsr 6).
 cm4.test.ts also pins the Task BL S605 placement and boot:
 the loaded S605 image serves the Reset_Handler's first word
 at 0x081CA000 and the real 0xD005 halfword at CM4+0x3B0

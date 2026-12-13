@@ -253,6 +253,24 @@ export class Ab1571Machine implements Bus {
       if (exc === 3) { this.hfsr |= 0x40000000; /* FORCED */ }
     };
     this.core.pollException = () => this.selectPendingException();
+    // Model 7's write side (Task BM): the operation block's SPI
+    // flash is this machine's XIP flash store — a byte the
+    // modelled device programs is the byte later XIP reads
+    // (including the flash driver's data-polling verify) see.
+    // Program goes through the overlay with NOR semantics (the
+    // stored byte can only lose bits); erase restores 0xFF.
+    this.peripherals.flashDevice = {
+      size: FLASH_SIZE,
+      program: (phys, data) => {
+        const a = (FLASH_XIP_BASE + phys) >>> 0;
+        this.flashWriteByte(a, this.flashByte(a) & data);
+      },
+      erase: (phys, len) => {
+        for (let i = 0; i < len; i++) {
+          this.flashWriteByte((FLASH_XIP_BASE + phys + i) >>> 0, 0xff);
+        }
+      },
+    };
   }
 
   // ---- image loading (fail-faithful: verify before boot) ------------------

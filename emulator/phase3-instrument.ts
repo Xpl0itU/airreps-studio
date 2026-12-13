@@ -49,8 +49,27 @@
  * BK addendum). The region-7 read succeeds and the boot runs
  * to instruction 2,849,804, where an NVDM read (wrapper at
  * flash 0x081E843C via the read entry at 0x081E9326) asserts
- * at line 452 and the handler parks the core — still before
- * any connection lifecycle exists, so every suspect count
+ * at line 452 and the handler parks the core.
+ *
+ * STATE (2026-12-13, Task BM): the BK wall was mislabelled —
+ * the "read" is host-init's format of the blank NVDM area at
+ * region 7, and the failing operation is its checked Page
+ * Program of the "NVDM" magic at phys 0x7F0000, whose
+ * data-polling verify failed because model 7's data path
+ * never mutated the flash array. Model 7 now carries the
+ * write side (WREN/WRDI latch; Page Program and the erase
+ * commands applying to the machine's flash store at the
+ * finalise commit posting — which also replaces the
+ * acknowledge posting as the response deposit's execution
+ * point, both transfer-function families staging after
+ * their start request) and RDSR/RDSR2 answer the modelled
+ * status registers the program path polls (docs/fault-
+ * model.md, Task BM addendum). The format completes, the
+ * firmware scans the stock NVDM segment (region 1, 32
+ * units), and the boot runs to instruction 9,935,675,
+ * where a fatal assert at line 501 in that scan parks the
+ * core in the same handler WFI — still before any
+ * connection lifecycle exists, so every suspect count
  * remains 0 for now. The runner prints the counts either
  * way: extend the milestone set with the connection-lifecycle
  * functions as they are characterised, and the suspects'

@@ -242,6 +242,40 @@ Stated plainly, so benchmark results are never over-trusted:
      storage probe aborted on the store-and-return ID); with
      the data path modelled the probe completes and the
      descriptor populates (limit 0x800000).
+   - **Operation block write side + execution point**
+     (Task BM) — two corrections to the BK data-path entry,
+     both forced by the mapped boot's window-write log.
+     (1) The transfer's execution point is the finalise
+     helper's +0x00 commit posting, not the start's
+     acknowledge posting: both transfer-function families
+     (RAM2 0x14200F2C; sysram 0x040017E8) stage their stream
+     after the +0x44 start request and before the commit —
+     the NVDM format's WREN is staged ~1,063 instructions
+     after its start, past the acknowledge latency — so the
+     response deposit and any state effect are computed
+     from the window as it stands when the commit posts
+     (no extra latency beyond the commit's own 10 µs
+     MODELLED posting). BK's acknowledge-time deposit only
+     appeared to work because the sysram function's staging
+     word overwrote the deposit with the byte its consumer
+     needed. (2) A completed transfer now also applies its
+     command's effect to the modelled flash array (bound to
+     the machine's XIP store): WREN/WRDI move the
+     write-enable latch; Page Program (latch-gated, NOR
+     semantics, 256-byte page wrap) and the erase commands
+     (Sector 0x20 / Block 0xD8 / Chip 0xC7) mutate the
+     array, so the driver's data-polling verify reads back
+     what it programmed. Status reads answer to the same
+     completion contract: RDSR (0x05) returns the modelled
+     SR1 (WIP bit 0 always 0 — the transfer has completed
+     before a response can be observed; WEL bit 1 follows
+     the latch) and RDSR2 (0x35) returns 0x00 — exactly the
+     bits the driver's program-status function gates on
+     (masks 0x01 / 0x80 from its chip-info struct). The
+     WREN/PP sequence is trajectory-observed (the NVDM
+     format at phys 0x7F0000); the erase opcodes are the
+     chip-table parts' published command set, the weaker
+     grade, recorded as such in peripherals.ts.
 
    **Wait characterisation on the BT bring-up path (Task AH4).**
    The register-wait (flash 0x081D0BFC) takes its timeout in

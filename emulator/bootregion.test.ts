@@ -63,6 +63,32 @@
  *     0x081E9326) asserts at line 452 and the run parks in the
  *     same handler WFI. See docs/fault-model.md (Task BK
  *     addendum).
+ *   - Task BM: the BK wall is characterised and gone. The
+ *     "read" was a WRITE: host-init formats the blank NVDM
+ *     area at region 7 (the 12-byte header read returned all
+ *     0xFF), and the failing operation is the checked Page
+ *     Program of the 4-byte "NVDM" magic at phys 0x7F0000 —
+ *     it failed its verify because model 7's data path never
+ *     mutated the flash array. Model 7 now carries the write
+ *     side (peripherals.ts): WREN/WRDI move a write-enable
+ *     latch, Page Program / Sector Erase / Block Erase /
+ *     Chip Erase apply to the machine's flash store at the
+ *     finalise commit posting — which replaces BK's
+ *     acknowledge posting as the transfer execution point
+ *     for responses too (the boot's window log shows every
+ *     stream staged after its start request, before the
+ *     commit; BK's deposit only worked because the staging
+ *     word overwrote the deposited byte with the value the
+ *     status function needed). RDSR/RDSR2 answer the
+ *     modelled status registers (SR1: WIP 0, WEL = latch;
+ *     SR2: 0) — the bits the driver's program-status
+ *     function gates on. The NVDM format completes, the
+ *     firmware scans the stock NVDM segment (region 1,
+ *     32 units) and the boot advances ~7.1M instructions to
+ *     a new wall: a fatal assert at line 501 (strings at
+ *     0x0600411D/0x060040ED, a different file) during that
+ *     scan, parking in the same handler WFI. See
+ *     docs/fault-model.md (Task BM addendum).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -117,7 +143,7 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x08000210, 4).value).toBe(0x4d4d5544);
   });
 
-  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, furthest point is the fatal-assert park (Tasks AZ/BI/BK)", () => {
+  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, furthest point is the fatal-assert park (Tasks AZ/BI/BK/BM)", () => {
     const m = bootedMachine();
     m.addBreak(0x081e5a68, 16); // registry search entries
     m.addBreak(0x08267e20, 4); // assert entry
@@ -156,15 +182,15 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x142094dc, 4).value).toBe(0x14209558);
     expect(m.read(0x14206d5a, 1).value).toBe(0);
     expect(m.read(0x142094bc, 4).value).toBe(0x001760ef);
-    // Exactly one assert in the whole run: the Task BK wall
-    // (NVDM read, line 452) pinned below — not at the
-    // searches, which all succeed.
+    // Exactly one assert in the whole run: the Task BM wall
+    // (line 501, in the NVDM segment scan) pinned below —
+    // not at the searches, which all succeed.
     expect(m.breakCount(0x08267e20)).toBe(1);
 
     // All nine type-2 channel sends completed (AH4 milestone kept).
     expect(m.breakCount(0x081d10bc)).toBe(9);
 
-    // Furthest point (pinned, Task BK): the 0xA0070044 poll is
+    // Furthest point (pinned, Task BM): the 0xA0070044 poll is
     // crossed (model 7) and the second GPT block's counter is
     // modelled (model 1), so bring-up reaches the sysram
     // host-init task (one entry, log level armed to 4). The
@@ -180,24 +206,37 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // (see the file header and docs/fault-model.md, Task BK
     // addendum). The 12-byte read at registry region 7's base
     // (0x087F0000) now succeeds (entered at instruction
-    // 2,748,351 through the same wrapper/shim/service chain),
-    // and the boot runs ~90K instructions further before it
-    // dies on the firmware's own fatal assert in the NVDM
-    // read path: the wrapper at flash 0x081E843C issues a
-    // 4-byte read of the "NVDM" key through the read entry at
-    // flash 0x081E9326, whose subtree logs and asserts at
-    // line 452 (assert strings at 0x0601B203/0x0601B1CD, in
-    // the corpus-missing BT string window). The assert
-    // handler deliberately crashes (store to 0xFFFFFFF1 — the
-    // single fault event) and the core parks in the handler's
-    // WFI at flash 0x082676D0 in the UsageFault context
-    // (ipsr 6) at instruction 2,849,804 — long before the
-    // 120M-cycle budget, so the count is exact. What the NVDM
-    // read path asserts on is the next wall's question; it is
-    // characterised, not modelled, in the Task BK addendum.
+    // 2,748,351 through the same wrapper/shim/service chain).
+    // The Task BK wall behind that — mislabelled a read: the
+    // NVDM format's checked Page Program of the "NVDM" magic
+    // at phys 0x7F0000 failing its data-polling verify — is
+    // also gone: model 7's write side applies program/erase
+    // effects to the flash store at the finalise commit
+    // posting, and RDSR/RDSR2 answer the modelled status
+    // registers the program path polls (Task BM addendum).
+    // The format completes (48 wrapper entries, 240 storage
+    // operations in the instrumented run), the firmware then
+    // scans the stock NVDM segment — region 1 (base
+    // 0x08408000 = the package NVDM segment at phys 0x408000),
+    // reading header fields at offsets 4 and 8 of each of its
+    // 32 units. The scan's last storage read (unit idx 0x1F,
+    // offset 8, one byte: 0xFE) entered at instruction
+    // 8,358,241; after the scan's further processing the boot
+    // dies on the firmware's own fatal assert at line 501
+    // (assert strings at 0x0600411D/0x060040ED — a different
+    // file from the line-452 assert's). The assert is
+    // entered at instruction 9,924,870; the handler
+    // deliberately crashes (store to 0xFFFFFFF1 — the single
+    // fault event) and the core parks in the handler's WFI at
+    // flash 0x082676D0 in the UsageFault context (ipsr 6) at
+    // instruction 9,935,675 — long before the 120M-cycle
+    // budget, so the count is exact. What the scan asserts on
+    // at the segment's last unit is the next wall's question;
+    // it is characterised, not modelled, in the Task BM
+    // addendum.
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBe("wfi");
-    expect(m.core.instructions).toBe(2_849_804);
+    expect(m.core.instructions).toBe(9_935_675);
     expect(m.core.pc).toBe(0x082676d0);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);
