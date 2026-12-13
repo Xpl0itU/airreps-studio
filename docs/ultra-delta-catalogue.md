@@ -435,6 +435,26 @@ the CUSTOM.v1 build inputs still reference that generation, and
 and `decomp/tools/verify_ultra_oracle.py` were repointed at the
 preserved copies in the same merge.
 
+> **REVERTED UPSTREAM (v1.9.2, 2026-12-13).** Upstream restored
+> the v1.5.0 packages and deleted the v1.6.0 builder/verifier after
+> a hardware regression report on real buds: the buds would not
+> connect properly, the left bud kept disconnecting and replaying
+> the connection sound, and static returned. Everything in this
+> section is therefore a catalogue of a withdrawn build, kept as
+> the behavioural reference it was measured as — it is not a
+> shipping baseline. The shared-design risk is under diagnosis on
+> a separate track: the case-sounds design is common to upstream's
+> v1.6.0 and our module, but the hook placement differs — upstream
+> placed two new D3 hook sites (the post-registration push and the
+> 0x0009 write hook, §13.1), while our segment build does not
+> place those sites yet, so in our build the only live case-sounds
+> path is the `12 3A` bearer via the existing AACP hook. Our
+> `decomp/src/magicpairing/` module was deliberately **not**
+> reverted with upstream's `scripts/magicpairing/` sources: our
+> F3/F5/P1–P6 work predates v1.6.0 and is ours; the regression is
+> in upstream's v1.6.0 implementation, not in the shared design's
+> earlier form.
+
 Headline: **v1.6.0 is a MagicPairing-module-only release.** DSP0 and
 ROFS are byte-identical to v1.5.0 on all three models (ROFS SHA-256
 `82edc4e2…`, the §6 chime set); NVDM differs from v1.5.0 in exactly

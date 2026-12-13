@@ -446,3 +446,88 @@ SET_ENUM the device already handled. Upstream's own new
 `dspControls.test.ts` mock implements the same SET_ENUM/GET_ENUM
 behaviour, which cross-confirms the device model. Follow-up:
 none.
+
+# Part III — Upstream v1.9.2 (ULTRA v1.6.0 revert) + HR fixes
+
+Scope: upstream range `14acf9e` (v1.9.1 + PEQ fix, last
+integrated) → `4cf6c7ef34d8f4ca260aa80ac411062ae4c06be0`.
+Upstream commits: `d5ee04b` (HR: keep the primary HR AT session
+alive when opening the secondary RACE OTA channel), `dcda78d`
+(test-only follow-up), `4cf6c7e` (v1.9.2 revert). Merged into fork
+main under the standing rule. Range totals: 16 files,
++393 / −1,441.
+
+## 11. The three commits at a glance
+
+### v1.9.2 (`4cf6c7e`) — ULTRA v1.6.0 rolled back
+
+Upstream's maintainer pulled ULTRA v1.6.0 after a hardware report
+on real buds — "super buggy, won't connect properly, left bud
+keeps disconnecting and playing that connection sound and static
+is back" — and restored the proven v1.5.0 firmware:
+
+| Class | Files |
+|---|---|
+| Payload | 3 restored packages: `public/firmware/V310.1.{865.10,705.59,605.27}_ultra_fota.bin` (ULTRA v1.6.0 → v1.5.0; −1,024 / −1,024 / −768 bytes) |
+| Builder | `scripts/build_ultra_v160.py`, `scripts/verify_ultra_v160.py` deleted |
+| Builder source | `scripts/magicpairing/{magicpairing.c, siv_crypto.c, trampoline.S, airoha_targets.h}` reverted to the v1.5.0-era state |
+| Catalog/UI | `src/lib/models.ts` (v1.5.0 entries restored), version bumps (`package.json`, macOS bridge) → 1.9.2 |
+
+### HR fixes (`d5ee04b`, `dcda78d`)
+
+Host-side only: `src/lib/transport.ts` keeps the primary HR AT
+session alive while the secondary RACE OTA channel opens;
+`src/components/HrFotaCard.tsx` and the FirmwareTab load handler
+follow the split (HR packages are parsed with `parseFotaPackage`
+directly instead of the generic loader); `src/lib/hr-fota.test.ts`
+gains the regression tests, minus an unused mock callback
+(`dcda78d`). No firmware payload, no virtual-device surface —
+merged as-is.
+
+## 12. Merge notes (Part III)
+
+- **Packages mirrored.** The top-level `*_ultra_fota.bin` are the
+  v1.5.0 packages again. Our preserved `public/firmware/ultra-v150/`
+  copies were checked byte-for-byte against the restored top-level
+  set: identical on all three models (whole-file SHA-256 prefixes
+  `917cc531…` / `feea187a…` / `e7a3e5a0…`, matching catalogue §1).
+  Each location holds exactly one canonical v1.5.0 set — top level
+  is upstream's shipped location, `ultra-v150/` is the preserved
+  oracle location our tooling references — and the two agree, so
+  the v1.9.x repoints (`scripts/ci/stage_corpus.py`,
+  `decomp/tools/verify_ultra_native.py`,
+  `decomp/tools/verify_ultra_oracle.py`) keep working unchanged.
+- **Module sources: upstream's revert placed, ours kept.** Git
+  rename-detected upstream's source revert onto
+  `decomp/src/magicpairing/` (content conflict in `siv_crypto.c`,
+  auto-merges in `airoha_targets.h` / `trampoline.S`). All of it
+  was backed out: our module is byte-identical to its pre-merge
+  state. Upstream's reverted sources were instead placed at
+  `scripts/magicpairing/{magicpairing.c, siv_crypto.c,
+  trampoline.S, airoha_targets.h}`, byte-identical to upstream
+  (reference/oracle side, as upstream has them). Rationale: our
+  F3/F5/P1–P6 module predates v1.6.0 and is ours — the hardware
+  regression is in upstream's v1.6.0 implementation (its two new
+  D3 hook sites and registration-tail placement), not in the
+  earlier shared design. The shared-design risk is under diagnosis
+  on a separate track; note the placement asymmetry — our segment
+  build does not place upstream's two D3 hook sites yet, so the
+  only live case-sounds path in our build is the `12 3A` bearer
+  via the existing AACP hook (catalogue §13 banner).
+- **FirmwareTab** auto-merged as a union: upstream's HR/non-HR
+  parse split landed; the Custom source-built section and
+  `catalogAll` are intact.
+- **Test goldens** follow the packages back: `emulator.test.ts`
+  Layer A ULTRA entries restored to the v1.5.0 version strings and
+  CM4 SHA-256s (independently recomputed from the restored
+  packages with the repo unpacker before being written).
+
+## 13. Dispositions (Part III)
+
+- ULTRA v1.6.0: **withdrawn upstream; catalogue §13 marked
+  REVERTED.** It remains a behavioural reference only — it was
+  never a build input, and the revert changes nothing about the
+  independence direction.
+- Upstream's `scripts/magicpairing/` sources: reference side,
+  never a build path (unchanged rule).
+- CUSTOM packages and manifest twins: untouched by this merge.
