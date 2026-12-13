@@ -19,7 +19,7 @@
   },
   "0x081ca180": {
    "address": 136094080,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -38,7 +38,7 @@
   },
   "0x081ca190": {
    "address": 136094096,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -84,7 +84,7 @@
   },
   "0x081ca424": {
    "address": 136094756,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 3,
    "calls": [],
@@ -115,7 +115,7 @@
   },
   "0x081ca444": {
    "address": 136094788,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -146,7 +146,7 @@
   },
   "0x081ca468": {
    "address": 136094824,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -424,7 +424,7 @@
   },
   "0x081cad0c": {
    "address": 136097036,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -506,7 +506,7 @@
   },
   "0x081cb170": {
    "address": 136098160,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -525,7 +525,7 @@
   },
   "0x081cb184": {
    "address": 136098180,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -1036,7 +1036,7 @@
   },
   "0x081cc0c6": {
    "address": 136102086,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1081,7 +1081,7 @@
   },
   "0x081cc1ca": {
    "address": 136102346,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1098,7 +1098,7 @@
   },
   "0x081cc1d4": {
    "address": 136102356,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1115,7 +1115,7 @@
   },
   "0x081cc1e6": {
    "address": 136102374,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1132,7 +1132,7 @@
   },
   "0x081cc200": {
    "address": 136102400,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1163,7 +1163,7 @@
   },
   "0x081cc228": {
    "address": 136102440,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1180,7 +1180,7 @@
   },
   "0x081cc234": {
    "address": 136102452,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1239,7 +1239,7 @@
   },
   "0x081cc344": {
    "address": 136102724,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -1256,7 +1256,7 @@
   },
   "0x081cc354": {
    "address": 136102740,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -1834,7 +1834,7 @@
   },
   "0x081ccebc": {
    "address": 136105660,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 6,
    "calls": [],
@@ -2058,7 +2058,7 @@
   },
   "0x081cd37e": {
    "address": 136106878,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 8,
    "calls": [],
@@ -2091,7 +2091,7 @@
   },
   "0x081cd3d0": {
    "address": 136106960,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -2570,7 +2570,7 @@
   },
   "0x081ce834": {
    "address": 136112180,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -2911,7 +2911,7 @@
   },
   "0x081cee8c": {
    "address": 136113804,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -3935,7 +3935,7 @@
   },
   "0x081d035c": {
    "address": 136119132,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -3952,7 +3952,7 @@
   },
   "0x081d0362": {
    "address": 136119138,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -6478,7 +6478,7 @@
   },
   "0x081d4bb8": {
    "address": 136137656,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -9259,7 +9259,7 @@
   },
   "0x081da740": {
    "address": 136161088,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -9308,7 +9308,7 @@
   },
   "0x081da7c6": {
    "address": 136161222,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -9325,7 +9325,7 @@
   },
   "0x081da7dc": {
    "address": 136161244,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -10165,7 +10165,7 @@
   },
   "0x081dbb10": {
    "address": 136166160,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -12409,7 +12409,7 @@
   },
   "0x081df340": {
    "address": 136180544,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -12511,7 +12511,7 @@
   },
   "0x081df5c0": {
    "address": 136181184,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -12541,7 +12541,7 @@
   },
   "0x081df5ce": {
    "address": 136181198,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -14001,7 +14001,7 @@
   },
   "0x081e309c": {
    "address": 136196252,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14018,7 +14018,7 @@
   },
   "0x081e30ac": {
    "address": 136196268,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14035,7 +14035,7 @@
   },
   "0x081e30bc": {
    "address": 136196284,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -14303,7 +14303,7 @@
   },
   "0x081e3964": {
    "address": 136198500,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14648,7 +14648,7 @@
   },
   "0x081e4488": {
    "address": 136201352,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14666,7 +14666,7 @@
   },
   "0x081e448c": {
    "address": 136201356,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14698,7 +14698,7 @@
   },
   "0x081e44b0": {
    "address": 136201392,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14715,7 +14715,7 @@
   },
   "0x081e44b4": {
    "address": 136201396,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14745,7 +14745,7 @@
   },
   "0x081e4570": {
    "address": 136201584,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14801,7 +14801,7 @@
   },
   "0x081e4588": {
    "address": 136201608,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14818,7 +14818,7 @@
   },
   "0x081e458c": {
    "address": 136201612,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -14923,7 +14923,7 @@
   },
   "0x081e479c": {
    "address": 136202140,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -14983,7 +14983,7 @@
   },
   "0x081e4800": {
    "address": 136202240,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15078,7 +15078,7 @@
   },
   "0x081e48e6": {
    "address": 136202470,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15095,7 +15095,7 @@
   },
   "0x081e48ee": {
    "address": 136202478,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15112,7 +15112,7 @@
   },
   "0x081e48f8": {
    "address": 136202488,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15159,7 +15159,7 @@
   },
   "0x081e4960": {
    "address": 136202592,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -15244,7 +15244,7 @@
   },
   "0x081e4ab8": {
    "address": 136202936,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -16785,7 +16785,7 @@
   },
   "0x081e64c0": {
    "address": 136209600,
-   "attempts": 2,
+   "attempts": 3,
    "byte_compare": "FAIL",
    "caller_count": 1,
    "calls": [],
@@ -16895,7 +16895,7 @@
   },
   "0x081e68e0": {
    "address": 136210656,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17947,7 +17947,7 @@
   },
   "0x081e934c": {
    "address": 136221516,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17964,7 +17964,7 @@
   },
   "0x081e936a": {
    "address": 136221546,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17981,7 +17981,7 @@
   },
   "0x081e9370": {
    "address": 136221552,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -17998,7 +17998,7 @@
   },
   "0x081e9376": {
    "address": 136221558,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -18015,7 +18015,7 @@
   },
   "0x081e937e": {
    "address": 136221566,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -18077,7 +18077,7 @@
   },
   "0x081e9540": {
    "address": 136222016,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -18323,7 +18323,7 @@
   },
   "0x081e998a": {
    "address": 136223114,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -18480,7 +18480,7 @@
   },
   "0x081e9f08": {
    "address": 136224520,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -18943,7 +18943,7 @@
   },
   "0x081eae90": {
    "address": 136228496,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -20077,7 +20077,7 @@
   },
   "0x081ecc76": {
    "address": 136236150,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20217,7 +20217,7 @@
   },
   "0x081ece56": {
    "address": 136236630,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20264,7 +20264,7 @@
   },
   "0x081ece72": {
    "address": 136236658,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20355,7 +20355,7 @@
   },
   "0x081ed034": {
    "address": 136237108,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20403,7 +20403,7 @@
   },
   "0x081ed064": {
    "address": 136237156,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -20420,7 +20420,7 @@
   },
   "0x081ed06a": {
    "address": 136237162,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -24165,7 +24165,7 @@
   },
   "0x081f4e84": {
    "address": 136269444,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -25312,7 +25312,7 @@
   },
   "0x081f6c78": {
    "address": 136277112,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -25329,7 +25329,7 @@
   },
   "0x081f6c96": {
    "address": 136277142,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -25548,7 +25548,7 @@
   },
   "0x081f70b0": {
    "address": 136278192,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27068,7 +27068,7 @@
   },
   "0x081f99ae": {
    "address": 136288686,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -27448,6 +27448,8 @@
   },
   "0x081fa390": {
    "address": 136291216,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136291104,
@@ -27458,13 +27460,15 @@
     137403920
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 116 B (census extent 86 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 86,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_081f8000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x081fa404": {
    "address": 136291332,
@@ -27590,6 +27594,8 @@
   },
   "0x081fa608": {
    "address": 136291848,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136290504,
@@ -27600,13 +27606,15 @@
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 116 B (census extent 96 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 96,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_081f8000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x081fa67c": {
    "address": 136291964,
@@ -27667,19 +27675,23 @@
   },
   "0x081fab14": {
    "address": 136293140,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136291400,
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 756 B (census extent 672 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 672,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_081f8000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x081fae08": {
    "address": 136293896,
@@ -27705,7 +27717,7 @@
   },
   "0x081fae88": {
    "address": 136294024,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -27722,7 +27734,7 @@
   },
   "0x081fae8c": {
    "address": 136294028,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -27888,7 +27900,7 @@
   },
   "0x081fb2ec": {
    "address": 136295148,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27905,7 +27917,7 @@
   },
   "0x081fb302": {
    "address": 136295170,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27923,7 +27935,7 @@
   },
   "0x081fb320": {
    "address": 136295200,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27953,7 +27965,7 @@
   },
   "0x081fb374": {
    "address": 136295284,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -27999,7 +28011,7 @@
   },
   "0x081fb3e8": {
    "address": 136295400,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29150,7 +29162,7 @@
   },
   "0x081fce88": {
    "address": 136302216,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -29362,7 +29374,7 @@
   },
   "0x081fd168": {
    "address": 136302952,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29590,7 +29602,7 @@
   },
   "0x081fd2b0": {
    "address": 136303280,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29668,7 +29680,7 @@
   },
   "0x081fd30a": {
    "address": 136303370,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -29686,7 +29698,7 @@
   },
   "0x081fd314": {
    "address": 136303380,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -30054,18 +30066,22 @@
   },
   "0x081fd750": {
    "address": 136304464,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     137399728
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 72 B (census extent 56 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 56,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_081f8000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x081fd798": {
    "address": 136304536,
@@ -30441,7 +30457,7 @@
   },
   "0x081fdb2e": {
    "address": 136305454,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -30997,7 +31013,7 @@
   },
   "0x081fea68": {
    "address": 136309352,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -31041,7 +31057,7 @@
   },
   "0x081feb4c": {
    "address": 136309580,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -31103,7 +31119,7 @@
   },
   "0x081febf0": {
    "address": 136309744,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -32060,6 +32076,8 @@
   },
   "0x08201284": {
    "address": 136319620,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136098180,
@@ -32077,16 +32095,20 @@
     137404048
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 472 B (census extent 410 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 410,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08200000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0820145c": {
    "address": 136320092,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136098180,
@@ -32094,13 +32116,15 @@
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 660 B (census extent 218 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 218,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08200000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082016f0": {
    "address": 136320752,
@@ -32168,6 +32192,8 @@
   },
   "0x082016fc": {
    "address": 136320764,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136300056,
@@ -32219,13 +32245,15 @@
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 1652 B (census extent 1558 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 1558,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08200000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08201d70": {
    "address": 136322416,
@@ -32480,7 +32508,7 @@
   },
   "0x0820265c": {
    "address": 136324700,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32663,7 +32691,7 @@
   },
   "0x08202d5a": {
    "address": 136326490,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32923,7 +32951,7 @@
   },
   "0x08203004": {
    "address": 136327172,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -32953,7 +32981,7 @@
   },
   "0x0820300a": {
    "address": 136327178,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -33554,7 +33582,7 @@
   },
   "0x08203e40": {
    "address": 136330816,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -34429,7 +34457,7 @@
   },
   "0x082060ec": {
    "address": 136339692,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -37026,7 +37054,7 @@
   },
   "0x0820c1ae": {
    "address": 136364462,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -37201,7 +37229,7 @@
   },
   "0x0820c266": {
    "address": 136364646,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -37629,6 +37657,8 @@
   },
   "0x0820cc20": {
    "address": 136367136,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136098180,
@@ -37643,13 +37673,15 @@
     137404608
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 348 B (census extent 282 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 282,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08208000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0820cd7c": {
    "address": 136367484,
@@ -37669,6 +37701,8 @@
   },
   "0x0820cdbc": {
    "address": 136367548,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136098180,
@@ -37728,13 +37762,15 @@
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 3924 B (census extent 3828 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 3828,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08208000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0820dd10": {
    "address": 136371472,
@@ -38268,7 +38304,7 @@
   },
   "0x0820e5f0": {
    "address": 136373744,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -39887,6 +39923,8 @@
   },
   "0x082111b0": {
    "address": 136384944,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136311472,
@@ -39896,13 +39934,15 @@
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 396 B (census extent 22 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 22,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08210000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0821133c": {
    "address": 136385340,
@@ -40019,19 +40059,23 @@
   },
   "0x082115cc": {
    "address": 136385996,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     137399728,
     137400928
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 2428 B (census extent 160 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 160,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08210000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08211f48": {
    "address": 136388424,
@@ -41048,7 +41092,7 @@
   },
   "0x0821338c": {
    "address": 136393612,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -42660,7 +42704,7 @@
   },
   "0x08217088": {
    "address": 136409224,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -43126,7 +43170,7 @@
   },
   "0x082184f8": {
    "address": 136414456,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -43143,7 +43187,7 @@
   },
   "0x08218500": {
    "address": 136414464,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -51337,7 +51381,7 @@
   },
   "0x0822b4a8": {
    "address": 136492200,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -52406,7 +52450,7 @@
   },
   "0x0822e704": {
    "address": 136505092,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -52665,7 +52709,7 @@
   },
   "0x08230b68": {
    "address": 136514408,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -52840,7 +52884,7 @@
   },
   "0x082313de": {
    "address": 136516574,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -52988,7 +53032,7 @@
   },
   "0x08231964": {
    "address": 136517988,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -53324,7 +53368,7 @@
   },
   "0x082331d8": {
    "address": 136524248,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -53591,7 +53635,7 @@
   },
   "0x082336dc": {
    "address": 136525532,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54315,7 +54359,7 @@
   },
   "0x082358fc": {
    "address": 136534268,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -54571,7 +54615,7 @@
   },
   "0x08235c6c": {
    "address": 136535148,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54589,7 +54633,7 @@
   },
   "0x08235c7e": {
    "address": 136535166,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54606,7 +54650,7 @@
   },
   "0x08235c82": {
    "address": 136535170,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54636,7 +54680,7 @@
   },
   "0x08235ca8": {
    "address": 136535208,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54653,7 +54697,7 @@
   },
   "0x08235cc0": {
    "address": 136535232,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54670,7 +54714,7 @@
   },
   "0x08235cd2": {
    "address": 136535250,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54687,7 +54731,7 @@
   },
   "0x08235cd8": {
    "address": 136535256,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54704,7 +54748,7 @@
   },
   "0x08235ce2": {
    "address": 136535266,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54721,7 +54765,7 @@
   },
   "0x08235cf4": {
    "address": 136535284,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54738,7 +54782,7 @@
   },
   "0x08235d06": {
    "address": 136535302,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54755,7 +54799,7 @@
   },
   "0x08235d16": {
    "address": 136535318,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54772,7 +54816,7 @@
   },
   "0x08235d1c": {
    "address": 136535324,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54789,7 +54833,7 @@
   },
   "0x08235d22": {
    "address": 136535330,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54806,7 +54850,7 @@
   },
   "0x08235d28": {
    "address": 136535336,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54823,7 +54867,7 @@
   },
   "0x08235d2e": {
    "address": 136535342,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54840,7 +54884,7 @@
   },
   "0x08235d34": {
    "address": 136535348,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54870,7 +54914,7 @@
   },
   "0x08235d54": {
    "address": 136535380,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54887,7 +54931,7 @@
   },
   "0x08235d5a": {
    "address": 136535386,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54904,7 +54948,7 @@
   },
   "0x08235d60": {
    "address": 136535392,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54921,7 +54965,7 @@
   },
   "0x08235d64": {
    "address": 136535396,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -54998,7 +55042,7 @@
   },
   "0x08235ed0": {
    "address": 136535760,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55015,7 +55059,7 @@
   },
   "0x08235ed6": {
    "address": 136535766,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55418,7 +55462,7 @@
   },
   "0x0823691c": {
    "address": 136538396,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -55435,7 +55479,7 @@
   },
   "0x08236922": {
    "address": 136538402,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56222,7 +56266,7 @@
   },
   "0x08238184": {
    "address": 136544644,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56239,7 +56283,7 @@
   },
   "0x0823818a": {
    "address": 136544650,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56256,7 +56300,7 @@
   },
   "0x0823819c": {
    "address": 136544668,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56273,7 +56317,7 @@
   },
   "0x082381a0": {
    "address": 136544672,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56715,7 +56759,7 @@
   },
   "0x08238e90": {
    "address": 136547984,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56910,7 +56954,7 @@
   },
   "0x08239278": {
    "address": 136548984,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56927,7 +56971,7 @@
   },
   "0x08239288": {
    "address": 136549000,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -56960,7 +57004,7 @@
   },
   "0x08239344": {
    "address": 136549188,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -59352,7 +59396,7 @@
   },
   "0x0823d970": {
    "address": 136567152,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -60336,7 +60380,7 @@
   },
   "0x0823fca8": {
    "address": 136576168,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -60353,7 +60397,7 @@
   },
   "0x0823fcae": {
    "address": 136576174,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -60370,7 +60414,7 @@
   },
   "0x0823fcb2": {
    "address": 136576178,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -61874,7 +61918,7 @@
   },
   "0x082423f8": {
    "address": 136586232,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63331,7 +63375,7 @@
   },
   "0x08244428": {
    "address": 136594472,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63535,7 +63579,7 @@
   },
   "0x08244de4": {
    "address": 136596964,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63704,7 +63748,7 @@
   },
   "0x08245274": {
    "address": 136598132,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -63829,7 +63873,7 @@
   },
   "0x082454c8": {
    "address": 136598728,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -63877,7 +63921,7 @@
   },
   "0x082455ba": {
    "address": 136598970,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -64217,7 +64261,7 @@
   },
   "0x08246628": {
    "address": 136603176,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -64537,7 +64581,7 @@
   },
   "0x08246f78": {
    "address": 136605560,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -64554,7 +64598,7 @@
   },
   "0x08246f7c": {
    "address": 136605564,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -66087,7 +66131,7 @@
   },
   "0x08249f20": {
    "address": 136617760,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -67715,7 +67759,7 @@
   },
   "0x0824ea74": {
    "address": 136637044,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -67871,7 +67915,7 @@
   },
   "0x0824ef98": {
    "address": 136638360,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -68409,7 +68453,7 @@
   },
   "0x082505ac": {
    "address": 136644012,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -68780,16 +68824,20 @@
   },
   "0x082512ac": {
    "address": 136647340,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 1164 B (census extent 228 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": true,
    "name": null,
    "size": 228,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08250000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08251738": {
    "address": 136648504,
@@ -68904,7 +68952,7 @@
   },
   "0x08251a5c": {
    "address": 136649308,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -69175,7 +69223,7 @@
   },
   "0x082522b4": {
    "address": 136651444,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -69258,7 +69306,7 @@
   },
   "0x08252500": {
    "address": 136652032,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -69369,7 +69417,7 @@
   },
   "0x0825262c": {
    "address": 136652332,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -70044,7 +70092,7 @@
   },
   "0x08253972": {
    "address": 136657266,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -70062,7 +70110,7 @@
   },
   "0x08253976": {
    "address": 136657270,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -70968,7 +71016,7 @@
   },
   "0x08255758": {
    "address": 136664920,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -73053,7 +73101,7 @@
   },
   "0x08258f30": {
    "address": 136679216,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -74854,7 +74902,7 @@
   },
   "0x0825b8f8": {
    "address": 136689912,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -75379,7 +75427,7 @@
   },
   "0x0825c4bc": {
    "address": 136692924,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -78042,7 +78090,7 @@
   },
   "0x08260404": {
    "address": 136709124,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -80435,6 +80483,8 @@
   },
   "0x082644f0": {
    "address": 136725744,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136098180,
@@ -80447,13 +80497,15 @@
     137404048
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 232 B (census extent 194 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 194,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08260000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082645d8": {
    "address": 136725976,
@@ -80850,6 +80902,8 @@
   },
   "0x082651f4": {
    "address": 136729076,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136098180,
@@ -80863,13 +80917,15 @@
     137403872
    ],
    "confidence": "confirmed",
+   "detail": "VMA-linked: byte-identical over span 252 B (census extent 224 B)",
    "evidence": [
     "call_target"
    ],
    "leaf": false,
    "name": null,
    "size": 224,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08260000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082652f0": {
    "address": 136729328,
@@ -81043,7 +81099,7 @@
   },
   "0x082655a0": {
    "address": 136730016,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81135,7 +81191,7 @@
   },
   "0x08265644": {
    "address": 136730180,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81152,7 +81208,7 @@
   },
   "0x08265648": {
    "address": 136730184,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81169,7 +81225,7 @@
   },
   "0x0826564c": {
    "address": 136730188,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81186,7 +81242,7 @@
   },
   "0x08265650": {
    "address": 136730192,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81203,7 +81259,7 @@
   },
   "0x08265654": {
    "address": 136730196,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81419,7 +81475,7 @@
   },
   "0x08265bb0": {
    "address": 136731568,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81436,7 +81492,7 @@
   },
   "0x08265bb4": {
    "address": 136731572,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -81537,7 +81593,7 @@
   },
   "0x08265ce0": {
    "address": 136731872,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -82074,7 +82130,7 @@
   },
   "0x082669e4": {
    "address": 136735204,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -82340,7 +82396,7 @@
   },
   "0x08267054": {
    "address": 136736852,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -83601,7 +83657,7 @@
   },
   "0x0826b9cc": {
    "address": 136755660,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -83618,7 +83674,7 @@
   },
   "0x0826b9d4": {
    "address": 136755668,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -83667,7 +83723,7 @@
   },
   "0x0826ba2a": {
    "address": 136755754,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -83684,7 +83740,7 @@
   },
   "0x0826ba2e": {
    "address": 136755758,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -83785,7 +83841,7 @@
   },
   "0x0826bba8": {
    "address": 136756136,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -84335,6 +84391,8 @@
   },
   "0x0826df18": {
    "address": 136765208,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -84346,13 +84404,15 @@
     136931532
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 136 B (census extent 104 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 104,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08268000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0826dfa0": {
    "address": 136765344,
@@ -84476,6 +84536,8 @@
   },
   "0x0826e2a8": {
    "address": 136766120,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136300540,
@@ -84483,16 +84545,20 @@
     136853400
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 80 B (census extent 68 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 68,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08268000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0826e2f8": {
    "address": 136766200,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -84509,17 +84575,19 @@
     136931532
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 592 B (census extent 528 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 528,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08268000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0826e548": {
    "address": 136766792,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -84656,7 +84724,7 @@
   },
   "0x0826e90c": {
    "address": 136767756,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -85995,6 +86063,8 @@
   },
   "0x08270a28": {
    "address": 136776232,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136300540,
@@ -86002,13 +86072,15 @@
     136849652
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 80 B (census extent 70 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 70,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08270a78": {
    "address": 136776312,
@@ -86152,7 +86224,7 @@
   },
   "0x08271178": {
    "address": 136778104,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -86203,6 +86275,8 @@
   },
   "0x0827127c": {
    "address": 136778364,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -86221,13 +86295,15 @@
     136853400
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 524 B (census extent 462 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 462,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08271488": {
    "address": 136778888,
@@ -86281,6 +86357,8 @@
   },
   "0x0827161c": {
    "address": 136779292,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136756488,
@@ -86291,16 +86369,20 @@
     136871088
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 96 B (census extent 92 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 92,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827167c": {
    "address": 136779388,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136779292,
@@ -86309,13 +86391,15 @@
     136848560
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 128 B (census extent 110 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 110,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082716fc": {
    "address": 136779516,
@@ -86458,6 +86542,8 @@
   },
   "0x08271b04": {
    "address": 136780548,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -86477,13 +86563,15 @@
     136853400
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 472 B (census extent 422 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 422,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08271cdc": {
    "address": 136781020,
@@ -86614,6 +86702,8 @@
   },
   "0x08272070": {
    "address": 136781936,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -86626,13 +86716,15 @@
     136931532
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 148 B (census extent 124 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 124,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08272104": {
    "address": 136782084,
@@ -86737,6 +86829,8 @@
   },
   "0x08272404": {
    "address": 136782852,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -86749,13 +86843,15 @@
     136852112
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 272 B (census extent 206 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 206,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08272514": {
    "address": 136783124,
@@ -86787,6 +86883,8 @@
   },
   "0x08272764": {
    "address": 136783716,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -86802,16 +86900,20 @@
     136853400
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 352 B (census extent 298 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 298,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082728c4": {
    "address": 136784068,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -86823,13 +86925,15 @@
     136853400
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 224 B (census extent 186 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 186,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082729a4": {
    "address": 136784292,
@@ -86958,6 +87062,8 @@
   },
   "0x08272e54": {
    "address": 136785492,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -86999,6 +87105,7 @@
     137385640
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 2484 B (census extent 2376 B)",
    "evidence": [
     "call_target_p",
     "pointer_target"
@@ -87006,7 +87113,8 @@
    "leaf": false,
    "name": null,
    "size": 2376,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08273808": {
    "address": 136787976,
@@ -87053,6 +87161,8 @@
   },
   "0x08273894": {
    "address": 136788116,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -87065,6 +87175,7 @@
     136852112
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 432 B (census extent 384 B)",
    "evidence": [
     "call_target_p",
     "pointer_target"
@@ -87072,7 +87183,8 @@
    "leaf": false,
    "name": null,
    "size": 384,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08273a44": {
    "address": 136788548,
@@ -87098,6 +87210,8 @@
   },
   "0x08273b50": {
    "address": 136788816,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -87107,13 +87221,15 @@
     136849804
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 124 B (census extent 96 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 96,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08273bcc": {
    "address": 136788940,
@@ -87188,6 +87304,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 320 B, but the Ghidra cross-check (build/ghidra_functions.txt) places a separate function at 0x08273D44 (186 B Ghidra body) inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 84,
    "tier": "identified/bounded"
   },
@@ -87214,22 +87331,28 @@
   },
   "0x08273e20": {
    "address": 136789536,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
     136849804
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 116 B (census extent 96 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 96,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08273e94": {
    "address": 136789652,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -87246,31 +87369,39 @@
     136853512
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 1284 B (census extent 1214 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 1214,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08274398": {
    "address": 136790936,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136848560
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 44 B (census extent 38 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 38,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082743c4": {
    "address": 136790980,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -87288,6 +87419,7 @@
     136853400
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 488 B (census extent 420 B)",
    "evidence": [
     "call_target_p",
     "pointer_target"
@@ -87295,7 +87427,8 @@
    "leaf": false,
    "name": null,
    "size": 420,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082745ac": {
    "address": 136791468,
@@ -87314,6 +87447,8 @@
   },
   "0x08274788": {
    "address": 136791944,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -87333,13 +87468,15 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 680 B (census extent 598 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 598,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08274a30": {
    "address": 136792624,
@@ -87473,7 +87610,7 @@
   },
   "0x08274ed0": {
    "address": 136793808,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -87490,7 +87627,7 @@
   },
   "0x08274edc": {
    "address": 136793820,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -87507,7 +87644,7 @@
   },
   "0x08274eea": {
    "address": 136793834,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -87553,6 +87690,8 @@
   },
   "0x08274f34": {
    "address": 136793908,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136847012,
@@ -87561,13 +87700,15 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 88 B (census extent 80 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 80,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08274f8c": {
    "address": 136793996,
@@ -87589,7 +87730,7 @@
   },
   "0x08275000": {
    "address": 136794112,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -87622,6 +87763,8 @@
   },
   "0x0827502c": {
    "address": 136794156,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -87636,13 +87779,15 @@
     136934028
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 52 B (census extent 44 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 44,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08275060": {
    "address": 136794208,
@@ -87666,19 +87811,23 @@
   },
   "0x082750e0": {
    "address": 136794336,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
     136848560
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 76 B (census extent 58 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 58,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827512c": {
    "address": 136794412,
@@ -87856,7 +88005,7 @@
   },
   "0x08275394": {
    "address": 136795028,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -88158,6 +88307,8 @@
   },
   "0x08275d80": {
    "address": 136797568,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299324,
@@ -88179,13 +88330,15 @@
     137403872
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 352 B (census extent 308 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 308,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08275ee0": {
    "address": 136797920,
@@ -88738,6 +88891,8 @@
   },
   "0x082772e0": {
    "address": 136803040,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -88751,13 +88906,15 @@
     136853516
    ],
    "confidence": "heuristic",
+   "detail": "VMA-linked: byte-identical over span 196 B (census extent 172 B)",
    "evidence": [
     "prologue_scan"
    ],
    "leaf": false,
    "name": null,
    "size": 172,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082773a4": {
    "address": 136803236,
@@ -88885,6 +89042,8 @@
   },
   "0x0827761c": {
    "address": 136803868,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -88899,13 +89058,15 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 208 B (census extent 176 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 176,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082776ec": {
    "address": 136804076,
@@ -89110,6 +89271,8 @@
   },
   "0x08277b4c": {
    "address": 136805196,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136300540,
@@ -89122,13 +89285,15 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 168 B (census extent 148 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 148,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08270000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08277bf4": {
    "address": 136805364,
@@ -89305,6 +89470,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 232 B, but the Ghidra cross-check (build/ghidra_functions.txt) places a separate function at 0x08277E78 (108 B Ghidra body) inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 82,
    "tier": "identified/bounded"
   },
@@ -89348,6 +89514,8 @@
   },
   "0x0827801c": {
    "address": 136806428,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -89360,13 +89528,15 @@
     136926260
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 256 B (census extent 226 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 226,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827811c": {
    "address": 136806684,
@@ -89817,12 +89987,13 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census entry is a mid-function fragment (no prologue); not a standalone function.",
    "size": 42,
    "tier": "identified/bounded"
   },
   "0x0827898c": {
    "address": 136808844,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -89839,6 +90010,8 @@
   },
   "0x082789a0": {
    "address": 136808864,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136300540,
@@ -89851,13 +90024,15 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 256 B (census extent 222 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 222,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08278aa0": {
    "address": 136809120,
@@ -90008,19 +90183,23 @@
   },
   "0x08279140": {
    "address": 136810816,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136300540,
     136848100
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 104 B (census extent 86 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 86,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082791a8": {
    "address": 136810920,
@@ -90073,6 +90252,8 @@
   },
   "0x0827928c": {
    "address": 136811148,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -90087,17 +90268,19 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 480 B (census extent 448 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 448,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827946c": {
    "address": 136811628,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90199,7 +90382,7 @@
   },
   "0x082798b4": {
    "address": 136812724,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -90392,7 +90575,7 @@
   },
   "0x08279c94": {
    "address": 136813716,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90489,7 +90672,7 @@
   },
   "0x08279e8c": {
    "address": 136814220,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -90506,7 +90689,7 @@
   },
   "0x08279e9e": {
    "address": 136814238,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -90934,7 +91117,7 @@
   },
   "0x0827a868": {
    "address": 136816744,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -91510,7 +91693,7 @@
   },
   "0x0827bd10": {
    "address": 136822032,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -91789,7 +91972,7 @@
   },
   "0x0827c5ae": {
    "address": 136824238,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -91901,7 +92084,7 @@
   },
   "0x0827c834": {
    "address": 136824884,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -92001,7 +92184,7 @@
   },
   "0x0827c8b0": {
    "address": 136825008,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -92126,6 +92309,8 @@
   },
   "0x0827cbd8": {
    "address": 136825816,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136203776,
@@ -92134,13 +92319,15 @@
     136825508
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 84 B (census extent 72 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 72,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827cc2c": {
    "address": 136825900,
@@ -92163,6 +92350,8 @@
   },
   "0x0827cd28": {
    "address": 136826152,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136203776,
@@ -92171,16 +92360,20 @@
     136815384
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 132 B (census extent 114 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 114,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827cdac": {
    "address": 136826284,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136203776,
@@ -92189,16 +92382,20 @@
     136815384
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 172 B (census extent 146 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 146,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827ce58": {
    "address": 136826456,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136203776,
@@ -92212,13 +92409,15 @@
     136847012
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 236 B (census extent 220 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 220,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08278000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0827cf44": {
    "address": 136826692,
@@ -93563,7 +93762,7 @@
   },
   "0x0828196c": {
    "address": 136845676,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93786,7 +93985,7 @@
   },
   "0x08281a7a": {
    "address": 136845946,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93803,7 +94002,7 @@
   },
   "0x08281a86": {
    "address": 136845958,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93835,7 +94034,7 @@
   },
   "0x08281aa8": {
    "address": 136845992,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93886,7 +94085,7 @@
   },
   "0x08281b34": {
    "address": 136846132,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -93904,7 +94103,7 @@
   },
   "0x08281b4c": {
    "address": 136846156,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94094,7 +94293,7 @@
   },
   "0x08281ea4": {
    "address": 136847012,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94127,7 +94326,7 @@
   },
   "0x08281ee0": {
    "address": 136847072,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94144,7 +94343,7 @@
   },
   "0x08281ee8": {
    "address": 136847080,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94188,7 +94387,7 @@
   },
   "0x08281f50": {
    "address": 136847184,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94532,7 +94731,7 @@
   },
   "0x08282b40": {
    "address": 136850240,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -94728,6 +94927,8 @@
   },
   "0x08282e60": {
    "address": 136851040,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236,
@@ -94738,13 +94939,15 @@
     136852252
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 196 B (census extent 176 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 176,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08280000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08282f24": {
    "address": 136851236,
@@ -94909,7 +95112,7 @@
   },
   "0x08283292": {
    "address": 136852114,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94926,7 +95129,7 @@
   },
   "0x08283296": {
    "address": 136852118,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94943,7 +95146,7 @@
   },
   "0x0828329a": {
    "address": 136852122,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94961,7 +95164,7 @@
   },
   "0x0828329e": {
    "address": 136852126,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94978,7 +95181,7 @@
   },
   "0x082832a2": {
    "address": 136852130,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -94995,7 +95198,7 @@
   },
   "0x082832a6": {
    "address": 136852134,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95012,7 +95215,7 @@
   },
   "0x082832aa": {
    "address": 136852138,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95029,7 +95232,7 @@
   },
   "0x082832ae": {
    "address": 136852142,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95046,7 +95249,7 @@
   },
   "0x082832b2": {
    "address": 136852146,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95063,7 +95266,7 @@
   },
   "0x082832b6": {
    "address": 136852150,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95080,7 +95283,7 @@
   },
   "0x082832ba": {
    "address": 136852154,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95097,7 +95300,7 @@
   },
   "0x082832be": {
    "address": 136852158,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95728,7 +95931,7 @@
   },
   "0x08284138": {
    "address": 136855864,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -95925,7 +96128,7 @@
   },
   "0x082853b0": {
    "address": 136860592,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -95942,7 +96145,7 @@
   },
   "0x082853b6": {
    "address": 136860598,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -96160,7 +96363,7 @@
   },
   "0x08285804": {
    "address": 136861700,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -96177,7 +96380,7 @@
   },
   "0x08285808": {
    "address": 136861704,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -97381,7 +97584,7 @@
   },
   "0x08287c7e": {
    "address": 136871038,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -98436,6 +98639,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census entry is a mid-function fragment (branches into 0x082892F8/0x082892B6; extent runs into a literal pool); not a standalone function.",
    "size": 18,
    "tier": "identified/bounded"
   },
@@ -98650,7 +98854,7 @@
   },
   "0x0828a434": {
    "address": 136881204,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -99836,12 +100040,15 @@
   },
   "0x0828bc24": {
    "address": 136887332,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136849804,
     136853516
    ],
    "confidence": "heuristic",
+   "detail": "VMA-linked: byte-identical over span 44 B (census extent 34 B)",
    "evidence": [
     "call_target_h",
     "prologue_scan"
@@ -99849,7 +100056,8 @@
    "leaf": false,
    "name": null,
    "size": 34,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08288000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0828bc50": {
    "address": 136887376,
@@ -99895,6 +100103,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 86 B, but the Ghidra cross-check (build/ghidra_functions.txt) places a separate function at 0x0828BCBC (26 B Ghidra body) inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 48,
    "tier": "identified/bounded"
   },
@@ -99926,7 +100135,7 @@
   },
   "0x0828bd68": {
    "address": 136887656,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -99986,6 +100195,8 @@
   },
   "0x0828be3c": {
    "address": 136887868,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -99993,16 +100204,20 @@
     136853516
    ],
    "confidence": "heuristic",
+   "detail": "VMA-linked: byte-identical over span 88 B (census extent 68 B)",
    "evidence": [
     "prologue_scan"
    ],
    "leaf": false,
    "name": null,
    "size": 68,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08288000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0828be94": {
    "address": 136887956,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299236,
@@ -100010,13 +100225,15 @@
     136853516
    ],
    "confidence": "heuristic",
+   "detail": "VMA-linked: byte-identical over span 60 B (census extent 48 B)",
    "evidence": [
     "prologue_scan"
    ],
    "leaf": false,
    "name": null,
    "size": 48,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08288000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0828bed0": {
    "address": 136888016,
@@ -100054,7 +100271,7 @@
   },
   "0x0828bf78": {
    "address": 136888184,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -100558,7 +100775,7 @@
   },
   "0x0828ca04": {
    "address": 136890884,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -100943,6 +101160,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 300 B, but the Ghidra cross-check (build/ghidra_functions.txt) places two 8-byte constant getters at 0x0828D684 and 0x0828D68C inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 230,
    "tier": "identified/bounded"
   },
@@ -101010,6 +101228,8 @@
   },
   "0x0828d724": {
    "address": 136894244,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -101017,6 +101237,7 @@
     136849652
    ],
    "confidence": "confirmed",
+   "detail": "VMA-linked: byte-identical over span 88 B (census extent 72 B)",
    "evidence": [
     "call_target",
     "call_target_p"
@@ -101024,7 +101245,8 @@
    "leaf": false,
    "name": null,
    "size": 72,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08288000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0828d77c": {
    "address": 136894332,
@@ -101060,6 +101282,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 128 B, but the Ghidra cross-check (build/ghidra_functions.txt) places a separate function at 0x0828D80C (64 B Ghidra body) inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 36,
    "tier": "identified/bounded"
   },
@@ -101592,7 +101815,7 @@
   },
   "0x0828e73a": {
    "address": 136898362,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101636,7 +101859,7 @@
   },
   "0x0828e7c0": {
    "address": 136898496,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101747,7 +101970,7 @@
   },
   "0x0828e9a0": {
    "address": 136898976,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101779,7 +102002,7 @@
   },
   "0x0828e9c8": {
    "address": 136899016,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -101849,7 +102072,7 @@
   },
   "0x0828ea78": {
    "address": 136899192,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102098,7 +102321,7 @@
   },
   "0x0828f146": {
    "address": 136900934,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102116,7 +102339,7 @@
   },
   "0x0828f14e": {
    "address": 136900942,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102846,7 +103069,7 @@
   },
   "0x08290f44": {
    "address": 136908612,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102916,7 +103139,7 @@
   },
   "0x08291404": {
    "address": 136909828,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -102933,7 +103156,7 @@
   },
   "0x08291408": {
    "address": 136909832,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103163,7 +103386,7 @@
   },
   "0x082917cc": {
    "address": 136910796,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103223,7 +103446,7 @@
   },
   "0x08291984": {
    "address": 136911236,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103258,7 +103481,7 @@
   },
   "0x08291a60": {
    "address": 136911456,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -103404,18 +103627,22 @@
   },
   "0x08291f68": {
    "address": 136912744,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299236
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 732 B (census extent 134 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 134,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08292244": {
    "address": 136913476,
@@ -103568,6 +103795,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 616 B, but the Ghidra cross-check (build/ghidra_functions.txt) places a separate function at 0x082927A0 (450 B Ghidra body) inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 112,
    "tier": "identified/bounded"
   },
@@ -103869,6 +104097,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 832 B, but the Ghidra cross-check (build/ghidra_functions.txt) places separate functions at 0x08293850, 0x08293870 and 0x082938E0 inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 278,
    "tier": "identified/bounded"
   },
@@ -104422,7 +104651,7 @@
   },
   "0x082950e8": {
    "address": 136925416,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -104467,6 +104696,8 @@
   },
   "0x08295158": {
    "address": 136925528,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299324,
@@ -104481,13 +104712,15 @@
     136930944
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 592 B (census extent 522 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 522,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082953a8": {
    "address": 136926120,
@@ -104517,6 +104750,8 @@
   },
   "0x082953b0": {
    "address": 136926128,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104524,13 +104759,15 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 64 B (census extent 52 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 52,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082953f0": {
    "address": 136926192,
@@ -104547,6 +104784,8 @@
   },
   "0x082953fc": {
    "address": 136926204,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104554,13 +104793,15 @@
     136853512
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 56 B (census extent 46 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 46,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08295434": {
    "address": 136926260,
@@ -104579,6 +104820,8 @@
   },
   "0x08295454": {
    "address": 136926292,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136794668,
@@ -104586,47 +104829,59 @@
     136853516
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 56 B (census extent 50 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 50,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0829548c": {
    "address": 136926348,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
     136734144
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 40 B (census extent 26 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 26,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082954b4": {
    "address": 136926388,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 40 B (census extent 26 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 26,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082954dc": {
    "address": 136926428,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104637,16 +104892,20 @@
     136926388
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 80 B (census extent 66 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 66,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0829552c": {
    "address": 136926508,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104657,16 +104916,20 @@
     136852204
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 180 B (census extent 148 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 148,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082955e0": {
    "address": 136926688,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104681,16 +104944,20 @@
     136926292
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 204 B (census extent 168 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 168,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082956ac": {
    "address": 136926892,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104701,13 +104968,15 @@
     136852204
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 128 B (census extent 102 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 102,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0829572c": {
    "address": 136927020,
@@ -104724,6 +104993,8 @@
   },
   "0x08295798": {
    "address": 136927128,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104740,6 +105011,7 @@
     136937376
    ],
    "confidence": "confirmed",
+   "detail": "VMA-linked: byte-identical over span 484 B (census extent 444 B)",
    "evidence": [
     "call_target",
     "call_target_p"
@@ -104747,7 +105019,8 @@
    "leaf": false,
    "name": null,
    "size": 444,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x0829597c": {
    "address": 136927612,
@@ -104797,6 +105070,8 @@
   },
   "0x08295a78": {
    "address": 136927864,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299280,
@@ -104810,16 +105085,20 @@
     136930900
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 216 B (census extent 188 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 188,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08295b50": {
    "address": 136928080,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104829,16 +105108,20 @@
     136847090
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 192 B (census extent 158 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 158,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08295c10": {
    "address": 136928272,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299280,
@@ -104856,13 +105139,15 @@
     136930816
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 340 B (census extent 312 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 312,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08295d64": {
    "address": 136928612,
@@ -104882,6 +105167,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 260 B, but the Ghidra cross-check (build/ghidra_functions.txt) places a separate function at 0x08295DF8 (104 B Ghidra body) inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 124,
    "tier": "identified/bounded"
   },
@@ -104900,6 +105186,8 @@
   },
   "0x08295e70": {
    "address": 136928880,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -104908,6 +105196,7 @@
     136852204
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 64 B (census extent 54 B)",
    "evidence": [
     "call_target_h",
     "call_target_p"
@@ -104915,7 +105204,8 @@
    "leaf": false,
    "name": null,
    "size": 54,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08295eb0": {
    "address": 136928944,
@@ -104994,6 +105284,8 @@
   },
   "0x08296038": {
    "address": 136929336,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136299280,
@@ -105010,13 +105302,15 @@
     136929272
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 328 B (census extent 294 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 294,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08296180": {
    "address": 136929664,
@@ -105049,7 +105343,7 @@
   },
   "0x082961ce": {
    "address": 136929742,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105066,7 +105360,7 @@
   },
   "0x082961d2": {
    "address": 136929746,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105083,7 +105377,7 @@
   },
   "0x082961d6": {
    "address": 136929750,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105101,7 +105395,7 @@
   },
   "0x082961da": {
    "address": 136929754,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105118,7 +105412,7 @@
   },
   "0x082961de": {
    "address": 136929758,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105135,7 +105429,7 @@
   },
   "0x082961e2": {
    "address": 136929762,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105152,7 +105446,7 @@
   },
   "0x082961e6": {
    "address": 136929766,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105169,7 +105463,7 @@
   },
   "0x082961ea": {
    "address": 136929770,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105186,7 +105480,7 @@
   },
   "0x082961ee": {
    "address": 136929774,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105203,7 +105497,7 @@
   },
   "0x082961f2": {
    "address": 136929778,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105220,7 +105514,7 @@
   },
   "0x082961f6": {
    "address": 136929782,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105237,7 +105531,7 @@
   },
   "0x082961fa": {
    "address": 136929786,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105254,7 +105548,7 @@
   },
   "0x082961fe": {
    "address": 136929790,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105271,7 +105565,7 @@
   },
   "0x08296202": {
    "address": 136929794,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105288,7 +105582,7 @@
   },
   "0x08296206": {
    "address": 136929798,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105305,7 +105599,7 @@
   },
   "0x0829620a": {
    "address": 136929802,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105322,7 +105616,7 @@
   },
   "0x0829620e": {
    "address": 136929806,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105339,7 +105633,7 @@
   },
   "0x08296212": {
    "address": 136929810,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105402,6 +105696,8 @@
   },
   "0x08296290": {
    "address": 136929936,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299324,
@@ -105410,13 +105706,15 @@
     136929708
    ],
    "confidence": "confirmed",
+   "detail": "VMA-linked: byte-identical over span 160 B (census extent 144 B)",
    "evidence": [
     "call_target"
    ],
    "leaf": false,
    "name": null,
    "size": 144,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08296330": {
    "address": 136930096,
@@ -105436,6 +105734,8 @@
   },
   "0x082963c0": {
    "address": 136930240,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -105444,13 +105744,15 @@
     136926128
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 60 B (census extent 48 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 48,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082963fc": {
    "address": 136930300,
@@ -105583,6 +105885,8 @@
   },
   "0x082966b8": {
    "address": 136931000,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [
     136299280,
@@ -105592,13 +105896,15 @@
     136930944
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 156 B (census extent 136 B)",
    "evidence": [
     "call_target_p"
    ],
    "leaf": false,
    "name": null,
    "size": 136,
-   "tier": "identified/bounded"
+   "source": "src/unassigned/cluster_08290000.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x08296754": {
    "address": 136931156,
@@ -105613,6 +105919,7 @@
    ],
    "leaf": false,
    "name": null,
+   "promotion_note": "Task U: staging byte-compare PASS over 72 B, but the Ghidra cross-check (build/ghidra_functions.txt) places two 8-byte constant getters at 0x0829678C and 0x08296794 inside the structural extent, i.e. the extent absorbs a neighbouring function; held at identified/bounded pending a trimmed-extent promotion.",
    "size": 52,
    "tier": "identified/bounded"
   },
@@ -105879,7 +106186,7 @@
   },
   "0x08296bbc": {
    "address": 136932284,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -105998,7 +106305,7 @@
   },
   "0x08296f04": {
    "address": 136933124,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106171,7 +106478,7 @@
   },
   "0x08297288": {
    "address": 136934024,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106189,7 +106496,7 @@
   },
   "0x0829728c": {
    "address": 136934028,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106207,7 +106514,7 @@
   },
   "0x08297290": {
    "address": 136934032,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106292,7 +106599,7 @@
   },
   "0x082972c4": {
    "address": 136934084,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106309,7 +106616,7 @@
   },
   "0x082972c8": {
    "address": 136934088,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106326,7 +106633,7 @@
   },
   "0x082972cc": {
    "address": 136934092,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106356,7 +106663,7 @@
   },
   "0x082972d2": {
    "address": 136934098,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106387,7 +106694,7 @@
   },
   "0x082972d8": {
    "address": 136934104,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106405,7 +106712,7 @@
   },
   "0x082972dc": {
    "address": 136934108,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106423,7 +106730,7 @@
   },
   "0x082972e0": {
    "address": 136934112,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106492,7 +106799,7 @@
   },
   "0x082972ec": {
    "address": 136934124,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106522,7 +106829,7 @@
   },
   "0x082972f2": {
    "address": 136934130,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106961,7 +107268,7 @@
   },
   "0x08297ea4": {
    "address": 136937124,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -106991,7 +107298,7 @@
   },
   "0x08297eb0": {
    "address": 136937136,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -107586,7 +107893,7 @@
   },
   "0x08298d5a": {
    "address": 136940890,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -108241,7 +108548,7 @@
   },
   "0x0829b5ce": {
    "address": 136951246,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -108259,7 +108566,7 @@
   },
   "0x0829b5d8": {
    "address": 136951256,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -108277,7 +108584,7 @@
   },
   "0x0829b5de": {
    "address": 136951262,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -113216,7 +113523,7 @@
   },
   "0x082a35e4": {
    "address": 136984036,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -113260,7 +113567,7 @@
   },
   "0x082a3794": {
    "address": 136984468,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -116185,7 +116492,7 @@
   },
   "0x082a8124": {
    "address": 137003300,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -117919,7 +118226,7 @@
   },
   "0x082abd52": {
    "address": 137018706,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -117936,7 +118243,7 @@
   },
   "0x082abd62": {
    "address": 137018722,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -118746,7 +119053,7 @@
   },
   "0x082ac82c": {
    "address": 137021484,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -119430,7 +119737,7 @@
   },
   "0x082aeac8": {
    "address": 137030344,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -120360,7 +120667,7 @@
   },
   "0x082b02d4": {
    "address": 137036500,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -122636,7 +122943,7 @@
   },
   "0x082b4748": {
    "address": 137054024,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -123102,7 +123409,7 @@
   },
   "0x082b5480": {
    "address": 137057408,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -123504,7 +123811,7 @@
   },
   "0x082b5f34": {
    "address": 137060148,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -124303,7 +124610,7 @@
   },
   "0x082b7c30": {
    "address": 137067568,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -125007,7 +125314,7 @@
   },
   "0x082b9878": {
    "address": 137074808,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -125895,7 +126202,7 @@
   },
   "0x082bb808": {
    "address": 137082888,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -128059,7 +128366,7 @@
   },
   "0x082c076a": {
    "address": 137103210,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -128380,7 +128687,7 @@
   },
   "0x082c0baa": {
    "address": 137104298,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -129030,7 +129337,7 @@
   },
   "0x082c376c": {
    "address": 137115500,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -130673,6 +130980,8 @@
   },
   "0x082ca248": {
    "address": 137142856,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
@@ -130680,45 +130989,55 @@
     137178424
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 1016 B (census extent 382 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 382,
-   "tier": "identified/bounded"
+   "source": "src/bt/dm2l/lm.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082ca640": {
    "address": 137143872,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
     136740308
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 724 B (census extent 698 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 698,
-   "tier": "identified/bounded"
+   "source": "src/bt/dm2l/lm.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082ca914": {
    "address": 137144596,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
     136740308
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 384 B (census extent 360 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 360,
-   "tier": "identified/bounded"
+   "source": "src/bt/dm2l/lm.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082caa94": {
    "address": 137144980,
@@ -131323,7 +131642,7 @@
   },
   "0x082cc06c": {
    "address": 137150572,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -131421,7 +131740,7 @@
   },
   "0x082cc2b8": {
    "address": 137151160,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -132451,7 +132770,7 @@
   },
   "0x082cf654": {
    "address": 137164372,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -132521,7 +132840,7 @@
   },
   "0x082cf6ec": {
    "address": 137164524,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134260,7 +134579,7 @@
   },
   "0x082d259e": {
    "address": 137176478,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134303,7 +134622,7 @@
   },
   "0x082d2604": {
    "address": 137176580,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134712,7 +135031,7 @@
   },
   "0x082d2e0c": {
    "address": 137178636,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134808,7 +135127,7 @@
   },
   "0x082d2f80": {
    "address": 137179008,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134919,7 +135238,7 @@
   },
   "0x082d3114": {
    "address": 137179412,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134936,7 +135255,7 @@
   },
   "0x082d3134": {
    "address": 137179444,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -134999,7 +135318,7 @@
   },
   "0x082d32a0": {
    "address": 137179808,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -135289,7 +135608,7 @@
   },
   "0x082d3a9c": {
    "address": 137181852,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135306,7 +135625,7 @@
   },
   "0x082d3aa0": {
    "address": 137181856,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135323,7 +135642,7 @@
   },
   "0x082d3aa4": {
    "address": 137181860,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135387,7 +135706,7 @@
   },
   "0x082d3df0": {
    "address": 137182704,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -135760,7 +136079,7 @@
   },
   "0x082d4834": {
    "address": 137185332,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135777,7 +136096,7 @@
   },
   "0x082d4838": {
    "address": 137185336,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -135794,7 +136113,7 @@
   },
   "0x082d483c": {
    "address": 137185340,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -136297,7 +136616,7 @@
   },
   "0x082d5124": {
    "address": 137187620,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -136449,35 +136768,43 @@
   },
   "0x082d5528": {
    "address": 137188648,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
     136740308
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 40 B (census extent 26 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 26,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082d5550": {
    "address": 137188688,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
     136740308
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 40 B (census extent 26 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 26,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082d5578": {
    "address": 137188728,
@@ -136498,7 +136825,7 @@
   },
   "0x082d55d0": {
    "address": 137188816,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -136560,7 +136887,7 @@
   },
   "0x082d57ec": {
    "address": 137189356,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -137136,7 +137463,7 @@
   },
   "0x082d7c08": {
    "address": 137198600,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -137907,6 +138234,8 @@
   },
   "0x082dad6c": {
    "address": 137211244,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
@@ -137925,39 +138254,49 @@
     137404976
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 840 B (census extent 840 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 840,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082db0b4": {
    "address": 137212084,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 1160 B (census extent 320 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": true,
    "name": null,
    "size": 320,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082db53c": {
    "address": 137213244,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 992 B (census extent 184 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": true,
    "name": null,
    "size": 184,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082db91c": {
    "address": 137214236,
@@ -138037,6 +138376,8 @@
   },
   "0x082dbc14": {
    "address": 137214996,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136303428,
@@ -138064,16 +138405,20 @@
     137404576
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 1520 B (census extent 1470 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 1470,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082dc204": {
    "address": 137216516,
+   "attempts": 1,
+   "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [
     136740308,
@@ -138082,13 +138427,15 @@
     137404720
    ],
    "confidence": "probable",
+   "detail": "VMA-linked: byte-identical over span 124 B (census extent 100 B)",
    "evidence": [
     "pointer_target"
    ],
    "leaf": false,
    "name": null,
    "size": 100,
-   "tier": "identified/bounded"
+   "source": "src/bt/lc/lc_082d.S",
+   "tier": "byte-identical-recompiled"
   },
   "0x082dc280": {
    "address": 137216640,
@@ -140788,7 +141135,7 @@
   },
   "0x082e4706": {
    "address": 137250566,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -141237,7 +141584,7 @@
   },
   "0x082e5fd8": {
    "address": 137256920,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -141288,7 +141635,7 @@
   },
   "0x082e6088": {
    "address": 137257096,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141483,7 +141830,7 @@
   },
   "0x082e6582": {
    "address": 137258370,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141558,7 +141905,7 @@
   },
   "0x082e660c": {
    "address": 137258508,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141861,7 +142208,7 @@
   },
   "0x082e6e00": {
    "address": 137260544,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -141959,7 +142306,7 @@
   },
   "0x082e8368": {
    "address": 137266024,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142038,7 +142385,7 @@
   },
   "0x082e8ab2": {
    "address": 137267890,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142055,7 +142402,7 @@
   },
   "0x082e8ac8": {
    "address": 137267912,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142128,7 +142475,7 @@
   },
   "0x082e8bb0": {
    "address": 137268144,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142658,7 +143005,7 @@
   },
   "0x082ec3ac": {
    "address": 137282476,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142703,7 +143050,7 @@
   },
   "0x082ec7dc": {
    "address": 137283548,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -142832,7 +143179,7 @@
   },
   "0x082ed6ae": {
    "address": 137287342,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -143110,7 +143457,7 @@
   },
   "0x082ee9d8": {
    "address": 137292248,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -143635,7 +143982,7 @@
   },
   "0x082f7846": {
    "address": 137328710,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -145649,7 +145996,7 @@
   },
   "0x08302b78": {
    "address": 137374584,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145679,7 +146026,7 @@
   },
   "0x08302bc0": {
    "address": 137374656,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145696,7 +146043,7 @@
   },
   "0x08302be8": {
    "address": 137374696,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -145952,7 +146299,7 @@
   },
   "0x08303ab0": {
    "address": 137378480,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146097,7 +146444,7 @@
   },
   "0x083046e8": {
    "address": 137381608,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146158,7 +146505,7 @@
   },
   "0x08305330": {
    "address": 137384752,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146175,7 +146522,7 @@
   },
   "0x08305344": {
    "address": 137384772,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146221,7 +146568,7 @@
   },
   "0x0830547c": {
    "address": 137385084,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -146287,7 +146634,7 @@
   },
   "0x083056a8": {
    "address": 137385640,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -146616,7 +146963,7 @@
   },
   "0x083063e0": {
    "address": 137389024,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -146633,7 +146980,7 @@
   },
   "0x083063e4": {
    "address": 137389028,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -146651,7 +146998,7 @@
   },
   "0x083063fe": {
    "address": 137389054,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -147616,7 +147963,7 @@
   },
   "0x08308b80": {
    "address": 137399168,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152488,7 +152835,7 @@
   },
   "0x0830ac14": {
    "address": 137407508,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152518,7 +152865,7 @@
   },
   "0x0830acfa": {
    "address": 137407738,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152548,7 +152895,7 @@
   },
   "0x0830ad1a": {
    "address": 137407770,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152955,7 +153302,7 @@
   },
   "0x0830c498": {
    "address": 137413784,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152972,7 +153319,7 @@
   },
   "0x0830c4a0": {
    "address": 137413792,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -152989,7 +153336,7 @@
   },
   "0x0830c4ae": {
    "address": 137413806,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153345,7 +153692,7 @@
   },
   "0x0830e48c": {
    "address": 137421964,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153700,7 +154047,7 @@
   },
   "0x0830e848": {
    "address": 137422920,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153717,7 +154064,7 @@
   },
   "0x0830e856": {
    "address": 137422934,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -153755,6 +154102,7 @@
    ],
    "leaf": true,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census false positive: the span is string data ('RESET'/'bootreason_init'), not code.",
    "size": 32,
    "tier": "identified/bounded"
   },
@@ -154293,7 +154641,7 @@
   },
   "0x0830f6f0": {
    "address": 137426672,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -154310,7 +154658,7 @@
   },
   "0x0830f7a4": {
    "address": 137426852,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -154621,6 +154969,7 @@
    ],
    "leaf": true,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census false positive: the span is string data ('bt_debug_log'), not code.",
    "size": 26,
    "tier": "identified/bounded"
   },
@@ -155224,7 +155573,7 @@
   },
   "0x083101f6": {
    "address": 137429494,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -156081,6 +156430,7 @@
    ],
    "leaf": true,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census false positive: the span is a string table ('common'/'local'/'back'), not code.",
    "size": 1928,
    "tier": "identified/bounded"
   },
@@ -156502,7 +156852,7 @@
   },
   "0x083117ec": {
    "address": 137435116,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -160736,7 +161086,7 @@
   },
   "0x08315c2e": {
    "address": 137452590,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161325,7 +161675,7 @@
   },
   "0x083175be": {
    "address": 137459134,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161615,7 +161965,7 @@
   },
   "0x083179e6": {
    "address": 137460198,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161762,7 +162112,7 @@
   },
   "0x08318558": {
    "address": 137463128,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161844,7 +162194,7 @@
   },
   "0x08318dcc": {
    "address": 137465292,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161916,7 +162266,7 @@
   },
   "0x08319d32": {
    "address": 137469234,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -161985,7 +162335,7 @@
   },
   "0x0831a2be": {
    "address": 137470654,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162085,7 +162435,7 @@
   },
   "0x0831b23e": {
    "address": 137474622,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162115,7 +162465,7 @@
   },
   "0x0831bbaa": {
    "address": 137477034,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162132,7 +162482,7 @@
   },
   "0x0831bc3e": {
    "address": 137477182,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162149,7 +162499,7 @@
   },
   "0x0831c2c4": {
    "address": 137478852,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162348,7 +162698,7 @@
   },
   "0x0831f040": {
    "address": 137490496,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162495,7 +162845,7 @@
   },
   "0x08320bae": {
    "address": 137497518,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -162564,7 +162914,7 @@
   },
   "0x0832121a": {
    "address": 137499162,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163062,7 +163412,7 @@
   },
   "0x08322304": {
    "address": 137503492,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163079,7 +163429,7 @@
   },
   "0x08322306": {
    "address": 137503494,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163259,7 +163609,7 @@
   },
   "0x083241f8": {
    "address": 137511416,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -163406,7 +163756,7 @@
   },
   "0x0832925a": {
    "address": 137531994,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -167103,7 +167453,7 @@
   },
   "0x0832c318": {
    "address": 137544472,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -167601,7 +167951,7 @@
   },
   "0x0832cf10": {
    "address": 137547536,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -168723,7 +169073,7 @@
   },
   "0x0832e538": {
    "address": 137553208,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169195,7 +169545,7 @@
   },
   "0x0832f6c0": {
    "address": 137557696,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169692,7 +170042,7 @@
   },
   "0x08330a98": {
    "address": 137562776,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169956,7 +170306,7 @@
   },
   "0x08333834": {
    "address": 137574452,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -169999,7 +170349,7 @@
   },
   "0x08334fea": {
    "address": 137580522,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -170466,6 +170816,7 @@
    ],
    "leaf": true,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census false positive: the span is a zero-filled data region, not code.",
    "size": 2604,
    "tier": "identified/bounded"
   },
@@ -170870,7 +171221,7 @@
   },
   "0x0833a2ea": {
    "address": 137601770,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -170959,7 +171310,7 @@
   },
   "0x0833a4be": {
    "address": 137602238,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -172615,7 +172966,7 @@
   },
   "0x0833d9bc": {
    "address": 137615804,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -172632,7 +172983,7 @@
   },
   "0x0833d9d2": {
    "address": 137615826,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -172650,7 +173001,7 @@
   },
   "0x0833d9d8": {
    "address": 137615832,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -173566,7 +173917,7 @@
   },
   "0x0833edd2": {
    "address": 137620946,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -175464,7 +175815,7 @@
   },
   "0x08340384": {
    "address": 137626500,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175528,6 +175879,7 @@
    ],
    "leaf": true,
    "name": null,
+   "promotion_note": "Task U: VMA promotion resisted \u2014 census false positive: the span is a pointer/callback table (12-byte records, thumb-bit pointers), not code.",
    "size": 120,
    "tier": "identified/bounded"
   },
@@ -175546,7 +175898,7 @@
   },
   "0x08340850": {
    "address": 137627728,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175693,7 +176045,7 @@
   },
   "0x083411fe": {
    "address": 137630206,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -175788,7 +176140,7 @@
   },
   "0x08341b74": {
    "address": 137632628,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176026,7 +176378,7 @@
   },
   "0x08341e0e": {
    "address": 137633294,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176043,7 +176395,7 @@
   },
   "0x08341e10": {
    "address": 137633296,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176060,7 +176412,7 @@
   },
   "0x08341e12": {
    "address": 137633298,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176077,7 +176429,7 @@
   },
   "0x08341e14": {
    "address": 137633300,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176094,7 +176446,7 @@
   },
   "0x08341e16": {
    "address": 137633302,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176163,7 +176515,7 @@
   },
   "0x083421e4": {
    "address": 137634276,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176180,7 +176532,7 @@
   },
   "0x083421fc": {
    "address": 137634300,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176266,7 +176618,7 @@
   },
   "0x08342928": {
    "address": 137636136,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176727,7 +177079,7 @@
   },
   "0x08343128": {
    "address": 137638184,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176744,7 +177096,7 @@
   },
   "0x0834312a": {
    "address": 137638186,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -176778,7 +177130,7 @@
   },
   "0x083431a0": {
    "address": 137638304,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -176830,7 +177182,7 @@
   },
   "0x08343214": {
    "address": 137638420,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -176899,7 +177251,7 @@
   },
   "0x0834328e": {
    "address": 137638542,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -177848,7 +178200,7 @@
   },
   "0x0834580c": {
    "address": 137648140,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -178577,7 +178929,7 @@
   },
   "0x08345ca0": {
    "address": 137649312,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -179166,7 +179518,7 @@
   },
   "0x08346df4": {
    "address": 137653748,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -179184,7 +179536,7 @@
   },
   "0x08346dfc": {
    "address": 137653756,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -179461,7 +179813,7 @@
   },
   "0x083475ec": {
    "address": 137655788,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -179793,7 +180145,7 @@
   },
   "0x08347d26": {
    "address": 137657638,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -180325,7 +180677,7 @@
   },
   "0x0834aa1a": {
    "address": 137669146,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -180372,7 +180724,7 @@
   },
   "0x0834aa88": {
    "address": 137669256,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -180656,7 +181008,7 @@
   },
   "0x0834b5c0": {
    "address": 137672128,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -181607,7 +181959,7 @@
   },
   "0x0834fa94": {
    "address": 137689748,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -181637,7 +181989,7 @@
   },
   "0x0834faee": {
    "address": 137689838,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -185429,7 +185781,7 @@
   },
   "0x0835b028": {
    "address": 137736232,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -185788,7 +186140,7 @@
   },
   "0x0835bec2": {
    "address": 137739970,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -186800,7 +187152,7 @@
   },
   "0x0835eab4": {
    "address": 137751220,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -187987,7 +188339,7 @@
   },
   "0x083611d8": {
    "address": 137761240,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -188004,7 +188356,7 @@
   },
   "0x083611ee": {
    "address": 137761262,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188034,7 +188386,7 @@
   },
   "0x08361208": {
    "address": 137761288,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188052,7 +188404,7 @@
   },
   "0x0836121a": {
    "address": 137761306,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -188070,7 +188422,7 @@
   },
   "0x08361230": {
    "address": 137761328,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -189331,7 +189683,7 @@
   },
   "0x08362888": {
    "address": 137767048,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 0,
    "calls": [],
@@ -189513,7 +189865,7 @@
   },
   "0x08362d34": {
    "address": 137768244,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -190565,7 +190917,7 @@
   },
   "0x08364974": {
    "address": 137775476,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -190676,7 +191028,7 @@
   },
   "0x08364cc4": {
    "address": 137776324,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 1,
    "calls": [],
@@ -190864,7 +191216,7 @@
   },
   "0x083653dc": {
    "address": 137778140,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -190924,7 +191276,7 @@
   },
   "0x08365890": {
    "address": 137779344,
-   "attempts": 6,
+   "attempts": 7,
    "byte_compare": "PASS",
    "caller_count": 2,
    "calls": [],
@@ -193346,6 +193698,6 @@
  "generated_by": "tools/pipeline.py",
  "image": "unpacked_V310.1.865.10_fota.bin.raw",
  "segment_base": 136093696,
- "updated": "2026-12-12T23:51:49+00:00",
+ "updated": "2026-12-13T00:36:59+00:00",
  "version": 1
 }

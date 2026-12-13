@@ -4,10 +4,10 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 
 | Tier | Functions |
 |---|---|
-| byte-identical-recompiled | 441 |
+| byte-identical-recompiled | 525 |
 | semantically-verified-only | 1 |
 | decompiled-to-C | 12 |
-| identified/bounded | 11196 |
+| identified/bounded | 11112 |
 | **census total** | **11650** |
 
 ## Verified / decompiled functions
@@ -88,6 +88,9 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x081F6C96 |  | 8 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f0000.S |
 | 0x081F70B0 |  | 8 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f0000.S |
 | 0x081F99AE |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
+| 0x081FA390 |  | 86 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
+| 0x081FA608 |  | 96 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
+| 0x081FAB14 |  | 672 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FAE88 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FAE8C |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FB2EC |  | 22 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
@@ -100,10 +103,14 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x081FD2B0 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FD30A |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FD314 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
+| 0x081FD750 |  | 56 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FDB2E |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FEA68 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FEB4C |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
 | 0x081FEBF0 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_081f8000.S |
+| 0x08201284 |  | 410 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08200000.S |
+| 0x0820145C |  | 218 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08200000.S |
+| 0x082016FC |  | 1558 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08200000.S |
 | 0x0820265C |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08200000.S |
 | 0x08202D5A |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08200000.S |
 | 0x08203004 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08200000.S |
@@ -113,7 +120,11 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x0820BC84 |  | 164 | no | decompiled-to-C |  |  |  |
 | 0x0820C1AE |  | 22 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08208000.S |
 | 0x0820C266 |  | 22 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08208000.S |
+| 0x0820CC20 |  | 282 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08208000.S |
+| 0x0820CDBC |  | 3828 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08208000.S |
 | 0x0820E5F0 |  | 8 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08208000.S |
+| 0x082111B0 |  | 22 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08210000.S |
+| 0x082115CC |  | 160 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08210000.S |
 | 0x0821338C |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08210000.S |
 | 0x0821643C |  | 600 | no | decompiled-to-C |  |  |  |
 | 0x08217088 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08210000.S |
@@ -177,6 +188,7 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x0824EA74 |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08248000.S |
 | 0x0824EF98 |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08248000.S |
 | 0x082505AC |  | 8 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08250000.S |
+| 0x082512AC |  | 228 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08250000.S |
 | 0x08251A5C |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08250000.S |
 | 0x082522B4 |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08250000.S |
 | 0x08252500 |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08250000.S |
@@ -188,6 +200,8 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x0825B8F8 |  | 30 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08258000.S |
 | 0x0825C4BC |  | 24 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08258000.S |
 | 0x08260404 |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08260000.S |
+| 0x082644F0 |  | 194 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08260000.S |
+| 0x082651F4 |  | 224 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08260000.S |
 | 0x082655A0 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08260000.S |
 | 0x08265644 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08260000.S |
 | 0x08265648 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08260000.S |
@@ -204,15 +218,46 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x0826BA2A |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
 | 0x0826BA2E |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
 | 0x0826BBA8 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
+| 0x0826DF18 |  | 104 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
+| 0x0826E2A8 |  | 68 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
+| 0x0826E2F8 |  | 528 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
 | 0x0826E548 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
 | 0x0826E90C |  | 8 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08268000.S |
+| 0x08270A28 |  | 70 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
 | 0x08271178 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x0827127C |  | 462 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x0827161C |  | 92 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x0827167C |  | 110 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08271B04 |  | 422 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08272070 |  | 124 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08272404 |  | 206 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08272764 |  | 298 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x082728C4 |  | 186 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08272E54 |  | 2376 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08273894 |  | 384 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08273B50 |  | 96 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08273E20 |  | 96 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08273E94 |  | 1214 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08274398 |  | 38 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x082743C4 |  | 420 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08274788 |  | 598 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
 | 0x08274ED0 |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
 | 0x08274EDC |  | 14 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
 | 0x08274EEA |  | 14 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08274F34 |  | 80 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
 | 0x08275000 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x0827502C |  | 44 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x082750E0 |  | 58 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
 | 0x08275394 |  | 6 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08275D80 |  | 308 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x082772E0 |  | 172 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x0827761C |  | 176 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x08277B4C |  | 148 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08270000.S |
+| 0x0827801C |  | 226 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x0827898C |  | 18 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x082789A0 |  | 222 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x08279140 |  | 86 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x0827928C |  | 448 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x0827946C |  | 22 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x082798B4 |  | 18 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x08279C94 |  | 26 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
@@ -223,6 +268,10 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x0827C5AE |  | 14 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x0827C834 |  | 18 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x0827C8B0 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x0827CBD8 |  | 72 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x0827CD28 |  | 114 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x0827CDAC |  | 146 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
+| 0x0827CE58 |  | 220 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08278000.S |
 | 0x0828196C |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08281A7A |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08281A86 |  | 20 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
@@ -234,6 +283,7 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x08281EE8 |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08281F50 |  | 20 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08282B40 |  | 14 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
+| 0x08282E60 |  | 176 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08283292 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08283296 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x0828329A |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
@@ -254,9 +304,13 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x08285808 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x08287C7E |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08280000.S |
 | 0x0828A434 |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
+| 0x0828BC24 |  | 34 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
 | 0x0828BD68 |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
+| 0x0828BE3C |  | 68 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
+| 0x0828BE94 |  | 48 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
 | 0x0828BF78 |  | 8 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
 | 0x0828CA04 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
+| 0x0828D724 |  | 72 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
 | 0x0828E73A |  | 16 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
 | 0x0828E7C0 |  | 20 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
 | 0x0828E9A0 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08288000.S |
@@ -270,7 +324,24 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x082917CC |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x08291984 |  | 26 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x08291A60 |  | 14 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08291F68 |  | 134 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x082950E8 |  | 10 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295158 |  | 522 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082953B0 |  | 52 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082953FC |  | 46 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295454 |  | 50 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x0829548C |  | 26 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082954B4 |  | 26 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082954DC |  | 66 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x0829552C |  | 148 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082955E0 |  | 168 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082956AC |  | 102 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295798 |  | 444 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295A78 |  | 188 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295B50 |  | 158 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295C10 |  | 312 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08295E70 |  | 54 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08296038 |  | 294 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x082961CE |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x082961D2 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x082961D6 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
@@ -289,6 +360,9 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x0829620A |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x0829620E |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x08296212 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x08296290 |  | 144 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082963C0 |  | 48 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
+| 0x082966B8 |  | 136 | no | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x08296BBC |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x08296F04 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
 | 0x08297288 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08290000.S |
@@ -328,6 +402,9 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x082C0BAA |  | 4 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
 | 0x082C376C |  | 20 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
 | 0x082C5A2C |  | 414 | no | decompiled-to-C |  |  |  |
+| 0x082CA248 |  | 382 | no | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
+| 0x082CA640 |  | 698 | no | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
+| 0x082CA914 |  | 360 | no | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
 | 0x082CC06C |  | 22 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
 | 0x082CC2B8 |  | 14 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
 | 0x082CF654 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/lm.S |
@@ -347,9 +424,16 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x082D4838 |  | 8 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/dm2l_core.S |
 | 0x082D483C |  | 4 | yes | byte-identical-recompiled | PASS |  | src/bt/dm2l/dm2l_core.S |
 | 0x082D5124 |  | 4 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082D5528 |  | 26 | no | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082D5550 |  | 26 | no | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
 | 0x082D55D0 |  | 24 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
 | 0x082D57EC |  | 6 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
 | 0x082D7C08 |  | 16 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082DAD6C |  | 840 | no | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082DB0B4 |  | 320 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082DB53C |  | 184 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082DBC14 |  | 1470 | no | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
+| 0x082DC204 |  | 100 | no | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082d.S |
 | 0x082E4706 |  | 26 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082e.S |
 | 0x082E5FD8 |  | 14 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082e.S |
 | 0x082E6088 |  | 14 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_082e.S |
@@ -469,4 +553,4 @@ Image: `unpacked_V310.1.865.10_fota.bin.raw`, segment base `0x081CA000`. Generat
 | 0x083653DC |  | 18 | yes | byte-identical-recompiled | PASS |  | src/bt/lc/lc_0836.S |
 | 0x08365890 |  | 12 | yes | byte-identical-recompiled | PASS |  | src/unassigned/cluster_08360000.S |
 
-Last updated: 2026-12-12T23:51:49+00:00
+Last updated: 2026-12-13T00:36:59+00:00

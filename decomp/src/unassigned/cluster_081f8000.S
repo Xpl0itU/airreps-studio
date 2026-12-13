@@ -370,3 +370,526 @@ func_081febf0:
     bx lr
     .size ret_const_0__081febf0, .-ret_const_0__081febf0
 
+
+/*
+ * rhos_retry_check__081fa390 — flash 0x081FA390 (app+0x30390), 116 bytes (code + literal pool; census extent 86 B), non-leaf.
+ *
+ * Behaviour: RHOS retry check on the RHOS context (0x142318B0): computes the time elapsed since the timestamp stored at context+0x10, logs via its 'RHOS retry' string, and only when the state byte at context+0x14 equals 0x60 does it query the AWS-MCE partner state (0x08295D64); if that returns 0x03FFFFFA it (re)arms the retry timer (0x081FA320) with delay 0x64 on the slot at context+0x28.
+ * Registers: saves {r0, r1, r2, r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_081fa390, "ax", %progbits
+    .global rhos_retry_check__081fa390
+    .type rhos_retry_check__081fa390, %function
+rhos_retry_check__081fa390:
+    .global func_081fa390
+    .type func_081fa390, %function
+func_081fa390:
+    push {r0, r1, r2, r4, r5, lr}
+    bl ext_081fdafc
+    ldr r5, [pc, #0x50]
+    mov r4, r0
+    bl ext_081fc7d8
+    ldr r3, [r5, #0x10]
+    ldr r1, [pc, #0x48]
+    subs r0, r0, r3
+    str r0, [sp]
+    ldrb r3, [r5, #6]
+    ldr r0, [pc, #0x44]
+    movs r2, #2
+    bl ext_08309e10
+    ldrb r3, [r5, #0x14]
+    cmp r3, #0x60
+    beq .L81fa3c8_081fa390
+    ldr r1, [pc, #0x3c]
+    ldr r0, [pc, #0x34]
+    ldr r4, [pc, #0x3c]
+    movs r2, #0
+    bl ext_08309260
+.L81fa3c2_081fa390:
+    mov r0, r4
+    add sp, #0xc
+    pop {r4, r5, pc}
+.L81fa3c8_081fa390:
+    mov r1, r4
+    ldr r0, [r5, #8]
+    bl ext_08295d64
+    ldr r3, [pc, #0x28]
+    cmp r0, r3
+    mov r4, r0
+    bne .L81fa3c2_081fa390
+    ldr r0, [pc, #0x24]
+    movs r2, #0x64
+    add.w r1, r5, #0x28
+    bl ext_081fa320
+    b .L81fa3c2_081fa390
+    nop
+    .word 0x142318b0  @ pool +0x58
+    .word 0x06026f0b  @ pool +0x5c
+    .word 0x08338d4c  @ pool +0x60
+    .word 0x06026f55  @ pool +0x64
+    .word 0x03fffff1  @ pool +0x68
+    .word 0x03fffffa  @ pool +0x6c
+    .word 0x0830f61a  @ pool +0x70
+    .size rhos_retry_check__081fa390, .-rhos_retry_check__081fa390
+
+/*
+ * rhos_schedule__081fa608 — flash 0x081FA608 (app+0x30608), 116 bytes (code + literal pool; census extent 96 B), non-leaf.
+ *
+ * Behaviour: RHOS scheduler entry on the same context (0x142318B0): if the state query 0x081FAFEC reports busy it returns at once; when the 64-bit peer field at context+0x1C is nonzero it arms the timer (0x081FA320) with delay 0x1388 (5000) on the slot at context+0x24 and posts the role event (0x081FA0C8); otherwise it posts the event, runs the retry check (0x081FA390), and escalates to 0x081FA404 on an unexpected status.
+ * Registers: saves {r0, r1, r2, r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_081fa608, "ax", %progbits
+    .global rhos_schedule__081fa608
+    .type rhos_schedule__081fa608, %function
+rhos_schedule__081fa608:
+    .global func_081fa608
+    .type func_081fa608, %function
+func_081fa608:
+    push {r0, r1, r2, r4, r5, lr}
+    ldr r5, [pc, #0x5c]
+    mov r0, r5
+    bl ext_081fafec
+    mov r4, r0
+    cbnz r0, .L81fa644_081fa608
+    ldr r3, [r5, #0x20]
+    str r3, [sp]
+    movs r2, #2
+    ldr r3, [r5, #0x1c]
+    ldr r1, [pc, #0x4c]
+    ldr r0, [pc, #0x4c]
+    bl ext_08309260
+    ldrd.w r2, r3, [r5, #0x1c]
+    orrs r3, r2
+    beq .L81fa64a_081fa608
+    ldr r0, [pc, #0x44]
+    add.w r1, r5, #0x24
+    movw.w r2, #0x1388
+    bl ext_081fa320
+    mov r1, r4
+    movs r0, #1
+    bl ext_081fa0c8
+.L81fa644_081fa608:
+    mov r0, r4
+    add sp, #0xc
+    pop {r4, r5, pc}
+.L81fa64a_081fa608:
+    mov r1, r4
+    movs r0, #1
+    bl ext_081fa0c8
+    bl ext_081fa390
+    mov r4, r0
+    cmp r0, #0
+    beq .L81fa644_081fa608
+    ldr r3, [pc, #0x18]
+    cmp r0, r3
+    beq .L81fa644_081fa608
+    bl ext_081fa404
+    b .L81fa644_081fa608
+    .word 0x142318b0  @ pool +0x60
+    .word 0x0602715f  @ pool +0x64
+    .word 0x08338d4c  @ pool +0x68
+    .word 0x0830f625  @ pool +0x6c
+    .word 0x03fffffa  @ pool +0x70
+    .size rhos_schedule__081fa608, .-rhos_schedule__081fa608
+
+/*
+ * rhos_event_handler__081fab14 — flash 0x081FAB14 (app+0x30B14), 756 bytes (code + literal pool; census extent 672 B), non-leaf.
+ *
+ * Behaviour: RHOS event dispatcher: switches on event ids 0x50000001-0x50000009 (TBH, 9 cases) against the RHOS context at 0x142318B0; validates the peer field at context+8 against the event handle and maintains the state bytes at +6 (0x40 = role held), +7 and +0x14; one path clears context+8 and context+0x14 outright (a state reset). Calls the RHOS helpers 0x081FA448, 0x081FA2C4, 0x081FA404 and 0x081FA1A8; pool carries the 'RHOS_RETRY'/'RHOS retry' strings.
+ * Registers: saves {r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_081fab14, "ax", %progbits
+    .global rhos_event_handler__081fab14
+    .type rhos_event_handler__081fab14, %function
+rhos_event_handler__081fab14:
+    .global func_081fab14
+    .type func_081fab14, %function
+func_081fab14:
+    push {r4, r5, r6, r7, lr}
+    mov r7, r2
+    add.w r2, r0, #-0x50000000
+    subs r2, #1
+    cmp r2, #1
+    sub sp, #0x1c
+    mov r3, r0
+    mov r6, r1
+    add.w r4, r0, #-0x50000000
+    bls .L81fab34_081fab14
+    subs r2, r4, #6
+    cmp r2, #3
+    bhi.w .L81fadb0_081fab14
+.L81fab34_081fab14:
+    ldr r5, [pc, #0x27c]
+    ldr r1, [pc, #0x280]
+    ldrb r2, [r5, #7]
+    ldr r0, [pc, #0x280]
+    strd.w r6, r2, [sp]
+    movs r2, #3
+    bl ext_08309260
+    ldr r3, [r5, #0xc]
+    lsls r2, r3, #0x1d
+    bpl .L81fab64_081fab14
+    ldr r0, [pc, #0x26c]
+    ldr r1, [pc, #0x270]
+    movs r2, #1
+    bl ext_08309260
+    ldr r3, [r5, #0xc]
+    movs r0, #0
+    bic.w r3, r3, #4
+    str r3, [r5, #0xc]
+    bl ext_081fa448
+.L81fab64_081fab14:
+    subs r4, #1
+    cmp r4, #8
+    bhi .L81fab86_081fab14
+    tbh.w [pc, r4, lsl #1]
+    .byte 0x09, 0x00, 0x15, 0x00, 0x0c, 0x00, 0x0c, 0x00, 0x0c, 0x00, 0x3e, 0x00, 0x92, 0x00, 0xe3, 0x00, 0xed, 0x00  @ jump table +0x5a
+    ldr r4, [r5, #8]
+    orrs r4, r6
+    beq .L81fab8a_081fab14
+.L81fab86_081fab14:
+    movs r4, #0
+    b .L81fab92_081fab14
+.L81fab8a_081fab14:
+    ldr r0, [r7]
+    mov r1, r4
+    bl ext_081fa2c4
+.L81fab92_081fab14:
+    mov r0, r4
+    add sp, #0x1c
+    pop {r4, r5, r6, r7, pc}
+    ldrb r3, [r5, #7]
+    cmp r3, #1
+    bne .L81fabb2_081fab14
+    ldr r2, [r5, #8]
+    ldr r3, [r7]
+    cmp r2, r3
+    bne .L81fabb2_081fab14
+    ldrb r3, [r5, #6]
+    ldr r0, [r7, #4]
+    cmp r3, #0x40
+    bne .L81fabd6_081fab14
+    bl ext_081fa404
+.L81fabb2_081fab14:
+    ldr r3, [r7]
+    ldr r2, [r5, #8]
+    cmp r3, r2
+    bne .L81fabdc_081fab14
+    movs r4, #0
+    ldr r1, [pc, #0x204]
+    ldr r0, [pc, #0x1fc]
+    movs r2, #0
+    bl ext_08309260
+    movs r2, #6
+    mov r1, r4
+    ldr r0, [pc, #0x1e8]
+    str r4, [r5, #8]
+    strb r4, [r5, #0x14]
+    bl ext_082665c0
+    b .L81fab92_081fab14
+.L81fabd6_081fab14:
+    bl ext_081fa1a8
+    b .L81fabb2_081fab14
+.L81fabdc_081fab14:
+    ldr r1, [pc, #0x1e8]
+    str r2, [sp]
+    movs r2, #2
+.L81fabe2_081fab14:
+    ldr r0, [pc, #0x1d8]
+    bl ext_08309260
+    b .L81fab86_081fab14
+    ldr r3, [r7]
+    ldr r2, [r5, #8]
+    ldrb r1, [r7, #4]
+    cmp r3, r2
+    bne .L81fac38_081fab14
+    ldrb r3, [r5, #7]
+    ldrb r2, [r5, #0x14]
+    strb r1, [r5, #0x14]
+    cmp r3, #1
+    bne .L81fac52_081fab14
+    ldrb r3, [r5, #6]
+    cmp r3, #0x40
+    bne .L81fac5e_081fab14
+    cmp r2, #0x60
+    bne .L81fac68_081fab14
+    cbnz r1, .L81fac68_081fab14
+.L81fac0a_081fab14:
+    cmp r6, #0
+    bne .L81fac8a_081fab14
+    cmp r3, #0x40
+    bne .L81fac7e_081fab14
+    ldr r0, [pc, #0x1a0]
+    bl ext_081fb0e8
+.L81fac18_081fab14:
+    bl ext_081fa298
+    add r0, sp, #0x14
+    bl ext_081fc7c0
+    ldr r3, [r5, #0xc]
+    ldr r0, [sp, #0x14]
+    orr.w r3, r3, #4
+    str r3, [r5, #0xc]
+    bl ext_081fc7c4
+    movs r0, #0
+    bl ext_081fca18
+    b .L81fab86_081fab14
+.L81fac38_081fab14:
+    cmp r1, #0x60
+    bne .L81fac4a_081fab14
+    ldrb r0, [r5, #0x14]
+    cmp r0, #0x60
+    beq .L81fac4a_081fab14
+    mov r0, r3
+    bl ext_081fa2c4
+    b .L81fab86_081fab14
+.L81fac4a_081fab14:
+    str r2, [sp]
+    ldr r1, [pc, #0x17c]
+    movs r2, #2
+    b .L81fabe2_081fab14
+.L81fac52_081fab14:
+    ldr r1, [pc, #0x17c]
+    ldr r0, [pc, #0x164]
+    movs r2, #0
+    bl ext_08309260
+    b .L81fab86_081fab14
+.L81fac5e_081fab14:
+    cmp r3, #0x20
+    bne .L81fac68_081fab14
+    cbnz r2, .L81fac68_081fab14
+    cmp r1, #0x60
+    beq .L81fac0a_081fab14
+.L81fac68_081fab14:
+    strd.w r2, r1, [sp]
+    ldr r0, [pc, #0x14c]
+    ldr r1, [pc, #0x164]
+    movs r2, #3
+    bl ext_08309e10
+    cmp r6, #0
+    beq .L81fab86_081fab14
+.L81fac7a_081fab14:
+    mov r0, r6
+    b .L81facc6_081fab14
+.L81fac7e_081fab14:
+    ldrh r2, [r5, #0x34]
+    ldr r1, [r5, #0x30]
+    ldr r0, [pc, #0x130]
+    bl ext_081fb0ec
+    b .L81fac18_081fab14
+.L81fac8a_081fab14:
+    mov r0, r6
+    bl ext_081fa448
+    b .L81fab86_081fab14
+    ldrb r4, [r5, #7]
+    cbnz r4, .L81faca2_081fab14
+    ldr r1, [pc, #0x140]
+    ldr r0, [pc, #0x120]
+    mov r2, r4
+    bl ext_08309260
+    b .L81fab92_081fab14
+.L81faca2_081fab14:
+    cbnz r6, .L81facf2_081fab14
+    ldr r1, [pc, #0x134]
+    sub.w r0, r1, #0x36
+    bl ext_081faff0
+    str r0, [sp, #0xc]
+    bl ext_08265430
+    ldr r3, [sp, #0xc]
+    cmp r3, r0
+    bls .L81faccc_081fab14
+    ldr r0, [pc, #0x100]
+    ldr r1, [pc, #0x120]
+    movs r2, #1
+    bl ext_08309260
+    ldr r0, [pc, #0x11c]
+.L81facc6_081fab14:
+    bl ext_081fa404
+    b .L81fab86_081fab14
+.L81faccc_081fab14:
+    mov r0, r3
+    str r3, [sp, #0xc]
+    bl ext_081fa204
+    ldr r3, [sp, #0xc]
+    str r0, [r5, #0x30]
+    mov r1, r0
+    cbz r0, .L81fad1e_081fab14
+    ldr r2, [pc, #0xfc]
+    sub.w r0, r2, #0x36
+    bl ext_081fb03c
+    ldr r1, [r5, #0x30]
+    mov r2, r0
+    ldr r0, [r5, #8]
+    bl ext_08295df8
+    mov r6, r0
+.L81facf2_081fab14:
+    ldr r0, [r5, #0x30]
+    cbz r0, .L81facfe_081fab14
+    bl ext_081fa184
+    movs r3, #0
+    str r3, [r5, #0x30]
+.L81facfe_081fab14:
+    cmp r6, #0
+    beq.w .L81fab86_081fab14
+    ldr r3, [pc, #0xe0]
+    cmp r6, r3
+    bne .L81fac7a_081fab14
+    ldr r4, [r5, #0x2c]
+    subs r3, r4, #1
+    str r3, [r5, #0x2c]
+    cbz r4, .L81fad2c_081fab14
+    ldr r1, [pc, #0xd8]
+    ldr r0, [pc, #0xd8]
+    movs r2, #0x64
+.L81fad18_081fab14:
+    bl ext_081fa320
+    b .L81fab86_081fab14
+.L81fad1e_081fab14:
+    ldr r0, [pc, #0x9c]
+    ldr r1, [pc, #0xd0]
+    movs r2, #1
+    bl ext_08309260
+    ldr r0, [pc, #0xcc]
+    b .L81facc6_081fab14
+.L81fad2c_081fab14:
+    mov r0, r6
+    bl ext_081fa404
+    b .L81fab92_081fab14
+    cmp r6, #0
+    beq.w .L81fab86_081fab14
+    ldr r3, [pc, #0xac]
+    cmp r6, r3
+    bne .L81fac7a_081fab14
+    ldr r1, [pc, #0xa8]
+    ldr r0, [pc, #0xb8]
+    movs r2, #0x64
+    b .L81fad18_081fab14
+    bl ext_081fdb00
+    strb r0, [r5, #6]
+    cmp r6, #0
+    bne.w .L81fab86_081fab14
+    ldr r0, [r5, #8]
+    bl ext_08295e70
+    mov r1, r0
+    cmp r0, #0
+    beq.w .L81fab86_081fab14
+    movs r2, #6
+    ldr r0, [pc, #0x4c]
+    movs r4, #1
+    strb r4, [r5, #7]
+    bl ext_08309de0
+    mov r1, r6
+    mov r0, r6
+    bl ext_081fa0c8
+    ldr r6, [r7, #0x28]
+    cbz r6, .L81fad96_081fab14
+    ldrh r3, [r7, #0x24]
+    cbz r3, .L81fad96_081fab14
+    mov r0, r3
+    str r3, [sp, #0xc]
+    bl ext_081fa204
+    ldr r3, [sp, #0xc]
+    str r0, [r5, #0x30]
+    cbz r0, .L81fad9e_081fab14
+    mov r2, r3
+    mov r1, r6
+    strh r3, [r5, #0x34]
+    bl ext_08309de0
+.L81fad96_081fab14:
+    adds r0, r7, #4
+    bl ext_081faa8c
+    b .L81fab86_081fab14
+.L81fad9e_081fab14:
+    ldr r1, [pc, #0x60]
+    ldr r0, [pc, #0x18]
+    mov r2, r4
+    bl ext_08309260
+    ldr r0, [pc, #0x4c]
+    bl ext_081fa1a8
+    b .L81fad96_081fab14
+.L81fadb0_081fab14:
+    ldr r4, [pc, #0x50]
+    b .L81fab92_081fab14
+    .word 0x142318b0  @ pool +0x2a0
+    .word 0x06027697  @ pool +0x2a4
+    .word 0x08338d4c  @ pool +0x2a8
+    .word 0x060276e6  @ pool +0x2ac
+    .word 0x06027735  @ pool +0x2b0
+    .word 0x06027777  @ pool +0x2b4
+    .word 0x060277c8  @ pool +0x2b8
+    .word 0x0602781b  @ pool +0x2bc
+    .word 0x0602785e  @ pool +0x2c0
+    .word 0x060278d0  @ pool +0x2c4
+    .word 0x142318e6  @ pool +0x2c8
+    .word 0x06027912  @ pool +0x2cc
+    .word 0x03fffff5  @ pool +0x2d0
+    .word 0x03fffffa  @ pool +0x2d4
+    .word 0x142318d8  @ pool +0x2d8
+    .word 0x0830f632  @ pool +0x2dc
+    .word 0x06027958  @ pool +0x2e0
+    .word 0x03fffff2  @ pool +0x2e4
+    .word 0x0830f61a  @ pool +0x2e8
+    .word 0x0602799f  @ pool +0x2ec
+    .word 0x03fffff1  @ pool +0x2f0
+    .size rhos_event_handler__081fab14, .-rhos_event_handler__081fab14
+
+/*
+ * bt_gap_le_get_local_key_by_handle — flash 0x081FD750 (app+0x33750), 72 bytes (code + literal pool; census extent 56 B), non-leaf.
+ *
+ * Behaviour: Returns the LE local key material for a connection handle: a thin accessor over the key store (0x08308DB0) keyed by the handle argument.
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_get_local_key_by_handle' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_081fd750, "ax", %progbits
+    .global bt_gap_le_get_local_key_by_handle
+    .type bt_gap_le_get_local_key_by_handle, %function
+bt_gap_le_get_local_key_by_handle:
+    .global func_081fd750
+    .type func_081fd750, %function
+func_081fd750:
+    push {r0, r1, r2, r3, r4, r5, r6, lr}
+    ldr r5, [pc, #0x34]
+    ldr r1, [pc, #0x34]
+    ldrb.w r3, [r5, #0x78]
+    ldr r6, [r5, #0x7c]
+    strd.w r1, r3, [sp, #4]
+    ldr r3, [pc, #0x2c]
+    str r3, [sp]
+    mov r4, r0
+    movs r3, #1
+    ldr r0, [pc, #0x28]
+    movw.w r2, #0x155
+    bl ext_08308db0
+    ldrb.w r0, [r5, #0x78]
+    cbz r0, .L81fd784_081fd750
+    mov r0, r4
+    mov r3, r6
+    add sp, #0x10
+    pop.w {r4, r5, r6, lr}
+    bx r3
+.L81fd784_081fd750:
+    add sp, #0x10
+    pop {r4, r5, r6, pc}
+    .word 0x14231e0c  @ pool +0x38
+    .word 0x0830fade  @ pool +0x3c
+    .word 0x0830fac7  @ pool +0x40
+    .word 0x08338c34  @ pool +0x44
+    .size bt_gap_le_get_local_key_by_handle, .-bt_gap_le_get_local_key_by_handle

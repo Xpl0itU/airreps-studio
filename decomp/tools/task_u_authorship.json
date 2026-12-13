@@ -1,0 +1,467 @@
+{
+ "0x081fa390": {
+  "confidence": "pattern",
+  "name": "rhos_retry_check__081fa390",
+  "summary": "RHOS retry check on the RHOS context (0x142318B0): computes the time elapsed since the timestamp stored at context+0x10, logs via its 'RHOS retry' string, and only when the state byte at context+0x14 equals 0x60 does it query the AWS-MCE partner state (0x08295D64); if that returns 0x03FFFFFA it (re)arms the retry timer (0x081FA320) with delay 0x64 on the slot at context+0x28."
+ },
+ "0x081fa608": {
+  "confidence": "pattern",
+  "name": "rhos_schedule__081fa608",
+  "summary": "RHOS scheduler entry on the same context (0x142318B0): if the state query 0x081FAFEC reports busy it returns at once; when the 64-bit peer field at context+0x1C is nonzero it arms the timer (0x081FA320) with delay 0x1388 (5000) on the slot at context+0x24 and posts the role event (0x081FA0C8); otherwise it posts the event, runs the retry check (0x081FA390), and escalates to 0x081FA404 on an unexpected status."
+ },
+ "0x081fab14": {
+  "confidence": "pattern",
+  "name": "rhos_event_handler__081fab14",
+  "summary": "RHOS event dispatcher: switches on event ids 0x50000001-0x50000009 (TBH, 9 cases) against the RHOS context at 0x142318B0; validates the peer field at context+8 against the event handle and maintains the state bytes at +6 (0x40 = role held), +7 and +0x14; one path clears context+8 and context+0x14 outright (a state reset). Calls the RHOS helpers 0x081FA448, 0x081FA2C4, 0x081FA404 and 0x081FA1A8; pool carries the 'RHOS_RETRY'/'RHOS retry' strings."
+ },
+ "0x081fd750": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_get_local_key_by_handle",
+  "summary": "Returns the LE local key material for a connection handle: a thin accessor over the key store (0x08308DB0) keyed by the handle argument."
+ },
+ "0x08201284": {
+  "confidence": "pattern",
+  "name": "cm_atci_set_handler__08201284",
+  "summary": "BT connection-manager ATCI SET-command handler: allocates the 0x408-byte CM context block (0x08309830), zeroes it (0x0820C1FC), seeds it from the argument struct and runs the '=SET,' parameter parsing; pool carries the 'CLIENT' role string."
+ },
+ "0x0820145c": {
+  "confidence": "evidence",
+  "name": "bt_cm_atci_addr_internal_handler",
+  "summary": "BT connection-manager ATCI address-command handler (internal): parses address arguments for the CM ATCI commands, formatting peer addresses with '0x%.2X:%.2X:%.2X:%.2X:%.2X:%.2X' and handling the RESET subcommand string in its pool."
+ },
+ "0x082016fc": {
+  "confidence": "pattern",
+  "name": "bt_cm_atci_cmd_handler__082016fc",
+  "summary": "BT connection-manager ATCI command handler (1652 B, the largest CM function in the tag set): parses AT subcommands against the CM context, including the '-DSC' (disconnect), 'EXIT-DSC', '-DUMP' and ' RESET' strings in its pool."
+ },
+ "0x0820cc20": {
+  "confidence": "pattern",
+  "name": "aws_test_send__0820cc20",
+  "summary": "AWS test-mode sender: formats and sends the '[AWS_TEST] send aws_test, aws_run_count:%d, repeat_times:%d, ave: %d, max: %d, fail_num: %d' statistics report over the AWS link and logs 'AWS_TEST PASS'."
+ },
+ "0x0820cdbc": {
+  "confidence": "pattern",
+  "name": "sink_atci_handler__0820cdbc",
+  "summary": "Sink-service ATCI command handler (3924 B, the largest function in the tag set): allocates its 0x408-byte work block (0x0820E492) and parses/dispatches the sink AT command set; pool carries '[SINK][ATCI] string:%s' and 'AT+BIEV'."
+ },
+ "0x082111b0": {
+  "confidence": "evidence",
+  "name": "bt_sink_srv_hf_call_state_change",
+  "summary": "Sink-service HFP call-state change handler: logs '[CALL][HF]Call state change, handle:0x%x, prev:%s, new:%s' and drives the HF call state machine for the new state."
+ },
+ "0x082115cc": {
+  "confidence": "pattern",
+  "name": "hf_event_dispatch__082115cc",
+  "summary": "Sink-service HFP event dispatcher (2428 B): switches on event ids 0x30000002-0x3000001D through a 28-entry jump table into the HF/AG handlers; its pool carries AT command strings it emits ('AT+VGS=%d', '+XAPL', '+APLSIRI')."
+ },
+ "0x082512ac": {
+  "confidence": "pattern",
+  "name": "sink_status_dispatch__082512ac",
+  "summary": "Sink-service status dispatcher: TBB dispatch over 15 status cases (arg1 <= 0xE) including the 'Sink Status: ' reporting and the 'Alert: Partner Detached the %s' path for the sink/HFP service."
+ },
+ "0x082644f0": {
+  "confidence": "pattern",
+  "name": "rho_context_build__082644f0",
+  "summary": "Builds a full RHO context snapshot: allocates a 0x408-byte block (0x08309830), zeroes it (0x082665C0) and fills it according to the mode argument (modes 1 and 2 handled at the head of the body); returns the block or NULL."
+ },
+ "0x082651f4": {
+  "confidence": "pattern",
+  "name": "gap_config_read__082651f4",
+  "summary": "Reads the customer GAP configuration: fetches the config via the NVKEY reader (0x081E63E0), formats the 6-byte address with 'H_%.2X%.2X%.2X%.2X%.2X%.2X' and applies the GAP config fields. Its pool references the string 'bt_customer_config_get_gap_config', which may name a callee rather than this function, so the name here is a pattern name and the string is cited as role evidence only."
+ },
+ "0x0826df18": {
+  "confidence": "evidence",
+  "name": "bt_hci_rho_rollback_rx_queue",
+  "summary": "Drains the HCI RHO RX queue: repeatedly pops queued RX entries (0x08281EBA), clears the pending flag bit at entry+0x12, and returns each entry to the free pool (0x08281EA4) under the RHO lock helpers (0x0829688C/0x082968CC); when the queue is empty it clears the two RHO state bytes and tail-calls 0x08283348."
+ },
+ "0x0826e2a8": {
+  "confidence": "pattern",
+  "name": "hci_rho_rx_enqueue__0826e2a8",
+  "summary": "Enqueues one received frame into the HCI RHO RX queue: if the queue head is empty it allocates the queue buffer (0x082822E4) sized from the channel-count byte at arg+3, then appends the frame descriptor (channel byte, then payload copied via 0x08283798). Companion to bt_hci_rho_release_rx_queue / bt_hci_rho_rollback_rx_queue."
+ },
+ "0x0826e2f8": {
+  "confidence": "evidence",
+  "name": "bt_hci_rho_release_rx_queue",
+  "summary": "Releases the HCI RHO RX queue for a connection: for the full-release case (handle 0x40 with no peer argument) it first rolls the queue back (calls bt_hci_rho_rollback_rx_queue, 0x0826DF18), then walks the queued entries clearing the state bytes and the flag bits at entry+0x12/+0x13 and freeing each entry."
+ },
+ "0x08270a28": {
+  "confidence": "pattern",
+  "name": "gap_rho_update_request__08270a28",
+  "summary": "Builds a RHO update request: allocates a 0x80-byte block (pool 0xB via 0x082828F4), copies the handle halfword from the request struct (+0xA) to block+0x24 along with the remaining fields, then hands the block to bt_l2cap_rho_update_context_internal (0x0827CBD8)."
+ },
+ "0x0827127c": {
+  "confidence": "pattern",
+  "name": "gap_le_conn_param_proc__0827127c",
+  "summary": "GAP LE connection-parameter procedure: validates the connection struct's flag byte at +9 and the stored handle at +0xA, then runs the LE parameter bookkeeping through the message helpers (0x082832D0, 0x08281A24)."
+ },
+ "0x0827161c": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_connection_destroy_internal",
+  "summary": "Internal half of LE connection teardown: releases the connection's sub-blocks and entries (0x08279C4C, 0x0826BD08) and unlinks the connection record."
+ },
+ "0x0827167c": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_connection_destroy",
+  "summary": "Public LE connection destroy: frees the connection's packet list (bt_gap_le_destroy_packet_list, 0x08274398) and queued entries, then calls bt_gap_le_connection_destroy_internal (0x0827161C)."
+ },
+ "0x08271b04": {
+  "confidence": "pattern",
+  "name": "gap_le_scan_param_proc__08271b04",
+  "summary": "GAP LE scan/parameter procedure: reads the global LE configuration byte (at +0x15C of the GAP globals), builds the 0x16-byte parameter block on the stack and posts it onward through the LE message helpers."
+ },
+ "0x08272070": {
+  "confidence": "pattern",
+  "name": "gap_le_entry_lookup__08272070",
+  "summary": "Small GAP LE helper: logs, takes the LE lock (0x0829688C), looks a connection entry up in the LE table (0x08281A08) and acts on the field at entry+0xC."
+ },
+ "0x08272404": {
+  "confidence": "pattern",
+  "name": "gap_le_event_post__08272404",
+  "summary": "GAP LE event poster: logs the event and forwards it through the message layer (0x081FC33C, 0x08283290) and the connection helper 0x08272104."
+ },
+ "0x08272764": {
+  "confidence": "pattern",
+  "name": "gap_le_conn_event__08272764",
+  "summary": "GAP LE connection event procedure: logs and dispatches a connection event over its argument tuple, with per-case handling for null/zero fields, via the LE helpers 0x08271D2C and 0x08282CB4."
+ },
+ "0x082728c4": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_read_remote_used_features_proc",
+  "summary": "Procedure behind reading the remote LE used-features: issues the feature-read for the connection and processes the result through the GAP LE helpers (0x08271D2C, 0x08281EF2-family)."
+ },
+ "0x08272e54": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_event_callback",
+  "summary": "The central GAP LE event callback (2484 B): receives LE events from the controller stack and dispatches them into the GAP LE state machine (the advertising, connection and parameter procedures of this family)."
+ },
+ "0x08273894": {
+  "confidence": "pattern",
+  "name": "gap_le_adv_event_proc__08273894",
+  "summary": "GAP LE advertising event procedure: routes advertising events through the LE post helper (0x08272104) and the shared LE helpers; sibling of bt_gap_le_extended_advtersing_event_proc."
+ },
+ "0x08273b50": {
+  "confidence": "pattern",
+  "name": "gap_le_adv_set_param__08273b50",
+  "summary": "GAP LE advertising-set parameter helper: builds the parameter word (arg | 0x100) and submits it via 0x08281EF2, logging on failure (source line 0x282 in its pool)."
+ },
+ "0x08273cdc": {
+  "confidence": "pattern",
+  "name": "gap_le_adv_config__08273cdc",
+  "summary": "GAP LE advertising configuration helper: logs, validates the configuration argument and applies the advertising parameters (copy via 0x08283798, helper 0x0826BFB0)."
+ },
+ "0x08273e20": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_clear_adv_set",
+  "summary": "Clears an LE advertising set: resets the set's state through the GAP helper 0x0828298C and logs the clear."
+ },
+ "0x08273e94": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_extended_advtersing_event_proc",
+  "summary": "Extended-advertising event procedure (1284 B; the name keeps the spelling of the function's own name string): dispatches extended-advertising events, sharing its body shape and helpers with the GAP LE event callback family (0x08272104, 0x08273B50)."
+ },
+ "0x08274398": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_destroy_packet_list",
+  "summary": "Frees every node of a GAP LE packet list: a short loop calling the node free (0x082824B0) until the list is empty."
+ },
+ "0x082743c4": {
+  "confidence": "pattern",
+  "name": "gap_le_adv_schedule__082743c4",
+  "summary": "GAP LE advertising scheduler: validates the schedule arguments (special-casing the 0xEF000000 sentinel), then walks the advertising-set table applying the timing through 0x08281A7A and the packet-list helpers."
+ },
+ "0x08274788": {
+  "confidence": "evidence",
+  "name": "bt_gap_le_config_extended_advertising_internal",
+  "summary": "Internal extended-advertising configuration: allocates the advertising set (its pool also carries 'bt_gap_le_allocate_adv_set') and programs the extended-advertising parameters through the LE helpers."
+ },
+ "0x08274f34": {
+  "confidence": "pattern",
+  "name": "gap_le_adv_data_build__08274f34",
+  "summary": "Builds an LE advertising-data block: allocates 0x170 bytes (pool 2 via 0x082828F4), zeroes the 0x70-byte header (0x0828380C) and fills the data fields from the GAP globals (flag byte at +0x1C0, field at +0x1C2), copying payload via 0x08283798."
+ },
+ "0x0827502c": {
+  "confidence": "pattern",
+  "name": "gap_le_conn_part_free__0827502c",
+  "summary": "Frees one part of a GAP LE connection record: releases the sub-block through the pool free (0x0828298C, id 0x183) after unlinking it (0x08281A08), then tail-calls the record free 0x0826BD08. Called during LE connection teardown."
+ },
+ "0x082750e0": {
+  "confidence": "pattern",
+  "name": "gap_le_current_conn_clear__082750e0",
+  "summary": "Clears the 'current connection' bookkeeping: zeroes the connection's byte at +0x19, and if the argument is the stored current-connection pointer (GAP globals +0x1B4) it logs, clears the stored pointers at +0x1B4/+0x1BC and notifies via 0x082824B0."
+ },
+ "0x08275d80": {
+  "confidence": "pattern",
+  "name": "gap_conn_handle_map__08275d80",
+  "summary": "Connection-handle mapping helper: translates a connection handle through the CM handle tables (0x08275274, 0x08274EF8), applying the handle flag bits (0x10000000 / 0x000E0000) used by the CM layer (0x08282B50)."
+ },
+ "0x082772e0": {
+  "confidence": "evidence",
+  "name": "bt_gap_write_stored_link_key",
+  "summary": "Writes a stored link key into the GAP key store: validates and stores the key record through the store helper 0x08281AF0 and posts the result via 0x08272104-family helpers."
+ },
+ "0x0827761c": {
+  "confidence": "pattern",
+  "name": "gap_write_entry__0827761c",
+  "summary": "Third member of the GAP stored-record write family (with bt_gap_write_stored_link_key and bt_gap_write_local_name): snapshots the current record header from the GAP globals, validates the length argument (1-0xF0) and writes the entry via 0x08281AF0."
+ },
+ "0x08277b4c": {
+  "confidence": "evidence",
+  "name": "bt_gap_write_local_name",
+  "summary": "Writes the local device name into the GAP store: stores the name record through 0x08281AF0 and updates the GAP name state."
+ },
+ "0x08277e0c": {
+  "confidence": "evidence",
+  "name": "bt_gap_send_auth_operation",
+  "summary": "Sends a GAP authentication operation for a connection: builds the auth request from the connection record and submits it through the CM helpers (0x0826C668, 0x08277DF4)."
+ },
+ "0x0827801c": {
+  "confidence": "pattern",
+  "name": "gap_auth_complete_proc__0827801c",
+  "summary": "GAP authentication follow-up procedure: logs the pairing state held in the GAP globals (+0x18C), then continues the authentication flow via 0x08277DB4/0x0827A8A0 with an AWS-side hook (0x08295434)."
+ },
+ "0x082789a0": {
+  "confidence": "pattern",
+  "name": "cm_rho_addr_lookup__082789a0",
+  "summary": "Looks up a connection record by its 6-byte address (resolver 0x082757A0), copies the address field out of the found record and runs the CM/RHO bookkeeping on it. Sits at the intersection of the connection-manager and RHO tag clusters."
+ },
+ "0x08279140": {
+  "confidence": "pattern",
+  "name": "cm_rho_buffer_alloc__08279140",
+  "summary": "Allocates the CM RHO data buffer for a connection: sizes the allocation from the connection's first byte (count x 4 + 0x64 pool) via the shared buffer allocator (0x082822E4) and stores the buffer pointer and end pointer into the CM RHO globals."
+ },
+ "0x0827928c": {
+  "confidence": "pattern",
+  "name": "gap_conn_event_proc__0827928c",
+  "summary": "GAP connection-event procedure: unpacks the 6-byte peer address from the event argument into stack slots, then runs the CM event bookkeeping (alloc 0x082828F4, copy 0x0828380C, post via 0x08272104)."
+ },
+ "0x0827cbd8": {
+  "confidence": "evidence",
+  "name": "bt_l2cap_rho_update_context_internal",
+  "summary": "L2CAP RHO context update (internal): logs 'bt_l2cap_rho_update_context_internal, role:0x%x' and packs the role and channel context for transfer to the partner bud, via 0x081E4E00 and the channel-list helpers 0x0827CA40/0x0827CAA4."
+ },
+ "0x0827cd28": {
+  "confidence": "evidence",
+  "name": "bt_l2cap_rho_get_data_length",
+  "summary": "Computes the total L2CAP RHO data length: walks the channel list summing the per-channel RHO payload sizes, logging channel/psm/callback for each via its own format strings."
+ },
+ "0x0827cdac": {
+  "confidence": "evidence",
+  "name": "bt_l2cap_rho_get_data",
+  "summary": "Collects the L2CAP RHO data into the transfer buffer; when no customer profile needs RHO it logs 'no customer profile need rho' and produces an empty payload."
+ },
+ "0x0827ce58": {
+  "confidence": "evidence",
+  "name": "bt_l2cap_rho_update_context",
+  "summary": "L2CAP RHO context update (public entry): resolves the channel for the connection (logging psm/channel on success), adds it to the RHO channel list and calls the per-channel update helpers (0x0827A318, 0x08279EA2, 0x0827A380)."
+ },
+ "0x08282e60": {
+  "confidence": "evidence",
+  "name": "bt_timer_rho_update_context",
+  "summary": "Timer-driven RHO context update: on the timer message (id 0x20 with its argument block) it walks the pending RHO context list (global 0x14208774), frees the 0x84-byte records whose flag bit at +0x14 is clear (0x0828298C), copies the surviving records' context fields out (0x08282CB4) and logs through its '[Timer]' module strings."
+ },
+ "0x0828bc24": {
+  "confidence": "evidence",
+  "name": "bt_hfp_util_free_channel",
+  "summary": "Frees an HFP channel block back to the HFP channel pool (0x0828380C clear + 0x0828298C free)."
+ },
+ "0x0828bc80": {
+  "confidence": "evidence",
+  "name": "bt_hfp_util_alloc_channel",
+  "summary": "Allocates an HFP channel block from the HFP channel pool (0x082828F4) and initialises it; logs through the '][HFP]' module strings."
+ },
+ "0x0828be3c": {
+  "confidence": "pattern",
+  "name": "hfp_channel_register__0828be3c",
+  "summary": "HFP channel registration helper: allocates a channel block (pool 8, 0x126 B via 0x082828F4), zeroes its 0x68-byte header (0x0828380C) and links it into the HFP channel list."
+ },
+ "0x0828be94": {
+  "confidence": "pattern",
+  "name": "hfp_channel_clear__0828be94",
+  "summary": "HFP channel clear helper: zeroes a 0x68-byte channel block (0x0828380C) and unlinks it through the HFP list helper (tail call; source line 0x144 in its pool)."
+ },
+ "0x0828d568": {
+  "confidence": "evidence",
+  "name": "bt_hsp_rho_update_context",
+  "summary": "HSP profile's RHO context update: packs the HSP channel state into the RHO context block during a role handover (the HSP library's per-profile rho_update_context callback; pool also carries the hsp_lib version string)."
+ },
+ "0x0828d724": {
+  "confidence": "evidence",
+  "name": "bt_a2dp_allocate_memory",
+  "summary": "Allocates A2DP stream memory from the A2DP pool and initialises the stream block; logs through the '[A2DP]' module strings."
+ },
+ "0x0828d7dc": {
+  "confidence": "evidence",
+  "name": "bt_a2dp_remove_a2dp_node",
+  "summary": "Removes an A2DP stream node from the A2DP list and releases its resources (0x0828D694, 0x0828E358, 0x0828D77C)."
+ },
+ "0x08291f68": {
+  "confidence": "pattern",
+  "name": "profile_state_dispatch__08291f68",
+  "summary": "Profile connection-state dispatcher (732 B): TBB switch over 8 cases on the profile state byte (after a range check), with bitfield updates to the connection flags byte at +0x40 (BFI/UBFX) \u2014 per-profile connect sequencing."
+ },
+ "0x0829271c": {
+  "confidence": "evidence",
+  "name": "bt_avrcp_partner_set_rho_data",
+  "summary": "AVRCP's partner RHO data setter: stores the AVRCP profile's RHO payload for the handover and forwards the role to bt_l2cap_rho_update_context_internal (0x0827CBD8)."
+ },
+ "0x08293718": {
+  "confidence": "pattern",
+  "name": "profile_msg_send__08293718",
+  "summary": "Profile message builder/sender (832 B): assembles a profile event message (message id 0x110E at the head of the body) from the connection struct and posts it through the message layer (0x082832D0/0x082832EC)."
+ },
+ "0x08295158": {
+  "confidence": "pattern",
+  "name": "aws_mce_event_handler__08295158",
+  "summary": "AWS-MCE library event handler (592 B, the largest AWS library function in the tag set): entry point for AWS events into the MCE library; logs through the AWS module id (0x0603xxxx in its pool) and dispatches into the channel/context helpers."
+ },
+ "0x082953b0": {
+  "confidence": "evidence",
+  "name": "bt_aws_mce_allocate_channel",
+  "summary": "Allocates an AWS-MCE channel: takes a 0x14-byte channel block from the AWS pool (0x082828F4, id 0xD), zeroes it (0x0828380C) and sets the low nibble of the flags byte at +0xF to 7; returns the block or NULL."
+ },
+ "0x082953fc": {
+  "confidence": "pattern",
+  "name": "aws_mce_peer_addr_equal__082953fc",
+  "summary": "Compares a 6-byte address at arg+0x23 against the local address obtained from 0x08277978 (6-byte compare via 0x08283808) and returns 1 when they are equal, 0 otherwise (CLZ-based boolean)."
+ },
+ "0x08295454": {
+  "confidence": "evidence",
+  "name": "bt_aws_mce_free_channel",
+  "summary": "Frees an AWS-MCE channel: if the channel's state byte at +0xD is 1 it first releases the sub-resource at channel+4 (0x0827522C) and clears the state, then zeroes the 0x14-byte block (0x0828380C) and returns it to the AWS pool (0x0828298C, id 0xD)."
+ },
+ "0x0829548c": {
+  "confidence": "pattern",
+  "name": "aws_mce_context_reset__0829548c",
+  "summary": "Resets the AWS-MCE global context (0x1424193C): zeroes its 0x14-byte head (0x082665C0) and logs the reset through the AWS module id."
+ },
+ "0x082954b4": {
+  "confidence": "pattern",
+  "name": "aws_mce_context_set_byte10__082954b4",
+  "summary": "Stores the argument byte into the AWS-MCE global context (0x1424193C) at offset +0x10, logging the change through the AWS module id. The RHOS partner-state path (0x082954DC) sets this byte for link types 0x34/0x38."
+ },
+ "0x082954dc": {
+  "confidence": "pattern",
+  "name": "aws_mce_partner_state_update__082954dc",
+  "summary": "Records the AWS partner state for a channel: looks the channel up (0x082950F2), stores the found/not-found result byte into the AWS global at +8, and for link types 0x34/0x38 sets the AWS context byte via aws_mce_context_set_byte10 (0x082954B4). This is the function the RHOS retry check (0x081FA390) calls."
+ },
+ "0x0829552c": {
+  "confidence": "pattern",
+  "name": "aws_mce_channel_event__0829552c",
+  "summary": "AWS-MCE channel event helper: resolves the GAP connection belonging to the channel (0x08277440/0x08277490) and posts the channel event through the AWS log/message layer (0x081FC310, 0x082832D0/0x082832EC)."
+ },
+ "0x082955e0": {
+  "confidence": "pattern",
+  "name": "aws_mce_report_send__082955e0",
+  "summary": "AWS-MCE report send path: gated on the AWS global's partner byte (+8) and the channel lookup (0x082950F2); resolves the payload buffer (0x082752BC) and posts the report through 0x08281EF2."
+ },
+ "0x082956ac": {
+  "confidence": "pattern",
+  "name": "aws_mce_channel_find__082956ac",
+  "summary": "AWS-MCE channel find: hashes/looks the key up via 0x08281EF2 and, on a hit, returns the channel-table entry (table id 0xD via 0x08282898); logs and returns the AWS global on a miss."
+ },
+ "0x08295798": {
+  "confidence": "pattern",
+  "name": "aws_mce_state_proc__08295798",
+  "summary": "AWS-MCE state procedure (484 B): the MCE library's state handler; works over the channel table and the peer table scan (0x08296290) and its sibling helper 0x0829572C."
+ },
+ "0x08295a78": {
+  "confidence": "pattern",
+  "name": "aws_mce_link_proc__08295a78",
+  "summary": "AWS-MCE link procedure (216 B): handles a link-level MCE step via its sibling helpers 0x0829598C and 0x08296238 and the channel table (0x08281EF2)."
+ },
+ "0x08295b50": {
+  "confidence": "pattern",
+  "name": "aws_mce_msg_proc__08295b50",
+  "summary": "AWS-MCE message procedure (192 B): processes an MCE message buffer (descriptor via 0x082752BC) and forwards it through 0x08281EF2, logging through the AWS module id."
+ },
+ "0x08295c10": {
+  "confidence": "pattern",
+  "name": "aws_mce_sync_proc__08295c10",
+  "summary": "AWS-MCE synchronisation procedure (340 B): runs the MCE sync helpers (0x08296418, 0x08296578) and folds the result into the partner state via aws_mce_partner_state_update (0x082954DC)."
+ },
+ "0x08295d64": {
+  "confidence": "pattern",
+  "name": "aws_mce_partner_state_query__08295d64",
+  "summary": "Queries the AWS partner state for the RHOS layer: reads the AWS global partner bytes (+8, where 0x40 marks the AWS link up, and +9), consults the channel table (id 0xD via 0x08282898) and returns a status word. The RHOS retry check (0x081FA390) calls this and treats the return value 0x03FFFFFA as 'partner present'."
+ },
+ "0x08295e70": {
+  "confidence": "pattern",
+  "name": "aws_mce_channel_lookup__08295e70",
+  "summary": "AWS-MCE channel lookup by id: searches the channel table (id 0xD via 0x08282898) and returns the channel's data pointer (entry+0x23), or 0 when absent; logs through the AWS module id."
+ },
+ "0x08296038": {
+  "confidence": "pattern",
+  "name": "aws_mce_conn_proc__08296038",
+  "summary": "AWS-MCE connection procedure (328 B): handles an MCE connection step, using the peer-address compare (aws_mce_peer_addr_equal, 0x082953FC) and the helpers 0x08295FF8/0x0826BE5C."
+ },
+ "0x08296290": {
+  "confidence": "pattern",
+  "name": "aws_mce_peer_table_scan__08296290",
+  "summary": "Scans the AWS-MCE peer table: iterates its 16 slots (0x40-byte stride), resolving each slot's address field through 0x082757A0 and collecting the live peers."
+ },
+ "0x082963c0": {
+  "confidence": "pattern",
+  "name": "aws_mce_channel_open__082963c0",
+  "summary": "Opens an AWS-MCE channel: allocates the channel (bt_aws_mce_allocate_channel, 0x082953B0), stores the peer handle from 0x082752BC at channel+4, sets the channel byte at +0xC to 0x40 and enqueues the channel (0x08281EA4)."
+ },
+ "0x082966b8": {
+  "confidence": "pattern",
+  "name": "aws_mce_role_scan__082966b8",
+  "summary": "AWS-MCE role scan: enumerates the AWS connection records via 0x082757A0 and the clock (0x081FC7D8), and on the matching record calls the HCI RHO release (bt_hci_rho_release_rx_queue, 0x0826E2F8) \u2014 the bridge from AWS role state into the HCI RHO machinery."
+ },
+ "0x08296754": {
+  "confidence": "pattern",
+  "name": "aws_mce_lib_version__08296754",
+  "summary": "AWS-MCE library version walk: iterates the 0x58-byte version block (its pool carries the '[aws_mce_lib_vern]2024/01/29' build string) \u2014 the MCE library's version/record iterator."
+ },
+ "0x082ca248": {
+  "confidence": "pattern",
+  "name": "rho_state_dispatch__082ca248",
+  "summary": "LM RHO state dispatch (1016 B): loads the RHO link context (globals at 0x14241415-0x142416FC), validates the link via 0x082D2D38, then dispatches on the state byte (cmp #4 + TBB, 5 cases) into the per-state RHO handlers. The LM half of the role-switch machinery, in the LM anchor region."
+ },
+ "0x082ca640": {
+  "confidence": "pattern",
+  "name": "lm_rho_link_proc__082ca640",
+  "summary": "LM RHO link procedure (724 B): drives the link-layer role-handover steps for one connection, calling the LM helpers 0x082D2AC4/0x082D31C8 and the shared dispatch leaf 0x082CC2B8; logs via 0x081FD344."
+ },
+ "0x082ca914": {
+  "confidence": "pattern",
+  "name": "lm_rho_context_proc__082ca914",
+  "summary": "LM RHO context procedure (384 B): prepares/transfers the LM context block for a handover, using the struct-init helper 0x082D3134 and the LM helpers 0x082D32DC/0x082D31C8."
+ },
+ "0x082d5528": {
+  "confidence": "evidence",
+  "name": "default_bt_a2dp_sink_vendor_frame_size_parser",
+  "summary": "Default (empty) A2DP sink vendor frame-size parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty' and returns the default result \u2014 the vendor-replaceable stub."
+ },
+ "0x082d5550": {
+  "confidence": "evidence",
+  "name": "default_bt_a2dp_sink_vendor_audio_payload_parser",
+  "summary": "Default (empty) A2DP sink vendor audio-payload parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_audio_payload_parser, left empty' and returns the default result \u2014 the vendor-replaceable stub."
+ },
+ "0x082dad6c": {
+  "confidence": "pattern",
+  "name": "lc_rho_cmd_proc__082dad6c",
+  "summary": "LC (link controller) procedure in the RHO tag set (840 B): processes controller-side handover state via the LC helper family (0x08309D50, 0x08308BE0, 0x08308FF0). No string references of its own; module attribution is the LC anchor span [locality]."
+ },
+ "0x082db0b4": {
+  "confidence": "pattern",
+  "name": "lc_rho_state_proc__082db0b4",
+  "summary": "LC (link controller) state procedure in the RHO tag set (1160 B): the largest LC member of the set; works over the LC state blocks via 0x08309DE0/0x08309D50/0x08308BE0 and the LC helper 0x082D5294. No string references of its own; LC anchor span [locality]."
+ },
+ "0x082db53c": {
+  "confidence": "pattern",
+  "name": "lc_rho_event_proc__082db53c",
+  "summary": "LC (link controller) event procedure in the RHO tag set (992 B): handles controller events for the handover via the LC helper family (0x08309DE0, 0x08309D50, 0x08308BE0, 0x08308FF0). No string references of its own; LC anchor span [locality]."
+ },
+ "0x082dbc14": {
+  "confidence": "pattern",
+  "name": "lc_rho_main_proc__082dbc14",
+  "summary": "LC (link controller) main procedure in the RHO tag set (1520 B): the LC-side driver of the set, calling the LC helper family (0x08309DE0, 0x08309D30, 0x08308F90, 0x08309180) and the shared log 0x081FD344. No string references of its own; LC anchor span [locality]."
+ },
+ "0x082dc204": {
+  "confidence": "pattern",
+  "name": "lc_rho_util__082dc204",
+  "summary": "LC (link controller) utility in the RHO tag set (124 B): a small controller-side helper over the LC status helpers (0x0830A130, 0x083093A0, 0x0830A030). No string references of its own; LC anchor span [locality]."
+ }
+}

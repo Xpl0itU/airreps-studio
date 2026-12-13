@@ -240,3 +240,199 @@ func_0828f14e:
     bx lr
     .size field8_load_r0_off0x29__0828f14e, .-field8_load_r0_off0x29__0828f14e
 
+
+/*
+ * bt_hfp_util_free_channel — flash 0x0828BC24 (app+0xC1C24), 44 bytes (code + literal pool; census extent 34 B), non-leaf.
+ *
+ * Behaviour: Frees an HFP channel block back to the HFP channel pool (0x0828380C clear + 0x0828298C free).
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_hfp_util_free_channel' [confidence: evidence]
+ * High-interest: profile-sequencing — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0828bc24, "ax", %progbits
+    .global bt_hfp_util_free_channel
+    .type bt_hfp_util_free_channel, %function
+bt_hfp_util_free_channel:
+    .global func_0828bc24
+    .type func_0828bc24, %function
+func_0828bc24:
+    push {r4, lr}
+    mov r4, r0
+    cbz r0, .L828bc42_0828bc24
+    movs r2, #0x68
+    movs r1, #0
+    bl ext_0828380c
+    movs r0, #8
+    ldr r2, [pc, #0x10]
+    movs r3, #0x56
+    mov r1, r4
+    bl ext_0828298c
+    movs r0, #0
+.L828bc40_0828bc24:
+    pop {r4, pc}
+.L828bc42_0828bc24:
+    ldr r0, [pc, #8]
+    b .L828bc40_0828bc24
+    nop
+    .word 0x0832daca  @ pool +0x24
+    .word 0x03fffff1  @ pool +0x28
+    .size bt_hfp_util_free_channel, .-bt_hfp_util_free_channel
+
+/*
+ * hfp_channel_register__0828be3c — flash 0x0828BE3C (app+0xC1E3C), 88 bytes (code + literal pool; census extent 68 B), non-leaf.
+ *
+ * Behaviour: HFP channel registration helper: allocates a channel block (pool 8, 0x126 B via 0x082828F4), zeroes its 0x68-byte header (0x0828380C) and links it into the HFP channel list.
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: profile-sequencing — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0828be3c, "ax", %progbits
+    .global hfp_channel_register__0828be3c
+    .type hfp_channel_register__0828be3c, %function
+hfp_channel_register__0828be3c:
+    .global func_0828be3c
+    .type func_0828be3c, %function
+func_0828be3c:
+    push {r3, r4, r5, lr}
+    ldr r1, [pc, #0x40]
+    mov.w r2, #0x126
+    mov r5, r0
+    movs r0, #8
+    bl ext_082828f4
+    ldr r1, [pc, #0x34]
+    mov r4, r0
+    mov r3, r0
+    movs r2, #1
+    ldr r0, [pc, #0x30]
+    bl ext_081fc2e4
+    cbz r4, .L828be76_0828be3c
+    movs r2, #0x68
+    movs r1, #0
+    mov r0, r4
+    bl ext_0828380c
+    movs r3, #0
+    strb r3, [r4, #0x1d]
+    strb r3, [r4, #0x1e]
+    cbnz r5, .L828be7a_0828be3c
+    movs r3, #1
+    strb r3, [r4, #0x1c]
+    ldr r3, [pc, #0x18]
+.L828be74_0828be3c:
+    str r3, [r4, #0x28]
+.L828be76_0828be3c:
+    mov r0, r4
+    pop {r3, r4, r5, pc}
+.L828be7a_0828be3c:
+    strb r3, [r4, #0x1c]
+    ldr r3, [pc, #0x10]
+    b .L828be74_0828be3c
+    .word 0x0832dae3  @ pool +0x44
+    .word 0x0602fe22  @ pool +0x48
+    .word 0x0832d44f  @ pool +0x4c
+    .word 0x0828a3dd  @ pool +0x50
+    .word 0x0828acd9  @ pool +0x54
+    .size hfp_channel_register__0828be3c, .-hfp_channel_register__0828be3c
+
+/*
+ * hfp_channel_clear__0828be94 — flash 0x0828BE94 (app+0xC1E94), 60 bytes (code + literal pool; census extent 48 B), non-leaf.
+ *
+ * Behaviour: HFP channel clear helper: zeroes a 0x68-byte channel block (0x0828380C) and unlinks it through the HFP list helper (tail call; source line 0x144 in its pool).
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: profile-sequencing — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0828be94, "ax", %progbits
+    .global hfp_channel_clear__0828be94
+    .type hfp_channel_clear__0828be94, %function
+hfp_channel_clear__0828be94:
+    .global func_0828be94
+    .type func_0828be94, %function
+func_0828be94:
+    push {r4, lr}
+    mov r3, r0
+    mov r4, r0
+    ldr r1, [pc, #0x28]
+    ldr r0, [pc, #0x28]
+    movs r2, #1
+    bl ext_081fc2e4
+    cbz r4, .L828bec2_0828be94
+    movs r2, #0x68
+    movs r1, #0
+    mov r0, r4
+    bl ext_0828380c
+    mov r1, r4
+    ldr r2, [pc, #0x18]
+    pop.w {r4, lr}
+    mov.w r3, #0x144
+    movs r0, #8
+    b.w ext_0828298c
+.L828bec2_0828be94:
+    pop {r4, pc}
+    .word 0x0602fded  @ pool +0x30
+    .word 0x0832d44f  @ pool +0x34
+    .word 0x0832dafb  @ pool +0x38
+    .size hfp_channel_clear__0828be94, .-hfp_channel_clear__0828be94
+
+/*
+ * bt_a2dp_allocate_memory — flash 0x0828D724 (app+0xC3724), 88 bytes (code + literal pool; census extent 72 B), non-leaf.
+ *
+ * Behaviour: Allocates A2DP stream memory from the A2DP pool and initialises the stream block; logs through the '[A2DP]' module strings.
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_a2dp_allocate_memory' [confidence: evidence]
+ * High-interest: profile-sequencing — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0828d724, "ax", %progbits
+    .global bt_a2dp_allocate_memory
+    .type bt_a2dp_allocate_memory, %function
+bt_a2dp_allocate_memory:
+    .global func_0828d724
+    .type func_0828d724, %function
+func_0828d724:
+    push {r0, r1, r2, r3, r4, r5, r6, lr}
+    mov r5, r1
+    movs r2, #0x50
+    ldr r1, [pc, #0x40]
+    mov r6, r0
+    bl ext_082828f4
+    mov r4, r0
+    cbz r0, .L828d73e_0828d724
+    mov r2, r5
+    movs r1, #0
+    bl ext_082665c0
+.L828d73e_0828d724:
+    movs r3, #0x94
+    movs r2, #0xa0
+    strd.w r3, r2, [sp, #4]
+    movs r3, #0x2c
+    str r3, [sp]
+    ldr r1, [pc, #0x24]
+    ldr r0, [pc, #0x24]
+    movs r3, #0x60
+    movs r2, #4
+    bl ext_081fc310
+    strd.w r5, r4, [sp]
+    ldr r1, [pc, #0x1c]
+    ldr r0, [pc, #0x14]
+    mov r3, r6
+    movs r2, #3
+    bl ext_081fc310
+    mov r0, r4
+    add sp, #0x10
+    pop {r4, r5, r6, pc}
+    .word 0x0832ddd8  @ pool +0x48
+    .word 0x0603652a  @ pool +0x4c
+    .word 0x0830f7ce  @ pool +0x50
+    .word 0x060364d3  @ pool +0x54
+    .size bt_a2dp_allocate_memory, .-bt_a2dp_allocate_memory

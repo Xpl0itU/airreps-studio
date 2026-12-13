@@ -134,3 +134,4069 @@ func_08275394:
     bx lr
     .size leaf_movw_bx__08275394, .-leaf_movw_bx__08275394
 
+
+/*
+ * gap_rho_update_request__08270a28 — flash 0x08270A28 (app+0xA6A28), 80 bytes (code + literal pool; census extent 70 B), non-leaf.
+ *
+ * Behaviour: Builds a RHO update request: allocates a 0x80-byte block (pool 0xB via 0x082828F4), copies the handle halfword from the request struct (+0xA) to block+0x24 along with the remaining fields, then hands the block to bt_l2cap_rho_update_context_internal (0x0827CBD8).
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08270a28, "ax", %progbits
+    .global gap_rho_update_request__08270a28
+    .type gap_rho_update_request__08270a28, %function
+gap_rho_update_request__08270a28:
+    .global func_08270a28
+    .type func_08270a28, %function
+func_08270a28:
+    push {r0, r1, r2, r3, r4, r5, r6, lr}
+    mov r6, r0
+    mov r4, r1
+    cbz r1, .L8270a6a_08270a28
+    ldr r1, [pc, #0x3c]
+    movs r2, #0x80
+    movs r0, #0xb
+    bl ext_082828f4
+    mov r5, r0
+    cbnz r0, .L8270a50_08270a28
+    ldr r2, [pc, #0x34]
+    movs r3, #0x82
+    add.w r1, r2, #0x4c
+    bl ext_081fc7fc
+.L8270a4a_08270a28:
+    mov r0, r5
+.L8270a4c_08270a28:
+    add sp, #0x10
+    pop {r4, r5, r6, pc}
+.L8270a50_08270a28:
+    ldrh r3, [r4, #0xa]
+    strh r3, [r0, #0x24]
+    strd.w r0, r4, [sp, #8]
+    movs r3, #0x1f
+    mov r1, sp
+    movs r0, #0x20
+    str r6, [sp]
+    strh.w r3, [sp, #4]
+    bl ext_0827cbd8
+    b .L8270a4a_08270a28
+.L8270a6a_08270a28:
+    mov r0, r1
+    b .L8270a4c_08270a28
+    nop
+    .word 0x0832c319  @ pool +0x48
+    .word 0x060d53aa  @ pool +0x4c
+    .size gap_rho_update_request__08270a28, .-gap_rho_update_request__08270a28
+
+/*
+ * gap_le_conn_param_proc__0827127c — flash 0x0827127C (app+0xA727C), 524 bytes (code + literal pool; census extent 462 B), non-leaf.
+ *
+ * Behaviour: GAP LE connection-parameter procedure: validates the connection struct's flag byte at +9 and the stored handle at +0xA, then runs the LE parameter bookkeeping through the message helpers (0x082832D0, 0x08281A24).
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827127c, "ax", %progbits
+    .global gap_le_conn_param_proc__0827127c
+    .type gap_le_conn_param_proc__0827127c, %function
+gap_le_conn_param_proc__0827127c:
+    .global func_0827127c
+    .type func_0827127c, %function
+func_0827127c:
+    push.w {r4, r5, r6, r7, r8, sb, sl, lr}
+    mov r4, r0
+    sub sp, #0x48
+    bl ext_082832d0
+    cbnz r4, .L827129a_0827127c
+    ldr r2, [pc, #0x1c0]
+    movw.w r3, #0xaad
+    add.w r1, r2, #0x49
+    mov r0, r4
+    bl ext_081fc7fc
+.L827129a_0827127c:
+    ldrb r3, [r4, #9]
+    lsls r6, r3, #0x1f
+    bpl .L82712b4_0827127c
+    ldr.w r0, [r4, #0xa]
+    cbnz r0, .L82712b4_0827127c
+    ldr r2, [pc, #0x1a8]
+    movw.w r3, #0xaae
+    add.w r1, r2, #0x49
+    bl ext_081fc7fc
+.L82712b4_0827127c:
+    ldrb r3, [r4, #9]
+    lsls r5, r3, #0x1e
+    bpl .L82712ce_0827127c
+    ldr.w r0, [r4, #0xe]
+    cbnz r0, .L82712ce_0827127c
+    ldr r2, [pc, #0x190]
+    mov.w r3, #0xab0
+    add.w r1, r2, #0x49
+    bl ext_081fc7fc
+.L82712ce_0827127c:
+    ldrb r3, [r4, #9]
+    lsls r0, r3, #0x1d
+    bpl .L82712e8_0827127c
+    ldr.w r0, [r4, #0x12]
+    cbnz r0, .L82712e8_0827127c
+    ldr r2, [pc, #0x17c]
+    movw.w r3, #0xab2
+    add.w r1, r2, #0x49
+    bl ext_081fc7fc
+.L82712e8_0827127c:
+    add.w r8, sp, #0xc
+    movs r2, #0x3a
+    movs r1, #0
+    mov r0, r8
+    ldrb.w sb, [r4, #9]
+    bl ext_082665c0
+    adds r0, r4, #2
+    bl ext_08281a24
+    cbz r0, .L8271314_0827127c
+    ldr r1, [pc, #0x158]
+    movs r2, #0
+.L8271306_0827127c:
+    ldr r0, [pc, #0x158]
+    ldr r4, [pc, #0x158]
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L8271334_0827127c
+.L8271314_0827127c:
+    ldr r1, [pc, #0x150]
+    mov.w r2, #0xac0
+    movs r0, #1
+    bl ext_082828f4
+    mov r1, r0
+    cbnz r0, .L827133c_0827127c
+    mov r2, r0
+    ldr r1, [pc, #0x144]
+    ldr r0, [pc, #0x134]
+    ldr r4, [pc, #0x144]
+    bl ext_081fc310
+    bl ext_082832ec
+.L8271334_0827127c:
+    mov r0, r4
+    add sp, #0x48
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L827133c_0827127c:
+    movw.w r3, #0xac6
+    ldr r2, [pc, #0x124]
+    movs r0, #1
+    bl ext_0828298c
+    mov r1, r4
+    movs r2, #0xa
+    mov r0, r8
+    bl ext_08283798
+    ldrb r3, [r4, #9]
+    lsls r1, r3, #0x1f
+    bpl .L827139e_0827127c
+    ldr.w r1, [r4, #0xa]
+    movs r2, #0x10
+    add.w r0, sp, #0x16
+    bl ext_08283798
+    add.w r6, sp, #0x26
+.L827136a_0827127c:
+    ldrb r3, [r4, #9]
+    lsls r2, r3, #0x1e
+    bpl .L827137e_0827127c
+    mov r0, r6
+    ldr.w r1, [r4, #0xe]
+    movs r2, #0x10
+    bl ext_08283798
+    adds r6, #0x10
+.L827137e_0827127c:
+    ldrb r3, [r4, #9]
+    lsls r3, r3, #0x1d
+    bpl .L8271390_0827127c
+    ldr.w r1, [r4, #0x12]
+    movs r2, #0x10
+    mov r0, r6
+    bl ext_08283798
+.L8271390_0827127c:
+    ldr r6, [pc, #0xe0]
+    ldr.w r7, [r6, #0x130]
+    cbz r7, .L82713a4_0827127c
+    ldr r1, [pc, #0xdc]
+    movs r2, #0
+    b .L8271306_0827127c
+.L827139e_0827127c:
+    add.w r6, sp, #0x16
+    b .L827136a_0827127c
+.L82713a4_0827127c:
+    ubfx.w r2, sb, #1, #1
+    and.w r5, sb, #1
+    add r5, r2
+    ubfx.w sb, sb, #2, #1
+    add r5, sb
+    lsls r5, r5, #4
+    ldr r2, [pc, #0xb0]
+    movw.w r3, #0xadd
+    add.w r1, r5, #0xd
+    mov r0, r7
+    bl ext_082822e4
+    str.w r0, [r6, #0x130]
+    cbnz r0, .L82713de_0827127c
+    mov r2, r0
+    ldr r1, [pc, #0xac]
+    ldr r0, [pc, #0x8c]
+    ldr r4, [pc, #0xac]
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L8271334_0827127c
+.L82713de_0827127c:
+    movw.w sl, #0x2043
+    strh.w sl, [r0]
+    ldr.w r3, [r6, #0x130]
+    add.w r2, r5, #0xa
+    uxtb.w sb, r2
+    strb.w sb, [r3, #2]
+    ldr.w r0, [r6, #0x130]
+    mov r1, r8
+    adds r0, #3
+    bl ext_08283798
+    movs r0, #1
+    bl ext_08271234
+    ldrb r3, [r4, #1]
+    ldr r2, [pc, #0x78]
+    strh.w sl, [sp, #4]
+    mov r1, r7
+    add r0, sp, #4
+    strb.w sb, [sp, #6]
+    str.w r8, [sp, #7]
+    strb.w r3, [r6, #0x28]
+    bl ext_0826bfb0
+    mov r4, r0
+    cbz r0, .L8271444_0827127c
+    ldr.w r1, [r6, #0x130]
+    ldr r2, [pc, #0x38]
+    mov r0, r7
+    movw.w r3, #0xaf1
+    bl ext_082824b0
+    movs r1, #1
+    mov r0, r7
+    str.w r7, [r6, #0x130]
+    bl ext_0827117c
+.L8271444_0827127c:
+    bl ext_082832ec
+    b .L8271334_0827127c
+    nop
+    .word 0x060d58b3  @ pool +0x1d0
+    .word 0x060d591f  @ pool +0x1d4
+    .word 0x060d59dc  @ pool +0x1d8
+    .word 0x060d5a99  @ pool +0x1dc
+    .word 0x060491b2  @ pool +0x1e0
+    .word 0x0830f803  @ pool +0x1e4
+    .word 0x03fffff1  @ pool +0x1e8
+    .word 0x0832c44d  @ pool +0x1ec
+    .word 0x06049177  @ pool +0x1f0
+    .word 0x03fffff2  @ pool +0x1f4
+    .word 0x14241518  @ pool +0x1f8
+    .word 0x06049117  @ pool +0x1fc
+    .word 0x060490c3  @ pool +0x200
+    .word 0x03fffff4  @ pool +0x204
+    .word 0x08272405  @ pool +0x208
+    .size gap_le_conn_param_proc__0827127c, .-gap_le_conn_param_proc__0827127c
+
+/*
+ * bt_gap_le_connection_destroy_internal — flash 0x0827161C (app+0xA761C), 96 bytes (code + literal pool; census extent 92 B), non-leaf.
+ *
+ * Behaviour: Internal half of LE connection teardown: releases the connection's sub-blocks and entries (0x08279C4C, 0x0826BD08) and unlinks the connection record.
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_connection_destroy_internal' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827161c, "ax", %progbits
+    .global bt_gap_le_connection_destroy_internal
+    .type bt_gap_le_connection_destroy_internal, %function
+bt_gap_le_connection_destroy_internal:
+    .global func_0827161c
+    .type func_0827161c, %function
+func_0827161c:
+    push {r4, lr}
+    mov r4, r0
+    cbz r0, .L8271676_0827161c
+    ldr r1, [r0, #0x64]
+    cbz r1, .L8271634_0827161c
+    ldr r2, [pc, #0x50]
+    mov.w r3, #0x170
+    subs r1, #0x13
+    movs r0, #1
+    bl ext_082824b0
+.L8271634_0827161c:
+    mov r0, r4
+    bl ext_08279c4c
+    movs r1, #1
+    add.w r0, r4, #0xc
+    bl ext_0826bd08
+    mov r0, r4
+    bl ext_0828170c
+    mov r0, r4
+    bl ext_08287cb0
+    ldr r1, [r4, #0x68]
+    cbz r1, .L8271664_0827161c
+    mov.w r3, #0x17a
+    ldr r2, [pc, #0x1c]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str r3, [r4, #0x68]
+.L8271664_0827161c:
+    mov r1, r4
+    ldr r2, [pc, #0x10]
+    pop.w {r4, lr}
+    movw.w r3, #0x17d
+    movs r0, #1
+    b.w ext_0828298c
+.L8271676_0827161c:
+    pop {r4, pc}
+    .word 0x0832c346  @ pool +0x5c
+    .size bt_gap_le_connection_destroy_internal, .-bt_gap_le_connection_destroy_internal
+
+/*
+ * bt_gap_le_connection_destroy — flash 0x0827167C (app+0xA767C), 128 bytes (code + literal pool; census extent 110 B), non-leaf.
+ *
+ * Behaviour: Public LE connection destroy: frees the connection's packet list (bt_gap_le_destroy_packet_list, 0x08274398) and queued entries, then calls bt_gap_le_connection_destroy_internal (0x0827161C).
+ * Registers: saves {r3, r4, r5, r6, r7, lr}; returns via {r3, r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_connection_destroy' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827167c, "ax", %progbits
+    .global bt_gap_le_connection_destroy
+    .type bt_gap_le_connection_destroy, %function
+bt_gap_le_connection_destroy:
+    .global func_0827167c
+    .type func_0827167c, %function
+func_0827167c:
+    push {r3, r4, r5, r6, r7, lr}
+    ldr r5, [pc, #0x6c]
+    mov r4, r5
+    add.w r7, r5, #0x30
+.L8271686_0827167c:
+    ldr r6, [r5, #0x30]
+    cbnz r6, .L82716d0_0827167c
+    ldr.w r1, [r5, #0x130]
+    cbz r1, .L82716a0_0827167c
+    ldr r2, [pc, #0x5c]
+    movw.w r3, #0x197
+    mov r0, r6
+    bl ext_082824b0
+    str.w r6, [r5, #0x130]
+.L82716a0_0827167c:
+    ldr.w r1, [r4, #0x124]
+    cbz r1, .L82716bc_0827167c
+    ldrb.w r0, [r4, #0x15c]
+    cbnz r0, .L82716e2_0827167c
+    ldr r2, [pc, #0x40]
+    movw.w r3, #0x19d
+    bl ext_082824b0
+.L82716b6_0827167c:
+    movs r3, #0
+    str.w r3, [r4, #0x124]
+.L82716bc_0827167c:
+    ldr.w r3, [r4, #0x128]
+    cbz r3, .L82716ce_0827167c
+    ldr r0, [pc, #0x30]
+    bl ext_08274398
+    movs r3, #0
+    str.w r3, [r4, #0x128]
+.L82716ce_0827167c:
+    pop {r3, r4, r5, r6, r7, pc}
+.L82716d0_0827167c:
+    movs r1, #0
+    mov r0, r7
+    bl ext_08281eba
+    cmp r0, #0
+    beq .L8271686_0827167c
+    bl ext_0827161c
+    b .L8271686_0827167c
+.L82716e2_0827167c:
+    ldr r0, [pc, #0x14]
+    bl ext_08274398
+    b .L82716b6_0827167c
+    nop
+    .word 0x14241518  @ pool +0x70
+    .word 0x0832c36c  @ pool +0x74
+    .word 0x14241640  @ pool +0x78
+    .word 0x1424163c  @ pool +0x7c
+    .size bt_gap_le_connection_destroy, .-bt_gap_le_connection_destroy
+
+/*
+ * gap_le_scan_param_proc__08271b04 — flash 0x08271B04 (app+0xA7B04), 472 bytes (code + literal pool; census extent 422 B), non-leaf.
+ *
+ * Behaviour: GAP LE scan/parameter procedure: reads the global LE configuration byte (at +0x15C of the GAP globals), builds the 0x16-byte parameter block on the stack and posts it onward through the LE message helpers.
+ * Registers: saves {r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08271b04, "ax", %progbits
+    .global gap_le_scan_param_proc__08271b04
+    .type gap_le_scan_param_proc__08271b04, %function
+gap_le_scan_param_proc__08271b04:
+    .global func_08271b04
+    .type func_08271b04, %function
+func_08271b04:
+    push.w {r4, r5, r6, r7, r8, lr}
+    ldr r5, [pc, #0x1a0]
+    sub sp, #0x28
+    mov r4, r0
+    bl ext_082832d0
+    ldr r1, [pc, #0x19c]
+    ldr r0, [pc, #0x19c]
+    movs r2, #0
+    bl ext_081fc2e4
+    ldrb.w r8, [r5, #0x15c]
+    adds r6, r4, #5
+    cmp.w r8, #0
+    beq .L8271bc4_08271b04
+    movs r2, #0x16
+    movs r1, #0
+    add r0, sp, #0x10
+    bl ext_082665c0
+    ldrb r2, [r4, #1]
+    ldrb r3, [r4]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp]
+    ldrb r2, [r4, #3]
+    ldrb r3, [r4, #2]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #2]
+    ldrb r2, [r4, #0xe]
+    ldrb r3, [r4, #0xd]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #4]
+    ldrb r2, [r4, #0x10]
+    ldrb r3, [r4, #0xf]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #6]
+    ldrb r2, [r4, #0x12]
+    ldrb r3, [r4, #0x11]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #8]
+    ldrb r2, [r4, #0x14]
+    ldrb r3, [r4, #0x13]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #0xa]
+    ldrb r2, [r4, #0x16]
+    ldrb r3, [r4, #0x15]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #0xc]
+    ldrb r2, [r4, #0x18]
+    ldrb r3, [r4, #0x17]
+    orr.w r3, r3, r2, lsl #8
+    strh.w r3, [sp, #0xe]
+    ldrb r3, [r4, #4]
+    strb.w r3, [sp, #0x10]
+    movs r2, #7
+    ldrb r3, [r4, #0xc]
+    strb.w r3, [sp, #0x11]
+    mov r1, r6
+    add.w r0, sp, #0x12
+    bl ext_08283798
+    movs r3, #1
+    strb.w r3, [sp, #0x19]
+    add r0, sp, #0x10
+    mov r3, sp
+    str.w r3, [sp, #0x1a]
+    bl ext_0827127c
+    mov r4, r0
+.L8271bbe_08271b04:
+    bl ext_082832ec
+    b .L8271c00_08271b04
+.L8271bc4_08271b04:
+    mov r0, r6
+    bl ext_08281a24
+    mov r7, r0
+    cbz r0, .L8271be0_08271b04
+    ldr r1, [pc, #0xe8]
+    mov r2, r8
+.L8271bd2_08271b04:
+    ldr r0, [pc, #0xe0]
+    ldr r4, [pc, #0xe4]
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L8271c00_08271b04
+.L8271be0_08271b04:
+    ldr r1, [pc, #0xdc]
+    movw.w r2, #0x41b
+    movs r0, #1
+    bl ext_082828f4
+    mov r1, r0
+    cbnz r0, .L8271c08_08271b04
+    mov r2, r0
+    ldr r1, [pc, #0xd0]
+    ldr r0, [pc, #0xbc]
+    ldr r4, [pc, #0xd0]
+    bl ext_081fc310
+    bl ext_082832ec
+.L8271c00_08271b04:
+    mov r0, r4
+    add sp, #0x28
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L8271c08_08271b04:
+    ldr r2, [pc, #0xb4]
+    movw.w r3, #0x421
+    movs r0, #1
+    bl ext_0828298c
+    ldr.w r6, [r5, #0x130]
+    cbz r6, .L8271c20_08271b04
+    ldr r1, [pc, #0xb0]
+    mov r2, r7
+    b .L8271bd2_08271b04
+.L8271c20_08271b04:
+    ldr r2, [pc, #0x9c]
+    movw.w r3, #0x42a
+    movs r1, #0x1c
+    mov r0, r6
+    bl ext_082822e4
+    mov r2, r0
+    str.w r0, [r5, #0x130]
+    cbnz r0, .L8271c46_08271b04
+    ldr r1, [pc, #0x98]
+    ldr r0, [pc, #0x78]
+    ldr r4, [pc, #0x98]
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L8271c00_08271b04
+.L8271c46_08271b04:
+    movw.w r8, #0x200d
+    strh.w r8, [r0]
+    ldr.w r3, [r5, #0x130]
+    movs r7, #0x19
+    strb r7, [r3, #2]
+    ldr.w r0, [r5, #0x130]
+    mov r1, r4
+    mov r2, r7
+    adds r0, #3
+    bl ext_08283798
+    movs r0, #1
+    bl ext_08271234
+    ldrb r3, [r4, #0xc]
+    ldr r2, [pc, #0x68]
+    str.w r4, [sp, #0x13]
+    mov r1, r6
+    add r0, sp, #0x10
+    strh.w r8, [sp, #0x10]
+    strb.w r7, [sp, #0x12]
+    strb.w r3, [r5, #0x28]
+    bl ext_0826bfb0
+    mov r4, r0
+    cmp r0, #0
+    beq .L8271bbe_08271b04
+    ldr.w r1, [r5, #0x130]
+    ldr r2, [pc, #0x2c]
+    mov r0, r6
+    movw.w r3, #0x43e
+    bl ext_082824b0
+    movs r1, #1
+    mov r0, r6
+    str.w r6, [r5, #0x130]
+    bl ext_0827117c
+    b .L8271bbe_08271b04
+    nop
+    .word 0x14241518  @ pool +0x1a8
+    .word 0x0604a625  @ pool +0x1ac
+    .word 0x0830f803  @ pool +0x1b0
+    .word 0x0604a5e5  @ pool +0x1b4
+    .word 0x03fffff1  @ pool +0x1b8
+    .word 0x0832c3a3  @ pool +0x1bc
+    .word 0x0604a5aa  @ pool +0x1c0
+    .word 0x03fffff2  @ pool +0x1c4
+    .word 0x0604a54a  @ pool +0x1c8
+    .word 0x0604a4ff  @ pool +0x1cc
+    .word 0x03fffff4  @ pool +0x1d0
+    .word 0x08272405  @ pool +0x1d4
+    .size gap_le_scan_param_proc__08271b04, .-gap_le_scan_param_proc__08271b04
+
+/*
+ * gap_le_entry_lookup__08272070 — flash 0x08272070 (app+0xA8070), 148 bytes (code + literal pool; census extent 124 B), non-leaf.
+ *
+ * Behaviour: Small GAP LE helper: logs, takes the LE lock (0x0829688C), looks a connection entry up in the LE table (0x08281A08) and acts on the field at entry+0xC.
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08272070, "ax", %progbits
+    .global gap_le_entry_lookup__08272070
+    .type gap_le_entry_lookup__08272070, %function
+gap_le_entry_lookup__08272070:
+    .global func_08272070
+    .type func_08272070, %function
+func_08272070:
+    push {r3, r4, r5, lr}
+    movs r2, #0
+    mov r4, r0
+    ldr r1, [pc, #0x74]
+    ldr r0, [pc, #0x74]
+    ldr r5, [pc, #0x78]
+    bl ext_081fc310
+    movs r1, #1
+    mov r0, r4
+    bl ext_08281984
+    mov r4, r0
+    bl ext_0829688c
+    add.w r1, r4, #0xc
+    ldr r0, [r5]
+    bl ext_08281a08
+    ldr r3, [pc, #0x5c]
+    ldr r2, [r5]
+    ldr r3, [r3]
+    str r2, [r3, #0x24]
+    bl ext_082968cc
+    ldr r1, [r4, #0x68]
+    cbz r1, .L82720b8_08272070
+    movw.w r3, #0x726
+    ldr r2, [pc, #0x4c]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str r3, [r4, #0x68]
+.L82720b8_08272070:
+    mov r1, r4
+    ldr r4, [pc, #0x44]
+    ldr r2, [pc, #0x3c]
+    movw.w r3, #0x729
+    movs r0, #1
+    bl ext_0828298c
+    ldr.w r1, [r4, #0x130]
+    cbz r1, .L82720ea_08272070
+    movw.w r3, #0x72d
+    movs r0, #0
+    ldr r2, [pc, #0x24]
+    bl ext_082824b0
+    movs r0, #0
+    str.w r0, [r4, #0x130]
+    pop.w {r3, r4, r5, lr}
+    movs r1, #1
+    b.w ext_0827117c
+.L82720ea_08272070:
+    pop {r3, r4, r5, pc}
+    .word 0x06049bfb  @ pool +0x7c
+    .word 0x0830f803  @ pool +0x80
+    .word 0x14241898  @ pool +0x84
+    .word 0x142416fc  @ pool +0x88
+    .word 0x0832c40d  @ pool +0x8c
+    .word 0x14241518  @ pool +0x90
+    .size gap_le_entry_lookup__08272070, .-gap_le_entry_lookup__08272070
+
+/*
+ * gap_le_event_post__08272404 — flash 0x08272404 (app+0xA8404), 272 bytes (code + literal pool; census extent 206 B), non-leaf.
+ *
+ * Behaviour: GAP LE event poster: logs the event and forwards it through the message layer (0x081FC33C, 0x08283290) and the connection helper 0x08272104.
+ * Registers: saves {r0, r1, r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08272404, "ax", %progbits
+    .global gap_le_event_post__08272404
+    .type gap_le_event_post__08272404, %function
+gap_le_event_post__08272404:
+    .global func_08272404
+    .type func_08272404, %function
+func_08272404:
+    push {r0, r1, r4, r5, r6, lr}
+    movs r2, #1
+    mov r6, r0
+    mov r4, r1
+    mov r5, r3
+    ldr r0, [pc, #0xc4]
+    mov r3, r1
+    ldr r1, [pc, #0xc4]
+    bl ext_081fc2e4
+    cbz r6, .L827244e_08272404
+    ldr r1, [pc, #0xc0]
+    ldr r0, [pc, #0xb4]
+    mov r3, r4
+    movs r2, #1
+    bl ext_081fc33c
+    bl ext_08283290
+    ldr r2, [pc, #0xb4]
+    mov.w r3, #0x3d0
+    add.w r1, r2, #0x49
+    movs r0, #0
+    bl ext_081fc7fc
+    movs r3, #1
+    ldr r1, [pc, #0xa4]
+    ldr r0, [pc, #0xa8]
+    strb.w r3, [sp, #4]
+    add r2, sp, #4
+.L8272446_08272404:
+    bl ext_08272104
+.L827244a_08272404:
+    add sp, #8
+    pop {r4, r5, r6, pc}
+.L827244e_08272404:
+    mov r0, r5
+    bl ext_08281a7a
+    ldr r3, [pc, #0x94]
+    cmp r4, r3
+    mov r5, r0
+    beq .L82724c2_08272404
+    bhi .L8272482_08272404
+    ldr r3, [pc, #0x90]
+    cmp r4, r3
+    beq .L82724ca_08272404
+    add.w r3, r3, #0x1c00
+    adds r3, #7
+    cmp r4, r3
+    beq .L8272496_08272404
+.L827246e_08272404:
+    ldr r2, [pc, #0x84]
+    movs r0, #0
+    movw.w r3, #0x3f2
+    add.w r1, r2, #0x49
+    bl ext_081fc7fc
+    ldr r0, [pc, #0x64]
+    b .L827244a_08272404
+.L8272482_08272404:
+    ldr r3, [pc, #0x74]
+    cmp r4, r3
+    beq .L8272496_08272404
+    adds r3, #0x3b
+    cmp r4, r3
+    bne .L827246e_08272404
+    mov r1, r0
+    mov r2, r6
+    ldr r0, [pc, #0x68]
+    b .L8272446_08272404
+.L8272496_08272404:
+    cbz r5, .L82724ba_08272404
+    ldr r4, [pc, #0x64]
+    ldr.w r1, [r4, #0x130]
+    cbz r1, .L82724b2_08272404
+    movw.w r3, #0x3df
+    ldr r2, [pc, #0x5c]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str.w r3, [r4, #0x130]
+.L82724b2_08272404:
+    movs r1, #1
+    movs r0, #0
+    bl ext_0827117c
+.L82724ba_08272404:
+    ldr r0, [pc, #0x4c]
+    movs r2, #0
+    mov r1, r5
+    b .L8272446_08272404
+.L82724c2_08272404:
+    mov r1, r0
+    mov r2, r6
+    ldr r0, [pc, #0x44]
+    b .L8272446_08272404
+.L82724ca_08272404:
+    mov r1, r0
+    mov r2, r6
+    ldr r0, [pc, #0x40]
+    b .L8272446_08272404
+    nop
+    .word 0x0830f803  @ pool +0xd0
+    .word 0x0604a69b  @ pool +0xd4
+    .word 0x0604a656  @ pool +0xd8
+    .word 0x060d62b6  @ pool +0xdc
+    .word 0x03fffff1  @ pool +0xe0
+    .word 0x24000003  @ pool +0xe4
+    .word 0x0c00200e  @ pool +0xe8
+    .word 0x0c000406  @ pool +0xec
+    .word 0x060d631f  @ pool +0xf0
+    .word 0x0c002043  @ pool +0xf4
+    .word 0x1000003b  @ pool +0xf8
+    .word 0x14241518  @ pool +0xfc
+    .word 0x0832c389  @ pool +0x100
+    .word 0x10000009  @ pool +0x104
+    .word 0x1000000b  @ pool +0x108
+    .word 0x1000000c  @ pool +0x10c
+    .size gap_le_event_post__08272404, .-gap_le_event_post__08272404
+
+/*
+ * gap_le_conn_event__08272764 — flash 0x08272764 (app+0xA8764), 352 bytes (code + literal pool; census extent 298 B), non-leaf.
+ *
+ * Behaviour: GAP LE connection event procedure: logs and dispatches a connection event over its argument tuple, with per-case handling for null/zero fields, via the LE helpers 0x08271D2C and 0x08282CB4.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, lr}; returns via {r4, r5, r6, r7, r8, sb, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08272764, "ax", %progbits
+    .global gap_le_conn_event__08272764
+    .type gap_le_conn_event__08272764, %function
+gap_le_conn_event__08272764:
+    .global func_08272764
+    .type func_08272764, %function
+func_08272764:
+    push.w {r4, r5, r6, r7, r8, sb, lr}
+    mov r5, r2
+    sub sp, #0x14
+    mov r6, r0
+    mov r8, r1
+    ldr r0, [pc, #0x11c]
+    mov r7, r3
+    movs r2, #1
+    mov r3, r1
+    ldr r1, [pc, #0x118]
+    bl ext_081fc2e4
+    mov r4, r5
+    cbz r6, .L82727bc_08272764
+    cbnz r5, .L827278e_08272764
+.L8272784_08272764:
+    movs r5, #0
+.L8272786_08272764:
+    mov r0, r5
+    add sp, #0x14
+    pop.w {r4, r5, r6, r7, r8, sb, pc}
+.L827278e_08272764:
+    ldr r1, [pc, #0x108]
+    ldr r0, [pc, #0xfc]
+    mov r3, r8
+    movs r2, #1
+    bl ext_081fc33c
+    ldrh r3, [r5, #4]
+    strh.w r3, [sp, #0xc]
+    add r0, sp, #0xc
+    movs r3, #0x13
+    strb.w r3, [sp, #0xe]
+    bl ext_08271d2c
+    ldrh r3, [r5, #4]
+    ldr r1, [pc, #0xec]
+    str r0, [sp]
+    movs r2, #2
+    ldr r0, [pc, #0xd8]
+    bl ext_081fc33c
+    b .L8272784_08272764
+.L82727bc_08272764:
+    ldrh.w r0, [r7, #5]
+    ldrh r3, [r5, #4]
+    cmp r3, r0
+    beq .L8272862_08272764
+    mov r1, r6
+    bl ext_08281984
+    ldr r3, [pc, #0xd0]
+    mov r4, r0
+    movw.w r2, #0x36b0
+    ldr r0, [pc, #0xcc]
+    mov r1, r5
+    bl ext_08282cb4
+.L82727dc_08272764:
+    ldr r0, [pc, #0xc4]
+    movs r1, #1
+    bl ext_08282d90
+.L82727e4_08272764:
+    ldrb r3, [r4, #0x1a]
+    orr.w r3, r3, #2
+    strb r3, [r4, #0x1a]
+    ldr r3, [pc, #0xb4]
+    ldrb r5, [r7, #4]
+    cmp r8, r3
+    beq .L8272804_08272764
+    ldr r2, [pc, #0xb0]
+    movw.w r3, #0x64f
+    add.w r1, r2, #0x49
+    movs r0, #0
+    bl ext_081fc7fc
+.L8272804_08272764:
+    cmp r5, #0x3e
+    beq .L8272784_08272764
+    ldr r5, [pc, #0xa0]
+    ldr.w r1, [r5, #0x130]
+    cbz r1, .L8272822_08272764
+    movw.w r3, #0x656
+    ldr r2, [pc, #0x98]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str.w r3, [r5, #0x130]
+.L8272822_08272764:
+    movs r2, #8
+    adds r1, r7, #7
+    add.w r0, r4, #0x6c
+    bl ext_08283798
+    ldrb r3, [r4, #0x1a]
+    lsls r3, r3, #0x1f
+    bpl .L827288a_08272764
+    ldr r2, [r4, #0x68]
+    cbz r2, .L827288a_08272764
+    movs r1, #0
+    ldr r0, [pc, #0x78]
+    bl ext_08272104
+    ldr r2, [pc, #0x6c]
+    ldr r1, [r4, #0x68]
+    movw.w r3, #0x65e
+    mov r5, r0
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #1
+    strb.w r3, [r4, #0x77]
+    mov r0, r4
+    bl ext_082817f4
+    movs r3, #0
+    str r3, [r4, #0x68]
+    b .L8272786_08272764
+.L8272862_08272764:
+    ldr.w sb, [pc, #0x5c]
+    ldrh.w r3, [sb]
+    cmp r3, #0
+    beq .L82727e4_08272764
+    ldr r5, [pc, #0x48]
+    ldr r1, [r5]
+    cmp r1, #0
+    beq .L82727e4_08272764
+    ldr r3, [pc, #0x28]
+    ldr r0, [pc, #0x28]
+    movw.w r2, #0x36b0
+    bl ext_08282cb4
+    strh.w r6, [sb]
+    str r6, [r5]
+    b .L82727dc_08272764
+.L827288a_08272764:
+    ldr r5, [pc, #0x30]
+    b .L8272786_08272764
+    nop
+    .word 0x0830f803  @ pool +0x12c
+    .word 0x06049ecd  @ pool +0x130
+    .word 0x06049e7e  @ pool +0x134
+    .word 0x06049e0c  @ pool +0x138
+    .word 0x08272765  @ pool +0x13c
+    .word 0x0c01043e  @ pool +0x140
+    .word 0x060d674c  @ pool +0x144
+    .word 0x14241518  @ pool +0x148
+    .word 0x0832c3b5  @ pool +0x14c
+    .word 0x1000000a  @ pool +0x150
+    .word 0x14241430  @ pool +0x154
+    .word 0x03fffff1  @ pool +0x158
+    .word 0x14241434  @ pool +0x15c
+    .size gap_le_conn_event__08272764, .-gap_le_conn_event__08272764
+
+/*
+ * bt_gap_le_read_remote_used_features_proc — flash 0x082728C4 (app+0xA88C4), 224 bytes (code + literal pool; census extent 186 B), non-leaf.
+ *
+ * Behaviour: Procedure behind reading the remote LE used-features: issues the feature-read for the connection and processes the result through the GAP LE helpers (0x08271D2C, 0x08281EF2-family).
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_read_remote_used_features_proc' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082728c4, "ax", %progbits
+    .global bt_gap_le_read_remote_used_features_proc
+    .type bt_gap_le_read_remote_used_features_proc, %function
+bt_gap_le_read_remote_used_features_proc:
+    .global func_082728c4
+    .type func_082728c4, %function
+func_082728c4:
+    push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+    mov r6, r0
+    mov r7, r1
+    mov r4, r2
+    mov r5, r3
+    ldr r0, [pc, #0xac]
+    mov r3, r1
+    movs r2, #1
+    ldr r1, [pc, #0xac]
+    bl ext_081fc2e4
+    cbz r6, .L827290c_082728c4
+    cbnz r4, .L82728ea_082728c4
+.L82728e0_082728c4:
+    movs r5, #0
+.L82728e2_082728c4:
+    mov r0, r5
+    add sp, #0x10
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L82728ea_082728c4:
+    ldrh r3, [r4, #4]
+    strh.w r3, [sp, #0xc]
+    add r0, sp, #0xc
+    movs r3, #0x13
+    strb.w r3, [sp, #0xe]
+    bl ext_08271d2c
+    ldrh r3, [r4, #4]
+    ldr r1, [pc, #0x88]
+    str r0, [sp]
+    movs r2, #2
+    ldr r0, [pc, #0x78]
+    bl ext_081fc33c
+    b .L82728e0_082728c4
+.L827290c_082728c4:
+    ldr r3, [pc, #0x7c]
+    ldrb.w r8, [r5, #4]
+    cmp r7, r3
+    beq .L8272926_082728c4
+    ldr r2, [pc, #0x78]
+    movw.w r3, #0x67f
+    add.w r1, r2, #0x49
+    mov r0, r6
+    bl ext_081fc7fc
+.L8272926_082728c4:
+    cmp.w r8, #0x3e
+    beq .L82728e0_082728c4
+    ldr r6, [pc, #0x64]
+    ldr.w r1, [r6, #0x130]
+    cbz r1, .L8272946_082728c4
+    movw.w r3, #0x686
+    ldr r2, [pc, #0x5c]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str.w r3, [r6, #0x130]
+.L8272946_082728c4:
+    movs r2, #8
+    adds r1, r5, #7
+    add.w r0, r4, #0x6c
+    bl ext_08283798
+    ldr r2, [r4, #0x68]
+    cbz r2, .L827297a_082728c4
+    movs r3, #1
+    strb.w r3, [r4, #0x77]
+    movs r1, #0
+    ldr r0, [pc, #0x3c]
+    bl ext_08272104
+    movw.w r3, #0x68e
+    ldr r2, [pc, #0x2c]
+    ldr r1, [r4, #0x68]
+    mov r5, r0
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str r3, [r4, #0x68]
+    b .L82728e2_082728c4
+.L827297a_082728c4:
+    ldr r5, [pc, #0x24]
+    b .L82728e2_082728c4
+    nop
+    .word 0x0830f803  @ pool +0xbc
+    .word 0x06049ecd  @ pool +0xc0
+    .word 0x06049e0c  @ pool +0xc4
+    .word 0x0c01043e  @ pool +0xc8
+    .word 0x060d6800  @ pool +0xcc
+    .word 0x14241518  @ pool +0xd0
+    .word 0x0832c3e4  @ pool +0xd4
+    .word 0x1000000a  @ pool +0xd8
+    .word 0x03fffff1  @ pool +0xdc
+    .size bt_gap_le_read_remote_used_features_proc, .-bt_gap_le_read_remote_used_features_proc
+
+/*
+ * bt_gap_le_event_callback — flash 0x08272E54 (app+0xA8E54), 2484 bytes (code + literal pool; census extent 2376 B), non-leaf.
+ *
+ * Behaviour: The central GAP LE event callback (2484 B): receives LE events from the controller stack and dispatches them into the GAP LE state machine (the advertising, connection and parameter procedures of this family).
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_event_callback' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08272e54, "ax", %progbits
+    .global bt_gap_le_event_callback
+    .type bt_gap_le_event_callback, %function
+bt_gap_le_event_callback:
+    .global func_08272e54
+    .type func_08272e54, %function
+func_08272e54:
+    push.w {r4, r5, r6, r7, r8, sb, sl, lr}
+    movs r2, #1
+    mov r4, r0
+    sub sp, #0x40
+    mov r6, r1
+    mov r5, r3
+    ldr r0, [pc, #0x2e0]
+    mov r3, r1
+    ldr r1, [pc, #0x2e0]
+    bl ext_081fc2e4
+    cbz r4, .L8272e94_08272e54
+    bl ext_08283290
+    ldr r2, [pc, #0x2d8]
+    movw.w r3, #0x743
+    add.w r1, r2, #0x49
+    movs r0, #0
+    bl ext_081fc7fc
+    movs r3, #1
+    ldr r1, [pc, #0x2c8]
+    ldr r0, [pc, #0x2cc]
+    strb.w r3, [sp, #0x10]
+    add r2, sp, #0x10
+.L8272e8e_08272e54:
+    bl ext_08272104
+    b .L8273634_08272e54
+.L8272e94_08272e54:
+    cbnz r5, .L8272ea6_08272e54
+    ldr r2, [pc, #0x2c0]
+    movw.w r3, #0x74a
+    add.w r1, r2, #0x49
+    mov r0, r5
+    bl ext_081fc7fc
+.L8272ea6_08272e54:
+    ldr r3, [pc, #0x2b4]
+    cmp r6, r3
+    beq .L8272ef4_08272e54
+    bhi .L8272f6a_08272e54
+    subw.w r3, r3, #0xa4f
+    cmp r6, r3
+    beq.w .L8273774_08272e54
+    bhi .L8272eda_08272e54
+    subs r3, #0xea
+    cmp r6, r3
+    beq.w .L82734a0_08272e54
+    adds r3, #3
+    cmp r6, r3
+    beq.w .L8273676_08272e54
+    sub.w r3, r3, #0xdf00
+    subs r3, #0xed
+    cmp r6, r3
+    beq.w .L827364e_08272e54
+.L8272ed6_08272e54:
+    movs r4, #0
+    b .L8273062_08272e54
+.L8272eda_08272e54:
+    ldr r3, [pc, #0x284]
+    cmp r6, r3
+    beq.w .L82735ba_08272e54
+    bhi .L8272f16_08272e54
+    sub.w r3, r3, #0x400
+    cmp r6, r3
+    beq .L8272f1c_08272e54
+    add.w r3, r3, #0x100
+    cmp r6, r3
+    bne .L8272ed6_08272e54
+.L8272ef4_08272e54:
+    movs r2, #0x30
+    movs r1, #0
+    add r0, sp, #0x10
+    ldrb.w r8, [r5, #4]
+    bl ext_082665c0
+    ldrb r3, [r5, #2]
+    cmp r3, #0xa
+    bhi.w .L8273050_08272e54
+    ldr r1, [pc, #0x258]
+    ldr r0, [pc, #0x234]
+    movs r2, #0
+    bl ext_081fc310
+    b .L8272ed6_08272e54
+.L8272f16_08272e54:
+    ldr r3, [pc, #0x250]
+    cmp r6, r3
+    bne .L8272ed6_08272e54
+.L8272f1c_08272e54:
+    ldrb r4, [r5, #4]
+    ldr r1, [pc, #0x24c]
+    ldr r0, [pc, #0x220]
+    mov r3, r4
+    movs r2, #1
+    bl ext_081fc2e4
+    ldr r3, [pc, #0x244]
+    cmp r6, r3
+    add.w r1, r5, #5
+    bne.w .L827313e_08272e54
+    movs r2, #0xa
+    add r0, sp, #0x10
+    bl ext_08283798
+    movs r2, #7
+    add.w r1, r5, #0xf
+    add.w r0, sp, #0x26
+.L8272f48_08272e54:
+    bl ext_08283798
+    cmp r4, #0x3c
+    bne.w .L82731a0_08272e54
+    movs r4, #0
+    ldr r3, [pc, #0x21c]
+    movs r1, #1
+    mov r0, r4
+    strb.w r4, [r3, #0x15e]
+    bl ext_0827117c
+    ldr r1, [pc, #0x214]
+    ldr r0, [pc, #0x214]
+    mov r2, r4
+    b .L8272e8e_08272e54
+.L8272f6a_08272e54:
+    ldr r3, [pc, #0x214]
+    cmp r6, r3
+    beq.w .L827377e_08272e54
+    bhi .L8273024_08272e54
+    sub.w r3, r3, #0x200
+    cmp r6, r3
+    beq.w .L827374a_08272e54
+    add.w r3, r3, #0x100
+    cmp r6, r3
+    beq.w .L827376a_08272e54
+    sub.w r3, r3, #0x200
+    cmp r6, r3
+    bne .L8272ed6_08272e54
+    ldr r3, [pc, #0x1e0]
+    ldrb r7, [r5, #4]
+    ldrb.w r3, [r3, #0x15d]
+    cmp r3, #1
+    add.w r6, r5, #4
+    bne.w .L8273106_08272e54
+    movs r2, #0x30
+    movs r1, #0
+    add r0, sp, #0x10
+    bl ext_082665c0
+    movs r5, #0
+    ldr.w r8, [pc, #0x1e0]
+    ldr.w sb, [pc, #0x190]
+    ldr.w sl, [pc, #0x1dc]
+    mov r4, r5
+.L8272fbc_08272e54:
+    cmp r5, r7
+    bhs .L8273062_08272e54
+    ldrh.w r3, [r6, #1]
+    uxtb r2, r3
+    cmp r2, #0x13
+    bne.w .L82730d6_08272e54
+    movs r3, #0
+.L8272fce_08272e54:
+    strb.w r3, [sp, #0x10]
+.L8272fd2_08272e54:
+    movs r2, #7
+    adds r1, r6, #3
+    add.w r0, sp, #0x11
+    bl ext_08283798
+    movs r2, #7
+    add.w r1, r6, #0x11
+    add r0, sp, #0x18
+    bl ext_08283798
+    ldrb r3, [r6, #0xe]
+    strb.w r3, [sp, #0x1f]
+    ldrb r3, [r6, #0x18]
+    cmp r3, #0x1f
+    mov r2, r3
+    it hs
+    movhs r2, #0x1f
+    strb.w r2, [sp, #0x20]
+    cbz r3, .L827300c_08272e54
+    add.w r1, r6, #0x19
+    add.w r0, sp, #0x21
+    bl ext_08283798
+.L827300c_08272e54:
+    ldrb r3, [r6, #0x18]
+    add r2, sp, #0x10
+    adds r3, #0x18
+    movs r1, #0
+    mov r0, sl
+    add r6, r3
+    bl ext_08272104
+    mov r4, r0
+    cbnz r0, .L8273062_08272e54
+    adds r5, #1
+    b .L8272fbc_08272e54
+.L8273024_08272e54:
+    ldr r3, [pc, #0x15c]
+    cmp r6, r3
+    beq.w .L8273788_08272e54
+    add.w r3, r3, #0xf00
+    cmp r6, r3
+    beq.w .L8273792_08272e54
+    sub.w r3, r3, #0x1200
+    cmp r6, r3
+    mov.w r2, #0
+    bne.w .L8272ed6_08272e54
+    ldr r3, [pc, #0x12c]
+    ldr r0, [pc, #0x140]
+    strb.w r2, [r3, #0x15d]
+    mov r1, r2
+    b .L8272e8e_08272e54
+.L8273050_08272e54:
+    movs r7, #0
+    ldr.w sb, [pc, #0x144]
+    ldr.w sl, [pc, #0x13c]
+    adds r5, #5
+    mov r4, r7
+.L827305e_08272e54:
+    cmp r8, r7
+    bhi .L827306a_08272e54
+.L8273062_08272e54:
+    mov r0, r4
+    add sp, #0x40
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L827306a_08272e54:
+    mov r1, r5
+    movs r2, #7
+    ldrb.w r3, [r1], #1
+    strb.w r3, [sp, #0x10]
+    add.w r0, sp, #0x11
+    bl ext_08283798
+    cmp r6, sb
+    bne .L82730c6_08272e54
+    ldrb r3, [r5, #8]
+    cmp r3, #0x1f
+    it hi
+    movhi r3, #0x1f
+    strb.w r3, [sp, #0x20]
+    adds r5, #9
+    mov r1, r5
+    ldrb.w r2, [sp, #0x20]
+    add.w r0, sp, #0x21
+    bl ext_08283798
+    ldrb.w r1, [sp, #0x20]
+    movs r3, #0
+    add r5, r1
+    strb.w r3, [sp, #0x18]
+.L82730aa_08272e54:
+    ldrb.w r3, [r5], #1
+    strb.w r3, [sp, #0x1f]
+    add r2, sp, #0x10
+    movs r1, #0
+    mov r0, sl
+    bl ext_08272104
+    mov r4, r0
+    cmp r0, #0
+    bne .L8273062_08272e54
+    adds r7, #1
+    b .L827305e_08272e54
+.L82730c6_08272e54:
+    add.w r1, r5, #8
+    movs r2, #7
+    add r0, sp, #0x18
+    bl ext_08283798
+    adds r5, #0xf
+    b .L82730aa_08272e54
+.L82730d6_08272e54:
+    cmp r2, #0x15
+    bne .L82730de_08272e54
+    movs r3, #1
+    b .L8272fce_08272e54
+.L82730de_08272e54:
+    cmp r2, #0x12
+    bne .L82730e6_08272e54
+    movs r3, #2
+    b .L8272fce_08272e54
+.L82730e6_08272e54:
+    cmp r2, #0x10
+    bne .L82730ee_08272e54
+    movs r3, #3
+    b .L8272fce_08272e54
+.L82730ee_08272e54:
+    and.w r2, r3, #0xfe
+    cmp r2, #0x1c
+    bne .L82730fa_08272e54
+    movs r3, #4
+    b .L8272fce_08272e54
+.L82730fa_08272e54:
+    movs r2, #1
+    mov r1, r8
+    mov r0, sb
+    bl ext_081fc310
+    b .L8272fd2_08272e54
+.L8273106_08272e54:
+    cmp r3, #3
+    beq .L8273134_08272e54
+    ldr r1, [pc, #0x80]
+    movs r2, #1
+.L827310e_08272e54:
+    ldr r0, [pc, #0x34]
+    bl ext_081fc33c
+    b .L8272ed6_08272e54
+.L8273116_08272e54:
+    adds r2, r6, #1
+    movs r1, #0
+    mov r0, r8
+    bl ext_08272104
+    ldrb r3, [r6, #0x18]
+    adds r3, #0x18
+    add r6, r3
+    mov r4, r0
+    cmp r0, #0
+    bne .L8273062_08272e54
+    adds r5, #1
+.L827312e_08272e54:
+    cmp r5, r7
+    blo .L8273116_08272e54
+    b .L8273062_08272e54
+.L8273134_08272e54:
+    movs r5, #0
+    ldr.w r8, [pc, #0x64]
+    mov r4, r5
+    b .L827312e_08272e54
+.L827313e_08272e54:
+    movs r2, #0x1d
+    add r0, sp, #0x10
+    b .L8272f48_08272e54
+    .word 0x0830f803  @ pool +0x2f0
+    .word 0x06049bb1  @ pool +0x2f4
+    .word 0x060d6bc5  @ pool +0x2f8
+    .word 0x03fffff1  @ pool +0x2fc
+    .word 0x24000003  @ pool +0x300
+    .word 0x060d6c23  @ pool +0x304
+    .word 0x0c010b3e  @ pool +0x308
+    .word 0x0c01053e  @ pool +0x30c
+    .word 0x06049b2b  @ pool +0x310
+    .word 0x0c010a3e  @ pool +0x314
+    .word 0x06049a48  @ pool +0x318
+    .word 0x0c01013e  @ pool +0x31c
+    .word 0x14241518  @ pool +0x320
+    .word 0x10000003  @ pool +0x324
+    .word 0x10000005  @ pool +0x328
+    .word 0x0c01103e  @ pool +0x32c
+    .word 0x0c01143e  @ pool +0x330
+    .word 0x1000002a  @ pool +0x334
+    .word 0x06049a9b  @ pool +0x338
+    .word 0x06049ae1  @ pool +0x33c
+    .word 0x10000008  @ pool +0x340
+    .word 0x0c01023e  @ pool +0x344
+    .word 0x10000026  @ pool +0x348
+.L82731a0_08272e54:
+    cmp r4, #0
+    bne.w .L8273424_08272e54
+    ldr r1, [pc, #0x2a8]
+    movw.w r2, #0x7cc
+    movs r0, #1
+    bl ext_082828f4
+    mov r5, r0
+    cbnz r0, .L82731f0_08272e54
+    mov r2, r4
+    ldr r1, [pc, #0x298]
+    ldr r0, [pc, #0x29c]
+    bl ext_081fc310
+    ldrh.w r3, [sp, #0x10]
+    strh.w r3, [sp, #4]
+    movs r3, #0x14
+    strb.w r3, [sp, #6]
+    movw.w r3, #0x406
+    strh.w r3, [sp, #8]
+    movs r3, #3
+    strb.w r3, [sp, #0xa]
+    mov r2, r4
+    add r3, sp, #4
+    mov r1, r4
+    add r0, sp, #8
+    str.w r3, [sp, #0xb]
+    ldr r4, [pc, #0x270]
+    bl ext_0826bfb0
+    b .L8273062_08272e54
+.L82731f0_08272e54:
+    ldrb.w r3, [sp, #0x12]
+    ldr r4, [pc, #0x268]
+    cmp r3, #0
+    bne.w .L827332e_08272e54
+    ldrb.w r3, [r4, #0x28]
+.L8273200_08272e54:
+    ldr r1, [pc, #0x260]
+    strb.w r3, [sp, #0x2d]
+    adds r0, r1, #6
+    cmp r3, #0
+    it ne
+    movne r1, r0
+    movs r2, #6
+    add.w r0, sp, #0x2e
+    bl ext_08283798
+    movs r2, #0x7c
+    movs r1, #0
+    mov r0, r5
+    bl ext_0828380c
+    ldrh.w r3, [sp, #0x10]
+    strh r3, [r5, #4]
+    ldrb.w r3, [sp, #0x12]
+    strb r3, [r5, #0x18]
+    movs r2, #0x17
+    movs r3, #0
+    strb.w r2, [r5, #0x3d]
+    add.w r7, r5, #0x22
+    movs r2, #4
+    strb.w r3, [r5, #0x3e]
+    strb.w r3, [r5, #0x40]
+    strb.w r2, [r5, #0x3f]
+    add.w r1, sp, #0x13
+    movs r2, #7
+    mov r0, r7
+    add.w r6, r5, #0x1b
+    bl ext_08283798
+    movs r2, #7
+    add.w r1, sp, #0x2d
+    mov r0, r6
+    bl ext_08283798
+    ldrb.w r3, [r5, #0x22]
+    cmp r3, #1
+    itttt hi
+    movhi r3, #1
+    strbhi.w r3, [r5, #0x30]
+    movhi r2, #6
+    addhi r1, sp, #0x20
+    iteee hi
+    addhi.w r0, r5, #0x31
+    movls r2, #7
+    movls r1, r7
+    addls.w r0, r5, #0x30
+    bl ext_08283798
+    ldrb r3, [r5, #0x1b]
+    cmp r3, #1
+    bls .L827333a_08272e54
+    movs r3, #1
+    strb.w r3, [r5, #0x29]
+    movs r2, #6
+    ldr r1, [pc, #0x1d0]
+    add.w r0, sp, #0x1a
+    bl ext_08283808
+    mov r3, r0
+    movs r2, #6
+    add.w r0, r5, #0x2a
+    cmp r3, #0
+    beq .L8273334_08272e54
+    add.w r1, sp, #0x1a
+.L82732b0_08272e54:
+    bl ext_08283798
+    mov r0, r5
+    bl ext_0826bbec
+    ldrh r0, [r5, #4]
+    bl ext_08272dc8
+    ldrh r3, [r5, #0x26]
+    ldrb.w r1, [r5, #0x28]
+    ldr.w r0, [r5, #0x22]
+    orr.w r1, r3, r1, lsl #16
+    bl ext_081fd6ec
+    str r0, [r5, #8]
+    cbz r0, .L82732da_08272e54
+    adds r0, #0x3a
+    bne .L82732ea_08272e54
+.L82732da_08272e54:
+    ldr r2, [pc, #0x190]
+    movw.w r3, #0x808
+    add.w r1, r2, #0x49
+    movs r0, #0
+    bl ext_081fc7fc
+.L82732ea_08272e54:
+    ldr r3, [r5, #8]
+    ldr r0, [pc, #0x168]
+    ldrb.w r3, [r3, #0x83]
+    ldr r1, [pc, #0x17c]
+    and.w r3, r3, #0xfb
+    strb r3, [r5, #0x19]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldrb.w r0, [sp, #0x12]
+    cmp r0, #1
+    bne .L82733bc_08272e54
+    ldrb.w r1, [r4, #0x15c]
+    cbnz r1, .L8273344_08272e54
+    ldr r0, [pc, #0x164]
+    strb.w r1, [r4, #0x15e]
+    add r2, sp, #0x10
+    bl ext_08272104
+    ldr r3, [pc, #0x15c]
+    cmp r0, r3
+    mov r4, r0
+    bne .L8273376_08272e54
+.L8273322_08272e54:
+    ldrh.w r0, [sp, #0x10]
+    ldr r4, [pc, #0x150]
+    bl ext_08272070
+    b .L8273062_08272e54
+.L827332e_08272e54:
+    ldrb.w r3, [r4, #0x27]
+    b .L8273200_08272e54
+.L8273334_08272e54:
+    add.w r1, r5, #0x1c
+    b .L82732b0_08272e54
+.L827333a_08272e54:
+    movs r2, #7
+    mov r1, r6
+    add.w r0, r5, #0x29
+    b .L82732b0_08272e54
+.L8273344_08272e54:
+    ldr r3, [r5, #0x68]
+    cbz r3, .L8273358_08272e54
+    ldr r2, [pc, #0x130]
+    movw.w r3, #0x817
+    add.w r1, r2, #0x49
+    movs r0, #0
+    bl ext_081fc7fc
+.L8273358_08272e54:
+    ldr r2, [pc, #0xf4]
+    movw.w r3, #0x818
+    movs r1, #0x24
+    movs r0, #0
+    bl ext_082822e4
+    str r0, [r5, #0x68]
+    cmp r0, #0
+    beq .L8273322_08272e54
+    movs r2, #0x24
+    add r1, sp, #0x10
+    bl ext_08283798
+    movs r4, #0
+.L8273376_08272e54:
+    ldr r0, [pc, #0x108]
+    bl ext_08282c98
+    cbnz r0, .L827339e_08272e54
+    ldr r3, [pc, #0x104]
+    ldr r0, [pc, #0xfc]
+    movw.w r2, #0x36b0
+    mov r1, r5
+    bl ext_08282cb4
+    ldr r3, [pc, #0xe8]
+    mov r4, r0
+    cmp r0, r3
+.L8273392_08272e54:
+    beq .L8273322_08272e54
+    movs r1, #1
+    ldr r0, [pc, #0xe8]
+    bl ext_08282d90
+    b .L82733a8_08272e54
+.L827339e_08272e54:
+    ldr r3, [pc, #0xe8]
+    ldrh r2, [r5, #4]
+    str r5, [r3]
+    ldr r3, [pc, #0xe4]
+    strh r2, [r3]
+.L82733a8_08272e54:
+    ldrh r3, [r5, #4]
+    ldr r1, [pc, #0xe4]
+    ldr r0, [pc, #0xa8]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldrh r0, [r5, #4]
+    bl ext_08277d68
+    b .L8273062_08272e54
+.L82733bc_08272e54:
+    cbnz r0, .L827340a_08272e54
+    ldr r3, [r5, #0x68]
+    cbz r3, .L82733d0_08272e54
+    ldr r2, [pc, #0xd0]
+    movw.w r3, #0x832
+    add.w r1, r2, #0x49
+    bl ext_081fc7fc
+.L82733d0_08272e54:
+    movw.w r3, #0x834
+    ldr r2, [pc, #0x78]
+    ldr r6, [pc, #0xa0]
+    movs r1, #0x24
+    movs r0, #0
+    bl ext_082822e4
+    movs r2, #0x24
+    add r1, sp, #0x10
+    str r0, [r5, #0x68]
+    bl ext_08283798
+    ldrh.w r0, [sp, #0x10]
+    bl ext_08272034
+    cmp r0, r6
+    beq .L8273322_08272e54
+    ldr r3, [pc, #0xa0]
+    ldr r0, [pc, #0x84]
+    movw.w r2, #0x36b0
+    mov r1, r5
+    bl ext_08282cb4
+    mov r4, r0
+    cmp r0, r6
+    b .L8273392_08272e54
+.L827340a_08272e54:
+    add r2, sp, #0x10
+    movs r1, #0
+    ldr r0, [pc, #0x8c]
+    bl ext_08272104
+    ldrh r3, [r5, #4]
+    ldr r1, [pc, #0x78]
+    mov r4, r0
+    movs r2, #1
+.L827341c_08272e54:
+    ldr r0, [pc, #0x38]
+    bl ext_081fc2e4
+    b .L8273062_08272e54
+.L8273424_08272e54:
+    ldr r5, [pc, #0x38]
+    ldr.w r1, [r5, #0x130]
+    cbz r1, .L827343e_08272e54
+    movw.w r3, #0x85a
+    ldr r2, [pc, #0x1c]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str.w r3, [r5, #0x130]
+.L827343e_08272e54:
+    movs r1, #1
+    movs r0, #0
+    bl ext_0827117c
+    ldr r0, [pc, #0x2c]
+    add r2, sp, #0x10
+    mov r1, r4
+    b .L8272e8e_08272e54
+    nop
+    .word 0x0832c434  @ pool +0x5fc
+    .word 0x060499f2  @ pool +0x600
+    .word 0x0830f803  @ pool +0x604
+    .word 0x03fffff1  @ pool +0x608
+    .word 0x14241518  @ pool +0x60c
+    .word 0x1424152c  @ pool +0x610
+    .word 0x0832c471  @ pool +0x614
+    .word 0x060d6c73  @ pool +0x618
+    .word 0x060499be  @ pool +0x61c
+    .word 0x1000000a  @ pool +0x620
+    .word 0x03fffff2  @ pool +0x624
+    .word 0x060d6d13  @ pool +0x628
+    .word 0x0c01043e  @ pool +0x62c
+    .word 0x08272765  @ pool +0x630
+    .word 0x14241430  @ pool +0x634
+    .word 0x14241434  @ pool +0x638
+    .word 0x06049975  @ pool +0x63c
+    .word 0x060d6d7a  @ pool +0x640
+    .word 0x082728c5  @ pool +0x644
+    .word 0x1000003a  @ pool +0x648
+.L82734a0_08272e54:
+    ldrh.w r8, [r5, #4]
+    ldr r1, [pc, #0x2f4]
+    ldr r0, [pc, #0x2f8]
+    ldrb r4, [r5, #3]
+    mov r3, r8
+    movs r2, #1
+    bl ext_081fc2e4
+    movs r1, #1
+    mov r0, r8
+    bl ext_08281984
+    mov r6, r0
+    cmp r0, #0
+    beq .L82735b0_08272e54
+    ldr r7, [pc, #0x2e0]
+    ldrb.w sb, [r0, #0x18]
+    movs r0, #0
+    bl ext_08271178
+    ldr.w r3, [r7, #0x130]
+    cmp r3, #0
+    beq .L8273542_08272e54
+    cmp.w sb, #0
+    bne .L8273542_08272e54
+    ldr r1, [pc, #0x2cc]
+    ldr r0, [pc, #0x2c0]
+    movs r2, #1
+    mov r3, r8
+    bl ext_081fc2e4
+    ldr.w sb, [r7, #0x130]
+    movs r2, #6
+    add.w r1, sb, r2
+    add.w r0, r6, #0x23
+    bl ext_083056a8
+    cbnz r0, .L8273558_08272e54
+    ldr r0, [pc, #0x2b0]
+    bl ext_08282b50
+    mov r3, r0
+    cbz r0, .L827350e_08272e54
+    ldr r1, [pc, #0x2a8]
+    ldr r0, [pc, #0x298]
+    movs r2, #1
+    bl ext_081fc310
+.L827350e_08272e54:
+    ldr.w r2, [r7, #0x130]
+    ldrh r3, [r2]
+    strh.w r3, [sp, #0x10]
+    ldrb r2, [r2, #2]
+    strb.w r2, [sp, #0x12]
+    add.w r2, sb, #3
+    str.w r2, [sp, #0x13]
+    ldrb.w r3, [sb, #4]
+    ldr r2, [pc, #0x288]
+    strb.w r3, [r7, #0x28]
+    movs r1, #0
+    add r0, sp, #0x10
+    bl ext_0826bfb0
+    mov r4, r0
+    mov r0, r6
+    bl ext_0827161c
+    b .L8273062_08272e54
+.L8273542_08272e54:
+    cmp.w sb, #1
+    bne .L8273558_08272e54
+    ldr r7, [pc, #0x26c]
+    ldr r3, [r7]
+    cbnz r3, .L8273578_08272e54
+    ldr r3, [r6, #0x68]
+    cbz r3, .L8273558_08272e54
+    ldr r0, [pc, #0x258]
+    bl ext_08282b50
+.L8273558_08272e54:
+    mov r0, r6
+    bl ext_0827161c
+    movs r1, #1
+    movs r0, #0
+    bl ext_0827117c
+    ldr r0, [pc, #0x254]
+    adds r2, r5, #3
+    mov r1, r4
+    bl ext_08272104
+.L8273570_08272e54:
+    ldr r1, [pc, #0x24c]
+    mov r3, r8
+    movs r2, #1
+    b .L827341c_08272e54
+.L8273578_08272e54:
+    cmp r3, r6
+    ldr.w sl, [pc, #0x288]
+    beq .L82735a6_08272e54
+    ldr r0, [pc, #0x228]
+    bl ext_08282b50
+    ldr r1, [r7]
+    ldr r3, [pc, #0x238]
+    ldr r0, [pc, #0x220]
+    movw.w r2, #0x36b0
+    bl ext_08282cb4
+    movs r3, #0
+    mov r1, sb
+    ldr r0, [pc, #0x210]
+    str r3, [r7]
+    strh.w r3, [sl]
+    bl ext_08282d90
+    b .L8273558_08272e54
+.L82735a6_08272e54:
+    movs r3, #0
+    str r3, [r7]
+    strh.w r3, [sl]
+    b .L8273558_08272e54
+.L82735b0_08272e54:
+    ldrb r1, [r5, #6]
+    mov r0, r8
+    bl ext_08275d80
+    b .L8273570_08272e54
+.L82735ba_08272e54:
+    ldrh r3, [r5, #4]
+    ldr r1, [pc, #0x208]
+    ldr r0, [pc, #0x1e0]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldrh r0, [r5, #4]
+    strh.w r0, [sp, #0x10]
+    movs r1, #0
+    uxth r0, r0
+    bl ext_08281984
+    add r3, sp, #0x10
+    str.w r3, [sp, #0xb]
+    mov r4, r0
+    cbz r0, .L8273638_08272e54
+    ldr r3, [r0, #8]
+    ldrb.w r3, [r3, #0x83]
+    lsls r3, r3, #0x1a
+    bpl .L8273638_08272e54
+    ldrb r3, [r0, #0x18]
+    cmp r3, #1
+    beq .L82735fe_08272e54
+    ldr r2, [pc, #0x1dc]
+    movw.w r3, #0x8c5
+    add.w r1, r2, #0x49
+    movs r0, #0
+    bl ext_081fc7fc
+.L82735fe_08272e54:
+    ldr r0, [r4, #8]
+    cbnz r0, .L8273610_08272e54
+    ldr r2, [pc, #0x1cc]
+    movw.w r3, #0x8c7
+    add.w r1, r2, #0x49
+    bl ext_081fc7fc
+.L8273610_08272e54:
+    ldr r1, [r4, #8]
+    movs r2, #0x10
+    add.w r0, sp, #0x12
+    bl ext_08283798
+    movw.w r3, #0x201a
+    strh.w r3, [sp, #8]
+    movs r3, #0x12
+.L8273626_08272e54:
+    ldr r2, [pc, #0x1ac]
+    strb.w r3, [sp, #0xa]
+    movs r1, #0
+    add r0, sp, #8
+    bl ext_0826bfb0
+.L8273634_08272e54:
+    mov r4, r0
+    b .L8273062_08272e54
+.L8273638_08272e54:
+    ldr r1, [pc, #0x19c]
+    ldr r0, [pc, #0x164]
+    movs r2, #0
+    bl ext_081fc2e4
+    movw.w r3, #0x201b
+    strh.w r3, [sp, #8]
+    movs r3, #2
+    b .L8273626_08272e54
+.L827364e_08272e54:
+    ldrb r0, [r5, #8]
+    ldrb r3, [r5, #7]
+    movs r2, #3
+    movs r4, #0
+    strb.w r2, [sp, #0x10]
+    add r1, sp, #0x10
+    movw.w r2, #0x1001
+    orr.w r0, r3, r0, lsl #8
+    str.w r4, [sp, #0x11]
+    strb.w r4, [sp, #0x15]
+    strh.w r2, [sp, #0x12]
+    bl ext_08271a3c
+    b .L8273062_08272e54
+.L8273676_08272e54:
+    ldrh r0, [r5, #4]
+    strh.w r0, [sp, #0x10]
+    movs r1, #0
+    uxth r0, r0
+    bl ext_08281984
+    mov r4, r0
+    cmp r0, #0
+    bne .L8273724_08272e54
+    ldrh r0, [r5, #4]
+    ldr r7, [pc, #0x14c]
+    bl ext_08275274
+    mov r4, r0
+    ldrh r0, [r0, #0x16]
+    orrs r0, r7
+    bl ext_08282c98
+    cbz r0, .L82736a6_08272e54
+    ldrh r0, [r4, #0x16]
+    orrs r0, r7
+    bl ext_08282b50
+.L82736a6_08272e54:
+    ldrb.w r3, [r4, #0x6d]
+    bic.w r3, r3, #2
+    strb.w r3, [r4, #0x6d]
+    cbz r4, .L827371c_08272e54
+    ldrb r3, [r5, #6]
+    cbz r3, .L82736f4_08272e54
+    ldrb.w r3, [r4, #0x22]
+    cmp r3, #5
+    beq .L82736ee_08272e54
+    cmp r3, #8
+    ite ne
+    movne.w r3, #0x2000
+    moveq.w r3, #0x4000
+.L82736cc_08272e54:
+    sub.w r3, r3, #0x8000
+    strh r3, [r4, #0x14]
+    movs r1, #0
+    mov r0, r4
+    bl ext_0827a8a0
+    movs r1, #0
+    mov r0, r4
+    bl ext_0827a830
+    movs r1, #0
+.L82736e4_08272e54:
+    mov r0, r4
+    bl ext_082756cc
+    b.w .L8272ed6_08272e54
+.L82736ee_08272e54:
+    mov.w r3, #0x3000
+    b .L82736cc_08272e54
+.L82736f4_08272e54:
+    ldrb r1, [r5, #3]
+    sub.w r3, r1, #0x23
+    cmp r3, #1
+    bhi .L827370a_08272e54
+    movs r3, #0x14
+    strb r3, [r4, #0x19]
+    bl ext_08275c34
+    b.w .L8272ed6_08272e54
+.L827370a_08272e54:
+    ldrh r3, [r4, #0x14]
+    ubfx.w r3, r3, #0, #0xc
+    mvn.w r3, r3, lsl #17
+    mvn.w r3, r3, lsr #17
+    strh r3, [r4, #0x14]
+    b .L82736e4_08272e54
+.L827371c_08272e54:
+    ldr r1, [pc, #0xc0]
+    mov r3, r6
+    movs r2, #1
+    b .L827310e_08272e54
+.L8273724_08272e54:
+    ldrb r3, [r5, #6]
+    cbz r3, .L8273746_08272e54
+    ldrh r3, [r5, #4]
+    ldr r1, [pc, #0xb8]
+    ldr r0, [pc, #0x70]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldrb r3, [r4, #0x19]
+    orr.w r3, r3, #4
+    strb r3, [r4, #0x19]
+    movs r1, #0
+.L827373e_08272e54:
+    ldr r0, [pc, #0xa8]
+    add r2, sp, #0x10
+    b.w .L8272e8e_08272e54
+.L8273746_08272e54:
+    ldr r1, [pc, #0xa4]
+    b .L827373e_08272e54
+.L827374a_08272e54:
+    movs r2, #0xe
+    movs r1, #0
+    add r0, sp, #0x10
+    bl ext_082665c0
+    ldrb r4, [r5, #4]
+    movs r2, #0xe
+    adds r1, r5, #5
+    add r0, sp, #0x10
+    bl ext_08283798
+    ldr r0, [pc, #0x8c]
+    add r2, sp, #0x10
+    mov r1, r4
+    b.w .L8272e8e_08272e54
+.L827376a_08272e54:
+    ldr r0, [pc, #0x88]
+    adds r2, r5, #4
+    movs r1, #0
+    b.w .L8272e8e_08272e54
+.L8273774_08272e54:
+    adds r0, r5, #3
+    bl ext_08279140
+    b.w .L8272ed6_08272e54
+.L827377e_08272e54:
+    ldr r0, [pc, #0x78]
+    adds r2, r5, #4
+    movs r1, #0
+    b.w .L8272e8e_08272e54
+.L8273788_08272e54:
+    ldr r0, [pc, #0x70]
+    adds r2, r5, #4
+    movs r1, #0
+    b.w .L8272e8e_08272e54
+.L8273792_08272e54:
+    ldr r0, [pc, #0x6c]
+    adds r2, r5, #4
+    movs r1, #0
+    b.w .L8272e8e_08272e54
+    .word 0x06049924  @ pool +0x948
+    .word 0x0830f803  @ pool +0x94c
+    .word 0x14241518  @ pool +0x950
+    .word 0x06049882  @ pool +0x954
+    .word 0x0c01043e  @ pool +0x958
+    .word 0x060498d6  @ pool +0x95c
+    .word 0x08272405  @ pool +0x960
+    .word 0x14241430  @ pool +0x964
+    .word 0x1000000d  @ pool +0x968
+    .word 0x06049838  @ pool +0x96c
+    .word 0x08272765  @ pool +0x970
+    .word 0x060497e2  @ pool +0x974
+    .word 0x060d6de1  @ pool +0x978
+    .word 0x060d6e46  @ pool +0x97c
+    .word 0x08272e55  @ pool +0x980
+    .word 0x060497a8  @ pool +0x984
+    .word 0x100fee00  @ pool +0x988
+    .word 0x0604671d  @ pool +0x98c
+    .word 0x0604975c  @ pool +0x990
+    .word 0x10000016  @ pool +0x994
+    .word 0x03fffff1  @ pool +0x998
+    .word 0x10000027  @ pool +0x99c
+    .word 0x10000028  @ pool +0x9a0
+    .word 0x10000029  @ pool +0x9a4
+    .word 0x1000002d  @ pool +0x9a8
+    .word 0x1000003c  @ pool +0x9ac
+    .word 0x14241434  @ pool +0x9b0
+    .size bt_gap_le_event_callback, .-bt_gap_le_event_callback
+
+/*
+ * gap_le_adv_event_proc__08273894 — flash 0x08273894 (app+0xA9894), 432 bytes (code + literal pool; census extent 384 B), non-leaf.
+ *
+ * Behaviour: GAP LE advertising event procedure: routes advertising events through the LE post helper (0x08272104) and the shared LE helpers; sibling of bt_gap_le_extended_advtersing_event_proc.
+ * Registers: saves {r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08273894, "ax", %progbits
+    .global gap_le_adv_event_proc__08273894
+    .type gap_le_adv_event_proc__08273894, %function
+gap_le_adv_event_proc__08273894:
+    .global func_08273894
+    .type func_08273894, %function
+func_08273894:
+    push {r4, r5, r6, r7, lr}
+    sub sp, #0x1c
+    mov r7, r0
+    lsls r0, r2, #0x1b
+    mov r5, r1
+    str r2, [sp, #0xc]
+    mov r6, r3
+    bpl .L82738ea_08273894
+    bic.w r2, r2, #0x10
+    str r2, [sp, #0xc]
+    movs r4, #0
+.L82738ac_08273894:
+    ldr r3, [sp, #0xc]
+    str r3, [sp]
+    ldr r1, [pc, #0x160]
+    ldr r0, [pc, #0x164]
+    str r4, [sp, #4]
+    mov r3, r5
+    movs r2, #3
+    bl ext_081fc2e4
+    cbz r7, .L82738fa_08273894
+    bl ext_08283290
+    ldr r2, [pc, #0x154]
+    movs r3, #0xaf
+    add.w r1, r2, #0x4d
+    movs r0, #0
+    bl ext_081fc7fc
+    movs r3, #1
+    ldr r1, [pc, #0x148]
+    ldr r0, [pc, #0x14c]
+    strb.w r3, [sp, #0x10]
+    add r2, sp, #0x10
+.L82738de_08273894:
+    bl ext_08272104
+    mov r4, r0
+.L82738e4_08273894:
+    mov r0, r4
+    add sp, #0x1c
+    pop {r4, r5, r6, r7, pc}
+.L82738ea_08273894:
+    cbz r3, .L82738f6_08273894
+    mov r0, r3
+    bl ext_08281a7a
+    mov r4, r0
+    b .L82738ac_08273894
+.L82738f6_08273894:
+    mov r4, r3
+    b .L82738ac_08273894
+.L82738fa_08273894:
+    cbnz r4, .L827395c_08273894
+    ldr r3, [pc, #0x128]
+    add r3, r5
+    cmp r3, #4
+    bhi .L82739f2_08273894
+    tbb.w [pc, r3]
+    .byte 0x03, 0x75, 0x4a, 0x5d, 0x2a  @ jump table +0x74
+    .byte 0x00  @ alignment pad
+    ldr r3, [sp, #0xc]
+    lsls r1, r3, #0x1a
+    bpl .L827399a_08273894
+    bic.w r3, r3, #0x20
+    str r3, [sp, #0xc]
+    movw.w r3, #0x2008
+    strh.w r3, [sp, #0x10]
+    movs r3, #0x20
+    strb.w r3, [sp, #0x12]
+    ldr r3, [pc, #0x100]
+    ldr.w r3, [r3, #0x124]
+.L827392e_08273894:
+    str.w r3, [sp, #0x13]
+.L8273932_08273894:
+    ldr r2, [pc, #0xfc]
+    ldr r1, [sp, #0xc]
+    add r0, sp, #0x10
+    bl ext_0826bfb0
+    mov r4, r0
+    cmp r0, #0
+    beq .L82738e4_08273894
+    movw.w r3, #0x200a
+    cmp r5, r3
+    bne .L827395c_08273894
+    ldr r1, [sp, #0xc]
+    cmp r1, #1
+    bne .L827395c_08273894
+    ldr r3, [pc, #0xd8]
+    movs r0, #0
+    strb.w r0, [r3, #0x15e]
+    bl ext_0827117c
+.L827395c_08273894:
+    ldr r3, [sp, #0xc]
+    ldr r6, [pc, #0xcc]
+    orrs.w r2, r4, r3
+    beq .L8273974_08273894
+    cmp r3, #1
+    bne .L8273980_08273894
+    cbz r4, .L8273980_08273894
+    movw.w r3, #0x200a
+    cmp r5, r3
+    bne .L8273980_08273894
+.L8273974_08273894:
+    movs r0, #0
+    movs r1, #1
+    strb.w r0, [r6, #0x15e]
+    bl ext_0827117c
+.L8273980_08273894:
+    ldr r2, [pc, #0xb0]
+    ldr.w r1, [r6, #0x124]
+    movs r0, #0
+    movs r3, #0xfc
+    bl ext_082824b0
+    movs r2, #0
+    ldr r0, [pc, #0xa4]
+    str.w r2, [r6, #0x124]
+    mov r1, r4
+    b .L82738de_08273894
+.L827399a_08273894:
+    ldr r5, [pc, #0xa0]
+    ldr r3, [sp, #0xc]
+    lsls r2, r3, #0x19
+    bpl .L82739c0_08273894
+    bic.w r3, r3, #0x40
+    str r3, [sp, #0xc]
+    movw.w r3, #0x2009
+    strh.w r3, [sp, #0x10]
+    movs r3, #0x20
+    strb.w r3, [sp, #0x12]
+    ldr r3, [pc, #0x74]
+    ldr.w r3, [r3, #0x124]
+    adds r3, #0x20
+    b .L827392e_08273894
+.L82739c0_08273894:
+    ldr r5, [pc, #0x7c]
+    ldr r0, [sp, #0xc]
+    lsls r3, r0, #0x18
+    bpl .L827395c_08273894
+    movw.w r3, #0x200a
+    bic.w r0, r0, #0x80
+    strh.w r3, [sp, #0x10]
+    movs r3, #1
+    strb.w r3, [sp, #0x12]
+    cmp r0, #1
+    add r3, sp, #0xc
+    str r0, [sp, #0xc]
+    str.w r3, [sp, #0x13]
+    bne .L8273932_08273894
+    ldr r3, [pc, #0x44]
+    strb.w r0, [r3, #0x15e]
+    bl ext_08271234
+    b .L8273932_08273894
+.L82739f2_08273894:
+    cbz r6, .L8273a10_08273894
+    movw.w r3, #0x2006
+    strh.w r3, [sp, #0x10]
+    movs r3, #0xf
+    strb.w r3, [sp, #0x12]
+    ldr r3, [pc, #0x28]
+    ldrb r2, [r6, #5]
+    str.w r6, [sp, #0x13]
+    strb.w r2, [r3, #0x27]
+    b .L8273932_08273894
+.L8273a10_08273894:
+    ldr r4, [pc, #0xc]
+    b .L82738e4_08273894
+    .word 0x06048f00  @ pool +0x180
+    .word 0x0830f803  @ pool +0x184
+    .word 0x060d6ec1  @ pool +0x188
+    .word 0x03fffff1  @ pool +0x18c
+    .word 0x24000003  @ pool +0x190
+    .word 0xf3ffdffa  @ pool +0x194
+    .word 0x14241518  @ pool +0x198
+    .word 0x08273895  @ pool +0x19c
+    .word 0x0832c477  @ pool +0x1a0
+    .word 0x10000006  @ pool +0x1a4
+    .word 0x0c002008  @ pool +0x1a8
+    .word 0x0c002009  @ pool +0x1ac
+    .size gap_le_adv_event_proc__08273894, .-gap_le_adv_event_proc__08273894
+
+/*
+ * gap_le_adv_set_param__08273b50 — flash 0x08273B50 (app+0xA9B50), 124 bytes (code + literal pool; census extent 96 B), non-leaf.
+ *
+ * Behaviour: GAP LE advertising-set parameter helper: builds the parameter word (arg | 0x100) and submits it via 0x08281EF2, logging on failure (source line 0x282 in its pool).
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08273b50, "ax", %progbits
+    .global gap_le_adv_set_param__08273b50
+    .type gap_le_adv_set_param__08273b50, %function
+gap_le_adv_set_param__08273b50:
+    .global func_08273b50
+    .type func_08273b50, %function
+func_08273b50:
+    push {r3, r4, r5, lr}
+    ldr r1, [pc, #0x5c]
+    mov r3, r0
+    mov r4, r0
+    movs r2, #1
+    ldr r0, [pc, #0x58]
+    bl ext_081fc2e4
+    ldr r1, [pc, #0x54]
+    ldr r0, [pc, #0x58]
+    orr.w r2, r4, #0x100
+    bl ext_08281ef2
+    mov r5, r0
+    cbnz r0, .L8273b7e_08273b50
+    ldr r2, [pc, #0x4c]
+    movw.w r3, #0x282
+    add.w r1, r2, #0x4d
+    bl ext_081fc7fc
+.L8273b7e_08273b50:
+    movs r1, #0
+    mov r0, r5
+    bl ext_08281eba
+    mov.w r3, #0x284
+    mov r1, r0
+    ldr r2, [pc, #0x34]
+    movs r0, #0x11
+    bl ext_0828298c
+    ldr r3, [pc, #0x30]
+    add.w r3, r3, r4, lsr #3
+    movs r0, #1
+    and.w r4, r4, #7
+    lsls r0, r4
+    ldrb.w r4, [r3, #0x13c]
+    bic.w r4, r4, r0
+    strb.w r4, [r3, #0x13c]
+    pop {r3, r4, r5, pc}
+    .word 0x060489d7  @ pool +0x60
+    .word 0x0830f803  @ pool +0x64
+    .word 0x08273871  @ pool +0x68
+    .word 0x14241650  @ pool +0x6c
+    .word 0x060d6f2b  @ pool +0x70
+    .word 0x0832c4d9  @ pool +0x74
+    .word 0x14241518  @ pool +0x78
+    .size gap_le_adv_set_param__08273b50, .-gap_le_adv_set_param__08273b50
+
+/*
+ * bt_gap_le_clear_adv_set — flash 0x08273E20 (app+0xA9E20), 116 bytes (code + literal pool; census extent 96 B), non-leaf.
+ *
+ * Behaviour: Clears an LE advertising set: resets the set's state through the GAP helper 0x0828298C and logs the clear.
+ * Registers: saves {r3, r4, r5, r6, r7, lr}; returns via {r3, r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_clear_adv_set' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08273e20, "ax", %progbits
+    .global bt_gap_le_clear_adv_set
+    .type bt_gap_le_clear_adv_set, %function
+bt_gap_le_clear_adv_set:
+    .global func_08273e20
+    .type func_08273e20, %function
+func_08273e20:
+    push {r3, r4, r5, r6, r7, lr}
+    ldr r1, [pc, #0x5c]
+    ldr r0, [pc, #0x5c]
+    ldr r5, [pc, #0x60]
+    ldr r6, [pc, #0x60]
+    ldr r7, [pc, #0x58]
+    movs r2, #0
+    bl ext_081fc2e4
+.L8273e32_08273e20:
+    ldr.w r4, [r5, #0x138]
+    cbnz r4, .L8273e3a_08273e20
+    pop {r3, r4, r5, r6, r7, pc}
+.L8273e3a_08273e20:
+    ldrb r3, [r4, #4]
+    mov r1, r6
+    mov r0, r7
+    movs r2, #1
+    bl ext_081fc2e4
+    ldr r3, [r4]
+    str.w r3, [r5, #0x138]
+    ldrb r3, [r4, #4]
+    add.w r1, r5, r3, lsr #3
+    movs r2, #1
+    and.w r3, r3, #7
+    lsls r2, r3
+    ldrb.w r3, [r1, #0x13c]
+    bic.w r3, r3, r2
+    strb.w r3, [r1, #0x13c]
+    movs r3, #0
+    strb r3, [r4]
+    strb r3, [r4, #1]
+    strb r3, [r4, #2]
+    strb r3, [r4, #3]
+    ldr r2, [pc, #0x1c]
+    movw.w r3, #0x292
+    mov r1, r4
+    movs r0, #0x11
+    bl ext_0828298c
+    b .L8273e32_08273e20
+    .word 0x060489a0  @ pool +0x60
+    .word 0x0830f803  @ pool +0x64
+    .word 0x14241518  @ pool +0x68
+    .word 0x06048959  @ pool +0x6c
+    .word 0x0832c4f0  @ pool +0x70
+    .size bt_gap_le_clear_adv_set, .-bt_gap_le_clear_adv_set
+
+/*
+ * bt_gap_le_extended_advtersing_event_proc — flash 0x08273E94 (app+0xA9E94), 1284 bytes (code + literal pool; census extent 1214 B), non-leaf.
+ *
+ * Behaviour: Extended-advertising event procedure (1284 B; the name keeps the spelling of the function's own name string): dispatches extended-advertising events, sharing its body shape and helpers with the GAP LE event callback family (0x08272104, 0x08273B50).
+ * Registers: saves {r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_extended_advtersing_event_proc' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08273e94, "ax", %progbits
+    .global bt_gap_le_extended_advtersing_event_proc
+    .type bt_gap_le_extended_advtersing_event_proc, %function
+bt_gap_le_extended_advtersing_event_proc:
+    .global func_08273e94
+    .type func_08273e94, %function
+func_08273e94:
+    push.w {r4, r5, r6, r7, r8, lr}
+    sub sp, #0x28
+    mov r7, r0
+    mov r6, r1
+    mov r5, r2
+    mov r4, r3
+    str r2, [sp]
+    mov r3, r1
+    ldr r0, [pc, #0x258]
+    ldr r1, [pc, #0x258]
+    movs r2, #2
+    bl ext_081fc2e4
+    cbz r7, .L8273ed8_08273e94
+    bl ext_08283290
+    ldr r2, [pc, #0x250]
+    movw.w r3, #0x3a2
+    add.w r1, r2, #0x4d
+    movs r0, #0
+    bl ext_081fc7fc
+    movs r3, #1
+    ldr r1, [pc, #0x240]
+    ldr r0, [pc, #0x244]
+    strb.w r3, [sp, #0x20]
+    add r2, sp, #0x20
+.L8273ed2_08273e94:
+    bl ext_08272104
+    b .L82741ee_08273e94
+.L8273ed8_08273e94:
+    cbnz r4, .L8273eea_08273e94
+    ldr r2, [pc, #0x238]
+    mov.w r3, #0x3a8
+    add.w r1, r2, #0x4d
+    mov r0, r4
+    bl ext_081fc7fc
+.L8273eea_08273e94:
+    ldr r3, [pc, #0x22c]
+    cmp r6, r3
+    bhi .L8273f0a_08273e94
+    subs r3, #8
+    cmp r6, r3
+    bls .L8273f28_08273e94
+    ldr r3, [pc, #0x224]
+    add r3, r6
+    cmp r3, #7
+    bhi .L8273f28_08273e94
+    tbb.w [pc, r3]
+    .byte 0x94, 0x13, 0x13, 0x15, 0x4c, 0x13, 0x13, 0x5e  @ jump table +0x6e
+.L8273f0a_08273e94:
+    ldr r3, [pc, #0x214]
+    cmp r6, r3
+    beq.w .L8274164_08273e94
+    add.w r3, r3, #0x100
+    cmp r6, r3
+    beq.w .L8274334_08273e94
+    sub.w r3, r3, #0x1240
+    subs r3, #8
+    cmp r6, r3
+    beq.w .L827434a_08273e94
+.L8273f28_08273e94:
+    movs r4, #0
+    b .L8273f78_08273e94
+    mov r0, r4
+    bl ext_08281a7a
+    ldr r1, [pc, #0x1f0]
+    mov r3, r0
+    mov r4, r0
+    movs r2, #1
+    ldr r0, [pc, #0x1c4]
+    bl ext_081fc2e4
+    ldr r3, [pc, #0x1e4]
+    ldr.w r3, [r3, #0x138]
+    clz.w r3, r3
+    uxtb r0, r5
+    lsrs r3, r3, #5
+    strb.w r0, [sp, #0x20]
+    strb.w r3, [sp, #0x21]
+    cbnz r4, .L8273f5c_08273e94
+    bl ext_08273b50
+.L8273f5c_08273e94:
+    lsrs r3, r5, #0x10
+    cmp r3, #3
+    bne .L8273f6a_08273e94
+.L8273f62_08273e94:
+    ldr r0, [pc, #0x1c8]
+    add r2, sp, #0x20
+    mov r1, r4
+    b .L8273f74_08273e94
+.L8273f6a_08273e94:
+    cmp r3, #2
+    bne .L8273f80_08273e94
+    ldr r0, [pc, #0x1c0]
+    add r2, sp, #0x20
+    mov r1, r4
+.L8273f74_08273e94:
+    bl ext_08272104
+.L8273f78_08273e94:
+    mov r0, r4
+    add sp, #0x28
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L8273f80_08273e94:
+    cmp r3, #1
+    bne .L8273f8c_08273e94
+    ldr r0, [pc, #0x1ac]
+    movs r2, #0
+    mov r1, r4
+    b .L8273f74_08273e94
+.L8273f8c_08273e94:
+    ldr r1, [pc, #0x1a8]
+    mov r3, r5
+    movs r2, #1
+.L8273f92_08273e94:
+    ldr r0, [pc, #0x16c]
+    bl ext_081fc310
+    b .L8273ff6_08273e94
+    mov r0, r4
+    bl ext_08281a7a
+    ldr r1, [pc, #0x198]
+    mov r3, r0
+    mov r4, r0
+    movs r2, #1
+    ldr r0, [pc, #0x154]
+    bl ext_081fc2e4
+    movs r3, #1
+    strb.w r3, [sp, #0x21]
+    cmp r4, #0
+    bne .L8273f62_08273e94
+    bl ext_08273e20
+    b .L8273f62_08273e94
+    mov r0, r4
+    bl ext_08281a7a
+    ldr r1, [pc, #0x178]
+    mov r3, r0
+    movs r2, #1
+    mov r4, r0
+    ldr r0, [pc, #0x130]
+    bl ext_081fc2e4
+    ldr r3, [pc, #0x154]
+    ldr r1, [pc, #0x16c]
+    ldr.w r0, [r3, #0x138]
+    strh.w r5, [sp, #0x20]
+    uxtb r2, r5
+    bl ext_08281ef2
+    mov r3, r0
+    cbnz r0, .L8273ffa_08273e94
+    ldr r2, [pc, #0x15c]
+    movw.w r3, #0x3d5
+    add.w r1, r2, #0x4d
+    bl ext_081fc7fc
+.L8273ff6_08273e94:
+    ldr r4, [pc, #0x114]
+    b .L8273f78_08273e94
+.L8273ffa_08273e94:
+    ldrb r2, [r0, #0xd]
+    cmp r2, #2
+    bne .L827401a_08273e94
+    cbnz r4, .L8274008_08273e94
+.L8274002_08273e94:
+    movs r2, #1
+    strb r2, [r3, #0xd]
+    b .L8274012_08273e94
+.L8274008_08273e94:
+    movs r0, #0
+    strb r0, [r3, #0xd]
+    movs r1, #1
+.L827400e_08273e94:
+    bl ext_0827117c
+.L8274012_08273e94:
+    ldr r0, [pc, #0x138]
+    add r2, sp, #0x20
+    mov r1, r4
+    b .L8273ed2_08273e94
+.L827401a_08273e94:
+    cmp r2, #3
+    bne .L8274012_08273e94
+    cmp r4, #0
+    bne .L8274002_08273e94
+    strb r4, [r0, #0xd]
+    movs r1, #1
+    mov r0, r4
+    b .L827400e_08273e94
+    mov r0, r4
+    bl ext_08281a7a
+    ldr r1, [pc, #0x11c]
+    mov r3, r0
+    movs r2, #1
+    mov r4, r0
+    ldr r0, [pc, #0xc4]
+    bl ext_081fc2e4
+    movw.w r3, #0x203c
+    strh.w r3, [sp, #0x20]
+    ldr r3, [pc, #0xe0]
+    ldr r1, [pc, #0xf8]
+    ldr.w r0, [r3, #0x138]
+    strh.w r5, [sp, #0x1c]
+    movs r6, #1
+    add r7, sp, #0x1c
+    uxtb r2, r5
+    strb.w r6, [sp, #0x22]
+    str.w r7, [sp, #0x23]
+    bl ext_08281ef2
+    cbz r0, .L827409c_08273e94
+    ldrb r3, [r0, #0xc]
+    cmp r3, #2
+    bne .L827408c_08273e94
+    cbnz r4, .L8274072_08273e94
+.L827406e_08273e94:
+    strb r6, [r0, #0xc]
+    b .L827407e_08273e94
+.L8274072_08273e94:
+    movs r3, #0
+    strb r3, [r0, #0xc]
+    mov r1, r6
+    mov r0, r3
+.L827407a_08273e94:
+    bl ext_0827117c
+.L827407e_08273e94:
+    lsrs r3, r5, #0x10
+    cmp r3, #3
+    bne .L82740a0_08273e94
+    ldr r0, [pc, #0xcc]
+    mov r2, r7
+    mov r1, r4
+    b .L8273ed2_08273e94
+.L827408c_08273e94:
+    cmp r3, #3
+    bne .L827407e_08273e94
+    cmp r4, #0
+    bne .L827406e_08273e94
+    strb r4, [r0, #0xc]
+    mov r1, r6
+    mov r0, r4
+    b .L827407a_08273e94
+.L827409c_08273e94:
+    ldr r4, [pc, #0x6c]
+    b .L827407e_08273e94
+.L82740a0_08273e94:
+    cmp r3, #2
+    bne .L82740d0_08273e94
+    ldrb.w r3, [sp, #0x1d]
+    cmp r3, #1
+    bne .L82740b4_08273e94
+    ldr r0, [pc, #0xa8]
+    mov r2, r7
+    mov r1, r4
+    b .L8273ed2_08273e94
+.L82740b4_08273e94:
+    cbnz r4, .L82740c8_08273e94
+    ldr r2, [pc, #0xa4]
+    mov r1, r5
+    add r0, sp, #0x20
+    bl ext_0826bfb0
+    mov r4, r0
+    cmp r0, #0
+    beq.w .L8273f78_08273e94
+.L82740c8_08273e94:
+    ldr r0, [pc, #0x64]
+    mov r2, r7
+    mov r1, r4
+    b .L8273ed2_08273e94
+.L82740d0_08273e94:
+    cmp r3, #1
+    bne .L82740f8_08273e94
+    ldrb.w r3, [sp, #0x1d]
+    cmp r3, #1
+    beq .L82740f0_08273e94
+    cbnz r4, .L82740f0_08273e94
+    ldr r2, [pc, #0x7c]
+    mov r1, r5
+    add r0, sp, #0x20
+    bl ext_0826bfb0
+    mov r4, r0
+    cmp r0, #0
+    beq.w .L8273f78_08273e94
+.L82740f0_08273e94:
+    ldr r0, [pc, #0x40]
+    movs r2, #0
+    mov r1, r4
+    b .L8273ed2_08273e94
+.L82740f8_08273e94:
+    ldr r1, [pc, #0x64]
+    mov r3, r5
+    movs r2, #1
+    b .L8273f92_08273e94
+    .word 0x0830f803  @ pool +0x26c
+    .word 0x0604882d  @ pool +0x270
+    .word 0x060d71bf  @ pool +0x274
+    .word 0x03fffff1  @ pool +0x278
+    .word 0x24000003  @ pool +0x27c
+    .word 0x060d722e  @ pool +0x280
+    .word 0x0c002040  @ pool +0x284
+    .word 0xf3ffdfc7  @ pool +0x288
+    .word 0x0c01123e  @ pool +0x28c
+    .word 0x060487a7  @ pool +0x290
+    .word 0x14241518  @ pool +0x294
+    .word 0x10000033  @ pool +0x298
+    .word 0x10000022  @ pool +0x29c
+    .word 0x10000006  @ pool +0x2a0
+    .word 0x06048747  @ pool +0x2a4
+    .word 0x0604870a  @ pool +0x2a8
+    .word 0x060486c7  @ pool +0x2ac
+    .word 0x08273871  @ pool +0x2b0
+    .word 0x060d7282  @ pool +0x2b4
+    .word 0x10000036  @ pool +0x2b8
+    .word 0x06048684  @ pool +0x2bc
+    .word 0x10000034  @ pool +0x2c0
+    .word 0x10000021  @ pool +0x2c4
+    .word 0x08273e95  @ pool +0x2c8
+    .word 0x06048624  @ pool +0x2cc
+.L8274164_08273e94:
+    ldrb r3, [r4, #8]
+    str r3, [sp, #8]
+    ldrh r3, [r4, #6]
+    str r3, [sp, #4]
+    ldrb r3, [r4, #5]
+    str r3, [sp]
+    ldr r5, [pc, #0x1e0]
+    ldrb r3, [r4, #4]
+    ldr r1, [pc, #0x1e0]
+    ldr r0, [pc, #0x1e4]
+    movs r2, #4
+    bl ext_081fc2e4
+    ldrb r2, [r4, #5]
+    ldr r1, [pc, #0x1dc]
+    ldr.w r0, [r5, #0x138]
+    bl ext_08281ef2
+    mov r6, r0
+    cbnz r0, .L827419c_08273e94
+    ldr r2, [pc, #0x1d4]
+    movw.w r3, #0x421
+    add.w r1, r2, #0x4d
+    bl ext_081fc7fc
+.L827419c_08273e94:
+    adds r1, r4, #5
+    movs r2, #4
+    add r0, sp, #0x1c
+    bl ext_08283798
+    movs r0, #0
+    strb r0, [r6, #0xc]
+    ldrb r1, [r4, #4]
+    cmp r1, #0
+    bne.w .L8274322_08273e94
+    ldrh r0, [r4, #6]
+    bl ext_08281984
+    mov r4, r0
+    cbnz r0, .L82741f2_08273e94
+    mov r2, r0
+    ldr r1, [pc, #0x1a8]
+    ldr r0, [pc, #0x198]
+    bl ext_081fc2e4
+    movs r5, #9
+.L82741c8_08273e94:
+    ldrb r3, [r6, #4]
+    cmp r3, #0
+    bne.w .L827432c_08273e94
+    movw.w r3, #0x203c
+    strh.w r3, [sp, #0x20]
+    movs r3, #1
+    strb.w r3, [sp, #0x22]
+    adds r3, r6, #4
+    str.w r3, [sp, #0x23]
+    ldr r2, [pc, #0x184]
+    ldrb r1, [r6, #4]
+    add r0, sp, #0x20
+    bl ext_0826bfb0
+.L82741ee_08273e94:
+    mov r4, r0
+    b .L8273f78_08273e94
+.L82741f2_08273e94:
+    ldrb r3, [r0, #0x1a]
+    ldr r7, [r0, #0x68]
+    orr.w r3, r3, #1
+    strb r3, [r0, #0x1a]
+    cbnz r7, .L827420e_08273e94
+    ldr r2, [pc, #0x170]
+    movw.w r3, #0x42f
+    add.w r1, r2, #0x4d
+    mov r0, r7
+    bl ext_081fc7fc
+.L827420e_08273e94:
+    ldr.w r3, [r5, #0x138]
+.L8274212_08273e94:
+    cbz r3, .L8274224_08273e94
+    ldrb r2, [r3, #0xc]
+    cbnz r2, .L827421e_08273e94
+    ldrb r2, [r3, #0xd]
+    cmp r2, #0
+    beq .L82742bc_08273e94
+.L827421e_08273e94:
+    movs r0, #1
+    bl ext_08271234
+.L8274224_08273e94:
+    ldrb r3, [r6, #0xb]
+    strb r3, [r7, #0x1d]
+    cmp r3, #4
+    add.w r0, r7, #0x1e
+    add.w r5, r4, #0x1b
+    add.w r8, r7, #0x1d
+    bne .L82742c0_08273e94
+    movs r2, #6
+    adds r1, r6, #5
+    bl ext_08283798
+    movs r2, #7
+    mov r1, r8
+    mov r0, r5
+    bl ext_08283798
+    movs r2, #6
+    add.w r1, r4, #0x1c
+    add.w r0, r4, #0x2a
+    bl ext_08283798
+    movs r3, #0
+    strb r3, [r7, #0x1d]
+    strb.w r3, [r4, #0x29]
+    strb r3, [r4, #0x1b]
+.L8274262_08273e94:
+    ldrb.w r2, [r4, #0x2f]
+    ldrb.w r3, [r4, #0x29]
+    str r2, [sp, #0x14]
+    ldrb.w r2, [r4, #0x2e]
+    str r2, [sp, #0x10]
+    ldrb.w r2, [r4, #0x2d]
+    str r2, [sp, #0xc]
+    ldrb.w r2, [r4, #0x2c]
+    str r2, [sp, #8]
+    ldrb.w r2, [r4, #0x2b]
+    str r2, [sp, #4]
+    ldrb.w r2, [r4, #0x2a]
+    str r2, [sp]
+    ldr r1, [pc, #0xe8]
+    ldr r0, [pc, #0xcc]
+    movs r2, #7
+    bl ext_081fc2e4
+    ldrb r5, [r4, #0x1a]
+    ands.w r5, r5, #2
+    beq .L82741c8_08273e94
+    mov r2, r7
+    movs r1, #0
+    ldr r0, [pc, #0xd4]
+    bl ext_08272104
+    movw.w r3, #0x45e
+    ldr r2, [pc, #0xd0]
+    ldr r1, [r4, #0x68]
+    mov r5, r0
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str r3, [r4, #0x68]
+    b .L82741c8_08273e94
+.L82742bc_08273e94:
+    ldr r3, [r3]
+    b .L8274212_08273e94
+.L82742c0_08273e94:
+    tst.w r3, #0xfd
+    ite eq
+    ldreq r1, [pc, #0xb8]
+    addne r1, r6, #5
+    movs r2, #6
+    bl ext_08283798
+    movs r2, #7
+    mov r1, r8
+    mov r0, r5
+    bl ext_08283798
+    ldrb r3, [r4, #0x1b]
+    cmp r3, #1
+    bls .L8274318_08273e94
+    movs r3, #1
+    add.w r5, r7, #0xa
+    strb.w r3, [r4, #0x29]
+    ldr r1, [pc, #0x98]
+    movs r2, #6
+    mov r0, r5
+    bl ext_08283808
+    mov r3, r0
+    add.w r0, r4, #0x2a
+    cbz r3, .L8274306_08273e94
+    movs r2, #6
+    mov r1, r5
+.L8274300_08273e94:
+    bl ext_08283798
+    b .L8274262_08273e94
+.L8274306_08273e94:
+    ldrb r2, [r4, #0x1b]
+    cmp r2, #2
+    it eq
+    strbeq.w r3, [r4, #0x29]
+    movs r2, #6
+    add.w r1, r4, #0x1c
+    b .L8274300_08273e94
+.L8274318_08273e94:
+    movs r2, #7
+    mov r1, r5
+    add.w r0, r4, #0x29
+    b .L8274300_08273e94
+.L8274322_08273e94:
+    mov r5, r1
+    movs r1, #1
+    bl ext_0827117c
+    b .L82741c8_08273e94
+.L827432c_08273e94:
+    ldr r0, [pc, #0x58]
+    add r2, sp, #0x1c
+    mov r1, r5
+    b .L8273ed2_08273e94
+.L8274334_08273e94:
+    ldrb.w r3, [r4, #4]!
+    ldr r1, [pc, #0x50]
+    ldr r0, [pc, #0x20]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldr r0, [pc, #0x4c]
+    mov r2, r4
+    movs r1, #0
+    b .L8273ed2_08273e94
+.L827434a_08273e94:
+    ldr r0, [pc, #0x48]
+    adds r2, r4, #3
+    movs r1, #0
+    b .L8273ed2_08273e94
+    nop
+    .word 0x14241518  @ pool +0x4c0
+    .word 0x060485bc  @ pool +0x4c4
+    .word 0x0830f803  @ pool +0x4c8
+    .word 0x08273871  @ pool +0x4cc
+    .word 0x060d72f2  @ pool +0x4d0
+    .word 0x0604680e  @ pool +0x4d4
+    .word 0x08273e95  @ pool +0x4d8
+    .word 0x060d7362  @ pool +0x4dc
+    .word 0x06048559  @ pool +0x4e0
+    .word 0x1000000a  @ pool +0x4e4
+    .word 0x0832c526  @ pool +0x4e8
+    .word 0x1424152c  @ pool +0x4ec
+    .word 0x0832c471  @ pool +0x4f0
+    .word 0x1000002b  @ pool +0x4f4
+    .word 0x0604851b  @ pool +0x4f8
+    .word 0x1000002c  @ pool +0x4fc
+    .word 0x10000038  @ pool +0x500
+    .size bt_gap_le_extended_advtersing_event_proc, .-bt_gap_le_extended_advtersing_event_proc
+
+/*
+ * bt_gap_le_destroy_packet_list — flash 0x08274398 (app+0xAA398), 44 bytes (code + literal pool; census extent 38 B), non-leaf.
+ *
+ * Behaviour: Frees every node of a GAP LE packet list: a short loop calling the node free (0x082824B0) until the list is empty.
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_destroy_packet_list' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08274398, "ax", %progbits
+    .global bt_gap_le_destroy_packet_list
+    .type bt_gap_le_destroy_packet_list, %function
+bt_gap_le_destroy_packet_list:
+    .global func_08274398
+    .type func_08274398, %function
+func_08274398:
+    push {r3, r4, r5, lr}
+    ldr r5, [pc, #0x24]
+    mov r4, r0
+.L827439e_08274398:
+    ldr r1, [r4]
+    cbnz r1, .L82743ac_08274398
+    strb r1, [r4]
+    strb r1, [r4, #1]
+    strb r1, [r4, #2]
+    strb r1, [r4, #3]
+    pop {r3, r4, r5, pc}
+.L82743ac_08274398:
+    ldr r3, [r1]
+    str r3, [r4]
+    mov r2, r5
+    movw.w r3, #0x29b
+    movs r0, #0
+    bl ext_082824b0
+    b .L827439e_08274398
+    nop
+    .word 0x0832c508  @ pool +0x28
+    .size bt_gap_le_destroy_packet_list, .-bt_gap_le_destroy_packet_list
+
+/*
+ * gap_le_adv_schedule__082743c4 — flash 0x082743C4 (app+0xAA3C4), 488 bytes (code + literal pool; census extent 420 B), non-leaf.
+ *
+ * Behaviour: GAP LE advertising scheduler: validates the schedule arguments (special-casing the 0xEF000000 sentinel), then walks the advertising-set table applying the timing through 0x08281A7A and the packet-list helpers.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082743c4, "ax", %progbits
+    .global gap_le_adv_schedule__082743c4
+    .type gap_le_adv_schedule__082743c4, %function
+gap_le_adv_schedule__082743c4:
+    .global func_082743c4
+    .type func_082743c4, %function
+func_082743c4:
+    push.w {r4, r5, r6, r7, r8, sb, sl, lr}
+    mov r6, r0
+    sub sp, #0x18
+    mov r7, r1
+    mov r5, r2
+    mov r8, r3
+    cbz r3, .L8274438_082743c4
+    mvn.w r3, #0xef000000
+    cmp r1, r3
+    beq .L8274438_082743c4
+    mov r0, r8
+    bl ext_08281a7a
+    mov r4, r0
+.L82743e4_082743c4:
+    ldr.w sl, [pc, #0x1c0]
+    ldr r1, [pc, #0x17c]
+    ldr.w r3, [sl, #0x124]
+    ldr r0, [pc, #0x17c]
+    str r5, [sp]
+    strd.w r4, r3, [sp, #4]
+    movs r2, #4
+    mov r3, r7
+    bl ext_081fc2e4
+    mov sb, sl
+    cbz r6, .L827443c_082743c4
+    bl ext_08283290
+    ldr r2, [pc, #0x168]
+    mov.w r3, #0x4c8
+    add.w r1, r2, #0x4d
+    movs r0, #0
+    bl ext_081fc7fc
+    movs r3, #1
+    add.w r0, sl, #0x124
+    strb.w r3, [sp, #0x14]
+    bl ext_08274398
+    ldr r1, [pc, #0x14c]
+    ldr r0, [pc, #0x150]
+    add r2, sp, #0x14
+    bl ext_08272104
+    mov r4, r0
+.L8274430_082743c4:
+    mov r0, r4
+    add sp, #0x18
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L8274438_082743c4:
+    movs r4, #0
+    b .L82743e4_082743c4
+.L827443c_082743c4:
+    cbnz r4, .L8274452_082743c4
+    ldrb r2, [r5, #9]
+    ldr r1, [pc, #0x138]
+    ldr.w r0, [sl, #0x138]
+    bl ext_08281ef2
+    ldr r3, [pc, #0x128]
+    subs r6, r0, #0
+    it eq
+    moveq r4, r3
+.L8274452_082743c4:
+    ldr r3, [pc, #0x12c]
+    cmp r7, r3
+    bne .L82744f8_082743c4
+    cmp r4, #0
+    bne .L82744c4_082743c4
+    cmp.w r8, #0
+    beq .L82744c4_082743c4
+    ldrb r3, [r6, #0xb]
+    cmp r3, #4
+    beq .L8274478_082743c4
+    mov r3, r5
+    ldr r1, [pc, #0x118]
+    ldr r0, [pc, #0xfc]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldrb r3, [r5, #7]
+    strb r3, [r6, #0xb]
+.L8274478_082743c4:
+    ldrsb.w r3, [r8, #7]
+    ldr r1, [pc, #0x104]
+    ldr r0, [pc, #0xec]
+    strb r3, [r5, #0xa]
+    movs r2, #1
+    mov r3, r5
+    bl ext_081fc2e4
+    ldrh.w r3, [sb, #0x136]
+    ldr r1, [pc, #0xf8]
+    ldr r0, [pc, #0xd8]
+    movs r2, #1
+    bl ext_081fc2e4
+.L8274498_082743c4:
+    ldr.w r6, [sb, #0x124]
+    cbz r6, .L82744d4_082743c4
+    mov r1, r6
+    mov r2, r5
+    ldr.w r3, [r1], #0x13
+    str.w r3, [sb, #0x124]
+    ldrh r0, [r6, #0x14]
+    ldr r3, [pc, #0xdc]
+    bl ext_0826c668
+    mov r4, r0
+    cmp r0, #0
+    beq .L8274430_082743c4
+    ldr r0, [pc, #0xd4]
+    movs r2, #0
+    mov r1, r6
+    bl ext_08281ea4
+    b .L82744d4_082743c4
+.L82744c4_082743c4:
+    ldrb r3, [r5, #6]
+    lsls r2, r3, #0x1f
+    bpl .L82744d0_082743c4
+    ldrb r0, [r5, #9]
+    bl ext_08273b50
+.L82744d0_082743c4:
+    cmp r4, #0
+    beq .L8274498_082743c4
+.L82744d4_082743c4:
+    ldr r0, [pc, #0xb8]
+    bl ext_08274398
+    ldrb r1, [r5, #8]
+    ldrb r0, [r5, #9]
+    ldrb r3, [r5, #0xa]
+    strb.w r0, [sp, #0x10]
+    cmp r1, #3
+    strb.w r3, [sp, #0x11]
+    bne .L8274520_082743c4
+    ldr r0, [pc, #0xa4]
+    add r2, sp, #0x10
+    mov r1, r4
+.L82744f2_082743c4:
+    bl ext_08272104
+    b .L8274532_082743c4
+.L82744f8_082743c4:
+    ldr r3, [pc, #0x9c]
+    cmp r7, r3
+    bne .L82744d0_082743c4
+    cmp r4, #0
+    bne .L82744d4_082743c4
+    ldrb r3, [r6, #0xb]
+    cmp r3, #4
+    beq .L8274498_082743c4
+    ldr r1, [pc, #0x78]
+    ldr r0, [pc, #0x60]
+    mov r3, r5
+    movs r2, #1
+    bl ext_081fc2e4
+    movs r2, #6
+    mov r1, r5
+    adds r0, r6, #5
+    bl ext_08283798
+    b .L8274498_082743c4
+.L8274520_082743c4:
+    cbnz r4, .L8274550_082743c4
+    ldrb r3, [r5, #6]
+    lsls r3, r3, #0x1b
+    bmi .L8274560_082743c4
+    movs r3, #1
+    add r2, sp, #0x14
+    str r3, [sp, #0x14]
+    bl ext_08273a44
+.L8274532_082743c4:
+    mvn.w r3, #0xef000000
+    cmp r7, r3
+    bne .L8274540_082743c4
+    cmp r4, #0
+    bne.w .L8274430_082743c4
+.L8274540_082743c4:
+    ldr r2, [pc, #0x58]
+    movw.w r3, #0x50d
+    mov r1, r5
+    movs r0, #0
+    bl ext_082824b0
+    b .L8274430_082743c4
+.L8274550_082743c4:
+    cmp r1, #2
+    bne .L827455c_082743c4
+    ldr r0, [pc, #0x48]
+    add r2, sp, #0x10
+    mov r1, r4
+    b .L82744f2_082743c4
+.L827455c_082743c4:
+    cmp r1, #1
+    bne .L8274532_082743c4
+.L8274560_082743c4:
+    ldr r0, [pc, #0x40]
+    movs r2, #0
+    mov r1, r4
+    b .L82744f2_082743c4
+    .word 0x060482fa  @ pool +0x1a4
+    .word 0x0830f803  @ pool +0x1a8
+    .word 0x060d73b3  @ pool +0x1ac
+    .word 0x03fffff1  @ pool +0x1b0
+    .word 0x24000003  @ pool +0x1b4
+    .word 0x08273871  @ pool +0x1b8
+    .word 0x0c002036  @ pool +0x1bc
+    .word 0x06048251  @ pool +0x1c0
+    .word 0x0604820c  @ pool +0x1c4
+    .word 0x082743c5  @ pool +0x1c8
+    .word 0x1424163c  @ pool +0x1cc
+    .word 0x10000035  @ pool +0x1d0
+    .word 0x0c002035  @ pool +0x1d4
+    .word 0x0832c54f  @ pool +0x1d8
+    .word 0x10000021  @ pool +0x1dc
+    .word 0x10000006  @ pool +0x1e0
+    .word 0x14241518  @ pool +0x1e4
+    .size gap_le_adv_schedule__082743c4, .-gap_le_adv_schedule__082743c4
+
+/*
+ * bt_gap_le_config_extended_advertising_internal — flash 0x08274788 (app+0xAA788), 680 bytes (code + literal pool; census extent 598 B), non-leaf.
+ *
+ * Behaviour: Internal extended-advertising configuration: allocates the advertising set (its pool also carries 'bt_gap_le_allocate_adv_set') and programs the extended-advertising parameters through the LE helpers.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_le_config_extended_advertising_internal' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08274788, "ax", %progbits
+    .global bt_gap_le_config_extended_advertising_internal
+    .type bt_gap_le_config_extended_advertising_internal, %function
+bt_gap_le_config_extended_advertising_internal:
+    .global func_08274788
+    .type func_08274788, %function
+func_08274788:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    sub sp, #0x24
+    ldrd.w r6, sl, [sp, #0x48]
+    mov r7, r3
+    ldr r3, [sp, #0x50]
+    strb.w r0, [sp, #0x1f]
+    strd.w r1, r2, [sp, #0x14]
+    strd.w sl, r3, [sp, #8]
+    strd.w r7, r6, [sp]
+    mov r3, r0
+    ldr r1, [pc, #0x234]
+    ldr r0, [pc, #0x238]
+    ldr.w sb, [pc, #0x270]
+    movs r2, #5
+    bl ext_081fc2e4
+    cmp.w sl, #0
+    beq .L82747c8_08274788
+    ldrh.w r2, [sl]
+    ldrh.w r3, [sb, #0x136]
+    cmp r2, r3
+    bhi .L827481a_08274788
+.L82747c8_08274788:
+    ldr r3, [sp, #0x50]
+    cbz r3, .L82747d6_08274788
+    ldrh r2, [r3]
+    ldrh.w r3, [sb, #0x136]
+    cmp r2, r3
+    bhi .L827481a_08274788
+.L82747d6_08274788:
+    bl ext_082832d0
+    ldr.w r5, [sb, #0x124]
+    cbz r5, .L82747fa_08274788
+    ldr r1, [pc, #0x204]
+    ldr r0, [pc, #0x200]
+    ldr.w r8, [pc, #0x23c]
+    movs r2, #0
+    bl ext_081fc310
+    bl ext_082832ec
+.L82747f2_08274788:
+    mov r0, r8
+    add sp, #0x24
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L82747fa_08274788:
+    ldr r2, [pc, #0x1f0]
+    movw.w r3, #0x52c
+    movs r1, #0xb
+    mov r0, r5
+    bl ext_082822e4
+    mov r4, r0
+    cbnz r0, .L8274820_08274788
+    mov r2, r0
+    ldr r1, [pc, #0x1e0]
+    ldr r0, [pc, #0x1d0]
+    bl ext_081fc310
+.L8274816_08274788:
+    bl ext_082832ec
+.L827481a_08274788:
+    ldr.w r8, [pc, #0x20c]
+    b .L82747f2_08274788
+.L8274820_08274788:
+    mov r1, r5
+    movs r2, #0xb
+    bl ext_0828380c
+    ldrb.w r2, [sp, #0x1f]
+    ldr r1, [pc, #0x1c4]
+    ldr.w r0, [sb, #0x138]
+    bl ext_08281ef2
+    mov r5, r0
+    cmp r0, #0
+    bne .L82748fe_08274788
+    cbnz r6, .L8274860_08274788
+    ldr r1, [pc, #0x1b8]
+    ldr r0, [pc, #0x1a0]
+    ldr.w r8, [pc, #0x1e8]
+    mov r2, r6
+    bl ext_081fc310
+    ldr r2, [pc, #0x19c]
+    movw.w r3, #0x537
+    mov r1, r4
+    mov r0, r6
+    bl ext_082824b0
+    bl ext_082832ec
+    b .L82747f2_08274788
+.L8274860_08274788:
+    ldrb.w fp, [sp, #0x1f]
+    ldr r1, [pc, #0x194]
+    ldr r0, [pc, #0x17c]
+    str.w fp, [sp]
+    add.w sb, sb, fp, lsr #3
+    movs r3, #1
+    movs r2, #2
+    bl ext_081fc2e4
+    ldrb.w r8, [sb, #0x13c]
+    and.w r3, fp, #7
+    asr.w r8, r8, r3
+    ands.w r8, r8, #1
+    str r3, [sp, #0x10]
+    beq .L82748b2_08274788
+    ldr r1, [pc, #0x170]
+    ldr r0, [pc, #0x154]
+    mov r3, fp
+    movs r2, #1
+    bl ext_081fc2e4
+.L8274898_08274788:
+    ldr r1, [pc, #0x168]
+    ldr r0, [pc, #0x148]
+    movs r2, #0
+    bl ext_081fc310
+    ldr r2, [pc, #0x148]
+    movw.w r3, #0x53c
+    mov r1, r4
+    movs r0, #0
+    bl ext_082824b0
+    b .L8274816_08274788
+.L82748b2_08274788:
+    ldr r1, [pc, #0x154]
+    mov.w r2, #0x270
+    movs r0, #0x11
+    bl ext_082828f4
+    mov r5, r0
+    cmp r0, #0
+    beq .L8274976_08274788
+    mov r1, r8
+    movs r2, #0xe
+    bl ext_0828380c
+    ldr r3, [sp, #0x10]
+    ldrb.w r1, [sb, #0x13c]
+    ldr r0, [pc, #0x138]
+    mov.w r8, #1
+    lsl.w r2, r8, r3
+    orrs r2, r1
+    strb.w r2, [sb, #0x13c]
+    mov r1, r5
+    mov r2, r8
+    strb.w fp, [r5, #4]
+    bl ext_08281ea4
+    ldrb r3, [r5, #4]
+    ldr r1, [pc, #0x11c]
+    ldr r0, [pc, #0xf0]
+    mov r2, r8
+    bl ext_081fc2e4
+    strb.w r8, [r4, #6]
+.L82748fe_08274788:
+    ldr r3, [sp, #0x18]
+    cmp r3, #3
+    ittt eq
+    ldrbeq r3, [r4, #6]
+    orreq.w r3, r3, #0x10
+    strbeq r3, [r4, #6]
+    ldr r3, [sp, #0x14]
+    strb r3, [r4, #8]
+    ldrb.w r3, [sp, #0x1f]
+    strb r3, [r4, #9]
+    movs r3, #0x7f
+    strb r3, [r4, #0xa]
+    cbz r6, .L8274934_08274788
+    ldr r1, [pc, #0xf4]
+    add.w r3, sp, #0x1f
+    mov r2, r6
+    movw.w r0, #0x2036
+    bl ext_082745ac
+    mov r8, r0
+    cbnz r0, .L8274998_08274788
+    ldrb r3, [r6, #9]
+    strb r3, [r4, #7]
+.L8274934_08274788:
+    cbz r7, .L8274954_08274788
+    ldr r1, [pc, #0xdc]
+    add.w r3, sp, #0x1f
+    mov r2, r7
+    movw.w r0, #0x2035
+    bl ext_082745ac
+    mov r8, r0
+    cbnz r0, .L8274998_08274788
+    movs r2, #6
+    mov r1, r7
+    mov r0, r4
+    bl ext_08283798
+.L8274954_08274788:
+    cmp.w sl, #0
+    bne .L8274982_08274788
+.L827495a_08274788:
+    ldr r3, [sp, #0x50]
+    cbnz r3, .L82749c6_08274788
+.L827495e_08274788:
+    movs r3, #0
+    mov r2, r4
+    mvn.w r1, #0xef000000
+    mov r0, r3
+    bl ext_082743c4
+    mov r8, r0
+    cbnz r0, .L8274998_08274788
+.L8274970_08274788:
+    bl ext_082832ec
+    b .L82747f2_08274788
+.L8274976_08274788:
+    mov r2, r0
+    ldr r1, [pc, #0x9c]
+    ldr r0, [pc, #0x68]
+    bl ext_081fc2e4
+    b .L8274898_08274788
+.L8274982_08274788:
+    ldr r1, [pc, #0x90]
+    add.w r3, sp, #0x1f
+    mov r2, sl
+    movw.w r0, #0x2037
+    bl ext_082745ac
+    mov r8, r0
+    cmp r0, #0
+    beq .L827495a_08274788
+.L8274998_08274788:
+    mov r3, r8
+    ldr r1, [pc, #0x80]
+    ldr r0, [pc, #0x44]
+    movs r2, #1
+    bl ext_081fc310
+    ldrb r3, [r4, #6]
+    cmp r3, #1
+    bne .L82749b0_08274788
+    ldrb r0, [r5, #4]
+    bl ext_08273b50
+.L82749b0_08274788:
+    ldr r2, [pc, #0x38]
+    movw.w r3, #0x56b
+    mov r1, r4
+    movs r0, #0
+    bl ext_082824b0
+    ldr r0, [pc, #0x54]
+    bl ext_08274398
+    b .L8274970_08274788
+.L82749c6_08274788:
+    ldr r2, [sp, #0x50]
+    ldr r1, [pc, #0x48]
+    add.w r3, sp, #0x1f
+    movw.w r0, #0x2038
+    bl ext_082745ac
+    mov r8, r0
+    cmp r0, #0
+    beq .L827495e_08274788
+    b .L8274998_08274788
+    nop
+    .word 0x06048177  @ pool +0x258
+    .word 0x0830f803  @ pool +0x25c
+    .word 0x0604810e  @ pool +0x260
+    .word 0x0832c57a  @ pool +0x264
+    .word 0x060480af  @ pool +0x268
+    .word 0x08273871  @ pool +0x26c
+    .word 0x0604804a  @ pool +0x270
+    .word 0x06048b07  @ pool +0x274
+    .word 0x06048aaf  @ pool +0x278
+    .word 0x06047fe3  @ pool +0x27c
+    .word 0x0832c4be  @ pool +0x280
+    .word 0x14241650  @ pool +0x284
+    .word 0x06048a5e  @ pool +0x288
+    .word 0x1424163c  @ pool +0x28c
+    .word 0x06048a20  @ pool +0x290
+    .word 0x06047f81  @ pool +0x294
+    .word 0x14241518  @ pool +0x298
+    .word 0x03fffff4  @ pool +0x29c
+    .word 0x03fffff2  @ pool +0x2a0
+    .word 0x03fffff1  @ pool +0x2a4
+    .size bt_gap_le_config_extended_advertising_internal, .-bt_gap_le_config_extended_advertising_internal
+
+/*
+ * gap_le_adv_data_build__08274f34 — flash 0x08274F34 (app+0xAAF34), 88 bytes (code + literal pool; census extent 80 B), non-leaf.
+ *
+ * Behaviour: Builds an LE advertising-data block: allocates 0x170 bytes (pool 2 via 0x082828F4), zeroes the 0x70-byte header (0x0828380C) and fills the data fields from the GAP globals (flag byte at +0x1C0, field at +0x1C2), copying payload via 0x08283798.
+ * Registers: saves {r3, r4, r5, r6, r7, lr}; returns via {r3, r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08274f34, "ax", %progbits
+    .global gap_le_adv_data_build__08274f34
+    .type gap_le_adv_data_build__08274f34, %function
+gap_le_adv_data_build__08274f34:
+    .global func_08274f34
+    .type func_08274f34, %function
+func_08274f34:
+    push {r3, r4, r5, r6, r7, lr}
+    mov.w r2, #0x170
+    mov r7, r0
+    mov r5, r1
+    movs r0, #2
+    ldr r1, [pc, #0x40]
+    bl ext_082828f4
+    mov r4, r0
+    cbz r0, .L8274f80_08274f34
+    ldr r6, [pc, #0x3c]
+    movs r2, #0x70
+    movs r1, #0
+    bl ext_0828380c
+    ldrb.w r3, [r6, #0x1c0]
+    and.w r3, r3, #1
+    movs r2, #6
+    mov r1, r7
+    strb.w r3, [r4, #0x42]
+    add.w r0, r4, #0x23
+    bl ext_08283798
+    ldrb.w r1, [r6, #0x1c2]
+    orrs r5, r1
+    strb r5, [r4, #0x18]
+    movs r2, #0
+    mov r1, r4
+    add.w r0, r6, #0x170
+    bl ext_08281ea4
+.L8274f80_08274f34:
+    mov r0, r4
+    pop {r3, r4, r5, r6, r7, pc}
+    .word 0x0832c5a9  @ pool +0x50
+    .word 0x14241518  @ pool +0x54
+    .size gap_le_adv_data_build__08274f34, .-gap_le_adv_data_build__08274f34
+
+/*
+ * gap_le_conn_part_free__0827502c — flash 0x0827502C (app+0xAB02C), 52 bytes (code + literal pool; census extent 44 B), non-leaf.
+ *
+ * Behaviour: Frees one part of a GAP LE connection record: releases the sub-block through the pool free (0x0828298C, id 0x183) after unlinking it (0x08281A08), then tail-calls the record free 0x0826BD08. Called during LE connection teardown.
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827502c, "ax", %progbits
+    .global gap_le_conn_part_free__0827502c
+    .type gap_le_conn_part_free__0827502c, %function
+gap_le_conn_part_free__0827502c:
+    .global func_0827502c
+    .type func_0827502c, %function
+func_0827502c:
+    push {r4, lr}
+    mov r4, r0
+    cbz r0, .L8275056_0827502c
+    mov r1, r0
+    ldr r0, [pc, #0x20]
+    bl ext_08281a08
+    mov r1, r4
+    movs r0, #2
+    ldr r2, [pc, #0x1c]
+    movw.w r3, #0x183
+    bl ext_0828298c
+    add.w r0, r4, #8
+    movs r1, #2
+    pop.w {r4, lr}
+    b.w ext_0826bd08
+.L8275056_0827502c:
+    pop {r4, pc}
+    .word 0x14241688  @ pool +0x2c
+    .word 0x0832c5bf  @ pool +0x30
+    .size gap_le_conn_part_free__0827502c, .-gap_le_conn_part_free__0827502c
+
+/*
+ * gap_le_current_conn_clear__082750e0 — flash 0x082750E0 (app+0xAB0E0), 76 bytes (code + literal pool; census extent 58 B), non-leaf.
+ *
+ * Behaviour: Clears the 'current connection' bookkeeping: zeroes the connection's byte at +0x19, and if the argument is the stored current-connection pointer (GAP globals +0x1B4) it logs, clears the stored pointers at +0x1B4/+0x1BC and notifies via 0x082824B0.
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082750e0, "ax", %progbits
+    .global gap_le_current_conn_clear__082750e0
+    .type gap_le_current_conn_clear__082750e0, %function
+gap_le_current_conn_clear__082750e0:
+    .global func_082750e0
+    .type func_082750e0, %function
+func_082750e0:
+    push {r3, r4, r5, lr}
+    ldr r4, [pc, #0x38]
+    movs r5, #0
+    strb r5, [r0, #0x19]
+    ldr.w r3, [r4, #0x1b4]
+    cmp r3, r0
+    bne .L8275118_082750e0
+    ldr r1, [pc, #0x2c]
+    ldrh r3, [r3, #0x16]
+    ldr r0, [pc, #0x2c]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldr.w r1, [r4, #0x1bc]
+    str.w r5, [r4, #0x1b4]
+    cbz r1, .L8275118_082750e0
+    ldr r2, [pc, #0x20]
+    mov.w r3, #0x270
+    subs r1, #0x13
+    mov r0, r5
+    bl ext_082824b0
+    str.w r5, [r4, #0x1bc]
+.L8275118_082750e0:
+    pop {r3, r4, r5, pc}
+    nop
+    .word 0x14241518  @ pool +0x3c
+    .word 0x0604c107  @ pool +0x40
+    .word 0x0830f803  @ pool +0x44
+    .word 0x0832c5d9  @ pool +0x48
+    .size gap_le_current_conn_clear__082750e0, .-gap_le_current_conn_clear__082750e0
+
+/*
+ * gap_conn_handle_map__08275d80 — flash 0x08275D80 (app+0xABD80), 352 bytes (code + literal pool; census extent 308 B), non-leaf.
+ *
+ * Behaviour: Connection-handle mapping helper: translates a connection handle through the CM handle tables (0x08275274, 0x08274EF8), applying the handle flag bits (0x10000000 / 0x000E0000) used by the CM layer (0x08282B50).
+ * Registers: saves {r0, r1, r2, r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08275d80, "ax", %progbits
+    .global gap_conn_handle_map__08275d80
+    .type gap_conn_handle_map__08275d80, %function
+gap_conn_handle_map__08275d80:
+    .global func_08275d80
+    .type func_08275d80, %function
+func_08275d80:
+    push {r0, r1, r2, r4, r5, r6, r7, lr}
+    mov r6, r0
+    mov r5, r1
+    bl ext_08297764
+    mov r0, r6
+    bl ext_08275274
+    mov r4, r0
+    orr.w r0, r6, #0x10000000
+    orr.w r0, r0, #0xe0000
+    bl ext_08282b50
+    cbnz r4, .L8275df0_08275d80
+    mov r0, r6
+    bl ext_08274ef8
+    mov r4, r0
+    cbz r0, .L8275dde_08275d80
+    ldrb r3, [r0, #7]
+    cmp r3, #1
+    bne .L8275dcc_08275d80
+    ldr r3, [r0]
+    ldrb r2, [r3, #0x19]
+    cbz r2, .L8275dc6_08275d80
+    movs r1, #4
+    strd.w r2, r1, [sp]
+    ldr r0, [pc, #0xf4]
+    ldr r1, [pc, #0xf8]
+    movs r2, #3
+    bl ext_081fc33c
+.L8275dc6_08275d80:
+    ldr r3, [r4]
+    movs r2, #4
+    strb r2, [r3, #0x19]
+.L8275dcc_08275d80:
+    mov r0, r4
+    movs r1, #3
+    bl ext_082755bc
+    bl ext_08275c34
+    movs r0, #0
+.L8275dda_08275d80:
+    add sp, #0xc
+    pop {r4, r5, r6, r7, pc}
+.L8275dde_08275d80:
+    ldr r0, [pc, #0xd4]
+    ldr r1, [pc, #0xd8]
+    str r5, [sp]
+    mov r3, r6
+    movs r2, #2
+    bl ext_081fc33c
+    ldr r0, [pc, #0xd0]
+    b .L8275dda_08275d80
+.L8275df0_08275d80:
+    ldr r1, [pc, #0xd0]
+    ldr r0, [pc, #0xc0]
+    mov r3, r5
+    movs r2, #1
+    bl ext_081fc33c
+    ldrb r7, [r4, #0x19]
+    cbz r7, .L8275e08_08275d80
+    mov r0, r4
+    bl ext_082750e0
+    movs r7, #1
+.L8275e08_08275d80:
+    ldr r6, [pc, #0xbc]
+    ldr.w r3, [r6, #0x18c]
+    cmp r3, r4
+    bne .L8275e18_08275d80
+    mov r0, r4
+    bl ext_0827801c
+.L8275e18_08275d80:
+    ldr r1, [r4, #0x2c]
+    movs r3, #4
+    strh r3, [r4, #0x14]
+    cbz r1, .L8275e2e_08275d80
+    ldr r2, [pc, #0xa8]
+    mov.w r3, #0x448
+    subs r1, #0x13
+    movs r0, #1
+    bl ext_082824b0
+.L8275e2e_08275d80:
+    movs r1, #2
+    add.w r0, r4, #8
+    bl ext_0826bd08
+    mov r1, r5
+    mov r0, r4
+    bl ext_0827a8a0
+    mov r1, r5
+    mov r0, r4
+    bl ext_0827a830
+    cbz r7, .L8275e4e_08275d80
+    bl ext_08275c34
+.L8275e4e_08275d80:
+    ldr r3, [pc, #0x80]
+    ldr r2, [r3]
+    cmp r2, r4
+    it eq
+    moveq r2, #0
+    mov r1, r5
+    mov r0, r4
+    it eq
+    streq r2, [r3]
+    bl ext_082756cc
+    ldr.w r3, [r6, #0x174]
+    cmp r3, r4
+    bne .L8275ea4_08275d80
+    ldr r0, [pc, #0x64]
+    movs r2, #0xc
+    movs r1, #0
+.L8275e72_08275d80:
+    bl ext_0828380c
+.L8275e76_08275d80:
+    movs r5, #0
+    ldrh r3, [r4, #0x16]
+    strh r5, [r4, #0x14]
+    movs r2, #6
+    add.w r1, r4, #0x23
+    ldr r0, [pc, #0x54]
+    strh.w r3, [r6, #0x1ca]
+    bl ext_08309de0
+    ldrh r0, [r4, #0x16]
+    orr.w r0, r0, #0x10000000
+    orr.w r0, r0, #0xf0000
+    bl ext_08282b50
+    mov r0, r4
+    bl ext_0827502c
+    mov r0, r5
+    b .L8275dda_08275d80
+.L8275ea4_08275d80:
+    ldr.w r3, [r6, #0x180]
+    cmp r3, r4
+    bne .L8275e76_08275d80
+    ldr r0, [pc, #0x2c]
+    movs r2, #0xc
+    movs r1, #0
+    b .L8275e72_08275d80
+    .word 0x0830f803  @ pool +0x134
+    .word 0x0604bb47  @ pool +0x138
+    .word 0x0604bae3  @ pool +0x13c
+    .word 0x10000004  @ pool +0x140
+    .word 0x0604baa8  @ pool +0x144
+    .word 0x14241518  @ pool +0x148
+    .word 0x0832c5f9  @ pool +0x14c
+    .word 0x1424143c  @ pool +0x150
+    .word 0x1424168c  @ pool +0x154
+    .word 0x142416dc  @ pool +0x158
+    .word 0x14241698  @ pool +0x15c
+    .size gap_conn_handle_map__08275d80, .-gap_conn_handle_map__08275d80
+
+/*
+ * bt_gap_write_stored_link_key — flash 0x082772E0 (app+0xAD2E0), 196 bytes (code + literal pool; census extent 172 B), non-leaf.
+ *
+ * Behaviour: Writes a stored link key into the GAP key store: validates and stores the key record through the store helper 0x08281AF0 and posts the result via 0x08272104-family helpers.
+ * Registers: saves {r0, r1, r2, r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_write_stored_link_key' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082772e0, "ax", %progbits
+    .global bt_gap_write_stored_link_key
+    .type bt_gap_write_stored_link_key, %function
+bt_gap_write_stored_link_key:
+    .global func_082772e0
+    .type func_082772e0, %function
+func_082772e0:
+    push {r0, r1, r2, r4, r5, r6, r7, lr}
+    mov r5, r0
+    bl ext_082832d0
+    ldrb r3, [r5]
+    ldr r1, [pc, #0xa0]
+    ldr r0, [pc, #0xa0]
+    movs r2, #1
+    bl ext_081fc2e4
+    ldrb r3, [r5]
+    str.w r5, [sp, #3]
+    add.w r1, r3, r3, lsl #2
+    add.w r1, r3, r1, lsl #1
+    lsls r1, r1, #1
+    adds r1, #1
+    uxtb r1, r1
+    strb.w r1, [sp, #2]
+    movw.w r6, #0xc11
+    adds r1, #4
+    movs r0, #0
+    strh.w r6, [sp]
+    bl ext_08281af0
+    mov r4, r0
+    cbz r0, .L8277376_082772e0
+    movs r2, #3
+    mov r1, sp
+    adds r7, r4, #4
+    adds r0, #1
+    bl ext_08283798
+    ldrb.w r2, [sp, #2]
+    movs r1, #0
+    mov r0, r7
+    bl ext_0828380c
+    mov r1, r5
+    movs r2, #1
+    mov r0, r7
+    bl ext_08283798
+    ldrb.w r2, [sp, #2]
+    ldr.w r1, [r5, #1]
+    subs r2, #1
+    adds r0, r4, #5
+    bl ext_08283798
+    ldr r3, [pc, #0x40]
+    movs r2, #0
+    mov r1, r4
+    mov r0, r6
+    bl ext_0826c668
+    mov r5, r0
+    cbz r0, .L8277370_082772e0
+    ldr r2, [pc, #0x34]
+    movs r3, #0xa7
+    sub.w r1, r4, #0x13
+    movs r0, #0
+    bl ext_082824b0
+.L8277370_082772e0:
+    bl ext_082832ec
+    b .L8277386_082772e0
+.L8277376_082772e0:
+    mov r2, r0
+    ldr r1, [pc, #0x20]
+    ldr r0, [pc, #0x14]
+    ldr r5, [pc, #0x20]
+    bl ext_081fc310
+    bl ext_082832ec
+.L8277386_082772e0:
+    mov r0, r5
+    add sp, #0xc
+    pop {r4, r5, r6, r7, pc}
+    .word 0x06047643  @ pool +0xac
+    .word 0x0830f803  @ pool +0xb0
+    .word 0x08276c1d  @ pool +0xb4
+    .word 0x0832c64a  @ pool +0xb8
+    .word 0x060475f9  @ pool +0xbc
+    .word 0x03fffff2  @ pool +0xc0
+    .size bt_gap_write_stored_link_key, .-bt_gap_write_stored_link_key
+
+/*
+ * gap_write_entry__0827761c — flash 0x0827761C (app+0xAD61C), 208 bytes (code + literal pool; census extent 176 B), non-leaf.
+ *
+ * Behaviour: Third member of the GAP stored-record write family (with bt_gap_write_stored_link_key and bt_gap_write_local_name): snapshots the current record header from the GAP globals, validates the length argument (1-0xF0) and writes the entry via 0x08281AF0.
+ * Registers: saves {r0, r1, r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827761c, "ax", %progbits
+    .global gap_write_entry__0827761c
+    .type gap_write_entry__0827761c, %function
+gap_write_entry__0827761c:
+    .global func_0827761c
+    .type func_0827761c, %function
+func_0827761c:
+    push {r0, r1, r4, r5, r6, lr}
+    ldr r3, [pc, #0xac]
+    mov r6, r0
+    ldrh r2, [r3, #4]
+    ldr r0, [r3]
+    ldrb r3, [r3, #6]
+    str r0, [sp]
+    mov r5, r1
+    strh.w r2, [sp, #4]
+    strb.w r3, [sp, #6]
+    cbz r6, .L827763c_0827761c
+    subs r3, r1, #1
+    cmp r3, #0xef
+    bls .L827764c_0827761c
+.L827763c_0827761c:
+    ldr r2, [pc, #0x90]
+    mov.w r3, #0x164
+    add.w r1, r2, #0x4b
+    movs r0, #0
+    bl ext_081fc7fc
+.L827764c_0827761c:
+    bl ext_082832d0
+    ldr r1, [pc, #0x80]
+    ldr r0, [pc, #0x84]
+    movs r2, #0
+    bl ext_081fc2e4
+    movs r1, #0xf5
+    movs r0, #0
+    bl ext_08281af0
+    mov r4, r0
+    cbz r0, .L82776b6_0827761c
+    movs r2, #3
+    mov r1, sp
+    adds r0, #1
+    bl ext_08283798
+    movs r2, #0xf1
+    movs r1, #0
+    adds r0, r4, #4
+    bl ext_0828380c
+    cmp r5, #0xdf
+    ite hi
+    movhi r3, #0
+    movls r3, #1
+    mov r2, r5
+    strb r3, [r4, #4]
+    mov r1, r6
+    adds r0, r4, #5
+    bl ext_08283798
+    ldr r3, [pc, #0x4c]
+    movs r2, #0
+    mov r1, r4
+    movw.w r0, #0xc52
+    bl ext_0826c668
+    mov r5, r0
+    cbz r0, .L82776b0_0827761c
+    ldr r2, [pc, #0x3c]
+    mov.w r3, #0x17a
+    sub.w r1, r4, #0x13
+    movs r0, #0
+    bl ext_082824b0
+.L82776b0_0827761c:
+    bl ext_082832ec
+    b .L82776c6_0827761c
+.L82776b6_0827761c:
+    mov r2, r0
+    ldr r1, [pc, #0x28]
+    ldr r0, [pc, #0x1c]
+    ldr r5, [pc, #0x28]
+    bl ext_081fc310
+    bl ext_082832ec
+.L82776c6_0827761c:
+    mov r0, r5
+    add sp, #8
+    pop {r4, r5, r6, pc}
+    .word 0x0830bd96  @ pool +0xb0
+    .word 0x060d7fc7  @ pool +0xb4
+    .word 0x06047461  @ pool +0xb8
+    .word 0x0830f803  @ pool +0xbc
+    .word 0x08276c1d  @ pool +0xc0
+    .word 0x0832c667  @ pool +0xc4
+    .word 0x0604740f  @ pool +0xc8
+    .word 0x03fffff2  @ pool +0xcc
+    .size gap_write_entry__0827761c, .-gap_write_entry__0827761c
+
+/*
+ * bt_gap_write_local_name — flash 0x08277B4C (app+0xADB4C), 168 bytes (code + literal pool; census extent 148 B), non-leaf.
+ *
+ * Behaviour: Writes the local device name into the GAP store: stores the name record through 0x08281AF0 and updates the GAP name state.
+ * Registers: saves {r0, r1, r2, r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_gap_write_local_name' [confidence: evidence]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08277b4c, "ax", %progbits
+    .global bt_gap_write_local_name
+    .type bt_gap_write_local_name, %function
+bt_gap_write_local_name:
+    .global func_08277b4c
+    .type func_08277b4c, %function
+func_08277b4c:
+    push {r0, r1, r2, r4, r5, r6, r7, lr}
+    ldr r3, [pc, #0x90]
+    mov r6, r0
+    ldrh r2, [r3, #4]
+    ldr r0, [r3]
+    ldrb r3, [r3, #6]
+    str r0, [sp]
+    mov r7, r1
+    strh.w r2, [sp, #4]
+    strb.w r3, [sp, #6]
+    cbz r6, .L8277b6c_08277b4c
+    subs r3, r1, #1
+    cmp r3, #0xf6
+    bls .L8277b7c_08277b4c
+.L8277b6c_08277b4c:
+    ldr r2, [pc, #0x74]
+    mov.w r3, #0x2bc
+    add.w r1, r2, #0x4b
+    movs r0, #0
+    bl ext_081fc7fc
+.L8277b7c_08277b4c:
+    bl ext_082832d0
+    movs r1, #0xfc
+    movs r0, #0
+    bl ext_08281af0
+    mov r4, r0
+    cbz r0, .L8277bd4_08277b4c
+    adds r5, r4, #4
+    movs r2, #3
+    mov r1, sp
+    adds r0, #1
+    bl ext_08283798
+    movs r2, #0xf8
+    movs r1, #0
+    mov r0, r5
+    bl ext_0828380c
+    mov r2, r7
+    mov r1, r6
+    mov r0, r5
+    bl ext_08283798
+    ldr r3, [pc, #0x38]
+    movs r2, #0
+    mov r1, r4
+    movw.w r0, #0xc13
+    bl ext_0826c668
+    mov r5, r0
+    cbz r0, .L8277bce_08277b4c
+    ldr r2, [pc, #0x2c]
+    mov.w r3, #0x2cc
+    sub.w r1, r4, #0x13
+    movs r0, #0
+    bl ext_082824b0
+.L8277bce_08277b4c:
+    bl ext_082832ec
+    b .L8277bda_08277b4c
+.L8277bd4_08277b4c:
+    bl ext_082832ec
+    ldr r5, [pc, #0x14]
+.L8277bda_08277b4c:
+    mov r0, r5
+    add sp, #0xc
+    pop {r4, r5, r6, r7, pc}
+    .word 0x0830bda4  @ pool +0x94
+    .word 0x060d8144  @ pool +0x98
+    .word 0x08276c1d  @ pool +0x9c
+    .word 0x0832c68c  @ pool +0xa0
+    .word 0x03fffff2  @ pool +0xa4
+    .size bt_gap_write_local_name, .-bt_gap_write_local_name

@@ -602,3 +602,111 @@ func_08287c7e:
     bx lr
     .size struct_init_fields__08287c7e, .-struct_init_fields__08287c7e
 
+
+/*
+ * bt_timer_rho_update_context — flash 0x08282E60 (app+0xB8E60), 196 bytes (code + literal pool; census extent 176 B), non-leaf.
+ *
+ * Behaviour: Timer-driven RHO context update: on the timer message (id 0x20 with its argument block) it walks the pending RHO context list (global 0x14208774), frees the 0x84-byte records whose flag bit at +0x14 is clear (0x0828298C), copies the surviving records' context fields out (0x08282CB4) and logs through its '[Timer]' module strings.
+ * Registers: saves {r0, r1, r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_timer_rho_update_context' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08282e60, "ax", %progbits
+    .global bt_timer_rho_update_context
+    .type bt_timer_rho_update_context, %function
+bt_timer_rho_update_context:
+    .global func_08282e60
+    .type func_08282e60, %function
+func_08282e60:
+    push.w {r0, r1, r4, r5, r6, r7, r8, lr}
+    ldr r6, [sp, #0x20]
+    mov r7, r0
+    mov r5, r2
+    mov r4, r3
+    bl ext_08283306
+    cbz r6, .L8282eaa_08282e60
+.L8282e72_08282e60:
+    cmp r7, #0x20
+    bne .L8282e7c_08282e60
+    cbz r4, .L8282e7c_08282e60
+    cmp r5, #0
+    bne .L8282f06_08282e60
+.L8282e7c_08282e60:
+    ldr r4, [pc, #0x90]
+    ldr r3, [r4]
+    ldr r3, [r3]
+    cmp r3, #0
+    beq .L8282f00_08282e60
+    bl ext_0828331c
+    ldr r3, [r4]
+    ldr r3, [r3]
+    ldr r3, [r3, #0xc]
+    subs r0, r3, r0
+    bic.w r0, r0, r0, asr #31
+    bl ext_082832fc
+    ldr r1, [pc, #0x78]
+    ldr r0, [pc, #0x78]
+    movs r2, #0
+    add sp, #8
+    pop.w {r4, r5, r6, r7, r8, lr}
+    b.w ext_081fc2e4
+.L8282eaa_08282e60:
+    ldr r3, [pc, #0x64]
+    ldr.w r8, [pc, #0x70]
+    ldr r6, [r3]
+.L8282eb2_08282e60:
+    cmp r6, #0
+    beq .L8282e72_08282e60
+    ldr r1, [r6]
+    cbz r1, .L8282ed8_08282e60
+    ldr r3, [r1, #0x14]
+    ands.w r0, r3, #1
+    bne .L8282ed8_08282e60
+    ldr r3, [r1]
+    str r3, [r6]
+    mov r2, r8
+    strb r0, [r1]
+    strb r0, [r1, #1]
+    strb r0, [r1, #2]
+    strb r0, [r1, #3]
+    movs r3, #0x84
+    bl ext_0828298c
+    mov r1, r6
+.L8282ed8_08282e60:
+    mov r6, r1
+    b .L8282eb2_08282e60
+.L8282edc_08282e60:
+    subs r6, r5, r4
+    subs r4, #0x10
+    ldr r3, [r6, #0xc]
+    ldr r2, [r6, #8]
+    ldr r1, [r6, #4]
+    ldr r0, [r6]
+    bl ext_08282cb4
+    ldr r2, [r6, #8]
+    ldr r3, [r6]
+    str r2, [sp]
+    mov r1, r7
+    movs r2, #2
+    mov r0, r8
+    bl ext_081fc2e4
+.L8282efc_08282e60:
+    cmp r4, #0
+    bne .L8282edc_08282e60
+.L8282f00_08282e60:
+    add sp, #8
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L8282f06_08282e60:
+    ldr r7, [pc, #0x14]
+    ldr.w r8, [pc, #0xc]
+    add r5, r4
+    b .L8282efc_08282e60
+    .word 0x14208774  @ pool +0xb0
+    .word 0x060291f7  @ pool +0xb4
+    .word 0x0832d0d6  @ pool +0xb8
+    .word 0x0602918e  @ pool +0xbc
+    .word 0x0832d134  @ pool +0xc0
+    .size bt_timer_rho_update_context, .-bt_timer_rho_update_context

@@ -276,3 +276,872 @@ func_0827c8b0:
     bx lr
     .size ret_const_0__0827c8b0, .-ret_const_0__0827c8b0
 
+
+/*
+ * gap_auth_complete_proc__0827801c — flash 0x0827801C (app+0xAE01C), 256 bytes (code + literal pool; census extent 226 B), non-leaf.
+ *
+ * Behaviour: GAP authentication follow-up procedure: logs the pairing state held in the GAP globals (+0x18C), then continues the authentication flow via 0x08277DB4/0x0827A8A0 with an AWS-side hook (0x08295434).
+ * Registers: saves {r0, r1, r2, r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827801c, "ax", %progbits
+    .global gap_auth_complete_proc__0827801c
+    .type gap_auth_complete_proc__0827801c, %function
+gap_auth_complete_proc__0827801c:
+    .global func_0827801c
+    .type func_0827801c, %function
+func_0827801c:
+    push {r0, r1, r2, r4, r5, lr}
+    ldr r5, [pc, #0xe0]
+    ldr r1, [pc, #0xe0]
+    ldr.w r3, [r5, #0x18c]
+    str r3, [sp]
+    mov r4, r0
+    mov r3, r0
+    movs r2, #2
+    ldr r0, [pc, #0xd8]
+    bl ext_081fc310
+    cmp r4, #0
+    beq .L82780fa_0827801c
+    ldr.w r3, [r5, #0x18c]
+    ldr r1, [pc, #0xcc]
+    ldr r0, [pc, #0xc8]
+    subs r3, #0
+    it ne
+    movne r3, #1
+    str r3, [sp]
+    movs r2, #2
+    ldrh r3, [r4, #0x14]
+    bl ext_081fc310
+    ldr.w r3, [r5, #0x18c]
+    cmp r4, r3
+    bne .L827805c_0827801c
+    bl ext_08277db4
+.L827805c_0827801c:
+    ldr.w r1, [r5, #0x1bc]
+    cbz r1, .L8278076_0827801c
+    movw.w r3, #0x191
+    ldr r2, [pc, #0xa8]
+    subs r1, #0x13
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str.w r3, [r5, #0x1bc]
+.L8278076_0827801c:
+    ldr.w r1, [r5, #0x190]
+    cbz r1, .L8278098_0827801c
+    ldr.w r3, [r5, #0x18c]
+    cmp r4, r3
+    bne .L8278098_0827801c
+    mov.w r3, #0x196
+    ldr r2, [pc, #0x84]
+    subs r1, #0x13
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str.w r3, [r5, #0x190]
+.L8278098_0827801c:
+    movs r3, #0
+    strb.w r3, [r4, #0x21]
+    ldrh r3, [r4, #0x14]
+    bic.w r3, r3, #0x20
+    uxth r3, r3
+    strh r3, [r4, #0x14]
+    lsls r3, r3, #0x10
+    bpl .L82780de_0827801c
+    movs r1, #5
+    mov r0, r4
+    bl ext_0827a8a0
+    mov r0, r4
+    movs r1, #5
+    bl ext_0827a830
+    mov r0, r4
+    bl ext_08295434
+    cbz r0, .L82780de_0827801c
+    ldr r3, [r4, #4]
+    cbnz r3, .L82780de_0827801c
+    ldrh r0, [r4, #0x16]
+    ldr r3, [pc, #0x48]
+    orr.w r0, r0, #0x10000000
+    mov.w r2, #0xfa0
+    mov r1, r4
+    orr.w r0, r0, #0xf0000
+    bl ext_08282cb4
+.L82780de_0827801c:
+    ldr.w r3, [r5, #0x18c]
+    cmp r4, r3
+    bne .L82780fa_0827801c
+    ldr r0, [pc, #0x30]
+    movs r2, #0
+    movs r1, #5
+    str.w r2, [r5, #0x18c]
+    add sp, #0xc
+    pop.w {r4, r5, lr}
+    b.w ext_08272104
+.L82780fa_0827801c:
+    add sp, #0xc
+    pop {r4, r5, pc}
+    nop
+    .word 0x14241518  @ pool +0xe4
+    .word 0x0604ccda  @ pool +0xe8
+    .word 0x0830f803  @ pool +0xec
+    .word 0x0604cc79  @ pool +0xf0
+    .word 0x0832c721  @ pool +0xf4
+    .word 0x08276aa5  @ pool +0xf8
+    .word 0x1000011a  @ pool +0xfc
+    .size gap_auth_complete_proc__0827801c, .-gap_auth_complete_proc__0827801c
+
+/*
+ * cm_rho_addr_lookup__082789a0 — flash 0x082789A0 (app+0xAE9A0), 256 bytes (code + literal pool; census extent 222 B), non-leaf.
+ *
+ * Behaviour: Looks up a connection record by its 6-byte address (resolver 0x082757A0), copies the address field out of the found record and runs the CM/RHO bookkeeping on it. Sits at the intersection of the connection-manager and RHO tag clusters.
+ * Registers: saves {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager, rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082789a0, "ax", %progbits
+    .global cm_rho_addr_lookup__082789a0
+    .type cm_rho_addr_lookup__082789a0, %function
+cm_rho_addr_lookup__082789a0:
+    .global func_082789a0
+    .type func_082789a0, %function
+func_082789a0:
+    push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    movs r3, #0
+    mov r7, r0
+    mov r8, r1
+    add r0, sp, #4
+    movs r1, #1
+    str r3, [sp, #4]
+    bl ext_082757a0
+    cbz r0, .L8278a02_082789a0
+    ldr r1, [sp, #4]
+    ldr r0, [pc, #0xc4]
+    movs r2, #6
+    adds r1, #0x23
+    bl ext_08283798
+.L82789c2_082789a0:
+    ldr r4, [pc, #0xc0]
+    ldr r2, [r4, #0x10]
+    cbnz r2, .L82789ee_082789a0
+    lsls r5, r7, #3
+    movs r3, #0xb0
+    mov r1, r5
+    mov r0, r2
+    bl ext_082822e4
+    str r0, [r4, #0x10]
+    cbnz r0, .L82789e4_082789a0
+    ldr r2, [pc, #0xac]
+    movs r3, #0xb3
+    add.w r1, r2, #0x4a
+    bl ext_081fc7fc
+.L82789e4_082789a0:
+    ldr r0, [r4, #0x10]
+    mov r2, r5
+    movs r1, #0
+    bl ext_0828380c
+.L82789ee_082789a0:
+    ldr.w sl, [pc, #0xa8]
+    ldr.w fp, [pc, #0xa8]
+    str r7, [r4]
+    movs r5, #0
+.L82789fa_082789a0:
+    cmp r5, r7
+    bne .L8278a10_082789a0
+    movs r0, #0
+    b .L8278a50_082789a0
+.L8278a02_082789a0:
+    ldr r2, [pc, #0x88]
+    movs r3, #0xaa
+    add.w r1, r2, #0x4a
+    bl ext_081fc7fc
+    b .L82789c2_082789a0
+.L8278a10_082789a0:
+    ldr r3, [r4, #0x10]
+    mov r1, r8
+    add.w r3, r3, r5, lsl #3
+    ldrh.w r2, [r1], #3
+    strh r2, [r3, #6]
+    ldr r0, [r4, #0x10]
+    movs r2, #6
+    add.w r0, r0, r5, lsl #3
+    bl ext_08283798
+    lsl.w sb, r5, #3
+    add.w r8, r8, #9
+    cbz r5, .L8278a7a_082789a0
+    movs r2, #0xbf
+    mov r1, sl
+    movs r0, #2
+    bl ext_082828f4
+    mov r6, r0
+    cbnz r0, .L8278a56_082789a0
+    ldr r2, [pc, #0x4c]
+    movs r3, #0xc1
+    add.w r1, r2, #0x4a
+    bl ext_081fc7fc
+    ldr r0, [pc, #0x44]
+.L8278a50_082789a0:
+    add sp, #0xc
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L8278a56_082789a0:
+    ldr r1, [r4, #0x10]
+    movs r2, #6
+    add r1, sb
+    adds r0, #0x23
+    bl ext_08283798
+    ldr r3, [r4, #0x10]
+    add r3, sb
+    mov r0, fp
+    ldrh r3, [r3, #6]
+    strh r3, [r6, #0x16]
+    movs r2, #0
+    mov r1, r6
+    bl ext_08281ea4
+    mov r0, r6
+    bl ext_0826bcb0
+.L8278a7a_082789a0:
+    adds r5, #1
+    b .L82789fa_082789a0
+    nop
+    .word 0x14241460  @ pool +0xe0
+    .word 0x1424144c  @ pool +0xe4
+    .word 0x060d8a3c  @ pool +0xe8
+    .word 0x060d89c4  @ pool +0xec
+    .word 0x060d8ace  @ pool +0xf0
+    .word 0x03fffff1  @ pool +0xf4
+    .word 0x0832c74f  @ pool +0xf8
+    .word 0x14241688  @ pool +0xfc
+    .size cm_rho_addr_lookup__082789a0, .-cm_rho_addr_lookup__082789a0
+
+/*
+ * cm_rho_buffer_alloc__08279140 — flash 0x08279140 (app+0xAF140), 104 bytes (code + literal pool; census extent 86 B), non-leaf.
+ *
+ * Behaviour: Allocates the CM RHO data buffer for a connection: sizes the allocation from the connection's first byte (count x 4 + 0x64 pool) via the shared buffer allocator (0x082822E4) and stores the buffer pointer and end pointer into the CM RHO globals.
+ * Registers: saves {r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager, rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08279140, "ax", %progbits
+    .global cm_rho_buffer_alloc__08279140
+    .type cm_rho_buffer_alloc__08279140, %function
+cm_rho_buffer_alloc__08279140:
+    .global func_08279140
+    .type func_08279140, %function
+func_08279140:
+    push {r4, r5, r6, lr}
+    ldrb r5, [r0]
+    ldr r2, [pc, #0x50]
+    mov r4, r0
+    movs r3, #0x64
+    lsls r1, r5, #2
+    movs r0, #0
+    bl ext_082822e4
+    ldr r2, [pc, #0x48]
+    str r0, [r2, #4]
+    cbnz r0, .L8279168_08279140
+    ldr r2, [pc, #0x44]
+    movs r3, #0x68
+    add.w r1, r2, #0x4d
+    bl ext_081fc7fc
+    ldr r0, [pc, #0x3c]
+.L8279166_08279140:
+    pop {r4, r5, r6, pc}
+.L8279168_08279140:
+    add.w r3, r0, r5, lsl #1
+    str r3, [r2, #8]
+    adds r0, r4, #1
+    movs r3, #0
+.L8279172_08279140:
+    cmp r5, r3
+    add.w r0, r0, #4
+    bhi .L827917e_08279140
+    movs r0, #0
+    b .L8279166_08279140
+.L827917e_08279140:
+    ldr r1, [r2, #4]
+    ldrh.w r4, [r0, #-0x4]
+    strh.w r4, [r1, r3, lsl #1]
+    ldr r1, [r2, #8]
+    ldrh.w r4, [r0, #-0x2]
+    strh.w r4, [r1, r3, lsl #1]
+    adds r3, #1
+    b .L8279172_08279140
+    nop
+    .word 0x0832c76d  @ pool +0x58
+    .word 0x142086d0  @ pool +0x5c
+    .word 0x060d8f12  @ pool +0x60
+    .word 0x03fffff1  @ pool +0x64
+    .size cm_rho_buffer_alloc__08279140, .-cm_rho_buffer_alloc__08279140
+
+/*
+ * gap_conn_event_proc__0827928c — flash 0x0827928C (app+0xAF28C), 480 bytes (code + literal pool; census extent 448 B), non-leaf.
+ *
+ * Behaviour: GAP connection-event procedure: unpacks the 6-byte peer address from the event argument into stack slots, then runs the CM event bookkeeping (alloc 0x082828F4, copy 0x0828380C, post via 0x08272104).
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: bt-connection-manager, rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827928c, "ax", %progbits
+    .global gap_conn_event_proc__0827928c
+    .type gap_conn_event_proc__0827928c, %function
+gap_conn_event_proc__0827928c:
+    .global func_0827928c
+    .type func_0827928c, %function
+func_0827928c:
+    push.w {r4, r5, r6, r7, r8, sb, sl, lr}
+    sub sp, #0x28
+    ldrb r3, [r1]
+    str r3, [sp, #0x14]
+    ldrb r3, [r1, #1]
+    str r3, [sp, #0x10]
+    ldrb r3, [r1, #2]
+    str r3, [sp, #0xc]
+    ldrb r3, [r1, #3]
+    str r3, [sp, #8]
+    ldrb r3, [r1, #4]
+    str r3, [sp, #4]
+    ldrb r3, [r1, #5]
+    str r3, [sp]
+    mov r5, r0
+    mov r3, r0
+    ldr r1, [pc, #0x19c]
+    ldr r0, [pc, #0x19c]
+    mov r4, r2
+    movs r2, #7
+    bl ext_081fc2e4
+    cmp r5, #0x20
+    bne.w .L827940a_0827928c
+    cmp r4, #0
+    beq.w .L8279448_0827928c
+    ldr r6, [pc, #0x18c]
+    ldrb.w r3, [r4], #1
+    ldr.w r8, [pc, #0x18c]
+    ldr.w sb, [pc, #0x194]
+    ldr.w sl, [pc, #0x178]
+    strb r3, [r6, #1]
+    movs r7, #0
+.L82792dc_0827928c:
+    ldrb r3, [r6, #1]
+    cmp r3, r7
+    bhi .L8279316_0827928c
+    strb.w r3, [sp, #0x1c]
+    ldr r3, [r6, #4]
+    str r3, [sp, #0x20]
+    movs r1, #0
+    ldr r3, [r6, #8]
+    ldr r0, [pc, #0x168]
+    str r3, [sp, #0x24]
+    add r2, sp, #0x1c
+    bl ext_08272104
+    ldr r1, [r6, #4]
+    cbz r1, .L827930e_0827928c
+    movw.w r3, #0x125
+    ldr r2, [pc, #0x158]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    strd.w r3, r3, [r6, #4]
+.L827930e_0827928c:
+    ldrb r0, [r6, #1]
+.L8279310_0827928c:
+    add sp, #0x28
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L8279316_0827928c:
+    mov.w r2, #0x114
+    mov r1, r8
+    movs r0, #1
+    bl ext_082828f4
+    mov r5, r0
+    cmp r0, #0
+    beq.w .L8279448_0827928c
+    movs r2, #0x7c
+    movs r1, #0
+    bl ext_0828380c
+    ldrb r3, [r4, #0xc]
+    str r3, [sp, #0x10]
+    ldrb r3, [r4, #0xd]
+    str r3, [sp, #0xc]
+    ldrb r3, [r4, #0xe]
+    str r3, [sp, #8]
+    ldrb r3, [r4, #0xf]
+    str r3, [sp, #4]
+    ldrb r3, [r4, #0x10]
+    str r3, [sp]
+    ldrb r3, [r4, #0x11]
+    movs r2, #6
+    mov r1, sb
+    mov r0, sl
+    bl ext_081fc2e4
+    ldrb r2, [r6, #1]
+    movs r3, #0
+.L8279356_0827928c:
+    cmp r3, r2
+    blo .L82793f2_0827928c
+    ldrh r0, [r5, #4]
+    cbnz r0, .L827936a_0827928c
+    ldr r2, [pc, #0x100]
+    movs r3, #0xe1
+    add.w r1, r2, #0x4d
+    bl ext_081fc7fc
+.L827936a_0827928c:
+    ldrb r3, [r4, #2]
+    strb r3, [r5, #0x18]
+    ldrb r3, [r4, #3]
+    strb r3, [r5, #0x19]
+    ldrb.w r3, [r4, #0x20]
+    strb.w r3, [r5, #0x37]
+    ldrh.w r3, [r4, #0x21]
+    strh.w r3, [r5, #0x3d]
+    ldrh.w r3, [r4, #0x23]
+    strh.w r3, [r5, #0x3f]
+    add.w r1, r4, #0x25
+    movs r2, #8
+    add.w r0, r5, #0x6c
+    bl ext_08283798
+    adds r1, r4, #4
+    movs r2, #7
+    add.w r0, r5, #0x1b
+    bl ext_08283798
+    add.w r1, r4, #0xb
+    movs r2, #7
+    add.w r0, r5, #0x22
+    bl ext_08283798
+    add.w r1, r4, #0x12
+    movs r2, #7
+    add.w r0, r5, #0x29
+    bl ext_08283798
+    movs r2, #7
+    add.w r1, r4, #0x19
+    add.w r0, r5, #0x30
+    bl ext_08283798
+    ldrb r1, [r4, #0x10]
+    ldrb r3, [r4, #0xf]
+    ldr.w r0, [r4, #0xb]
+    orr.w r3, r3, r1, lsl #8
+    ldrb r1, [r4, #0x11]
+    orr.w r1, r3, r1, lsl #16
+    bl ext_081fd6ec
+    str r0, [r5, #8]
+    mov r0, r5
+    bl ext_0826bbec
+    adds r4, #0x2d
+    adds r7, #1
+    b .L82792dc_0827928c
+.L82793f2_0827928c:
+    ldr r1, [r6, #4]
+    ldrh.w r0, [r1, r3, lsl #1]
+    ldrh r1, [r4]
+    cmp r0, r1
+    ittt eq
+    ldreq r1, [r6, #8]
+    ldrheq.w r1, [r1, r3, lsl #1]
+    strheq r1, [r5, #4]
+    adds r3, #1
+    b .L8279356_0827928c
+.L827940a_0827928c:
+    cmp r5, #0x40
+    bne .L8279448_0827928c
+    ldr r4, [pc, #0x54]
+    ldr.w r0, [r4, #0x30]!
+    movs r6, #0
+.L8279416_0827928c:
+    cbz r0, .L8279438_0827928c
+    ldrb.w r3, [r0, #0x76]
+    ldr r5, [r0]
+    cbz r3, .L8279442_0827928c
+    str r5, [r4]
+    strb r6, [r0]
+    strb r6, [r0, #1]
+    strb r6, [r0, #2]
+    strb r6, [r0, #3]
+    bl ext_0827161c
+    cbnz r5, .L8279440_0827928c
+    strb r5, [r4]
+    strb r5, [r4, #1]
+    strb r5, [r4, #2]
+    strb r5, [r4, #3]
+.L8279438_0827928c:
+    ldr r3, [pc, #0x18]
+    movs r0, #0
+    strb r0, [r3, #1]
+    b .L8279310_0827928c
+.L8279440_0827928c:
+    mov r0, r4
+.L8279442_0827928c:
+    mov r4, r0
+    mov r0, r5
+    b .L8279416_0827928c
+.L8279448_0827928c:
+    movs r0, #0
+    b .L8279310_0827928c
+    .word 0x060464a2  @ pool +0x1c0
+    .word 0x0830f803  @ pool +0x1c4
+    .word 0x142086d0  @ pool +0x1c8
+    .word 0x10000039  @ pool +0x1cc
+    .word 0x0832c789  @ pool +0x1d0
+    .word 0x060d8f90  @ pool +0x1d4
+    .word 0x14241518  @ pool +0x1d8
+    .word 0x06046334  @ pool +0x1dc
+    .size gap_conn_event_proc__0827928c, .-gap_conn_event_proc__0827928c
+
+/*
+ * bt_l2cap_rho_update_context_internal — flash 0x0827CBD8 (app+0xB2BD8), 84 bytes (code + literal pool; census extent 72 B), non-leaf.
+ *
+ * Behaviour: L2CAP RHO context update (internal): logs 'bt_l2cap_rho_update_context_internal, role:0x%x' and packs the role and channel context for transfer to the partner bud, via 0x081E4E00 and the channel-list helpers 0x0827CA40/0x0827CAA4.
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_l2cap_rho_update_context_internal, role:0x%x' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827cbd8, "ax", %progbits
+    .global bt_l2cap_rho_update_context_internal
+    .type bt_l2cap_rho_update_context_internal, %function
+bt_l2cap_rho_update_context_internal:
+    .global func_0827cbd8
+    .type func_0827cbd8, %function
+func_0827cbd8:
+    push {r3, r4, r5, lr}
+    mov r5, r0
+    mov r4, r1
+    cbnz r1, .L827cbee_0827cbd8
+    ldr r2, [pc, #0x3c]
+    movs r3, #0x70
+    add.w r1, r2, #0x4e
+    mov r0, r4
+    bl ext_081fc7fc
+.L827cbee_0827cbd8:
+    ldr r0, [pc, #0x34]
+    mov r1, r5
+    bl ext_081e4e00
+    cmp r5, #0x40
+    bne .L827cc04_0827cbd8
+    mov r0, r4
+    bl ext_0827ca40
+.L827cc00_0827cbd8:
+    movs r0, #0
+    pop {r3, r4, r5, pc}
+.L827cc04_0827cbd8:
+    cmp r5, #0x20
+    bne .L827cc10_0827cbd8
+    mov r0, r4
+    bl ext_0827caa4
+    b .L827cc00_0827cbd8
+.L827cc10_0827cbd8:
+    ldr r2, [pc, #0x14]
+    movs r3, #0x78
+    add.w r1, r2, #0x4e
+    movs r0, #0
+    bl ext_081fc7fc
+    b .L827cc00_0827cbd8
+    .word 0x060dbae4  @ pool +0x48
+    .word 0x0832cac0  @ pool +0x4c
+    .word 0x060dbb5a  @ pool +0x50
+    .size bt_l2cap_rho_update_context_internal, .-bt_l2cap_rho_update_context_internal
+
+/*
+ * bt_l2cap_rho_get_data_length — flash 0x0827CD28 (app+0xB2D28), 132 bytes (code + literal pool; census extent 114 B), non-leaf.
+ *
+ * Behaviour: Computes the total L2CAP RHO data length: walks the channel list summing the per-channel RHO payload sizes, logging channel/psm/callback for each via its own format strings.
+ * Registers: saves {r3, r4, r5, r6, r7, r8, sb, lr}; returns via {r3, r4, r5, r6, r7, r8, sb, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'l2cap rho, bt_l2cap_rho_get_data_length' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827cd28, "ax", %progbits
+    .global bt_l2cap_rho_get_data_length
+    .type bt_l2cap_rho_get_data_length, %function
+bt_l2cap_rho_get_data_length:
+    .global func_0827cd28
+    .type func_0827cd28, %function
+func_0827cd28:
+    push.w {r3, r4, r5, r6, r7, r8, sb, lr}
+    mov r4, r0
+    cbnz r0, .L827cd3e_0827cd28
+    ldr r2, [pc, #0x68]
+    mov.w r3, #0x11a
+    add.w r1, r2, #0x4e
+    bl ext_081fc7fc
+.L827cd3e_0827cd28:
+    mov r0, r4
+    bl ext_082752bc
+    mov r4, r0
+    ldr r0, [pc, #0x58]
+    bl ext_081e4e00
+    cbz r4, .L827cd6a_0827cd28
+    movs r6, #0
+    ldr.w r8, [pc, #0x54]
+    ldr r5, [r4, #4]
+    mov r7, r6
+    mov r4, r6
+    movw.w sb, #0x1001
+.L827cd5e_0827cd28:
+    cbnz r5, .L827cd70_0827cd28
+    cbz r7, .L827cd64_0827cd28
+    adds r4, #2
+.L827cd64_0827cd28:
+    cbz r6, .L827cd6a_0827cd28
+    ldr r3, [pc, #0x3c]
+    strh r4, [r3]
+.L827cd6a_0827cd28:
+    mov r0, r4
+    pop.w {r3, r4, r5, r6, r7, r8, sb, pc}
+.L827cd70_0827cd28:
+    ldr r3, [r5, #0x10]
+    ldrh r2, [r5, #0x1c]
+    mov r1, r5
+    mov r0, r8
+    bl ext_081e4e00
+    ldr r0, [r5, #0x10]
+    bl ext_0827a318
+    cbz r0, .L827cd96_0827cd28
+    ldrh r3, [r0, #2]
+    cmp r3, sb
+    it eq
+    moveq r6, #1
+    ldrb r3, [r0]
+    cbnz r3, .L827cd96_0827cd28
+    adds r7, #1
+    adds r4, #0xc
+    uxth r7, r7
+.L827cd96_0827cd28:
+    ldr r5, [r5]
+    b .L827cd5e_0827cd28
+    nop
+    .word 0x060dbc97  @ pool +0x74
+    .word 0x0832caf0  @ pool +0x78
+    .word 0x14241508  @ pool +0x7c
+    .word 0x0832cb18  @ pool +0x80
+    .size bt_l2cap_rho_get_data_length, .-bt_l2cap_rho_get_data_length
+
+/*
+ * bt_l2cap_rho_get_data — flash 0x0827CDAC (app+0xB2DAC), 172 bytes (code + literal pool; census extent 146 B), non-leaf.
+ *
+ * Behaviour: Collects the L2CAP RHO data into the transfer buffer; when no customer profile needs RHO it logs 'no customer profile need rho' and produces an empty payload.
+ * Registers: saves {r0, r1, r2, r4, r5, r6, r7, r8, sb, lr}; returns via {r4, r5, r6, r7, r8, sb, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'l2cap rho, bt_l2cap_rho_get_data, no customer profile need rho' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827cdac, "ax", %progbits
+    .global bt_l2cap_rho_get_data
+    .type bt_l2cap_rho_get_data, %function
+bt_l2cap_rho_get_data:
+    .global func_0827cdac
+    .type func_0827cdac, %function
+func_0827cdac:
+    push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, lr}
+    mov r8, r0
+    mov r0, r1
+    cbnz r1, .L827cdc8_0827cdac
+    ldr r2, [pc, #0x88]
+    str r0, [sp, #4]
+    movw.w r3, #0x147
+    add.w r1, r2, #0x4e
+    bl ext_081fc7fc
+    ldr r0, [sp, #4]
+.L827cdc8_0827cdac:
+    bl ext_082752bc
+    mov r6, r0
+    ldr r0, [pc, #0x74]
+    bl ext_081e4e00
+    ldr r3, [pc, #0x70]
+    ldrb r4, [r3]
+    cbnz r4, .L827cde8_0827cdac
+    ldr r0, [pc, #0x70]
+    bl ext_081e4e00
+.L827cde0_0827cdac:
+    mov r0, r4
+.L827cde2_0827cdac:
+    add sp, #0xc
+    pop.w {r4, r5, r6, r7, r8, sb, pc}
+.L827cde8_0827cdac:
+    cbz r6, .L827ce3a_0827cdac
+    ldr r4, [r6, #4]
+    ldr.w sb, [pc, #0x64]
+    add.w r5, r8, #2
+    movs r7, #0
+.L827cdf6_0827cdac:
+    cbnz r4, .L827cdfe_0827cdac
+    strh.w r7, [r8]
+    b .L827cde0_0827cdac
+.L827cdfe_0827cdac:
+    ldr r0, [r4, #0x10]
+    bl ext_0827a318
+    mov r6, r0
+    cbz r0, .L827ce36_0827cdac
+    ldrb r3, [r0]
+    cbnz r3, .L827ce36_0827cdac
+    ldrh r1, [r0, #2]
+    mov r0, sb
+    bl ext_081e4e00
+    ldrh r3, [r6, #2]
+    strh r3, [r5]
+    ldrh r3, [r4, #0x14]
+    strh r3, [r5, #2]
+    ldrh r3, [r4, #0x16]
+    strh r3, [r5, #4]
+    ldrh r3, [r4, #0x18]
+    strh r3, [r5, #6]
+    ldrh r3, [r4, #0x1a]
+    strh r3, [r5, #8]
+    ldrb r3, [r4, #0x1e]
+    strb r3, [r5, #0xa]
+    ldrb r3, [r4, #0x1f]
+    strb r3, [r5, #0xb]
+    adds r7, #1
+    adds r5, #0xc
+    uxth r7, r7
+.L827ce36_0827cdac:
+    ldr r4, [r4]
+    b .L827cdf6_0827cdac
+.L827ce3a_0827cdac:
+    ldr r0, [pc, #0x14]
+    b .L827cde2_0827cdac
+    nop
+    .word 0x060dbcff  @ pool +0x94
+    .word 0x0832cb77  @ pool +0x98
+    .word 0x14241508  @ pool +0x9c
+    .word 0x0832cb98  @ pool +0xa0
+    .word 0x03fffff1  @ pool +0xa4
+    .word 0x0832cbd7  @ pool +0xa8
+    .size bt_l2cap_rho_get_data, .-bt_l2cap_rho_get_data
+
+/*
+ * bt_l2cap_rho_update_context — flash 0x0827CE58 (app+0xB2E58), 236 bytes (code + literal pool; census extent 220 B), non-leaf.
+ *
+ * Behaviour: L2CAP RHO context update (public entry): resolves the channel for the connection (logging psm/channel on success), adds it to the RHO channel list and calls the per-channel update helpers (0x0827A318, 0x08279EA2, 0x0827A380).
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'l2cap rho, bt_l2cap_rho_update_context,add to channel list:0x%x' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0827ce58, "ax", %progbits
+    .global bt_l2cap_rho_update_context
+    .type bt_l2cap_rho_update_context, %function
+bt_l2cap_rho_update_context:
+    .global func_0827ce58
+    .type func_0827ce58, %function
+func_0827ce58:
+    push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+    mov r4, r0
+    mov r8, r2
+    mov r6, r1
+    cbnz r1, .L827ce74_0827ce58
+    ldr r2, [pc, #0xcc]
+    movw.w r3, #0x17b
+    add.w r1, r2, #0x4e
+    mov r0, r6
+    bl ext_081fc7fc
+.L827ce74_0827ce58:
+    ldr r0, [pc, #0xc0]
+    bl ext_081e4e00
+    mov r0, r6
+    bl ext_082752bc
+    mov r5, r0
+    cbz r0, .L827ce8c_0827ce58
+    cmp r4, #0x40
+    bne .L827ceac_0827ce58
+.L827ce88_0827ce58:
+    ldr r4, [r5, #4]
+.L827ce8a_0827ce58:
+    cbnz r4, .L827ce94_0827ce58
+.L827ce8c_0827ce58:
+    movs r0, #0
+    add sp, #0x10
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L827ce94_0827ce58:
+    ldr r0, [r4, #0x10]
+    bl ext_0827a318
+    cbz r0, .L827cea8_0827ce58
+    ldrb r3, [r0]
+    cbnz r3, .L827cea8_0827ce58
+    mov r0, r4
+    bl ext_08279ea2
+    b .L827ce88_0827ce58
+.L827cea8_0827ce58:
+    ldr r4, [r4]
+    b .L827ce8a_0827ce58
+.L827ceac_0827ce58:
+    cmp r4, #0x20
+    bne .L827ce8c_0827ce58
+    ldrh.w r1, [r8, #2]
+    strh.w r1, [sp, #0xc]
+    mov r4, r8
+    movs r3, #0
+    ldr r0, [pc, #0x7c]
+    str r6, [sp, #4]
+    uxth r1, r1
+    ldrh.w r7, [r4], #2
+    str r3, [sp, #8]
+    bl ext_081e4e00
+    ldr r6, [pc, #0x70]
+.L827cece_0827ce58:
+    cmp r7, #0
+    beq .L827ce8c_0827ce58
+    ldrh r0, [r4]
+    bl ext_0827a380
+    cmp r0, #0
+    beq .L827ce8c_0827ce58
+    add r1, sp, #4
+    movs r0, #0
+    bl ext_0827c848
+    cmp r0, #0
+    bne .L827ce8c_0827ce58
+    ldrh r1, [r4]
+    ldr r2, [sp, #8]
+    mov r0, r6
+    bl ext_081e4e00
+    ldrh r1, [r4]
+    ldr r2, [sp, #8]
+    mov r0, r5
+    bl ext_0827a5f0
+    movs r2, #1
+    ldr r1, [sp, #8]
+    adds r0, r5, #4
+    bl ext_08281ea4
+    ldr r3, [sp, #8]
+    ldrh r2, [r4, #2]
+    strh r2, [r3, #0x14]
+    ldrh r2, [r4, #4]
+    strh r2, [r3, #0x16]
+    ldrh r2, [r4, #6]
+    strh r2, [r3, #0x18]
+    ldrh r2, [r4, #8]
+    strh r2, [r3, #0x1a]
+    ldrb r2, [r4, #0xa]
+    strb r2, [r3, #0x1e]
+    ldrb r2, [r4, #0xb]
+    strb r2, [r3, #0x1f]
+    ldrb.w r3, [r4, #0xc]!
+    ldrb r2, [r4, #1]
+    subs r7, #1
+    orr.w r3, r3, r2, lsl #8
+    uxth r7, r7
+    strh.w r3, [sp, #0xc]
+    b .L827cece_0827ce58
+    .word 0x060dbd67  @ pool +0xdc
+    .word 0x0832cc01  @ pool +0xe0
+    .word 0x0832cc28  @ pool +0xe4
+    .word 0x0832cc68  @ pool +0xe8
+    .size bt_l2cap_rho_update_context, .-bt_l2cap_rho_update_context

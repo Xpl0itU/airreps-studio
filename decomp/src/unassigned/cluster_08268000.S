@@ -149,3 +149,394 @@ func_0826e90c:
     bx lr
     .size field8_store_off0x38__0826e90c, .-field8_store_off0x38__0826e90c
 
+
+/*
+ * bt_hci_rho_rollback_rx_queue — flash 0x0826DF18 (app+0xA3F18), 136 bytes (code + literal pool; census extent 104 B), non-leaf.
+ *
+ * Behaviour: Drains the HCI RHO RX queue: repeatedly pops queued RX entries (0x08281EBA), clears the pending flag bit at entry+0x12, and returns each entry to the free pool (0x08281EA4) under the RHO lock helpers (0x0829688C/0x082968CC); when the queue is empty it clears the two RHO state bytes and tail-calls 0x08283348.
+ * Registers: saves {r3, r4, r5, r6, r7, lr}; returns per the body; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_hci_rho_rollback_rx_queue' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0826df18, "ax", %progbits
+    .global bt_hci_rho_rollback_rx_queue
+    .type bt_hci_rho_rollback_rx_queue, %function
+bt_hci_rho_rollback_rx_queue:
+    .global func_0826df18
+    .type func_0826df18, %function
+func_0826df18:
+    push {r3, r4, r5, r6, r7, lr}
+    ldr r5, [pc, #0x64]
+    ldr r6, [pc, #0x64]
+    ldr r7, [pc, #0x68]
+.L826df20_0826df18:
+    ldr r4, [r5]
+    cbnz r4, .L826df46_0826df18
+    ldr r3, [pc, #0x64]
+    ldr r5, [pc, #0x68]
+    strb r4, [r3]
+    ldr r1, [r5]
+    ldr r3, [pc, #0x64]
+    strb r4, [r3]
+    cbz r1, .L826df3e_0826df18
+    ldr r2, [pc, #0x64]
+    movs r3, #0xe1
+    mov r0, r4
+    bl ext_082824b0
+    str r4, [r5]
+.L826df3e_0826df18:
+    pop.w {r3, r4, r5, r6, r7, lr}
+    b.w ext_08283348
+.L826df46_0826df18:
+    movs r1, #0
+    mov r0, r5
+    bl ext_08281eba
+    mov r4, r0
+    movs r2, #1
+    mov r1, r6
+    mov r3, r0
+    mov r0, r7
+    bl ext_081fc2e4
+    ldrb r3, [r4, #0x12]
+    lsls r2, r3, #0x1f
+    itt mi
+    bicmi.w r3, r3, #1
+    strbmi r3, [r4, #0x12]
+    bl ext_0829688c
+    ldr r3, [pc, #0x2c]
+    ldr r0, [r3]
+    movs r2, #0
+    mov r1, r4
+    adds r0, #0x20
+    bl ext_08281ea4
+    bl ext_082968cc
+    b .L826df20_0826df18
+    .word 0x14241415  @ pool +0x68
+    .word 0x06041201  @ pool +0x6c
+    .word 0x0830f7b1  @ pool +0x70
+    .word 0x1424141a  @ pool +0x74
+    .word 0x1424141c  @ pool +0x78
+    .word 0x14241419  @ pool +0x7c
+    .word 0x0832c050  @ pool +0x80
+    .word 0x142416fc  @ pool +0x84
+    .size bt_hci_rho_rollback_rx_queue, .-bt_hci_rho_rollback_rx_queue
+
+/*
+ * hci_rho_rx_enqueue__0826e2a8 — flash 0x0826E2A8 (app+0xA42A8), 80 bytes (code + literal pool; census extent 68 B), non-leaf.
+ *
+ * Behaviour: Enqueues one received frame into the HCI RHO RX queue: if the queue head is empty it allocates the queue buffer (0x082822E4) sized from the channel-count byte at arg+3, then appends the frame descriptor (channel byte, then payload copied via 0x08283798). Companion to bt_hci_rho_release_rx_queue / bt_hci_rho_rollback_rx_queue.
+ * Registers: saves {r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0826e2a8, "ax", %progbits
+    .global hci_rho_rx_enqueue__0826e2a8
+    .type hci_rho_rx_enqueue__0826e2a8, %function
+hci_rho_rx_enqueue__0826e2a8:
+    .global func_0826e2a8
+    .type func_0826e2a8, %function
+func_0826e2a8:
+    push {r4, r5, r6, lr}
+    ldr r5, [pc, #0x40]
+    mov r4, r0
+    ldr r0, [r5]
+    cbnz r0, .L826e2ea_0826e2a8
+    ldrb r6, [r4, #3]
+    ldr r2, [pc, #0x38]
+    movs r1, #1
+    movw.w r3, #0x1df
+    add.w r1, r1, r6, lsl #2
+    bl ext_082822e4
+    str r0, [r5]
+    cbnz r0, .L826e2d6_0826e2a8
+    ldr r2, [pc, #0x28]
+    mov.w r3, #0x1e0
+    add.w r1, r2, #0x4a
+    bl ext_081fc7fc
+.L826e2d6_0826e2a8:
+    ldr r0, [r5]
+    ldrb r2, [r4, #3]
+    strb.w r2, [r0], #1
+    adds r1, r4, #4
+    lsls r2, r2, #2
+    pop.w {r4, r5, r6, lr}
+    b.w ext_08283798
+.L826e2ea_0826e2a8:
+    pop {r4, r5, r6, pc}
+    .word 0x1424141c  @ pool +0x44
+    .word 0x0832c06d  @ pool +0x48
+    .word 0x060d5059  @ pool +0x4c
+    .size hci_rho_rx_enqueue__0826e2a8, .-hci_rho_rx_enqueue__0826e2a8
+
+/*
+ * bt_hci_rho_release_rx_queue — flash 0x0826E2F8 (app+0xA42F8), 592 bytes (code + literal pool; census extent 528 B), non-leaf.
+ *
+ * Behaviour: Releases the HCI RHO RX queue for a connection: for the full-release case (handle 0x40 with no peer argument) it first rolls the queue back (calls bt_hci_rho_rollback_rx_queue, 0x0826DF18), then walks the queued entries clearing the state bytes and the flag bits at entry+0x12/+0x13 and freeing each entry.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_hci_rho_release_rx_queue' [confidence: evidence]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0826e2f8, "ax", %progbits
+    .global bt_hci_rho_release_rx_queue
+    .type bt_hci_rho_release_rx_queue, %function
+bt_hci_rho_release_rx_queue:
+    .global func_0826e2f8
+    .type func_0826e2f8, %function
+func_0826e2f8:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    sub sp, #0x24
+    mov r4, r0
+    ldr r6, [sp, #0x48]
+    str r3, [sp]
+    strd.w r2, r6, [sp, #4]
+    mov r7, r1
+    mov r5, r2
+    ldr r1, [pc, #0x1f8]
+    movs r2, #4
+    mov fp, r3
+    mov r3, r0
+    ldr r0, [pc, #0x1f4]
+    bl ext_081fc2e4
+    ldr r2, [pc, #0x1f4]
+    movs r3, #0
+    strb r3, [r2]
+    ldr r2, [pc, #0x1f0]
+    cmp r4, #0x40
+    strb r3, [r2]
+    bne .L826e3a8_0826e2f8
+    cmp r6, #0
+    bne .L826e3a2_0826e2f8
+    ldr r5, [pc, #0x1e8]
+    ldr r6, [pc, #0x1ec]
+    ldr r7, [pc, #0x1d8]
+.L826e332_0826e2f8:
+    ldr r3, [r5]
+    cbnz r3, .L826e358_0826e2f8
+    strb r3, [r5]
+    strb r3, [r5, #1]
+    strb r3, [r5, #2]
+    strb r3, [r5, #3]
+.L826e33e_0826e2f8:
+    ldr r3, [pc, #0x1e0]
+    ldr r3, [r3]
+    ldr r3, [r3, #0x20]
+    cbz r3, .L826e34a_0826e2f8
+    bl ext_08283348
+.L826e34a_0826e2f8:
+    ldr r4, [pc, #0x1d8]
+    ldr r1, [r4]
+    cmp r1, #0
+    beq .L826e3ca_0826e2f8
+    movw.w r3, #0x233
+    b .L826e3be_0826e2f8
+.L826e358_0826e2f8:
+    movs r1, #0
+    mov r0, r5
+    bl ext_08281eba
+    mov r4, r0
+    mov r3, r0
+    movs r2, #1
+    mov r1, r6
+    mov r0, r7
+    bl ext_081fc2e4
+    ldrb r3, [r4, #0x13]
+    cmp r3, #2
+    bne .L826e390_0826e2f8
+    ldrb r3, [r4, #0x12]
+    lsls r2, r3, #0x1f
+    bpl .L826e394_0826e2f8
+    bic.w r3, r3, #1
+    strb r3, [r4, #0x12]
+.L826e380_0826e2f8:
+    ldr r3, [pc, #0x19c]
+    ldr r0, [r3]
+    movs r2, #0
+    mov r1, r4
+    adds r0, #0x20
+    bl ext_08281ea4
+    b .L826e332_0826e2f8
+.L826e390_0826e2f8:
+    cmp r3, #4
+    beq .L826e380_0826e2f8
+.L826e394_0826e2f8:
+    ldr r2, [pc, #0x190]
+    movs r3, #0xcb
+    mov r1, r4
+    movs r0, #1
+    bl ext_082824b0
+    b .L826e332_0826e2f8
+.L826e3a2_0826e2f8:
+    bl ext_0826df18
+    b .L826e34a_0826e2f8
+.L826e3a8_0826e2f8:
+    cmp r6, #0
+    bne .L826e33e_0826e2f8
+    cmp.w fp, #0
+    beq .L826e3b4_0826e2f8
+    cbnz r5, .L826e3d0_0826e2f8
+.L826e3b4_0826e2f8:
+    ldr r4, [pc, #0x16c]
+    ldr r1, [r4]
+    cbz r1, .L826e3ca_0826e2f8
+    movw.w r3, #0x1f9
+.L826e3be_0826e2f8:
+    ldr r2, [pc, #0x16c]
+    movs r0, #0
+    bl ext_082824b0
+    movs r3, #0
+    str r3, [r4]
+.L826e3ca_0826e2f8:
+    add sp, #0x24
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L826e3d0_0826e2f8:
+    mov r0, r7
+    ldrh r6, [r5, #4]
+    bl ext_082752bc
+    uxtb r6, r6
+    mov r7, r0
+    cbnz r0, .L826e3ec_0826e2f8
+    ldr r2, [pc, #0x150]
+    mov.w r3, #0x204
+    add.w r1, r2, #0x4a
+    bl ext_081fc7fc
+.L826e3ec_0826e2f8:
+    ldr.w sb, [pc, #0x11c]
+    mov.w r8, #0
+.L826e3f4_0826e2f8:
+    cmp r8, fp
+    bhs .L826e33e_0826e2f8
+    sub.w sl, r6, #0x13
+    mov r0, sl
+    bl ext_08281ac4
+    mov r4, r0
+    cmp r0, #0
+    beq .L826e4ec_0826e2f8
+    add.w r3, r5, #0x13
+    mov r1, r3
+    mov r2, sl
+    str r3, [sp, #0x18]
+    bl ext_08283798
+    ldrb r3, [r4]
+    cmp r3, #2
+    beq .L826e42c_0826e2f8
+    ldr r2, [pc, #0x114]
+    movw.w r3, #0x20d
+    add.w r1, r2, #0x4a
+    movs r0, #0
+    bl ext_081fc7fc
+.L826e42c_0826e2f8:
+    ldr r3, [pc, #0xf4]
+    ldr r1, [r3]
+    cbz r1, .L826e47a_0826e2f8
+    ldrb.w ip, [r1]
+    cmp.w ip, #0
+    beq .L826e47a_0826e2f8
+    movs r2, #0
+    b .L826e442_0826e2f8
+.L826e440_0826e2f8:
+    adds r2, #1
+.L826e442_0826e2f8:
+    cmp ip, r2
+    bls .L826e474_0826e2f8
+    ldrb r3, [r4, #2]
+    ldrb r0, [r4, #1]
+    str r3, [sp, #0x1c]
+    and.w lr, r3, #0xf
+    orr.w r3, r0, lr, lsl #8
+    add.w lr, r1, r2, lsl #2
+    ldrh.w r0, [lr, #1]
+    cmp r3, r0
+    bne .L826e440_0826e2f8
+    ldrh.w r0, [lr, #3]
+    ldr r3, [sp, #0x1c]
+    strb r0, [r4, #1]
+    bic.w r3, r3, #0xf
+    ubfx.w r0, r0, #8, #4
+    orrs r3, r0
+    strb r3, [r4, #2]
+.L826e474_0826e2f8:
+    ldrb r3, [r1]
+    cmp r3, r2
+    bne .L826e48e_0826e2f8
+.L826e47a_0826e2f8:
+    ldrb r3, [r7, #0x16]
+    strb r3, [r4, #1]
+    ldrb r3, [r7, #0x17]
+    and.w r2, r3, #0xf
+    ldrb r3, [r4, #2]
+    bic.w r3, r3, #0xf
+    orrs r3, r2
+    strb r3, [r4, #2]
+.L826e48e_0826e2f8:
+    str.w sl, [sp, #0x10]
+    ldrb r2, [r4, #2]
+    ldrb r3, [r4, #1]
+    ldr r1, [pc, #0xa0]
+    and.w r2, r2, #0xf
+    orr.w r3, r3, r2, lsl #8
+    str r3, [sp, #0xc]
+    ldrb r3, [r4]
+    str r3, [sp, #8]
+    ldr r3, [sp, #0x18]
+    mov r0, sb
+    strd.w r5, r3, [sp]
+    movs r2, #6
+    mov r3, r4
+    bl ext_081fc2e4
+    bl ext_0829688c
+    ldr r3, [pc, #0x64]
+    ldr r0, [r3]
+    add r5, r6
+    sub.w r1, r4, #0x13
+    movs r2, #0
+    adds r0, #0x20
+    bl ext_08281ea4
+    add r8, r6
+    bl ext_082968cc
+    ldrh r6, [r5, #4]
+    ldr r1, [pc, #0x64]
+    uxtb.w r8, r8
+    uxtb r6, r6
+    strd.w r6, r8, [sp]
+    mov r3, r5
+    movs r2, #3
+    mov r0, sb
+    bl ext_081fc2e4
+    b .L826e3f4_0826e2f8
+.L826e4ec_0826e2f8:
+    mov r2, r0
+    ldr r1, [pc, #0x50]
+    mov r0, sb
+    bl ext_081fc2e4
+    ldr r2, [pc, #0x4c]
+    movw.w r3, #0x22a
+    add.w r1, r2, #0x4a
+    mov r0, r4
+    bl ext_081fc7fc
+    b .L826e3f4_0826e2f8
+    .word 0x06040fa8  @ pool +0x210
+    .word 0x0830f7b1  @ pool +0x214
+    .word 0x1424141a  @ pool +0x218
+    .word 0x14241419  @ pool +0x21c
+    .word 0x14241415  @ pool +0x220
+    .word 0x0604124f  @ pool +0x224
+    .word 0x142416fc  @ pool +0x228
+    .word 0x1424141c  @ pool +0x22c
+    .word 0x0832c034  @ pool +0x230
+    .word 0x0832c08d  @ pool +0x234
+    .word 0x060d50b8  @ pool +0x238
+    .word 0x060d511d  @ pool +0x23c
+    .word 0x06040f1b  @ pool +0x240
+    .word 0x06040eb4  @ pool +0x244
+    .word 0x06040e6c  @ pool +0x248
+    .word 0x060d518b  @ pool +0x24c
+    .size bt_hci_rho_release_rx_queue, .-bt_hci_rho_release_rx_queue

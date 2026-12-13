@@ -773,3 +773,2124 @@ func_08297eb0:
     bx lr
     .size ret_const_0__08297eb0, .-ret_const_0__08297eb0
 
+
+/*
+ * profile_state_dispatch__08291f68 — flash 0x08291F68 (app+0xC7F68), 732 bytes (code + literal pool; census extent 134 B), non-leaf.
+ *
+ * Behaviour: Profile connection-state dispatcher (732 B): TBB switch over 8 cases on the profile state byte (after a range check), with bitfield updates to the connection flags byte at +0x40 (BFI/UBFX) — per-profile connect sequencing.
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: profile-sequencing — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08291f68, "ax", %progbits
+    .global profile_state_dispatch__08291f68
+    .type profile_state_dispatch__08291f68, %function
+profile_state_dispatch__08291f68:
+    .global func_08291f68
+    .type func_08291f68, %function
+func_08291f68:
+    push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}
+    mov sl, r3
+    ldr r3, [r1, #4]
+    str r3, [sp]
+    mov r5, r1
+    ldrb r3, [r1]
+    ldr r1, [pc, #0x28c]
+    mov r4, r0
+    mov sb, r2
+    ldr r0, [pc, #0x288]
+    movs r2, #2
+    bl ext_081fc2e4
+    ldrb r2, [r5]
+    subs r3, r2, #1
+    cmp r3, #7
+    bhi .L8291fe6_08291f68
+    tbb.w [pc, r3]
+    .byte 0x6e, 0x04, 0x7c, 0xb3, 0x2b, 0x2b, 0x2b, 0x9d  @ jump table +0x28
+    ldr r3, [r5, #4]
+    cbnz r3, .L8291fee_08291f68
+    ldrb.w r3, [r4, #0x40]
+    movs r2, #2
+    bfi.w r3, r2, #0, #3
+    strb.w r3, [r4, #0x40]
+.L8291faa_08291f68:
+    ldrb.w r3, [r4, #0x40]
+    ubfx.w r2, r3, #3, #5
+    and.w r2, r2, #0x1b
+    bfi.w r3, r2, #3, #5
+    add.w r6, r4, #0x48
+    strb.w r3, [r4, #0x40]
+    mov r0, r6
+    bl ext_082917a8
+    str r4, [sp, #8]
+    cmp r0, #0
+    beq .L8292062_08291f68
+    ldrb.w r3, [r4, #0xa4]
+    bfc.w r3, #0, #3
+    strb.w r3, [r4, #0xa4]
+    ldr r1, [r5, #4]
+    cbz r1, .L8292010_08291f68
+    add r2, sp, #8
+.L8291fe0_08291f68:
+    ldr r0, [pc, #0x228]
+.L8291fe2_08291f68:
+    bl ext_081fd558
+.L8291fe6_08291f68:
+    movs r0, #0
+    add sp, #0x10
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L8291fee_08291f68:
+    cmp r3, #4
+    bne .L8291faa_08291f68
+    mov r0, r4
+    bl ext_0827a028
+    ldr r1, [pc, #0x214]
+    bl ext_08283d60
+    mov r3, r0
+    cmp r0, #0
+    beq .L8291faa_08291f68
+    ldr r1, [pc, #0x20c]
+    ldr r0, [pc, #0x200]
+    movs r2, #1
+    bl ext_081fc2e4
+    b .L8291faa_08291f68
+.L8292010_08291f68:
+    mov r0, r4
+    bl ext_0827a028
+    ldr r1, [r5, #4]
+    mov r7, r0
+    add r2, sp, #8
+    ldr r0, [pc, #0x1f8]
+    bl ext_081fd558
+    movs r2, #1
+    mov r1, r7
+    mov r0, r6
+    bl ext_082914b8
+    mov r5, r0
+    cbz r0, .L8292044_08291f68
+    ldr r2, [pc, #0x1e8]
+    mov r1, r4
+    mov.w r3, #0x250
+    movs r0, #0xf
+    bl ext_0828298c
+    add r2, sp, #8
+    mov r1, r5
+    b .L8291fe0_08291f68
+.L8292044_08291f68:
+    mov r0, r6
+    bl ext_082914a8
+    mov r4, r0
+    cmp r0, #0
+    beq .L8291fe6_08291f68
+    ldr r3, [pc, #0x1cc]
+    cmp r0, r3
+    beq .L8291fe6_08291f68
+    mov r0, r6
+    bl ext_08279ea2
+    add r2, sp, #8
+    mov r1, r4
+    b .L8291fe0_08291f68
+.L8292062_08291f68:
+    ldr r1, [r5, #4]
+    add r2, sp, #8
+    mov.w r0, #0x38000000
+    b .L8291fe2_08291f68
+    cbnz r4, .L8292076_08291f68
+    movs r1, #4
+    mov r0, r4
+    bl ext_08279f18
+.L8292076_08291f68:
+    mov r0, r4
+    str r4, [sp, #8]
+    bl ext_0827a028
+    add r2, sp, #8
+    str r0, [sp, #0xc]
+    movs r1, #0
+    ldr r0, [pc, #0x19c]
+    b .L8291fe2_08291f68
+    ldrb.w r3, [r4, #0x40]
+    ldr r1, [pc, #0x174]
+    str r2, [sp]
+    lsrs r3, r3, #3
+    movs r2, #2
+    ldr r0, [pc, #0x170]
+    str r4, [sp, #8]
+    bl ext_081fc2e4
+    ldrb.w r3, [r4, #0x40]
+    lsls r1, r3, #0x1a
+    lsr.w r2, r3, #3
+    bpl .L82920c2_08291f68
+    ldrb.w r1, [r4, #0x42]
+    and.w r2, r2, #0x1b
+    bfi.w r3, r2, #3, #5
+    strb.w r3, [r4, #0x40]
+    and.w r1, r1, #0xf
+    mov r0, r4
+    bl ext_08291984
+.L82920c2_08291f68:
+    ldr r1, [r5, #4]
+    ldr r0, [pc, #0x160]
+    add r2, sp, #8
+    b .L8291fe2_08291f68
+    ldrb.w r3, [r4, #0x40]
+    lsls r3, r3, #0x1b
+    bpl .L8291fe6_08291f68
+    add.w r0, r4, #0x38
+    bl ext_08281c04
+    ldrb.w r3, [r4, #0x40]
+    ubfx.w r2, r3, #3, #5
+    and.w r2, r2, #0x1d
+    bfi.w r3, r2, #3, #5
+    strb.w r3, [r4, #0x40]
+    mov r0, r4
+    bl ext_08279ea2
+    b .L8291fe6_08291f68
+    ldr r7, [r5, #8]
+    ldrh.w r8, [r7, #6]
+    add.w r6, r7, r8
+    cmp.w sb, #1
+    ldrb r1, [r6, #2]
+    mov r2, sb
+    mov r0, r5
+    bne .L829219a_08291f68
+    bl ext_082917ec
+    mov r2, r0
+    cbnz r0, .L829211e_08291f68
+    ldr r1, [pc, #0x114]
+.L8292116_08291f68:
+    ldr r0, [pc, #0xf0]
+    bl ext_081fc33c
+    b .L8291fe6_08291f68
+.L829211e_08291f68:
+    ldrb r3, [r6, #2]
+    cmp r3, #0x7c
+    bne .L8292188_08291f68
+    mov r1, sl
+    mov r0, r4
+    bl ext_08291984
+    ldrb.w r0, [r7, r8]
+    bl ext_082917d0
+    str r4, [sp, #8]
+    ldrb r3, [r6, #3]
+    ubfx.w r3, r3, #0, #7
+    strb.w r3, [sp, #0xc]
+    ldrb r3, [r6, #3]
+    mov r5, r0
+    ubfx.w r3, r3, #7, #1
+    mov r0, r4
+    strb.w r3, [sp, #0xd]
+    bl ext_0827a060
+    lsls r4, r0, #0x10
+    ldrb r0, [r6, #3]
+    and.w r4, r4, #0xff0000
+    and.w r0, r0, #0x7f
+    orr.w r4, r4, r0, lsl #8
+    orr.w r4, r4, #0x39000000
+    orr.w r4, r4, #0x7c
+    mov r0, r4
+    bl ext_08282b50
+    ldrb.w r3, [r7, r8]
+    ldr r1, [pc, #0xb8]
+    ldr r0, [pc, #0x90]
+    str r4, [sp]
+    movs r2, #2
+    bl ext_081fc2e4
+    ldr r0, [pc, #0xb0]
+    add r2, sp, #8
+    mov r1, r5
+    b .L8291fe2_08291f68
+.L8292188_08291f68:
+    cmp r3, #0
+    bne.w .L8291fe6_08291f68
+    mov r2, sl
+    mov r1, r6
+    mov r0, r4
+    bl ext_08292a30
+    b .L8291fe6_08291f68
+.L829219a_08291f68:
+    bl ext_082917ec
+    mov r2, r0
+    cbnz r0, .L82921a6_08291f68
+    ldr r1, [pc, #0x94]
+    b .L8292116_08291f68
+.L82921a6_08291f68:
+    ldrb r3, [r6, #2]
+    cmp r3, #0x7c
+    bne .L82921d8_08291f68
+    str r4, [sp, #8]
+    ldrb r3, [r6, #3]
+    ldr r1, [pc, #0x88]
+    ldr r0, [pc, #0x54]
+    ubfx.w r2, r3, #0, #7
+    strb.w r2, [sp, #0xc]
+    ldrb r2, [r6, #3]
+    ubfx.w r2, r2, #7, #1
+    strb.w r2, [sp, #0xd]
+    and.w r3, r3, #0x7f
+    movs r2, #1
+    bl ext_081fc2e4
+    ldr r0, [pc, #0x6c]
+    add r2, sp, #8
+    movs r1, #0
+    b .L8291fe2_08291f68
+.L82921d8_08291f68:
+    cbnz r3, .L82921e4_08291f68
+    mov r1, r6
+    mov r0, r4
+    bl ext_082934ac
+    b .L8291fe6_08291f68
+.L82921e4_08291f68:
+    cmp r3, #0x30
+    bne .L82921f2_08291f68
+    mov r1, r6
+    mov r0, r4
+    bl ext_08291e18
+    b .L8291fe6_08291f68
+.L82921f2_08291f68:
+    cmp r3, #0x31
+    bne.w .L8291fe6_08291f68
+    mov r1, r6
+    mov r0, r4
+    bl ext_08291ed0
+    b .L8291fe6_08291f68
+    nop
+    .word 0x0603275b  @ pool +0x29c
+    .word 0x0830f7e3  @ pool +0x2a0
+    .word 0x38000020  @ pool +0x2a4
+    .word 0x08292341  @ pool +0x2a8
+    .word 0x060339e1  @ pool +0x2ac
+    .word 0x38000003  @ pool +0x2b0
+    .word 0x0832dfc7  @ pool +0x2b4
+    .word 0x03fffff9  @ pool +0x2b8
+    .word 0x38000001  @ pool +0x2bc
+    .word 0x38000002  @ pool +0x2c0
+    .word 0x0603399d  @ pool +0x2c4
+    .word 0x06033bd4  @ pool +0x2c8
+    .word 0x38000004  @ pool +0x2cc
+    .word 0x06033959  @ pool +0x2d0
+    .word 0x06033b89  @ pool +0x2d4
+    .word 0x38000010  @ pool +0x2d8
+    .size profile_state_dispatch__08291f68, .-profile_state_dispatch__08291f68
+
+/*
+ * aws_mce_event_handler__08295158 — flash 0x08295158 (app+0xCB158), 592 bytes (code + literal pool; census extent 522 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE library event handler (592 B, the largest AWS library function in the tag set): entry point for AWS events into the MCE library; logs through the AWS module id (0x0603xxxx in its pool) and dispatches into the channel/context helpers.
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295158, "ax", %progbits
+    .global aws_mce_event_handler__08295158
+    .type aws_mce_event_handler__08295158, %function
+aws_mce_event_handler__08295158:
+    .global func_08295158
+    .type func_08295158, %function
+func_08295158:
+    push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+    mov r6, r1
+    mov r7, r2
+    mov r5, r3
+    cbz r0, .L8295194_08295158
+    mov r3, r1
+    ldr r0, [pc, #0x1fc]
+    ldr r1, [pc, #0x1fc]
+    movs r2, #1
+    bl ext_081fc33c
+    ldr r2, [pc, #0x1f8]
+    movw.w r3, #0x385
+    add.w r1, r2, #0x5e
+    movs r0, #0
+    bl ext_081fc7fc
+    movs r3, #1
+    ldr r1, [pc, #0x1ec]
+    ldr r0, [pc, #0x1ec]
+    strb.w r3, [sp, #8]
+    add r2, sp, #8
+.L829518c_08295158:
+    bl ext_081fd558
+    mov r4, r0
+    b .L82951d4_08295158
+.L8295194_08295158:
+    cbnz r3, .L82951a4_08295158
+    ldr r2, [pc, #0x1e0]
+    movw.w r3, #0x38b
+    add.w r1, r2, #0x5e
+    bl ext_081fc7fc
+.L82951a4_08295158:
+    mov r0, r5
+    bl ext_08281a7a
+    mov r3, r6
+    str r0, [sp]
+    ldr r1, [pc, #0x1cc]
+    mov r4, r0
+    movs r2, #2
+    ldr r0, [pc, #0x1ac]
+    bl ext_081fc33c
+    ldr r3, [pc, #0x1c4]
+    cmp r6, r3
+    beq .L829529c_08295158
+    bhi .L82951dc_08295158
+    subw.w r3, r3, #0x342
+    cmp r6, r3
+    beq .L829521c_08295158
+    addw.w r3, r3, #0x333
+    cmp r6, r3
+    beq.w .L8295316_08295158
+.L82951d4_08295158:
+    mov r0, r4
+    add sp, #0x10
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L82951dc_08295158:
+    ldr r3, [pc, #0x1a4]
+    cmp r6, r3
+    bne .L82951d4_08295158
+    ldrb r3, [r5, #5]
+    ldrb r0, [r5, #6]
+    ldrb r6, [r5, #4]
+    orr.w r0, r3, r0, lsl #8
+    bl ext_08275274
+    ldr r3, [pc, #0x194]
+    ldr r1, [pc, #0x198]
+    mov r2, r0
+    ldr r0, [r3]
+    bl ext_08281ef2
+    mov r5, r0
+    cbnz r0, .L829520e_08295158
+    ldr r2, [pc, #0x18c]
+    movw.w r3, #0x3ff
+    add.w r1, r2, #0x5e
+    bl ext_081fc7fc
+.L829520e_08295158:
+    ldr r0, [pc, #0x184]
+    str r5, [sp, #8]
+    strb.w r6, [sp, #0xc]
+    add r2, sp, #8
+    mov r1, r4
+    b .L829518c_08295158
+.L829521c_08295158:
+    ldr r6, [pc, #0x168]
+    ldr r1, [pc, #0x16c]
+    ldr r0, [r6]
+    mov r2, r7
+    bl ext_08281ef2
+    movs r3, #0
+    mov r5, r0
+    str r3, [sp, #8]
+    cbz r4, .L8295260_08295158
+    cmp r4, #0x84
+    beq .L829525c_08295158
+    ldr r3, [pc, #0x160]
+    cmp r4, #0x22
+    it eq
+    moveq r4, r3
+.L829523c_08295158:
+    cmp r5, #0
+    beq .L82951d4_08295158
+    ldr r1, [r5, #4]
+    str r4, [sp]
+    movs r3, #0
+    mov r2, r3
+    adds r1, #0x23
+    movs r0, #0x40
+    bl ext_0826e2f8
+    movs r3, #0
+    strb r3, [r6, #9]
+.L8295254_08295158:
+    str r5, [sp, #8]
+    add r2, sp, #8
+    mov r1, r4
+    b .L8295294_08295158
+.L829525c_08295158:
+    ldr r4, [pc, #0x138]
+    b .L829523c_08295158
+.L8295260_08295158:
+    bl ext_0826bba8
+    mov r8, r0
+    cmp r0, #0
+    bne .L82951d4_08295158
+    ldrb r3, [r6, #9]
+    cmp r3, #0
+    beq .L82951d4_08295158
+    bl ext_0826e178
+    mov r3, r0
+    cbz r0, .L8295298_08295158
+    ldr r1, [pc, #0x120]
+    ldr r0, [pc, #0xe8]
+    movs r2, #1
+    bl ext_081fc33c
+    mov r1, r8
+    mov r0, r7
+    bl ext_08296680
+    ldr r1, [pc, #0x10c]
+.L829528c_08295158:
+    str r5, [sp, #8]
+    movs r3, #0
+    strb r3, [r6, #9]
+    add r2, sp, #8
+.L8295294_08295158:
+    ldr r0, [pc, #0x108]
+    b .L829518c_08295158
+.L8295298_08295158:
+    mov r1, r0
+    b .L829528c_08295158
+.L829529c_08295158:
+    ldrb r0, [r5, #5]
+    ldrb r3, [r5, #4]
+    ldr.w r8, [pc, #0xe4]
+    orr.w r0, r3, r0, lsl #8
+    bl ext_08275274
+    movs r5, #0
+    mov r6, r0
+    str r5, [sp, #8]
+    cbnz r4, .L8295304_08295158
+    cbz r0, .L8295308_08295158
+    bl ext_0826e178
+    ldr r1, [pc, #0xd0]
+    mov r7, r0
+    mov r2, r6
+    ldr.w r0, [r8]
+    bl ext_08281ef2
+    mov r5, r0
+    cbz r7, .L829530a_08295158
+    mov r3, r7
+    ldr r1, [pc, #0xcc]
+    ldr r0, [pc, #0x90]
+    ldr r7, [pc, #0xc4]
+    movs r2, #1
+    bl ext_081fc33c
+    mov r1, r4
+    mov r0, r6
+    bl ext_08296680
+.L82952e2_08295158:
+    movs r3, #0
+    str r4, [sp]
+    mov r2, r3
+    add.w r1, r6, #0x23
+    movs r0, #0x40
+    bl ext_0826e2f8
+    cmp r4, #0x84
+    beq .L8295312_08295158
+    sub.w r0, r4, #0x22
+    ldr r4, [pc, #0x9c]
+    cmp r0, #1
+    it hi
+    movhi r4, r7
+    b .L829530a_08295158
+.L8295304_08295158:
+    mov r7, r4
+    b .L82952e2_08295158
+.L8295308_08295158:
+    mov r5, r4
+.L829530a_08295158:
+    movs r3, #0
+    strb.w r3, [r8, #9]
+    b .L8295254_08295158
+.L8295312_08295158:
+    ldr r4, [pc, #0x84]
+    b .L829530a_08295158
+.L8295316_08295158:
+    ldrb r6, [r5, #6]
+    cmp r6, #1
+    bhi .L829535e_08295158
+    ldrb r3, [r5, #4]
+    ldrb r0, [r5, #5]
+    orr.w r0, r3, r0, lsl #8
+    bl ext_08275274
+    ldr r3, [pc, #0x5c]
+    ldr r1, [pc, #0x60]
+    mov r2, r0
+    ldr r0, [r3]
+    bl ext_08281ef2
+    cbz r0, .L8295346_08295158
+    ldrsb.w r3, [r0, #0xc]
+    ldrb r2, [r0, #0xc]
+    cmp r3, #0
+    bge .L8295346_08295158
+    eor.w r2, r2, #0x80
+    strb r2, [r0, #0xc]
+.L8295346_08295158:
+    ands.w r3, r6, #1
+    itt ne
+    addne r3, r6, #1
+    lsrne r3, r3, #1
+    str r0, [sp, #8]
+    strb.w r3, [sp, #0xc]
+    ldr r0, [pc, #0x4c]
+    add r2, sp, #8
+    mov r1, r4
+    b .L829518c_08295158
+.L829535e_08295158:
+    movs r0, #0
+    b .L8295346_08295158
+    nop
+    .word 0x0832e2e4  @ pool +0x20c
+    .word 0x0603114c  @ pool +0x210
+    .word 0x060e2d34  @ pool +0x214
+    .word 0x03fffff1  @ pool +0x218
+    .word 0x24000003  @ pool +0x21c
+    .word 0x060e2da7  @ pool +0x220
+    .word 0x060310fd  @ pool +0x224
+    .word 0x0c0100fc  @ pool +0x228
+    .word 0x0c0103ff  @ pool +0x22c
+    .word 0x1424193c  @ pool +0x230
+    .word 0x082950e9  @ pool +0x234
+    .word 0x060e2e0c  @ pool +0x238
+    .word 0x5000000b  @ pool +0x23c
+    .word 0x03fffffa  @ pool +0x240
+    .word 0x0603109a  @ pool +0x244
+    .word 0x50000007  @ pool +0x248
+    .word 0x5000000a  @ pool +0x24c
+    .size aws_mce_event_handler__08295158, .-aws_mce_event_handler__08295158
+
+/*
+ * bt_aws_mce_allocate_channel — flash 0x082953B0 (app+0xCB3B0), 64 bytes (code + literal pool; census extent 52 B), non-leaf.
+ *
+ * Behaviour: Allocates an AWS-MCE channel: takes a 0x14-byte channel block from the AWS pool (0x082828F4, id 0xD), zeroes it (0x0828380C) and sets the low nibble of the flags byte at +0xF to 7; returns the block or NULL.
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_aws_mce_allocate_channel' [confidence: evidence]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082953b0, "ax", %progbits
+    .global bt_aws_mce_allocate_channel
+    .type bt_aws_mce_allocate_channel, %function
+bt_aws_mce_allocate_channel:
+    .global func_082953b0
+    .type func_082953b0, %function
+func_082953b0:
+    push {r4, lr}
+    ldr r1, [pc, #0x30]
+    movs r2, #0x66
+    movs r0, #0xd
+    bl ext_082828f4
+    ldr r1, [pc, #0x28]
+    mov r4, r0
+    mov r3, r0
+    movs r2, #1
+    ldr r0, [pc, #0x24]
+    bl ext_081fc310
+    cbz r4, .L82953e0_082953b0
+    movs r2, #0x14
+    movs r1, #0
+    mov r0, r4
+    bl ext_0828380c
+    ldrb r3, [r4, #0xf]
+    movs r2, #7
+    bfi.w r3, r2, #0, #4
+    strb r3, [r4, #0xf]
+.L82953e0_082953b0:
+    mov r0, r4
+    pop {r4, pc}
+    .word 0x0832e2ee  @ pool +0x34
+    .word 0x060319c7  @ pool +0x38
+    .word 0x0832e2e4  @ pool +0x3c
+    .size bt_aws_mce_allocate_channel, .-bt_aws_mce_allocate_channel
+
+/*
+ * aws_mce_peer_addr_equal__082953fc — flash 0x082953FC (app+0xCB3FC), 56 bytes (code + literal pool; census extent 46 B), non-leaf.
+ *
+ * Behaviour: Compares a 6-byte address at arg+0x23 against the local address obtained from 0x08277978 (6-byte compare via 0x08283808) and returns 1 when they are equal, 0 otherwise (CLZ-based boolean).
+ * Registers: saves {r0, r1, r2, r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082953fc, "ax", %progbits
+    .global aws_mce_peer_addr_equal__082953fc
+    .type aws_mce_peer_addr_equal__082953fc, %function
+aws_mce_peer_addr_equal__082953fc:
+    .global func_082953fc
+    .type func_082953fc, %function
+func_082953fc:
+    push {r0, r1, r2, r4, r5, lr}
+    mov r5, r0
+    bl ext_08277978
+    movs r2, #6
+    mov r1, r0
+    add.w r0, r5, #0x23
+    bl ext_08283808
+    clz.w r4, r0
+    lsrs r4, r4, #5
+    ldr r1, [pc, #0x14]
+    ldr r0, [pc, #0x14]
+    str r4, [sp]
+    mov r3, r5
+    movs r2, #2
+    bl ext_081fc310
+    mov r0, r4
+    add sp, #0xc
+    pop {r4, r5, pc}
+    nop
+    .word 0x06031971  @ pool +0x30
+    .word 0x0832e2e4  @ pool +0x34
+    .size aws_mce_peer_addr_equal__082953fc, .-aws_mce_peer_addr_equal__082953fc
+
+/*
+ * bt_aws_mce_free_channel — flash 0x08295454 (app+0xCB454), 56 bytes (code + literal pool; census extent 50 B), non-leaf.
+ *
+ * Behaviour: Frees an AWS-MCE channel: if the channel's state byte at +0xD is 1 it first releases the sub-resource at channel+4 (0x0827522C) and clears the state, then zeroes the 0x14-byte block (0x0828380C) and returns it to the AWS pool (0x0828298C, id 0xD).
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: the function's own literal pool references its name string 'bt_aws_mce_free_channel' [confidence: evidence]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295454, "ax", %progbits
+    .global bt_aws_mce_free_channel
+    .type bt_aws_mce_free_channel, %function
+bt_aws_mce_free_channel:
+    .global func_08295454
+    .type func_08295454, %function
+func_08295454:
+    push {r4, lr}
+    mov r4, r0
+    cbz r0, .L8295484_08295454
+    ldrb r3, [r0, #0xd]
+    cmp r3, #1
+    bne .L829546a_08295454
+    ldr r0, [r0, #4]
+    bl ext_0827522c
+    movs r3, #0
+    strb r3, [r4, #0xd]
+.L829546a_08295454:
+    movs r2, #0x14
+    movs r1, #0
+    mov r0, r4
+    bl ext_0828380c
+    mov r1, r4
+    ldr r2, [pc, #0x10]
+    pop.w {r4, lr}
+    movs r3, #0xb0
+    movs r0, #0xd
+    b.w ext_0828298c
+.L8295484_08295454:
+    pop {r4, pc}
+    nop
+    .word 0x0832e30a  @ pool +0x34
+    .size bt_aws_mce_free_channel, .-bt_aws_mce_free_channel
+
+/*
+ * aws_mce_context_reset__0829548c — flash 0x0829548C (app+0xCB48C), 40 bytes (code + literal pool; census extent 26 B), non-leaf.
+ *
+ * Behaviour: Resets the AWS-MCE global context (0x1424193C): zeroes its 0x14-byte head (0x082665C0) and logs the reset through the AWS module id.
+ * Registers: saves {r3, lr}; returns per the body; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0829548c, "ax", %progbits
+    .global aws_mce_context_reset__0829548c
+    .type aws_mce_context_reset__0829548c, %function
+aws_mce_context_reset__0829548c:
+    .global func_0829548c
+    .type func_0829548c, %function
+func_0829548c:
+    push {r3, lr}
+    movs r2, #0x14
+    movs r1, #0
+    ldr r0, [pc, #0x14]
+    bl ext_082665c0
+    pop.w {r3, lr}
+    ldr r1, [pc, #0xc]
+    ldr r0, [pc, #0x10]
+    movs r2, #0
+    b.w ext_081fc310
+    nop
+    .word 0x1424193c  @ pool +0x1c
+    .word 0x06030f27  @ pool +0x20
+    .word 0x0832e2e4  @ pool +0x24
+    .size aws_mce_context_reset__0829548c, .-aws_mce_context_reset__0829548c
+
+/*
+ * aws_mce_context_set_byte10__082954b4 — flash 0x082954B4 (app+0xCB4B4), 40 bytes (code + literal pool; census extent 26 B), non-leaf.
+ *
+ * Behaviour: Stores the argument byte into the AWS-MCE global context (0x1424193C) at offset +0x10, logging the change through the AWS module id. The RHOS partner-state path (0x082954DC) sets this byte for link types 0x34/0x38.
+ * Registers: saves {r0, r1, r2, r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082954b4, "ax", %progbits
+    .global aws_mce_context_set_byte10__082954b4
+    .type aws_mce_context_set_byte10__082954b4, %function
+aws_mce_context_set_byte10__082954b4:
+    .global func_082954b4
+    .type func_082954b4, %function
+func_082954b4:
+    push {r0, r1, r2, r4, r5, lr}
+    ldr r5, [pc, #0x18]
+    str r0, [sp]
+    mov r4, r0
+    ldrb r3, [r5, #0x10]
+    ldr r1, [pc, #0x14]
+    ldr r0, [pc, #0x14]
+    movs r2, #2
+    bl ext_081fc310
+    strb r4, [r5, #0x10]
+    add sp, #0xc
+    pop {r4, r5, pc}
+    nop
+    .word 0x1424193c  @ pool +0x1c
+    .word 0x06030ee9  @ pool +0x20
+    .word 0x0832e2e4  @ pool +0x24
+    .size aws_mce_context_set_byte10__082954b4, .-aws_mce_context_set_byte10__082954b4
+
+/*
+ * aws_mce_partner_state_update__082954dc — flash 0x082954DC (app+0xCB4DC), 80 bytes (code + literal pool; census extent 66 B), non-leaf.
+ *
+ * Behaviour: Records the AWS partner state for a channel: looks the channel up (0x082950F2), stores the found/not-found result byte into the AWS global at +8, and for link types 0x34/0x38 sets the AWS context byte via aws_mce_context_set_byte10 (0x082954B4). This is the function the RHOS retry check (0x081FA390) calls.
+ * Registers: saves {r3, r4, r5, lr}; returns per the body; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082954dc, "ax", %progbits
+    .global aws_mce_partner_state_update__082954dc
+    .type aws_mce_partner_state_update__082954dc, %function
+aws_mce_partner_state_update__082954dc:
+    .global func_082954dc
+    .type func_082954dc, %function
+func_082954dc:
+    push {r3, r4, r5, lr}
+    mov r4, r0
+    bl ext_082832d0
+    mov r0, r4
+    bl ext_082950f2
+    cmp r0, #0
+    ite ne
+    movne r5, r4
+    moveq r5, #0
+    mov r0, r5
+    bl ext_08277480
+    ldr r3, [pc, #0x24]
+    cmp r4, #0x38
+    strb r5, [r3, #8]
+    beq .L8295504_082954dc
+    cmp r4, #0x34
+    bne .L829550a_082954dc
+.L8295504_082954dc:
+    movs r0, #1
+    bl ext_082954b4
+.L829550a_082954dc:
+    mov r3, r4
+    ldr r1, [pc, #0x14]
+    ldr r0, [pc, #0x18]
+    movs r2, #1
+    bl ext_081fc310
+    pop.w {r3, r4, r5, lr}
+    b.w ext_082832ec
+    nop
+    .word 0x1424193c  @ pool +0x44
+    .word 0x06031933  @ pool +0x48
+    .word 0x0832e2e4  @ pool +0x4c
+    .size aws_mce_partner_state_update__082954dc, .-aws_mce_partner_state_update__082954dc
+
+/*
+ * aws_mce_channel_event__0829552c — flash 0x0829552C (app+0xCB52C), 180 bytes (code + literal pool; census extent 148 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE channel event helper: resolves the GAP connection belonging to the channel (0x08277440/0x08277490) and posts the channel event through the AWS log/message layer (0x081FC310, 0x082832D0/0x082832EC).
+ * Registers: saves {r0, r1, r2, r3, r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0829552c, "ax", %progbits
+    .global aws_mce_channel_event__0829552c
+    .type aws_mce_channel_event__0829552c, %function
+aws_mce_channel_event__0829552c:
+    .global func_0829552c
+    .type func_0829552c, %function
+func_0829552c:
+    push {r0, r1, r2, r3, r4, r5, r6, lr}
+    movs r3, #0xff
+    mov r5, r0
+    strb.w r3, [sp, #0xf]
+    mov r6, r1
+    bl ext_082832d0
+    mov r1, r5
+    movs r0, #0xd
+    bl ext_08282898
+    ldr r3, [pc, #0x78]
+    ldrb r3, [r3, #8]
+    cmp r3, #0x40
+    beq .L8295562_0829552c
+    ldr r1, [pc, #0x74]
+    movs r2, #1
+.L8295550_0829552c:
+    ldr r0, [pc, #0x74]
+    ldr r4, [pc, #0x78]
+    bl ext_081fc310
+    bl ext_082832ec
+.L829555c_0829552c:
+    mov r0, r4
+    add sp, #0x10
+    pop {r4, r5, r6, pc}
+.L8295562_0829552c:
+    cbz r0, .L829556c_0829552c
+    ldr r1, [pc, #0x68]
+    mov r3, r5
+    movs r2, #1
+    b .L8295550_0829552c
+.L829556c_0829552c:
+    ldr r0, [r5, #4]
+    add.w r1, sp, #0xf
+    bl ext_08277440
+    mov r4, r0
+    cbz r0, .L829558c_0829552c
+    ldr r1, [pc, #0x58]
+    ldr r0, [pc, #0x48]
+    mov r3, r5
+    movs r2, #1
+    bl ext_081fc310
+.L8295586_0829552c:
+    bl ext_082832ec
+    b .L829555c_0829552c
+.L829558c_0829552c:
+    ldrb.w r1, [sp, #0xf]
+    ldr r0, [r5, #4]
+    orrs r1, r6
+    bl ext_08277490
+    ldrb.w r3, [sp, #0xf]
+    str r0, [sp, #4]
+    orrs r3, r6
+    mov r4, r0
+    str r3, [sp]
+    ldr r1, [pc, #0x30]
+    ldr r0, [pc, #0x20]
+    mov r3, r5
+    movs r2, #3
+    bl ext_081fc310
+    cbz r4, .L82955b8_0829552c
+    ldr r3, [pc, #0x28]
+    cmp r4, r3
+    bne .L8295586_0829552c
+.L82955b8_0829552c:
+    orn.w r6, r6, #0x7f
+    strb r6, [r5, #0xc]
+    b .L8295586_0829552c
+    .word 0x1424193c  @ pool +0x94
+    .word 0x060318ea  @ pool +0x98
+    .word 0x0832e2e4  @ pool +0x9c
+    .word 0x03fffff1  @ pool +0xa0
+    .word 0x060318a2  @ pool +0xa4
+    .word 0x06031851  @ pool +0xa8
+    .word 0x060317f0  @ pool +0xac
+    .word 0x03fffff9  @ pool +0xb0
+    .size aws_mce_channel_event__0829552c, .-aws_mce_channel_event__0829552c
+
+/*
+ * aws_mce_report_send__082955e0 — flash 0x082955E0 (app+0xCB5E0), 204 bytes (code + literal pool; census extent 168 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE report send path: gated on the AWS global's partner byte (+8) and the channel lookup (0x082950F2); resolves the payload buffer (0x082752BC) and posts the report through 0x08281EF2.
+ * Registers: saves {r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082955e0, "ax", %progbits
+    .global aws_mce_report_send__082955e0
+    .type aws_mce_report_send__082955e0, %function
+aws_mce_report_send__082955e0:
+    .global func_082955e0
+    .type func_082955e0, %function
+func_082955e0:
+    push {r4, r5, r6, r7, lr}
+    ldr r4, [pc, #0xa4]
+    sub sp, #0x14
+    mov r7, r0
+    mov r5, r1
+    bl ext_082832d0
+    ldrb r0, [r4, #8]
+    bl ext_082950f2
+    mov r2, r0
+    cbnz r0, .L8295608_082955e0
+    ldr r1, [pc, #0x90]
+.L82955fa_082955e0:
+    ldr r0, [pc, #0x94]
+    bl ext_081fc310
+.L8295600_082955e0:
+    bl ext_082832ec
+    ldr r0, [pc, #0x8c]
+    b .L8295632_082955e0
+.L8295608_082955e0:
+    mov r0, r5
+    bl ext_082752bc
+    cbz r0, .L8295636_082955e0
+    mov r2, r0
+    str r0, [sp, #0xc]
+    ldr r1, [pc, #0x80]
+    ldr r0, [r4]
+    bl ext_08281ef2
+    ldr r3, [sp, #0xc]
+    cbz r0, .L8295636_082955e0
+    ldr r1, [pc, #0x78]
+    str r0, [sp]
+    movs r2, #2
+    ldr r0, [pc, #0x68]
+    bl ext_081fc310
+    bl ext_082832ec
+    movs r0, #0
+.L8295632_082955e0:
+    add sp, #0x14
+    pop {r4, r5, r6, r7, pc}
+.L8295636_082955e0:
+    bl ext_082953b0
+    mov r4, r0
+    cbnz r0, .L8295644_082955e0
+    ldr r1, [pc, #0x60]
+    mov r2, r0
+    b .L82955fa_082955e0
+.L8295644_082955e0:
+    mov r0, r5
+    bl ext_08275c98
+    mov r6, r0
+    cbnz r0, .L8295660_082955e0
+    mov r2, r0
+    ldr r1, [pc, #0x50]
+    ldr r0, [pc, #0x3c]
+    bl ext_081fc310
+    mov r0, r4
+    bl ext_08295454
+    b .L8295600_082955e0
+.L8295660_082955e0:
+    str r0, [r4, #4]
+    movs r2, #1
+    ldr r0, [pc, #0x20]
+    mov r1, r4
+    movs r5, #0
+    bl ext_08281ea4
+    ldr r0, [pc, #0x20]
+    ldr r1, [pc, #0x34]
+    str r4, [r7]
+    mov r3, r6
+    movs r2, #3
+    strd.w r4, r5, [sp]
+    bl ext_081fc310
+    bl ext_082832ec
+    mov r0, r5
+    b .L8295632_082955e0
+    .word 0x1424193c  @ pool +0xa8
+    .word 0x060317ab  @ pool +0xac
+    .word 0x0832e2e4  @ pool +0xb0
+    .word 0x03fffff1  @ pool +0xb4
+    .word 0x082950e9  @ pool +0xb8
+    .word 0x0603174c  @ pool +0xbc
+    .word 0x06031706  @ pool +0xc0
+    .word 0x060316bc  @ pool +0xc4
+    .word 0x06031659  @ pool +0xc8
+    .size aws_mce_report_send__082955e0, .-aws_mce_report_send__082955e0
+
+/*
+ * aws_mce_channel_find__082956ac — flash 0x082956AC (app+0xCB6AC), 128 bytes (code + literal pool; census extent 102 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE channel find: hashes/looks the key up via 0x08281EF2 and, on a hit, returns the channel-table entry (table id 0xD via 0x08282898); logs and returns the AWS global on a miss.
+ * Registers: saves {r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082956ac, "ax", %progbits
+    .global aws_mce_channel_find__082956ac
+    .type aws_mce_channel_find__082956ac, %function
+aws_mce_channel_find__082956ac:
+    .global func_082956ac
+    .type func_082956ac, %function
+func_082956ac:
+    push {r4, r5, lr}
+    ldr r3, [pc, #0x64]
+    ldr r1, [pc, #0x64]
+    sub sp, #0x14
+    mov r2, r0
+    mov r4, r0
+    ldr r0, [r3]
+    bl ext_08281ef2
+    str r0, [sp, #0xc]
+    bl ext_082832d0
+    ldr r3, [sp, #0xc]
+    cbnz r3, .L82956e0_082956ac
+.L82956c8_082956ac:
+    ldr r1, [pc, #0x50]
+    ldr r0, [pc, #0x54]
+    str r4, [sp]
+    movs r2, #2
+    bl ext_081fc310
+    bl ext_082832ec
+    ldr r4, [pc, #0x48]
+.L82956da_082956ac:
+    mov r0, r4
+    add sp, #0x14
+    pop {r4, r5, pc}
+.L82956e0_082956ac:
+    mov r1, r3
+    movs r0, #0xd
+    str r3, [sp, #0xc]
+    bl ext_08282898
+    ldr r3, [sp, #0xc]
+    cmp r0, #0
+    bne .L82956c8_082956ac
+    ldr r5, [r3, #4]
+    movs r1, #0x15
+    mov r0, r5
+    bl ext_08275ff8
+    ldr r3, [sp, #0xc]
+    ldr r1, [pc, #0x28]
+    strd.w r5, r0, [sp]
+    mov r4, r0
+    movs r2, #3
+    ldr r0, [pc, #0x18]
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L82956da_082956ac
+    nop
+    .word 0x1424193c  @ pool +0x68
+    .word 0x08281ee1  @ pool +0x6c
+    .word 0x06031600  @ pool +0x70
+    .word 0x0832e2e4  @ pool +0x74
+    .word 0x03fffff1  @ pool +0x78
+    .word 0x06031598  @ pool +0x7c
+    .size aws_mce_channel_find__082956ac, .-aws_mce_channel_find__082956ac
+
+/*
+ * aws_mce_state_proc__08295798 — flash 0x08295798 (app+0xCB798), 484 bytes (code + literal pool; census extent 444 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE state procedure (484 B): the MCE library's state handler; works over the channel table and the peer table scan (0x08296290) and its sibling helper 0x0829572C.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295798, "ax", %progbits
+    .global aws_mce_state_proc__08295798
+    .type aws_mce_state_proc__08295798, %function
+aws_mce_state_proc__08295798:
+    .global func_08295798
+    .type func_08295798, %function
+func_08295798:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    sub sp, #0x1c
+    mov r5, r0
+    ldrh.w fp, [sp, #0x40]
+    str r2, [sp, #0x14]
+    mov r6, r1
+    mov sl, r3
+    bl ext_082832d0
+    cbnz r5, .L82957be_08295798
+.L82957b0_08295798:
+    bl ext_082832ec
+    ldr r4, [pc, #0x19c]
+.L82957b6_08295798:
+    mov r0, r4
+    add sp, #0x1c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L82957be_08295798:
+    mov r1, r5
+    movs r0, #0xd
+    bl ext_08282898
+    cmp r0, #0
+    bne .L82957b0_08295798
+    ldr r2, [sp, #0x14]
+    mov r1, r6
+    mov r0, r5
+    bl ext_0829572c
+    mov r4, r0
+    cbz r0, .L82957f0_08295798
+    ldrb r3, [r5, #0xc]
+    str r3, [sp]
+    ldr r3, [pc, #0x178]
+    ldr r1, [pc, #0x17c]
+    ldrb r3, [r3, #8]
+    ldr r0, [pc, #0x17c]
+    movs r2, #2
+    bl ext_081fc310
+.L82957ea_08295798:
+    bl ext_082832ec
+    b .L82957b6_08295798
+.L82957f0_08295798:
+    ldrb r3, [r6]
+    cmp r3, #0x81
+    beq .L8295846_08295798
+    cmp r3, #0x87
+    bne .L8295804_08295798
+    ldr r0, [r5, #4]
+    bl ext_08296290
+    adds r4, r0, #5
+    uxth r4, r4
+.L8295804_08295798:
+    ldrh r3, [r6, #2]
+    ldr r1, [pc, #0x15c]
+    add.w sb, fp, #4
+    add.w r0, r3, sb
+    add r4, r0
+    uxth r4, r4
+    adds r7, r4, #3
+    strd.w r3, r4, [sp, #4]
+    bic.w r7, r7, #3
+    ldrb r3, [r6]
+    str r3, [sp]
+    ldr r0, [pc, #0x13c]
+    mov r3, r5
+    movs r2, #4
+    uxth r7, r7
+    bl ext_081fc310
+    cmp.w r7, #0x3f0
+    bls .L829584a_08295798
+.L8295834_08295798:
+    ldr r1, [pc, #0x130]
+    ldr r0, [pc, #0x128]
+    ldr r4, [pc, #0x130]
+    movs r2, #0
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L82957b6_08295798
+.L8295846_08295798:
+    movs r4, #2
+    b .L8295804_08295798
+.L829584a_08295798:
+    cmp.w r7, #0x1fc
+    bhi .L8295878_08295798
+.L8295850_08295798:
+    ldrb r3, [r6]
+    cmp r3, #0x88
+    beq .L8295882_08295798
+.L8295856_08295798:
+    add.w r1, r7, #9
+    movs r0, #0
+    bl ext_08281af0
+    add.w r8, r0, #9
+    cbnz r0, .L829588a_08295798
+    mov r2, r0
+    ldr r1, [pc, #0x104]
+    ldr r0, [pc, #0xf4]
+    ldr r4, [pc, #0x104]
+    bl ext_081fc310
+    bl ext_082832ec
+    b .L82957b6_08295798
+.L8295878_08295798:
+    bl ext_0826bbac
+    cmp r0, #0
+    beq .L8295850_08295798
+    b .L8295834_08295798
+.L8295882_08295798:
+    ldrh r3, [r6, #2]
+    cmp r3, #3
+    bls .L8295856_08295798
+    b .L8295834_08295798
+.L829588a_08295798:
+    ldrb r3, [r6]
+    strb r3, [r0, #9]
+    ldrb r3, [r5, #0xf]
+    strb r7, [r0, #0xb]
+    subs r4, r7, r4
+    lsls r4, r4, #2
+    and.w r3, r3, #0xf
+    and.w r4, r4, #0xc
+    orr.w r4, r4, r3, lsl #4
+    lsrs r3, r7, #8
+    strb r4, [r0, #0xa]
+    strb r3, [r0, #0xc]
+    cmp.w fp, #0
+    beq .L82958be_08295798
+    cmp.w sl, #0
+    beq .L82958be_08295798
+    mov r2, fp
+    mov r1, sl
+    adds r0, #0xd
+    bl ext_08283798
+.L82958be_08295798:
+    ldrb r3, [r6]
+    cmp r3, #0x81
+    add.w r4, r8, sb
+    bne .L8295924_08295798
+    ldr r0, [r5, #4]
+    adds r0, #0x23
+    bl ext_08297fa0
+    strh r0, [r5, #8]
+    strb.w r0, [r8, sb]
+    lsrs r0, r0, #8
+    strb r0, [r4, #1]
+    adds r4, #2
+.L82958dc_08295798:
+    ldrh r2, [r6, #2]
+    ldr r1, [r6, #4]
+    mov r0, r4
+    bl ext_08283798
+    ldr r3, [sp, #0x14]
+    cbz r3, .L829594c_08295798
+    ldrb r2, [r6]
+    add.w r3, r2, #0x7f
+    uxtb r3, r3
+    cmp r3, #1
+    bls .L8295950_08295798
+    cmp r2, #0x85
+    ite ne
+    movne r1, #8
+    moveq r1, #9
+.L82958fe_08295798:
+    ldr r0, [r5, #4]
+    mov r3, r7
+    mov r2, r8
+    bl ext_08279fc0
+    mov r4, r0
+    cbz r0, .L8295914_08295798
+    ldr r3, [pc, #0x68]
+    cmp r0, r3
+    bne.w .L82957ea_08295798
+.L8295914_08295798:
+    ldrb r3, [r5, #0xf]
+    adds r2, r3, #1
+    and.w r2, r2, #7
+    bfi.w r3, r2, #0, #4
+    strb r3, [r5, #0xf]
+    b .L82957ea_08295798
+.L8295924_08295798:
+    cmp r3, #0x87
+    bne .L82958dc_08295798
+    movs r3, #2
+    strb.w r3, [r8, sb]
+    movs r3, #0
+    strb r3, [r4, #1]
+    adds r1, r4, #2
+    ldr r0, [r5, #4]
+    bl ext_08296330
+    movs r3, #0x11
+    strb r3, [r0]
+    ldrh r3, [r6, #2]
+    strb r3, [r0, #1]
+    ldrh r3, [r6, #2]
+    lsrs r3, r3, #8
+    strb r3, [r0, #2]
+    adds r4, r0, #3
+    b .L82958dc_08295798
+.L829594c_08295798:
+    movs r1, #8
+    b .L82958fe_08295798
+.L8295950_08295798:
+    movs r1, #9
+    b .L82958fe_08295798
+    .word 0x03fffff1  @ pool +0x1bc
+    .word 0x1424193c  @ pool +0x1c0
+    .word 0x060314bd  @ pool +0x1c4
+    .word 0x0832e2e4  @ pool +0x1c8
+    .word 0x06031455  @ pool +0x1cc
+    .word 0x0603140e  @ pool +0x1d0
+    .word 0x03fffffa  @ pool +0x1d4
+    .word 0x060313d8  @ pool +0x1d8
+    .word 0x03fffff2  @ pool +0x1dc
+    .word 0x03fffff9  @ pool +0x1e0
+    .size aws_mce_state_proc__08295798, .-aws_mce_state_proc__08295798
+
+/*
+ * aws_mce_link_proc__08295a78 — flash 0x08295A78 (app+0xCBA78), 216 bytes (code + literal pool; census extent 188 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE link procedure (216 B): handles a link-level MCE step via its sibling helpers 0x0829598C and 0x08296238 and the channel table (0x08281EF2).
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295a78, "ax", %progbits
+    .global aws_mce_link_proc__08295a78
+    .type aws_mce_link_proc__08295a78, %function
+aws_mce_link_proc__08295a78:
+    .global func_08295a78
+    .type func_08295a78, %function
+func_08295a78:
+    push.w {r4, r5, r6, r7, r8, sb, sl, lr}
+    mov r3, r0
+    ldrh.w sl, [r1, #6]
+    ldr r0, [pc, #0xb0]
+    ldrh.w r8, [r1, #4]
+    ldrb r6, [r0, #8]
+    ldr r0, [r0]
+    sub sp, #0x20
+    mov r2, r3
+    mov r7, r1
+    add.w r4, r1, sl
+    ldr r1, [pc, #0xa0]
+    str r3, [sp, #0xc]
+    bl ext_08281ef2
+    ldr r3, [sp, #0xc]
+    mov r5, r0
+    cbz r6, .L8295aa6_08295a78
+    cbnz r0, .L8295aba_08295a78
+.L8295aa6_08295a78:
+    ldr r1, [pc, #0x94]
+    ldr r0, [pc, #0x94]
+    str r6, [sp]
+    movs r2, #2
+    bl ext_081fc310
+.L8295ab2_08295a78:
+    ldr r0, [pc, #0x90]
+.L8295ab4_08295a78:
+    add sp, #0x20
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L8295aba_08295a78:
+    cmp r6, #0x40
+    bne .L8295ac4_08295a78
+    mov r0, r3
+    bl ext_082753e4
+.L8295ac4_08295a78:
+    mov r1, r4
+    mov r0, r5
+    bl ext_0829598c
+    cmp r0, #0
+    bne .L8295ab2_08295a78
+    add.w sb, r7, r8
+    sub.w r8, r8, sl
+    ldr.w sl, [pc, #0x70]
+    uxth.w r8, r8
+.L8295ae0_08295a78:
+    cmp r4, sb
+    bhs .L8295b14_08295a78
+    ldrsb.w r2, [r4]
+    ldrb r3, [r4]
+    cmp r2, #0
+    bge .L8295b14_08295a78
+    cmp r3, #0x87
+    bne .L8295b18_08295a78
+    ands.w r0, r6, #0x20
+    bne .L8295b06_08295a78
+    ldr r2, [pc, #0x4c]
+    mov.w r3, #0x26c
+    add.w r1, r2, #0x5e
+    bl ext_081fc7fc
+.L8295b06_08295a78:
+    mov r0, r5
+    mov r1, r7
+    bl ext_08296238
+    ldr r0, [r5, #4]
+    bl ext_08296654
+.L8295b14_08295a78:
+    movs r0, #0
+    b .L8295ab4_08295a78
+.L8295b18_08295a78:
+    mov r2, r4
+    add r1, sp, #0x18
+    mov r3, r8
+    mov r0, r5
+    bl ext_08295a08
+    add r2, sp, #0x14
+    mov r4, r0
+    movs r1, #0
+    mov r0, sl
+    str r5, [sp, #0x14]
+    bl ext_081fd558
+    b .L8295ae0_08295a78
+    .word 0x1424193c  @ pool +0xbc
+    .word 0x082950e9  @ pool +0xc0
+    .word 0x0603138b  @ pool +0xc4
+    .word 0x0832e2e4  @ pool +0xc8
+    .word 0x03fffff1  @ pool +0xcc
+    .word 0x060e2f86  @ pool +0xd0
+    .word 0x50000005  @ pool +0xd4
+    .size aws_mce_link_proc__08295a78, .-aws_mce_link_proc__08295a78
+
+/*
+ * aws_mce_msg_proc__08295b50 — flash 0x08295B50 (app+0xCBB50), 192 bytes (code + literal pool; census extent 158 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE message procedure (192 B): processes an MCE message buffer (descriptor via 0x082752BC) and forwards it through 0x08281EF2, logging through the AWS module id.
+ * Registers: saves {r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295b50, "ax", %progbits
+    .global aws_mce_msg_proc__08295b50
+    .type aws_mce_msg_proc__08295b50, %function
+aws_mce_msg_proc__08295b50:
+    .global func_08295b50
+    .type func_08295b50, %function
+func_08295b50:
+    push {r4, r5, r6, r7, lr}
+    ldr r4, [pc, #0x9c]
+    ldrb r3, [r4, #8]
+    tst.w r3, #0xbf
+    sub sp, #0x1c
+    mov r6, r0
+    mov r5, r1
+    beq .L8295bb8_08295b50
+    and.w r3, r0, #0xfd
+    cmp r3, #1
+    bne .L8295bb8_08295b50
+    ldr r0, [r1]
+    bl ext_082752bc
+    mov r7, r0
+    cbnz r0, .L8295bbc_08295b50
+    ldr r2, [pc, #0x7c]
+    movw.w r3, #0x289
+    add.w r1, r2, #0x5e
+    bl ext_081fc7fc
+    mov r4, r7
+.L8295b84_08295b50:
+    ldrh r3, [r5, #4]
+    str r3, [sp]
+    ldr r1, [pc, #0x6c]
+    ldr r0, [pc, #0x70]
+    str r6, [sp, #4]
+    mov r3, r4
+    movs r2, #3
+    bl ext_081fc310
+    cbz r7, .L8295bb8_08295b50
+    cbz r4, .L8295bb8_08295b50
+    cmp r6, #1
+    bne .L8295bdc_08295b50
+    ldrh r3, [r5, #4]
+    strh r3, [r4, #0xa]
+    ldrb r3, [r5, #8]
+    strb.w r3, [sp, #0x14]
+    ldr r0, [pc, #0x54]
+    ldr r3, [r5]
+    str r4, [sp, #0xc]
+    str r3, [sp, #0x10]
+    add r2, sp, #0xc
+    movs r1, #0
+.L8295bb4_08295b50:
+    bl ext_081fd558
+.L8295bb8_08295b50:
+    add sp, #0x1c
+    pop {r4, r5, r6, r7, pc}
+.L8295bbc_08295b50:
+    mov r2, r0
+    ldr r1, [pc, #0x44]
+    ldr r0, [r4]
+    bl ext_08281ef2
+    mov r4, r0
+    cmp r0, #0
+    bne .L8295b84_08295b50
+    ldr r2, [pc, #0x38]
+    movw.w r3, #0x28d
+    add.w r1, r2, #0x5e
+    bl ext_081fc7fc
+    b .L8295b84_08295b50
+.L8295bdc_08295b50:
+    cmp r6, #3
+    bne .L8295bb8_08295b50
+    movs r1, #0
+    strh r1, [r4, #0xa]
+    ldr r0, [pc, #0x24]
+    strd.w r4, r1, [sp, #0xc]
+    add r2, sp, #0xc
+    b .L8295bb4_08295b50
+    nop
+    .word 0x1424193c  @ pool +0xa0
+    .word 0x060e3037  @ pool +0xa4
+    .word 0x06031334  @ pool +0xa8
+    .word 0x0832e2e4  @ pool +0xac
+    .word 0x50000003  @ pool +0xb0
+    .word 0x082950e9  @ pool +0xb4
+    .word 0x060e30a9  @ pool +0xb8
+    .word 0x50000004  @ pool +0xbc
+    .size aws_mce_msg_proc__08295b50, .-aws_mce_msg_proc__08295b50
+
+/*
+ * aws_mce_sync_proc__08295c10 — flash 0x08295C10 (app+0xCBC10), 340 bytes (code + literal pool; census extent 312 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE synchronisation procedure (340 B): runs the MCE sync helpers (0x08296418, 0x08296578) and folds the result into the partner state via aws_mce_partner_state_update (0x082954DC).
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295c10, "ax", %progbits
+    .global aws_mce_sync_proc__08295c10
+    .type aws_mce_sync_proc__08295c10, %function
+aws_mce_sync_proc__08295c10:
+    .global func_08295c10
+    .type func_08295c10, %function
+func_08295c10:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    ldr r5, [pc, #0x130]
+    ldrb.w sb, [r0, #0x18]
+    mov r2, r0
+    sub sp, #0x1c
+    mov r8, r0
+    mov r6, r1
+    ldr r0, [r5]
+    ldr r1, [pc, #0x124]
+    bl ext_08281ef2
+    ldrb r7, [r5, #8]
+    mov r4, r0
+    cmp r7, #0
+    beq .L8295cc2_08295c10
+    cmp r7, #0x38
+    beq .L8295cc2_08295c10
+    cmp r7, #0x34
+    beq .L8295cc2_08295c10
+    ldrb.w sl, [r5, #9]
+    cbnz r0, .L8295c4e_08295c10
+    ldr r2, [pc, #0x10c]
+    movw.w r3, #0x327
+    add.w r1, r2, #0x5e
+    bl ext_081fc7fc
+.L8295c4e_08295c10:
+    and.w sb, sb, #0xfc
+    str.w sb, [sp, #8]
+    ldrb r3, [r4, #0xc]
+    str r3, [sp, #4]
+    ldrh.w r3, [r8, #0x14]
+    str r3, [sp]
+    ldr r1, [pc, #0xf0]
+    ldr r0, [pc, #0xf4]
+    mov r3, r8
+    movs r2, #4
+    add.w fp, r8, #0x23
+    bl ext_081fc310
+    cmp r6, #0
+    bne .L8295d24_08295c10
+    lsls r3, r7, #0x1a
+    bpl .L8295cc8_08295c10
+    cmp.w sl, #0
+    beq .L8295cc2_08295c10
+    ldr r3, [r5, #4]
+    ldrh r2, [r3, #6]
+    adds r2, #6
+    add r3, r2
+    mov r2, r3
+    mov r1, fp
+    mov r0, r7
+    str r3, [sp, #0x14]
+    bl ext_08296418
+    mov r2, r6
+    mov r1, r7
+    ldr r3, [sp, #0x14]
+    mov r0, r4
+    bl ext_08296578
+    movs r0, #0x40
+    bl ext_082954dc
+    strb r6, [r4, #0xd]
+    mov r2, r6
+    mov r1, sb
+    mov r0, r4
+    bl ext_08295124
+.L8295cb0_08295c10:
+    cmp.w sl, #2
+    beq .L8295d16_08295c10
+.L8295cb6_08295c10:
+    ldr r0, [r5, #4]
+    cbz r0, .L8295cc2_08295c10
+    bl ext_0826be5c
+    movs r3, #0
+    str r3, [r5, #4]
+.L8295cc2_08295c10:
+    add sp, #0x1c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L8295cc8_08295c10:
+    cmp r7, #0x40
+    bne .L8295cb0_08295c10
+    cmp.w sl, #2
+    bne .L8295cde_08295c10
+    mov r3, r6
+    mov r2, r6
+    mov r1, r7
+    mov r0, r4
+    bl ext_08296578
+.L8295cde_08295c10:
+    movs r2, #0
+    mov r1, sb
+    mov r0, r4
+    bl ext_08295124
+    cmp.w sl, #2
+    bne .L8295cb6_08295c10
+    movs r2, #0
+    mov r1, fp
+    movs r0, #0x40
+    bl ext_08296418
+    movs r6, #1
+    movs r0, #0x30
+    bl ext_082954dc
+    strb r6, [r4, #0xd]
+    bl ext_081fc7d8
+    ldr r3, [pc, #0x54]
+    ldr r1, [pc, #0x54]
+    ldr r3, [r3]
+    mov r2, r6
+    subs r3, r0, r3
+    ldr r0, [pc, #0x44]
+    bl ext_081fc33c
+.L8295d16_08295c10:
+    movs r3, #0
+    strb r3, [r5, #9]
+    bl ext_08296228
+    bl ext_08296218
+    b .L8295cb6_08295c10
+.L8295d24_08295c10:
+    cmp r7, #0x40
+    bne .L8295cb0_08295c10
+    cmp.w sl, #2
+    mov r2, r6
+    bne .L8295d3a_08295c10
+    mov r1, fp
+    mov r0, r4
+    bl ext_08296600
+    b .L8295d16_08295c10
+.L8295d3a_08295c10:
+    mov r1, sb
+    mov r0, r4
+    add sp, #0x1c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    b.w ext_08295124
+    .word 0x1424193c  @ pool +0x138
+    .word 0x082950e9  @ pool +0x13c
+    .word 0x060e3121  @ pool +0x140
+    .word 0x06031200  @ pool +0x144
+    .word 0x0832e2e4  @ pool +0x148
+    .word 0x14241950  @ pool +0x14c
+    .word 0x06030fa0  @ pool +0x150
+    .size aws_mce_sync_proc__08295c10, .-aws_mce_sync_proc__08295c10
+
+/*
+ * aws_mce_channel_lookup__08295e70 — flash 0x08295E70 (app+0xCBE70), 64 bytes (code + literal pool; census extent 54 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE channel lookup by id: searches the channel table (id 0xD via 0x08282898) and returns the channel's data pointer (entry+0x23), or 0 when absent; logs through the AWS module id.
+ * Registers: saves {r4, lr}; returns via {r4, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08295e70, "ax", %progbits
+    .global aws_mce_channel_lookup__08295e70
+    .type aws_mce_channel_lookup__08295e70, %function
+aws_mce_channel_lookup__08295e70:
+    .global func_08295e70
+    .type func_08295e70, %function
+func_08295e70:
+    push {r4, lr}
+    mov r4, r0
+    bl ext_082832d0
+    cbnz r4, .L8295e90_08295e70
+.L8295e7a_08295e70:
+    mov r3, r4
+    ldr r1, [pc, #0x28]
+    ldr r0, [pc, #0x2c]
+    movs r2, #1
+    bl ext_081fc310
+    bl ext_082832ec
+    movs r4, #0
+.L8295e8c_08295e70:
+    mov r0, r4
+    pop {r4, pc}
+.L8295e90_08295e70:
+    mov r1, r4
+    movs r0, #0xd
+    bl ext_08282898
+    cmp r0, #0
+    bne .L8295e7a_08295e70
+    ldr r4, [r4, #4]
+    adds r4, #0x23
+    bl ext_082832ec
+    b .L8295e8c_08295e70
+    nop
+    .word 0x06031044  @ pool +0x38
+    .word 0x0832e2e4  @ pool +0x3c
+    .size aws_mce_channel_lookup__08295e70, .-aws_mce_channel_lookup__08295e70
+
+/*
+ * aws_mce_conn_proc__08296038 — flash 0x08296038 (app+0xCC038), 328 bytes (code + literal pool; census extent 294 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE connection procedure (328 B): handles an MCE connection step, using the peer-address compare (aws_mce_peer_addr_equal, 0x082953FC) and the helpers 0x08295FF8/0x0826BE5C.
+ * Registers: saves {r4, r5, r6, r7, r8, lr}; returns via {r4, r5, r6, r7, r8, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08296038, "ax", %progbits
+    .global aws_mce_conn_proc__08296038
+    .type aws_mce_conn_proc__08296038, %function
+aws_mce_conn_proc__08296038:
+    .global func_08296038
+    .type func_08296038, %function
+func_08296038:
+    push.w {r4, r5, r6, r7, r8, lr}
+    ldr r6, [pc, #0x120]
+    movs r3, #0
+    sub sp, #0x20
+    strd.w r3, r3, [sp, #0x10]
+    strd.w r3, r3, [sp, #0x18]
+    ldrb r3, [r6, #8]
+    mov r5, r0
+    mov r7, r1
+    cmp r3, #0
+    beq .L82960f6_08296038
+    mov r2, r0
+    ldr r1, [pc, #0x10c]
+    ldr r0, [r6]
+    bl ext_08281ef2
+    ldrh r3, [r5, #0x14]
+    str r0, [sp]
+    strd.w r7, r3, [sp, #4]
+    movs r2, #4
+    mov r3, r5
+    ldr r1, [pc, #0xfc]
+    mov r4, r0
+    ldr r0, [pc, #0xfc]
+    bl ext_081fc310
+    ldrh r3, [r5, #0x14]
+    bic.w r2, r3, #0x3000
+    cmp.w r2, #0x8000
+    beq .L8296086_08296038
+    cmp.w r3, #0xc000
+    bne .L8296150_08296038
+.L8296086_08296038:
+    cbz r7, .L82960d2_08296038
+.L8296088_08296038:
+    movs r4, #0
+.L829608a_08296038:
+    add.w r3, r5, #0x23
+    ldr r0, [pc, #0xe0]
+    str r4, [sp, #0x10]
+    str r3, [sp, #0x14]
+    add r2, sp, #0x10
+    mov.w r8, #0
+.L829609a_08296038:
+    cbz r4, .L82960a2_08296038
+    mov r1, r7
+    bl ext_081fd558
+.L82960a2_08296038:
+    cmp.w r8, #0
+    beq .L82960f6_08296038
+    cbz r4, .L82960f6_08296038
+    mov r0, r4
+    bl ext_08295ff8
+    ldr r0, [r6, #4]
+    movs r4, #0
+    strb r4, [r6, #9]
+    cbz r0, .L82960be_08296038
+    bl ext_0826be5c
+    str r4, [r6, #4]
+.L82960be_08296038:
+    mov r0, r5
+    bl ext_082953fc
+    cbnz r0, .L82960f6_08296038
+    ldrb r3, [r6, #0x10]
+    cmp r3, #1
+    bne .L82960f6_08296038
+    bl ext_082954b4
+    b .L82960f6_08296038
+.L82960d2_08296038:
+    cbnz r4, .L8296108_08296038
+    bl ext_082953b0
+    mov r4, r0
+    cbnz r0, .L82960fc_08296038
+    mov r2, r0
+    ldr r1, [pc, #0x94]
+    ldr r0, [pc, #0x88]
+    bl ext_081fc310
+    ldr r2, [pc, #0x90]
+    movw.w r3, #0x2c9
+    add.w r1, r2, #0x5e
+    mov r0, r4
+    bl ext_081fc7fc
+.L82960f6_08296038:
+    add sp, #0x20
+    pop.w {r4, r5, r6, r7, r8, pc}
+.L82960fc_08296038:
+    str r5, [r0, #4]
+    mov r1, r0
+    movs r2, #1
+    ldr r0, [pc, #0x5c]
+    bl ext_08281ea4
+.L8296108_08296038:
+    ldr r0, [r4, #4]
+    bl ext_082953fc
+    cbnz r0, .L8296118_08296038
+    ldrb r3, [r6, #8]
+    ands.w r8, r3, #0x10
+    beq .L829612a_08296038
+.L8296118_08296038:
+    ldrb r3, [r4, #0xd]
+    cmp r3, #0
+    bne .L829608a_08296038
+    ldr r0, [r4, #4]
+    bl ext_082751e4
+    movs r3, #1
+    strb r3, [r4, #0xd]
+    b .L829608a_08296038
+.L829612a_08296038:
+    cmp r3, #0x40
+    bne .L829608a_08296038
+    ldrh r3, [r5, #0x14]
+    cmp.w r3, #0x8000
+    beq .L8296118_08296038
+    cmp.w r3, #0xa000
+    blo .L8296088_08296038
+    ldrb r3, [r4, #0xd]
+    cmp r3, #1
+    bne .L8296088_08296038
+    ldr r0, [r4, #4]
+    bl ext_0827522c
+    strb.w r8, [r4, #0xd]
+    mov r4, r8
+    b .L829608a_08296038
+.L8296150_08296038:
+    strd.w r4, r7, [sp, #0x18]
+    ldr r0, [pc, #0x24]
+    add r2, sp, #0x18
+    mov.w r8, #1
+    b .L829609a_08296038
+    nop
+    .word 0x1424193c  @ pool +0x128
+    .word 0x082950e9  @ pool +0x12c
+    .word 0x060312c9  @ pool +0x130
+    .word 0x0832e2e4  @ pool +0x134
+    .word 0x50000001  @ pool +0x138
+    .word 0x0603127a  @ pool +0x13c
+    .word 0x060e320d  @ pool +0x140
+    .word 0x50000002  @ pool +0x144
+    .size aws_mce_conn_proc__08296038, .-aws_mce_conn_proc__08296038
+
+/*
+ * aws_mce_peer_table_scan__08296290 — flash 0x08296290 (app+0xCC290), 160 bytes (code + literal pool; census extent 144 B), non-leaf.
+ *
+ * Behaviour: Scans the AWS-MCE peer table: iterates its 16 slots (0x40-byte stride), resolving each slot's address field through 0x082757A0 and collecting the live peers.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08296290, "ax", %progbits
+    .global aws_mce_peer_table_scan__08296290
+    .type aws_mce_peer_table_scan__08296290, %function
+aws_mce_peer_table_scan__08296290:
+    .global func_08296290
+    .type func_08296290, %function
+func_08296290:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    sub sp, #0x1c
+    add.w sl, sp, #0x10
+    str r0, [sp, #0xc]
+    movs r1, #2
+    mov r0, sl
+    bl ext_082757a0
+    cmp r0, #1
+    mov r8, r0
+    bls .L82962b4_08296290
+    mov r1, r0
+    ldr r2, [sp, #0xc]
+    mov r0, sl
+    bl ext_082961ac
+.L82962b4_08296290:
+    ldr r0, [pc, #0x68]
+    ldr.w sb, [pc, #0x70]
+    ldr r5, [pc, #0x64]
+    ldr.w fp, [pc, #0x6c]
+    movs r2, #0x40
+    movs r1, #0
+    bl ext_0828380c
+    movs r4, #0
+    mov r7, r4
+.L82962cc_08296290:
+    cmp r4, #0x10
+    bne .L829631c_08296290
+    mov r0, r7
+    add sp, #0x1c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L82962d8_08296290:
+    cbz r6, .L82962e0_08296290
+    ldrb.w r3, [sb, #0xc]
+    cbz r3, .L829630c_08296290
+.L82962e0_08296290:
+    ldr.w r0, [sl, r6, lsl #2]
+    ldr.w r3, [sb]
+    adds r0, #0x23
+    blx r3
+    ldr r1, [pc, #0x34]
+    cbz r0, .L8296300_08296290
+    ldrb r3, [r5, #1]
+    strb r4, [r5]
+    adds r3, #1
+    strb r3, [r5, #1]
+    adds r3, r5, #2
+    adds r7, #2
+    strb r0, [r3, r6]
+    add r7, r0
+.L8296300_08296290:
+    str r0, [sp]
+    mov r3, r4
+    movs r2, #2
+    mov r0, fp
+    bl ext_081fc33c
+.L829630c_08296290:
+    adds r6, #1
+.L829630e_08296290:
+    cmp r6, r8
+    bne .L82962d8_08296290
+    adds r4, #1
+    add.w sb, sb, #0x10
+    adds r5, #4
+    b .L82962cc_08296290
+.L829631c_08296290:
+    movs r6, #0
+    b .L829630e_08296290
+    .word 0x14241994  @ pool +0x90
+    .word 0x06030f54  @ pool +0x94
+    .word 0x0832e3b0  @ pool +0x98
+    .word 0x0832e2e4  @ pool +0x9c
+    .size aws_mce_peer_table_scan__08296290, .-aws_mce_peer_table_scan__08296290
+
+/*
+ * aws_mce_channel_open__082963c0 — flash 0x082963C0 (app+0xCC3C0), 60 bytes (code + literal pool; census extent 48 B), non-leaf.
+ *
+ * Behaviour: Opens an AWS-MCE channel: allocates the channel (bt_aws_mce_allocate_channel, 0x082953B0), stores the peer handle from 0x082752BC at channel+4, sets the channel byte at +0xC to 0x40 and enqueues the channel (0x08281EA4).
+ * Registers: saves {r3, r4, r5, lr}; returns via {r3, r4, r5, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082963c0, "ax", %progbits
+    .global aws_mce_channel_open__082963c0
+    .type aws_mce_channel_open__082963c0, %function
+aws_mce_channel_open__082963c0:
+    .global func_082963c0
+    .type func_082963c0, %function
+func_082963c0:
+    push {r3, r4, r5, lr}
+    bl ext_082752bc
+    mov r5, r0
+    bl ext_082953b0
+    mov r4, r0
+    cbnz r0, .L82963de_082963c0
+    mov r2, r0
+    ldr r1, [pc, #0x1c]
+    ldr r0, [pc, #0x1c]
+    bl ext_081fc310
+.L82963da_082963c0:
+    mov r0, r4
+    pop {r3, r4, r5, pc}
+.L82963de_082963c0:
+    movs r3, #0x40
+    str r5, [r0, #4]
+    strb r3, [r0, #0xc]
+    mov r1, r0
+    movs r2, #1
+    ldr r0, [pc, #0xc]
+    bl ext_08281ea4
+    b .L82963da_082963c0
+    .word 0x06031706  @ pool +0x30
+    .word 0x0832e2e4  @ pool +0x34
+    .word 0x1424193c  @ pool +0x38
+    .size aws_mce_channel_open__082963c0, .-aws_mce_channel_open__082963c0
+
+/*
+ * aws_mce_role_scan__082966b8 — flash 0x082966B8 (app+0xCC6B8), 156 bytes (code + literal pool; census extent 136 B), non-leaf.
+ *
+ * Behaviour: AWS-MCE role scan: enumerates the AWS connection records via 0x082757A0 and the clock (0x081FC7D8), and on the matching record calls the HCI RHO release (bt_hci_rho_release_rx_queue, 0x0826E2F8) — the bridge from AWS role state into the HCI RHO machinery.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: aws-mce-bud-link — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082966b8, "ax", %progbits
+    .global aws_mce_role_scan__082966b8
+    .type aws_mce_role_scan__082966b8, %function
+aws_mce_role_scan__082966b8:
+    .global func_082966b8
+    .type func_082966b8, %function
+func_082966b8:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    sub sp, #0x1c
+    add.w fp, sp, #0x10
+    mov r5, r0
+    mov r8, r1
+    mov r0, fp
+    movs r1, #2
+    bl ext_082757a0
+    movs r6, #0
+    mov sb, r0
+.L82966d2_082966b8:
+    cmp r6, sb
+    bne .L82966fe_082966b8
+    bl ext_081fc7d8
+    ldr r3, [pc, #0x64]
+    mov r1, r8
+    str r0, [r3]
+    mov r0, r5
+    bl ext_08296680
+    mov r4, r0
+    cbz r0, .L8296734_082966b8
+    ldr r3, [pc, #0x58]
+    str r3, [sp]
+    movs r3, #0
+    mov r2, r3
+    add.w r1, r5, #0x23
+    movs r0, #0x40
+    bl ext_0826e2f8
+    b .L8296734_082966b8
+.L82966fe_082966b8:
+    ldr.w r0, [fp, r6, lsl #2]
+    ldr r3, [pc, #0x44]
+    add.w sl, r0, #0x23
+    movs r7, #0
+.L829670a_082966b8:
+    cmp r7, #0xd
+    bne .L8296712_082966b8
+    adds r6, #1
+    b .L82966d2_082966b8
+.L8296712_082966b8:
+    ldr.w r2, [r3], #4
+    mov r0, sl
+    strd.w r3, r3, [sp, #8]
+    blx r2
+    ldr r3, [sp, #8]
+    mov r4, r0
+    cbz r0, .L829673c_082966b8
+    mov r3, r0
+    strd.w r5, r7, [sp]
+    ldr r1, [pc, #0x20]
+    ldr r0, [pc, #0x20]
+    movs r2, #3
+    bl ext_081fc310
+.L8296734_082966b8:
+    mov r0, r4
+    add sp, #0x1c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L829673c_082966b8:
+    adds r7, #1
+    b .L829670a_082966b8
+    .word 0x14241950  @ pool +0x88
+    .word 0x03fffff1  @ pool +0x8c
+    .word 0x0832e37c  @ pool +0x90
+    .word 0x06030fe2  @ pool +0x94
+    .word 0x0832e2e4  @ pool +0x98
+    .size aws_mce_role_scan__082966b8, .-aws_mce_role_scan__082966b8

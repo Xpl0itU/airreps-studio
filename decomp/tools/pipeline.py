@@ -123,7 +123,8 @@ def load_manifest():
 
 
 def find_candidate(addr, name):
-    """Locate a candidate for a census entry: (path, section symbol).
+    """Locate a candidate for a census entry: (path, section symbol,
+    manifest entry or None).
 
     The module manifest (src/modules.json, written by
     tools/restructure.py) is authoritative: it maps the address to
@@ -132,7 +133,7 @@ def find_candidate(addr, name):
     staging files a future tranche has not merged yet."""
     ent = load_manifest()["functions"].get(f"0x{addr:08x}")
     if ent:
-        return SRC / ent["file"], ent["symbol"]
+        return SRC / ent["file"], ent["symbol"], ent
     pats = []
     if name:
         pats += [f"{name}.S", f"{name}.c", f"{name}_*.S", f"{name}_*.c"]
@@ -141,8 +142,67 @@ def find_candidate(addr, name):
     for p in pats:
         hits = sorted(SRC.rglob(p))
         if hits:
-            return hits[0], hits[0].stem
+            return hits[0], hits[0].stem, None
     return None
+
+
+LD = str(TC_BIN / "arm-none-eabi-ld") if (TC_BIN / "arm-none-eabi-ld").exists() else "arm-none-eabi-ld"
+NM = str(TC_BIN / "arm-none-eabi-nm") if (TC_BIN / "arm-none-eabi-nm").exists() else "arm-none-eabi-nm"
+
+
+def compile_candidate_vma(src: Path, symbol: str, addr: int, span: int):
+    """VMA-linked verification for non-leaf candidates (Task U):
+    compile the module file, link every manifest function of that
+    file at its real flash VMA with the ext_<addr> undefined symbols
+    bound by address, and extract this function's section bytes.
+    The object-only path cannot express external BL targets or
+    literal pools; this is the pipeline form of the route
+    ultra-native/tools/verify_ultra_native.py proved by hand."""
+    import re as _re
+    BUILD.mkdir(parents=True, exist_ok=True)
+    obj = BUILD / f"{src.stem}_vma.o"
+    r = subprocess.run([CC, *CPU_FLAGS, "-c", str(src), "-o", str(obj)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr else "compile failed")
+    r = subprocess.run([NM, "-u", str(obj)], capture_output=True, text=True)
+    assigns = []
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        sym = parts[-1]
+        m = _re.fullmatch(r"ext_([0-9a-f]{8})", sym)
+        if not m:
+            raise RuntimeError(f"undefined symbol {sym} is not an ext_<addr> binding")
+        assigns.append(f"{sym} = 0x{m.group(1)};")
+    # place every manifest function that lives in this file
+    man = load_manifest()["functions"]
+    sections = []
+    for key, ent in sorted(man.items()):
+        if ent["file"] == str(src.relative_to(SRC)):
+            a = int(key, 16)
+            sections.append(
+                f"  .text.{ent['symbol']} {a:#x} : {{ *(.text.{ent['symbol']}) }}")
+    if not any(f".text.{symbol} " in s for s in sections):
+        sections.append(f"  .text.{symbol} {addr:#x} : {{ *(.text.{symbol}) }}")
+    script = BUILD / f"{src.stem}_vma.ld"
+    script.write_text("\n".join(assigns) + "\nSECTIONS {\n" + "\n".join(sections) +
+                      "\n  /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }\n}\n")
+    elf = BUILD / f"{src.stem}_vma.elf"
+    r = subprocess.run([LD, "-T", str(script), "-o", str(elf), str(obj)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"ld: {r.stderr.strip().splitlines()[-1] if r.stderr else 'link failed'}")
+    out = BUILD / f"{src.stem}_{symbol}_vma.bin"
+    r = subprocess.run([OBJCOPY, "-O", "binary", f"--only-section=.text.{symbol}",
+                        str(elf), str(out)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"objcopy: {r.stderr.strip()}")
+    data = out.read_bytes()
+    if len(data) != span:
+        raise RuntimeError(f"linked section is {len(data)} B, manifest span is {span} B")
+    return data
 
 
 def compile_candidate(src: Path, symbol: str, opt: str):
@@ -363,12 +423,31 @@ def main() -> int:
         if found is None:
             stats["no_candidate"] += 1
             continue
-        src, symbol = found
+        src, symbol, ent = found
         stats["attempted"] += 1
         row["attempts"] = row.get("attempts", 0) + 1
         row["source"] = str(src.relative_to(DECOMP))
-        eff_size = REGISTERED.get(addr, {}).get("size", f["size"])
+        vma_span = ent.get("vma_span") if ent else None
+        eff_size = vma_span or REGISTERED.get(addr, {}).get("size", f["size"])
         orig = image[addr - FLASH_OF_RAW0: addr - FLASH_OF_RAW0 + eff_size]
+        if vma_span:
+            try:
+                cand = compile_candidate_vma(src, symbol, addr, vma_span)
+                verdict, detail = byte_compare(orig, cand)
+                if verdict == "PASS":
+                    detail = (f"VMA-linked: byte-identical over span "
+                              f"{vma_span} B (census extent {f['size']} B)")
+                best = (verdict, detail)
+            except RuntimeError as e:
+                best = ("FAIL", f"VMA-linked build error: {e}")
+            row["byte_compare"], row["detail"] = best
+            if best[0] == "PASS":
+                stats["byte_pass"] += 1
+            else:
+                stats["byte_fail"] += 1
+            row["tier"] = tier_of(row)
+            print(f"0x{addr:08X} size={f['size']:4d} {src.name}: byte={row['byte_compare']} (vma span {vma_span})")
+            continue
         opts = ["-Os"] if src.suffix == ".S" else OPT_LEVELS
         best = None
         for opt in opts:

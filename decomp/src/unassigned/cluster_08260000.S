@@ -240,3 +240,252 @@ func_08267054:
     bx lr
     .size leaf_cbz_movs_str_movs__08267054, .-leaf_cbz_movs_str_movs__08267054
 
+
+/*
+ * rho_context_build__082644f0 — flash 0x082644F0 (app+0x9A4F0), 232 bytes (code + literal pool; census extent 194 B), non-leaf.
+ *
+ * Behaviour: Builds a full RHO context snapshot: allocates a 0x408-byte block (0x08309830), zeroes it (0x082665C0) and fills it according to the mode argument (modes 1 and 2 handled at the head of the body); returns the block or NULL.
+ * Registers: saves {r4, r5, r6, r7, lr}; returns via {r4, r5, r6, r7, pc}; other clobbers per the body.
+ * Naming: systematic pattern name from the instruction/body pattern (STYLE.md); no identity claimed [confidence: pattern]
+ * High-interest: rho-role-switch — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082644f0, "ax", %progbits
+    .global rho_context_build__082644f0
+    .type rho_context_build__082644f0, %function
+rho_context_build__082644f0:
+    .global func_082644f0
+    .type func_082644f0, %function
+func_082644f0:
+    push {r4, r5, r6, r7, lr}
+    mov.w r0, #0x408
+    sub sp, #0x24
+    mov r5, r1
+    mov r6, r2
+    mov r7, r3
+    bl ext_08309830
+    strd.w r6, r7, [sp]
+    mov r4, r0
+    ldr r1, [pc, #0xa8]
+    ldr r0, [pc, #0xac]
+    mov r3, r5
+    movs r2, #3
+    bl ext_08309260
+    cbz r4, .L826455c_082644f0
+    mov.w r2, #0x408
+    movs r1, #0
+    mov r0, r4
+    bl ext_082665c0
+    cmp r6, #1
+    beq .L8264530_082644f0
+    cmp r6, #2
+    beq .L8264560_082644f0
+    cbnz r6, .L826453c_082644f0
+    ldr r2, [pc, #0x8c]
+    b .L8264532_082644f0
+.L8264530_082644f0:
+    ldr r2, [pc, #0x8c]
+.L8264532_082644f0:
+    mov.w r1, #0x400
+    mov r0, r4
+    bl ext_083062e0
+.L826453c_082644f0:
+    movs r3, #0x10
+    str.w r3, [r4, #0x404]
+    mov r0, r4
+    bl ext_081cb184
+    uxth r0, r0
+    strh.w r0, [r4, #0x400]
+    cbz r0, .L8264556_082644f0
+    mov r0, r4
+    bl ext_0822b1f4
+.L8264556_082644f0:
+    mov r0, r4
+    bl ext_08309e90
+.L826455c_082644f0:
+    add sp, #0x24
+    pop {r4, r5, r6, r7, pc}
+.L8264560_082644f0:
+    movs r2, #0x10
+    movs r1, #0
+    add.w r0, sp, r2
+    str r1, [sp, #0xc]
+    bl ext_082665c0
+    cbnz r7, .L8264596_082644f0
+    cmp r5, #0x40
+    bne .L826458c_082644f0
+    ldr r1, [pc, #0x4c]
+.L8264576_082644f0:
+    add r0, sp, #0xc
+    bl ext_083063fe
+    ldr r2, [pc, #0x48]
+    add r3, sp, #0xc
+.L8264580_082644f0:
+    mov.w r1, #0x400
+    mov r0, r4
+    bl ext_083062e0
+    b .L826453c_082644f0
+.L826458c_082644f0:
+    cmp r5, #0x20
+    ite eq
+    ldreq r1, [pc, #0x38]
+    ldrne r1, [pc, #0x3c]
+    b .L8264576_082644f0
+.L8264596_082644f0:
+    cmp r5, #0x40
+    bne .L82645a8_082644f0
+    ldr r1, [pc, #0x30]
+.L826459c_082644f0:
+    add r0, sp, #0xc
+    bl ext_083063fe
+    ldr r2, [pc, #0x30]
+    add r3, sp, #0xc
+    b .L8264580_082644f0
+.L82645a8_082644f0:
+    cmp r5, #0x20
+    ite eq
+    ldreq r1, [pc, #0x14]
+    ldrne r1, [pc, #0x20]
+    b .L826459c_082644f0
+    nop
+    .word 0x060c0e64  @ pool +0xc4
+    .word 0x08338c18  @ pool +0xc8
+    .word 0x08329420  @ pool +0xcc
+    .word 0x0832940c  @ pool +0xd0
+    .word 0x08329432  @ pool +0xd4
+    .word 0x08329461  @ pool +0xd8
+    .word 0x08329443  @ pool +0xdc
+    .word 0x08329452  @ pool +0xe0
+    .word 0x08329475  @ pool +0xe4
+    .size rho_context_build__082644f0, .-rho_context_build__082644f0
+
+/*
+ * gap_config_read__082651f4 — flash 0x082651F4 (app+0x9B1F4), 252 bytes (code + literal pool; census extent 224 B), non-leaf.
+ *
+ * Behaviour: Reads the customer GAP configuration: fetches the config via the NVKEY reader (0x081E63E0), formats the 6-byte address with 'H_%.2X%.2X%.2X%.2X%.2X%.2X' and applies the GAP config fields. Its pool references the string 'bt_customer_config_get_gap_config', which may name a callee rather than this function, so the name here is a pattern name and the string is cited as role evidence only.
+ * Registers: saves {r4, r5, r6, lr}; returns via {r4, r5, r6, pc}; other clobbers per the body.
+ * Naming: own literal pool references the string 'bt_customer_config_get_gap_config' (possibly a callee's name; cited as role evidence only); systematic pattern name (STYLE.md) [confidence: pattern]
+ * High-interest: bt-connection-manager — double-connection tag set (decomp/high-interest.md).
+ *
+ * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_082651f4, "ax", %progbits
+    .global gap_config_read__082651f4
+    .type gap_config_read__082651f4, %function
+gap_config_read__082651f4:
+    .global func_082651f4
+    .type func_082651f4, %function
+func_082651f4:
+    push {r4, r5, r6, lr}
+    sub sp, #0x40
+    movs r1, #0
+    movs r2, #0x1b
+    add r0, sp, #0x24
+    str r1, [sp, #0x20]
+    movs r4, #0x1f
+    bl ext_082665c0
+    add r2, sp, #0x1c
+    add r1, sp, #0x20
+    movw.w r0, #0xf203
+    str r4, [sp, #0x1c]
+    bl ext_081e63e0
+    cbnz r0, .L826521a_082651f4
+    strb.w r0, [sp, #0x3e]
+.L826521a_082651f4:
+    str r4, [sp, #0x1c]
+    cbz r0, .L826525c_082651f4
+.L826521e_082651f4:
+    add r2, sp, #0x1c
+    add r1, sp, #0x20
+    movw.w r0, #0xf202
+    bl ext_081e63e0
+    cmp r0, #0
+    beq .L82652c8_082651f4
+.L826522e_082651f4:
+    bl ext_08221b84
+    cmp r0, #0x20
+    bne .L82652ce_082651f4
+    bl ext_08221a30
+.L826523a_082651f4:
+    ldrb r2, [r0]
+    ldrb r3, [r0, #5]
+    str r2, [sp, #0x10]
+    ldrb r2, [r0, #1]
+    str r2, [sp, #0xc]
+    ldrb r2, [r0, #2]
+    str r2, [sp, #8]
+    ldrb r2, [r0, #3]
+    str r2, [sp, #4]
+    ldrb r2, [r0, #4]
+    str r2, [sp]
+    movs r1, #0x1f
+    ldr r2, [pc, #0x80]
+    add r0, sp, #0x20
+    bl ext_083062e0
+    b .L8265270_082651f4
+.L826525c_082651f4:
+    add r0, sp, #0x20
+    bl ext_081cb184
+    cmp r0, #0
+    beq .L826521e_082651f4
+.L8265266_082651f4:
+    add r0, sp, #0x20
+    bl ext_081cb184
+    cmp r0, #0
+    beq .L826522e_082651f4
+.L8265270_082651f4:
+    add r0, sp, #0x20
+    bl ext_081cb184
+    ldr r5, [pc, #0x60]
+    cmp r0, #0x1e
+    it hs
+    movhs r0, #0x1e
+    add.w r6, r5, #8
+    mov r4, r0
+    mov r2, r0
+    add r1, sp, #0x20
+    mov r0, r6
+    bl ext_08309de0
+    adds r3, r5, r4
+    movs r2, #0
+    strb r2, [r3, #8]
+    ldr r3, [pc, #0x44]
+    str r3, [sp]
+    ldr r1, [pc, #0x44]
+    ldr r0, [pc, #0x48]
+    str r6, [sp, #4]
+    movs r3, #1
+    mov.w r2, #0x17a
+    bl ext_08308db0
+    ldr r0, [pc, #0x3c]
+    adds r3, r4, #1
+    strb r3, [r0, #0x12]
+    movs r3, #9
+    strb r3, [r0, #0x13]
+    mov r2, r4
+    mov r1, r6
+    adds r0, #0x14
+    bl ext_08309de0
+    ldr r3, [pc, #0x2c]
+    adds r4, #0x14
+    mov r0, r5
+    strb r4, [r3, #0x1c]
+    add sp, #0x40
+    pop {r4, r5, r6, pc}
+.L82652c8_082651f4:
+    strb.w r0, [sp, #0x3e]
+    b .L8265266_082651f4
+.L82652ce_082651f4:
+    bl ext_0821e998
+    b .L826523a_082651f4
+    .word 0x08329652  @ pool +0xe0
+    .word 0x142084dc  @ pool +0xe4
+    .word 0x0832966d  @ pool +0xe8
+    .word 0x08329696  @ pool +0xec
+    .word 0x08338c18  @ pool +0xf0
+    .word 0x142083ec  @ pool +0xf4
+    .word 0x14208508  @ pool +0xf8
+    .size gap_config_read__082651f4, .-gap_config_read__082651f4
