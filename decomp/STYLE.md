@@ -30,7 +30,8 @@ Readability never wins over the match. Concretely:
 Verification commands:
 
 ```bash
-# CM4: full byte-compare + ledger re-render (expect byte PASS 441 / FAIL 0)
+# CM4: full byte-compare + ledger re-render (expect byte PASS 999 /
+# FAIL 1 — the semantic-only NVDM checksum; Task Y, 2026-12-13)
 python3 decomp/tools/pipeline.py
 
 # CM4 semantic ground truth for the C checksum candidate (expect 320/320)

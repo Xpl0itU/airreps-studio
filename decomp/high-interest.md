@@ -52,11 +52,23 @@ preceding entry. **101 unique functions** tagged:
 Of the 101 tagged functions: **84 promoted** to byte-identical
 readable source in this tranche (plus 1 already promoted earlier),
 **9 held** at identified/bounded because their structural extents
-absorb a neighbouring function (named in each ledger row's
-`promotion_note`; staging bodies remain readable under
-`build/pipeline/vma-staging/`), and **7 were census false
+absorb a neighbouring function, and **7 were census false
 positives** (string data, a pointer table, a zero-filled region,
-two mid-function fragments — also noted in the ledger).
+two mid-function fragments — noted in the ledger).
+
+**Resolution (Task Y, 2026-12-13): all 9 held functions promoted**
+with extents trimmed at the absorbed neighbour's entry (each
+function's own literal pool ends exactly there), via
+`tools/tranche_vma.py --held`. The tag set is now fully accounted:
+**94 byte-identical, 7 false positives, none held.** Two names were
+corrected by the trimmed bodies: 0x0829271C is
+`rho_data_forward__0829271c` (the `bt_avrcp_partner_set_rho_data`
+string is referenced by the following function, 0x082927A0 — a
+Ghidra function absent from the census, still residue), and
+0x08296754 is `callback_table_dispatch__08296754` (the
+`[aws_mce_lib_vern]` strings belong to the constant getters after
+it). The observations below stand, with "(promotion held)" now
+read as promoted.
 
 The observations below are code facts with addresses, **not a
 root-cause claim**: proof of the double-connection mechanism still

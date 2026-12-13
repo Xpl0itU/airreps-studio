@@ -10,7 +10,11 @@ anything less is labelled with the weaker tier it actually reached.
 
 Phase 1 completed 2026-12-12. Restructure (Task Q) completed
 2026-12-13: the flat per-function layout became a module source
-tree (see `MODULES.md`); all counts below are unchanged by it —
+tree (see `MODULES.md`); Task U promoted the high-interest set and
+Task Y (2026-12-13) reconciled this document with `ledger.json`
+after the held/adjacent/largest tranches and the first M3
+whole-segment builds (`segment-build.md`). Task Q counts were
+unchanged by the restructure itself —
 the pipeline re-verified the restructured tree at byte PASS
 441 / FAIL 0 with **zero ledger verdict changes** (byte/semantic/
 tier compared row-by-row against the pre-restructure snapshot).
@@ -43,12 +47,12 @@ functions vs 438 census entries in-slice; 244 exact entry matches,
 
 ### Tiers
 
-| Tier | Before phase 1 | After phase 1 |
-|---|---|---|
-| Identified / bounded (in census) | ~4–6 k estimate only | **11,196** in ledger (of 11,650 census entries) |
-| Decompiled to readable C | 0 | **12** functions (24 Ghidra exports in `decompiled/`) |
-| Recompiled **byte-identical** (harness-proven) | 1 | **441** |
-| Semantically verified only | 1 | 1 (`nvdm_cksum_section`, 320/320 real records) |
+| Tier | Before phase 1 | After phase 1 | After Task Y (2026-12-13) |
+|---|---|---|---|
+| Identified / bounded (in census) | ~4–6 k estimate only | 11,196 in ledger | **10,638** (of 11,650 census entries) |
+| Decompiled to readable C | 0 | 12 functions (24 Ghidra exports in `decompiled/`) | **12** |
+| Recompiled **byte-identical** (harness-proven) | 1 | 441 | **999** |
+| Semantically verified only | 1 | 1 (`nvdm_cksum_section`, 320/320 real records) | **1** |
 
 Tranche method: generator turns capstone disassembly into GNU-as
 source (IT-block reconstruction, `.w`/cc normalisation); 500
@@ -98,13 +102,65 @@ ledger. Smoke-tested: corrupted candidates are correctly not passed.
   note (unproven callees/absolute globals, Ghidra-unrecovered
   control flow, or bad-data extents).
 
+### Tranches after phase 1 (Tasks U and Y)
+
+Task U (2026-12-13) promoted 84 of the 101 high-interest functions
+by the VMA-linked route (`tools/gen_asm_vma.py`: assemble, link at
+the real flash VMA with external targets bound by address,
+byte-compare over the full span including literal pool), taking the
+ledger 441 → 525. 9 were held because their structural extents
+absorbed a neighbouring function; 7 were census false positives.
+
+Task Y (2026-12-13, `tools/tranche_vma.py`) took the ledger
+**525 → 999** byte-identical (+474 functions, pipeline verdict
+byte PASS 999 / FAIL 1, the FAIL being the semantic-only NVDM
+checksum):
+
+- **Held tranche: 9/9 promoted** with extents trimmed at the
+  absorbed neighbour's entry — in every case the function's own
+  literal pool ends exactly at the neighbour, so the trimmed span
+  (1,252 B total) is the whole function. Two Task U names did not
+  survive trimming: the `bt_avrcp_partner_set_rho_data` name string
+  belongs to the following function (0x082927A0), and the
+  `[aws_mce_lib_vern]` strings belong to two constant getters after
+  0x08296754, whose trimmed body is a callback-table walk. Both
+  carry pattern names now; the correction is recorded in-file.
+- **Adjacent tranche: +265 functions, 40,376 B** — remaining
+  connection/RHO/AWS/profile-adjacent census callees and callers of
+  the high-interest set, most-adjacent first, until the adjacent
+  set was exhausted.
+- **Largest-coverage tranche: +200 functions, 224,526 B** —
+  remaining entries by census size descending (largest single
+  extent 6,320 B, corroborated by its Ghidra body).
+
+Guards added in Task Y, applied to every candidate: the structural
+walk is capped at the next known function start (next census or
+Ghidra entry), so no extent can absorb a neighbour again; no
+Ghidra entry inside the extent; no overlap with a promoted span;
+the entry must be corroborated (Ghidra function or census-confirmed);
+staging byte-compare exact. RESISTs were recorded, never forced
+(uncorroborated probable-tier entries are the largest class; full
+class counts in `segment-build.md`). Naming follows `STYLE.md`:
+evidence names only where the function's own pool references the
+name string (41 evidence / 502 pattern / 458 unresolved / 2 known
+in `names.json`); bulk-tranche summaries state mechanically-derived
+facts only.
+
+Promoted source now covers **306,700 B = 18.130 %** of the S865 CM4
+segment (union of placed spans; 11 contained alternate leaf entries
+counted once). The M3 whole-segment build on this coverage —
+generated link map + residue assembly, byte-identical no-op
+round-trips for S865/S705 × stock/ULTRA — is documented in
+`segment-build.md`.
+
 ### High-interest tags
 
 101 functions tagged for the double-connection bug (reproduces on
 iOS **and** Android → common BT Classic / RHO machinery, not AACP):
 BT connection manager 36, role-switch/RHO 28, AWS-MCE bud link 28,
 profile sequencing 19. See `high-interest.md` /
-`tags-high-interest.json`. These get priority in later tranches.
+`tags-high-interest.json`. **Resolved (Tasks U+Y): 94 promoted
+byte-identical, 7 census false positives; none held.**
 
 ## DSP0 firmware (Xtensa HiFi, main image + 11 ELF DSOs)
 

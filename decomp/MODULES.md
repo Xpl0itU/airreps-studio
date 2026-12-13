@@ -54,7 +54,12 @@ Grades used in `modules.json` and the tables below:
 
 Result for the 454 mapped functions (441 byte-verified + the NVDM
 C candidate + 12 decompiled-only views): **known 3, evidence 3,
-locality 158, unassigned 290.** The unassigned majority is the
+locality 158, unassigned 290.** *(Task Y note, 2026-12-13: the
+manifest has since grown to 1,000 functions — 999 byte-identical
+plus the NVDM candidate — via the Task U/Y tranches, attributed by
+the same `tools/restructure.py` rules at merge time; the tables
+below describe the Task Q population and have not been re-rendered.
+`src/modules.json` is the current map.)* The unassigned majority is the
 honest state of the evidence: most of the app segment (everything
 below ~0x0829B000 and the app's own code throughout) contains no
 path strings at all — only the DM2L/LC controller components were

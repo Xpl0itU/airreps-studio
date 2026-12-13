@@ -176,11 +176,17 @@ def compile_candidate_vma(src: Path, symbol: str, addr: int, span: int):
         if not m:
             raise RuntimeError(f"undefined symbol {sym} is not an ext_<addr> binding")
         assigns.append(f"{sym} = 0x{m.group(1)};")
-    # place every manifest function that lives in this file
+    # place every VMA-span manifest function that lives in this file.
+    # Leaf (object-only) sections are not placed: the leaf tranche
+    # contains overlapping alternate entries (e.g. 0x082184F8 /
+    # 0x08218500), which are individually byte-verified but cannot
+    # co-exist in one link; they are not needed to verify a VMA
+    # candidate, whose external targets bind by address.
     man = load_manifest()["functions"]
     sections = []
     for key, ent in sorted(man.items()):
-        if ent["file"] == str(src.relative_to(SRC)):
+        if ent["file"] == str(src.relative_to(SRC)) and (
+                ent.get("vma_span") or ent["symbol"] == symbol):
             a = int(key, 16)
             sections.append(
                 f"  .text.{ent['symbol']} {a:#x} : {{ *(.text.{ent['symbol']}) }}")

@@ -100,3 +100,246 @@ func_081ca468:
     bxne lr
     .size leaf_lsls_asr_rrx_lsl__081ca468, .-leaf_lsls_asr_rrx_lsl__081ca468
 
+
+/*
+ * fn_081ca1ac — flash 0x081CA1AC (app+0x1AC), 632 bytes (code + literal pool; census extent 630 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. No pool strings.
+ * Registers: saves {r4, r5, lr}; returns via {r4, r5, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_081ca1ac, "ax", %progbits
+    .global fn_081ca1ac
+    .type fn_081ca1ac, %function
+fn_081ca1ac:
+    .global func_081ca1ac
+    .type func_081ca1ac, %function
+func_081ca1ac:
+    push {r4, r5, lr}
+    lsl.w r4, r1, #1
+    lsl.w r5, r3, #1
+    teq.w r4, r5
+    it eq
+    teqeq.w r0, r2
+    itttt ne
+    orrsne.w ip, r4, r0
+    orrsne.w ip, r5, r2
+    mvnsne.w ip, r4, asr #21
+    mvnsne.w ip, r5, asr #21
+    beq.w .L81ca39a_081ca1ac
+    lsr.w r4, r4, #0x15
+    rsbs.w r5, r4, r5, lsr #21
+    it lt
+    rsblt r5, r5, #0
+    ble .L81ca1fe_081ca1ac
+    add r4, r5
+    eor.w r2, r0, r2
+    eor.w r3, r1, r3
+    eor.w r0, r2, r0
+    eor.w r1, r3, r1
+    eor.w r2, r0, r2
+    eor.w r3, r1, r3
+.L81ca1fe_081ca1ac:
+    cmp r5, #0x36
+    it hi
+    pophi {r4, r5, pc}
+    tst.w r1, #-0x80000000
+    lsl.w r1, r1, #0xc
+    mov.w ip, #0x100000
+    orr.w r1, ip, r1, lsr #12
+    beq .L81ca21c_081ca1ac
+    rsbs r0, r0, #0
+    sbc.w r1, r1, r1, lsl #1
+.L81ca21c_081ca1ac:
+    tst.w r3, #-0x80000000
+    lsl.w r3, r3, #0xc
+    orr.w r3, ip, r3, lsr #12
+    beq .L81ca230_081ca1ac
+    rsbs r2, r2, #0
+    sbc.w r3, r3, r3, lsl #1
+.L81ca230_081ca1ac:
+    teq.w r4, r5
+    beq.w .L81ca386_081ca1ac
+.L81ca238_081ca1ac:
+    sub.w r4, r4, #1
+    rsbs.w lr, r5, #0x20
+    blt .L81ca25e_081ca1ac
+    lsl.w ip, r2, lr
+    lsr.w r2, r2, r5
+    adds r0, r0, r2
+    adc.w r1, r1, #0
+    lsl.w r2, r3, lr
+    adds r0, r0, r2
+    asr.w r3, r3, r5
+    adcs r1, r3
+    b .L81ca27c_081ca1ac
+.L81ca25e_081ca1ac:
+    sub.w r5, r5, #0x20
+    add.w lr, lr, #0x20
+    cmp r2, #1
+    lsl.w ip, r3, lr
+    it hs
+    orrhs.w ip, ip, #2
+    asr.w r3, r3, r5
+    adds r0, r0, r3
+    adcs.w r1, r1, r3, asr #31
+.L81ca27c_081ca1ac:
+    and.w r5, r1, #0x80000000
+    bpl .L81ca292_081ca1ac
+    mov.w lr, #0
+    rsbs.w ip, ip, #0
+    sbcs.w r0, lr, r0
+    sbc.w r1, lr, r1
+.L81ca292_081ca1ac:
+    cmp.w r1, #0x100000
+    blo .L81ca2d0_081ca1ac
+    cmp.w r1, #0x200000
+    blo .L81ca2b8_081ca1ac
+    lsrs r1, r1, #1
+    rrxs.w r0, r0
+    rrx.w ip, ip
+    add.w r4, r4, #1
+    lsl.w r2, r4, #0x15
+    cmn.w r2, #0x400000
+    bhs.w .L81ca3ec_081ca1ac
+.L81ca2b8_081ca1ac:
+    cmp.w ip, #-0x80000000
+    it eq
+    lsrseq.w ip, r0, #1
+    adcs.w r0, r0, #0
+    adc.w r1, r1, r4, lsl #20
+    orr.w r1, r1, r5
+    pop {r4, r5, pc}
+.L81ca2d0_081ca1ac:
+    lsls.w ip, ip, #1
+    adcs r0, r0
+    adc.w r1, r1, r1
+    subs r4, #1
+    it hs
+    cmphs.w r1, #0x100000
+    bhs .L81ca2b8_081ca1ac
+    teq.w r1, #0
+    itt eq
+    moveq r1, r0
+    moveq r0, #0
+    clz.w r3, r1
+    it eq
+    addeq r3, #0x20
+    sub.w r3, r3, #0xb
+    subs.w r2, r3, #0x20
+    bge .L81ca31a_081ca1ac
+    adds r2, #0xc
+    ble .L81ca316_081ca1ac
+    add.w ip, r2, #0x14
+    rsb.w r2, r2, #0xc
+    lsl.w r0, r1, ip
+    lsr.w r1, r1, r2
+    b .L81ca330_081ca1ac
+.L81ca316_081ca1ac:
+    add.w r2, r2, #0x14
+.L81ca31a_081ca1ac:
+    it le
+    rsble.w ip, r2, #0x20
+    lsl.w r1, r1, r2
+    lsr.w ip, r0, ip
+    itt le
+    orrle.w r1, r1, ip
+    lslle r0, r2
+.L81ca330_081ca1ac:
+    subs r4, r4, r3
+    ittt ge
+    addge.w r1, r1, r4, lsl #20
+    orrge r1, r5
+    popge {r4, r5, pc}
+    mvn.w r4, r4
+    subs r4, #0x1f
+    bge .L81ca37e_081ca1ac
+    adds r4, #0xc
+    bgt .L81ca366_081ca1ac
+    add.w r4, r4, #0x14
+    rsb.w r2, r4, #0x20
+    lsr.w r0, r0, r4
+    lsl.w r3, r1, r2
+    orr.w r0, r0, r3
+    lsr.w r3, r1, r4
+    orr.w r1, r5, r3
+    pop {r4, r5, pc}
+.L81ca366_081ca1ac:
+    rsb.w r4, r4, #0xc
+    rsb.w r2, r4, #0x20
+    lsr.w r0, r0, r2
+    lsl.w r3, r1, r4
+    orr.w r0, r0, r3
+    mov r1, r5
+    pop {r4, r5, pc}
+.L81ca37e_081ca1ac:
+    lsr.w r0, r1, r4
+    mov r1, r5
+    pop {r4, r5, pc}
+.L81ca386_081ca1ac:
+    teq.w r4, #0
+    eor.w r3, r3, #0x100000
+    itte eq
+    eoreq.w r1, r1, #0x100000
+    addeq r4, #1
+    subne r5, #1
+    b .L81ca238_081ca1ac
+.L81ca39a_081ca1ac:
+    mvns.w ip, r4, asr #21
+    it ne
+    mvnsne.w ip, r5, asr #21
+    beq .L81ca3fa_081ca1ac
+    teq.w r4, r5
+    it eq
+    teqeq.w r0, r2
+    beq .L81ca3be_081ca1ac
+    orrs.w ip, r4, r0
+    itt eq
+    moveq r1, r3
+    moveq r0, r2
+    pop {r4, r5, pc}
+.L81ca3be_081ca1ac:
+    teq.w r1, r3
+    ittt ne
+    movne r1, #0
+    movne r0, #0
+    popne {r4, r5, pc}
+    lsrs.w ip, r4, #0x15
+    bne .L81ca3dc_081ca1ac
+    lsls r0, r0, #1
+    adcs r1, r1
+    it hs
+    orrhs.w r1, r1, #0x80000000
+    pop {r4, r5, pc}
+.L81ca3dc_081ca1ac:
+    adds.w r4, r4, #0x400000
+    itt lo
+    addlo.w r1, r1, #0x100000
+    poplo {r4, r5, pc}
+    and.w r5, r1, #0x80000000
+.L81ca3ec_081ca1ac:
+    orr.w r1, r5, #0x7f000000
+    orr.w r1, r1, #0xf00000
+    mov.w r0, #0
+    pop {r4, r5, pc}
+.L81ca3fa_081ca1ac:
+    mvns.w ip, r4, asr #21
+    itte ne
+    movne r1, r3
+    movne r0, r2
+    mvnseq.w ip, r5, asr #21
+    itt ne
+    movne r3, r1
+    movne r2, r0
+    orrs.w r4, r0, r1, lsl #12
+    itte eq
+    orrseq.w r5, r2, r3, lsl #12
+    teqeq.w r1, r3
+    orrne.w r1, r1, #0x80000
+    pop {r4, r5, pc}
+    nop
+    .size fn_081ca1ac, .-fn_081ca1ac

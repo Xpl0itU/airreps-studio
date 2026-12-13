@@ -88,6 +88,14 @@
    "module": "startup",
    "symbol": "func_081ca190"
   },
+  "0x081ca1ac": {
+   "attribution": "locality",
+   "basis": "segment-start startup block (s865-app-map.md: scatter helpers + __aeabi_dcmp* family)",
+   "file": "startup/startup.S",
+   "module": "startup",
+   "symbol": "func_081ca1ac",
+   "vma_span": 632
+  },
   "0x081ca424": {
    "attribution": "locality",
    "basis": "segment-start startup block (s865-app-map.md: scatter helpers + __aeabi_dcmp* family)",
@@ -115,6 +123,14 @@
    "file": "unassigned/cluster_081c8000.S",
    "module": "unassigned",
    "symbol": "func_081cad0c"
+  },
+  "0x081caea8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081c8000.S",
+   "module": "unassigned",
+   "symbol": "func_081caea8",
+   "vma_span": 712
   },
   "0x081cb170": {
    "attribution": "unassigned",
@@ -214,6 +230,22 @@
    "module": "unassigned",
    "symbol": "func_081cd3d0"
   },
+  "0x081cd8ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081c8000.S",
+   "module": "unassigned",
+   "symbol": "func_081cd8ec",
+   "vma_span": 2036
+  },
+  "0x081ce0e0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081c8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ce0e0",
+   "vma_span": 676
+  },
   "0x081ce834": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -242,12 +274,68 @@
    "module": "unassigned",
    "symbol": "func_081d0362"
   },
+  "0x081d20bc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d0000.S",
+   "module": "unassigned",
+   "symbol": "func_081d20bc",
+   "vma_span": 672
+  },
+  "0x081d235c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d0000.S",
+   "module": "unassigned",
+   "symbol": "func_081d235c",
+   "vma_span": 864
+  },
   "0x081d4bb8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_081d0000.S",
    "module": "unassigned",
    "symbol": "func_081d4bb8"
+  },
+  "0x081d4efc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d0000.S",
+   "module": "unassigned",
+   "symbol": "func_081d4efc",
+   "vma_span": 1512
+  },
+  "0x081d8aa8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081d8aa8",
+   "vma_span": 688
+  },
+  "0x081d8f20": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081d8f20",
+   "vma_span": 632
+  },
+  "0x081d9428": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081d9428",
+   "vma_span": 648
+  },
+  "0x081da06c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081da06c",
+   "vma_span": 1544
   },
   "0x081da740": {
    "attribution": "unassigned",
@@ -270,12 +358,44 @@
    "module": "unassigned",
    "symbol": "func_081da7dc"
   },
+  "0x081dadb4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081dadb4",
+   "vma_span": 1952
+  },
   "0x081dbb10": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_081d8000.S",
    "module": "unassigned",
    "symbol": "func_081dbb10"
+  },
+  "0x081dce68": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081dce68",
+   "vma_span": 628
+  },
+  "0x081dd0dc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081dd0dc",
+   "vma_span": 740
+  },
+  "0x081ddda8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ddda8",
+   "vma_span": 764
   },
   "0x081df340": {
    "attribution": "unassigned",
@@ -297,6 +417,38 @@
    "file": "unassigned/cluster_081d8000.S",
    "module": "unassigned",
    "symbol": "func_081df5ce"
+  },
+  "0x081dfb1c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081dfb1c",
+   "vma_span": 1220
+  },
+  "0x081dffe0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081d8000.S",
+   "module": "unassigned",
+   "symbol": "func_081dffe0",
+   "vma_span": 1208
+  },
+  "0x081e1200": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e0000.S",
+   "module": "unassigned",
+   "symbol": "func_081e1200",
+   "vma_span": 1324
+  },
+  "0x081e2134": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e0000.S",
+   "module": "unassigned",
+   "symbol": "func_081e2134",
+   "vma_span": 1300
   },
   "0x081e309c": {
    "attribution": "unassigned",
@@ -424,6 +576,22 @@
    "module": "unassigned",
    "symbol": "func_081e4ab8"
   },
+  "0x081e4e00": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e0000.S",
+   "module": "unassigned",
+   "symbol": "func_081e4e00",
+   "vma_span": 52
+  },
+  "0x081e63e0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e0000.S",
+   "module": "unassigned",
+   "symbol": "func_081e63e0",
+   "vma_span": 44
+  },
   "0x081e64c0": {
    "attribution": "known",
    "basis": "builder records cite this address; ground-truth test tools/test_checksum_semantics.py (320/320 records)",
@@ -437,6 +605,38 @@
    "file": "unassigned/cluster_081e0000.S",
    "module": "unassigned",
    "symbol": "func_081e68e0"
+  },
+  "0x081e6ec0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e0000.S",
+   "module": "unassigned",
+   "symbol": "func_081e6ec0",
+   "vma_span": 1428
+  },
+  "0x081e80fc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e8000.S",
+   "module": "unassigned",
+   "symbol": "func_081e80fc",
+   "vma_span": 704
+  },
+  "0x081e87d8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e8000.S",
+   "module": "unassigned",
+   "symbol": "func_081e87d8",
+   "vma_span": 632
+  },
+  "0x081e8c34": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e8000.S",
+   "module": "unassigned",
+   "symbol": "func_081e8c34",
+   "vma_span": 1344
   },
   "0x081e934c": {
    "attribution": "unassigned",
@@ -501,6 +701,14 @@
    "module": "unassigned",
    "symbol": "func_081eae90"
   },
+  "0x081ec670": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081e8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ec670",
+   "vma_span": 708
+  },
   "0x081ecc76": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -543,6 +751,22 @@
    "module": "unassigned",
    "symbol": "func_081ed06a"
   },
+  "0x081f0f90": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f0000.S",
+   "module": "unassigned",
+   "symbol": "func_081f0f90",
+   "vma_span": 692
+  },
+  "0x081f1460": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f0000.S",
+   "module": "unassigned",
+   "symbol": "func_081f1460",
+   "vma_span": 748
+  },
   "0x081f4e84": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -578,6 +802,30 @@
    "module": "unassigned",
    "symbol": "func_081f99ae"
   },
+  "0x081fa0c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa0c8",
+   "vma_span": 128
+  },
+  "0x081fa2c4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa2c4",
+   "vma_span": 92
+  },
+  "0x081fa320": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa320",
+   "vma_span": 112
+  },
   "0x081fa390": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -585,6 +833,30 @@
    "module": "unassigned",
    "symbol": "func_081fa390",
    "vma_span": 116
+  },
+  "0x081fa404": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa404",
+   "vma_span": 68
+  },
+  "0x081fa448": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa448",
+   "vma_span": 44
+  },
+  "0x081fa540": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa540",
+   "vma_span": 136
   },
   "0x081fa608": {
    "attribution": "unassigned",
@@ -594,6 +866,14 @@
    "symbol": "func_081fa608",
    "vma_span": 116
   },
+  "0x081fa67c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fa67c",
+   "vma_span": 200
+  },
   "0x081fab14": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -601,6 +881,14 @@
    "module": "unassigned",
    "symbol": "func_081fab14",
    "vma_span": 756
+  },
+  "0x081fae08": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fae08",
+   "vma_span": 128
   },
   "0x081fae88": {
    "attribution": "unassigned",
@@ -615,6 +903,22 @@
    "file": "unassigned/cluster_081f8000.S",
    "module": "unassigned",
    "symbol": "func_081fae8c"
+  },
+  "0x081faf9c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081faf9c",
+   "vma_span": 80
+  },
+  "0x081fafec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fafec",
+   "vma_span": 4
   },
   "0x081fb2ec": {
    "attribution": "unassigned",
@@ -651,6 +955,54 @@
    "module": "unassigned",
    "symbol": "func_081fb3e8"
   },
+  "0x081fc2e4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fc2e4",
+   "vma_span": 44
+  },
+  "0x081fc310": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fc310",
+   "vma_span": 44
+  },
+  "0x081fc33c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fc33c",
+   "vma_span": 44
+  },
+  "0x081fc618": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fc618",
+   "vma_span": 8
+  },
+  "0x081fc7d8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fc7d8",
+   "vma_span": 36
+  },
+  "0x081fc7fc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fc7fc",
+   "vma_span": 26
+  },
   "0x081fce88": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -686,6 +1038,22 @@
    "module": "unassigned",
    "symbol": "func_081fd314"
   },
+  "0x081fd344": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fd344",
+   "vma_span": 44
+  },
+  "0x081fd6ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fd6ec",
+   "vma_span": 68
+  },
   "0x081fd750": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -694,12 +1062,60 @@
    "symbol": "func_081fd750",
    "vma_span": 72
   },
+  "0x081fdafc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fdafc",
+   "vma_span": 4
+  },
+  "0x081fdb00": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fdb00",
+   "vma_span": 4
+  },
   "0x081fdb2e": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_081f8000.S",
    "module": "unassigned",
    "symbol": "func_081fdb2e"
+  },
+  "0x081fdd20": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fdd20",
+   "vma_span": 308
+  },
+  "0x081fde74": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fde74",
+   "vma_span": 380
+  },
+  "0x081fe83c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fe83c",
+   "vma_span": 76
+  },
+  "0x081fe89c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fe89c",
+   "vma_span": 388
   },
   "0x081fea68": {
    "attribution": "unassigned",
@@ -721,6 +1137,110 @@
    "file": "unassigned/cluster_081f8000.S",
    "module": "unassigned",
    "symbol": "func_081febf0"
+  },
+  "0x081ff1cc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff1cc",
+   "vma_span": 40
+  },
+  "0x081ff2b0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff2b0",
+   "vma_span": 44
+  },
+  "0x081ff2dc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff2dc",
+   "vma_span": 116
+  },
+  "0x081ff3cc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff3cc",
+   "vma_span": 368
+  },
+  "0x081ff830": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff830",
+   "vma_span": 112
+  },
+  "0x081ff8a0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff8a0",
+   "vma_span": 80
+  },
+  "0x081ff8f0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ff8f0",
+   "vma_span": 444
+  },
+  "0x081ffb0c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ffb0c",
+   "vma_span": 228
+  },
+  "0x081ffbf0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081ffbf0",
+   "vma_span": 820
+  },
+  "0x081fff24": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_081f8000.S",
+   "module": "unassigned",
+   "symbol": "func_081fff24",
+   "vma_span": 1132
+  },
+  "0x08200390": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08200390",
+   "vma_span": 788
+  },
+  "0x0820087c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_0820087c",
+   "vma_span": 1220
+  },
+  "0x08200e04": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08200e04",
+   "vma_span": 604
   },
   "0x08201284": {
    "attribution": "unassigned",
@@ -746,12 +1266,44 @@
    "symbol": "func_082016fc",
    "vma_span": 1652
   },
+  "0x08202230": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08202230",
+   "vma_span": 140
+  },
+  "0x082022bc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_082022bc",
+   "vma_span": 928
+  },
   "0x0820265c": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08200000.S",
    "module": "unassigned",
    "symbol": "func_0820265c"
+  },
+  "0x08202668": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08202668",
+   "vma_span": 624
+  },
+  "0x08202988": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08202988",
+   "vma_span": 740
   },
   "0x08202d5a": {
    "attribution": "unassigned",
@@ -781,12 +1333,52 @@
    "module": "unassigned",
    "symbol": "func_08203e40"
   },
+  "0x08205ce8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08205ce8",
+   "vma_span": 620
+  },
   "0x082060ec": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08200000.S",
    "module": "unassigned",
    "symbol": "func_082060ec"
+  },
+  "0x082065c0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_082065c0",
+   "vma_span": 1272
+  },
+  "0x08206fc4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08200000.S",
+   "module": "unassigned",
+   "symbol": "func_08206fc4",
+   "vma_span": 576
+  },
+  "0x0820a0f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820a0f4",
+   "vma_span": 704
+  },
+  "0x0820a9b4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820a9b4",
+   "vma_span": 908
   },
   "0x0820c1ae": {
    "attribution": "unassigned",
@@ -795,12 +1387,68 @@
    "module": "unassigned",
    "symbol": "func_0820c1ae"
   },
+  "0x0820c1e6": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820c1e6",
+   "vma_span": 22
+  },
+  "0x0820c1fc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820c1fc",
+   "vma_span": 24
+  },
+  "0x0820c214": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820c214",
+   "vma_span": 26
+  },
   "0x0820c266": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08208000.S",
    "module": "unassigned",
    "symbol": "func_0820c266"
+  },
+  "0x0820c974": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820c974",
+   "vma_span": 8
+  },
+  "0x0820c97c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820c97c",
+   "vma_span": 8
+  },
+  "0x0820cb74": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820cb74",
+   "vma_span": 56
+  },
+  "0x0820cbe8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820cbe8",
+   "vma_span": 56
   },
   "0x0820cc20": {
    "attribution": "unassigned",
@@ -818,12 +1466,92 @@
    "symbol": "func_0820cdbc",
    "vma_span": 3924
   },
+  "0x0820e268": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e268",
+   "vma_span": 40
+  },
+  "0x0820e486": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e486",
+   "vma_span": 8
+  },
+  "0x0820e48e": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e48e",
+   "vma_span": 4
+  },
+  "0x0820e492": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e492",
+   "vma_span": 24
+  },
+  "0x0820e4aa": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e4aa",
+   "vma_span": 4
+  },
+  "0x0820e4ae": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e4ae",
+   "vma_span": 4
+  },
+  "0x0820e4b2": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08208000.S",
+   "module": "unassigned",
+   "symbol": "func_0820e4b2",
+   "vma_span": 4
+  },
   "0x0820e5f0": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08208000.S",
    "module": "unassigned",
    "symbol": "func_0820e5f0"
+  },
+  "0x08210ae8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08210ae8",
+   "vma_span": 52
+  },
+  "0x08210bcc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08210bcc",
+   "vma_span": 676
+  },
+  "0x08211064": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08211064",
+   "vma_span": 124
   },
   "0x082111b0": {
    "attribution": "unassigned",
@@ -841,6 +1569,38 @@
    "symbol": "func_082115cc",
    "vma_span": 2428
   },
+  "0x08212b4c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08212b4c",
+   "vma_span": 80
+  },
+  "0x08212b9c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08212b9c",
+   "vma_span": 44
+  },
+  "0x08212e1c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08212e1c",
+   "vma_span": 12
+  },
+  "0x08213174": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08213174",
+   "vma_span": 80
+  },
   "0x0821338c": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -848,12 +1608,108 @@
    "module": "unassigned",
    "symbol": "func_0821338c"
   },
+  "0x08213910": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08213910",
+   "vma_span": 364
+  },
+  "0x08213b1c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08213b1c",
+   "vma_span": 196
+  },
+  "0x08213c24": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08213c24",
+   "vma_span": 1116
+  },
+  "0x08214200": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08214200",
+   "vma_span": 172
+  },
+  "0x0821477c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_0821477c",
+   "vma_span": 48
+  },
+  "0x08215634": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08215634",
+   "vma_span": 80
+  },
+  "0x08215a38": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08215a38",
+   "vma_span": 1252
+  },
+  "0x082163d0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_082163d0",
+   "vma_span": 108
+  },
+  "0x08216b64": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08216b64",
+   "vma_span": 160
+  },
   "0x08217088": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08210000.S",
    "module": "unassigned",
    "symbol": "func_08217088"
+  },
+  "0x082173c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_082173c8",
+   "vma_span": 112
+  },
+  "0x082176e0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_082176e0",
+   "vma_span": 38
+  },
+  "0x08217706": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08210000.S",
+   "module": "unassigned",
+   "symbol": "func_08217706",
+   "vma_span": 50
   },
   "0x082184f8": {
    "attribution": "unassigned",
@@ -869,12 +1725,292 @@
    "module": "unassigned",
    "symbol": "func_08218500"
   },
+  "0x082186b0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_082186b0",
+   "vma_span": 8
+  },
+  "0x082186b8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_082186b8",
+   "vma_span": 472
+  },
+  "0x082194d8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_082194d8",
+   "vma_span": 12
+  },
+  "0x08219828": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_08219828",
+   "vma_span": 204
+  },
+  "0x08219a4c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_08219a4c",
+   "vma_span": 36
+  },
+  "0x08219dd4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_08219dd4",
+   "vma_span": 40
+  },
+  "0x0821a874": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821a874",
+   "vma_span": 684
+  },
+  "0x0821ac20": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821ac20",
+   "vma_span": 820
+  },
+  "0x0821c3f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821c3f4",
+   "vma_span": 228
+  },
+  "0x0821c848": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821c848",
+   "vma_span": 52
+  },
+  "0x0821cd68": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821cd68",
+   "vma_span": 812
+  },
+  "0x0821d7c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821d7c8",
+   "vma_span": 436
+  },
+  "0x0821da10": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821da10",
+   "vma_span": 1164
+  },
+  "0x0821e0f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821e0f4",
+   "vma_span": 100
+  },
+  "0x0821e264": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821e264",
+   "vma_span": 116
+  },
+  "0x0821e338": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821e338",
+   "vma_span": 88
+  },
+  "0x0821e390": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821e390",
+   "vma_span": 588
+  },
+  "0x0821ece4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821ece4",
+   "vma_span": 36
+  },
+  "0x0821ff1c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821ff1c",
+   "vma_span": 88
+  },
+  "0x0821ff74": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821ff74",
+   "vma_span": 80
+  },
+  "0x0821ffc4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08218000.S",
+   "module": "unassigned",
+   "symbol": "func_0821ffc4",
+   "vma_span": 104
+  },
+  "0x082204f0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_082204f0",
+   "vma_span": 732
+  },
+  "0x082208f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_082208f4",
+   "vma_span": 812
+  },
+  "0x08221a10": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08221a10",
+   "vma_span": 32
+  },
+  "0x08221a30": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08221a30",
+   "vma_span": 20
+  },
+  "0x08221b50": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08221b50",
+   "vma_span": 52
+  },
+  "0x08221b84": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08221b84",
+   "vma_span": 12
+  },
+  "0x08221b9c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08221b9c",
+   "vma_span": 196
+  },
+  "0x08221d94": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08221d94",
+   "vma_span": 52
+  },
+  "0x08224b48": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08224b48",
+   "vma_span": 4804
+  },
+  "0x08227df0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08220000.S",
+   "module": "unassigned",
+   "symbol": "func_08227df0",
+   "vma_span": 1152
+  },
+  "0x08228fa4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08228000.S",
+   "module": "unassigned",
+   "symbol": "func_08228fa4",
+   "vma_span": 1348
+  },
+  "0x0822b1f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08228000.S",
+   "module": "unassigned",
+   "symbol": "func_0822b1f4",
+   "vma_span": 12
+  },
+  "0x0822b20c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08228000.S",
+   "module": "unassigned",
+   "symbol": "func_0822b20c",
+   "vma_span": 620
+  },
   "0x0822b4a8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08228000.S",
    "module": "unassigned",
    "symbol": "func_0822b4a8"
+  },
+  "0x0822c6c4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08228000.S",
+   "module": "unassigned",
+   "symbol": "func_0822c6c4",
+   "vma_span": 684
   },
   "0x0822e704": {
    "attribution": "unassigned",
@@ -890,6 +2026,14 @@
    "module": "unassigned",
    "symbol": "func_08230b68"
   },
+  "0x08230d84": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08230000.S",
+   "module": "unassigned",
+   "symbol": "func_08230d84",
+   "vma_span": 1252
+  },
   "0x082313de": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -904,6 +2048,22 @@
    "module": "unassigned",
    "symbol": "func_08231964"
   },
+  "0x08231a50": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08230000.S",
+   "module": "unassigned",
+   "symbol": "func_08231a50",
+   "vma_span": 1300
+  },
+  "0x082327bc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08230000.S",
+   "module": "unassigned",
+   "symbol": "func_082327bc",
+   "vma_span": 2036
+  },
   "0x082331d8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -917,6 +2077,22 @@
    "file": "unassigned/cluster_08230000.S",
    "module": "unassigned",
    "symbol": "func_082336dc"
+  },
+  "0x082339f8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08230000.S",
+   "module": "unassigned",
+   "symbol": "func_082339f8",
+   "vma_span": 84
+  },
+  "0x082341a4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08230000.S",
+   "module": "unassigned",
+   "symbol": "func_082341a4",
+   "vma_span": 1172
   },
   "0x082358fc": {
    "attribution": "unassigned",
@@ -1121,6 +2297,14 @@
    "module": "unassigned",
    "symbol": "func_082381a0"
   },
+  "0x082388a0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08238000.S",
+   "module": "unassigned",
+   "symbol": "func_082388a0",
+   "vma_span": 560
+  },
   "0x08238e90": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1149,12 +2333,52 @@
    "module": "unassigned",
    "symbol": "func_08239344"
   },
+  "0x0823b1f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08238000.S",
+   "module": "unassigned",
+   "symbol": "func_0823b1f4",
+   "vma_span": 1848
+  },
+  "0x0823be6c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08238000.S",
+   "module": "unassigned",
+   "symbol": "func_0823be6c",
+   "vma_span": 1784
+  },
   "0x0823d970": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08238000.S",
    "module": "unassigned",
    "symbol": "func_0823d970"
+  },
+  "0x0823e0a8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08238000.S",
+   "module": "unassigned",
+   "symbol": "func_0823e0a8",
+   "vma_span": 796
+  },
+  "0x0823e4c0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08238000.S",
+   "module": "unassigned",
+   "symbol": "func_0823e4c0",
+   "vma_span": 1376
+  },
+  "0x0823f31c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08238000.S",
+   "module": "unassigned",
+   "symbol": "func_0823f31c",
+   "vma_span": 860
   },
   "0x0823fca8": {
    "attribution": "unassigned",
@@ -1177,6 +2401,14 @@
    "module": "unassigned",
    "symbol": "func_0823fcb2"
   },
+  "0x082411a4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_082411a4",
+   "vma_span": 1120
+  },
   "0x082423f8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1184,12 +2416,44 @@
    "module": "unassigned",
    "symbol": "func_082423f8"
   },
+  "0x082429cc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_082429cc",
+   "vma_span": 664
+  },
+  "0x08243740": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_08243740",
+   "vma_span": 692
+  },
+  "0x08243cdc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_08243cdc",
+   "vma_span": 624
+  },
   "0x08244428": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08240000.S",
    "module": "unassigned",
    "symbol": "func_08244428"
+  },
+  "0x082446ee": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_082446ee",
+   "vma_span": 1012
   },
   "0x08244de4": {
    "attribution": "unassigned",
@@ -1219,12 +2483,36 @@
    "module": "unassigned",
    "symbol": "func_082455ba"
   },
+  "0x08245c34": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_08245c34",
+   "vma_span": 912
+  },
   "0x08246628": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08240000.S",
    "module": "unassigned",
    "symbol": "func_08246628"
+  },
+  "0x08246728": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_08246728",
+   "vma_span": 652
+  },
+  "0x08246a90": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08240000.S",
+   "module": "unassigned",
+   "symbol": "func_08246a90",
+   "vma_span": 588
   },
   "0x08246f78": {
    "attribution": "unassigned",
@@ -1240,12 +2528,60 @@
    "module": "unassigned",
    "symbol": "func_08246f7c"
   },
+  "0x08248a44": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_08248a44",
+   "vma_span": 968
+  },
   "0x08249f20": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08248000.S",
    "module": "unassigned",
    "symbol": "func_08249f20"
+  },
+  "0x08249fe4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_08249fe4",
+   "vma_span": 972
+  },
+  "0x0824c12c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_0824c12c",
+   "vma_span": 1928
+  },
+  "0x0824d5d4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_0824d5d4",
+   "vma_span": 588
+  },
+  "0x0824e3c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_0824e3c8",
+   "vma_span": 756
+  },
+  "0x0824e6bc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_0824e6bc",
+   "vma_span": 952
   },
   "0x0824ea74": {
    "attribution": "unassigned",
@@ -1260,6 +2596,14 @@
    "file": "unassigned/cluster_08248000.S",
    "module": "unassigned",
    "symbol": "func_0824ef98"
+  },
+  "0x0824ff04": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08248000.S",
+   "module": "unassigned",
+   "symbol": "func_0824ff04",
+   "vma_span": 1488
   },
   "0x082505ac": {
    "attribution": "unassigned",
@@ -1332,6 +2676,14 @@
    "module": "unassigned",
    "symbol": "func_08258f30"
   },
+  "0x08259b54": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08258000.S",
+   "module": "unassigned",
+   "symbol": "func_08259b54",
+   "vma_span": 108
+  },
   "0x0825b8f8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1346,12 +2698,60 @@
    "module": "unassigned",
    "symbol": "func_0825c4bc"
   },
+  "0x0825d5ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08258000.S",
+   "module": "unassigned",
+   "symbol": "func_0825d5ec",
+   "vma_span": 860
+  },
   "0x08260404": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08260000.S",
    "module": "unassigned",
    "symbol": "func_08260404"
+  },
+  "0x08260fd8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08260fd8",
+   "vma_span": 744
+  },
+  "0x08261b1c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08261b1c",
+   "vma_span": 16
+  },
+  "0x08263328": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08263328",
+   "vma_span": 604
+  },
+  "0x08263b64": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08263b64",
+   "vma_span": 820
+  },
+  "0x08263ec4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08263ec4",
+   "vma_span": 1036
   },
   "0x082644f0": {
    "attribution": "unassigned",
@@ -1368,6 +2768,22 @@
    "module": "unassigned",
    "symbol": "func_082651f4",
    "vma_span": 252
+  },
+  "0x082652f0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_082652f0",
+   "vma_span": 16
+  },
+  "0x08265300": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08265300",
+   "vma_span": 64
   },
   "0x082655a0": {
    "attribution": "unassigned",
@@ -1439,12 +2855,68 @@
    "module": "unassigned",
    "symbol": "func_082669e4"
   },
+  "0x08266c34": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08266c34",
+   "vma_span": 592
+  },
   "0x08267054": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08260000.S",
    "module": "unassigned",
    "symbol": "func_08267054"
+  },
+  "0x08267dd4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08267dd4",
+   "vma_span": 76
+  },
+  "0x08267e20": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08260000.S",
+   "module": "unassigned",
+   "symbol": "func_08267e20",
+   "vma_span": 88
+  },
+  "0x082681ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_082681ec",
+   "vma_span": 1008
+  },
+  "0x082686a4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_082686a4",
+   "vma_span": 3300
+  },
+  "0x082694a4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_082694a4",
+   "vma_span": 4940
+  },
+  "0x0826b1f0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826b1f0",
+   "vma_span": 608
   },
   "0x0826b9cc": {
    "attribution": "unassigned",
@@ -1459,6 +2931,14 @@
    "file": "unassigned/cluster_08268000.S",
    "module": "unassigned",
    "symbol": "func_0826b9d4"
+  },
+  "0x0826b9e4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826b9e4",
+   "vma_span": 60
   },
   "0x0826ba2a": {
    "attribution": "unassigned",
@@ -1481,6 +2961,86 @@
    "module": "unassigned",
    "symbol": "func_0826bba8"
   },
+  "0x0826bbac": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826bbac",
+   "vma_span": 8
+  },
+  "0x0826bbec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826bbec",
+   "vma_span": 104
+  },
+  "0x0826bcb0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826bcb0",
+   "vma_span": 88
+  },
+  "0x0826bd08": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826bd08",
+   "vma_span": 192
+  },
+  "0x0826bfb0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826bfb0",
+   "vma_span": 1584
+  },
+  "0x0826c5e0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826c5e0",
+   "vma_span": 136
+  },
+  "0x0826c668": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826c668",
+   "vma_span": 640
+  },
+  "0x0826c95c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826c95c",
+   "vma_span": 2084
+  },
+  "0x0826d180": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826d180",
+   "vma_span": 1408
+  },
+  "0x0826d85c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826d85c",
+   "vma_span": 924
+  },
   "0x0826df18": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1488,6 +3048,14 @@
    "module": "unassigned",
    "symbol": "func_0826df18",
    "vma_span": 136
+  },
+  "0x0826e178": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08268000.S",
+   "module": "unassigned",
+   "symbol": "func_0826e178",
+   "vma_span": 132
   },
   "0x0826e2a8": {
    "attribution": "unassigned",
@@ -1519,6 +3087,14 @@
    "module": "unassigned",
    "symbol": "func_0826e90c"
   },
+  "0x08270a10": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08270a10",
+   "vma_span": 24
+  },
   "0x08270a28": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1527,12 +3103,36 @@
    "symbol": "func_08270a28",
    "vma_span": 80
   },
+  "0x08270ac8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08270ac8",
+   "vma_span": 1520
+  },
   "0x08271178": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08270000.S",
    "module": "unassigned",
    "symbol": "func_08271178"
+  },
+  "0x0827117c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827117c",
+   "vma_span": 184
+  },
+  "0x08271234": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08271234",
+   "vma_span": 72
   },
   "0x0827127c": {
    "attribution": "unassigned",
@@ -1558,6 +3158,22 @@
    "symbol": "func_0827167c",
    "vma_span": 128
   },
+  "0x082717c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082717c8",
+   "vma_span": 148
+  },
+  "0x08271a3c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08271a3c",
+   "vma_span": 200
+  },
   "0x08271b04": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1566,6 +3182,22 @@
    "symbol": "func_08271b04",
    "vma_span": 472
   },
+  "0x08271d2c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08271d2c",
+   "vma_span": 112
+  },
+  "0x08272034": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08272034",
+   "vma_span": 60
+  },
   "0x08272070": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1573,6 +3205,14 @@
    "module": "unassigned",
    "symbol": "func_08272070",
    "vma_span": 148
+  },
+  "0x08272104": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08272104",
+   "vma_span": 40
   },
   "0x08272404": {
    "attribution": "unassigned",
@@ -1598,6 +3238,30 @@
    "symbol": "func_082728c4",
    "vma_span": 224
   },
+  "0x08272a9c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08272a9c",
+   "vma_span": 320
+  },
+  "0x08272bdc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08272bdc",
+   "vma_span": 248
+  },
+  "0x08272dc8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08272dc8",
+   "vma_span": 140
+  },
   "0x08272e54": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1614,6 +3278,14 @@
    "symbol": "func_08273894",
    "vma_span": 432
   },
+  "0x08273a44": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08273a44",
+   "vma_span": 268
+  },
   "0x08273b50": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1621,6 +3293,22 @@
    "module": "unassigned",
    "symbol": "func_08273b50",
    "vma_span": 124
+  },
+  "0x08273cdc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08273cdc",
+   "vma_span": 104
+  },
+  "0x08273e1c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08273e1c",
+   "vma_span": 4
   },
   "0x08273e20": {
    "attribution": "unassigned",
@@ -1654,6 +3342,14 @@
    "symbol": "func_082743c4",
    "vma_span": 488
   },
+  "0x082745ac": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082745ac",
+   "vma_span": 476
+  },
   "0x08274788": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1661,6 +3357,30 @@
    "module": "unassigned",
    "symbol": "func_08274788",
    "vma_span": 680
+  },
+  "0x08274a30": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08274a30",
+   "vma_span": 408
+  },
+  "0x08274bc8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08274bc8",
+   "vma_span": 116
+  },
+  "0x08274ccc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08274ccc",
+   "vma_span": 112
   },
   "0x08274ed0": {
    "attribution": "unassigned",
@@ -1683,6 +3403,14 @@
    "module": "unassigned",
    "symbol": "func_08274eea"
   },
+  "0x08274ef8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08274ef8",
+   "vma_span": 40
+  },
   "0x08274f34": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1697,6 +3425,14 @@
    "file": "unassigned/cluster_08270000.S",
    "module": "unassigned",
    "symbol": "func_08275000"
+  },
+  "0x08275004": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08275004",
+   "vma_span": 40
   },
   "0x0827502c": {
    "attribution": "unassigned",
@@ -1714,12 +3450,132 @@
    "symbol": "func_082750e0",
    "vma_span": 76
   },
+  "0x082751e4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082751e4",
+   "vma_span": 72
+  },
+  "0x0827522c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827522c",
+   "vma_span": 72
+  },
+  "0x08275274": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08275274",
+   "vma_span": 36
+  },
+  "0x082752bc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082752bc",
+   "vma_span": 24
+  },
+  "0x082752d4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082752d4",
+   "vma_span": 28
+  },
   "0x08275394": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08270000.S",
    "module": "unassigned",
    "symbol": "func_08275394"
+  },
+  "0x0827539c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827539c",
+   "vma_span": 72
+  },
+  "0x082753e4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082753e4",
+   "vma_span": 188
+  },
+  "0x082754a0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082754a0",
+   "vma_span": 284
+  },
+  "0x082755bc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082755bc",
+   "vma_span": 152
+  },
+  "0x082756cc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082756cc",
+   "vma_span": 64
+  },
+  "0x0827570c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827570c",
+   "vma_span": 148
+  },
+  "0x082757a0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082757a0",
+   "vma_span": 60
+  },
+  "0x0827590c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827590c",
+   "vma_span": 808
+  },
+  "0x08275c34": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08275c34",
+   "vma_span": 100
+  },
+  "0x08275c98": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08275c98",
+   "vma_span": 124
   },
   "0x08275d80": {
    "attribution": "unassigned",
@@ -1729,6 +3585,62 @@
    "symbol": "func_08275d80",
    "vma_span": 352
   },
+  "0x08275ee0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08275ee0",
+   "vma_span": 280
+  },
+  "0x08275ff8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08275ff8",
+   "vma_span": 36
+  },
+  "0x0827601c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827601c",
+   "vma_span": 36
+  },
+  "0x0827607c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_0827607c",
+   "vma_span": 32
+  },
+  "0x08276204": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08276204",
+   "vma_span": 2208
+  },
+  "0x08276b14": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08276b14",
+   "vma_span": 12
+  },
+  "0x08277240": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277240",
+   "vma_span": 104
+  },
   "0x082772e0": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1736,6 +3648,38 @@
    "module": "unassigned",
    "symbol": "func_082772e0",
    "vma_span": 196
+  },
+  "0x082773ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082773ec",
+   "vma_span": 84
+  },
+  "0x08277440": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277440",
+   "vma_span": 64
+  },
+  "0x08277480": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277480",
+   "vma_span": 16
+  },
+  "0x08277490": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277490",
+   "vma_span": 128
   },
   "0x0827761c": {
    "attribution": "unassigned",
@@ -1745,6 +3689,38 @@
    "symbol": "func_0827761c",
    "vma_span": 208
   },
+  "0x082776ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082776ec",
+   "vma_span": 120
+  },
+  "0x08277978": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277978",
+   "vma_span": 8
+  },
+  "0x082779e0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_082779e0",
+   "vma_span": 136
+  },
+  "0x08277a68": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277a68",
+   "vma_span": 100
+  },
   "0x08277b4c": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1753,6 +3729,46 @@
    "symbol": "func_08277b4c",
    "vma_span": 168
   },
+  "0x08277cfc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277cfc",
+   "vma_span": 108
+  },
+  "0x08277d68": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277d68",
+   "vma_span": 60
+  },
+  "0x08277db4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277db4",
+   "vma_span": 64
+  },
+  "0x08277e0c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277e0c",
+   "vma_span": 108
+  },
+  "0x08277ef4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08270000.S",
+   "module": "unassigned",
+   "symbol": "func_08277ef4",
+   "vma_span": 100
+  },
   "0x0827801c": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1760,6 +3776,30 @@
    "module": "unassigned",
    "symbol": "func_0827801c",
    "vma_span": 256
+  },
+  "0x082786cc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_082786cc",
+   "vma_span": 4
+  },
+  "0x082786d0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_082786d0",
+   "vma_span": 16
+  },
+  "0x082786e0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_082786e0",
+   "vma_span": 20
   },
   "0x0827898c": {
    "attribution": "unassigned",
@@ -1775,6 +3815,14 @@
    "module": "unassigned",
    "symbol": "func_082789a0",
    "vma_span": 256
+  },
+  "0x08278ce0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_08278ce0",
+   "vma_span": 792
   },
   "0x08279140": {
    "attribution": "unassigned",
@@ -1806,6 +3854,14 @@
    "module": "unassigned",
    "symbol": "func_082798b4"
   },
+  "0x08279c4c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_08279c4c",
+   "vma_span": 72
+  },
   "0x08279c94": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1827,12 +3883,84 @@
    "module": "unassigned",
    "symbol": "func_08279e9e"
   },
+  "0x08279fc0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_08279fc0",
+   "vma_span": 104
+  },
+  "0x0827a318": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827a318",
+   "vma_span": 104
+  },
+  "0x0827a380": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827a380",
+   "vma_span": 44
+  },
+  "0x0827a5f0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827a5f0",
+   "vma_span": 404
+  },
+  "0x0827a830": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827a830",
+   "vma_span": 56
+  },
   "0x0827a868": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08278000.S",
    "module": "unassigned",
    "symbol": "func_0827a868"
+  },
+  "0x0827a8a0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827a8a0",
+   "vma_span": 276
+  },
+  "0x0827ad60": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827ad60",
+   "vma_span": 752
+  },
+  "0x0827b32c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827b32c",
+   "vma_span": 900
+  },
+  "0x0827bcec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827bcec",
+   "vma_span": 16
   },
   "0x0827bd10": {
    "attribution": "unassigned",
@@ -1855,12 +3983,36 @@
    "module": "unassigned",
    "symbol": "func_0827c834"
   },
+  "0x0827c848": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827c848",
+   "vma_span": 68
+  },
   "0x0827c8b0": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08278000.S",
    "module": "unassigned",
    "symbol": "func_0827c8b0"
+  },
+  "0x0827ca40": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827ca40",
+   "vma_span": 100
+  },
+  "0x0827caa4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827caa4",
+   "vma_span": 308
   },
   "0x0827cbd8": {
    "attribution": "unassigned",
@@ -1894,12 +4046,76 @@
    "symbol": "func_0827ce58",
    "vma_span": 236
   },
+  "0x0827e8c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827e8c8",
+   "vma_span": 392
+  },
+  "0x0827f500": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08278000.S",
+   "module": "unassigned",
+   "symbol": "func_0827f500",
+   "vma_span": 3968
+  },
+  "0x08280480": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08280480",
+   "vma_span": 4016
+  },
+  "0x0828170c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_0828170c",
+   "vma_span": 96
+  },
+  "0x082817f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082817f4",
+   "vma_span": 20
+  },
   "0x0828196c": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08280000.S",
    "module": "unassigned",
    "symbol": "func_0828196c"
+  },
+  "0x08281984": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281984",
+   "vma_span": 36
+  },
+  "0x08281a08": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281a08",
+   "vma_span": 28
+  },
+  "0x08281a24": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281a24",
+   "vma_span": 40
   },
   "0x08281a7a": {
    "attribution": "unassigned",
@@ -1922,6 +4138,22 @@
    "module": "unassigned",
    "symbol": "func_08281aa8"
   },
+  "0x08281ac4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281ac4",
+   "vma_span": 44
+  },
+  "0x08281af0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281af0",
+   "vma_span": 68
+  },
   "0x08281b34": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1936,12 +4168,28 @@
    "module": "unassigned",
    "symbol": "func_08281b4c"
   },
+  "0x08281b58": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281b58",
+   "vma_span": 60
+  },
   "0x08281ea4": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08280000.S",
    "module": "unassigned",
    "symbol": "func_08281ea4"
+  },
+  "0x08281eba": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281eba",
+   "vma_span": 38
   },
   "0x08281ee0": {
    "attribution": "unassigned",
@@ -1957,12 +4205,60 @@
    "module": "unassigned",
    "symbol": "func_08281ee8"
   },
+  "0x08281ef2": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08281ef2",
+   "vma_span": 32
+  },
   "0x08281f50": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08280000.S",
    "module": "unassigned",
    "symbol": "func_08281f50"
+  },
+  "0x082822e4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082822e4",
+   "vma_span": 460
+  },
+  "0x082824b0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082824b0",
+   "vma_span": 760
+  },
+  "0x08282898": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08282898",
+   "vma_span": 92
+  },
+  "0x082828f4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082828f4",
+   "vma_span": 152
+  },
+  "0x0828298c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_0828298c",
+   "vma_span": 100
   },
   "0x08282b40": {
    "attribution": "unassigned",
@@ -1971,6 +4267,38 @@
    "module": "unassigned",
    "symbol": "func_08282b40"
   },
+  "0x08282b50": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08282b50",
+   "vma_span": 92
+  },
+  "0x08282c98": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08282c98",
+   "vma_span": 28
+  },
+  "0x08282cb4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08282cb4",
+   "vma_span": 132
+  },
+  "0x08282d90": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08282d90",
+   "vma_span": 28
+  },
   "0x08282e60": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -1978,6 +4306,14 @@
    "module": "unassigned",
    "symbol": "func_08282e60",
    "vma_span": 196
+  },
+  "0x08283290": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08283290",
+   "vma_span": 2
   },
   "0x08283292": {
    "attribution": "unassigned",
@@ -2063,6 +4399,86 @@
    "module": "unassigned",
    "symbol": "func_082832be"
   },
+  "0x082832d0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082832d0",
+   "vma_span": 28
+  },
+  "0x082832ec": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082832ec",
+   "vma_span": 16
+  },
+  "0x082832fc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_082832fc",
+   "vma_span": 10
+  },
+  "0x08283306": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08283306",
+   "vma_span": 10
+  },
+  "0x08283310": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08283310",
+   "vma_span": 12
+  },
+  "0x0828331c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_0828331c",
+   "vma_span": 44
+  },
+  "0x08283348": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08283348",
+   "vma_span": 40
+  },
+  "0x08283798": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08283798",
+   "vma_span": 4
+  },
+  "0x08283808": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08283808",
+   "vma_span": 4
+  },
+  "0x0828380c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_0828380c",
+   "vma_span": 4
+  },
   "0x08284138": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2098,12 +4514,76 @@
    "module": "unassigned",
    "symbol": "func_08285808"
   },
+  "0x08285900": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08285900",
+   "vma_span": 116
+  },
+  "0x08287854": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08287854",
+   "vma_span": 200
+  },
+  "0x08287984": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08287984",
+   "vma_span": 320
+  },
   "0x08287c7e": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08280000.S",
    "module": "unassigned",
    "symbol": "func_08287c7e"
+  },
+  "0x08287cb0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08280000.S",
+   "module": "unassigned",
+   "symbol": "func_08287cb0",
+   "vma_span": 20
+  },
+  "0x08288a30": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_08288a30",
+   "vma_span": 244
+  },
+  "0x08288c94": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_08288c94",
+   "vma_span": 188
+  },
+  "0x08289610": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_08289610",
+   "vma_span": 1112
+  },
+  "0x08289b0c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_08289b0c",
+   "vma_span": 640
   },
   "0x0828a434": {
    "attribution": "unassigned",
@@ -2112,6 +4592,22 @@
    "module": "unassigned",
    "symbol": "func_0828a434"
   },
+  "0x0828b074": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828b074",
+   "vma_span": 48
+  },
+  "0x0828b2e4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828b2e4",
+   "vma_span": 20
+  },
   "0x0828bc24": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2119,6 +4615,22 @@
    "module": "unassigned",
    "symbol": "func_0828bc24",
    "vma_span": 44
+  },
+  "0x0828bc5c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828bc5c",
+   "vma_span": 36
+  },
+  "0x0828bc80": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828bc80",
+   "vma_span": 60
   },
   "0x0828bd68": {
    "attribution": "unassigned",
@@ -2150,12 +4662,44 @@
    "module": "unassigned",
    "symbol": "func_0828bf78"
   },
+  "0x0828c0f8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828c0f8",
+   "vma_span": 372
+  },
   "0x0828ca04": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08288000.S",
    "module": "unassigned",
    "symbol": "func_0828ca04"
+  },
+  "0x0828cd14": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828cd14",
+   "vma_span": 792
+  },
+  "0x0828d230": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828d230",
+   "vma_span": 48
+  },
+  "0x0828d568": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828d568",
+   "vma_span": 284
   },
   "0x0828d724": {
    "attribution": "unassigned",
@@ -2164,6 +4708,46 @@
    "module": "unassigned",
    "symbol": "func_0828d724",
    "vma_span": 88
+  },
+  "0x0828d7dc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828d7dc",
+   "vma_span": 48
+  },
+  "0x0828dad4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828dad4",
+   "vma_span": 108
+  },
+  "0x0828db40": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828db40",
+   "vma_span": 168
+  },
+  "0x0828dbe8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828dbe8",
+   "vma_span": 96
+  },
+  "0x0828dcac": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828dcac",
+   "vma_span": 24
   },
   "0x0828e73a": {
    "attribution": "unassigned",
@@ -2214,12 +4798,44 @@
    "module": "unassigned",
    "symbol": "func_0828f14e"
   },
+  "0x0828fb28": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08288000.S",
+   "module": "unassigned",
+   "symbol": "func_0828fb28",
+   "vma_span": 784
+  },
+  "0x0829034c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829034c",
+   "vma_span": 804
+  },
+  "0x08290670": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08290670",
+   "vma_span": 728
+  },
   "0x08290f44": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08290000.S",
    "module": "unassigned",
    "symbol": "func_08290f44"
+  },
+  "0x0829109c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829109c",
+   "vma_span": 872
   },
   "0x08291404": {
    "attribution": "unassigned",
@@ -2234,6 +4850,46 @@
    "file": "unassigned/cluster_08290000.S",
    "module": "unassigned",
    "symbol": "func_08291408"
+  },
+  "0x082914ac": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082914ac",
+   "vma_span": 12
+  },
+  "0x082914c4": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082914c4",
+   "vma_span": 4
+  },
+  "0x082914c8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082914c8",
+   "vma_span": 292
+  },
+  "0x08291764": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08291764",
+   "vma_span": 56
+  },
+  "0x0829179c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829179c",
+   "vma_span": 12
   },
   "0x082917cc": {
    "attribution": "unassigned",
@@ -2256,6 +4912,14 @@
    "module": "unassigned",
    "symbol": "func_08291a60"
   },
+  "0x08291c2c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08291c2c",
+   "vma_span": 100
+  },
   "0x08291f68": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2264,12 +4928,76 @@
    "symbol": "func_08291f68",
    "vma_span": 732
   },
+  "0x0829271c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829271c",
+   "vma_span": 132
+  },
+  "0x08292f94": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08292f94",
+   "vma_span": 188
+  },
+  "0x082931a0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082931a0",
+   "vma_span": 168
+  },
+  "0x082934ac": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082934ac",
+   "vma_span": 620
+  },
+  "0x08293718": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08293718",
+   "vma_span": 312
+  },
+  "0x08293a88": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08293a88",
+   "vma_span": 88
+  },
   "0x082950e8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08290000.S",
    "module": "unassigned",
    "symbol": "func_082950e8"
+  },
+  "0x082950f2": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082950f2",
+   "vma_span": 50
+  },
+  "0x08295124": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295124",
+   "vma_span": 52
   },
   "0x08295158": {
    "attribution": "unassigned",
@@ -2294,6 +5022,14 @@
    "module": "unassigned",
    "symbol": "func_082953fc",
    "vma_span": 56
+  },
+  "0x08295434": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295434",
+   "vma_span": 32
   },
   "0x08295454": {
    "attribution": "unassigned",
@@ -2351,6 +5087,14 @@
    "symbol": "func_082956ac",
    "vma_span": 128
   },
+  "0x0829572c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829572c",
+   "vma_span": 108
+  },
   "0x08295798": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2358,6 +5102,30 @@
    "module": "unassigned",
    "symbol": "func_08295798",
    "vma_span": 484
+  },
+  "0x0829597c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829597c",
+   "vma_span": 16
+  },
+  "0x0829598c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829598c",
+   "vma_span": 124
+  },
+  "0x08295a08": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295a08",
+   "vma_span": 112
   },
   "0x08295a78": {
    "attribution": "unassigned",
@@ -2383,12 +5151,44 @@
    "symbol": "func_08295c10",
    "vma_span": 340
   },
+  "0x08295d64": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295d64",
+   "vma_span": 148
+  },
   "0x08295e70": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08290000.S",
    "module": "unassigned",
    "symbol": "func_08295e70",
+   "vma_span": 64
+  },
+  "0x08295eb0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295eb0",
+   "vma_span": 148
+  },
+  "0x08295f44": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295f44",
+   "vma_span": 144
+  },
+  "0x08295ff8": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08295ff8",
    "vma_span": 64
   },
   "0x08296038": {
@@ -2398,6 +5198,14 @@
    "module": "unassigned",
    "symbol": "func_08296038",
    "vma_span": 328
+  },
+  "0x082961ac": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082961ac",
+   "vma_span": 34
   },
   "0x082961ce": {
    "attribution": "unassigned",
@@ -2525,6 +5333,30 @@
    "module": "unassigned",
    "symbol": "func_08296212"
   },
+  "0x08296218": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296218",
+   "vma_span": 16
+  },
+  "0x08296228": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296228",
+   "vma_span": 16
+  },
+  "0x08296238": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296238",
+   "vma_span": 88
+  },
   "0x08296290": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2532,6 +5364,14 @@
    "module": "unassigned",
    "symbol": "func_08296290",
    "vma_span": 160
+  },
+  "0x08296330": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296330",
+   "vma_span": 144
   },
   "0x082963c0": {
    "attribution": "unassigned",
@@ -2541,6 +5381,46 @@
    "symbol": "func_082963c0",
    "vma_span": 60
   },
+  "0x08296418": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296418",
+   "vma_span": 352
+  },
+  "0x08296578": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296578",
+   "vma_span": 136
+  },
+  "0x08296600": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296600",
+   "vma_span": 52
+  },
+  "0x08296654": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296654",
+   "vma_span": 44
+  },
+  "0x08296680": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296680",
+   "vma_span": 56
+  },
   "0x082966b8": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2548,6 +5428,30 @@
    "module": "unassigned",
    "symbol": "func_082966b8",
    "vma_span": 156
+  },
+  "0x08296754": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08296754",
+   "vma_span": 56
+  },
+  "0x0829688c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_0829688c",
+   "vma_span": 64
+  },
+  "0x082968cc": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_082968cc",
+   "vma_span": 68
   },
   "0x08296bbc": {
    "attribution": "unassigned",
@@ -2647,6 +5551,22 @@
    "module": "unassigned",
    "symbol": "func_082972f2"
   },
+  "0x08297764": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08297764",
+   "vma_span": 40
+  },
+  "0x08297810": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08297810",
+   "vma_span": 812
+  },
   "0x08297ea4": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
@@ -2661,12 +5581,60 @@
    "module": "unassigned",
    "symbol": "func_08297eb0"
   },
+  "0x08297fa0": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08290000.S",
+   "module": "unassigned",
+   "symbol": "func_08297fa0",
+   "vma_span": 8
+  },
   "0x08298d5a": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
    "file": "unassigned/cluster_08298000.S",
    "module": "unassigned",
    "symbol": "func_08298d5a"
+  },
+  "0x08299624": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08298000.S",
+   "module": "unassigned",
+   "symbol": "func_08299624",
+   "vma_span": 560
+  },
+  "0x08299854": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08298000.S",
+   "module": "unassigned",
+   "symbol": "func_08299854",
+   "vma_span": 752
+  },
+  "0x08299b44": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08298000.S",
+   "module": "unassigned",
+   "symbol": "func_08299b44",
+   "vma_span": 828
+  },
+  "0x0829a12c": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08298000.S",
+   "module": "unassigned",
+   "symbol": "func_0829a12c",
+   "vma_span": 644
+  },
+  "0x0829aa14": {
+   "attribution": "unassigned",
+   "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
+   "file": "unassigned/cluster_08298000.S",
+   "module": "unassigned",
+   "symbol": "func_0829aa14",
+   "vma_span": 568
   },
   "0x0829b5ce": {
    "attribution": "unassigned",
@@ -2689,6 +5657,54 @@
    "module": "unassigned",
    "symbol": "func_0829b5de"
   },
+  "0x0829c030": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_command region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_command.S",
+   "module": "bt/dm2l/dm2l_command",
+   "symbol": "func_0829c030",
+   "vma_span": 824
+  },
+  "0x0829c930": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_command region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_command.S",
+   "module": "bt/dm2l/dm2l_command",
+   "symbol": "func_0829c930",
+   "vma_span": 676
+  },
+  "0x0829dd78": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_event region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_event.S",
+   "module": "bt/dm2l/dm2l_event",
+   "symbol": "func_0829dd78",
+   "vma_span": 1604
+  },
+  "0x0829efb8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_event region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_event.S",
+   "module": "bt/dm2l/dm2l_event",
+   "symbol": "func_0829efb8",
+   "vma_span": 772
+  },
+  "0x0829f684": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_event region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_event.S",
+   "module": "bt/dm2l/dm2l_event",
+   "symbol": "func_0829f684",
+   "vma_span": 1000
+  },
+  "0x0829faa4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_event region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_event.S",
+   "module": "bt/dm2l/dm2l_event",
+   "symbol": "func_0829faa4",
+   "vma_span": 888
+  },
   "0x082a35e4": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded dm2l_event region (anchors are census functions referencing that family's source files)",
@@ -2703,12 +5719,44 @@
    "module": "bt/dm2l/dm2l_event",
    "symbol": "func_082a3794"
   },
+  "0x082a386c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded hci_cmd_evt region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/hci_cmd_evt.S",
+   "module": "bt/dm2l/hci_cmd_evt",
+   "symbol": "func_082a386c",
+   "vma_span": 708
+  },
+  "0x082a3b30": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded hci_cmd_evt region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/hci_cmd_evt.S",
+   "module": "bt/dm2l/hci_cmd_evt",
+   "symbol": "func_082a3b30",
+   "vma_span": 612
+  },
   "0x082a8124": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded hci_cmd_evt region (anchors are census functions referencing that family's source files)",
    "file": "bt/dm2l/hci_cmd_evt.S",
    "module": "bt/dm2l/hci_cmd_evt",
    "symbol": "func_082a8124"
+  },
+  "0x082aa388": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded hci_cmd_evt region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/hci_cmd_evt.S",
+   "module": "bt/dm2l/hci_cmd_evt",
+   "symbol": "func_082aa388",
+   "vma_span": 704
+  },
+  "0x082aaf50": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded hci_cmd_evt region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/hci_cmd_evt.S",
+   "module": "bt/dm2l/hci_cmd_evt",
+   "symbol": "func_082aaf50",
+   "vma_span": 788
   },
   "0x082abd52": {
    "attribution": "locality",
@@ -2745,12 +5793,28 @@
    "module": "bt/dm2l/ll",
    "symbol": "func_082b02d4"
   },
+  "0x082b3600": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LL/LL_ConnParaUpdate.c",
+   "file": "bt/dm2l/ll.S",
+   "module": "bt/dm2l/ll",
+   "symbol": "func_082b3600",
+   "vma_span": 624
+  },
   "0x082b4748": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded ll region (anchors are census functions referencing that family's source files)",
    "file": "bt/dm2l/ll.S",
    "module": "bt/dm2l/ll",
    "symbol": "func_082b4748"
+  },
+  "0x082b506c": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LL/LL_Phy_Upd.c",
+   "file": "bt/dm2l/ll.S",
+   "module": "bt/dm2l/ll",
+   "symbol": "func_082b506c",
+   "vma_span": 664
   },
   "0x082b5480": {
    "attribution": "locality",
@@ -2766,12 +5830,36 @@
    "module": "bt/dm2l/ll",
    "symbol": "func_082b5f34"
   },
+  "0x082b613c": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LL/LL_CIS.c",
+   "file": "bt/dm2l/ll.S",
+   "module": "bt/dm2l/ll",
+   "symbol": "func_082b613c",
+   "vma_span": 936
+  },
+  "0x082b7028": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LL/LL_CIS.c",
+   "file": "bt/dm2l/ll.S",
+   "module": "bt/dm2l/ll",
+   "symbol": "func_082b7028",
+   "vma_span": 716
+  },
   "0x082b7c30": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded ll region (anchors are census functions referencing that family's source files)",
    "file": "bt/dm2l/ll.S",
    "module": "bt/dm2l/ll",
    "symbol": "func_082b7c30"
+  },
+  "0x082b7cf0": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LL/LL_BIS.c",
+   "file": "bt/dm2l/ll.S",
+   "module": "bt/dm2l/ll",
+   "symbol": "func_082b7cf0",
+   "vma_span": 936
   },
   "0x082b9878": {
    "attribution": "locality",
@@ -2787,6 +5875,14 @@
    "module": "bt/dm2l/lm",
    "symbol": "func_082bb808"
   },
+  "0x082bdcac": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_AclConnEstablishment.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082bdcac",
+   "vma_span": 1312
+  },
   "0x082c076a": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded lm region (anchors are census functions referencing that family's source files)",
@@ -2801,12 +5897,92 @@
    "module": "bt/dm2l/lm",
    "symbol": "func_082c0baa"
   },
+  "0x082c1210": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Sco.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c1210",
+   "vma_span": 1088
+  },
+  "0x082c1650": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Sco.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c1650",
+   "vma_span": 680
+  },
   "0x082c376c": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded lm region (anchors are census functions referencing that family's source files)",
    "file": "bt/dm2l/lm.S",
    "module": "bt/dm2l/lm",
    "symbol": "func_082c376c"
+  },
+  "0x082c462c": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c462c",
+   "vma_span": 584
+  },
+  "0x082c5dec": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c5dec",
+   "vma_span": 544
+  },
+  "0x082c61cc": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c61cc",
+   "vma_span": 704
+  },
+  "0x082c648c": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c648c",
+   "vma_span": 1088
+  },
+  "0x082c68cc": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c68cc",
+   "vma_span": 584
+  },
+  "0x082c6f90": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c6f90",
+   "vma_span": 576
+  },
+  "0x082c744c": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c744c",
+   "vma_span": 576
+  },
+  "0x082c7780": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082c7780",
+   "vma_span": 612
   },
   "0x082ca248": {
    "attribution": "evidence",
@@ -2846,6 +6022,22 @@
    "module": "bt/dm2l/lm",
    "symbol": "func_082cc2b8"
   },
+  "0x082cd4d8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded lm region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082cd4d8",
+   "vma_span": 796
+  },
+  "0x082cd9a0": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/LM/LM_AwsMce.c",
+   "file": "bt/dm2l/lm.S",
+   "module": "bt/dm2l/lm",
+   "symbol": "func_082cd9a0",
+   "vma_span": 1080
+  },
   "0x082cf654": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded lm region (anchors are census functions referencing that family's source files)",
@@ -2860,6 +6052,22 @@
    "module": "bt/dm2l/lm",
    "symbol": "func_082cf6ec"
   },
+  "0x082cfd14": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/DM2L.c",
+   "file": "bt/dm2l/dm2l_core.S",
+   "module": "bt/dm2l/dm2l_core",
+   "symbol": "func_082cfd14",
+   "vma_span": 836
+  },
+  "0x082d1b4c": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/DM2L_HciAclData.c",
+   "file": "bt/dm2l/dm2l_core.S",
+   "module": "bt/dm2l/dm2l_core",
+   "symbol": "func_082d1b4c",
+   "vma_span": 584
+  },
   "0x082d259e": {
    "attribution": "locality",
    "basis": "link-order locality: inside the anchor-bounded dm2l_core region (anchors are census functions referencing that family's source files)",
@@ -2873,6 +6081,14 @@
    "file": "bt/dm2l/dm2l_core.S",
    "module": "bt/dm2l/dm2l_core",
    "symbol": "func_082d2604"
+  },
+  "0x082d2d38": {
+   "attribution": "evidence",
+   "basis": "own literal pool references src/DM2L/DM2L_MsgCheck.c",
+   "file": "bt/dm2l/dm2l_core.S",
+   "module": "bt/dm2l/dm2l_core",
+   "symbol": "func_082d2d38",
+   "vma_span": 112
   },
   "0x082d2e0c": {
    "attribution": "locality",
@@ -2929,6 +6145,14 @@
    "file": "bt/dm2l/dm2l_core.S",
    "module": "bt/dm2l/dm2l_core",
    "symbol": "func_082d3aa4"
+  },
+  "0x082d3ab0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the anchor-bounded dm2l_core region (anchors are census functions referencing that family's source files)",
+   "file": "bt/dm2l/dm2l_core.S",
+   "module": "bt/dm2l/dm2l_core",
+   "symbol": "func_082d3ab0",
+   "vma_span": 744
   },
   "0x082d3df0": {
    "attribution": "locality",
@@ -2995,12 +6219,44 @@
    "module": "bt/lc",
    "symbol": "func_082d57ec"
   },
+  "0x082d5d0c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082d5d0c",
+   "vma_span": 36
+  },
   "0x082d7c08": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_082d.S",
    "module": "bt/lc",
    "symbol": "func_082d7c08"
+  },
+  "0x082d9840": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082d9840",
+   "vma_span": 656
+  },
+  "0x082da360": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082da360",
+   "vma_span": 120
+  },
+  "0x082dabdc": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082dabdc",
+   "vma_span": 400
   },
   "0x082dad6c": {
    "attribution": "locality",
@@ -3042,12 +6298,92 @@
    "symbol": "func_082dc204",
    "vma_span": 124
   },
+  "0x082ddc10": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082ddc10",
+   "vma_span": 628
+  },
+  "0x082df6c8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082df6c8",
+   "vma_span": 720
+  },
+  "0x082dfdf4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082d.S",
+   "module": "bt/lc",
+   "symbol": "func_082dfdf4",
+   "vma_span": 912
+  },
+  "0x082e0348": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e0348",
+   "vma_span": 1800
+  },
+  "0x082e10a4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e10a4",
+   "vma_span": 1108
+  },
+  "0x082e14f8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e14f8",
+   "vma_span": 1184
+  },
+  "0x082e1c4c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e1c4c",
+   "vma_span": 2000
+  },
+  "0x082e2d50": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e2d50",
+   "vma_span": 632
+  },
+  "0x082e31bc": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e31bc",
+   "vma_span": 2480
+  },
   "0x082e4706": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_082e.S",
    "module": "bt/lc",
    "symbol": "func_082e4706"
+  },
+  "0x082e4de0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e4de0",
+   "vma_span": 1296
   },
   "0x082e5fd8": {
    "attribution": "locality",
@@ -3063,6 +6399,14 @@
    "module": "bt/lc",
    "symbol": "func_082e6088"
   },
+  "0x082e61a4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e61a4",
+   "vma_span": 560
+  },
   "0x082e6582": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
@@ -3077,6 +6421,14 @@
    "module": "bt/lc",
    "symbol": "func_082e660c"
   },
+  "0x082e6b84": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e6b84",
+   "vma_span": 576
+  },
   "0x082e6e00": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
@@ -3084,12 +6436,44 @@
    "module": "bt/lc",
    "symbol": "func_082e6e00"
   },
+  "0x082e6e60": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e6e60",
+   "vma_span": 1740
+  },
+  "0x082e752c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e752c",
+   "vma_span": 1012
+  },
+  "0x082e7a30": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e7a30",
+   "vma_span": 2360
+  },
   "0x082e8368": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_082e.S",
    "module": "bt/lc",
    "symbol": "func_082e8368"
+  },
+  "0x082e87dc": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082e87dc",
+   "vma_span": 656
   },
   "0x082e8ab2": {
    "attribution": "locality",
@@ -3119,12 +6503,36 @@
    "module": "bt/lc",
    "symbol": "func_082ec3ac"
   },
+  "0x082ec3b8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082ec3b8",
+   "vma_span": 984
+  },
   "0x082ec7dc": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_082e.S",
    "module": "bt/lc",
    "symbol": "func_082ec7dc"
+  },
+  "0x082eca14": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082eca14",
+   "vma_span": 688
+  },
+  "0x082ecf3c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082ecf3c",
+   "vma_span": 1856
   },
   "0x082ed6ae": {
    "attribution": "locality",
@@ -3133,6 +6541,22 @@
    "module": "bt/lc",
    "symbol": "func_082ed6ae"
   },
+  "0x082eddb8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082eddb8",
+   "vma_span": 1128
+  },
+  "0x082ee690": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082ee690",
+   "vma_span": 768
+  },
   "0x082ee9d8": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
@@ -3140,12 +6564,188 @@
    "module": "bt/lc",
    "symbol": "func_082ee9d8"
   },
+  "0x082eea78": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082eea78",
+   "vma_span": 884
+  },
+  "0x082eedec": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082eedec",
+   "vma_span": 1140
+  },
+  "0x082ef4a4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082e.S",
+   "module": "bt/lc",
+   "symbol": "func_082ef4a4",
+   "vma_span": 5332
+  },
+  "0x082f0978": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f0978",
+   "vma_span": 4868
+  },
+  "0x082f1c7c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f1c7c",
+   "vma_span": 1532
+  },
+  "0x082f2278": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f2278",
+   "vma_span": 2824
+  },
+  "0x082f2d80": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f2d80",
+   "vma_span": 904
+  },
+  "0x082f3308": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f3308",
+   "vma_span": 660
+  },
+  "0x082f359c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f359c",
+   "vma_span": 660
+  },
+  "0x082f3af0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f3af0",
+   "vma_span": 3612
+  },
+  "0x082f4b30": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f4b30",
+   "vma_span": 696
+  },
+  "0x082f50a0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f50a0",
+   "vma_span": 764
+  },
+  "0x082f539c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f539c",
+   "vma_span": 1340
+  },
+  "0x082f59d4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f59d4",
+   "vma_span": 1520
+  },
+  "0x082f5fc4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f5fc4",
+   "vma_span": 1456
+  },
+  "0x082f6574": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f6574",
+   "vma_span": 1244
+  },
   "0x082f7846": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_082f.S",
    "module": "bt/lc",
    "symbol": "func_082f7846"
+  },
+  "0x082f94c0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082f94c0",
+   "vma_span": 564
+  },
+  "0x082fdc7c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082fdc7c",
+   "vma_span": 6320
+  },
+  "0x082ff52c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_082f.S",
+   "module": "bt/lc",
+   "symbol": "func_082ff52c",
+   "vma_span": 1644
+  },
+  "0x08300e80": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08300e80",
+   "vma_span": 720
+  },
+  "0x083011c0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_083011c0",
+   "vma_span": 3236
+  },
+  "0x08301ef8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08301ef8",
+   "vma_span": 2284
   },
   "0x08302b78": {
    "attribution": "locality",
@@ -3167,6 +6767,22 @@
    "file": "bt/lc/lc_0830.S",
    "module": "bt/lc",
    "symbol": "func_08302be8"
+  },
+  "0x08302c6c": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08302c6c",
+   "vma_span": 752
+  },
+  "0x08302f88": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08302f88",
+   "vma_span": 596
   },
   "0x08303ab0": {
    "attribution": "locality",
@@ -3203,12 +6819,52 @@
    "module": "bt/lc",
    "symbol": "func_0830547c"
   },
+  "0x08305498": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08305498",
+   "vma_span": 528
+  },
   "0x083056a8": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_0830.S",
    "module": "bt/lc",
    "symbol": "func_083056a8"
+  },
+  "0x08305838": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08305838",
+   "vma_span": 1132
+  },
+  "0x0830603e": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_0830603e",
+   "vma_span": 674
+  },
+  "0x083062e0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_083062e0",
+   "vma_span": 104
+  },
+  "0x08306388": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08306388",
+   "vma_span": 88
   },
   "0x083063e0": {
    "attribution": "locality",
@@ -3230,6 +6886,38 @@
    "file": "bt/lc/lc_0830.S",
    "module": "bt/lc",
    "symbol": "func_083063fe"
+  },
+  "0x08306458": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08306458",
+   "vma_span": 38
+  },
+  "0x08306678": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08306678",
+   "vma_span": 20
+  },
+  "0x08306788": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08306788",
+   "vma_span": 20
+  },
+  "0x08306904": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0830.S",
+   "module": "bt/lc",
+   "symbol": "func_08306904",
+   "vma_span": 772
   },
   "0x08308b80": {
    "attribution": "locality",
@@ -3665,6 +7353,22 @@
    "module": "bt/lc",
    "symbol": "func_0834328e"
   },
+  "0x08344e98": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_08344e98",
+   "vma_span": 848
+  },
+  "0x083453c0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_083453c0",
+   "vma_span": 744
+  },
   "0x0834580c": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
@@ -3707,6 +7411,22 @@
    "module": "bt/lc",
    "symbol": "func_08347d26"
   },
+  "0x08348098": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_08348098",
+   "vma_span": 564
+  },
+  "0x08348554": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_08348554",
+   "vma_span": 604
+  },
   "0x0834aa1a": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
@@ -3721,12 +7441,28 @@
    "module": "bt/lc",
    "symbol": "func_0834aa88"
   },
+  "0x0834af24": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_0834af24",
+   "vma_span": 1336
+  },
   "0x0834b5c0": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_0834.S",
    "module": "bt/lc",
    "symbol": "func_0834b5c0"
+  },
+  "0x0834f230": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_0834f230",
+   "vma_span": 1204
   },
   "0x0834fa94": {
    "attribution": "locality",
@@ -3742,6 +7478,38 @@
    "module": "bt/lc",
    "symbol": "func_0834faee"
   },
+  "0x0834fb00": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0834.S",
+   "module": "bt/lc",
+   "symbol": "func_0834fb00",
+   "vma_span": 1804
+  },
+  "0x08350bb4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0835.S",
+   "module": "bt/lc",
+   "symbol": "func_08350bb4",
+   "vma_span": 800
+  },
+  "0x08350ed4": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0835.S",
+   "module": "bt/lc",
+   "symbol": "func_08350ed4",
+   "vma_span": 560
+  },
+  "0x083540dc": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0835.S",
+   "module": "bt/lc",
+   "symbol": "func_083540dc",
+   "vma_span": 704
+  },
   "0x0835b028": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
@@ -3755,6 +7523,14 @@
    "file": "bt/lc/lc_0835.S",
    "module": "bt/lc",
    "symbol": "func_0835bec2"
+  },
+  "0x0835c668": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0835.S",
+   "module": "bt/lc",
+   "symbol": "func_0835c668",
+   "vma_span": 760
   },
   "0x0835eab4": {
    "attribution": "locality",
@@ -3826,12 +7602,28 @@
    "module": "bt/lc",
    "symbol": "func_08364cc4"
   },
+  "0x08364ea8": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0836.S",
+   "module": "bt/lc",
+   "symbol": "func_08364ea8",
+   "vma_span": 872
+  },
   "0x083653dc": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
    "file": "bt/lc/lc_0836.S",
    "module": "bt/lc",
    "symbol": "func_083653dc"
+  },
+  "0x083653f0": {
+   "attribution": "locality",
+   "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
+   "file": "bt/lc/lc_0836.S",
+   "module": "bt/lc",
+   "symbol": "func_083653f0",
+   "vma_span": 1108
   },
   "0x08365890": {
    "attribution": "unassigned",

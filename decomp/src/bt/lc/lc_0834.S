@@ -667,3 +667,2958 @@ func_0834faee:
     bx lr
     .size leaf_ldrb_ldrb_lsrs_and__0834faee, .-leaf_ldrb_ldrb_lsrs_and__0834faee
 
+
+/*
+ * fn_08344e98 — flash 0x08344E98 (app+0x17AE98), 848 bytes (code + literal pool; census extent 752 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x08343148, 0x083431A0, 0x08345A24, 0x08345A88, 0x08366008, 0x08366198, 0x083663E8, 0x08366408. No pool strings.
+ * Registers: saves {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08344e98, "ax", %progbits
+    .global fn_08344e98
+    .type fn_08344e98, %function
+fn_08344e98:
+    .global func_08344e98
+    .type func_08344e98, %function
+func_08344e98:
+    push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    mov r5, r0
+    cpsid i
+    movs r0, #0x17
+    bl ext_08366a38
+    cbz r0, .L8344ee8_08344e98
+.L8344ea8_08344e98:
+    ldr r5, [pc, #0x2dc]
+    ldr r0, [pc, #0x2e0]
+    bl ext_083668d8
+    mov r1, r5
+    movs r0, #1
+    bl ext_08343148
+    dsb.w sy
+    wfi
+    isb.w sy
+    ldr r6, [pc, #0x2cc]
+    ldr r4, [pc, #0x2cc]
+    mov r1, r6
+    movs r0, #1
+    bl ext_08343148
+    ldr r1, [r6]
+    ldr r0, [r5]
+    mov r2, r4
+    bl ext_083431a0
+    ldr r1, [pc, #0x2bc]
+    ldr r2, [r4]
+    ldr r3, [r1]
+    add r3, r2
+    str r3, [r1]
+.L8344ee2_08344e98:
+    cpsie i
+    pop.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L8344ee8_08344e98:
+    movs r0, #0x1a
+    bl ext_08366a38
+    mov r7, r0
+    cmp r0, #0
+    bne .L8344ea8_08344e98
+    ldr r6, [pc, #0x2a4]
+    ldr r1, [pc, #0x2a8]
+    ldr r4, [pc, #0x2a8]
+    movs r0, #1
+    bl ext_08343148
+    ldr r3, [r6]
+    cbz r3, .L8344f38_08344e98
+    str r7, [r6]
+    bl ext_08366618
+    ldr r3, [r4]
+    ldr r2, [pc, #0x298]
+    add r0, r3
+    str r0, [r4]
+    ldr r3, [r4]
+    ldr r2, [r2]
+    add r3, r2
+    str r3, [r4]
+.L8344f1a_08344e98:
+    bl ext_083666a8
+    ldr.w r8, [pc, #0x2c0]
+    cbnz r0, .L8344f44_08344e98
+    movs r2, #1
+    str r0, [r6]
+    vldr.w s0, [r8]
+    mov r1, r2
+    mov.w r0, #0x3e8
+    bl ext_08366198
+    b .L8344ee2_08344e98
+.L8344f38_08344e98:
+    bl ext_08366618
+    ldr r3, [r4]
+    add r0, r3
+    str r0, [r4]
+    b .L8344f1a_08344e98
+.L8344f44_08344e98:
+    cmp r5, #0x14
+    ldr.w sl, [pc, #0x274]
+    ldr.w fp, [pc, #0x27c]
+    ldr.w sb, [pc, #0x27c]
+    ldr r7, [pc, #0x258]
+    bls.w .L83450b4_08344e98
+    bl ext_08366008
+    cmp r0, #0
+    bne.w .L83450b4_08344e98
+    bl ext_083663e8
+    cmp r0, #0
+    bne.w .L83450b4_08344e98
+    ldr r3, [pc, #0x240]
+    cmp r5, r3
+    itet ls
+    movls.w r0, #0x3e8
+    movwhi.w r0, #0x3de
+    udivls.w r0, r5, r0
+    add.w r0, r0, #0xa
+    it hi
+    ldrhi r5, [pc, #0x22c]
+    bl ext_08366508
+    ldr r3, [pc, #0x22c]
+    vldr.w s0, [r8]
+    ldr r0, [r3]
+    subs r0, r5, r0
+    mov.w r3, #0x3e8
+    movs r2, #0
+    subs r0, #3
+    muls r0, r3, r0
+    mov r1, r2
+    bl ext_08366198
+    ldr r1, [pc, #0x214]
+    movs r0, #0
+    bl ext_08343148
+    ldr r1, [pc, #0x210]
+    movs r0, #1
+    bl ext_08343148
+    movs r0, #2
+    bl ext_08366408
+    ldr r1, [pc, #0x208]
+    movs r0, #1
+    bl ext_08343148
+    ldr r1, [pc, #0x204]
+    movs r0, #0
+    bl ext_08343148
+    bl ext_08366618
+    ldr r2, [pc, #0x1fc]
+    ldr.w r1, [fp]
+    ldr.w r0, [sl]
+    bl ext_083431a0
+    bl ext_08366998
+    mov.w r1, #0x12c
+    movs r0, #3
+    bl ext_08345a88
+    ldr.w r2, [sb]
+    vldr.w s13, [r8]
+    ldr r0, [r4]
+    mov.w r3, #0x3e8
+    muls r2, r3, r2
+    vmov.w s15, r2
+    vcvt.f32.u32 s14, s15
+    vdiv.f32 s15, s14, s13
+    vcvt.u32.f32 s15, s15
+    vmov.w r2, s15
+    udiv.w r1, r2, r3
+    mls.w r3, r3, r1, r2
+    str r1, [r7]
+    ldr r1, [pc, #0x1b4]
+    vstr.w s15, [sb]
+    add r3, r0
+    str r3, [r4]
+    ldr r3, [r1]
+    add r2, r3
+    str r2, [r1]
+.L8345028_08344e98:
+    ldr.w sb, [pc, #0x1b8]
+    ldr.w sl, [pc, #0x190]
+    ldr.w fp, [pc, #0x16c]
+    ldr.w r1, [sl]
+    ldr.w r0, [fp]
+    mov r2, sb
+    bl ext_083431a0
+    add.w r1, sl, #4
+    movs r0, #1
+    bl ext_08343148
+    ldr.w r1, [sl, #4]
+    ldr.w r0, [fp, #4]
+    add.w r2, sb, #4
+    bl ext_083431a0
+    ldrd.w r3, r1, [sb]
+    ldr r2, [r4]
+    add r3, r1
+    add r3, r2
+    str r3, [r4]
+    ldr r3, [r7]
+    cmp r3, r5
+    blo .L8345164_08344e98
+    str r5, [r7]
+.L8345070_08344e98:
+    ldr r3, [r4]
+    vldr.w s0, [r8]
+    cmp r3, #0x64
+    bls .L834517a_08344e98
+    movs r2, #1
+    str r2, [r6]
+    ldr r1, [r4]
+    mov.w r3, #0x3e8
+    udiv.w r0, r1, r3
+    mls.w r0, r3, r0, r1
+    ldr r3, [pc, #0x118]
+    str r0, [r3]
+    ldr r3, [r4]
+    subs r3, r3, r0
+    str r3, [r4]
+    mov r1, r2
+    rsb.w r0, r0, #0x3e8
+.L834509c_08344e98:
+    bl ext_08366198
+    ldr r3, [pc, #0x130]
+    ldr r2, [r4]
+    ldr r0, [r7]
+    cmp r2, r3
+    itt hi
+    addhi r3, #1
+    strhi r3, [r4]
+    bl ext_08366b28
+    b .L8344ee2_08344e98
+.L83450b4_08344e98:
+    ldr r3, [pc, #0x120]
+    ldr r3, [r3]
+    cmp r5, r3
+    it hs
+    movhs r5, r3
+    ldr r3, [pc, #0x11c]
+    ldr r3, [r3]
+    subs r3, #0xa
+    mov.w r2, #0x3e8
+    udiv.w r1, r5, r2
+    cmp r3, r1
+    it lo
+    mullo.w r5, r2, r3
+    bl ext_08345a24
+    mov.w r3, #0x3e8
+    subs r0, r5, #1
+    vldr.w s0, [r8]
+    muls r0, r3, r0
+    movs r2, #1
+    movs r1, #0
+    bl ext_08366198
+    ldr r1, [pc, #0xcc]
+    movs r0, #1
+    bl ext_08343148
+    ldr r1, [pc, #0xc8]
+    movs r0, #1
+    bl ext_08343148
+    movs r0, #1
+    bl ext_08366408
+    ldr r1, [pc, #0xc0]
+    movs r0, #1
+    bl ext_08343148
+    ldr r1, [pc, #0xbc]
+    movs r0, #1
+    bl ext_08343148
+    bl ext_08366618
+    ldr.w r1, [fp]
+    ldr r2, [pc, #0xb0]
+    ldr.w r0, [sl]
+    bl ext_083431a0
+    vldr.w s15, [sb]
+    ldr r0, [r4]
+    vcvt.f32.u32 s15, s15
+    mov.w r3, #0x3e8
+    vcvt.u32.f32 s15, s15
+    vmov.w r2, s15
+    udiv.w r1, r2, r3
+    mls.w r3, r3, r1, r2
+    str r1, [r7]
+    ldr r1, [pc, #0x50]
+    vstr.w s15, [sb]
+    add r3, r0
+    str r3, [r4]
+    ldr r3, [r1]
+    add r2, r3
+    str r2, [r1]
+    movs r0, #3
+    mov.w r1, #0x12c
+    bl ext_08345a88
+    bl ext_08345a24
+    b .L8345028_08344e98
+.L8345164_08344e98:
+    ldr r2, [r4]
+    cmp.w r2, #0x3e8
+    blo .L8345070_08344e98
+    ldr r2, [r4]
+    adds r3, #1
+    sub.w r2, r2, #0x3e8
+    str r2, [r4]
+    str r3, [r7]
+    b .L8345070_08344e98
+.L834517a_08344e98:
+    movs r3, #0
+    movs r2, #1
+    str r3, [r6]
+    mov r1, r2
+    mov.w r0, #0x3e8
+    b .L834509c_08344e98
+    .word 0x1422f638  @ pool +0x2f0
+    .word 0xdeadcafe  @ pool +0x2f4
+    .word 0x1422f628  @ pool +0x2f8
+    .word 0x1422f65c  @ pool +0x2fc
+    .word 0x1422f648  @ pool +0x300
+    .word 0x1422f668  @ pool +0x304
+    .word 0x1422f640  @ pool +0x308
+    .word 0x1422f66c  @ pool +0x30c
+    .word 0x1422f660  @ pool +0x310
+    .word 0x1422f674  @ pool +0x314
+    .word 0x000f1f17  @ pool +0x318
+    .word 0x000f1b30  @ pool +0x31c
+    .word 0x1422f658  @ pool +0x320
+    .word 0x1422f63c  @ pool +0x324
+    .word 0x1422f630  @ pool +0x328
+    .word 0x1422f644  @ pool +0x32c
+    .word 0x1422f62c  @ pool +0x330
+    .word 0x1422f664  @ pool +0x334
+    .word 0x1422f64c  @ pool +0x338
+    .word 0x0001869f  @ pool +0x33c
+    .word 0x1422f67c  @ pool +0x340
+    .word 0x04024650  @ pool +0x344
+    .word 0x14206da0  @ pool +0x348
+    .word 0x1422f650  @ pool +0x34c
+    .size fn_08344e98, .-fn_08344e98
+
+/*
+ * fn_083453c0 — flash 0x083453C0 (app+0x17B3C0), 744 bytes (code + literal pool; census extent 716 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x083451E8, 0x083452AC, 0x08345310, 0x08345354, 0x083456A8, 0x083456C4, 0x08366278, 0x083665F8. No pool strings.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_083453c0, "ax", %progbits
+    .global fn_083453c0
+    .type fn_083453c0, %function
+fn_083453c0:
+    .global func_083453c0
+    .type func_083453c0, %function
+func_083453c0:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    movs r6, #0
+    mov sl, r3
+    str r6, [r3]
+    movw.w r3, #0x55aa
+    cmp.w r3, r0, lsr #16
+    sub sp, #0x7c
+    mov sb, r0
+    mov r4, r1
+    mov r8, r2
+    bne.w .L834567c_083453c0
+    cmp r1, #0
+    beq.w .L834567c_083453c0
+    uxtb r7, r0
+    add.w r1, sp, #0x1b
+    mov r0, r7
+    bl ext_083451e8
+    movs r3, #0x38
+    muls r3, r7, r3
+    str r3, [sp, #0x10]
+    ldr r3, [pc, #0x294]
+    ldr r2, [sp, #0x10]
+    ldr r3, [r3]
+    str r0, [sp, #0xc]
+    add r3, r2
+    ldrb.w r2, [r3, #0x34]
+    cmp r2, #1
+    bne.w .L8345680_083453c0
+    ubfx.w r2, sb, #8, #8
+    str r2, [sp, #0x14]
+    ldr r1, [pc, #0x27c]
+    ldr r0, [sp, #0x14]
+    movs r2, #0x68
+    mla.w r2, r2, r0, r1
+    ldr r2, [r2, #0x60]
+    cmp r2, #0
+    beq.w .L8345684_083453c0
+    mov fp, r6
+    adds r2, r4, #4
+.L8345426_083453c0:
+    cmp fp, r8
+    bne .L8345492_083453c0
+    ldr r2, [r3, #8]
+    cmp r2, #0
+    beq.w .L8345624_083453c0
+    movs r2, #0
+    str r2, [sp, #0x20]
+    str r2, [sp, #0x28]
+    ldr r2, [r3, #0x1c]
+    cmp r2, #0
+    beq .L834550a_083453c0
+    ldr.w fp, [pc, #0x264]
+    str.w fp, [sp, #0x50]
+    add r2, sp, #0x30
+    str.w fp, [sp, #0x74]
+    str r2, [sp, #0x20]
+    add r1, sp, #0x54
+    movs r2, #0x20
+    strd.w r1, r2, [sp, #0x28]
+    str r2, [sp, #0x24]
+    ldr r2, [r3, #0x1c]
+    ldr r3, [r3, #0x24]
+    str r3, [sp, #4]
+    add r3, sp, #0x28
+    mov r5, r2
+    str r3, [sp]
+    mov r2, r8
+    add r3, sp, #0x20
+    mov r1, r4
+    mov r0, sb
+    blx r5
+    ldr r3, [sp, #0x50]
+    cmp r3, fp
+    bne .L834547a_083453c0
+    ldr r2, [sp, #0x74]
+    cmp r2, r3
+    beq .L834549e_083453c0
+.L834547a_083453c0:
+    ldr r2, [pc, #0x218]
+    cmp r3, r2
+    bne.w .L8345688_083453c0
+    ldr r0, [sp, #0x74]
+    cmp r0, r3
+    ite ne
+    movne r0, #0xf
+    moveq r0, #0x12
+.L834548c_083453c0:
+    add sp, #0x7c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L8345492_083453c0:
+    ldr.w r1, [r2, fp, lsl #3]
+    add.w fp, fp, #1
+    add r6, r1
+    b .L8345426_083453c0
+.L834549e_083453c0:
+    ldr r3, [sp, #0x24]
+    cmp r3, #0x20
+    bhi.w .L8345688_083453c0
+    ldr r2, [sp, #0x2c]
+    cmp r2, #0x20
+    bhi.w .L8345688_083453c0
+    add.w sb, r3, r2
+    add sb, r6
+.L83454b4_083453c0:
+    ldr r3, [pc, #0x1d4]
+    ldr r2, [sp, #0x10]
+    ldr r3, [r3]
+    add r3, r2
+    ldrb.w r3, [r3, #0x34]
+    cmp r3, #2
+    bne .L8345524_083453c0
+    ldr r1, [sp, #0x20]
+    cbz r1, .L83454dc_083453c0
+    ldrb.w r2, [sp, #0x1b]
+    ldr r3, [pc, #0x1c8]
+    ldrb.w r0, [sp, #0xc]
+    ldr.w r3, [r3, r2, lsl #2]
+    ldr r2, [sp, #0x24]
+    ldr r3, [r3, #0xc]
+    blx r3
+.L83454dc_083453c0:
+    ldrb.w sb, [sp, #0xc]
+    ldr.w sl, [pc, #0x1b4]
+    movs r7, #0
+.L83454e6_083453c0:
+    cmp r7, r8
+    add.w r4, r4, #8
+    bne .L834550e_083453c0
+    ldr r1, [sp, #0x28]
+    cbz r1, .L8345506_083453c0
+    ldrb.w r2, [sp, #0x1b]
+    ldr r3, [pc, #0x1a0]
+    ldrb.w r0, [sp, #0xc]
+    ldr.w r3, [r3, r2, lsl #2]
+    ldr r2, [sp, #0x2c]
+    ldr r3, [r3, #0xc]
+    blx r3
+.L8345506_083453c0:
+    uxtb r0, r6
+    b .L834548c_083453c0
+.L834550a_083453c0:
+    mov sb, r6
+    b .L83454b4_083453c0
+.L834550e_083453c0:
+    ldrb.w r3, [sp, #0x1b]
+    ldr.w r3, [sl, r3, lsl #2]
+    ldrd.w r1, r2, [r4, #-0x8]
+    ldr r3, [r3, #0xc]
+    mov r0, sb
+    blx r3
+    adds r7, #1
+    b .L83454e6_083453c0
+.L8345524_083453c0:
+    ldr r3, [pc, #0x174]
+    ldr r3, [r3, #4]
+    ubfx.w r3, r3, #0, #9
+    cbnz r3, .L8345540_083453c0
+    bl ext_08366278
+    cmp r0, #1
+    beq .L8345540_083453c0
+    mrs.w r3, basepri_max
+    cbnz r3, .L8345540_083453c0
+    bl ext_08366928
+.L8345540_083453c0:
+    add r0, sp, #0x1c
+    bl ext_083456a8
+    mov r1, sb
+    mov r0, r7
+    bl ext_08345310
+    cbnz r0, .L834558a_083453c0
+    ldr r1, [sp, #0x14]
+    ldr r3, [pc, #0x13c]
+    ldr r0, [sp, #0x1c]
+    movs r2, #0x68
+    mla.w r3, r2, r1, r3
+    movs r2, #1
+    str r2, [r3, #0x58]
+    bl ext_083456c4
+    ldr r3, [pc, #0x134]
+    ldr r3, [r3, #4]
+    ubfx.w r3, r3, #0, #9
+    cbnz r3, .L8345580_083453c0
+    bl ext_08366278
+    cmp r0, #1
+    beq .L8345580_083453c0
+    mrs.w r3, basepri_max
+    cbnz r3, .L8345580_083453c0
+    bl ext_08366898
+.L8345580_083453c0:
+    movs r3, #0
+    str.w r3, [sl]
+    movs r0, #0xd
+    b .L834548c_083453c0
+.L834558a_083453c0:
+    str r0, [sp, #0x10]
+    ldr r0, [sp, #0x1c]
+    bl ext_083456c4
+    ldr r1, [sp, #0x20]
+    ldr r2, [sp, #0x10]
+    cbz r1, .L83455a2_083453c0
+    ldr r3, [sp, #0x24]
+    mov r0, r7
+    bl ext_083452ac
+    mov r2, r0
+.L83455a2_083453c0:
+    mov.w sb, #0
+.L83455a6_083453c0:
+    cmp sb, r8
+    add.w r4, r4, #8
+    bne .L8345612_083453c0
+    ldr r1, [sp, #0x28]
+    cbz r1, .L83455ba_083453c0
+    ldr r3, [sp, #0x2c]
+    mov r0, r7
+    bl ext_083452ac
+.L83455ba_083453c0:
+    ldr r4, [pc, #0xdc]
+    ldrb.w r3, [sp, #0x1b]
+    ldrb.w r5, [sp, #0xc]
+    ldr.w r3, [r4, r3, lsl #2]
+    mov r0, r5
+    ldr r3, [r3, #0x24]
+    blx r3
+    cmp r0, #0
+    bne.w .L834548c_083453c0
+    mov r0, r7
+    bl ext_08345354
+    ldr r3, [pc, #0xc0]
+    ldr r3, [r3, #4]
+    ubfx.w r3, r3, #0, #9
+    cbnz r3, .L83455f6_083453c0
+    bl ext_08366278
+    cmp r0, #1
+    beq .L83455f6_083453c0
+    mrs.w r3, basepri_max
+    cbnz r3, .L83455f6_083453c0
+    bl ext_08366898
+.L83455f6_083453c0:
+    ldrb.w r3, [sp, #0x1b]
+    ldr.w r3, [r4, r3, lsl #2]
+.L83455fe_083453c0:
+    ldr r3, [r3, #0x28]
+    mov r0, r5
+    blx r3
+    cmp r0, #0
+    bne.w .L834548c_083453c0
+    str.w r6, [sl]
+    movs r0, #0
+    b .L834548c_083453c0
+.L8345612_083453c0:
+    ldrd.w r1, r3, [r4, #-0x8]
+    mov r0, r7
+    bl ext_083452ac
+    add.w sb, sb, #1
+    mov r2, r0
+    b .L83455a6_083453c0
+.L8345624_083453c0:
+    add r0, sp, #0x1c
+    bl ext_083456a8
+    cmp.w fp, #1
+    ldrb.w r5, [sp, #0xc]
+    ldr r7, [pc, #0x64]
+    bne .L834566c_083453c0
+    ldrb.w r3, [sp, #0x1b]
+    ldr.w r3, [r7, r3, lsl #2]
+    ldrd.w r1, r2, [r4]
+    ldr r3, [r3, #0x30]
+    mov r0, r5
+    blx r3
+.L8345648_083453c0:
+    ldr r0, [sp, #0x1c]
+    bl ext_083456c4
+    ldrb.w r3, [sp, #0x1b]
+    ldr.w r3, [r7, r3, lsl #2]
+    mov r0, r5
+    ldr r3, [r3, #0x24]
+    blx r3
+    cmp r0, #0
+    bne.w .L834548c_083453c0
+    ldrb.w r3, [sp, #0x1b]
+    ldr.w r3, [r7, r3, lsl #2]
+    b .L83455fe_083453c0
+.L834566c_083453c0:
+    ldr r1, [pc, #0x30]
+    movw.w r2, #0x81c
+    add.w r0, r1, #0x2c
+    bl ext_083665f8
+    b .L8345648_083453c0
+.L834567c_083453c0:
+    movs r0, #2
+    b .L834548c_083453c0
+.L8345680_083453c0:
+    movs r0, #1
+    b .L834548c_083453c0
+.L8345684_083453c0:
+    movs r0, #0xe
+    b .L834548c_083453c0
+.L8345688_083453c0:
+    movs r0, #0xf
+    b .L834548c_083453c0
+    .word 0x14206db0  @ pool +0x2cc
+    .word 0x1422f844  @ pool +0x2d0
+    .word 0x57697265  @ pool +0x2d4
+    .word 0x0830e3a8  @ pool +0x2d8
+    .word 0xe000ed00  @ pool +0x2dc
+    .word 0x06018a45  @ pool +0x2e0
+    .word 0xdeadbeef  @ pool +0x2e4
+    .size fn_083453c0, .-fn_083453c0
+
+/*
+ * fn_08348098 — flash 0x08348098 (app+0x17E098), 564 bytes (code + literal pool; census extent 550 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x0834AA1A, 0x0834AEF4, 0x0835E5E4. No pool strings.
+ * Registers: saves {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08348098, "ax", %progbits
+    .global fn_08348098
+    .type fn_08348098, %function
+fn_08348098:
+    .global func_08348098
+    .type func_08348098, %function
+func_08348098:
+    push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    ldr r3, [pc, #0x220]
+    ldr r4, [r3]
+    ldrb.w r2, [r4, #0x1ba]
+    cbnz r2, .L83480b4_08348098
+    cmp r0, #2
+    ldr r6, [r4, #8]
+    beq .L83480d0_08348098
+    cmp r0, #3
+    beq .L83480b8_08348098
+    cmp r0, #1
+    beq .L83481ae_08348098
+.L83480b4_08348098:
+    movs r0, #2
+    b .L83482b8_08348098
+.L83480b8_08348098:
+    ldrb r0, [r6]
+    bl ext_0834aef4
+    ldrh r3, [r6, #0x16]
+    ldr r2, [r6, #0xc]
+    adds r3, #1
+    sub.w r0, r0, r3, lsl #2
+    bic.w r0, r0, #0xf0000000
+    str r0, [r2, #0x5c]
+    b .L83480b4_08348098
+.L83480d0_08348098:
+    ldrb.w r3, [r4, #0x29]
+    cmp r3, #0
+    bne.w .L8348288_08348098
+    ldr r3, [pc, #0x1e8]
+    ldrh.w r3, [r3, #0x608]
+    movw.w r2, #0x40c0
+    tst r2, r3
+    bne.w .L83482b8_08348098
+    bl ext_0835e5e4
+    ldrb.w r3, [r4, #0x188]
+    mov r5, r0
+    cmp r3, #0
+    beq .L834818e_08348098
+    ldr.w r6, [r4, #0x184]
+.L83480fc_08348098:
+    ldr r3, [r4, #0x14]
+    adds r3, #1
+    bne .L8348194_08348098
+.L8348102_08348098:
+    add.w r3, r6, #0x140
+    bic.w r3, r3, #0xf0000000
+    str r3, [r4, #0x18]
+    ldrb.w r3, [r4, #0x28]
+    str r6, [r4, #0x14]
+    adds r3, #1
+    strb.w r3, [r4, #0x28]
+.L8348118_08348098:
+    bic.w r3, r5, #1
+    adds r3, #4
+    ldr r2, [r4, #0x14]
+    subs r3, r3, r6
+    bic.w r3, r3, #0xf0000000
+    subs r2, r6, r2
+    adds r3, #3
+    ubfx.w r3, r3, #2, #8
+    ubfx.w r2, r2, #2, #8
+    cmp r3, #3
+    add.w r1, r2, #0x2a
+    it hs
+    movhs r3, #3
+    add r1, r4
+    movs r0, #0
+.L8348140_08348098:
+    uxtb r5, r0
+    cmp r3, r5
+    bls .L834816c_08348098
+    adds r5, r2, r0
+    cmp r5, #0x4f
+    ble .L83481a2_08348098
+    ldrb.w r3, [r4, #0x2a]
+    str r6, [r4, #0x14]
+    adds r3, #1
+    strb.w r3, [r4, #0x2a]
+    ldrb.w r3, [r4, #0x28]
+    add.w r6, r6, #0x140
+    bic.w r6, r6, #0xf0000000
+    adds r3, #1
+    str r6, [r4, #0x18]
+    strb.w r3, [r4, #0x28]
+.L834816c_08348098:
+    ldrh r3, [r4, #0x20]
+    ldrb.w r2, [r4, #0x28]
+    cmp r2, r3
+    itttt hs
+    movhs r3, #1
+    strbhs.w r3, [r4, #0x29]
+    movhs r3, #0
+    strbhs.w r3, [r4, #0x16c]
+    mov.w r2, #-1
+    movs r3, #0
+    strd.w r2, r3, [r4, #0x184]
+    b .L83480b4_08348098
+.L834818e_08348098:
+    ldr.w r6, [r6, #0x180]
+    b .L83480fc_08348098
+.L8348194_08348098:
+    ldr r0, [r4, #0x18]
+    mov r1, r5
+    bl ext_0834aa1a
+    cmp r0, #0
+    bne .L8348102_08348098
+    b .L8348118_08348098
+.L83481a2_08348098:
+    ldrb r5, [r1]
+    adds r5, #1
+    strb.w r5, [r1], #1
+    adds r0, #1
+    b .L8348140_08348098
+.L83481ae_08348098:
+    ldrb.w r3, [r4, #0x29]
+    cmp r3, #0
+    beq.w .L83480b4_08348098
+    add.w r3, r4, #0x2a
+    movs r5, #0xff
+    ldrb.w r8, [r4, #0x24]
+    ldrb.w sb, [r4, #0x22]
+    str r3, [sp, #4]
+    mov fp, r2
+    mov lr, r2
+    mov r6, r2
+    mov r3, r5
+    str r5, [sp]
+    mov r1, r2
+.L83481d4_08348098:
+    ldr r7, [sp, #4]
+    cmp r0, #1
+    ldrb.w ip, [r7], #1
+    str r7, [sp, #4]
+    bne .L834829c_08348098
+    cmp r8, ip
+    bhi .L8348232_08348098
+    cmp r3, #0xff
+    bne .L83481ea_08348098
+    mov r3, r1
+.L83481ea_08348098:
+    movs r0, #2
+.L83481ec_08348098:
+    cmp r8, ip
+    bls .L83482a6_08348098
+    ldr r7, [sp]
+    mov sl, r7
+    cmp r7, #0xff
+    it eq
+    moveq sl, r1
+    cmp sb, ip
+    str.w sl, [sp]
+    bls .L834823c_08348098
+    mov r5, r1
+    movs r0, #3
+.L8348206_08348098:
+    movs r7, #6
+    mla.w sl, r7, r6, r4
+    lsls r5, r5, #2
+    strh.w r5, [sl, #0x7e]
+    ldr r5, [sp]
+    lsls r7, r3, #2
+    adds r6, #1
+    subs r3, r5, r3
+    movs r5, #0xff
+    sdiv.w r0, r3, r0
+    strh.w r7, [sl, #0x7c]
+    strb.w r0, [sl, #0x80]
+    uxtb r6, r6
+    mov r3, r5
+    str r5, [sp]
+    movs r0, #1
+    b .L834823c_08348098
+.L8348232_08348098:
+    cmp sb, ip
+    bhi .L834828c_08348098
+    cmp r3, #0xff
+    it eq
+    moveq r3, r1
+.L834823c_08348098:
+    cmp r8, ip
+    itt ls
+    addls.w lr, lr, #1
+    uxtbls.w lr, lr
+    adds r1, #1
+    cmp sb, ip
+    it ls
+    addls.w ip, fp, #1
+    uxtb r1, r1
+    it ls
+    uxtbls.w fp, ip
+    cmp r1, #0x50
+    bne .L83481d4_08348098
+    cmp.w fp, lr, lsl #1
+    bgt .L834826e_08348098
+    cmp r2, #5
+    bhi .L834826e_08348098
+    subs r3, r6, #2
+    cmp r3, #8
+    bls .L83482ac_08348098
+.L834826e_08348098:
+    movs r3, #0
+    strb.w r3, [r4, #0x26]
+    ldrb.w r3, [r4, #0x27]
+    adds r3, #1
+    strb.w r3, [r4, #0x27]
+    ldr r3, [pc, #0x48]
+    ldrb r3, [r3]
+    cbnz r3, .L83482b4_08348098
+    movs r3, #1
+    strb r3, [r4, #4]
+.L8348288_08348098:
+    movs r0, #3
+    b .L83482b8_08348098
+.L834828c_08348098:
+    cmp r3, #0xff
+    beq .L834823c_08348098
+    add r2, r1
+    subs r2, r2, r3
+    and.w r2, r2, #0xff
+    movs r3, #0xff
+    b .L834823c_08348098
+.L834829c_08348098:
+    cmp r0, #2
+    beq .L83481ec_08348098
+    cmp r0, #3
+    bne .L834823c_08348098
+    b .L8348206_08348098
+.L83482a6_08348098:
+    movs r7, #0xff
+    str r7, [sp]
+    b .L834823c_08348098
+.L83482ac_08348098:
+    movs r3, #0
+    strh r3, [r4, #0x26]
+    strb.w r6, [r4, #0x16c]
+.L83482b4_08348098:
+    movs r0, #3
+    strb r0, [r4, #4]
+.L83482b8_08348098:
+    add sp, #0xc
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+    nop
+    .word 0x142450cc  @ pool +0x228
+    .word 0xb0010000  @ pool +0x22c
+    .word 0x142450c8  @ pool +0x230
+    .size fn_08348098, .-fn_08348098
+
+/*
+ * fn_08348554 — flash 0x08348554 (app+0x17E554), 604 bytes (code + literal pool; census extent 578 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x083472B8, 0x0834AA1A, 0x0834AE68, 0x0834AEF4, 0x0835DC08. No pool strings.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_08348554, "ax", %progbits
+    .global fn_08348554
+    .type fn_08348554, %function
+fn_08348554:
+    .global func_08348554
+    .type func_08348554, %function
+func_08348554:
+    push.w {r4, r5, r6, r7, r8, sb, sl, lr}
+    mov r4, r0
+    ldrb r0, [r0]
+    bl ext_0834aef4
+    ldr r3, [pc, #0x234]
+    ldrb r2, [r3]
+    cmp r2, #0
+    ldrb.w r2, [r3, #0x1bc]
+    ite ne
+    movne r6, r3
+    moveq r6, #0
+    add.w r3, r3, #0x1bc
+    cmp r2, #0
+    it ne
+    movne r6, r3
+    mov r5, r0
+    cmp r6, #0
+    beq .L8348602_08348554
+    ldrb r3, [r6, #4]
+    ldr.w sl, [r6, #8]
+    cmp r3, #3
+    bhi .L83485fc_08348554
+    cmp r3, #0
+    beq .L8348602_08348554
+    ldrb r0, [r4]
+    ldrb.w r3, [sl]
+    ldr.w r8, [pc, #0x214]
+    cmp r3, r0
+    beq .L8348680_08348554
+    ldr r2, [pc, #0x1fc]
+    movw.w r3, #0x100c
+    ldrb r3, [r2, r3]
+    cmp r3, #0
+    bne .L8348680_08348554
+    ldr r3, [pc, #0x1f4]
+    ldr.w sb, [sl, #0x28]
+    add.w r0, r0, r0, lsl #1
+    add.w r0, r3, r0, lsl #2
+    bl ext_083472b8
+    cbnz r0, .L8348606_08348554
+    ldr.w r7, [r4, #0xfc]
+    subs r7, #0
+    it ne
+    movne r7, #1
+.L83485c6_08348554:
+    ldrb.w r3, [r8]
+    ands.w r7, r7, #0xff
+    add.w r3, r3, #1
+    uxtb r3, r3
+    ite ne
+    movne r6, #0xa
+    moveq r6, #4
+    cmp r3, r6
+    strb.w r3, [r8]
+    blo .L834860a_08348554
+.L83485e2_08348554:
+    ldrh r0, [r4, #0x16]
+    ldr r3, [r4, #0xc]
+    str r5, [r4, #0x28]
+    sub.w r5, r5, r0, lsl #2
+    bic.w r5, r5, #0xf0000000
+    str r5, [r3, #0x5c]
+    movs r3, #0
+    strh r3, [r4, #0x18]
+.L83485f6_08348554:
+    strb.w r3, [r8]
+    b .L8348602_08348554
+.L83485fc_08348554:
+    subs r3, #4
+    cmp r3, #1
+    bls .L83486b8_08348554
+.L8348602_08348554:
+    pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+.L8348606_08348554:
+    movs r7, #1
+    b .L83485c6_08348554
+.L834860a_08348554:
+    ldrb.w r0, [sl]
+    bl ext_0834ae68
+    add.w sb, sb, #0x44
+    mov r1, r0
+    bic.w r0, sb, #0xf0000000
+    bl ext_0834aa1a
+    cmp r0, #0
+    bne .L83485e2_08348554
+    ldrb.w r3, [r4, #0x40]
+    cmp r3, #1
+    bls .L8348636_08348554
+    ldr r3, [pc, #0x174]
+    ldrb r3, [r3, #0xf]
+    cbz r3, .L8348636_08348554
+    cmp r7, #0
+    beq .L83485e2_08348554
+.L8348636_08348554:
+    ldrb.w r0, [r8]
+    cbz r0, .L834865c_08348554
+    ldrb.w r3, [r4, #0x51]
+    cbz r3, .L834865c_08348554
+    cbnz r7, .L8348654_08348554
+    ldr r3, [pc, #0x15c]
+    ldrb r3, [r3, #0xc]
+    cmp r3, #0
+    beq .L8348602_08348554
+    ldr r3, [pc, #0x158]
+    ldrh r3, [r3, #0x2e]
+    lsls r2, r3, #0x11
+    bpl .L8348602_08348554
+.L8348654_08348554:
+    subs r6, r0, #1
+    strb.w r6, [r8]
+    b .L8348602_08348554
+.L834865c_08348554:
+    cmp r0, r6
+    bhs .L8348602_08348554
+    subs r6, r6, r0
+    add.w r5, r5, r6, lsl #2
+    ldrh r6, [r4, #0x16]
+    ldr r3, [r4, #0xc]
+    bic.w r5, r5, #0xf0000000
+    str r5, [r4, #0x28]
+    sub.w r5, r5, r6, lsl #2
+    bic.w r5, r5, #0xf0000000
+    str r5, [r3, #0x5c]
+.L834867a_08348554:
+    movs r3, #0
+    strh r3, [r4, #0x18]
+    b .L8348602_08348554
+.L8348680_08348554:
+    bl ext_0835dc08
+    cbz r0, .L834869a_08348554
+    ldrh r0, [r4, #0x16]
+    str r5, [r4, #0x28]
+    ldr r3, [r4, #0xc]
+    sub.w r5, r5, r0, lsl #2
+    bic.w r5, r5, #0xf0000000
+    str r5, [r3, #0x5c]
+.L8348696_08348554:
+    movs r3, #0
+    b .L83485f6_08348554
+.L834869a_08348554:
+    ldr r0, [r4, #0x28]
+    mov r1, r5
+    bl ext_0834aa1a
+    cmp r0, #0
+    beq .L8348696_08348554
+    ldr r2, [pc, #0xf4]
+    movw.w r3, #0x100c
+    ldrb r3, [r2, r3]
+    cmp r3, #0
+    bne .L8348696_08348554
+    movs r3, #1
+    strh r3, [r4, #0x18]
+    b .L8348696_08348554
+.L83486b8_08348554:
+    ldrb.w r0, [sl]
+    ldrb r3, [r4]
+    ldr.w r7, [r6, #0x174]
+    cmp r3, r0
+    beq .L8348728_08348554
+    bl ext_0834aef4
+    subs r7, #8
+    mov r1, r0
+    bic.w r0, r7, #0xf0000000
+    bl ext_0834aa1a
+    cmp r0, #0
+    beq .L8348602_08348554
+    ldrb.w r3, [r4, #0x51]
+    cbz r3, .L83486e8_08348554
+    ldr.w r3, [r4, #0xfc]
+    cmp r3, #0
+    bne .L8348602_08348554
+.L83486e8_08348554:
+    ldr r0, [r4, #0xc]
+    ldr r2, [pc, #0xc0]
+    ldr r3, [r0, #0x50]
+    subs r3, r5, r3
+    bic.w r3, r3, #0xf0000000
+    cmp.w r3, #0xc80
+    blo .L8348706_08348554
+    ldrb r3, [r2]
+    cmp r3, #3
+    bhi .L8348706_08348554
+    adds r3, #1
+    strb r3, [r2]
+    b .L8348602_08348554
+.L8348706_08348554:
+    str r5, [r4, #0x28]
+    adds r5, #0x14
+    bic.w r5, r5, #0xf0000000
+    str r5, [r0, #0x5c]
+    movs r1, #0
+    strb r1, [r2]
+    ldr r2, [r4, #0xc]
+    ldrh r0, [r4, #0x16]
+    ldr r3, [r2, #0x5c]
+    sub.w r3, r3, r0, lsl #2
+    bic.w r3, r3, #0xf0000000
+    str r3, [r2, #0x5c]
+    strh r1, [r4, #0x18]
+    b .L8348602_08348554
+.L8348728_08348554:
+    adds r3, r7, #1
+    beq.w .L8348602_08348554
+    mov r1, r5
+    mov r0, r7
+    bl ext_0834aa1a
+    cbnz r0, .L8348750_08348554
+    str r5, [r4, #0x28]
+    ldr.w r3, [r6, #0x174]
+    ldrh r1, [r4, #0x16]
+    ldr r2, [r4, #0xc]
+    sub.w r3, r3, r1, lsl #2
+    bic.w r3, r3, #0xf0000000
+    str r3, [r2, #0x5c]
+    strh r0, [r4, #0x18]
+    b .L8348602_08348554
+.L8348750_08348554:
+    ldr.w r0, [r6, #0x178]
+    mov r1, r5
+    bl ext_0834aa1a
+    cbz r0, .L8348772_08348554
+    str r5, [r4, #0x28]
+    ldrh r1, [r4, #0x16]
+    ldr.w r3, [r6, #0x174]
+    ldr r2, [r4, #0xc]
+    sub.w r3, r3, r1, lsl #2
+    bic.w r3, r3, #0xf0000000
+    str r3, [r2, #0x5c]
+    b .L834867a_08348554
+.L8348772_08348554:
+    bl ext_0835dc08
+    ldr r2, [r4, #0xc]
+    ldrh r3, [r4, #0x16]
+    cbz r0, .L834878a_08348554
+    str r5, [r4, #0x28]
+    sub.w r5, r5, r3, lsl #2
+    bic.w r5, r5, #0xf0000000
+.L8348786_08348554:
+    str r5, [r2, #0x5c]
+    b .L8348602_08348554
+.L834878a_08348554:
+    add.w r3, r5, r3, lsl #2
+    bic.w r3, r3, #0xf0000000
+    str r3, [r4, #0x28]
+    b .L8348786_08348554
+    nop
+    .word 0x14244d50  @ pool +0x244
+    .word 0x04025b98  @ pool +0x248
+    .word 0x14245dac  @ pool +0x24c
+    .word 0x14245cb0  @ pool +0x250
+    .word 0x0402445c  @ pool +0x254
+    .word 0x142450ca  @ pool +0x258
+    .size fn_08348554, .-fn_08348554
+
+/*
+ * fn_0834af24 — flash 0x0834AF24 (app+0x180F24), 1336 bytes (code + literal pool; census extent 1318 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x083472B8, 0x0834AEF4, 0x0835E894, 0x0835E938, 0x08366168. No pool strings.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0834af24, "ax", %progbits
+    .global fn_0834af24
+    .type fn_0834af24, %function
+fn_0834af24:
+    .global func_0834af24
+    .type func_0834af24, %function
+func_0834af24:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    ldr r2, [pc, #0xbc]
+    ldr r5, [pc, #0xc0]
+    ldr.w r3, [r2, #0x104]
+    sub sp, #0x14
+    bic.w r3, r3, #0xf0000000
+    bic.w r3, r3, #3
+    str r3, [sp]
+    ldrh.w r3, [r2, #0x108]
+    strh.w r3, [sp, #4]
+    ldrb.w r3, [r5, #0x74]
+    cmp r3, #0
+    bne.w .L834b392_0834af24
+    strb.w r3, [r5, #0x54]
+    ldr r3, [pc, #0x9c]
+    ldr r4, [pc, #0x9c]
+    ldrb r3, [r3]
+    ldr.w r2, [r4, #0xf78]
+    str r2, [r5, #0x58]
+    cmp r3, #1
+    ldrh.w r2, [r4, #0xf7c]
+    strh.w r2, [r5, #0x5c]
+    beq .L834af98_0834af24
+    ldr r7, [pc, #0x8c]
+    ldr.w sb, [pc, #0x90]
+    ldr.w sl, [pc, #0x90]
+    mov.w r8, #5
+    mov r6, r7
+.L834af7a_0834af24:
+    add.w r3, r8, #-1
+    ands.w r8, r3, #0xff
+    bne .L834af9e_0834af24
+    ldr r0, [pc, #0x74]
+    bl ext_083472b8
+    cmp r0, #0
+    beq .L834b008_0834af24
+.L834af8e_0834af24:
+    ldr.w r3, [r4, #0x22c]
+    cmp r3, #0
+    bne.w .L834b29e_0834af24
+.L834af98_0834af24:
+    add sp, #0x14
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L834af9e_0834af24:
+    ldrb.w r3, [r7, #0xb84]
+    cbz r3, .L834afe0_0834af24
+    ldrb.w r3, [r7, #0xcc9]
+    cmp r3, #3
+    bhi .L834afe0_0834af24
+    ldr.w r3, [r7, #0xc44]
+    adds r3, #1
+    beq .L834afe0_0834af24
+    mov r1, sp
+    addw.w r0, r7, #0xc44
+    bl ext_0835e938
+    cmp r0, #0
+    beq .L834af98_0834af24
+    mov.w r3, #-1
+    str.w r3, [r7, #0xc44]
+    ldr.w r3, [sb]
+    bic.w r3, r3, #0x1000
+    str.w r3, [sb]
+    movs r2, #0
+    mov r1, sl
+    movs r0, #1
+    bl ext_08366168
+.L834afe0_0834af24:
+    add.w r7, r7, #0x24c
+    b .L834af7a_0834af24
+    nop
+    .word 0xb0010000  @ pool +0xc4
+    .word 0x0402445c  @ pool +0xc8
+    .word 0x14245eb5  @ pool +0xcc
+    .word 0x04025b98  @ pool +0xd0
+    .word 0x04026c30  @ pool +0xd4
+    .word 0x14245e84  @ pool +0xd8
+    .word 0xc0000fd0  @ pool +0xdc
+    .word 0x060cbec0  @ pool +0xe0
+.L834b008_0834af24:
+    ldr r0, [pc, #0x2cc]
+    bl ext_083472b8
+    cmp r0, #0
+    bne .L834af8e_0834af24
+    ldr r0, [pc, #0x2c8]
+    bl ext_083472b8
+    cmp r0, #0
+    bne .L834af8e_0834af24
+    ldr.w r3, [r4, #0x2ac]
+    cmp r3, #0
+    bne .L834af8e_0834af24
+    ldr.w r3, [r4, #0x2b8]
+    cmp r3, #0
+    bne .L834af8e_0834af24
+.L834b02c_0834af24:
+    ldrb.w r3, [r4, #0x154]
+    lsls r2, r3, #0x1c
+    bmi.w .L834b2aa_0834af24
+.L834b036_0834af24:
+    ldrb r3, [r4]
+    cmp r3, #0xff
+    bne .L834af98_0834af24
+    ldr r3, [r5, #0x58]
+    cmp r3, #0x20
+    bhi .L834b04a_0834af24
+    ldr r3, [pc, #0x29c]
+    ldrb r3, [r3]
+    cmp r3, #0
+    beq .L834af98_0834af24
+.L834b04a_0834af24:
+    ldrb.w r3, [r6, #0xb5c]
+    cmp r3, #0
+    bne .L834af98_0834af24
+    ldr.w r3, [r4, #0x3b4]
+    cmp r3, #0
+    bne .L834af98_0834af24
+    ldr.w r3, [r6, #0xb80]
+    cbz r3, .L834b066_0834af24
+    ldrb r3, [r3]
+    cmp r3, #0
+    bne .L834af98_0834af24
+.L834b066_0834af24:
+    ldr.w r3, [r4, #0x3b8]
+    cmp r3, #0
+    bne .L834af98_0834af24
+    ldr r7, [pc, #0x274]
+    ldr.w sb, [pc, #0x27c]
+    mov.w sl, #6
+.L834b078_0834af24:
+    add.w r3, sl, #-1
+    ands.w sl, r3, #0xff
+    bne.w .L834b2f8_0834af24
+    ldrb.w r3, [r4, #0xb8]
+    subs r2, r3, #1
+    cmp r2, #1
+    bls.w .L834b392_0834af24
+    cmp r3, #4
+    beq.w .L834b392_0834af24
+    ldrb r3, [r4, #4]
+    cmp r3, #1
+    beq.w .L834b392_0834af24
+    ldrb.w r2, [r4, #0xe0]
+    cmp r2, #1
+    bne.w .L834b380_0834af24
+    ldr.w r3, [r4, #0xe4]
+    ldrsh.w r3, [r3, #0x18]
+    cmp r3, #0
+    bgt.w .L834b392_0834af24
+    ldrh.w r2, [r4, #0xfa]
+    ldrh.w r0, [r4, #0xfc]
+    ldr r3, [sp]
+    ldrd.w r7, r1, [r4, #0xf0]
+    orrs r2, r0
+    uxth r2, r2
+    cmp r2, #0
+    it ne
+    movne r7, r1
+    subs r7, #4
+    bic.w r7, r7, #0xf0000000
+    subs r7, r7, r3
+    lsls r3, r7, #4
+    bmi.w .L834b392_0834af24
+    ldrh.w r3, [sp, #4]
+    rsb.w r3, r3, #0x9c0
+    adds r3, #4
+    uxth.w r8, r3
+    bic.w r7, r7, #0xf0000000
+    ldr r3, [pc, #0x1f8]
+    str r7, [sp, #8]
+    strh.w r8, [sp, #0xc]
+    add r1, sp, #0x10
+    ldm r3, {r2, r3}
+    ldmdb.w r1, {r0, r1}
+    bl ext_0835e894
+    cbz r0, .L834b10a_0834af24
+    str r7, [r5, #0x58]
+    strh.w r8, [r5, #0x5c]
+.L834b10a_0834af24:
+    ldrb.w r3, [r4, #0x5c]
+    cmp r3, #1
+    bne.w .L834b39a_0834af24
+    ldrsh.w r3, [r4, #0x64]
+    cmp r3, #0
+    bgt.w .L834b392_0834af24
+    ldrh.w r0, [r4, #0xb0]
+    ldrh.w r2, [r4, #0xae]
+    ldr r3, [sp]
+    ldrd.w r7, r1, [r4, #0xa4]
+    orrs r2, r0
+    uxth r2, r2
+    cmp r2, #0
+    it ne
+    movne r7, r1
+    subs r7, #4
+    bic.w r7, r7, #0xf0000000
+    subs r7, r7, r3
+    lsls r0, r7, #4
+    bmi.w .L834b392_0834af24
+    ldrh.w r3, [sp, #4]
+    rsb.w r3, r3, #0x9c0
+    adds r3, #4
+    uxth.w r8, r3
+    bic.w r7, r7, #0xf0000000
+    ldr r3, [pc, #0x190]
+    str r7, [sp, #8]
+    strh.w r8, [sp, #0xc]
+    add r1, sp, #0x10
+    ldm r3, {r2, r3}
+    ldmdb.w r1, {r0, r1}
+    bl ext_0835e894
+    cbz r0, .L834b172_0834af24
+    str r7, [r5, #0x58]
+    strh.w r8, [r5, #0x5c]
+.L834b172_0834af24:
+    ldr.w sl, [pc, #0x180]
+    mov.w sb, #6
+    mvn.w fp, #3
+.L834b17e_0834af24:
+    add.w sb, sb, #-1
+    ands.w sb, sb, #0xff
+    bne.w .L834b3a2_0834af24
+    ldrb r3, [r6, #0xc]
+    cmp r3, #1
+    bne .L834b1d2_0834af24
+    ldrsh.w r3, [r6, #0x20c]
+    cmp r3, #0
+    bgt.w .L834b392_0834af24
+    ldr.w r3, [r6, #0x200]
+    ldr r2, [sp]
+    subs r3, #4
+    sub.w r8, r3, r2
+    ldrh.w r3, [sp, #4]
+    str.w r8, [sp, #8]
+    rsb.w r3, r3, #0x9c0
+    adds r3, #4
+    uxth r7, r3
+    ldr r3, [pc, #0x130]
+    strh.w r7, [sp, #0xc]
+    add r1, sp, #0x10
+    ldm r3, {r2, r3}
+    ldmdb.w r1, {r0, r1}
+    bl ext_0835e894
+    cbz r0, .L834b1d2_0834af24
+    str.w r8, [r5, #0x58]
+    strh.w r7, [r5, #0x5c]
+.L834b1d2_0834af24:
+    ldrb.w r3, [r6, #0x530]
+    cmp r3, #1
+    bne .L834b216_0834af24
+    ldrsh.w r3, [r6, #0x564]
+    cmp r3, #0
+    bgt.w .L834b392_0834af24
+    ldr.w r7, [r6, #0x538]
+    ldr r3, [sp]
+    subs r7, #4
+    subs r7, r7, r3
+    ldrh.w r3, [sp, #4]
+    str r7, [sp, #8]
+    rsb.w r3, r3, #0x9c0
+    adds r3, #4
+    uxth r6, r3
+    ldr r3, [pc, #0xe8]
+    strh.w r6, [sp, #0xc]
+    add r1, sp, #0x10
+    ldm r3, {r2, r3}
+    ldmdb.w r1, {r0, r1}
+    bl ext_0835e894
+    cbz r0, .L834b216_0834af24
+    str r7, [r5, #0x58]
+    strh.w r6, [r5, #0x5c]
+.L834b216_0834af24:
+    ldrb.w r3, [r4, #0x154]
+    lsls r2, r3, #0x1f
+    bpl .L834b266_0834af24
+    ands.w r3, r3, #0x20
+    beq.w .L834b3f2_0834af24
+    ldr.w r3, [r4, #0x1a4]
+    ldrsh.w r3, [r3, #0x18]
+    cmp r3, #0
+    bgt.w .L834b392_0834af24
+    ldr.w r7, [r4, #0x19c]
+    ldr r3, [sp]
+    subs r7, #4
+    subs r7, r7, r3
+    ldrh.w r3, [sp, #4]
+    rsb.w r3, r3, #0x9c0
+    adds r3, #4
+    uxth r6, r3
+.L834b24a_0834af24:
+    ldr r3, [pc, #0x9c]
+    str r7, [sp, #8]
+    strh.w r6, [sp, #0xc]
+    add r1, sp, #0x10
+    ldm r3, {r2, r3}
+    ldmdb.w r1, {r0, r1}
+    bl ext_0835e894
+    cbz r0, .L834b266_0834af24
+    str r7, [r5, #0x58]
+    strh.w r6, [r5, #0x5c]
+.L834b266_0834af24:
+    ldrb.w r3, [r4, #0x104]
+    cmp r3, #1
+    bne .L834b278_0834af24
+    ldrh.w r3, [r4, #0x150]
+    cmp r3, #1
+    beq.w .L834b392_0834af24
+.L834b278_0834af24:
+    ldrsh.w r3, [r4, #0x10c]
+    cmp r3, #0
+    bgt.w .L834b392_0834af24
+    ldr r2, [pc, #0x5c]
+    ldr r3, [r5, #0x58]
+    ldrb r2, [r2]
+    cmp r2, #0
+    bne.w .L834b446_0834af24
+    ldr r2, [pc, #0x5c]
+    ldr r2, [r2]
+.L834b292_0834af24:
+    cmp r3, r2
+    bls .L834b392_0834af24
+    subs r3, r3, r2
+    str r3, [r5, #0x58]
+    movs r3, #1
+    b .L834b394_0834af24
+.L834b29e_0834af24:
+    ldrsh.w r3, [r4, #0x15c]
+    cmp r3, #0
+    ble.w .L834b02c_0834af24
+    b .L834af98_0834af24
+.L834b2aa_0834af24:
+    ldrsh.w r3, [r4, #0x15c]
+    cmp r3, #0
+    bgt.w .L834af98_0834af24
+    ldr.w r3, [r4, #0x22c]
+    ldrh.w r2, [r3, #0xc0]
+    cbnz r2, .L834b2c8_0834af24
+    ldrb.w r3, [r3, #0xac]
+    cmp r3, #1
+    bne.w .L834af98_0834af24
+.L834b2c8_0834af24:
+    ldr.w r2, [r4, #0xed8]
+    movw.w r3, #0x7ffe
+    cmp r2, r3
+    bls.w .L834b036_0834af24
+    b .L834af98_0834af24
+    .word 0x14245e78  @ pool +0x3b4
+    .word 0x14245ea8  @ pool +0x3b8
+    .word 0x142423ef  @ pool +0x3bc
+    .word 0x04025b98  @ pool +0x3c0
+    .word 0x040244b4  @ pool +0x3c4
+    .word 0x142465c8  @ pool +0x3c8
+    .word 0x142450d4  @ pool +0x3cc
+    .word 0x04026c30  @ pool +0x3d0
+.L834b2f8_0834af24:
+    ldrb.w r1, [r7, #0x57b]
+    tst.w r1, #0x11
+    beq .L834b37a_0834af24
+    ldrb.w r0, [r7, #0x578]
+    bl ext_0834aef4
+    ldrb.w r8, [r7, #0x578]
+    ldr r3, [pc, #0x13c]
+    str.w r0, [sb, #4]
+    mov fp, r0
+    add.w r0, r8, r8, lsl #1
+    add.w r0, r3, r0, lsl #2
+    strb.w r8, [sb]
+    bl ext_083472b8
+    cmp r0, #0
+    bne.w .L834af98_0834af24
+    mov.w r1, #0x1b4
+    mla.w r8, r1, r8, r4
+    ldr r2, [pc, #0x118]
+    ldrb.w r1, [r8, #0x66c]
+    cbz r1, .L834b346_0834af24
+    ldrb.w r1, [r8, #0x66a]
+    cmp r1, #0
+    beq.w .L834af98_0834af24
+.L834b346_0834af24:
+    ldrsh.w r1, [r7, #0x590]
+    cmp r1, #0
+    bgt .L834b392_0834af24
+    ldr.w r1, [r7, #0x584]
+    ldrb r1, [r1, #5]
+    cmp r1, #1
+    bne .L834b392_0834af24
+    ldr.w r0, [r7, #0x6f4]
+    sub.w fp, fp, r0
+    tst.w fp, #0x8000000
+    beq .L834b392_0834af24
+    ldrb.w r0, [r7, #0x578]
+    ldrb r1, [r2]
+    cmp r0, r1
+    bne .L834b392_0834af24
+    ldr r1, [pc, #0xe0]
+    ldr r1, [r1]
+    ldrh r1, [r1, #0x16]
+    cmp r1, #0xff
+    beq .L834b392_0834af24
+.L834b37a_0834af24:
+    add.w r7, r7, #0x1b4
+    b .L834b078_0834af24
+.L834b380_0834af24:
+    cmp r2, #8
+    bhi.w .L834b10a_0834af24
+    mov.w r3, #0x114
+    lsrs r3, r2
+    lsls r7, r3, #0x1f
+    bpl.w .L834b10a_0834af24
+.L834b392_0834af24:
+    movs r3, #0
+.L834b394_0834af24:
+    strb.w r3, [r5, #0x54]
+    b .L834af98_0834af24
+.L834b39a_0834af24:
+    cmp r3, #2
+    bne.w .L834b172_0834af24
+    b .L834b392_0834af24
+.L834b3a2_0834af24:
+    ldrb.w r3, [sl, #0x648]
+    lsls r1, r3, #0x1f
+    bpl .L834b3ec_0834af24
+    ldrb.w r3, [sl, #0x688]
+    cmp r3, #0
+    bne .L834b392_0834af24
+    ldrh.w r7, [sp, #4]
+    ldr r3, [sp]
+    ldr.w r2, [sl, #0x680]
+    rsb.w r7, r7, #0x9c0
+    sub.w r3, fp, r3
+    adds r7, #4
+    add.w r8, r3, r2
+    uxth r7, r7
+    ldr r3, [pc, #0x88]
+    str.w r8, [sp, #8]
+    strh.w r7, [sp, #0xc]
+    add r1, sp, #0x10
+    ldm r3, {r2, r3}
+    ldmdb.w r1, {r0, r1}
+    bl ext_0835e894
+    cbz r0, .L834b3ec_0834af24
+    str.w r8, [r5, #0x58]
+    strh.w r7, [r5, #0x5c]
+.L834b3ec_0834af24:
+    add.w sl, sl, #0xf8
+    b .L834b17e_0834af24
+.L834b3f2_0834af24:
+    ldr.w r2, [r4, #0x22c]
+    ldrb.w r1, [r2, #0x65]
+    cmp r1, #0
+    beq.w .L834b266_0834af24
+    add.w r0, r2, #0x6c
+    adds r2, #0x76
+.L834b406_0834af24:
+    cmp r2, r0
+    bne .L834b42e_0834af24
+    cmp r3, #0x27
+    bhi.w .L834b266_0834af24
+    ldr.w r3, [r4, #0x1a4]
+    ldrsh.w r3, [r3, #0x18]
+    cmp r3, #0
+    bgt .L834b392_0834af24
+    ldrh.w r3, [sp, #4]
+    rsb.w r3, r3, #0x9c0
+    adds r3, #4
+    uxth r6, r3
+    mov.w r7, #0x320
+    b .L834b24a_0834af24
+.L834b42e_0834af24:
+    ldrb.w r1, [r0], #1
+    movs r6, #0
+.L834b434_0834af24:
+    uxtb r7, r6
+    adds r6, #1
+    cbnz r1, .L834b440_0834af24
+    add r3, r7
+    uxtb r3, r3
+    b .L834b406_0834af24
+.L834b440_0834af24:
+    subs r7, r1, #1
+    ands r1, r7
+    b .L834b434_0834af24
+.L834b446_0834af24:
+    movs r2, #8
+    b .L834b292_0834af24
+    nop
+    .word 0x14245d34  @ pool +0x528
+    .word 0x14208adc  @ pool +0x52c
+    .word 0x04026bb4  @ pool +0x530
+    .word 0x040244b4  @ pool +0x534
+    .size fn_0834af24, .-fn_0834af24
+
+/*
+ * fn_0834f230 — flash 0x0834F230 (app+0x185230), 1204 bytes (code + literal pool; census extent 1156 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x08347138, 0x0834F110, 0x0836225A, 0x0836589C, 0x08366168. No pool strings.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0834f230, "ax", %progbits
+    .global fn_0834f230
+    .type fn_0834f230, %function
+fn_0834f230:
+    .global func_0834f230
+    .type func_0834f230, %function
+func_0834f230:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    sub sp, #0x5c
+    add r3, sp, #0x30
+    stm.w r3, {r0, r1}
+    ldr r3, [pc, #0x284]
+    str r2, [sp, #0x20]
+    lsrs r2, r0, #0x1c
+    ldr r5, [pc, #0x284]
+    str r2, [r3]
+    movw.w r2, #0x1024
+    ldrb.w r3, [sp, #0x37]
+    strb r3, [r5, r2]
+    movw.w r2, #0x1034
+    ubfx.w r3, r3, #1, #1
+    strb r3, [r5, r2]
+    movw.w r3, #0x1030
+    ldrh.w r4, [sp, #0x34]
+    ldrb r3, [r5, r3]
+    ldrb.w r6, [sp, #0x36]
+    mov r7, r0
+    cmp r3, #0
+    beq .L834f352_0834f230
+    subs r3, #1
+    uxtb r3, r3
+.L834f272_0834f230:
+    ldr r2, [pc, #0x258]
+    mov.w ip, #0x1b
+    mla.w ip, ip, r3, r2
+    add.w lr, sp, #0x3c
+    add.w sb, ip, #0x18
+.L834f284_0834f230:
+    ldr.w r0, [ip]
+    ldr.w r1, [ip, #4]
+    mov r8, lr
+    stm.w r8!, {r0, r1}
+    add.w ip, ip, #8
+    cmp ip, sb
+    mov lr, r8
+    bne .L834f284_0834f230
+    ldrb.w r1, [ip, #2]
+    ldrh.w r0, [ip]
+    strb.w r1, [r8, #2]
+    add.w r1, r3, r3, lsl #1
+    add.w r1, r1, r1, lsl #3
+    add r2, r1
+    strh.w r0, [r8]
+    ldr r1, [r2, #8]
+    str r1, [sp, #0x1c]
+    ldrh.w r8, [r2, #0x10]
+    ldr r1, [pc, #0x210]
+    cbz r6, .L834f2c6_0834f230
+    movs r0, #1
+    strb r0, [r1]
+.L834f2c6_0834f230:
+    ldr r0, [pc, #0x20c]
+    mov.w ip, #0
+    strb.w ip, [r0]
+    ldrb.w ip, [r1]
+    cmp.w ip, #1
+    bne .L834f344_0834f230
+    ldr r1, [pc, #0x1fc]
+    ldrb r1, [r1]
+    cbnz r1, .L834f344_0834f230
+    ldr r1, [pc, #0x1f8]
+    ldrb r0, [r1]
+    cbz r0, .L834f2ea_0834f230
+    cmp r4, r8
+    bne .L834f356_0834f230
+.L834f2ea_0834f230:
+    movw.w lr, #0x102b
+    movw.w sb, #0x102c
+    ldrb.w r1, [r5, lr]
+    add.w sl, r5, r1
+    adds r1, #1
+    and.w r1, r1, #1
+    strb.w r1, [r5, lr]
+    movw.w r1, #0x1029
+    mov.w lr, #1
+    strh r4, [r5, r1]
+    movw.w r1, #0x1025
+    strb.w r6, [sl, sb]
+    str r7, [r5, r1]
+    movw.w r1, #0x102e
+    strb r6, [r5, r1]
+    ldr r1, [pc, #0x1b4]
+    strb.w lr, [r1]
+    cbz r0, .L834f344_0834f230
+    ldr r1, [sp, #0x1c]
+    subs r0, r7, r1
+    movw.w r1, #0x101c
+    ldr r1, [r5, r1]
+    ldrh r1, [r1, #0x14]
+    muls r1, r6, r1
+    cmp r0, r1
+    bne .L834f344_0834f230
+    ldr r0, [pc, #0x190]
+    movs r1, #0x1b
+    mla.w r1, r1, r3, r0
+    strb.w lr, [r1, #0x1a]
+.L834f344_0834f230:
+    ldr r0, [pc, #0x184]
+    movs r1, #0
+    movs r5, #0x1b
+.L834f34a_0834f230:
+    cmp r1, #0x28
+    bne .L834f372_0834f230
+    movs r3, #0
+    b .L834f39a_0834f230
+.L834f352_0834f230:
+    movs r3, #0x27
+    b .L834f272_0834f230
+.L834f356_0834f230:
+    movw.w r1, #0x102c
+    ldrb r1, [r5, r1]
+    cmp r1, #0
+    beq .L834f344_0834f230
+    movw.w r0, #0x102d
+    ldrb r0, [r5, r0]
+    cmp r0, r1
+    itt eq
+    movweq.w r1, #0x102e
+    strbeq r6, [r5, r1]
+    b .L834f344_0834f230
+.L834f372_0834f230:
+    mov sb, r1
+    mla.w lr, r5, sb, r0
+    adds r1, #1
+    ldrh.w lr, [lr, #0x10]
+    cmp lr, r4
+    bne .L834f34a_0834f230
+    ldr r1, [pc, #0x15c]
+    ldrh r1, [r1]
+    cbz r1, .L834f38e_0834f230
+    cmp r1, r4
+    blo.w .L834f4f4_0834f230
+.L834f38e_0834f230:
+    ldr r1, [pc, #0x154]
+    ldrb r1, [r1]
+    cmp r1, #0
+    bne.w .L834f4f4_0834f230
+.L834f398_0834f230:
+    movs r3, #1
+.L834f39a_0834f230:
+    ldr r2, [pc, #0x12c]
+    movw.w r1, #0x101c
+    mov sb, r2
+    ldr r1, [r2, r1]
+    ldrh r1, [r1, #0x16]
+    cmp r1, #0xff
+    beq.w .L834f634_0834f230
+    ldr r2, [pc, #0x120]
+    ldrb r2, [r2]
+    cmp r2, #0
+    bne.w .L834f634_0834f230
+    ldr r2, [pc, #0x12c]
+    ldrb r0, [r2]
+.L834f3ba_0834f230:
+    movw.w r2, #0x1024
+    ldrb.w r2, [sb, r2]
+    cmp r2, #0
+    beq.w .L834f6b0_0834f230
+    cmp r0, #0
+    beq.w .L834f67c_0834f230
+    ldr r2, [pc, #0x108]
+    ldrb r2, [r2]
+    orrs r3, r2
+    bne.w .L834f6b0_0834f230
+    sub.w sl, r4, r8
+    cmp r4, r8
+    uxth.w sl, sl
+    bhs .L834f3f2_0834f230
+    mov r3, r4
+    ldr r1, [pc, #0x100]
+    mov r2, r8
+    movs r0, #1
+    bl ext_08366168
+    movs r3, #1
+.L834f3f2_0834f230:
+    movw.w r2, #0x1034
+    ldrb.w r2, [sb, r2]
+    cbz r2, .L834f424_0834f230
+    movw.w r2, #0x101c
+    ldr.w r2, [sb, r2]
+    ldrh r1, [r2, #0x16]
+    cmp r1, #0xff
+    bne .L834f424_0834f230
+    cbz r6, .L834f424_0834f230
+    ldrh r2, [r2, #0x14]
+    cbz r2, .L834f424_0834f230
+    ldr r1, [pc, #0xd8]
+    ldr r1, [r1]
+    muls r2, r6, r2
+    subs r7, r7, r1
+    udiv.w r7, r7, r2
+    cmp r7, #1
+    it eq
+    moveq.w sl, #1
+.L834f424_0834f230:
+    cbnz r3, .L834f436_0834f230
+    cmp.w sl, #7
+    bls .L834f436_0834f230
+    ldr r2, [pc, #0xc0]
+    ldrh r3, [r2, #4]
+    subs r3, #7
+    add r3, sl
+    strh r3, [r2, #4]
+.L834f436_0834f230:
+    ldr r3, [pc, #0x98]
+    mov r5, sl
+    ldrb r3, [r3]
+    cmp r5, #7
+    it hs
+    movhs r5, #7
+    cmp r3, #1
+    uxth r5, r5
+    bne .L834f452_0834f230
+    ldr r3, [pc, #0x90]
+    ldrb r3, [r3]
+    cmp r3, #0
+    it eq
+    moveq r5, #1
+.L834f452_0834f230:
+    ldr.w r3, [sb, #0x348]
+    add r3, sl
+    str.w r3, [sb, #0x348]
+    ldr.w r3, [sb, #0x244]
+    cmp sl, r5
+    add r3, r5
+    str.w r3, [sb, #0x244]
+    bne.w .L834f638_0834f230
+    cmp r5, #1
+    beq .L834f476_0834f230
+    add.w r4, r8, #1
+.L834f474_0834f230:
+    uxth r4, r4
+.L834f476_0834f230:
+    movw.w r3, #0x1031
+    ldrb.w r3, [sb, r3]
+    cmp r6, r3
+    it lo
+    movlo r6, r3
+    movw.w r3, #0x1033
+    ldrb.w r3, [sb, r3]
+    cbz r3, .L834f494_0834f230
+    cmp r6, #0
+    bne.w .L834f63e_0834f230
+.L834f494_0834f230:
+    ldr r3, [sp, #0x1c]
+    str r3, [sp, #0x44]
+    strh.w r8, [sp, #0x4c]
+    add.w ip, sp, #0x44
+    ldm.w ip!, {r0, r1, r2, r3}
+    mov r7, sp
+    stm r7!, {r0, r1, r2, r3}
+    ldr.w r3, [ip]
+    strh.w r3, [r7], #2
+    lsrs r3, r3, #0x10
+    strb r3, [r7]
+    ldrd.w r2, r3, [sp, #0x3c]
+    mov r1, r5
+    mov r0, r4
+    bl ext_0836589c
+    b .L834f66e_0834f230
+    nop
+    .word 0x1424536c  @ pool +0x294
+    .word 0x04025b98  @ pool +0x298
+    .word 0x142460a8  @ pool +0x29c
+    .word 0x142453a8  @ pool +0x2a0
+    .word 0x142453a4  @ pool +0x2a4
+    .word 0x142453a5  @ pool +0x2a8
+    .word 0x14245375  @ pool +0x2ac
+    .word 0x142453a2  @ pool +0x2b0
+    .word 0x142423f3  @ pool +0x2b4
+    .word 0x060cc3a7  @ pool +0x2b8
+    .word 0x04026bbd  @ pool +0x2bc
+    .word 0x14245388  @ pool +0x2c0
+.L834f4f4_0834f230:
+    cmp.w ip, #0
+    beq.w .L834f398_0834f230
+    movs r1, #0x1b
+    mla.w ip, r1, sb, r0
+    mov lr, ip
+    ldr.w r5, [lr, #8]!
+    cmp r5, #0
+    beq.w .L834f398_0834f230
+    ldr r5, [pc, #0x1a4]
+    ldrb r5, [r5]
+    cmp r5, #0
+    bne.w .L834f398_0834f230
+    ldr.w sl, [pc, #0x1a8]
+    ldr.w r1, [sl, #0x22c]
+    str r1, [sp, #0x24]
+    ldrb.w fp, [ip, #0x1a]
+    cmp.w fp, #1
+    beq .L834f5ec_0834f230
+    movw.w r5, #0x101c
+    ldr.w lr, [lr, #4]
+    ldr.w r5, [sl, r5]
+    ldrh r5, [r5, #0x14]
+    subs r5, r7, r5
+    subs.w r5, r5, lr
+    beq .L834f5ec_0834f230
+    ldrh r1, [r2, #0x10]
+    ldrh r2, [r2, #0x16]
+    str r2, [sp, #0x2c]
+    movs r2, #0x1b
+    mla.w r3, r2, r3, r0
+    movs r2, #1
+    str r1, [sp, #0x28]
+    strb r2, [r3, #0x1a]
+    ldrh.w sl, [ip, #0x14]
+    ldr.w fp, [pc, #0x17c]
+    ldr r1, [pc, #0x158]
+.L834f55e_0834f230:
+    ldr.w r2, [fp]
+    ldrh r3, [r2, #0xc]
+    ldr.w lr, [r2]
+    mul.w r3, sl, r3
+    add.w r2, r3, lr
+    ldrb r0, [r2, #8]
+    cmp r0, #1
+    bne .L834f594_0834f230
+    ldr r0, [r2]
+    add.w ip, r5, r0
+    str.w ip, [r3, lr]
+    ldrh r3, [r2, #6]
+    str.w sl, [sp]
+    strd.w r0, ip, [sp, #4]
+    movs r2, #4
+    movs r0, #2
+    bl ext_08366168
+    ldr r1, [pc, #0x124]
+.L834f594_0834f230:
+    ldr r3, [sp, #0x2c]
+    cmp sl, r3
+    beq .L834f5b2_0834f230
+    ldr.w r3, [fp]
+    ldrh r3, [r3, #0xe]
+    add.w r2, sl, #1
+    sdiv.w sl, r2, r3
+    mls.w sl, r3, sl, r2
+    uxth.w sl, sl
+    b .L834f55e_0834f230
+.L834f5b2_0834f230:
+    ldr r3, [pc, #0x108]
+    ldr r2, [pc, #0x108]
+    ldrb r3, [r3]
+    cmp r3, #1
+    beq .L834f5cc_0834f230
+    ldr r3, [r2]
+    ldr r0, [pc, #0x104]
+    add r3, r5
+    movw.w r1, #0x1025
+    bic.w r3, r3, #0xfc000000
+    str r3, [r0, r1]
+.L834f5cc_0834f230:
+    ldr r3, [r2]
+    str r3, [sp, #4]
+    ldr r3, [sp, #0x28]
+    str r3, [sp]
+    movs r2, #3
+    mov r3, r4
+    ldr r1, [pc, #0xec]
+    movs r0, #2
+    bl ext_08366168
+    ldr r2, [pc, #0xe8]
+    movs r3, #0x1b
+    mla.w r3, r3, sb, r2
+    movs r2, #1
+    strb r2, [r3, #0x1a]
+.L834f5ec_0834f230:
+    ldr.w sl, [pc, #0xec]
+    ldrh.w r3, [sl]
+    cmp r3, #0
+    beq.w .L834f398_0834f230
+    ldr r3, [pc, #0xd0]
+    ldr r2, [pc, #0xc4]
+    movs r1, #0x1b
+    mla.w sb, r1, sb, r3
+    ldr r3, [sp, #0x24]
+    ldr.w r1, [sb, #8]
+    ldrb r0, [r3]
+    movw.w r3, #0x101c
+    add r1, r5
+    ldr r3, [r2, r3]
+    ldrh r3, [r3, #0x14]
+    smulbb.w r3, r3, r6
+    uxth r3, r3
+    str r3, [sp]
+    movw.w r3, #0x1024
+    ldrb r3, [r2, r3]
+    ldr r2, [sp, #0x24]
+    ldr r2, [r2, #0x58]
+    bl ext_0836225a
+    movs r3, #0
+    strh.w r3, [sl]
+    b .L834f398_0834f230
+.L834f634_0834f230:
+    movs r0, #1
+    b .L834f3ba_0834f230
+.L834f638_0834f230:
+    adds r4, #1
+    subs r4, r4, r5
+    b .L834f474_0834f230
+.L834f63e_0834f230:
+    ldr r2, [pc, #0x90]
+    ldrh r3, [r2]
+    cmp r3, r4
+    mov sb, r2
+    bhi .L834f6a0_0834f230
+    mov sl, r2
+    subs r3, #1
+    ldrh.w r7, [sl, #2]!
+    udiv.w r7, r7, r6
+    add r7, r3
+    uxth r7, r7
+    cmp r4, r7
+    bhi .L834f6a0_0834f230
+    ldr.w fp, [pc, #0x80]
+.L834f660_0834f230:
+    ldrh.w r3, [sb]
+    cmp r3, r4
+    bhi .L834f6a0_0834f230
+    cmp r4, r7
+    bhi .L834f6a0_0834f230
+    cbnz r5, .L834f682_0834f230
+.L834f66e_0834f230:
+    ldr r3, [sp, #0x20]
+    cbz r3, .L834f6a6_0834f230
+    ldr r0, [pc, #0x60]
+    mov r1, r3
+    bl ext_08347138
+    movs r0, #1
+.L834f67c_0834f230:
+    add sp, #0x5c
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L834f682_0834f230:
+    ldrh.w r2, [sl]
+    mov r1, fp
+    strd.w r3, r2, [sp]
+    movs r0, #1
+    mov r3, r4
+    movs r2, #3
+    adds r4, #1
+    subs r5, #1
+    bl ext_08366168
+    uxth r4, r4
+    uxth r5, r5
+    b .L834f660_0834f230
+.L834f6a0_0834f230:
+    cmp r5, #0
+    beq .L834f66e_0834f230
+    b .L834f494_0834f230
+.L834f6a6_0834f230:
+    mov r2, r6
+    mov r1, r4
+    mov r0, r5
+    bl ext_0834f110
+.L834f6b0_0834f230:
+    movs r0, #0
+    b .L834f67c_0834f230
+    .word 0x142453a5  @ pool +0x484
+    .word 0x060cc2e0  @ pool +0x488
+    .word 0x142453a4  @ pool +0x48c
+    .word 0x04026bbd  @ pool +0x490
+    .word 0x04025b98  @ pool +0x494
+    .word 0x060cc33d  @ pool +0x498
+    .word 0x142460a8  @ pool +0x49c
+    .word 0x04026bcd  @ pool +0x4a0
+    .word 0x14245e90  @ pool +0x4a4
+    .word 0x04026bb4  @ pool +0x4a8
+    .word 0x142453a2  @ pool +0x4ac
+    .word 0x06054c77  @ pool +0x4b0
+    .size fn_0834f230, .-fn_0834f230
+
+/*
+ * fn_0834fb00 — flash 0x0834FB00 (app+0x185B00), 1804 bytes (code + literal pool; census extent 1776 B), non-leaf.
+ *
+ * Behaviour: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x08342BA0, 0x08346F84, 0x0834714C, 0x0834F110, 0x0834FA9A, 0x0834FAEE, 0x0836225A, 0x083653DC. No pool strings.
+ * Registers: saves {r4, r5, r6, r7, r8, sb, sl, fp, lr}; returns via {r4, r5, r6, r7, r8, sb, sl, fp, pc}; other clobbers per the body.
+ * Naming: identity not yet established (STYLE.md); signature/callees per the body [confidence: unresolved]
+ *
+ * Task Y largest tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
+ * verified byte-identical over the full span by
+ * tools/pipeline.py. See decomp/STYLE.md.
+ */
+    .section .text.func_0834fb00, "ax", %progbits
+    .global fn_0834fb00
+    .type fn_0834fb00, %function
+fn_0834fb00:
+    .global func_0834fb00
+    .type func_0834fb00, %function
+func_0834fb00:
+    push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+    vpush.w {d8}
+    ldr r3, [pc, #0x2d8]
+    sub sp, #0x4c
+    ldr.w r3, [r3, #0x22c]
+    str r3, [sp, #0x20]
+.L834fb12_0834fb00:
+    ldr r0, [pc, #0x2d4]
+    bl ext_08346f84
+    mov r6, r0
+    cmp r0, #0
+    beq.w .L834fc8e_0834fb00
+    ldr r3, [pc, #0x2c0]
+    ldrb.w r3, [r3, #0x154]
+    lsls r3, r3, #0x1b
+    bpl .L834fb38_0834fb00
+    movw.w r2, #0x99b
+.L834fb2e_0834fb00:
+    ldr r1, [pc, #0x2bc]
+    ldr r0, [pc, #0x2bc]
+    bl ext_08366848
+    b .L834fb12_0834fb00
+.L834fb38_0834fb00:
+    ldrh r4, [r6]
+    add r4, r6
+    ldrb r3, [r4, #4]
+    cmp r3, #0xb
+    beq .L834fbce_0834fb00
+    cmp r3, #0xf
+    beq .L834fbd4_0834fb00
+    cmp r3, #3
+    bne.w .L83501ea_0834fb00
+    ldr r3, [pc, #0x2a4]
+    ldrb r3, [r3]
+    cmp r3, #0
+    beq .L834fbc6_0834fb00
+    ldr r3, [pc, #0x2a0]
+    ldrh.w r2, [r4, #0x27]
+    ldrb r3, [r3]
+    cmp r3, #0
+    beq .L834fbca_0834fb00
+    subs r3, #1
+    uxtb r3, r3
+.L834fb64_0834fb00:
+    ldr r1, [pc, #0x294]
+    add.w r3, r3, r3, lsl #1
+    add.w r3, r3, r3, lsl #3
+    add r3, r1
+    ldrh r1, [r3, #0x10]
+    cmp r1, r2
+    bhs .L834fbc6_0834fb00
+    subs r3, r2, r1
+    uxth r3, r3
+    cmp r3, #7
+    mov r0, r3
+    it hs
+    movhs r0, #7
+    cmp r3, #7
+    bls .L834fb90_0834fb00
+    ldr r7, [pc, #0x278]
+    ldrh r5, [r7, #4]
+    subs r5, #7
+    add r5, r3
+    strh r5, [r7, #4]
+.L834fb90_0834fb00:
+    ldr r7, [pc, #0x250]
+    ldr.w r5, [r7, #0x348]
+    add r5, r3
+    str.w r5, [r7, #0x348]
+    ldr.w r5, [r7, #0x244]
+    cmp r3, #7
+    add r5, r0
+    ldr r3, [pc, #0x25c]
+    str.w r5, [r7, #0x244]
+    it hi
+    addhi r1, r2, #1
+    ldrb r2, [r3]
+    ldrb.w r3, [r4, #0x29]
+    ite ls
+    addls r1, #1
+    subhi r1, r1, r0
+    cmp r2, r3
+    uxth r1, r1
+    it lo
+    movlo r2, r3
+    bl ext_0834f110
+.L834fbc6_0834fb00:
+    mov r0, r6
+    b .L834fbd4_0834fb00
+.L834fbca_0834fb00:
+    movs r3, #0x27
+    b .L834fb64_0834fb00
+.L834fbce_0834fb00:
+    ldr r3, [pc, #0x224]
+    ldrb r3, [r3]
+    cbnz r3, .L834fbda_0834fb00
+.L834fbd4_0834fb00:
+    bl ext_0834714c
+    b .L834fb12_0834fb00
+.L834fbda_0834fb00:
+    ldr r1, [pc, #0x22c]
+    ldrb r3, [r4, #0x10]
+    ldr r2, [r1]
+    ldr r7, [r4, #8]
+    ldrh r0, [r2, #0x14]
+    subs r3, #1
+    mla.w r3, r0, r3, r7
+    str r3, [sp, #0x18]
+    ldrb r3, [r1, #0x14]
+    cbz r3, .L834fc26_0834fb00
+    subs r3, #1
+    uxtb r3, r3
+.L834fbf4_0834fb00:
+    add.w r3, r3, r3, lsl #1
+    add.w r1, r3, r3, lsl #3
+    ldr r3, [pc, #0x1fc]
+    add r1, r3
+    movs r5, #0
+    ldrh r1, [r1, #0x10]
+    str r1, [sp, #0x24]
+    ldrh.w ip, [r4, #0xc]
+    mov.w lr, #0x1b
+.L834fc0e_0834fb00:
+    cmp r5, #0x28
+    bne .L834fc2a_0834fb00
+    mov.w sl, #0
+    movs r3, #0xff
+    movw.w r8, #0xfffe
+    str r3, [sp, #0x1c]
+    str.w sl, [sp, #0x10]
+    mov fp, r8
+    b .L834fd0a_0834fb00
+.L834fc26_0834fb00:
+    movs r3, #0x27
+    b .L834fbf4_0834fb00
+.L834fc2a_0834fb00:
+    mla.w r0, lr, r5, r3
+    mov r1, r0
+    add.w r8, r5, #1
+    ldrh.w sb, [r1, #0x10]!
+    cmp sb, ip
+    bne.w .L834fd70_0834fb00
+    ldrh.w fp, [r1, #4]
+    ldrh.w r8, [r1, #6]
+    ldr r1, [r0, #8]
+    cbz r1, .L834fc98_0834fb00
+    str r7, [r0, #8]
+    movs r1, #0
+.L834fc4e_0834fb00:
+    str r1, [sp, #0x10]
+    ldrh r0, [r2, #0xc]
+    ldr r1, [r2]
+    mla.w r0, fp, r0, r1
+    ldr r1, [r4, #8]
+    ldr r7, [r0]
+    cmp r7, r1
+    bne .L834fc9c_0834fb00
+    mov.w ip, #0x1b
+    mla.w r3, ip, r5, r3
+    ldrh.w ip, [r3, #0x12]
+    cmp.w ip, #0
+    beq .L834fc9c_0834fb00
+    ldrb r3, [r3, #0x18]
+    cbnz r3, .L834fc9c_0834fb00
+    ldrh r3, [r0, #6]
+    ldr r1, [pc, #0x190]
+    str r7, [sp]
+    strd.w r7, ip, [sp, #4]
+    movs r2, #4
+    movs r0, #1
+    bl ext_08366168
+.L834fc88_0834fb00:
+    mov r0, r6
+    bl ext_0834714c
+.L834fc8e_0834fb00:
+    add sp, #0x4c
+    vpop.w {d8}
+    pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+.L834fc98_0834fb00:
+    movs r1, #1
+    b .L834fc4e_0834fb00
+.L834fc9c_0834fb00:
+    movs r0, #0x28
+    add.w ip, r5, #1
+    ldr r7, [pc, #0x158]
+    sdiv.w r3, ip, r0
+    mls.w r3, r0, r3, ip
+    uxtb r3, r3
+    movs r0, #0x1b
+    mla.w r3, r0, r3, r7
+    ldrh r2, [r2, #0x14]
+    ldr r3, [r3, #8]
+    subs r1, r3, r1
+    ldrb r3, [r4, #0x10]
+    muls r3, r2, r3
+    cmp r1, r3
+    beq .L834fcd6_0834fb00
+    ldrh r3, [r4, #0xc]
+    ldr r1, [sp, #0x24]
+    cmp r3, r1
+    bne .L834fcda_0834fb00
+    ldr r3, [sp, #0x18]
+    add r2, r3
+    ldr r3, [pc, #0x140]
+    bic.w r2, r2, #0xfc000000
+    str r2, [r3]
+.L834fcd6_0834fb00:
+    movs r3, #0
+    str r3, [sp, #0x10]
+.L834fcda_0834fb00:
+    movs r3, #0x1b
+    mla.w r3, r3, r5, r7
+    ldrb r2, [r4, #0x10]
+    ldrb r3, [r3, #0x19]
+    cmp r3, r2
+    beq .L834fd6a_0834fb00
+    bls .L834fd60_0834fb00
+    sub.w sl, r3, r2
+    strd.w r2, sl, [sp]
+    ldr r1, [pc, #0x120]
+    movs r2, #3
+    movs r0, #1
+    bl ext_08366168
+.L834fcfc_0834fb00:
+    movs r3, #0x1b
+    mla.w r7, r3, r5, r7
+    ldrb r2, [r4, #0x10]
+    strb r2, [r7, #0x19]
+    uxtb r3, r5
+    str r3, [sp, #0x1c]
+.L834fd0a_0834fb00:
+    ldrh r2, [r4, #0xc]
+    movw.w r1, #0xfffe
+    cmp fp, r1
+    uxth r3, r2
+    beq.w .L83501d2_0834fb00
+    cmp r8, r1
+    beq.w .L83501d2_0834fb00
+    ldrb r3, [r4, #0x10]
+    str r3, [sp, #0x14]
+    ldrh r7, [r4, #0xe]
+    ldr r3, [pc, #0xf0]
+    mov r0, r7
+    strh r2, [r3]
+    bl ext_083653dc
+    ldr r2, [pc, #0xd8]
+    str r0, [sp, #0x28]
+    ldr r3, [r2]
+    ldrh.w sb, [r3, #0xc]
+    cmp sb, r7
+    bhs .L834fd74_0834fb00
+    ldr r3, [r3]
+    mla.w sb, sb, fp, r3
+    movs r2, #2
+    movs r3, #0
+    strb.w r3, [sb, #4]
+    strb.w r3, [sb, #5]
+    strb.w r2, [sb, #8]
+    ldrh r3, [r4, #0xc]
+    str r7, [sp]
+.L834fd56_0834fb00:
+    ldr r1, [pc, #0xc4]
+    movs r0, #1
+    bl ext_08366168
+    b .L834fc88_0834fb00
+.L834fd60_0834fb00:
+    movs r2, #1
+    ldr r1, [pc, #0xbc]
+    mov r0, r2
+    bl ext_08366168
+.L834fd6a_0834fb00:
+    mov.w sl, #0
+    b .L834fcfc_0834fb00
+.L834fd70_0834fb00:
+    mov r5, r8
+    b .L834fc0e_0834fb00
+.L834fd74_0834fb00:
+    cbnz r7, .L834fd7c_0834fb00
+.L834fd76_0834fb00:
+    movw.w sb, #0x7530
+    b .L8350008_0834fb00
+.L834fd7c_0834fb00:
+    ldrh r3, [r3, #0x16]
+    cmp r3, #2
+    beq.w .L8350144_0834fb00
+    cmp r3, #0xff
+    beq.w .L834fee0_0834fb00
+    cmp r3, #0
+    bne.w .L8350180_0834fb00
+    mov r5, r3
+    mov r8, r3
+    ldrh.w r3, [sp, #0x14]
+    str r3, [sp, #0x30]
+    mov sl, r2
+    b .L834ff28_0834fb00
+.L834fd9e_0834fb00:
+    ldr r3, [sp, #0x2c]
+    str r7, [sp, #0x30]
+    ldr r2, [r3]
+    ldrh r0, [r2, #0xe]
+    ldr r3, [r2]
+    str r3, [sp, #0x28]
+    add.w r1, fp, r7
+    sdiv.w r8, r1, r0
+    mls.w r1, r0, r8, r1
+    ldrh.w r8, [r2, #0xc]
+    ldrh r2, [r2, #0x18]
+    mul.w r8, r8, r1
+    add.w r5, r8, r3
+    movw.w r1, #0x4c35
+    add.w r3, r5, #0xc
+    cmp r2, r1
+    vmov.w s16, r3
+    bne .L834fe24_0834fb00
+    add.w r0, r4, #0x11
+    add r0, sb
+    bl ext_08366338
+.L834fdde_0834fb00:
+    uxth r2, r0
+    b .L834fe2a_0834fb00
+    nop
+    .word 0x04025b98  @ pool +0x2e4
+    .word 0x14245e90  @ pool +0x2e8
+    .word 0x08330efd  @ pool +0x2ec
+    .word 0x0832e881  @ pool +0x2f0
+    .word 0x142423ef  @ pool +0x2f4
+    .word 0x04026bc8  @ pool +0x2f8
+    .word 0x142460a8  @ pool +0x2fc
+    .word 0x14245388  @ pool +0x300
+    .word 0x04026bc9  @ pool +0x304
+    .word 0x04026bb4  @ pool +0x308
+    .word 0x06054dea  @ pool +0x30c
+    .word 0x04026bbd  @ pool +0x310
+    .word 0x060cc4a9  @ pool +0x314
+    .word 0x1424539e  @ pool +0x318
+    .word 0x0605572b  @ pool +0x31c
+    .word 0x060cc4e7  @ pool +0x320
+.L834fe24_0834fb00:
+    cmp r2, #1
+    bne .L834fe50_0834fb00
+    ldrh r2, [r4, #0xe]
+.L834fe2a_0834fb00:
+    ldr r3, [sp, #0x2c]
+    ldr r0, [r3]
+    ldrh.w ip, [r0, #0xc]
+    add.w r1, r2, #0xc
+    cmp r1, ip
+    add.w r7, r7, #1
+    bls .L834fe66_0834fb00
+    movs r3, #0
+    movs r1, #2
+    strb r3, [r5, #4]
+    strb r3, [r5, #5]
+    strb r1, [r5, #8]
+    ldrh r3, [r4, #0xc]
+    str r2, [sp]
+    mov r2, r1
+    b .L834fd56_0834fb00
+.L834fe50_0834fb00:
+    add.w r1, r4, #0x11
+    movs r2, #3
+    add r1, sb
+    add r0, sp, #0x38
+    bl ext_08342ba0
+    add r0, sp, #0x38
+    bl ext_0834faee
+    b .L834fdde_0834fb00
+.L834fe66_0834fb00:
+    ldrh r1, [r0, #0x14]
+    ldr r3, [sp, #0x30]
+    ldr r0, [r4, #8]
+    mla.w r1, r3, r1, r0
+    ldr r3, [sp, #0x28]
+    str.w r1, [r8, r3]
+    ldr r3, [pc, #0x2e0]
+    strh r2, [r5, #4]
+    ldrh r1, [r4, #0xc]
+    strh r1, [r5, #6]
+    ldr r1, [r3]
+    str r2, [sp, #0x28]
+    add r1, r2
+    str r1, [r3]
+    add.w r1, r4, #0x11
+    add r1, sb
+    vmov.w r0, s16
+    bl ext_08342ba0
+    ldr r2, [sp, #0x28]
+    add.w r3, sb, r2
+    movs r2, #1
+    uxth.w sb, r3
+    strb r2, [r5, #8]
+.L834fea2_0834fb00:
+    ldr r3, [sp, #0x34]
+    uxth r2, r7
+    cmp r3, r2
+    bhi.w .L834fd9e_0834fb00
+    ldr r7, [pc, #0x2ac]
+    movs r3, #0
+    mov.w ip, #4
+.L834feb4_0834fb00:
+    adds r5, r3, #1
+    uxth r3, r3
+    cmp sl, r3
+    bls.w .L834fd76_0834fb00
+    ldr r1, [r7]
+    ldrb r2, [r4, #0x10]
+    ldrh r0, [r1, #0xe]
+    add r2, fp
+    add r3, r2
+    sdiv.w r2, r3, r0
+    mls.w r2, r0, r2, r3
+    ldrh r3, [r1, #0xc]
+    ldr r0, [r1]
+    mla.w r2, r3, r2, r0
+    mov r3, r5
+    strb.w ip, [r2, #8]
+    b .L834feb4_0834fb00
+.L834fee0_0834fb00:
+    ldrh.w r3, [sp, #0x14]
+    str r3, [sp, #0x34]
+    movs r7, #0
+    mov sb, r7
+    str r2, [sp, #0x2c]
+    b .L834fea2_0834fb00
+.L834feee_0834fb00:
+    ldr.w ip, [r4, #8]
+    ldrh.w lr, [r2, #0x14]
+    ldr r2, [sp, #0x2c]
+    mla.w ip, r2, lr, ip
+    ldr r2, [sp, #0x28]
+    str r3, [sp, #0x28]
+    str.w ip, [sb, r2]
+    strh r3, [r7, #4]
+    ldr r3, [pc, #0x250]
+    ldrh r2, [r4, #0xc]
+    strh r2, [r7, #6]
+    ldr r2, [r3]
+    add r2, r0
+    str r2, [r3]
+    mov r2, r0
+    vmov.w r0, s16
+    bl ext_08342ba0
+    ldr r3, [sp, #0x28]
+    add r8, r3
+    movs r3, #1
+    uxth.w r8, r8
+    strb r3, [r7, #8]
+.L834ff28_0834fb00:
+    ldr r2, [sp, #0x30]
+    uxth r3, r5
+    cmp r2, r3
+    bls.w .L834fd76_0834fb00
+    ldr.w r3, [sl]
+    str r5, [sp, #0x2c]
+    ldrh r2, [r3, #0xe]
+    add.w r1, fp, r5
+    sdiv.w sb, r1, r2
+    mls.w r2, r2, sb, r1
+    ldrh.w sb, [r3, #0xc]
+    ldr r3, [r3]
+    str r3, [sp, #0x28]
+    mul.w sb, sb, r2
+    add.w r7, sb, r3
+    add.w r1, r4, #0x11
+    add.w r3, r7, #0xc
+    add r1, r8
+    movs r2, #0xd
+    add r0, sp, #0x38
+    vmov.w s16, r3
+    str r1, [sp, #0x34]
+    bl ext_08342ba0
+    add r0, sp, #0x38
+    bl ext_0834fa9a
+    ldr.w r2, [sl]
+    ldr r1, [sp, #0x34]
+    ldrh.w ip, [r2, #0xc]
+    uxth r3, r0
+    add.w lr, r3, #0xc
+    cmp lr, ip
+    mov r0, r3
+    add.w r5, r5, #1
+    bls .L834feee_0834fb00
+    movs r3, #0
+    movs r2, #2
+    strb r3, [r7, #4]
+    strb r3, [r7, #5]
+    strb r2, [r7, #8]
+    ldrh r3, [r4, #0xc]
+    str r0, [sp]
+    b .L834fd56_0834fb00
+.L834ff9e_0834fb00:
+    ldr r1, [r5]
+    ldrh r0, [r1, #0xe]
+    add.w ip, fp, r8
+    sdiv.w r2, ip, r0
+    mls.w r2, r0, r2, ip
+    ldrh r0, [r1, #0xc]
+    ldr.w ip, [r4, #8]
+    muls r2, r0, r2
+    ldr r0, [r1]
+    ldrh r1, [r1, #0x14]
+    add.w sb, r2, r0
+    mla.w r1, r8, r1, ip
+    str r1, [r2, r0]
+    strh.w r7, [sb, #4]
+    ldrh r2, [r4, #0xc]
+    strh.w r2, [sb, #6]
+    ldr r2, [r3]
+    add r2, r7
+    str r2, [r3]
+    ldr r3, [sp, #0x28]
+    add.w r1, r4, #0x11
+    adds r2, r7, r3
+    add r1, sl
+    add.w r0, sb, #0xc
+    str r2, [sp, #0x30]
+    bl ext_08342ba0
+    ldr r2, [sp, #0x30]
+    add sl, r2
+    movs r2, #1
+    strb.w r2, [sb, #8]
+    uxth.w sl, sl
+    add r8, r2
+    movw.w sb, #0x2710
+.L834fffc_0834fb00:
+    ldr r1, [sp, #0x2c]
+    ldr r3, [pc, #0x158]
+    uxth.w r2, r8
+    cmp r1, r2
+    bhi .L834ff9e_0834fb00
+.L8350008_0834fb00:
+    ldr r3, [pc, #0x154]
+    ldrb r3, [r3]
+    cbz r3, .L8350048_0834fb00
+    ldr r5, [pc, #0x154]
+    ldrh r3, [r5]
+    cbz r3, .L8350048_0834fb00
+    ldrh r2, [r4, #0xc]
+    subs r3, r3, r2
+    uxth r3, r3
+    cmp r3, #1
+    bne .L8350048_0834fb00
+    ldr r2, [pc, #0x13c]
+    ldr r1, [sp, #0x18]
+    ldr r3, [r2]
+    ldr r7, [sp, #0x14]
+    ldrh r3, [r3, #0x14]
+    ldr r0, [sp, #0x20]
+    adds r1, r3, r1
+    smulbb.w r3, r7, r3
+    uxth r3, r3
+    ldrb r0, [r0]
+    str r3, [sp]
+    ldrb r3, [r2, #8]
+    ldr r2, [sp, #0x20]
+    bic.w r1, r1, #0xfc000000
+    ldr r2, [r2, #0x58]
+    bl ext_0836225a
+    movs r3, #0
+    strh r3, [r5]
+.L8350048_0834fb00:
+    ldr r3, [pc, #0x11c]
+    ldr r1, [pc, #0x120]
+    ldr.w r2, [r3, #0x10c]
+    ldrh r3, [r4, #0xc]
+    str r2, [sp, #8]
+    add.w r2, fp, sb
+    str r2, [sp, #4]
+    ldr r2, [r4, #8]
+    str r2, [sp]
+    movs r0, #1
+    movs r2, #4
+    bl ext_08366168
+    ldr r5, [sp, #0x1c]
+    ldr r7, [pc, #0x104]
+    adds r5, #1
+    movs r2, #0x28
+    sdiv.w r3, r5, r2
+    mls.w r5, r2, r3, r5
+    uxth r3, r5
+    movs r1, #0x1b
+    mla.w r3, r1, r3, r7
+    ldrb r0, [r3, #0x1a]
+    cmp r0, #1
+    ldr r0, [sp, #0x10]
+    it eq
+    moveq r0, #0
+    str r0, [sp, #0x10]
+    ldr r0, [pc, #0xd4]
+    ldrb r0, [r0]
+    cmp r0, #0
+    beq.w .L834fbc6_0834fb00
+    ldr r0, [sp, #0x10]
+    cmp r0, #0
+    beq.w .L834fbc6_0834fb00
+    ldr.w r8, [pc, #0xdc]
+    ldrh r0, [r3, #0x16]
+    ldrb.w lr, [r8]
+    uxth r4, r5
+    mov.w sb, #1
+.L83500ac_0834fb00:
+    cmp lr, r4
+    beq .L83500de_0834fb00
+    mla.w r3, r1, r4, r7
+    ldrb r0, [r3, #0x1a]
+    cmp r0, #1
+    add.w r0, r3, #0x10
+    bne .L835019c_0834fb00
+    ldrh r3, [r0]
+    str r3, [sp]
+    movs r2, #2
+    ldr r1, [pc, #0xac]
+    mov r3, r4
+    mov r0, r2
+    bl ext_08366168
+    cmp r4, #0
+    beq .L8350198_0834fb00
+    subs r3, r4, #1
+    uxth r3, r3
+.L83500d6_0834fb00:
+    movs r2, #0x1b
+    mla.w r3, r2, r3, r7
+    ldrh r0, [r3, #0x16]
+.L83500de_0834fb00:
+    ldrb.w r3, [r8]
+    cmp r3, r4
+    bne .L83501b0_0834fb00
+    ldr r3, [pc, #0x90]
+    ldr r2, [sp, #0x24]
+    ldrh r3, [r3]
+    subs r3, r3, r2
+    it ne
+    movne r3, #1
+.L83500f2_0834fb00:
+    movs r2, #0x1b
+    mla.w r5, r2, r5, r7
+    ldr r2, [sp, #0x18]
+    ldrh r1, [r5, #0x14]
+    ldr r5, [pc, #0x5c]
+    ldr r7, [r5]
+    ldrh r4, [r7, #0x14]
+    add r4, r2
+    ldrh r2, [r7, #0xc]
+    ldr r7, [r7]
+    muls r2, r1, r2
+    ldr r2, [r2, r7]
+    subs r4, r4, r2
+.L835010e_0834fb00:
+    ldr r7, [r5]
+    ldrh r2, [r7, #0xc]
+    ldr.w ip, [r7]
+    muls r2, r1, r2
+    add.w r7, r2, ip
+    ldrb.w lr, [r7, #8]
+    cmp.w lr, #1
+    ittt eq
+    ldreq r7, [r7]
+    addeq r7, r7, r4
+    streq.w r7, [r2, ip]
+    cmp r0, r1
+    beq .L83501b4_0834fb00
+    ldr r2, [r5]
+    ldrh r2, [r2, #0xe]
+    adds r7, r1, #1
+    sdiv.w r1, r7, r2
+    mls.w r1, r2, r1, r7
+    uxth r1, r1
+    b .L835010e_0834fb00
+.L8350144_0834fb00:
+    ldrh.w r3, [sp, #0x14]
+    str r3, [sp, #0x2c]
+    mov.w r8, #0
+    movw.w sb, #0x4e20
+    mov sl, r8
+    mov r5, r2
+    b .L834fffc_0834fb00
+    .word 0x14245378  @ pool +0x658
+    .word 0x04026bb4  @ pool +0x65c
+    .word 0x142453a8  @ pool +0x660
+    .word 0x142453a2  @ pool +0x664
+    .word 0xb0010000  @ pool +0x668
+    .word 0x060cc583  @ pool +0x66c
+    .word 0x142460a8  @ pool +0x670
+    .word 0x06055886  @ pool +0x674
+    .word 0x04026bc1  @ pool +0x678
+    .word 0x04026bc8  @ pool +0x67c
+.L8350180_0834fb00:
+    movs r2, #1
+    mov r0, r2
+    ldr r1, [pc, #0x68]
+    bl ext_08366168
+    ldr r1, [pc, #0x68]
+    ldr r0, [pc, #0x68]
+    movw.w r2, #0xaf7
+    bl ext_08366848
+    b .L834fd76_0834fb00
+.L8350198_0834fb00:
+    movs r3, #0x27
+    b .L83500d6_0834fb00
+.L835019c_0834fb00:
+    adds r4, #1
+    sdiv.w ip, r4, r2
+    mls.w r4, r2, ip, r4
+    ldrh r0, [r0, #6]
+    strb.w sb, [r3, #0x1a]
+    uxth r4, r4
+    b .L83500ac_0834fb00
+.L83501b0_0834fb00:
+    movs r3, #0
+    b .L83500f2_0834fb00
+.L83501b4_0834fb00:
+    cmp r3, #0
+    beq.w .L834fbc6_0834fb00
+    ldr r2, [pc, #0x40]
+    ldr r1, [pc, #0x40]
+    ldr r3, [r2]
+    add r3, r4
+    bic.w r3, r3, #0xfc000000
+    str r3, [r2]
+    movs r0, #2
+    movs r2, #1
+    bl ext_08366168
+    b .L834fbc6_0834fb00
+.L83501d2_0834fb00:
+    ldr r2, [pc, #0x30]
+    ldr r1, [pc, #0x30]
+    ldr.w r2, [r2, #0x10c]
+    str r2, [sp, #4]
+    ldr r2, [r4, #8]
+    str r2, [sp]
+    movs r0, #2
+    movs r2, #3
+    bl ext_08366168
+    b .L834fbc6_0834fb00
+.L83501ea_0834fb00:
+    movw.w r2, #0xb6b
+    b .L834fb2e_0834fb00
+    .word 0x060cc531  @ pool +0x6f0
+    .word 0x08330efd  @ pool +0x6f4
+    .word 0x0832e881  @ pool +0x6f8
+    .word 0x04026bbd  @ pool +0x6fc
+    .word 0x060557e9  @ pool +0x700
+    .word 0xb0010000  @ pool +0x704
+    .word 0x060cc606  @ pool +0x708
+    .size fn_0834fb00, .-fn_0834fb00
