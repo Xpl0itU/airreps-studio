@@ -63,7 +63,13 @@ import {
   queryPartitionSha256,
   verifyInstalledFirmware,
 } from "./firmwareVerify";
-import { dumpFlashRegion } from "./dumper";
+import {
+  DUMP_PRESETS,
+  DUMP_PRESETS_AB1561M,
+  DUMP_PRESETS_AB1562,
+  dumpFlashRegion,
+  getDumpPresetsForDevice,
+} from "./dumper";
 
 describe("RACE codec & stream parser", () => {
   it("builds and parses fragmented + noisy RACE frames", () => {
@@ -965,6 +971,23 @@ describe("Browser read-only firmware dumper", () => {
     expect(bytes.length).toBe(512);
     expect(new TextDecoder().decode(bytes.subarray(0, 4))).toBe("ROFS");
     await race.close();
+  });
+
+  it("selects chip-accurate 4 MB presets for AB1561M/AB1562 and 8 MB presets for AB1571AM", () => {
+    const ab1561m = getDumpPresetsForDevice("AB1561M", "V152.6.20.125");
+    expect(ab1561m).toBe(DUMP_PRESETS_AB1561M);
+    expect(ab1561m.find((p) => p.id === "rofs-chimes")?.startAddr).toBe(0x001ea000);
+    expect(ab1561m.find((p) => p.id === "rofs-chimes")?.length).toBe(0x000b9000);
+    expect(ab1561m.find((p) => p.id === "full-4mb")?.length).toBe(0x00400000);
+
+    const ab1562 = getDumpPresetsForDevice("AB1562AE", "V310.6.505.190");
+    expect(ab1562).toBe(DUMP_PRESETS_AB1562);
+    expect(ab1562.find((p) => p.id === "rofs-chimes")?.startAddr).toBe(0x001a6000);
+    expect(ab1562.find((p) => p.id === "full-4mb")?.length).toBe(0x00400000);
+
+    const ab1571 = getDumpPresetsForDevice("AB1571AM", "V310.1.865.10");
+    expect(ab1571).toBe(DUMP_PRESETS);
+    expect(ab1571.find((p) => p.id === "full-8mb")?.length).toBe(0x00800000);
   });
 });
 

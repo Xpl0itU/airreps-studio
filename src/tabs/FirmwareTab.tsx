@@ -709,7 +709,13 @@ export function FirmwareTab() {
     </>
   );
   const deviceChipHint = info
-    ? [info.sdkVersion ?? "", info.fotaModule ?? "", ...info.buildInfo].join(" ")
+    ? [
+        info.sdkVersion ?? "",
+        info.fotaModule ?? "",
+        urls?.chip ?? "",
+        view?.model?.chipLabel ?? "",
+        ...info.buildInfo,
+      ].join(" ")
     : "";
   const deviceChipFamily = classifyAirohaChipFamily(deviceChipHint);
   const isDeviceAb1562 = deviceChipFamily === "AB1562";
@@ -747,19 +753,26 @@ export function FirmwareTab() {
     catalogOk;
 
   /**
-   * FlyCC FotaStage_06_Cancel: 0x1C03 [7, 1 = Single / 3 = TWS, reason] (StopReason: 0 cancel, 1 fail).
-   * Leaves the buds' FOTA transaction so the next attempt starts clean.
+   * Cancel active FOTA transaction so the next attempt starts clean:
+   * - `libfota1562` (AB1561M / AB1562 / AB1563): plain `0x05` `0x1C03 [7, 1, 0xFF, reason]`
+   * - `libfota1568` (AB1568 / AB157x): `0x15`-headed `0x1C03 [7, 1 = Single / 3 = TWS, reason]`
    */
   const sendCancel = async (reason: 0 | 1) => {
     if (!yfy) return;
     try {
-      await yfy.race.request(
-        asFotaFrame(
-          buildRaceFrame(
+      const stopFrame = isDeviceAb1562
+        ? buildRaceFrame(
             RACE_CMD.FOTA_STOP,
-            new Uint8Array([0x07, isMaxHeadset ? 0x01 : 0x03, reason]),
-          ),
-        ),
+            new Uint8Array([0x07, 0x01, 0xff, reason]),
+          )
+        : asFotaFrame(
+            buildRaceFrame(
+              RACE_CMD.FOTA_STOP,
+              new Uint8Array([0x07, isMaxHeadset ? 0x01 : 0x03, reason]),
+            ),
+          );
+      await yfy.race.request(
+        stopFrame,
         (f) => f.cmd === RACE_CMD.FOTA_STOP && f.type !== 0x5a,
         3000,
       );
@@ -786,6 +799,8 @@ export function FirmwareTab() {
         signal: ctrl.signal,
         minBatteryPercent: MIN_BATTERY,
         expectedDeviceVersion: yfy.info.firmwareVersion,
+        expectedDeviceCompany: yfy.info.fotaCompany,
+        fallbackPkgHint: file?.name ?? otaResult?.project ?? null,
         onProgress: (p: FotaProgress) => {
           last = p;
           setFlash((prev) =>
@@ -826,7 +841,11 @@ export function FirmwareTab() {
                 yfy.race,
                 data,
                 yfy.info.batteryAgent ?? yfy.info.batteryLeft,
-                { ...flashOpts, allowNonAB1571: true },
+                {
+                  ...flashOpts,
+                  allowNonAB1571: true,
+                  singleProtocol: isDeviceAb1562 ? "ab1562" : "auto",
+                },
               )
             : isDeviceAb1562 && yfy.info.peer
               ? await flashHr1562TwsFota(

@@ -64,6 +64,90 @@ export const DUMP_PRESETS: DumpPreset[] = [
   },
 ];
 
+export const DUMP_PRESETS_AB1561M: DumpPreset[] = [
+  {
+    id: "rofs-chimes",
+    label: "Chimes & Voice Prompts (ROFS)",
+    description: "0x1EA000 · 740 KB (~20 sec) — AB1561M AirPods Max chimes & prompts",
+    startAddr: 0x001ea000,
+    length: 0x000b9000,
+  },
+  {
+    id: "nvdm-config",
+    label: "NVKEY / Settings & ANC Backup",
+    description: "0x1E0000 · 40 KB (~2 sec) — AB1561M NVKEY table & identity backup",
+    startAddr: 0x001e0000,
+    length: 0x0000a000,
+  },
+  {
+    id: "bootloader",
+    label: "Bootloader & Partition Table",
+    description: "0x000000 · 76 KB (~3 sec) — partition layout & FOTA bootloader",
+    startAddr: 0x00000000,
+    length: 0x00013000,
+  },
+  {
+    id: "full-4mb",
+    label: "Full 4 MB Flash Image",
+    description: "0x000000 · 4 MB (~1–2 min) — complete AB1561M flash backup for modding",
+    startAddr: 0x00000000,
+    length: 0x00400000,
+  },
+];
+
+export const DUMP_PRESETS_AB1562: DumpPreset[] = [
+  {
+    id: "rofs-chimes",
+    label: "Chimes & Voice Prompts (ROFS)",
+    description: "0x1A6000 · 624 KB (~16 sec) — AB1562/1563 chimes & voice prompts",
+    startAddr: 0x001a6000,
+    length: 0x0009c000,
+  },
+  {
+    id: "nvdm-config",
+    label: "NVKEY / Settings & ANC Backup",
+    description: "0x19B000 · 44 KB (~2 sec) — AB1562/1563 NVKEY table & identity backup",
+    startAddr: 0x0019b000,
+    length: 0x0000b000,
+  },
+  {
+    id: "bootloader",
+    label: "Bootloader & Partition Table",
+    description: "0x000000 · 80 KB (~3 sec) — partition layout & FOTA bootloader",
+    startAddr: 0x00000000,
+    length: 0x00014000,
+  },
+  {
+    id: "full-4mb",
+    label: "Full 4 MB Flash Image",
+    description: "0x000000 · 4 MB (~1–2 min) — complete AB1562/1563 flash backup for modding",
+    startAddr: 0x00000000,
+    length: 0x00400000,
+  },
+];
+
+/**
+ * Return flash dump presets matching the connected Airoha chip's actual SPI flash size
+ * and partition layout (4 MB on AB1561M / AB1562 / AB1563 vs 8 MB on AB1571AM).
+ */
+export function getDumpPresetsForDevice(
+  chipHint?: string | null,
+  versionHint?: string | null,
+): DumpPreset[] {
+  const hint = `${chipHint ?? ""} ${versionHint ?? ""}`.toUpperCase();
+  if (/AB1561|\bV?152\.|\bH20\b|\bH22\b|\bH230\b/.test(hint)) {
+    return DUMP_PRESETS_AB1561M;
+  }
+  if (
+    /AB156[23]|\bS505\b|\bH25\b|\bS62\b|\bS65\b|\bS45\b|\bS235\b|\bS305\b|\bV?310\.6\.|\bV?31\.6\./.test(
+      hint,
+    )
+  ) {
+    return DUMP_PRESETS_AB1562;
+  }
+  return DUMP_PRESETS;
+}
+
 /**
  * Read a contiguous flash region using Airoha's read-only `STORAGE_READ_PAGE` (0x0403).
  */
@@ -101,8 +185,15 @@ export async function dumpFlashRegion(
 
     // Response payload: [status(1), storageType(1), pageCount(1), addr(4), data(256)]
     if (resp.payload.length < 7 + 256 || resp.payload[0] !== 0) {
+      const status = resp.payload[0];
+      const statusStr =
+        status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";
+      const boundaryHint =
+        status === 0xfd && addr === 0x00400000
+          ? " — reached end of 4 MB flash"
+          : "";
       throw new Error(
-        `Flash read failed at 0x${addr.toString(16)} (status ${resp.payload[0] ?? "?"})`,
+        `Flash read failed at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
       );
     }
     out.set(resp.payload.subarray(7, 7 + 256), i * 256);

@@ -483,6 +483,10 @@ export interface FlashOptions {
   allowSkipCommit?: boolean;
   /** Connected earbuds' current firmware version; blocks cross-project flashing (e.g. S865 onto S705). */
   expectedDeviceVersion?: string | null;
+  /** Optional device company/project tag (e.g. `H20_cc pro max`) for project matching. */
+  expectedDeviceCompany?: string | null;
+  /** Optional filename/OTA hint used when official AB1561M/AB1562 packages store `"version_string"` in TLV 0x0013. */
+  fallbackPkgHint?: string | null;
   /**
    * Optional distinct firmware image for the Partner bud (used by HR / BullSuper dual-file
    * L+R FOTA packages on AB1568/AB157x). Defaults to `fotaData` when omitted.
@@ -493,6 +497,13 @@ export interface FlashOptions {
    * has already verified chip compatibility.
    */
   allowNonAB1571?: boolean;
+  /**
+   * Single-unit FOTA wire protocol selector (`libfota1562` for AB1561M / AB1562 / AB1563 vs
+   * `libfota1568` for AB1568 / AB157x). Defaults to `"auto"` (selects AB1562 when the package
+   * or device version indicates AB1561M/AB1562, and falls back to AB1562 if `0x1C00 [0x00]`
+   * returns the 2-byte `[0x00, 0x00]` zero-count reply).
+   */
+  singleProtocol?: "auto" | "ab1562" | "ab1568";
 }
 
 /**
@@ -753,6 +764,8 @@ export async function flashTwsFota(
     const projectMatch = checkFotaProjectMatch(
       options.expectedDeviceVersion,
       pkg.version,
+      options.fallbackPkgHint,
+      options.expectedDeviceCompany,
     );
     if (!projectMatch.ok) {
       throw new Error(
@@ -1503,12 +1516,443 @@ export async function flashTwsFota(
   return { pkg, commit };
 }
 
+/** `libfota1562` treats status 0, -48 (0xD0), and -47 (0xD1) as success on erase/write/commit. */
+function is1562SingleOkStatus(status: number): boolean {
+  return status === 0 || status === 0xd0 || status === 0xd1;
+}
+
+function build1562SinglePageProgramFrame(
+  storageType: number,
+  addr: number,
+  data: Uint8Array,
+): Uint8Array {
+  const payload = new Uint8Array(2 + 261);
+  const dv = new DataView(payload.buffer);
+  payload[0] = storageType & 0xff;
+  payload[1] = 1; // libfota1562 FotaStage_12_WriteFlash writes 1 page per packet
+  payload[2] = crc8Airoha(data);
+  dv.setUint32(3, addr >>> 0, true);
+  payload.set(data, 7);
+  return buildRaceFrame(RACE_CMD.STORAGE_PAGE_PROGRAM, payload);
+}
+
 /**
- * Single-Unit Airoha FOTA (AirPods Max TB — AB157x / AB1568), matching
- * `libfota1568/fota/stage/forSingle/` (`FotaStage_00_InquiryFota`,
- * `FotaStage_01_StartTranscation`, `FotaStage_01_Unlock`,
- * `FotaStage_11_DiffFlashPartitionEraseStorage`, `FotaStage_12_ProgramDiffFotaStorage`,
- * `FotaStage_04_CheckIntegrity`, `FotaStage_05_Commit`).
+ * Single-Unit AB1561M / AB1562 / AB1563 Airoha FOTA (`libfota1562`), matching
+ * FlyCC / CloudCC `Airoha1562FotaMgr.startUpdateSingleFotaPartition()` + `startSingleCommit()`:
+ *
+ * Uses plain `0x05` RACE frames (`new RacePacket(0x5A, cmd, payload)`):
+ *   - `0x1C00 [0x01, 0xFF, 0x00]` -> 13-byte partition info (`[status, count, rcpt, partId, storage, addr, len]`)
+ *   - `0x1C08 [0x01, 0xFF]` -> FOTA start (`0x5D`)
+ *   - `0x1C0A [0x01, rcpt]` -> Start transaction (`0x5D`)
+ *   - `0x0430 [0x01, rcpt, storage, 0x00]` -> Unlock flash (`0x5D`)
+ *   - `0x0404 [0x01, rcpt, storage, addr LE32, 4096 LE32]` -> Erase 4 KB sectors (`0x5D`)
+ *   - `0x0402 [storage, 0x01, crc8, addr LE32, 256 B]` -> Write 256 B pages (`0x5B`)
+ *   - `0x1C01 [0x01, rcpt, storage]` -> Integrity check (`0x5D`, status must be `0x00`)
+ *   - `0x1C06 [0x01, rcpt, 0x11, 0x02]` -> Write single-unit ready state `0x0211` (529) (`0x5D`)
+ *   - `0x1C02 [0x01, rcpt]` -> Commit & reboot (`0x5B` / disconnect)
+ */
+export async function flashSingle1562Fota(
+  race: RaceClient,
+  fotaData: Uint8Array,
+  battery: number | null,
+  options: FlashOptions,
+  preverifiedPkg?: FotaPackageInfo,
+): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
+  const { onProgress, signal, minBatteryPercent = 20 } = options;
+
+  const checkAbort = () => {
+    if (signal?.aborted) {
+      throw new Error("Firmware update cancelled by user.");
+    }
+  };
+
+  const step = async (
+    label: string,
+    cmd: number,
+    payload: Uint8Array,
+    type: number,
+    timeoutMs: number,
+    match?: (f: RaceFrame) => boolean,
+  ): Promise<RaceFrame> => {
+    checkAbort();
+    try {
+      return await race.request(
+        buildRaceFrame(cmd, payload),
+        (f) => f.cmd === cmd && f.type === type && (match ? match(f) : true),
+        timeoutMs,
+      );
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      throw new Error(`${label}: ${why}`);
+    }
+  };
+
+  let pkg = preverifiedPkg;
+  if (!pkg) {
+    onProgress({
+      stage: "preflight",
+      percent: 0,
+      message: "Verifying FOTA package SHA-256…",
+    });
+    pkg = await parseFotaPackage(fotaData);
+    if (!pkg.sha256Valid) {
+      throw new Error(
+        "FOTA package failed SHA-256 integrity check — file may be corrupt.",
+      );
+    }
+    if (options.expectedDeviceVersion) {
+      const projectMatch = checkFotaProjectMatch(
+        options.expectedDeviceVersion,
+        pkg.version,
+      );
+      if (!projectMatch.ok) {
+        throw new Error(
+          projectMatch.reason ??
+            `Project mismatch: package ${projectMatch.pkgProject ?? "unknown"} != device ${projectMatch.deviceProject ?? "unknown"}.`,
+        );
+      }
+    }
+    if (battery !== null && battery < minBatteryPercent) {
+      throw new Error(
+        `Battery too low (${battery}%). Charge the headset above ${minBatteryPercent}% before flashing.`,
+      );
+    }
+  }
+
+  onProgress({
+    stage: "query-partition",
+    percent: 3,
+    message: "Querying AB1561M/AB1562 headset FOTA flash partition…",
+  });
+  const partResp = await step(
+    "Query FOTA partition",
+    RACE_CMD.FOTA_PARTITION_INFO,
+    new Uint8Array([0x01, 0xff, 0x00]),
+    RACE_TYPE_INDICATION,
+    5000,
+  );
+  if (partResp.payload.length < 13) {
+    throw new Error(
+      `Query FOTA partition: short AB1562 reply (${partResp.payload.length} bytes).`,
+    );
+  }
+  if (partResp.payload[0] !== 0) {
+    throw new Error(
+      `Query FOTA partition rejected by the headset (status 0x${partResp.payload[0].toString(16)}).`,
+    );
+  }
+  if (partResp.payload[1] < 1) {
+    throw new Error("Headset reported zero FOTA partitions.");
+  }
+  const pdv = new DataView(
+    partResp.payload.buffer,
+    partResp.payload.byteOffset,
+    partResp.payload.byteLength,
+  );
+  const recipient = partResp.payload[2];
+  const storage = partResp.payload[4];
+  const partStart = pdv.getUint32(5, true);
+  const partLen = pdv.getUint32(9, true);
+  if (storage !== 1 && partStart === 0) {
+    throw new Error("Headset reported an empty FOTA partition.");
+  }
+  const eraseLen = Math.ceil(fotaData.length / SECTOR) * SECTOR;
+  if (partLen > 0 && eraseLen > partLen) {
+    throw new Error(
+      `FOTA package (${fotaData.length} B) exceeds the headset's FOTA partition (${partLen} B).`,
+    );
+  }
+
+  onProgress({
+    stage: "start-transaction",
+    percent: 5,
+    message: "Entering single-unit AB1562 FOTA mode…",
+  });
+  const startResp = await step(
+    "FOTA start",
+    RACE_CMD.FOTA_START,
+    new Uint8Array([0x01, 0xff]),
+    RACE_TYPE_INDICATION,
+    5000,
+  );
+  if (startResp.payload.length > 0 && !is1562SingleOkStatus(startResp.payload[0])) {
+    throw new Error(
+      `FOTA start rejected by the headset (status 0x${startResp.payload[0].toString(16)}).`,
+    );
+  }
+
+  const txResp = await step(
+    "Start transaction",
+    RACE_CMD.FOTA_START_TRANSACTION,
+    new Uint8Array([0x01, recipient]),
+    RACE_TYPE_INDICATION,
+    5000,
+  );
+  if (txResp.payload.length > 0 && !is1562SingleOkStatus(txResp.payload[0])) {
+    throw new Error(
+      `Start transaction rejected by the headset (status 0x${txResp.payload[0].toString(16)}).`,
+    );
+  }
+
+  const unlockResp = await step(
+    "Unlock flash partition",
+    RACE_CMD.STORAGE_LOCK_UNLOCK,
+    new Uint8Array([0x01, recipient, storage, 0x00]),
+    RACE_TYPE_INDICATION,
+    5000,
+  );
+  if (unlockResp.payload.length > 0 && !is1562SingleOkStatus(unlockResp.payload[0])) {
+    throw new Error(
+      `Unlock flash rejected by the headset (status 0x${unlockResp.payload[0].toString(16)}).`,
+    );
+  }
+
+  const RETRY_WAITS_MS = [500, 1500, 3500, 6000];
+  const sectors = eraseLen / SECTOR;
+  for (let i = 0; i < sectors; i++) {
+    const addr = (partStart + i * SECTOR) >>> 0;
+    const payload = new Uint8Array(11);
+    const dv = new DataView(payload.buffer);
+    payload[0] = 0x01;
+    payload[1] = recipient;
+    payload[2] = storage;
+    dv.setUint32(3, addr, true);
+    dv.setUint32(7, SECTOR, true);
+
+    let lastErr = "";
+    let ok = false;
+    for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+      if (attempt > 0) {
+        onProgress({
+          stage: "erase",
+          percent: 6 + Math.round((i / sectors) * 14),
+          message: `Headset busy erasing sector ${i + 1}/${sectors} (${lastErr}) — retrying ${attempt}/${RETRY_WAITS_MS.length}…`,
+        });
+        await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+      }
+      checkAbort();
+      try {
+        const resp = await step(
+          `Erase sector 0x${addr.toString(16)}`,
+          RACE_CMD.STORAGE_PARTITION_ERASE,
+          payload,
+          RACE_TYPE_INDICATION,
+          8000,
+          (f) => {
+            if (f.payload.length < 8) return true;
+            const rdv = new DataView(
+              f.payload.buffer,
+              f.payload.byteOffset,
+              f.payload.byteLength,
+            );
+            return rdv.getUint32(4, true) === addr;
+          },
+        );
+        if (resp.payload.length === 0 || is1562SingleOkStatus(resp.payload[0])) {
+          ok = true;
+          break;
+        }
+        lastErr = `status 0x${resp.payload[0].toString(16)}`;
+      } catch (e) {
+        if (signal?.aborted) throw e;
+        lastErr = e instanceof Error ? e.message : String(e);
+      }
+    }
+    if (!ok) {
+      throw new Error(
+        `Failed erasing sector 0x${addr.toString(16)} after ${RETRY_WAITS_MS.length + 1} tries (${lastErr}).`,
+      );
+    }
+    if (i % 8 === 0 || i + 1 === sectors) {
+      onProgress({
+        stage: "erase",
+        percent: 6 + Math.round(((i + 1) / sectors) * 14),
+        message: `Erasing staging flash (${i + 1}/${sectors} sectors)…`,
+      });
+    }
+  }
+
+  const pages: Array<{ addr: number; data: Uint8Array }> = [];
+  for (let off = 0; off < fotaData.length; off += 256) {
+    const page = new Uint8Array(256).fill(0xff);
+    page.set(fotaData.subarray(off, Math.min(off + 256, fotaData.length)));
+    if (!isAllFF(page)) {
+      pages.push({ addr: (partStart + off) >>> 0, data: page });
+    }
+  }
+
+  for (let i = 0; i < pages.length; i++) {
+    const pg = pages[i];
+    const frame = build1562SinglePageProgramFrame(storage, pg.addr, pg.data);
+    let lastErr = "";
+    let ok = false;
+    for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+      if (attempt > 0) {
+        onProgress({
+          stage: "program",
+          percent: 20 + Math.round((i / Math.max(1, pages.length)) * 72),
+          message: `Headset busy at page ${i + 1}/${pages.length} (${lastErr}) — retrying ${attempt}/${RETRY_WAITS_MS.length}…`,
+          pagesWritten: i,
+          pagesTotal: pages.length,
+        });
+        await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+      }
+      checkAbort();
+      try {
+        const resp = await race.request(
+          frame,
+          (f) => {
+            if (
+              f.cmd !== RACE_CMD.STORAGE_PAGE_PROGRAM ||
+              f.type !== RACE_TYPE_RESPONSE
+            ) {
+              return false;
+            }
+            if (f.payload.length < 7) return true;
+            const rdv = new DataView(
+              f.payload.buffer,
+              f.payload.byteOffset,
+              f.payload.byteLength,
+            );
+            return rdv.getUint32(3, true) === pg.addr;
+          },
+          5000,
+        );
+        const count = resp.payload.length >= 3 ? resp.payload[2] : 1;
+        if (
+          (resp.payload.length === 0 || is1562SingleOkStatus(resp.payload[0])) &&
+          count > 0
+        ) {
+          ok = true;
+          break;
+        }
+        lastErr =
+          count === 0
+            ? "write queue full (0 pages accepted)"
+            : `status 0x${resp.payload[0].toString(16)}`;
+      } catch (e) {
+        if (signal?.aborted) throw e;
+        lastErr = e instanceof Error ? e.message : String(e);
+      }
+    }
+    if (!ok) {
+      throw new Error(
+        `Failed writing page 0x${pg.addr.toString(16)} after ${RETRY_WAITS_MS.length + 1} tries (${lastErr}).`,
+      );
+    }
+    if (i % 16 === 0 || i + 1 === pages.length) {
+      onProgress({
+        stage: "program",
+        percent: 20 + Math.round(((i + 1) / Math.max(1, pages.length)) * 72),
+        message: `Writing firmware (${i + 1}/${pages.length} pages)…`,
+        pagesWritten: i + 1,
+        pagesTotal: pages.length,
+      });
+    }
+  }
+
+  onProgress({
+    stage: "integrity-check",
+    percent: 94,
+    message: "Verifying staged firmware SHA-256…",
+  });
+  const check = await step(
+    "Integrity check",
+    RACE_CMD.FOTA_INTEGRITY_CHECK,
+    new Uint8Array([0x01, recipient, storage]),
+    RACE_TYPE_INDICATION,
+    30000,
+  );
+  if (check.payload.length === 0 || check.payload[0] !== 0) {
+    throw new Error(
+      `Headset rejected staged firmware integrity check (status 0x${(check.payload[0] ?? 0xff).toString(16)}).`,
+    );
+  }
+
+  // Single-unit state 0x0211 (529): staged & verified, ready to commit (`Airoha1562FotaMgr`)
+  const stateResp = await step(
+    "Write FOTA state 0x211",
+    RACE_CMD.FOTA_WRITE_STATE,
+    new Uint8Array([0x01, recipient, 0x11, 0x02]),
+    RACE_TYPE_INDICATION,
+    5000,
+  );
+  if (stateResp.payload.length > 0 && !is1562SingleOkStatus(stateResp.payload[0])) {
+    throw new Error(
+      `Write FOTA state 0x211 rejected by the headset (status 0x${stateResp.payload[0].toString(16)}).`,
+    );
+  }
+
+  onProgress({
+    stage: "ready-to-commit",
+    percent: 98,
+    message: "Staged & verified. Ready to commit and reboot.",
+  });
+
+  const commit = async () => {
+    onProgress({
+      stage: "committing",
+      percent: 99,
+      message: "Committing firmware — headset will reboot automatically…",
+    });
+    const COMMIT_WAIT_MS = 10 * 60_000;
+    const outcome = await new Promise<"rebooted" | "timeout" | Error>(
+      (resolve) => {
+        let settled = false;
+        const done = (v: "rebooted" | "timeout" | Error) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          unsubFrame();
+          unsubDisc();
+          resolve(v);
+        };
+        const timer = setTimeout(() => done("timeout"), COMMIT_WAIT_MS);
+        const unsubDisc = race.transport.onDisconnect(() => done("rebooted"));
+        const unsubFrame = race.onFrame((f) => {
+          if (
+            f.cmd === RACE_CMD.FOTA_COMMIT &&
+            f.payload.length > 0 &&
+            !is1562SingleOkStatus(f.payload[0])
+          ) {
+            done(
+              new Error(
+                f.payload[0] === 21
+                  ? "Commit rejected: headset battery is too low."
+                  : `Commit rejected by the headset (status 0x${f.payload[0].toString(16)}). Your previous firmware is untouched.`,
+              ),
+            );
+          }
+        });
+        void race
+          .sendRaw(
+            buildRaceFrame(
+              RACE_CMD.FOTA_COMMIT,
+              new Uint8Array([0x01, recipient]),
+            ),
+          )
+          .catch((e) => done(e as Error));
+      },
+    );
+    if (outcome instanceof Error) throw outcome;
+    if (outcome === "timeout") {
+      throw new Error(
+        "The headset accepted the install but didn't reboot within 10 minutes.",
+      );
+    }
+    onProgress({
+      stage: "complete",
+      percent: 100,
+      message: "Headset rebooted into the new firmware.",
+    });
+  };
+
+  return { pkg, commit };
+}
+
+/**
+ * Single-Unit Airoha FOTA (AirPods Max TB — AB1561M / AB1562 via `libfota1562`,
+ * or AB1568 / AB157x via `libfota1568`), auto-selecting the right wire format.
  */
 export async function flashSingleFota(
   race: RaceClient,
@@ -1516,7 +1960,7 @@ export async function flashSingleFota(
   battery: number | null,
   options: FlashOptions,
 ): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
-  const { onProgress, signal, minBatteryPercent = 20 } = options;
+  const { onProgress, signal, minBatteryPercent = 20, singleProtocol = "auto" } = options;
 
   const checkAbort = () => {
     if (signal?.aborted) {
@@ -1651,6 +2095,8 @@ export async function flashSingleFota(
     const projectMatch = checkFotaProjectMatch(
       options.expectedDeviceVersion,
       pkg.version,
+      options.fallbackPkgHint,
+      options.expectedDeviceCompany,
     );
     if (!projectMatch.ok) {
       throw new Error(
@@ -1663,6 +2109,17 @@ export async function flashSingleFota(
     throw new Error(
       `Battery too low (${battery}%). Charge the headset above ${minBatteryPercent}% before flashing.`,
     );
+  }
+
+  const versionIndicates1561M = /^V?152\./i.test(
+    pkg.version ?? options.expectedDeviceVersion ?? "",
+  );
+  if (
+    singleProtocol === "ab1562" ||
+    (singleProtocol === "auto" &&
+      (pkg.chipFamily === "AB1562" || versionIndicates1561M))
+  ) {
+    return flashSingle1562Fota(race, fotaData, battery, options, pkg);
   }
 
   onProgress({
@@ -1678,6 +2135,16 @@ export async function flashSingleFota(
     5000,
   );
   requireOk("Query FOTA partition", partResp);
+  // AB1561M / AB1562 single-unit chips interpret `0x1C00 [0x00]` as `count = 0` and answer
+  // `[status=0x00, count=0x00]` (2 bytes). Automatically switch to the `libfota1562` flow.
+  if (
+    singleProtocol === "auto" &&
+    partResp.payload.length === 2 &&
+    partResp.payload[0] === 0 &&
+    partResp.payload[1] === 0
+  ) {
+    return flashSingle1562Fota(race, fotaData, battery, options, pkg);
+  }
   if (partResp.payload.length < 11) {
     throw new Error(
       `Query FOTA partition: short reply (${partResp.payload.length} bytes).`,
