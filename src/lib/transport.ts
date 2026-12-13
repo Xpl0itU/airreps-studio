@@ -46,8 +46,8 @@ const STANDARD_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
 export function formatWebSerialOpenError(base: string, serviceUuid: string): string {
   const isSpp = serviceUuid.toLowerCase() === STANDARD_SPP_UUID;
   const macHint = isSpp
-    ? "Note: on macOS, IOBluetooth misreads Huilian’s SL_SPP RFCOMM channel (channel 3 as channel 1 / Handsfree), which macOS locks — use Chrome/Edge on Windows or Linux, or StarFun / BullSuper on Android for affected units."
-    : "Note: some older AB1562AE models (like Pro 2 V5.2 TB) share RFCOMM channel 1 with Headset_HS, which macOS locks — use Windows, Linux, or FlyCC on Android for those units.";
+    ? "Note: on macOS, IOBluetooth misreads Huilian’s SL_SPP RFCOMM channel (channel 3 as channel 1 / Handsfree), which macOS locks — use Connect via macOS Bridge or Connect via BLE (Beta) in Studio (or Chrome/Edge on Windows/Linux)."
+    : "Note: some older AB1562AE models (like Pro 2 V5.2 TB) share RFCOMM channel 1 with Headset_HS, which macOS locks — use Connect via macOS Bridge or Connect via BLE (Beta) in Studio (or Chrome/Edge on Windows/Linux).";
   return `${base} (service: ${serviceUuid})\nMake sure both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone. On macOS, if Bluetooth was restarted or a tab dropped, fully quit (⌘Q) and reopen your browser. ${macHint}`;
 }
 

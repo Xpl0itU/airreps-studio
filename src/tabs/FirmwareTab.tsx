@@ -312,9 +312,24 @@ export function FirmwareTab() {
     setOtaChecking(true);
     setOtaError(null);
     try {
+      const companyProject = info.fotaCompany?.includes("_")
+        ? info.fotaCompany.slice(0, info.fotaCompany.indexOf("_")).trim()
+        : null;
+      const moduleChip = info.fotaModule?.includes("_")
+        ? info.fotaModule.slice(0, info.fotaModule.indexOf("_")).trim()
+        : null;
+      const resolvedChip =
+        moduleChip && /^AB15\d{2}[A-Z0-9]*$/i.test(moduleChip)
+          ? moduleChip
+          : urls?.chip ?? undefined;
       const res = await checkFlyccOfficialOta(
         info.firmwareVersion,
-        urls?.chip ?? info.sdkVersion ?? undefined,
+        resolvedChip,
+        {
+          project: companyProject ?? urls?.project ?? undefined,
+          company: info.fotaCompany ?? undefined,
+          module: info.fotaModule ?? undefined,
+        },
       );
       setOtaResult(res);
     } catch (e) {
@@ -621,7 +636,7 @@ export function FirmwareTab() {
     </>
   );
   const deviceChipHint = info
-    ? [info.sdkVersion ?? "", ...info.buildInfo].join(" ")
+    ? [info.sdkVersion ?? "", info.fotaModule ?? "", ...info.buildInfo].join(" ")
     : "";
   const deviceChipFamily = classifyAirohaChipFamily(deviceChipHint);
   const isDeviceAb1562 = deviceChipFamily === "AB1562";
@@ -635,7 +650,11 @@ export function FirmwareTab() {
       ? Boolean(pkg?.isAirohaFotaCompatible)
       : Boolean(pkg?.isAB1571Compatible);
   const projectMatch = pkg
-    ? checkFotaProjectMatch(info?.firmwareVersion, pkg.version)
+    ? checkFotaProjectMatch(
+        info?.firmwareVersion,
+        pkg.version,
+        file?.name ?? otaResult?.project ?? null,
+      )
     : null;
   const projectOk = Boolean(pkg && projectMatch?.ok);
   const shaOk = Boolean(pkg?.sha256Valid);

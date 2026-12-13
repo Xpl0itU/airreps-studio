@@ -71,21 +71,45 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Resolve the AirReps model from the firmware project (e.g. V310.1.865.8 → S865) or headset capabilities. */
+/** Resolve the AirReps model from the firmware project (e.g. V310.1.865.8 → S865, S505 → Pro 2 V5.2 TB), model number + SDK fallback, or headset capabilities. */
 export function resolveModel(
   firmwareVersion: string | null,
-  opts?: { isAirPodsMax?: boolean },
+  opts?: {
+    isAirPodsMax?: boolean;
+    modelNumber?: string | null;
+    sdkVersion?: string | null;
+    buildInfo?: string[] | null;
+    fotaCompany?: string | null;
+    fotaModule?: string | null;
+  },
 ): AirRepsModelSpec | null {
   if (opts?.isAirPodsMax) {
     return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
   }
-  if (!firmwareVersion) return null;
-  if (/(?:^|[._\s-])(?:H20|H25|H230)(?:$|[._\s-])|\b152\.\d+\.230\./i.test(firmwareVersion)) {
-    return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
+  const versionOrCompany = firmwareVersion || opts?.fotaCompany || null;
+  if (versionOrCompany) {
+    if (/(?:^|[._\s-])(?:H20|H25|H230)(?:$|[._\s-])|\b152\.\d+\.230\./i.test(versionOrCompany)) {
+      return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
+    }
+    const urls = getFlyccFotaUrls(versionOrCompany);
+    if (urls) {
+      const matched = SUPPORTED_MODELS.find((m) => m.yfyProject === urls.project);
+      if (matched) return matched;
+    }
   }
-  const urls = getFlyccFotaUrls(firmwareVersion);
-  if (!urls) return null;
-  return SUPPORTED_MODELS.find((m) => m.yfyProject === urls.project) ?? null;
+  const modelNum = (opts?.modelNumber ?? "").trim().toUpperCase();
+  const chipBlob = [
+    opts?.sdkVersion ?? "",
+    ...(opts?.buildInfo ?? []),
+    opts?.fotaModule ?? "",
+  ].join(" ");
+  if (
+    /^A269[89]$|^A2931$|^A304[789]$/i.test(modelNum) &&
+    /AB1562/i.test(chipBlob)
+  ) {
+    return SUPPORTED_MODELS.find((m) => m.id === "pro2-v52-tb") ?? null;
+  }
+  return null;
 }
 
 const CMD_NAMES: Record<number, string> = (() => {

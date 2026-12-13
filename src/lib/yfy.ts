@@ -318,6 +318,10 @@ export interface DeviceInfo extends BatterySnapshot {
   serialRight: string | null;
   peer: PeerDestination | null;
   isUnpatched86510: boolean;
+  /** Optional AB1562 AE company tag from `RACE 0x1C09` (e.g. `S505_cc ultra`). */
+  fotaCompany?: string | null;
+  /** Optional AB1562 AE module tag from `RACE 0x1C09` (e.g. `AB1562AE_ENC+_L`). */
+  fotaModule?: string | null;
 }
 
 const CHECK_DEVICE_PAYLOAD = new Uint8Array([
@@ -745,12 +749,26 @@ export class YfyDevice {
     const rightRaw = await this.safeReadNvkey(YFY_NVKEY.SERIAL_RIGHT);
     const sdkVersion = await this.race.getSdkVersion();
     const buildInfo = await this.race.getBuildInfo();
+    let firmwareVersion = decodeAscii(fwRaw);
+    const chipHint = [sdkVersion ?? "", ...buildInfo].join(" ");
+    const looksLikeLegacyAb156x = /AB156[123]/i.test(chipHint);
+    let fotaCompany: string | null = null;
+    let fotaModule: string | null = null;
+    if (!firmwareVersion || looksLikeLegacyAb156x) {
+      if (!firmwareVersion) {
+        firmwareVersion = await this.race.getFotaVersion1562(1500);
+      }
+      const aeInfo = await this.race.getFotaAeInfo1562(1500);
+      if (aeInfo) {
+        fotaCompany = aeInfo.companyName;
+        fotaModule = aeInfo.moduleName;
+      }
+    }
     const peer = await this.race.getPeerDestination(1800);
     const battery = initialBattery ?? await readRoleBatteries(this.race);
 
     const resolvedSettings: YfySettings = settings;
 
-    const firmwareVersion = decodeAscii(fwRaw);
     this.lastFirmwareVersion = firmwareVersion;
     this.lastPeer = peer;
     this.requiresAppleName = /865\.10\b/.test(firmwareVersion ?? "") || !!appleNameRaw?.length;
@@ -786,6 +804,8 @@ export class YfyDevice {
         ...battery,
         peer,
         isUnpatched86510,
+        fotaCompany,
+        fotaModule,
       },
     };
   }

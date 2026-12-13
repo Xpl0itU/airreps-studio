@@ -133,6 +133,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     chipIcon: "./chips/flycc.png",
     image: "./buds/airpods-pro-2.png",
     iconSvg: "./buds/airpods-pro.svg",
+    yfyProject: "S505",
     status: "beta",
     capabilities: {
       popup: true,

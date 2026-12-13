@@ -131,6 +131,11 @@ export function describeSession(s: Session): DeviceView {
   const i = s.info;
   const model = resolveModel(i.firmwareVersion, {
     isAirPodsMax: s.settings.isAirPodsMax,
+    modelNumber: i.modelNumber,
+    sdkVersion: i.sdkVersion,
+    buildInfo: i.buildInfo,
+    fotaCompany: i.fotaCompany,
+    fotaModule: i.fotaModule,
   });
   const build = i.buildInfo.find((x) => /\d{4}\/\d{2}\/\d{2}/.test(x)) ?? null;
   return {

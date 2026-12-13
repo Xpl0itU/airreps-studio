@@ -64,13 +64,28 @@ export function buildOtaDownloadUrl(
   return `${baseUrl.replace(/\/+$/, "")}${clean}`;
 }
 
+export interface FlyccOtaCheckOptions {
+  project?: string | null;
+  company?: string | null;
+  module?: string | null;
+  baseUrl?: string;
+}
+
 export async function checkFlyccOfficialOta(
   version: string,
   chip?: string | null,
-  baseUrl = STUDIO_OTA_PROXY_URL,
+  baseUrlOrOptions: string | FlyccOtaCheckOptions = STUDIO_OTA_PROXY_URL,
 ): Promise<FlyccOtaCheckResult> {
+  const opts: FlyccOtaCheckOptions =
+    typeof baseUrlOrOptions === "string"
+      ? { baseUrl: baseUrlOrOptions }
+      : baseUrlOrOptions;
+  const baseUrl = opts.baseUrl ?? STUDIO_OTA_PROXY_URL;
   const qs = new URLSearchParams({ version: version.trim() });
-  if (chip) qs.set("chip", chip.trim());
+  if (chip?.trim()) qs.set("chip", chip.trim());
+  if (opts.project?.trim()) qs.set("project", opts.project.trim());
+  if (opts.company?.trim()) qs.set("company", opts.company.trim());
+  if (opts.module?.trim()) qs.set("module", opts.module.trim());
   const res = await fetch(`${baseUrl}/flycc/check?${qs.toString()}`, {
     cache: "no-store",
   });

@@ -69,6 +69,42 @@ describe("otaClient", () => {
     );
   });
 
+  it("forwards AB1562 project, company, and module parameters for multi-branch FlyCC OTA", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ok: true,
+          vendor: "flycc",
+          project: "S505",
+          chip: "AB1562AE",
+          currentVersion: "31.6.505.109",
+          latestVersion: "V310.6.505.153",
+          isUpdateAvailable: true,
+          mode: "dual-lr",
+          files: [
+            { role: "left", filename: "L.bin", proxyPath: "/download?vendor=flycc&path=L.bin" },
+            { role: "right", filename: "R.bin", proxyPath: "/download?vendor=flycc&path=R.bin" },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const res = await checkFlyccOfficialOta("31.6.505.109", "AB1562AE", {
+      project: "S505",
+      company: "S505_cc ultra",
+      module: "AB1562AE_ENC+_L",
+    });
+    expect(res.mode).toBe("dual-lr");
+    const calledUrl = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(calledUrl.searchParams.get("version")).toBe("31.6.505.109");
+    expect(calledUrl.searchParams.get("chip")).toBe("AB1562AE");
+    expect(calledUrl.searchParams.get("project")).toBe("S505");
+    expect(calledUrl.searchParams.get("company")).toBe("S505_cc ultra");
+    expect(calledUrl.searchParams.get("module")).toBe("AB1562AE_ENC+_L");
+  });
+
   it("queries StarFun and BullSuper endpoints and throws on worker error", async () => {
     const fetchMock = vi
       .fn()
