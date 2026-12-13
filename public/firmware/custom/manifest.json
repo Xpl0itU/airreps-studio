@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "airreps-custom-firmware",
  "name": "AirReps Custom Firmware",
- "tagSuffix": ".CUSTOM.v1",
+ "tagSuffix": ".CUSTOM.v2",
  "status": "Emulator-verified \u2014 not tested on real hardware.",
  "auditStatus": "verified",
  "builtBy": "scripts/build_custom_firmware.py",
@@ -11,51 +11,77 @@
   "Apple iCloud Connect (MagicPairing)",
   "Any-device first pairing (P1\u2013P6)",
   "F3/F5 MagicPairing fixes",
+  "iOS Charging Case Sounds surface (D3)",
   "Popup restored & defaults ON",
   "Directional up/down volume clicks",
   "Default name fixed (AirPods Pro)",
-  "Padded zero-cutoff 48 kHz chimes"
+  "Our own synthesised 48 kHz chime set"
  ],
  "changes": [
   {
    "title": "Built from source in this repo",
    "items": [
-    "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py) from the decompiled source tree \u2014 promoted functions as source, the ULTRA changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied.",
-    "Bytes the decompilation has not promoted yet are carried as byte-exact residue by the segment build (S865: 999 functions are byte-identical source; S705: the four ULTRA-native functions are source, the rest is residue \u2014 S705 has no census yet). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
-    "DSP0 is byte-identical to stock (ULTRA never modified it either). NVDM and ROFS are the catalogue's data ports of the shipped ULTRA v1.5.0 segments."
+    "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
+    "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue \u2014 S705 has no census yet). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
+    "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data \u2014 see the chime/prompt section below."
    ]
   },
   {
-   "title": "ULTRA feature set (as native source)",
+   "title": "Feature set \u2014 our implementations",
    "items": [
     "Apple-mode gate unlock: the 0xFC04 gate function returns enabled unconditionally, in its native source form.",
     "Popup fallbacks: when NVKEY 0xFB03 is absent, the popup checks default to ON (native source forms of both popup functions).",
-    "Directional volume swipe: swipe up/down route to the directional click prompts (0x2E up, 0x32 down, 0x33/0x34 min/max) via the native source form of the swipe handler.",
-    "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" \u2014 CM4 rodata string and the NVDM name records (3901 / F202 / F203).",
-    "ULTRA chime set in ROFS: 16 file contents \u2014 13 chime replacements (padded, zero-cutoff 48 kHz AirPods Pro tones), the added YFY_NT_Slide_Up prompt, and the en-US / zh-TW prompt tables."
+    "Directional volume swipe: swipe up/down route to the directional click prompts (0x2E up, 0x32 down, 0x33/0x34 min/max) via the native source form of the swipe handler \u2014 and the prompt set below carries the up-click it speaks.",
+    "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" \u2014 CM4 rodata string (a source file in the tree) and the NVDM name records (3901 / F202 / F203), whose values are defined in decomp/src/data/nvdm-defaults.json.",
+    "These behaviours match the reference firmware's feature set; the implementations are ours, in source, and the stock-confinement gate proves nothing else in the CM4 changed."
+   ]
+  },
+  {
+   "title": "Our own chime and prompt set",
+   "items": [
+    "The 14 chimes and clicks are synthesised in this repo from the recipes in decomp/src/data/rofs/chime-spec.json (original sine-tone note choices per prompt) and encoded by our own path (generate_chimes.py) in the format the prompt player expects: MPEG-1 Layer III, 48 kHz, mono, constant bitrate, whole frames, silence-padded to a frame boundary with every envelope ending at zero. No audio is copied from any shipped firmware.",
+    "The added YFY_NT_Slide_Up.mp3 (rid 0x010E) is our +1-semitone up-click, the counterpart of the stock down-click the swipe handler speaks for down-swipes.",
+    "The voice-prompt tables (en-US / zh-TW) are generated from decomp/src/data/prompt-tables.json \u2014 the stock tables transcribed in source form plus our one insertion: prompt 0x2E, mapped in en-US to the Slide_Up file. The build mechanically verifies the transcription against the stock tables (generated-minus-insertion must byte-equal stock)."
    ]
   },
   {
    "title": "MagicPairing iCloud Connect",
    "items": [
     "Apple iCloud Connect over L2CAP fixed channel CID 0x0030: per-unit random IRK + EncKey generated on first boot into NVKEY 0xFC20, RFC 5297 AES-SIV sessions with key ratcheting, identity record synced to the partner bud over AWS-MCE, BLE RPA rotation from the IRK, and the BR/EDR link key served to the GAP layer.",
-    "Compiled from this repo's C source (decomp/src/magicpairing/) as part of the segment build \u2014 the same source the Unicorn harness battery verifies."
+    "Compiled from this repo's C source (decomp/src/magicpairing/) as part of the segment build \u2014 the same source the Unicorn harness battery verifies on every custom build."
    ]
   },
   {
    "title": "Our fixes to MagicPairing (F3, F5)",
    "items": [
-    "F3 \u2014 DeleteKeys actually deletes: the shipped ULTRA module's DeleteKeys handler left the identity keys in place; ours zeroes the cloud IRK/address material and regenerates a fresh per-unit IRK + EncKey, so a deleted pairing is really gone.",
-    "F5 \u2014 AES-SIV for long plaintexts: the shipped module's SIV construction diverged from RFC 5297 for plaintexts over 80 bytes; ours uses the streaming S2V construction, verified byte-exact against the reference."
+    "F3 \u2014 DeleteKeys actually deletes: the original module's DeleteKeys handler left the identity keys in place; ours zeroes the cloud IRK/address material and regenerates a fresh per-unit IRK + EncKey, so a deleted pairing is really gone.",
+    "F5 \u2014 AES-SIV for long plaintexts: the original module's SIV construction diverged from RFC 5297 for plaintexts over 80 bytes; ours uses the streaming S2V construction, verified byte-exact against the reference."
    ]
   },
   {
    "title": "Any-device first pairing (P1\u2013P6)",
    "items": [
-    "Provisioning state accumulates across packets and connections instead of assuming one iPhone-shaped session, and records written by the shipped build migrate in place \u2014 first pairing initiated from a Mac or another Apple device now completes.",
+    "Provisioning state accumulates across packets and connections instead of assuming one iPhone-shaped session, and records written by the original build migrate in place \u2014 first pairing initiated from a Mac or another Apple device now completes.",
     "The host's ratchet TLV is adopted on provisioning; Ping (0xF0) and Ratchet (0x04) on CID 0x0030 are answered, and unknown opcodes get a proper INVALID_PARAMETERS response instead of silence.",
     "DeleteKeys is scoped per key class (the F3 full-clear behaviour is preserved and verified non-regressed).",
     "A diagnostics build variant (not this build) can mirror provisioning events into a scratch NVKEY ring record for field diagnosis."
+   ]
+  },
+  {
+   "title": "Charging Case Sounds \u2014 the iOS surface (D3)",
+   "items": [
+    "iOS greys out its \u201cCharging Case Sounds\u201d toggle for these buds because stock firmware never pushes the AACP case-tone state (control identifiers 0x31 \u201cIn Case Tone config\u201d and 0x40 \u201cIn Case Tone Volume\u201d) after registration \u2014 the full analysis is docs/case-analysis.md (defect D3, borrow item B1). Our MagicPairing module now implements that surface in C: it appends the 0x31 + 0x40 state push in the post-registration phase, applies 0x31/0x40 control writes with genuine-style echo, and accepts the legacy 12 3A charging-sound packet, keeping both bearers in sync.",
+    "Case-tone state (default: enabled, volume 100) persists in the module's NVKEY 0xFC20 record and syncs to the partner bud with it; records written by earlier builds migrate in place. It is deliberately NOT aliased to the vendor master chime switch \u2014 that aliasing is defect D2 in the case analysis.",
+    "Scope, stated plainly: this build fixes the iOS settings surface (the toggle now has state to attach to). The per-event audible gating \u2014 which sounds the toggle silences \u2014 is design-only in the case analysis (blocked on VP-trigger disassembly) and is NOT changed here. The state push rides the proven SendKeys send hook; whether stock's AACP dispatcher routes control writes for unknown identifiers to the module's unknown-opcode hook cannot be observed from disk, so the write path is harness-verified against the reference model (emulator/aacpCaseSounds.ts) and pending hardware confirmation, like the rest of this firmware."
+   ]
+  },
+  {
+   "title": "The reference firmware's v1.6.0 set \u2014 reconciled against our build",
+   "items": [
+    "Mac-first iCloud Connect: already implemented here, as the P1\u2013P6 any-device provisioning above. The v1.6.0 delta catalogue (docs/ultra-delta-catalogue.md \u00a713) shows the reference implementation adopts the same design our P1\u2013P4 introduced \u2014 accumulating split provisioning, host-ratchet adoption, per-class scoped DeleteKeys \u2014 and finds no Mac-first case ours lacks; ours additionally keeps the P5/P6 behaviour and the hardware-proven v1.5.0 session format (the v1.6.0 session-layer rewrite is the regression analysed in docs/v160-regression-analysis.md and is deliberately NOT adopted). Nothing further to port.",
+    "Forget-Device BLE ID rotation: already implemented here, as the F3 fix above. The catalogue (\u00a713) settles the mechanism: the reference build's rotation is its DeleteKeys path \u2014 zero the cloud/master identity material, regenerate a fresh IRK + EncKey, clear the link-key cache, and rotate the BLE RPA from the new IRK \u2014 which is exactly what our F3 DeleteKeys does (ours also rotates the RPA periodically during advertising). No separate rotation record or mechanism exists to port.",
+    "iOS Charging Case Sounds from that set IS in this build \u2014 implemented from our own case analysis (D3/B1), in the section above; the catalogue confirms the reference implementation follows the same design (same push shape, same NV-record spare bytes).",
+    "These are catalogue-level comparisons of behaviour, stated as such: like the rest of this firmware, our implementations are emulator- and harness-verified, not hardware-validated."
    ]
   },
   {
@@ -68,10 +94,10 @@
   {
    "title": "Verification",
    "items": [
-    "Whole-segment Gate 2: the built CM4 differs from the shipped ULTRA v1.5.0 segment only inside the MagicPairing module envelope and its hook sites \u2014 zero bytes outside (per-model numbers are in this manifest's audit section).",
-    "Byte-diff vs stock is confined to the characterised envelope: the MagicPairing module + hook sites, the three native-form code patches, the name rodata, and the NVDM/ROFS data ports. Header and per-segment SHA-256s are recomputed and verified; pack/unpack round-trips exactly.",
-    "Booted in the integrated emulator, this package's boot trace is identical in full to the shipped ULTRA v1.5.0 package's (same instruction/cycle counts to the same peripheral-wall lockup).",
-    "Emulator-verified only: this firmware has not been tested on real hardware."
+    "Stock-confinement: the built CM4 differs from stock only inside our declared change set (the native-form feature functions, the MagicPairing module slot and its hook/pointer sites, the name rodata) \u2014 checked mechanically by the segment build and re-checked independently at packaging time; zero ranges outside (per-model numbers are in this manifest's audit section).",
+    "Functional proofs on every build: the MagicPairing Unicorn harness battery (crypto vectors, provisioning/session flow, F3/F5 fixed behaviour, the P1\u2013P6 any-device set, the D3 case-sounds set) passes against the module this build compiled, and the integrated emulator's boot trace for this package is identical in full to the stock package's (the boot path does not reach the changed code in the emulator's current model \u2014 the harness battery is the functional proof for the changed code itself).",
+    "Package audit: header and per-segment SHA-256s recomputed and verified; pack/unpack round-trips exactly; NVDM record diff vs stock is exactly the name records plus the version record; the ROFS inventory is the stock inventory plus our Slide_Up file.",
+    "ULTRA is a behavioural reference only: no byte of any ULTRA package is a build input, and the build is regularly run with the ULTRA packages absent. Emulator-verified only: this firmware has not been tested on real hardware."
    ]
   }
  ],
@@ -81,48 +107,57 @@
    "modelId": "pro3-v7-tb",
    "entryId": "s865-865.10-custom",
    "stockVersion": "V310.1.865.10",
-   "versionTag": "V310.1.865.10.CUSTOM.v1",
+   "versionTag": "V310.1.865.10.CUSTOM.v2",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.865.10_custom_fota.bin",
-   "packageBytes": 1613056,
-   "packageSha256": "91450cd0cdbca2938ae2b69dba1487203aff853fd6732f91dc5df42a4b764f25",
-   "headerSha256": "356dcbd00c6fce15c90f6ed8e51a146e3964337d1eef287fa3d3e59817283e50",
+   "packageBytes": 1598976,
+   "packageSha256": "c02c74f3380426a1fa4b4a24a8bd251b6607b0e0a274053299d4d40ed37bf63d",
+   "headerSha256": "e704d1ea8e1ca7c728dcb58426829706fc75ae101497d1d9d2d5d5987f9880dc",
    "segments": {
     "cm4": {
      "addr": 1875968,
      "length": 1691648,
-     "sha256": "029b5ef907b14ad66a2f13d1ef07093b8c6e3ace837ddb1629a76db80fc07402"
+     "sha256": "1e51b0badad12879230fbd4962bb836dceb976e8ed61d93210094fb981debf90"
     },
     "rofs": {
      "addr": 4648960,
      "length": 204800,
-     "sha256": "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e"
+     "sha256": "a6b041b8920936b242ddfd4e15d868f59e6fec5a103caceebcfbc72a50cc6687"
     },
     "dsp0Sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
-    "nvdmSha256": "b12c57561798414025ef5207e55af98e2ff4032d265c881b21b633afa0367c34"
+    "nvdmSha256": "1a8a05f4c2ada96f1ac84230fb4ab4537c1418abb70ffd1b88a45a822b155cad"
    },
    "audit": {
     "roundTripExact": true,
     "headerSha256Valid": true,
     "segmentSha256Recomputed": true,
-    "cm4DiffVsStockRanges": 144,
-    "cm4DiffVsStockOutsideEnvelope": 0,
+    "stockConfinementPass": true,
+    "changeSetRegions": 15,
+    "cm4DiffVsStockRanges": 142,
+    "cm4DiffVsStockBytes": 8014,
+    "cm4DiffRangesOutsideChangeSet": 0,
     "nvdmRecordDiffVsStock": [
      "AB15\u00003901\u0000",
      "AB15\u0000F202\u0000",
      "AB15\u0000F203\u0000",
      "AB15\u0000FC06\u0000"
     ],
-    "gate2Pass": true,
-    "gate2DiffBytesInModuleEnvelope": 4114,
-    "gate2DiffBytesAtHookSites": 21,
-    "gate2DiffRangesOutsideEnvelope": 0,
-    "bootTraceMatchesShippedV150": true,
+    "rofsFiles": 35,
+    "rofsOurFiles": 16,
+    "mpHarnessChecks": 79,
+    "mpHarnessPass": true,
+    "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 33185693,
+     "instructions": 22984269,
      "cycles": 50000000,
      "stopReason": "budget",
-     "pc": "0x81e4958"
+     "pc": "0x4000a72"
+    },
+    "bootTraceStock": {
+     "instructions": 22984269,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x4000a72"
     }
    }
   },
@@ -131,53 +166,62 @@
    "modelId": "pro2-v53-tb",
    "entryId": "s705-705.59-custom",
    "stockVersion": "V310.1.705.59",
-   "versionTag": "V310.1.705.59.CUSTOM.v1",
+   "versionTag": "V310.1.705.59.CUSTOM.v2",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.705.59_custom_fota.bin",
-   "packageBytes": 1591552,
-   "packageSha256": "3526544b4a026b551f3546e0add17dc7ede7dee0dab81ad74cb5057140db8898",
-   "headerSha256": "8a76d07d1a586679c9b361fe0265af43942739b10b5828cf0fa0518effd365e9",
+   "packageBytes": 1576960,
+   "packageSha256": "d202a61f59f2ecc9f2faa54829b0f5df3f49aa6ee156d2d95653e9ca766f7a2f",
+   "headerSha256": "aaa929dda06ab4865b30d328fc83a55b18d9a32168379f86f61c3a086e2e44c7",
    "segments": {
     "cm4": {
      "addr": 1875968,
      "length": 1658880,
-     "sha256": "fc9e61daf74d777543926147667026b72a84952d07a4a9e6fac0566d59922c80"
+     "sha256": "a0c63c45a4ba47c70b2050b47f05a315206f08343c0b1fb2d5cd1338eff10457"
     },
     "rofs": {
      "addr": 4648960,
      "length": 204800,
-     "sha256": "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e"
+     "sha256": "a6b041b8920936b242ddfd4e15d868f59e6fec5a103caceebcfbc72a50cc6687"
     },
     "dsp0Sha256": "086610e8652ce79a5e42d9844d87deb5eef22dd8e286760d10e9abf482bce16b",
-    "nvdmSha256": "504ae27e15196ba930c8eea8044e54487dd8e54f36b9b65dbbcf9c022a2b1257"
+    "nvdmSha256": "8afb9e855315070b903cc3ae004194174befd67520247d931b928e4058418f2e"
    },
    "audit": {
     "roundTripExact": true,
     "headerSha256Valid": true,
     "segmentSha256Recomputed": true,
-    "cm4DiffVsStockRanges": 133,
-    "cm4DiffVsStockOutsideEnvelope": 0,
+    "stockConfinementPass": true,
+    "changeSetRegions": 15,
+    "cm4DiffVsStockRanges": 145,
+    "cm4DiffVsStockBytes": 8011,
+    "cm4DiffRangesOutsideChangeSet": 0,
     "nvdmRecordDiffVsStock": [
      "AB15\u00003901\u0000",
      "AB15\u0000F202\u0000",
      "AB15\u0000F203\u0000",
      "AB15\u0000FC06\u0000"
     ],
-    "gate2Pass": true,
-    "gate2DiffBytesInModuleEnvelope": 4112,
-    "gate2DiffBytesAtHookSites": 19,
-    "gate2DiffRangesOutsideEnvelope": 0,
-    "bootTraceMatchesShippedV150": true,
+    "rofsFiles": 35,
+    "rofsOurFiles": 16,
+    "mpHarnessChecks": 79,
+    "mpHarnessPass": true,
+    "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 23894492,
-     "cycles": 50000000,
+     "instructions": 22981346,
+     "cycles": 50000001,
      "stopReason": "budget",
-     "pc": "0x400094a"
+     "pc": "0x4000a6a"
+    },
+    "bootTraceStock": {
+     "instructions": 22981346,
+     "cycles": 50000001,
+     "stopReason": "budget",
+     "pc": "0x4000a6a"
     }
    }
   }
  ],
  "followUps": [
-  "S605 (AirPods 4 V3 TB): its MagicPairing target is verified and its ULTRA delta is catalogued, but no whole-segment Gate-2 build exists for it yet \u2014 it joins this listing when its segment build passes the same gates."
+  "S605 (AirPods 4 V3 TB): its MagicPairing target is verified and its delta is catalogued, but no whole-segment source build exists for it yet \u2014 it joins this listing when its segment build passes the same gates."
  ]
 }
