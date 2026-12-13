@@ -10,6 +10,7 @@ import {
 import {
   Bluetooth,
   Check,
+  ChevronRight,
   CircleCheck,
   CloudDownload,
   Copy,
@@ -240,6 +241,11 @@ export function FirmwareTab() {
   const [dragOver, setDragOver] = useState(false);
   const [ack, setAck] = useState(false);
   const [modelFilter, setModelFilter] = useState<string>("all");
+  const [expandedFwIds, setExpandedFwIds] = useState<Record<string, boolean>>(
+    {},
+  );
+  const toggleFwExpanded = (id: string) =>
+    setExpandedFwIds((prev) => ({ ...prev, [id]: !prev[id] }));
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
   const [verifying, setVerifying] = useState(false);
   const [verifyResult, setVerifyResult] =
@@ -1529,353 +1535,239 @@ export function FirmwareTab() {
             </div>
           ) : (
           <div className="max-h-[540px] space-y-4 overflow-y-auto overscroll-contain pr-2">
-            {/* Featured Recommended build(s) */}
-            {recommendedCatalog.length > 0 && (
-              <div className="space-y-2.5">
-                <div className="eyebrow">{t("firmware.recommended")}</div>
-                {recommendedCatalog.map((fw) => {
-                  const model = modelOf(fw.modelId);
-                  const { code, subtitle } = splitVersion(fw.version);
-                  return (
-                    <article
-                      key={fw.id}
-                      className="rounded-[14px] border border-coral/35 bg-gradient-to-br from-coral/[0.07] via-well to-teal/[0.05] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
-                    >
-                      <div className="flex items-start gap-3.5">
-                        {model && (
-                          <ModelIcon
-                            glyph={model.iconSvg}
-                            family={model.chipset}
-                            size={44}
-                            logo
-                            className="mt-0.5 hidden sm:grid"
-                          />
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <RecommendedBadge />
-                            <span
-                              className={cx(
-                                "badge",
-                                fw.channel === "official"
-                                  ? "badge-teal"
-                                  : "badge-coral",
-                              )}
-                            >
-                              {fw.channel === "official"
-                                ? t("firmware.badgeOfficial")
-                                : t("firmware.badgeCommunityMod")}
-                            </span>
-                            {fw.experimental && (
-                              <span className="badge badge-warn">
-                                {t("firmware.badgeBeta")}
-                              </span>
-                            )}
-                            {model && (
-                              <ChipBadge
-                                family={model.chipset}
-                                label={model.name.replace(/^AirPods /, "")}
-                              />
-                            )}
-                          </div>
-                          <div className="mt-2 font-mono text-[14px] font-medium tracking-[-0.01em] text-ink">
-                            {code}
-                          </div>
-                          {subtitle && (
-                            <div className="text-[13px] font-medium text-ink-2">
-                              {subtitle}
-                            </div>
+            {(
+              [
+                {
+                  key: "recommended",
+                  label: t("firmware.recommended"),
+                  items: recommendedCatalog,
+                  accent: true,
+                },
+                {
+                  key: "official",
+                  label: t("firmware.officialStockRevert"),
+                  items: officialCatalog,
+                  accent: false,
+                },
+                {
+                  key: "other",
+                  label: t("firmware.otherCommunityMods"),
+                  items: otherModCatalog,
+                  accent: false,
+                },
+              ] as const
+            )
+              .filter((group) => group.items.length > 0)
+              .map((group) => (
+                <div key={group.key} className="space-y-1.5">
+                  <div className="eyebrow">{group.label}</div>
+                  <div
+                    className={cx(
+                      "overflow-hidden rounded-xl border",
+                      group.accent
+                        ? "border-coral/35 bg-gradient-to-br from-coral/[0.06] via-well to-teal/[0.04]"
+                        : "border-line bg-well",
+                    )}
+                  >
+                    {group.items.map((fw, idx) => {
+                      const model = modelOf(fw.modelId);
+                      const { code, subtitle } = splitVersion(fw.version);
+                      const open = Boolean(expandedFwIds[fw.id]);
+                      return (
+                        <div
+                          key={fw.id}
+                          className={cx(
+                            idx > 0 &&
+                              (group.accent
+                                ? "border-t border-coral/20"
+                                : "border-t border-line"),
                           )}
-                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">
-                            {fw.notes}
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                            {fw.features.map((f) => (
-                              <span
-                                key={f}
-                                className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
-                              >
-                                {f}
-                              </span>
-                            ))}
-                          </div>
-                          {fw.releaseNotes && fw.releaseNotes.length > 0 && (
-                            <details className="group mt-3 rounded-lg border border-line bg-well px-3 py-2">
-                              <summary className="cursor-pointer select-none list-none text-[12px] font-medium text-ink-2 marker:hidden">
-                                <span className="mr-1.5 inline-block transition-transform group-open:rotate-90">
-                                  ›
-                                </span>
-                                What&apos;s new in this build
-                              </summary>
-                              <div className="mt-2 space-y-2.5 pb-1">
-                                {fw.releaseNotes.map((sec) => (
-                                  <div key={sec.title}>
-                                    <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
-                                      {sec.title}
-                                    </div>
-                                    <ul className="mt-1 space-y-0.5">
-                                      {sec.items.map((it) => (
-                                        <li
-                                          key={it}
-                                          className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
-                                        >
-                                          {it}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                ))}
-                              </div>
-                            </details>
-                          )}
-                          {fw.chimePreviews && fw.chimePreviews.length > 0 && (
-                            <ChimeAudition
-                              previews={fw.chimePreviews}
-                              player={chimes}
-                            />
-                          )}
-                          <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                            {hasBundledBinary(fw) ? (
-                              loadButton(fw, "sm")
-                            ) : (
-                              <Button
-                                size="sm"
-                                icon={FileUp}
-                                onClick={() =>
-                                  flashRef.current?.scrollIntoView({
-                                    behavior: "smooth",
-                                    block: "start",
-                                  })
-                                }
-                              >
-                                Use custom uploader
-                              </Button>
-                            )}
-                            {fw.sha256 && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                icon={Copy}
-                                title={fw.sha256}
-                                onClick={async () => {
-                                  if (await copyText(fw.sha256!))
-                                    toast({
-                                      tone: "info",
-                                      title: "SHA-256 copied",
-                                    });
-                                }}
-                              >
-                                SHA-256 {fw.sha256.slice(0, 8)}…
-                              </Button>
-                            )}
-                          </div>
-                          {fetching?.id === fw.id && (
-                            <ProgressBar
-                              className="mt-3 !h-1.5"
-                              percent={
-                                fetching.total
-                                  ? (fetching.loaded / fetching.total) * 100
-                                  : 8
+                        >
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            aria-expanded={open}
+                            onClick={() => toggleFwExpanded(fw.id)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                toggleFwExpanded(fw.id);
                               }
-                              animated
-                            />
-                          )}
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Official Stock / Revert builds */}
-            {officialCatalog.length > 0 && (
-              <div className="space-y-2">
-                <div className="eyebrow">{t("firmware.officialStockRevert")}</div>
-                <div className="overflow-hidden rounded-xl border border-line bg-well">
-                  {officialCatalog.map((fw, idx) => {
-                    const model = modelOf(fw.modelId);
-                    const { code, subtitle } = splitVersion(fw.version);
-                    return (
-                      <div
-                        key={fw.id}
-                        className={cx(
-                          "flex flex-col gap-3 px-3.5 py-3 sm:flex-row sm:items-center",
-                          idx > 0 && "border-t border-line",
-                        )}
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[13px] font-medium text-ink">
-                              {code}
-                            </span>
-                            <span className="badge badge-teal">Official</span>
-                            {model && (
-                              <ChipBadge
-                                family={model.chipset}
-                                label={model.name.replace(/^AirPods /, "")}
+                            }}
+                            className="flex cursor-pointer flex-col gap-2 px-3 py-2.5 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center"
+                          >
+                            <div className="flex min-w-0 flex-1 items-start gap-2">
+                              <ChevronRight
+                                size={15}
+                                className={cx(
+                                  "mt-0.5 flex-none text-ink-3 transition-transform duration-150",
+                                  open && "rotate-90 text-ink",
+                                )}
                               />
-                            )}
-                          </div>
-                          <p className="mt-1 text-[12px] text-ink-3">
-                            {subtitle ? `${subtitle} · ` : ""}
-                            {fw.notes}
-                          </p>
-                          {fetching?.id === fw.id && (
-                            <ProgressBar
-                              className="mt-2 !h-1.5"
-                              percent={
-                                fetching.total
-                                  ? (fetching.loaded / fetching.total) * 100
-                                  : 8
-                              }
-                              animated
-                            />
-                          )}
-                        </div>
-                        <div className="flex flex-none flex-wrap items-center gap-1.5">
-                          {fw.officialUrl && (
-                            <a
-                              className="btn btn-ghost btn-sm"
-                              href={fw.officialUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              title="Original vendor mirror"
-                            >
-                              <Download size={13} />
-                            </a>
-                          )}
-                          {hasBundledBinary(fw) && loadButton(fw, "sm")}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Other Community Mods */}
-            {otherModCatalog.length > 0 && (
-              <div className="space-y-2">
-                <div className="eyebrow">{t("firmware.otherCommunityMods")}</div>
-                <div className="overflow-hidden rounded-xl border border-line bg-well">
-                  {otherModCatalog.map((fw, idx) => {
-                    const model = modelOf(fw.modelId);
-                    const { code, subtitle } = splitVersion(fw.version);
-                    return (
-                      <div
-                        key={fw.id}
-                        className={cx(
-                          "px-3.5 py-3",
-                          idx > 0 && "border-t border-line",
-                        )}
-                      >
-                        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-[13px] font-medium text-ink">
-                                {code}
-                              </span>
-                              <span className="badge badge-coral">
-                                {t("firmware.badgeMod")}
-                              </span>
-                              {fw.experimental && (
-                                <span className="badge badge-warn">
-                                  {t("firmware.badgeBeta")}
-                                </span>
-                              )}
-                              {model && (
-                                <ChipBadge
-                                  family={model.chipset}
-                                  label={model.name.replace(/^AirPods /, "")}
-                                />
-                              )}
-                            </div>
-                            <div className="mt-0.5 text-[12px] text-ink-3">
-                              {subtitle ?? fw.notes}
-                            </div>
-                          </div>
-                          <div className="flex flex-none items-center gap-1.5">
-                            {fw.officialUrl && (
-                              <a
-                                className="btn btn-ghost btn-sm"
-                                href={fw.officialUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                title="Community source repository"
-                              >
-                                <ExternalLink size={13} />
-                              </a>
-                            )}
-                            {fw.sha256 && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                icon={Copy}
-                                title={fw.sha256}
-                                onClick={async () => {
-                                  if (await copyText(fw.sha256!))
-                                    toast({
-                                      tone: "info",
-                                      title: "SHA-256 copied",
-                                    });
-                                }}
-                              >
-                                {fw.sha256.slice(0, 6)}…
-                              </Button>
-                            )}
-                            {hasBundledBinary(fw) && loadButton(fw, "sm")}
-                          </div>
-                        </div>
-                        {(fw.chimePreviews?.length || fw.features.length > 0) && (
-                          <details className="group mt-2 text-[12px]">
-                            <summary className="cursor-pointer select-none list-none text-ink-3 hover:text-ink-2 marker:hidden">
-                              <span className="mr-1 inline-block transition-transform group-open:rotate-90">
-                                ›
-                              </span>
-                              Details
-                              {fw.chimePreviews?.length
-                                ? ` & ${fw.chimePreviews.length} chime previews`
-                                : ""}
-                            </summary>
-                            <div className="mt-2 space-y-1.5">
-                              <p className="text-ink-3">{fw.notes}</p>
-                              <div className="flex flex-wrap gap-x-3 gap-y-1">
-                                {fw.features.map((f) => (
-                                  <span
-                                    key={f}
-                                    className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
-                                  >
-                                    {f}
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="font-mono text-[13px] font-medium text-ink">
+                                    {code}
                                   </span>
-                                ))}
+                                  {fw.recommended && <RecommendedBadge />}
+                                  <span
+                                    className={cx(
+                                      "badge",
+                                      fw.channel === "official"
+                                        ? "badge-teal"
+                                        : "badge-coral",
+                                    )}
+                                  >
+                                    {fw.channel === "official"
+                                      ? t("firmware.badgeOfficial")
+                                      : t("firmware.badgeMod")}
+                                  </span>
+                                  {fw.experimental && (
+                                    <span className="badge badge-warn">
+                                      {t("firmware.badgeBeta")}
+                                    </span>
+                                  )}
+                                  {model && (
+                                    <ChipBadge
+                                      family={model.chipset}
+                                      label={model.name.replace(/^AirPods /, "")}
+                                    />
+                                  )}
+                                </div>
+                                <div className="mt-0.5 truncate text-[12px] text-ink-3">
+                                  {subtitle ?? fw.notes}
+                                </div>
                               </div>
-                              {fw.chimePreviews && fw.chimePreviews.length > 0 && (
-                                <ChimeAudition
-                                  previews={fw.chimePreviews}
-                                  player={chimes}
-                                />
+                            </div>
+                            <div
+                              className="flex flex-none items-center gap-1.5 pl-6 sm:pl-0"
+                              onClick={(e) => e.stopPropagation()}
+                              onKeyDown={(e) => e.stopPropagation()}
+                            >
+                              {hasBundledBinary(fw) ? (
+                                loadButton(fw, "sm")
+                              ) : (
+                                <Button
+                                  size="sm"
+                                  icon={FileUp}
+                                  onClick={() =>
+                                    flashRef.current?.scrollIntoView({
+                                      behavior: "smooth",
+                                      block: "start",
+                                    })
+                                  }
+                                >
+                                  Use custom uploader
+                                </Button>
                               )}
                             </div>
-                          </details>
-                        )}
-                        {fetching?.id === fw.id && (
-                          <ProgressBar
-                            className="mt-2 !h-1.5"
-                            percent={
-                              fetching.total
-                                ? (fetching.loaded / fetching.total) * 100
-                                : 8
-                            }
-                            animated
-                          />
-                        )}
-                      </div>
-                    );
-                  })}
+                          </div>
+
+                          {fetching?.id === fw.id && (
+                            <div className="px-3 pb-2.5">
+                              <ProgressBar
+                                className="!h-1.5"
+                                percent={
+                                  fetching.total
+                                    ? (fetching.loaded / fetching.total) * 100
+                                    : 8
+                                }
+                                animated
+                              />
+                            </div>
+                          )}
+
+                          {open && (
+                            <div className="border-t border-line/60 bg-black/20 px-4 py-3 text-[12.5px]">
+                              <p className="leading-relaxed text-ink-3">
+                                {fw.notes}
+                              </p>
+                              {fw.features.length > 0 && (
+                                <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">
+                                  {fw.features.map((f) => (
+                                    <span
+                                      key={f}
+                                      className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                                    >
+                                      {f}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                              {fw.releaseNotes &&
+                                fw.releaseNotes.length > 0 && (
+                                  <div className="mt-3 space-y-2 rounded-lg border border-line bg-well px-3 py-2.5">
+                                    {fw.releaseNotes.map((sec) => (
+                                      <div key={sec.title}>
+                                        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                                          {sec.title}
+                                        </div>
+                                        <ul className="mt-1 space-y-0.5">
+                                          {sec.items.map((it) => (
+                                            <li
+                                              key={it}
+                                              className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                                            >
+                                              {it}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              {fw.chimePreviews &&
+                                fw.chimePreviews.length > 0 && (
+                                  <ChimeAudition
+                                    previews={fw.chimePreviews}
+                                    player={chimes}
+                                  />
+                                )}
+                              <div className="mt-3 flex flex-wrap items-center gap-2">
+                                {fw.sha256 && (
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    icon={Copy}
+                                    title={fw.sha256}
+                                    onClick={async () => {
+                                      if (await copyText(fw.sha256!))
+                                        toast({
+                                          tone: "info",
+                                          title: "SHA-256 copied",
+                                        });
+                                    }}
+                                  >
+                                    SHA-256 {fw.sha256.slice(0, 8)}…
+                                  </Button>
+                                )}
+                                {fw.officialUrl && (
+                                  <a
+                                    className="btn btn-ghost btn-sm"
+                                    href={fw.officialUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {fw.channel === "official" ? (
+                                      <>
+                                        <Download size={13} /> Vendor mirror
+                                      </>
+                                    ) : (
+                                      <>
+                                        <ExternalLink size={13} /> Source repo
+                                      </>
+                                    )}
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            )}
+              ))}
           </div>
           )}
           {connectedFilterLabel && modelFilter === "all" && otherModelCount > 0 && (
