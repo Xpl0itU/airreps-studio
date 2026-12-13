@@ -59,6 +59,10 @@ import {
   huilianLfsrEncrypt,
 } from "./huilian";
 import {
+  normalizeHuilianProductMode,
+  parseHuilianUpPackage,
+} from "./huilianFota";
+import {
   buildPartitionSha256Frame,
   queryPartitionSha256,
   verifyInstalledFirmware,
@@ -726,14 +730,33 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         }
       } else if (entry.bundledUrl) {
         const rel = entry.bundledUrl.split("?")[0].replace(/^\.\//, "");
-        const parsed = await parseFotaPackage(
-          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", rel))),
+        const raw = new Uint8Array(
+          fs.readFileSync(path.resolve(process.cwd(), "public", rel)),
         );
-        expect(parsed.sha256Valid).toBe(true);
-        expect(parsed.isAirohaFotaCompatible).toBe(true);
-        expect(parsed.headerSha256).toBe(entry.sha256);
-        if (entry.targetProject) {
-          expect(parsed.targetProject).toBe(entry.targetProject);
+        if (rel.toLowerCase().endsWith(".up")) {
+          const parsed = await parseHuilianUpPackage(raw);
+          expect(parsed.magic).toBe("CONFIG");
+          expect(parsed.chipId).toBe("SL6801");
+          expect(parsed.integrity.ok).toBe(true);
+          expect(parsed.integrity.hlkjHeaderCrcValid).toBe(true);
+          expect(parsed.integrity.hlkjBootCrcValid).toBe(true);
+          expect(parsed.integrity.firmBoot4kCrcValid).toBe(true);
+          expect(parsed.integrity.otapBoot4kCrcValid).toBe(true);
+          expect(parsed.crc16Ccitt).toBe(crc16Ccitt(0xffff, parsed.withIndexBytes));
+          expect(parsed.sha256).toBe(entry.sha256);
+          if (entry.huilianProductMode) {
+            expect(normalizeHuilianProductMode(parsed.productMode)).toBe(
+              normalizeHuilianProductMode(entry.huilianProductMode),
+            );
+          }
+        } else {
+          const parsed = await parseFotaPackage(raw);
+          expect(parsed.sha256Valid).toBe(true);
+          expect(parsed.isAirohaFotaCompatible).toBe(true);
+          expect(parsed.headerSha256).toBe(entry.sha256);
+          if (entry.targetProject) {
+            expect(parsed.targetProject).toBe(entry.targetProject);
+          }
         }
       }
     }

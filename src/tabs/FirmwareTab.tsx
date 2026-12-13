@@ -46,6 +46,10 @@ import {
 } from "../lib/fota";
 import { flashHr1562TwsFota, getBullSuperOtaLookup } from "../lib/hrFota";
 import {
+  normalizeHuilianProductMode,
+  parseHuilianUpPackage,
+} from "../lib/huilianFota";
+import {
   checkFlyccOfficialOta,
   downloadOtaBinary,
   type FlyccOtaCheckResult,
@@ -62,7 +66,10 @@ import { RACE_CMD, buildRaceFrame } from "../lib/race";
 import type { FirmwareVerificationResult } from "../lib/yfy";
 import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
 import { ChipBadge, ModelIcon } from "../components/Chipset";
-import { HuilianFotaCard } from "../components/HuilianFotaCard";
+import {
+  HuilianFotaCard,
+  type HuilianCatalogPackage,
+} from "../components/HuilianFotaCard";
 import { HrFotaCard, type HrCatalogPackage } from "../components/HrFotaCard";
 import { SettingsBackupCard } from "../components/SettingsBackupCard";
 import { buildDemoFotaPackage } from "../demoFota";
@@ -224,6 +231,8 @@ export function FirmwareTab() {
   const [hrCatalogPkg, setHrCatalogPkg] = useState<HrCatalogPackage | null>(
     null,
   );
+  const [huilianCatalogPkg, setHuilianCatalogPkg] =
+    useState<HuilianCatalogPackage | null>(null);
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
   const [fetching, setFetching] = useState<{
@@ -275,12 +284,15 @@ export function FirmwareTab() {
   const connectedHrDeviceType = hr
     ? (getBullSuperOtaLookup(hr.info.otaVersion)?.deviceType ?? null)
     : null;
+  const connectedHuilianProductMode = huilian
+    ? (huilian.info.productModel?.trim() || null)
+    : null;
   const connectedFilterLabel =
     connectedProject ??
     (hr
       ? (connectedHrDeviceType ?? "HR (BullSuper)")
       : huilian
-        ? "Huilian"
+        ? (connectedHuilianProductMode ?? "Huilian")
         : null);
   const catalogModels = Array.from(
     new Set(COMMUNITY_FIRMWARES.map((f) => f.modelId)),
@@ -291,9 +303,11 @@ export function FirmwareTab() {
       sessionChipset: session?.chipset ?? null,
       connectedProject,
       connectedHrDeviceType,
+      connectedHuilianProductMode,
       entryChipset: model?.chipset,
       entryProject: entry.targetProject ?? model?.yfyProject,
       entryHrDeviceType: entry.hrDeviceType,
+      entryHuilianProductMode: entry.huilianProductMode,
     });
   };
   const visibleCatalog = COMMUNITY_FIRMWARES.filter((fw) => {
@@ -330,6 +344,7 @@ export function FirmwareTab() {
     setOtaChecking(false);
     setOtaDownloading(null);
     setHrCatalogPkg(null);
+    setHuilianCatalogPkg(null);
   }, [sessionId]);
 
   const runFlyccOtaCheck = async () => {
@@ -528,7 +543,9 @@ export function FirmwareTab() {
         title: "Incompatible firmware blocked",
         body: entry.hrDeviceType
           ? `This HR patch strictly targets ${entry.hrDeviceType}, not ${connectedFilterLabel ?? "your earbuds"}.`
-          : "This firmware targets a different model or chipset.",
+          : entry.huilianProductMode
+            ? `This Huilian build strictly targets ${entry.huilianProductMode}, not ${connectedFilterLabel ?? "your earbuds"}.`
+            : "This firmware targets a different model or chipset.",
       });
       return;
     }
@@ -603,7 +620,42 @@ export function FirmwareTab() {
         const name =
           entry.bundledUrl.split("?")[0].split("/").pop() ||
           `${entry.version}.bin`;
-        if (hr) {
+        const isHuilianUp =
+          Boolean(huilian) || name.toLowerCase().endsWith(".up");
+        if (isHuilianUp) {
+          const parsed = await parseHuilianUpPackage(bytes);
+          const shaMatch =
+            !entry.sha256 ||
+            parsed.sha256.toLowerCase() === entry.sha256.toLowerCase();
+          const modeMatch =
+            !entry.huilianProductMode ||
+            (parsed.productMode !== null &&
+              normalizeHuilianProductMode(parsed.productMode) ===
+                normalizeHuilianProductMode(entry.huilianProductMode));
+          if (shaMatch && modeMatch) {
+            setHuilianCatalogPkg({
+              entry,
+              fileName: name,
+              bytes,
+              loadedAt: Date.now(),
+            });
+          }
+          toast(
+            shaMatch && modeMatch
+              ? {
+                  tone: "success",
+                  title: `${entry.version} loaded & verified`,
+                  body: huilian
+                    ? "SHA-256, CRC-16 & product_mode verified — loaded into the Huilian flasher above."
+                    : "SHA-256, CRC-16 & product_mode verified. Connect your Huilian earbuds to flash.",
+                }
+              : {
+                  tone: "error",
+                  title: "Verification failed",
+                  body: "This Huilian .up download doesn’t match the catalog hash or product_mode. Don’t flash it.",
+                },
+          );
+        } else if (hr) {
           const parsed = await parseFotaPackage(bytes);
           const shaMatch =
             !entry.sha256 ||
@@ -1013,13 +1065,17 @@ export function FirmwareTab() {
     className?: string,
   ) => {
     const mine = fetching?.id === entry.id;
-    const loaded =
-      (hr
-        ? hrCatalogPkg?.entry.id === entry.id
-        : catalogEntry?.id === entry.id && pkg !== null);
+    const loaded = hr
+      ? hrCatalogPkg?.entry.id === entry.id
+      : huilian
+        ? huilianCatalogPkg?.entry.id === entry.id
+        : catalogEntry?.id === entry.id && pkg !== null;
     const compatible = isEntryCompatible(entry);
     const entryTarget =
-      entry.hrDeviceType ?? entry.targetProject ?? modelOf(entry.modelId)?.yfyProject;
+      entry.hrDeviceType ??
+      entry.huilianProductMode ??
+      entry.targetProject ??
+      modelOf(entry.modelId)?.yfyProject;
     const pct =
       mine && fetching.total > 0
         ? Math.round((fetching.loaded / fetching.total) * 100)
@@ -1034,7 +1090,9 @@ export function FirmwareTab() {
           {t("firmware.forOtherModel", {
             model: entry.hrDeviceType
               ? entry.hrDeviceType
-              : `${modelName(entry.modelId).replace(/^AirPods /, "")}${entryTarget ? ` (${entryTarget})` : ""}`,
+              : entry.huilianProductMode
+                ? `Huilian ${entry.huilianProductMode}`
+                : `${modelName(entry.modelId).replace(/^AirPods /, "")}${entryTarget ? ` (${entryTarget})` : ""}`,
           })}
         </span>
       );
@@ -1083,7 +1141,10 @@ export function FirmwareTab() {
 
       {huilian && (
         <div ref={flashRef} className="scroll-mt-24">
-          <HuilianFotaCard />
+          <HuilianFotaCard
+            catalogPackage={huilianCatalogPkg}
+            onClearCatalogPackage={() => setHuilianCatalogPkg(null)}
+          />
         </div>
       )}
 

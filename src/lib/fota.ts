@@ -172,6 +172,8 @@ export interface CatalogCompatibilityInput {
   connectedProject: string | null;
   /** Connected HR BullSuper `deviceType` (first 5 segments of `VER=`, e.g. `A5G_BY_G23_M03_EQ2`). */
   connectedHrDeviceType?: string | null;
+  /** Connected Huilian `product_mode` from `C0 04` (e.g. `"H2S Ultra"`, `"H2SPro"`, `"A10"`, `"A8"`, `"A6 Pro"`). */
+  connectedHuilianProductMode?: string | null;
   entryChipset:
     | "airoha-yfy"
     | "airoha-hr"
@@ -182,13 +184,20 @@ export interface CatalogCompatibilityInput {
   entryProject: string | null | undefined;
   /** Exact HR BullSuper `deviceType` required by an HR catalog entry. */
   entryHrDeviceType?: string | null;
+  /** Exact Huilian `product_mode` required by a Huilian catalog entry. */
+  entryHuilianProductMode?: string | null;
+}
+
+function normalizeHuilianModeTag(s: string): string {
+  return s.replace(/[\s_-]+/g, "").toLowerCase();
 }
 
 /**
  * Determine whether a firmware catalog entry is compatible with the currently connected
  * earbuds. Prevents loading TigerBuilder (`airoha-yfy`) FOTA binaries onto HR (BullSuper)
  * or Huilian sessions, enforces exact BullSuper `deviceType` profile locks on HR community
- * patches, and blocks cross-project TigerBuilder flashing (e.g. S865 vs S705).
+ * patches, enforces strict `product_mode` locks on Huilian `.up` builds, and blocks
+ * cross-project TigerBuilder flashing (e.g. S865 vs S705).
  */
 export function isCatalogEntryCompatible(
   input: CatalogCompatibilityInput,
@@ -197,9 +206,11 @@ export function isCatalogEntryCompatible(
     sessionChipset,
     connectedProject,
     connectedHrDeviceType,
+    connectedHuilianProductMode,
     entryChipset,
     entryProject,
     entryHrDeviceType,
+    entryHuilianProductMode,
   } = input;
   if (!sessionChipset) return true;
   if (sessionChipset === "hr") {
@@ -214,7 +225,15 @@ export function isCatalogEntryCompatible(
     return true;
   }
   if (sessionChipset === "huilian") {
-    return entryChipset === "huilian";
+    if (entryChipset !== "huilian") return false;
+    if (entryHuilianProductMode) {
+      if (!connectedHuilianProductMode) return false;
+      return (
+        normalizeHuilianModeTag(connectedHuilianProductMode) ===
+        normalizeHuilianModeTag(entryHuilianProductMode)
+      );
+    }
+    return true;
   }
   if (entryChipset && entryChipset !== "airoha-yfy") {
     return false;

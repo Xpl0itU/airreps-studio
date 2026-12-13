@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import {
   HuilianClient,
   HuilianDemoTransport,
@@ -6,6 +8,7 @@ import {
   crc8Maxim,
 } from "./huilian";
 import {
+  HUILIAN_MIN_BATTERY_PERCENT,
   HUILIAN_OTA_CMD,
   HUILIAN_OTA_SIDE,
   HuilianOtaStreamParser,
@@ -13,12 +16,22 @@ import {
   buildHuilianOtaChunkFrame,
   buildHuilianOtaControlFrame,
   buildHuilianOtaMetadataFrame,
+  buildHuilianReadFlashFrame,
   checkHuilianOtaPreflight,
+  checkHuilianSafetyGates,
+  dumpHuilianFirmware,
   flashHuilianOta,
+  isHuilianVersionDateOk,
+  normalizeHuilianProductMode,
   packHuilianOtaChunks,
   parseHuilianUpPackage,
+  patchHuilianUpPartition,
+  readHuilianFlashRange,
+  readHuilianLivePartitionTable,
   type HuilianOtaProgress,
 } from "./huilianFota";
+import { isCatalogEntryCompatible } from "./fota";
+import { COMMUNITY_FIRMWARES } from "./models";
 
 async function demoUpBytes(opts?: {
   version?: number;
@@ -358,5 +371,408 @@ describe("Huilian OTA full flash state machine", () => {
       t.otaWrittenChunks.some((ch) => ch.offset === pkg.indexPosition),
     ).toBe(false);
     await c.close();
+  });
+});
+
+describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper", () => {
+  it("detects bit-flips in CONFIG trailer/CRC, HLKJ header/boot, FIRM 48B bootstrap, and partitions", async () => {
+    const clean = await demoUpBytes({ version: 261212, firmwareKb: 4 });
+    const parsed = await parseHuilianUpPackage(clean);
+    expect(parsed.chipId).toBe("SL6801");
+    expect(parsed.productMode).toBe("H2S Ultra");
+    expect(parsed.integrity.ok).toBe(true);
+    expect(parsed.integrity.allPartitionCrcsValid).toBe(true);
+    expect(parsed.integrity.configBodyCrcValid).toBe(true);
+    expect(parsed.integrity.hlkjHeaderCrcValid).toBe(true);
+    expect(parsed.integrity.hlkjBootCrcValid).toBe(true);
+    expect(parsed.integrity.firmBoot4kCrcValid).toBe(true);
+    expect(parsed.integrity.otapBoot4kCrcValid).toBe(true);
+
+    // 1. Corrupt CONFIG trailer 0xFE
+    const badTrailer = clean.slice();
+    badTrailer[0xfe] ^= 0xff;
+    await expect(parseHuilianUpPackage(badTrailer)).rejects.toThrow(/trailer/i);
+
+    // 2. Corrupt HLKJ header byte (without updating HLKJ CRC)
+    const badHlkjHdr = clean.slice();
+    badHlkjHdr[256 + 0x08] ^= 0x01;
+    await expect(parseHuilianUpPackage(badHlkjHdr)).rejects.toThrow(/HLKJ boot header CRC/i);
+
+    // 3. Corrupt HLKJ bootloader payload byte
+    const badHlkjBoot = clean.slice();
+    badHlkjBoot[256 + 0x70] ^= 0x80;
+    await expect(parseHuilianUpPackage(badHlkjBoot)).rejects.toThrow(/HLKJ bootloader CRC/i);
+
+    // 4. Corrupt FIRM 48B bootstrap payload byte
+    const badFirm48 = clean.slice();
+    badFirm48[256 + parsed.firmwarePosition + 0x40] ^= 0x01;
+    await expect(parseHuilianUpPackage(badFirm48)).rejects.toThrow(/FIRM 48-byte bootstrap CRC/i);
+
+    // 5. Corrupt TONE partition byte
+    const tonePart = parsed.partitions.find((p) => p.tag === "TONE")!;
+    const badTone = clean.slice();
+    badTone[256 + tonePart.offset + 10] ^= 0x55;
+    await expect(parseHuilianUpPackage(badTone)).rejects.toThrow(/Partition CRC-16 mismatch on TONE/i);
+
+    // 6. Corrupt outer CONFIG@0x14 CRC only
+    const badOuterCrc = clean.slice();
+    badOuterCrc[0x14] ^= 0x01;
+    await expect(parseHuilianUpPackage(badOuterCrc)).rejects.toThrow(/Outer CONFIG CRC-16 mismatch/i);
+  });
+
+  it("enforces StarFun 50% battery floor and isVersionDateOk() date floor", async () => {
+    expect(HUILIAN_MIN_BATTERY_PERCENT).toBe(50);
+    // 45% must fail default 50% floor; 50% must pass
+    {
+      const t = new HuilianDemoTransport();
+      t.setState(0x09, new Uint8Array([50, 45, 80]));
+      const c = new HuilianClient(t);
+      await c.handshakeAndRead();
+      const pre = await checkHuilianOtaPreflight(c);
+      expect(pre.ok).toBe(false);
+      expect(pre.reasons.join(" ")).toMatch(/at least 50%/i);
+      t.setState(0x09, new Uint8Array([50, 50, 80]));
+      const preOk = await checkHuilianOtaPreflight(c);
+      expect(preOk.ok).toBe(true);
+      await c.close();
+    }
+
+    // StarFun BtOtaHelper.isVersionDateOk()
+    expect(isHuilianVersionDateOk("2312191611", "H2S Ultra")).toBe(true);
+    expect(isHuilianVersionDateOk("2204090000", "H2S Ultra")).toBe(true);
+    expect(isHuilianVersionDateOk("2204082359", "H2S Ultra")).toBe(false);
+    expect(isHuilianVersionDateOk("2204112359", "A10")).toBe(false);
+    expect(isHuilianVersionDateOk("2204120000", "A10")).toBe(true);
+    expect(isHuilianVersionDateOk("2204100000", "A8")).toBe(true);
+    expect(isHuilianVersionDateOk("", "H2S Ultra")).toBe(false);
+    expect(isHuilianVersionDateOk("1.0.0", "H2S Ultra")).toBe(false);
+  });
+
+  it("reads flash via C0 83, parses live partition table, and dumps firmware cleanly", async () => {
+    const cmd = buildHuilianReadFlashFrame(0x3000, 200);
+    expect(cmd.length).toBe(20);
+    expect(cmd[0]).toBe(0xc0);
+    expect(cmd[1]).toBe(0x83);
+    const cdv = new DataView(cmd.buffer);
+    expect(cdv.getUint32(2, true)).toBe(0x3000);
+    expect(cdv.getUint32(6, true)).toBe(200);
+
+    const t = new HuilianDemoTransport();
+    const pattern = new Uint8Array(256);
+    for (let i = 0; i < pattern.length; i++) pattern[i] = (i * 7 + 13) & 0xff;
+    t.setDemoFlashBytes(0x6000, pattern);
+
+    const c = new HuilianClient(t);
+    await c.handshakeAndRead();
+
+    // Multi-chunk C0 83 range read
+    const readBack = await readHuilianFlashRange(c, 0x6000, 256, {
+      chunkSize: 100,
+    });
+    expect(readBack).toEqual(pattern);
+
+    // Live partition table at 0x3000 (200 B)
+    const table = await readHuilianLivePartitionTable(c);
+    expect(table.partitionCount).toBe(5);
+    expect(table.otap?.offset).toBe(0x1d2000);
+    expect(table.psmp?.offset).toBe(0x1fc000);
+    expect(table.flashSizeMb).toBe(2);
+
+    // Partition-table dump
+    const dumpPt = await dumpHuilianFirmware(c, {
+      mode: "partition-table",
+      chipModel: "377H3",
+      productModel: "Pro 3 V7 HL",
+      firmwareVersion: "261118",
+    });
+    expect(dumpPt.bytes.length).toBe((table.partitionCount + 1) * 16);
+    expect(dumpPt.suggestedFileName).toMatch(/huilian_377h3_pro_3_v7_hl_261118_parttable\.bin/);
+    expect(dumpPt.sha256).toMatch(/^[0-9a-f]{64}$/);
+
+    // TONE + EQ2P dump
+    const dumpToneEq = await dumpHuilianFirmware(c, {
+      mode: "tone-eq",
+      chipModel: "377H3",
+      productModel: "Pro 3 V7 HL",
+      firmwareVersion: "261118",
+    });
+    expect(dumpToneEq.startAddr).toBe(table.tone!.offset);
+    expect(dumpToneEq.bytes.subarray(0, 256)).toEqual(pattern);
+    await c.close();
+  });
+
+  it("deterministically blocks 2 MB <-> 1 MB OTAP/PSMP mismatches, product_mode mismatches, and non-SL6801 chips", async () => {
+    const file2mb = await buildDemoHuilianUpPackage({
+      version: 2312191611,
+      firmwareKb: 4,
+      chipId: "SL6801",
+      productMode: "H2S Ultra",
+      includePsmp: true,
+      otaPosition: 0x1d2000,
+      psmpPosition: 0x1fc000,
+    });
+    const pkg2mb = await parseHuilianUpPackage(
+      new Uint8Array(await file2mb.arrayBuffer()),
+    );
+
+    const t = new HuilianDemoTransport();
+    t.setState(0x03, new TextEncoder().encode("SL6801\0"));
+    t.setState(0x04, new TextEncoder().encode("H2S Ultra\0"));
+    t.setState(0x05, new TextEncoder().encode("2312191611\0"));
+    // Configure live device as 1 MB flash (OTAP=0x0D2000, PSMP=0x0FC000)
+    t.setDemoPartitionTable({
+      version: 2311090955,
+      partitions: [
+        { tag: "FIRM", offset: 0x4000, length: 0x2000, crc: 0 },
+        { tag: "TONE", offset: 0x6000, length: 0x200, crc: 0 },
+        { tag: "EQ2P", offset: 0x7000, length: 0x200, crc: 0 },
+        { tag: "OTAP", offset: 0x0d2000, length: 0x28d50, crc: 0 },
+        { tag: "PSMP", offset: 0x0fc000, length: 0x4000, crc: 0 },
+      ],
+    });
+
+    const c = new HuilianClient(t);
+    await c.handshakeAndRead();
+    const live1mb = await readHuilianLivePartitionTable(c);
+
+    // 1. 2 MB image onto 1 MB device MUST be blocked
+    const mismatchGates = checkHuilianSafetyGates({
+      pkg: pkg2mb,
+      livePartitionTable: live1mb,
+      deviceProductModel: "H2S Ultra",
+      deviceChipModel: "SL6801",
+      deviceFirmwareVersion: "2312191611",
+    });
+    expect(mismatchGates.ok).toBe(false);
+    expect(mismatchGates.partitionLockOk).toBe(false);
+    expect(mismatchGates.partitionLockDetail).toMatch(/0xD2000.*0x1D2000/i);
+
+    await expect(
+      flashHuilianOta(c, pkg2mb, {
+        enforceLivePartitionLock: true,
+        expectedProductModel: "H2S Ultra",
+        expectedChipModel: "SL6801",
+        expectedDeviceVersion: "2312191611",
+      }),
+    ).rejects.toThrow(/Partition layout mismatch/i);
+
+    // 2. Switch live table to matching 2 MB layout, test product_mode & 377H3 chip lock
+    t.setDemoPartitionTable({
+      version: 2312191611,
+      partitions: [
+        { tag: "FIRM", offset: 0x4000, length: 0x2000, crc: 0 },
+        { tag: "TONE", offset: 0x6000, length: 0x200, crc: 0 },
+        { tag: "EQ2P", offset: 0x7000, length: 0x200, crc: 0 },
+        { tag: "OTAP", offset: 0x1d2000, length: 0x28d50, crc: 0 },
+        { tag: "PSMP", offset: 0x1fc000, length: 0x4000, crc: 0 },
+      ],
+    });
+    const live2mb = await readHuilianLivePartitionTable(c);
+
+    // Product mode mismatch (H2SPro vs H2S Ultra)
+    const badMode = checkHuilianSafetyGates({
+      pkg: pkg2mb,
+      livePartitionTable: live2mb,
+      deviceProductModel: "H2SPro",
+      deviceChipModel: "SL6801",
+      deviceFirmwareVersion: "2311131723",
+    });
+    expect(badMode.ok).toBe(false);
+    expect(badMode.productModeOk).toBe(false);
+    expect(badMode.productModeDetail).toMatch(/Product mode mismatch/i);
+
+    // 377H3 chip lock blocked
+    const badChip377 = checkHuilianSafetyGates({
+      pkg: pkg2mb,
+      livePartitionTable: live2mb,
+      deviceProductModel: "H2S Ultra",
+      deviceChipModel: "377H3",
+      deviceFirmwareVersion: "261118",
+    });
+    expect(badChip377.ok).toBe(false);
+    expect(badChip377.chipLockOk).toBe(false);
+    expect(badChip377.chipLockDetail).toMatch(/Chip lock blocked/i);
+
+    // Matching 2 MB + H2S Ultra + SL6801 + valid date passes all gates!
+    const allGood = checkHuilianSafetyGates({
+      pkg: pkg2mb,
+      livePartitionTable: live2mb,
+      deviceProductModel: "H2S Ultra",
+      deviceChipModel: "SL6801",
+      deviceFirmwareVersion: "2312191611",
+    });
+    expect(allGood.ok).toBe(true);
+    expect(allGood.partitionLockOk).toBe(true);
+    expect(allGood.productModeOk).toBe(true);
+    expect(allGood.chipLockOk).toBe(true);
+    expect(allGood.versionDateOk).toBe(true);
+    expect(allGood.crcIntegrityOk).toBe(true);
+
+    await c.close();
+  });
+
+  it("preserves live EQ2P calibration via C0 83 before flashing without moving OTAP/PSMP", async () => {
+    const raw = await demoUpBytes({ version: 261214, firmwareKb: 2 });
+    const origPkg = await parseHuilianUpPackage(raw);
+    const origOtap = origPkg.otaPosition;
+
+    const customEq = new Uint8Array(512);
+    customEq.set(new TextEncoder().encode("SLEQ_CUSTOM_LIVE_EQ2P"), 0);
+    for (let i = 24; i < customEq.length; i++) customEq[i] = (i * 11) & 0xff;
+
+    // Direct patch helper check
+    const patched = await patchHuilianUpPartition(origPkg.rawBytes, "EQ2P", customEq);
+    expect(patched.otaPosition).toBe(origOtap);
+    expect(patched.integrity.ok).toBe(true);
+    const eqPart = patched.partitions.find((p) => p.tag === "EQ2P")!;
+    expect(eqPart.crc).toBe(crc16Ccitt(0xffff, customEq));
+
+    // End-to-end preserveLiveEq2p inside flashHuilianOta
+    const t = new HuilianDemoTransport();
+    t.setDemoPartitionTable({
+      version: 261118,
+      partitions: [
+        { tag: "FIRM", offset: origPkg.firmwarePosition, length: origPkg.firmwareLength, crc: 0 },
+        { tag: "TONE", offset: origPkg.partitions[1].offset, length: origPkg.partitions[1].length, crc: 0 },
+        { tag: "EQ2P", offset: 0x7000, length: customEq.length, crc: crc16Ccitt(0xffff, customEq) },
+        { tag: "OTAP", offset: origOtap, length: 256, crc: 0 },
+      ],
+    });
+    t.setDemoFlashBytes(0x7000, customEq);
+
+    const c = new HuilianClient(t);
+    await c.handshakeAndRead();
+
+    const res = await flashHuilianOta(c, origPkg, {
+      preserveLiveEq2p: true,
+      enforceLivePartitionLock: true,
+      expectedProductModel: "H2S Ultra",
+      expectedChipModel: "SL6801",
+      expectedDeviceVersion: "2312191611",
+    });
+    expect(res.eq2pPreserved).toBe(true);
+    expect(res.crc16Ccitt).toBe(patched.crc16Ccitt);
+    await c.close();
+  });
+
+  it("enforces strict huilianProductMode catalog compatibility", () => {
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "huilian",
+        connectedProject: null,
+        connectedHuilianProductMode: "H2S Ultra",
+        entryChipset: "huilian",
+        entryProject: undefined,
+        entryHuilianProductMode: "H2S Ultra",
+      }),
+    ).toBe(true);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "huilian",
+        connectedProject: null,
+        connectedHuilianProductMode: "h2s_ultra",
+        entryChipset: "huilian",
+        entryProject: undefined,
+        entryHuilianProductMode: "H2S Ultra",
+      }),
+    ).toBe(true);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "huilian",
+        connectedProject: null,
+        connectedHuilianProductMode: "H2SPro",
+        entryChipset: "huilian",
+        entryProject: undefined,
+        entryHuilianProductMode: "H2S Ultra",
+      }),
+    ).toBe(false);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "huilian",
+        connectedProject: null,
+        connectedHuilianProductMode: "AirPods Pro 3 V7 HL",
+        entryChipset: "huilian",
+        entryProject: undefined,
+        entryHuilianProductMode: "H2S Ultra",
+      }),
+    ).toBe(false);
+  });
+
+  it("verifies all 10 bundled Huilian stock & 48 kHz chime .up images end-to-end", async () => {
+    const expected: Array<{
+      id: string;
+      file: string;
+      mode: string;
+      flashMb: 1 | 2;
+      otap: number;
+      psmp: number;
+      experimental: boolean;
+      pairStockId?: string;
+    }> = [
+      { id: "huilian-h2sultra-stock", file: "huilian_h2sultra_stock.up", mode: "H2S Ultra", flashMb: 2, otap: 0x1d2000, psmp: 0x1fc000, experimental: false },
+      { id: "huilian-h2sultra-ultra-chimes", file: "huilian_h2sultra_ultra_chimes.up", mode: "H2S Ultra", flashMb: 2, otap: 0x1d2000, psmp: 0x1fc000, experimental: true, pairStockId: "huilian-h2sultra-stock" },
+      { id: "huilian-h2spro-stock", file: "huilian_h2spro_stock.up", mode: "H2SPro", flashMb: 2, otap: 0x1d2000, psmp: 0x1fc000, experimental: false },
+      { id: "huilian-h2spro-ultra-chimes", file: "huilian_h2spro_ultra_chimes.up", mode: "H2SPro", flashMb: 2, otap: 0x1d2000, psmp: 0x1fc000, experimental: true, pairStockId: "huilian-h2spro-stock" },
+      { id: "huilian-a10-stock", file: "huilian_a10_stock.up", mode: "A10", flashMb: 1, otap: 0x0d2000, psmp: 0x0fc000, experimental: false },
+      { id: "huilian-a10-ultra-chimes", file: "huilian_a10_ultra_chimes.up", mode: "A10", flashMb: 1, otap: 0x0d2000, psmp: 0x0fc000, experimental: true, pairStockId: "huilian-a10-stock" },
+      { id: "huilian-a8-stock", file: "huilian_a8_stock.up", mode: "A8", flashMb: 1, otap: 0x0d2000, psmp: 0x0fc000, experimental: false },
+      { id: "huilian-a8-ultra-chimes", file: "huilian_a8_ultra_chimes.up", mode: "A8", flashMb: 1, otap: 0x0d2000, psmp: 0x0fc000, experimental: true, pairStockId: "huilian-a8-stock" },
+      { id: "huilian-a6pro-stock", file: "huilian_a6pro_stock.up", mode: "A6 Pro", flashMb: 1, otap: 0x0d2000, psmp: 0x0fc000, experimental: false },
+      { id: "huilian-a6pro-ultra-chimes", file: "huilian_a6pro_ultra_chimes.up", mode: "A6 Pro", flashMb: 1, otap: 0x0d2000, psmp: 0x0fc000, experimental: true, pairStockId: "huilian-a6pro-stock" },
+    ];
+
+    const parsedById = new Map<string, Awaited<ReturnType<typeof parseHuilianUpPackage>>>();
+
+    for (const item of expected) {
+      const entry = COMMUNITY_FIRMWARES.find((f) => f.id === item.id);
+      expect(entry, `Missing catalog entry ${item.id}`).toBeDefined();
+      expect(entry!.huilianProductMode).toBe(item.mode);
+      expect(Boolean(entry!.experimental)).toBe(item.experimental);
+
+      const fullPath = path.resolve(process.cwd(), "public", "firmware", item.file);
+      const raw = new Uint8Array(fs.readFileSync(fullPath));
+      const pkg = await parseHuilianUpPackage(raw);
+      parsedById.set(item.id, pkg);
+
+      expect(pkg.magic).toBe("CONFIG");
+      expect(pkg.chipId).toBe("SL6801");
+      expect(normalizeHuilianProductMode(pkg.productMode)).toBe(
+        normalizeHuilianProductMode(item.mode),
+      );
+      expect(pkg.flashSizeMb).toBe(item.flashMb);
+      expect(pkg.otaPosition).toBe(item.otap);
+      expect(pkg.psmpPosition).toBe(item.psmp);
+      expect(pkg.integrity.ok).toBe(true);
+      expect(pkg.integrity.hlkjHeaderCrcValid).toBe(true);
+      expect(pkg.integrity.hlkjBootCrcValid).toBe(true);
+      expect(pkg.integrity.firmBoot4kCrcValid).toBe(true);
+      expect(pkg.integrity.otapBoot4kCrcValid).toBe(true);
+      expect(pkg.sha256).toBe(entry!.sha256);
+      expect(pkg.crc16Ccitt).toBe(crc16Ccitt(0xffff, pkg.withIndexBytes));
+
+      // All 5 chime-pack builds must have 100% clean CRCs with zero drift and untouched FIRM/OTAP
+      if (item.pairStockId) {
+        expect(pkg.integrity.allPartitionCrcsValid).toBe(true);
+        expect(pkg.integrity.configBodyCrcValid).toBe(true);
+        expect(pkg.integrity.firmCrcDrift).toBe(false);
+        const stock = parsedById.get(item.pairStockId)!;
+        expect(pkg.fileSize).toBe(stock.fileSize);
+        expect(pkg.firmwarePosition).toBe(stock.firmwarePosition);
+        expect(pkg.firmwareLength).toBe(stock.firmwareLength);
+        expect(pkg.otaPosition).toBe(stock.otaPosition);
+        expect(pkg.psmpPosition).toBe(stock.psmpPosition);
+        // Zero-code-edit guarantee: FIRM bytes must be 100% bit-identical to stock
+        const modFirm = pkg.rawBytes.subarray(
+          256 + pkg.firmwarePosition,
+          256 + pkg.firmwarePosition + pkg.firmwareLength,
+        );
+        const stockFirm = stock.rawBytes.subarray(
+          256 + stock.firmwarePosition,
+          256 + stock.firmwarePosition + stock.firmwareLength,
+        );
+        expect(crc16Ccitt(0xffff, modFirm)).toBe(crc16Ccitt(0xffff, stockFirm));
+        expect(modFirm.length).toBe(stockFirm.length);
+      }
+    }
   });
 });

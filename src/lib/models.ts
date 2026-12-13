@@ -319,6 +319,8 @@ export interface CommunityFirmwareEntry {
   targetProject?: string;
   /** Exact BullSuper `deviceType` profile lock for HR community patches (first 5 segments of `VER=`, e.g. `A5G_BY_G23_M03_EQ2`). */
   hrDeviceType?: string;
+  /** Exact Huilian `product_mode` lock (`C0 04` / `FIRM` string table, e.g. `"H2S Ultra"`, `"H2SPro"`, `"A10"`, `"A8"`, `"A6 Pro"`). */
+  huilianProductMode?: string;
   version: string;
   chip: string;
   channel: "official" | "community-mod";
@@ -1218,6 +1220,237 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Created and published by Niaktou (github.com/Niaktou/hrplus-ios27-patch).",
         ],
       },
+    ],
+  },
+  {
+    id: "huilian-h2sultra-ultra-chimes",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "H2S Ultra",
+    version: "2312191611.ULTRA (H2S Ultra · 48 kHz AirPods Pro Chime Pack)",
+    chip: "SL6801 (2 MB)",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun H2S Ultra (2312191611, 6B34 / A3048, 2 MB SL6801). Replaces TONE chimes with padded 48 kHz AirPods Pro tones and mono 16-bit volume clicks while keeping FIRM, OTAP (0x1D2000), and PSMP (0x1FC000) strictly untouched. Preserves live EQ2P calibration automatically.",
+    sha256: "f04c99178cb7dbd4a22b5d19f3eec44735cb8b7bed4e30573358f47f80431bca",
+    bundledUrl: "./firmware/huilian_h2sultra_ultra_chimes.up?v=f04c9917",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "48 kHz AirPods Pro Chime Pack",
+      "Zero executable code edits (FIRM untouched)",
+      "Exact lock: H2S Ultra · SL6801 · 2 MB",
+      "Auto-preserves live EQ2P calibration",
+    ],
+    releaseNotes: [
+      {
+        title: "Chimes & Safety",
+        items: [
+          "Replaces connect, disconnect, ANC on/off, Transparency, Adaptive, low battery, and stem slide clicks inside the Huilian TONE partition.",
+          "FIRM, SENC, OTAP (0x1D2000), and PSMP (0x1FC000) remain bit-identical to official StarFun H2S Ultra 2312191611. Studio enforces live C0 83 OTAP/PSMP lock, product_mode lock, SL6801 chip lock, and >=50% battery before flashing.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "huilian-h2sultra-stock",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "H2S Ultra",
+    version: "2312191611 (H2S Ultra · Official StarFun Stock)",
+    chip: "SL6801 (2 MB)",
+    channel: "official",
+    notes:
+      "Untouched official StarFun release for Huilian H2S Ultra (6B34-A3048, 2 MB SL6801, OTAP 0x1D2000 / PSMP 0x1FC000). Keep as a one-click stock revert.",
+    sha256: "23b299fa9d683c080908c0c1cf5c1324231357a6525ca0f65d324f7fb158e770",
+    bundledUrl: "./firmware/huilian_h2sultra_stock.up?v=23b299fa",
+    features: [
+      "Official StarFun H2S Ultra stock .up",
+      "2 MB SL6801 (OTAP 0x1D2000 / PSMP 0x1FC000)",
+      "One-click stock revert",
+    ],
+  },
+  {
+    id: "huilian-h2spro-ultra-chimes",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "H2SPro",
+    version: "2311131723.ULTRA (H2SPro · 48 kHz AirPods Pro Chime Pack)",
+    chip: "SL6801 (2 MB)",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun H2SPro (2311131723, 6B32 / A2698, 2 MB SL6801). Upgrades TONE chimes while keeping FIRM, SENC, SEN2, OTAP (0x1D2000), and PSMP (0x1FC000) strictly untouched.",
+    sha256: "a6565e23a49ed1adced916dce490dbe811300068fcd218053ae715a5a778d6b5",
+    bundledUrl: "./firmware/huilian_h2spro_ultra_chimes.up?v=a6565e23",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "48 kHz AirPods Pro Chime Pack",
+      "Zero executable code edits (FIRM untouched)",
+      "Exact lock: H2SPro · SL6801 · 2 MB",
+      "Auto-preserves live EQ2P calibration",
+    ],
+  },
+  {
+    id: "huilian-h2spro-stock",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "H2SPro",
+    version: "2311131723 (H2SPro · Official StarFun Stock)",
+    chip: "SL6801 (2 MB)",
+    channel: "official",
+    notes:
+      "Untouched official StarFun release for Huilian H2SPro (6B32-A2698, 2 MB SL6801, OTAP 0x1D2000 / PSMP 0x1FC000). Keep as a one-click stock revert.",
+    sha256: "b1eaf0cf6f4665ed6986f1106491bce4b0f7df7105b609c26c821d3f3d599ae4",
+    bundledUrl: "./firmware/huilian_h2spro_stock.up?v=b1eaf0cf",
+    features: [
+      "Official StarFun H2SPro stock .up",
+      "2 MB SL6801 (OTAP 0x1D2000 / PSMP 0x1FC000)",
+      "One-click stock revert",
+    ],
+  },
+  {
+    id: "huilian-a10-ultra-chimes",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "A10",
+    version: "2311090955.ULTRA (A10 · 48 kHz AirPods Pro Chime Pack)",
+    chip: "SL6801 (1 MB)",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A10 (2311090955, 1 MB SL6801). Upgrades TONE chimes and recomputes clean container CRCs while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
+    sha256: "76e7abbe637d4a6d16baa9eb9ceb8640487b3cd90d625672099dcfd49f70dcd4",
+    bundledUrl: "./firmware/huilian_a10_ultra_chimes.up?v=76e7abbe",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "48 kHz AirPods Pro Chime Pack",
+      "Zero executable code edits (FIRM untouched)",
+      "Exact lock: A10 · SL6801 · 1 MB",
+      "Auto-preserves live EQ2P calibration",
+    ],
+  },
+  {
+    id: "huilian-a10-stock",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "A10",
+    version: "2311090955 (A10 · Official StarFun Stock)",
+    chip: "SL6801 (1 MB)",
+    channel: "official",
+    notes:
+      "Untouched official StarFun release for Huilian A10 (1 MB SL6801, OTAP 0x0D2000 / PSMP 0x0FC000). Keep as a one-click stock revert.",
+    sha256: "b088c716b8485a848de42c050c69b303d394948dc0bc5ce08f795314c63a57ca",
+    bundledUrl: "./firmware/huilian_a10_stock.up?v=b088c716",
+    features: [
+      "Official StarFun A10 stock .up",
+      "1 MB SL6801 (OTAP 0x0D2000 / PSMP 0x0FC000)",
+      "One-click stock revert",
+    ],
+  },
+  {
+    id: "huilian-a8-ultra-chimes",
+    modelId: "airpods4-v2-huilian",
+    huilianProductMode: "A8",
+    version: "2307011406.ULTRA (A8 · 48 kHz AirPods Pro Chime Pack)",
+    chip: "SL6801 (1 MB)",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A8 (2307011406, 1 MB SL6801). Upgrades TONE chimes while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
+    sha256: "9729e463d59ef4a82be8cf1da56160c3166fde969d55c721ab13e72e49704afe",
+    bundledUrl: "./firmware/huilian_a8_ultra_chimes.up?v=9729e463",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "48 kHz AirPods Pro Chime Pack",
+      "Zero executable code edits (FIRM untouched)",
+      "Exact lock: A8 · SL6801 · 1 MB",
+      "Auto-preserves live EQ2P calibration",
+    ],
+  },
+  {
+    id: "huilian-a8-stock",
+    modelId: "airpods4-v2-huilian",
+    huilianProductMode: "A8",
+    version: "2307011406 (A8 · Official StarFun Stock)",
+    chip: "SL6801 (1 MB)",
+    channel: "official",
+    notes:
+      "Untouched official StarFun release for Huilian A8 (1 MB SL6801, OTAP 0x0D2000 / PSMP 0x0FC000). Keep as a one-click stock revert.",
+    sha256: "7de94c4dadd392e5feca41c7f2c3593c27fd25a84c59f4f624b529dc78a07037",
+    bundledUrl: "./firmware/huilian_a8_stock.up?v=7de94c4d",
+    features: [
+      "Official StarFun A8 stock .up",
+      "1 MB SL6801 (OTAP 0x0D2000 / PSMP 0x0FC000)",
+      "One-click stock revert",
+    ],
+  },
+  {
+    id: "huilian-a6pro-ultra-chimes",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "A6 Pro",
+    version: "2307011406.ULTRA (A6 Pro · 48 kHz AirPods Pro Chime Pack)",
+    chip: "SL6801 (1 MB)",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A6 Pro (2307011406, 1 MB SL6801). Upgrades TONE chimes while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
+    sha256: "04fdca9d447882518feda4b5135dc104ecd641ca0566c509c718d91bd0b08b09",
+    bundledUrl: "./firmware/huilian_a6pro_ultra_chimes.up?v=04fdca9d",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "48 kHz AirPods Pro Chime Pack",
+      "Zero executable code edits (FIRM untouched)",
+      "Exact lock: A6 Pro · SL6801 · 1 MB",
+      "Auto-preserves live EQ2P calibration",
+    ],
+  },
+  {
+    id: "huilian-a6pro-stock",
+    modelId: "pro2-v54-huilian",
+    huilianProductMode: "A6 Pro",
+    version: "2307011406 (A6 Pro · Official StarFun Stock)",
+    chip: "SL6801 (1 MB)",
+    channel: "official",
+    notes:
+      "Untouched official StarFun release for Huilian A6 Pro (1 MB SL6801, OTAP 0x0D2000 / PSMP 0x0FC000). Keep as a one-click stock revert.",
+    sha256: "65f06a6a024ddb95a41b9060b0caf6cd9edce3d4297f2dc237b98d791fea156d",
+    bundledUrl: "./firmware/huilian_a6pro_stock.up?v=65f06a6a",
+    features: [
+      "Official StarFun A6 Pro stock .up",
+      "1 MB SL6801 (OTAP 0x0D2000 / PSMP 0x0FC000)",
+      "One-click stock revert",
     ],
   },
 ];

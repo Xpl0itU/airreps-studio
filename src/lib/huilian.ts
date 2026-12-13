@@ -1589,6 +1589,10 @@ export class HuilianDemoTransport implements ByteTransport {
   private otaExpectedLength = 0;
   private otaFlash = new Map<number, number>();
   private otaIndexOffset: number | null = null;
+  /** Simulated SPI flash backing store for read-only `C0 83` flash reads. */
+  private demoFlash = new Map<number, number>();
+  /** When true, `C0 83` flash read commands are ignored (simulates timeout/unsupported). */
+  failFlashRead = false;
 
   constructor() {
     const enc = (s: string) => new TextEncoder().encode(s + "\0");
@@ -1646,6 +1650,48 @@ export class HuilianDemoTransport implements ByteTransport {
     this.state[0x75] = new Uint8Array([0x01]); // Personalized vol
     this.state[0x76] = new Uint8Array([0x01]); // Conversation awareness
     this.state[0x77] = new Uint8Array([0x00]); // Loud sound reduction
+
+    // Populate a realistic 2 MB SL6801 partition table at 0x3000 + live EQ2P bytes for C0 83 reads
+    this.setDemoPartitionTable({
+      version: 261118,
+      partitions: [
+        { tag: "FIRM", offset: 0x4000, length: 0x2000, crc: 0 },
+        { tag: "TONE", offset: 0x6000, length: 0x200, crc: 0 },
+        { tag: "EQ2P", offset: 0x7000, length: this.customEqFlash.length, crc: crc16Ccitt(0xffff, this.customEqFlash) },
+        { tag: "OTAP", offset: 0x1d2000, length: 0x28d50, crc: 0 },
+        { tag: "PSMP", offset: 0x1fc000, length: 0x4000, crc: 0 },
+      ],
+    });
+    this.setDemoFlashBytes(0x7000, this.customEqFlash);
+  }
+
+  /** Write raw bytes into the simulated SPI flash for `C0 83` read tests. */
+  setDemoFlashBytes(offset: number, bytes: Uint8Array): void {
+    for (let i = 0; i < bytes.length; i++) {
+      this.demoFlash.set(offset + i, bytes[i]);
+    }
+  }
+
+  /** Write a simulated partition index table at `indexPosition` (default `0x3000`) for `C0 83`. */
+  setDemoPartitionTable(opts: {
+    indexPosition?: number;
+    version?: number;
+    partitions: Array<{ tag: string; offset: number; length: number; crc: number }>;
+  }): void {
+    const indexPosition = opts.indexPosition ?? 0x3000;
+    const enc = new TextEncoder();
+    const buf = new Uint8Array(Math.max(200, (opts.partitions.length + 1) * 16));
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(0, opts.partitions.length, true);
+    dv.setUint32(4, (opts.version ?? 261118) >>> 0, true);
+    opts.partitions.forEach((p, idx) => {
+      const off = (idx + 1) * 16;
+      buf.set(enc.encode(p.tag.slice(0, 4)), off);
+      dv.setUint32(off + 4, p.offset >>> 0, true);
+      dv.setUint32(off + 8, p.length >>> 0, true);
+      dv.setUint32(off + 12, p.crc >>> 0, true);
+    });
+    this.setDemoFlashBytes(indexPosition, buf);
   }
 
   get connected(): boolean {
@@ -1914,6 +1960,26 @@ export class HuilianDemoTransport implements ByteTransport {
     if (cmd === 0x82 && data.length >= 103) {
       this.state[0x72] = data.slice(3, 103);
       this.reply(cmd, new Uint8Array([0x00]));
+      return;
+    }
+    if (cmd === 0x83 && data.length >= 10) {
+      if (this.failFlashRead) return;
+      const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+      const addr = dv.getUint32(2, true);
+      const len = Math.min(4096, dv.getUint32(6, true));
+      const out = new Uint8Array(10 + len);
+      const odv = new DataView(out.buffer);
+      out[0] = 0xc0;
+      out[1] = 0x83;
+      odv.setUint32(2, addr >>> 0, true);
+      odv.setUint32(6, len >>> 0, true);
+      for (let i = 0; i < len; i++) {
+        out[10 + i] = this.demoFlash.get(addr + i) ?? 0xff;
+      }
+      setTimeout(() => {
+        if (!this._connected) return;
+        for (const cb of this.dataListeners) cb(out);
+      }, 4);
       return;
     }
     if (cmd === 0xa3) {
