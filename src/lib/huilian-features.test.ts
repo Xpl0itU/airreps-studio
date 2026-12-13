@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { resolveHuilianModel } from "../deviceView";
 import {
   HUILIAN_EQ_CUSTOM_ID,
   HUILIAN_EQ_PARAM_TYPE,
@@ -356,5 +357,36 @@ describe("Huilian (StarFun) extended features", () => {
     expect(x.product).toBe("0x00000377");
     expect(x.productionDate).toBe("20261118");
     await c.close();
+  });
+
+  it("identifies Huilian H3Pro / 377H3 as AirPods Pro 3 V7 even when productType is 03", () => {
+    expect(
+      resolveHuilianModel({
+        chipModel: "H3Pro",
+        productModel: "AirPods Pro",
+        productType: "03",
+      })?.id,
+    ).toBe("pro3-v7-huilian");
+    expect(
+      resolveHuilianModel({
+        chipModel: "377H3",
+        productModel: "",
+        productType: "03",
+      })?.id,
+    ).toBe("pro3-v7-huilian");
+    expect(
+      resolveHuilianModel({
+        chipModel: "H2S Pro",
+        productModel: "AirPods Pro",
+        productType: "03",
+      })?.id,
+    ).toBe("pro2-v54-huilian");
+    expect(
+      resolveHuilianModel({
+        chipModel: "277",
+        productModel: "AirPods 4",
+        productType: "04",
+      })?.id,
+    ).toBe("airpods4-v2-huilian");
   });
 });
