@@ -2,7 +2,7 @@
  * Smoke flash: the bundled custom source-built packages go through
  * Studio's real flashTwsFota end-to-end against the emulator's
  * virtual device — the same path the web UI drives — and the buds
- * reboot reporting our .CUSTOM.v1 version tag from NVKEY 0xFC06.
+ * reboot reporting our .CUSTOM.v2 version tag from NVKEY 0xFC06.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -15,13 +15,13 @@ const CASES = [
   {
     model: "S865",
     stock: "V310.1.865.10",
-    tag: "V310.1.865.10.CUSTOM.v1",
+    tag: "V310.1.865.10.CUSTOM.v2",
     file: "V310.1.865.10_custom_fota.bin",
   },
   {
     model: "S705",
     stock: "V310.1.705.59",
-    tag: "V310.1.705.59.CUSTOM.v1",
+    tag: "V310.1.705.59.CUSTOM.v2",
     file: "V310.1.705.59_custom_fota.bin",
   },
 ] as const;

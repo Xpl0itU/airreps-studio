@@ -193,11 +193,12 @@ CHANGES = [
         ],
     },
     {
-        "title": "From the reference firmware's v1.6.0 set \u2014 in progress",
+        "title": "The reference firmware's v1.6.0 set \u2014 reconciled against our build",
         "items": [
-            "Mac-first iCloud Connect improvements: named placeholder. The source implementation follows the v1.6.0 delta catalogue (in preparation); it is not in this build. Our existing any-device provisioning (P1\u2013P6 above) already covers the first-pairing-from-a-Mac flow as implemented against the v1.5.0 reference.",
-            "Forget-Device BLE ID rotation: named placeholder. The source implementation follows the v1.6.0 delta catalogue (in preparation); it is not in this build. (Our F3 fix already regenerates the BLE identity on a full DeleteKeys; whether the v1.6.0 behaviour is the same mechanism is a catalogue question, not an assumption.)",
-            "iOS Charging Case Sounds from that set IS in this build \u2014 implemented from our own case analysis (D3/B1), in the section above.",
+            "Mac-first iCloud Connect: already implemented here, as the P1\u2013P6 any-device provisioning above. The v1.6.0 delta catalogue (docs/ultra-delta-catalogue.md \u00a713) shows the reference implementation adopts the same design our P1\u2013P4 introduced \u2014 accumulating split provisioning, host-ratchet adoption, per-class scoped DeleteKeys \u2014 and finds no Mac-first case ours lacks; ours additionally keeps the P5/P6 behaviour and the hardware-proven v1.5.0 session format (the v1.6.0 session-layer rewrite is the regression analysed in docs/v160-regression-analysis.md and is deliberately NOT adopted). Nothing further to port.",
+            "Forget-Device BLE ID rotation: already implemented here, as the F3 fix above. The catalogue (\u00a713) settles the mechanism: the reference build's rotation is its DeleteKeys path \u2014 zero the cloud/master identity material, regenerate a fresh IRK + EncKey, clear the link-key cache, and rotate the BLE RPA from the new IRK \u2014 which is exactly what our F3 DeleteKeys does (ours also rotates the RPA periodically during advertising). No separate rotation record or mechanism exists to port.",
+            "iOS Charging Case Sounds from that set IS in this build \u2014 implemented from our own case analysis (D3/B1), in the section above; the catalogue confirms the reference implementation follows the same design (same push shape, same NV-record spare bytes).",
+            "These are catalogue-level comparisons of behaviour, stated as such: like the rest of this firmware, our implementations are emulator- and harness-verified, not hardware-validated.",
         ],
     },
     {

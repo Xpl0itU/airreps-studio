@@ -204,7 +204,7 @@ case-firmware-version gate.
 
 | # | Behaviour to match | Class | Status |
 |---|---|---|---|
-| B1 | Push AACP 0x31 + 0x40 state after 0x000F registration; accept 0x31/0x40 writes with echo; accept the `12 3A` charging-sound packet and keep both bearers in sync; persist in NVKEY | **CODE** (bud AACP patch, MagicPairing-style hook) | **Modelled + tested** in the emulator layer (see §6); C patch designed (§7), not implemented — parallel track owns the C |
+| B1 | Push AACP 0x31 + 0x40 state after 0x000F registration; accept 0x31/0x40 writes with echo; accept the `12 3A` charging-sound packet and keep both bearers in sync; persist in NVKEY | **CODE** (bud AACP patch, MagicPairing-style hook) | **Modelled + tested** in the emulator layer (see §6); **C implementation landed** in the MagicPairing module source as part of the fork's .CUSTOM.v2 build, harness-verified against the model (§7 status) |
 | B2 | Split the sound gate: charging-start + low-battery tones governed by the AACP case-tone toggle (0x31); pairing + Find My not governed by it; YFY id 23 remains the vendor master mute | **CODE** (bud VP trigger gating) + YFY semantics documented | **Modelled + tested** (§6); firmware gating is design-only (§7) |
 | B3 | Lid open/close never plays a sound; the connect prompt fires only on genuine pairing entry, not on the wake transition | **CODE** (bud wake/VP trigger differentiation around `start_air_pair`) | Design-only (§7); needs VP-trigger disassembly first |
 | B4 | Case version byte: report the real case version if the case provides one | NVKEY/reporting | **UNKNOWN** whether the byte is case-read or a bud constant — undecidable from disk (cross-model case-swap discriminator, hardware check) |
@@ -244,9 +244,30 @@ AACP case-sound behaviour the patch must implement:
   mutes everything).
 
 This is a model/spec, not shipped firmware behaviour — TB buds do not do
-any of this until the §7 patch is built.
+any of this until the §7 patch is built. **Update (Task AK scope
+addition):** the §7 B1 patch has since been built from this model into
+the fork's custom firmware (.CUSTOM.v2); the model remains the spec,
+and the Unicorn harness asserts the C module's wire bytes against it
+(`--case-sounds`). Stock TB buds still do none of this.
 
-## 7. Patch design (firmware side, design-only)
+## 7. Patch design (firmware side)
+
+**Status:** steps 1–3 and 5 are **implemented** in
+`decomp/src/magicpairing/magicpairing.c` as part of the fork's
+.CUSTOM.v2 build (Task AK scope addition, from the §6 model):
+case-tone state in the 0xFC20 record's `reserved[1]`/`pad[0]` bytes
+with in-place migration of pre-feature records; the state push
+appended on the SendKeys-response send hook
+(`mp_aacp_send_0031_hook`), which runs in the post-registration
+phase of the AACP session; 0x31/0x40 writes and the `12 3A` bearer
+handled in `mp_aacp_handle_ext` (other control identifiers are not
+claimed); the Unicorn harness asserts the wire bytes against the
+§6 model (`--case-sounds`, part of the custom build's gate).
+Step 4 (the B2 audible gating) remains design-only, blocked on the
+VP-trigger disassembly as stated there. One reachability caveat
+stands: whether stock's AACP dispatcher routes control writes for
+unknown identifiers to the module's unknown-opcode hook cannot be
+observed from disk; the push path rides a proven send hook.
 
 Against the MagicPairing patch infrastructure (`scripts/magicpairing/`,
 hook `mp_aacp_handle_ext` on the AACP unknown-opcode path, NVKEY 0xFC20

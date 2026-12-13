@@ -5,7 +5,7 @@
  * src/lib/custom-manifest.json) is written by
  * scripts/build_custom_firmware.py from the build + audit outputs.
  * These tests are the listing gate: they fail unless the committed
- * packages exist, parse, carry our .CUSTOM.v1 tag, and match every
+ * packages exist, parse, carry our .CUSTOM.v2 tag, and match every
  * hash the manifest (and therefore the UI) claims for them.
  */
 import { describe, expect, it } from "vitest";
@@ -19,7 +19,7 @@ import { COMMUNITY_FIRMWARES } from "./models";
 import { parseFotaPackage } from "./fota";
 
 describe("custom firmware catalog entries", () => {
-  it("lists exactly the two Gate-2 models, mapped to the right Studio models", () => {
+  it("lists exactly the two source-built models, mapped to the right Studio models", () => {
     expect(CUSTOM_FIRMWARE_ENTRIES.map((e) => e.id).sort()).toEqual([
       "s705-705.59-custom",
       "s865-865.10-custom",
@@ -30,7 +30,7 @@ describe("custom firmware catalog entries", () => {
     for (const e of CUSTOM_FIRMWARE_ENTRIES) {
       expect(e.chip).toBe("AB1571AM_Earbuds");
       expect(e.channel).toBe("community-mod");
-      expect(e.version).toContain(".CUSTOM.v1");
+      expect(e.version).toContain(".CUSTOM.v2");
       expect(e.bundledUrl).toContain("./firmware/custom/");
       // No id collisions with the community catalog.
       expect(COMMUNITY_FIRMWARES.find((f) => f.id === e.id)).toBeUndefined();
@@ -59,6 +59,23 @@ describe("custom firmware catalog entries", () => {
     expect(allItems).toContain("80 bytes");
     expect(allItems).toContain("NOT enabled in this build");
     expect(allItems).toContain("not been tested on real hardware");
+    // The independence framing: features are our implementations,
+    // the chimes are ours, and no ULTRA byte is a build input.
+    expect(titles).toContain("Feature set — our implementations");
+    expect(titles).toContain("Our own chime and prompt set");
+    // The v1.6.0 scope update: case sounds (D3) landed as our source;
+    // the other two behaviours are named placeholders, not claims.
+    expect(titles).toContain("Charging Case Sounds — the iOS surface (D3)");
+    expect(titles).toContain(
+      "From the reference firmware's v1.6.0 set — in progress",
+    );
+    expect(allItems).toContain("named placeholder");
+    expect(allItems).toContain("NOT changed here");
+    expect(CUSTOM_MANIFEST.features).toContain(
+      "iOS Charging Case Sounds surface (D3)",
+    );
+    expect(allItems).toContain("no ULTRA package is opened");
+    expect(allItems).toContain("Stock-confinement");
     expect(CUSTOM_MANIFEST.followUps.join(" ")).toContain("S605");
   });
 });
@@ -67,13 +84,14 @@ describe("custom firmware packages match the manifest", () => {
   it("manifest records a completed audit", () => {
     expect(CUSTOM_AUDIT_VERIFIED).toBe(true);
     for (const m of CUSTOM_MANIFEST.models) {
-      expect(m.audit.gate2Pass).toBe(true);
-      expect(m.audit.gate2DiffRangesOutsideEnvelope).toBe(0);
-      expect(m.audit.cm4DiffVsStockOutsideEnvelope).toBe(0);
+      expect(m.audit.stockConfinementPass).toBe(true);
+      expect(m.audit.cm4DiffRangesOutsideChangeSet).toBe(0);
+      expect(m.audit.mpHarnessPass).toBe(true);
+      expect(m.audit.mpHarnessChecks).toBeGreaterThan(0);
       expect(m.audit.roundTripExact).toBe(true);
       expect(m.audit.headerSha256Valid).toBe(true);
       expect(m.audit.segmentSha256Recomputed).toBe(true);
-      expect(m.audit.bootTraceMatchesShippedV150).toBe(true);
+      expect(m.audit.bootTraceMatchesStock).toBe(true);
     }
   });
 
@@ -98,7 +116,7 @@ describe("custom firmware packages match the manifest", () => {
       expect(parsed.isAB1571Compatible).toBe(true);
       expect(parsed.headerSha256).toBe(m.headerSha256);
       expect(parsed.version).toBe(m.versionTag);
-      expect(parsed.version).toMatch(/\.CUSTOM\.v1$/);
+      expect(parsed.version).toMatch(/\.CUSTOM\.v2$/);
       expect(parsed.targetProject).toBe(m.model);
 
       const entry = CUSTOM_FIRMWARE_ENTRIES.find((e) => e.id === m.entryId)!;

@@ -1,6 +1,7 @@
 /**
- * Our custom firmware — the Gate-2 whole-segment source build — as
- * catalog entries for the Firmware tab.
+ * Our custom firmware — the independent whole-segment source build
+ * (stock firmware + this repo's source; no ULTRA artifact is a
+ * build input) — as catalog entries for the Firmware tab.
  *
  * Everything here is derived from the build manifest
  * (src/lib/custom-manifest.json, the byte-identical twin of
@@ -30,15 +31,19 @@ export interface CustomModelAudit {
   roundTripExact: boolean | null;
   headerSha256Valid: boolean | null;
   segmentSha256Recomputed: boolean | null;
+  stockConfinementPass: boolean | null;
+  changeSetRegions: number | null;
   cm4DiffVsStockRanges: number | null;
-  cm4DiffVsStockOutsideEnvelope: number | null;
+  cm4DiffVsStockBytes: number | null;
+  cm4DiffRangesOutsideChangeSet: number | null;
   nvdmRecordDiffVsStock: string[] | null;
-  gate2Pass: boolean | null;
-  gate2DiffBytesInModuleEnvelope: number | null;
-  gate2DiffBytesAtHookSites: number | null;
-  gate2DiffRangesOutsideEnvelope: number | null;
-  bootTraceMatchesShippedV150: boolean | null;
+  rofsFiles: number | null;
+  rofsOurFiles: number | null;
+  mpHarnessChecks: number | null;
+  mpHarnessPass: boolean | null;
+  bootTraceMatchesStock: boolean | null;
   bootTrace: CustomBootTrace | null;
+  bootTraceStock: CustomBootTrace | null;
 }
 
 export interface CustomModelManifest {
@@ -100,11 +105,13 @@ export const CUSTOM_FIRMWARE_ENTRIES: CommunityFirmwareEntry[] =
     chip: m.chip,
     channel: "community-mod",
     notes:
-      `Our own firmware for the ${m.model}, compiled from this repo's ` +
-      `decompiled source tree (Gate-2 whole-segment build) — the ULTRA ` +
-      `feature set and MagicPairing iCloud Connect carried as native ` +
-      `source, plus our F3/F5 MagicPairing fixes and the P1–P6 ` +
-      `any-device pairing work. ${CUSTOM_MANIFEST.status}`,
+      `Our own firmware for the ${m.model}, built from the stock ` +
+      `firmware and this repo's decompiled source tree (whole-segment ` +
+      `source build) — our own implementations of the feature set ` +
+      `(ULTRA is a behavioural reference only; no ULTRA byte is a ` +
+      `build input), MagicPairing iCloud Connect, our F3/F5 ` +
+      `MagicPairing fixes, the P1–P6 any-device pairing work, and ` +
+      `our own synthesised chime set. ${CUSTOM_MANIFEST.status}`,
     sha256: m.headerSha256 ?? undefined,
     activePartitions: {
       cm4: m.segments.cm4,

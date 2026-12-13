@@ -1910,23 +1910,28 @@ export function FirmwareTab() {
                                   </div>
                                   <ul className="mt-1 space-y-0.5">
                                     <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
-                                      Gate 2 envelope:{" "}
-                                      {audit?.gate2Pass
-                                        ? `${audit.gate2DiffBytesInModuleEnvelope} B inside the MagicPairing module envelope, ${audit.gate2DiffBytesAtHookSites} B at hook sites, ${audit.gate2DiffRangesOutsideEnvelope} ranges outside`
+                                      Stock-confinement:{" "}
+                                      {audit?.stockConfinementPass
+                                        ? `${audit.cm4DiffVsStockBytes?.toLocaleString()} CM4 bytes differ from stock in ${audit.cm4DiffVsStockRanges} ranges, all inside the declared change set (${audit.changeSetRegions} regions), ${audit.cm4DiffRangesOutsideChangeSet} ranges outside`
                                         : "not yet recorded"}
                                     </li>
                                     <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
-                                      Byte-diff vs stock:{" "}
-                                      {audit?.cm4DiffVsStockOutsideEnvelope ===
-                                      0
-                                        ? `${audit.cm4DiffVsStockRanges} CM4 ranges, all inside the characterised envelope; NVDM records changed: ${(audit.nvdmRecordDiffVsStock ?? []).join(", ") || "—"}`
+                                      Data segments:{" "}
+                                      {audit?.nvdmRecordDiffVsStock
+                                        ? `NVDM records changed vs stock: ${audit.nvdmRecordDiffVsStock.join(", ")}; ROFS ${audit.rofsFiles} files (${audit.rofsOurFiles} ours: synthesised chimes + generated prompt tables)`
+                                        : "not yet recorded"}
+                                    </li>
+                                    <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
+                                      MagicPairing harness:{" "}
+                                      {audit?.mpHarnessPass
+                                        ? `${audit.mpHarnessChecks} Unicorn checks passed (crypto, provisioning, F3/F5 fixes, any-device P1–P6)`
                                         : "not yet recorded"}
                                     </li>
                                     <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
                                       Emulator boot trace:{" "}
-                                      {audit?.bootTraceMatchesShippedV150 &&
+                                      {audit?.bootTraceMatchesStock &&
                                       audit.bootTrace
-                                        ? `identical to shipped ULTRA v1.5.0 (${audit.bootTrace.instructions.toLocaleString()} instructions / ${audit.bootTrace.cycles.toLocaleString()} cycles to the same lockup)`
+                                        ? `identical to stock in full (${audit.bootTrace.instructions.toLocaleString()} instructions / ${audit.bootTrace.cycles.toLocaleString()} cycles, same stop)`
                                         : "not yet recorded"}
                                     </li>
                                     <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
