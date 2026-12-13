@@ -1,0 +1,279 @@
+# Upstream v1.8.0 → v1.8.2 — Inventory, Firmware Catalogue & Dispositions
+
+Scope: fork clone `~/workspace/airreps/fork-rewrite`, upstream range
+`ea33e62` (v1.7.1, last integrated) → `8459557` (v1.8.2). Upstream commits:
+`64498f1` (v1.8.0), `e0e6d7a` (v1.8.1), `8459557` (v1.8.2). Merged into fork
+main as `46360b4` under the standing rule (always merge and adapt upstream
+changes to our format). Range totals: 44 files, +10,036 / −84.
+
+Method: `git diff --name-status ea33e62 8459557`, sizes and SHA-256 from the
+merged tree, and package analysis with the repo's own unpacker
+(`scripts/unpack_tb.py`: header TLV parse + LZMA1 decompress + per-segment
+SHA-256 verification — every package below passes its header SHA and all
+segment SHAs). No package was decrypted (all new packages are compression
+type 1, LZMA only) and nothing was flashed.
+
+Classification key: **UI/host** (presentation + host protocol code),
+**FOTA tooling** (flash/dump machinery), **payload** (bundled firmware
+binaries), **builder** (firmware-producing scripts).
+
+---
+
+## 1. The three releases at a glance
+
+### v1.8.0 (`64498f1`) — Xtensa MagicPairing iCloud Connect beta, all remaining TB chipsets
+
+| Class | Files |
+|---|---|
+| Payload | 17 new `public/firmware/*_icloud_beta_*` packages (§3) |
+| Builder | 3 new trees: `scripts/magicpairing_xtensa/` (AB1561M), `scripts/magicpairing_xtensa_1562ae/`, `scripts/magicpairing_xtensa_1562e/` — 17 files, ~7,100 lines (§3) |
+| Catalog data | `src/lib/models.ts` +198 (one entry per beta package), `src/i18n.tsx` +1 key (`firmware.badgeBeta`, EN+ZH) |
+| UI/host | `src/tabs/FirmwareTab.tsx` +18 (beta surfacing) |
+| Version | `package.json` → 1.8.0, bridge `BRIDGE_VERSION` bump |
+
+### v1.8.1 (`e0e6d7a`) — AB1561M single-unit FOTA & 4 MB dump presets
+
+| Class | Files |
+|---|---|
+| FOTA tooling | `src/lib/fota.ts`: `flashSingle1562Fota()` — the `libfota1562` single-unit wire protocol for AB1561M/AB1562/AB1563 (vs `libfota1568` for AB1568/AB157x), selected via the new `singleProtocol` option; `src/lib/dumper.ts`: chip-accurate full-4 MB flash dump presets (`DUMP_PRESETS_AB1561M`, `DUMP_PRESETS_AB1562`) |
+| UI/host | `src/tabs/LabTab.tsx` (preset wiring), `src/tabs/FirmwareTab.tsx` +39 |
+| Tests | `src/lib/hr-fota.test.ts`, `src/lib/protocol.test.ts` extended |
+
+### v1.8.2 (`8459557`) — HR iOS 27 community patches & scrollable catalog
+
+| Class | Files |
+|---|---|
+| Payload | 2 new HR packages (§4) |
+| Catalog data | `src/lib/models.ts` +72: the `hrDeviceType` profile-lock field on catalog entries + the two HR entries |
+| UI/host | `src/tabs/FirmwareTab.tsx`: catalog list becomes a scrollable region (`max-h-[540px] overflow-y-auto`); `src/components/HrFotaCard.tsx` reworked for profile-locked flashing |
+| FOTA tooling | `src/lib/fota.ts`: HR profile-lock enforcement path |
+| Tests | `src/lib/hr-fota.test.ts` extended (incl. `isCatalogEntryCompatible` HR cases) |
+| Version | `package.json` → 1.8.2, bridge `BRIDGE_VERSION` → "1.8.2" |
+
+No pre-existing bundled package was modified in the range: `public/firmware/`
+gained 19 files, changed 0, removed 0.
+
+---
+
+## 2. Bundled packages added (19)
+
+Whole-file SHA-256 (first 16 hex). Note: for the v1.8.0 entries, the
+`sha256` field recorded in `src/lib/models.ts` is the package's **header
+SHA-256 field** (SHA-256 over `file[0x100:]`), not the whole-file SHA —
+verified against the S505 pair (models.ts `7d50a27f…` == header field;
+whole-file is `9bb745b6…`). Both values are sound; they are different hashes
+of different ranges, and confusing them will fail a file-integrity check.
+
+| File | Model / chip (per models.ts) | Size (B) | SHA-256 (file) |
+|---|---|---|---|
+| `H20_V152.6.20.125_icloud_beta_fota.bin` | Max V2 (H20) / AB1561M | 809,732 | `c0ebb91a3953033f` |
+| `H20_V152.6.20.126_icloud_beta_fota.bin` | Max V2 (H20) / AB1561M | 809,859 | `7236024575bf9faa` |
+| `H230_V152.6.230.5_icloud_beta_fota.bin` | Max V3P (H230) / AB1561M | 798,798 | `aead7c704c1cb01d` |
+| `H25_V310.6.25.13_icloud_beta_L_fota.bin` | Max V3 TB (H25) / AB1562AE | 1,355,360 | `c1e5ee0ee244c052` |
+| `H25_V310.6.25.13_icloud_beta_R_fota.bin` | Max V3 TB (H25) / AB1562AE | 1,388,433 | `78b8ec51f0b88a1e` |
+| `S505_V310.6.505.190_icloud_beta_L_fota.bin` | Pro 2 V5.2 TB (S505) / AB1562AE | 1,395,221 | `9bb745b6f71d8df7` |
+| `S505_V310.6.505.190_icloud_beta_R_fota.bin` | Pro 2 V5.2 TB (S505) / AB1562AE | 1,395,056 | `fdbe8f5eec187b4c` |
+| `S62_V31.6.62.15_icloud_beta_L_fota.bin` | AirPods 4 (S62) / AB1563E | 1,380,013 | `ab069bb605284b38` |
+| `S62_V31.6.62.15_icloud_beta_R_fota.bin` | AirPods 4 (S62) / AB1563E | 1,380,013 | `cce01a6fa752c54a` |
+| `S65_V31.6.65.6_icloud_beta_L_fota.bin` | AirPods 4 (S65) / AB1562E | 1,394,702 | `0552ae2e5b195527` |
+| `S65_V31.6.65.6_icloud_beta_R_fota.bin` | AirPods 4 (S65) / AB1562E | 1,394,702 | `fc94da9735ead792` |
+| `S45_V31.6.45.153_icloud_beta_L_fota.bin` | Gen 3 V1E TB (S45) / AB1562E | 1,385,239 | `6c8666891f40dcfb` |
+| `S45_V31.6.45.153_icloud_beta_R_fota.bin` | Gen 3 V1E TB (S45) / AB1562E | 1,385,239 | `93da121aa444f5e8` |
+| `S235_V31.6.235.138_icloud_beta_L_fota.bin` | Gen 2 V3E TB (S235) / AB1562E | 1,366,175 | `753c4567c36eb1a5` |
+| `S235_V31.6.235.138_icloud_beta_R_fota.bin` | Gen 2 V3E TB (S235) / AB1562E | 1,366,175 | `1a81af43ce1e61f6` |
+| `HR_M03_EQ2_V012_iOS27_fota.bin` | Pro 2 V5.3/V5.2 HR / AB1562AE (§4) | 1,054,442 | `324dd70fa0db8717` |
+| `HRplus_V007_iOS27_fota.bin` | Pro 2 V5.3/V5.2 HR / AB1562AE (§4) | 1,054,473 | `e33a563c45a5a7ba` |
+
+Observation: the H25 pair is size-asymmetric (R is 33,073 B larger than L)
+where every other dual pair is equal-sized or within 165 B. Recorded as an
+upstream packaging observation; the pair's segment SHAs verify internally,
+and no conclusion is drawn from size alone.
+
+---
+
+## 3. Xtensa MagicPairing (v1.8.0) — catalogue
+
+### 3.1 What it is
+
+The AB157x MagicPairing design (Apple iCloud Connect over L2CAP CID 0x0030,
+RFC 5297 AES-SIV sessions, per-unit identity in NVKEY 0xFC20, AWS-MCE
+partner sync, BLE RPA rotation) reimplemented in C for the Xtensa cores of
+the remaining TB chipsets, plus the established ULTRA extras (48 kHz padded
+chimes, default-name fix). Per the catalog notes, the AB156x variant wraps
+the CID 0x0030 channel in a Flash CID 0x0001 InfoReq exchange. Upstream
+labels every entry `experimental: true` ("Experimental Beta … Host & static
+verified").
+
+Three per-chip families, three builder trees:
+
+| Tree | Chips | Targets | Module base | Stock layout (movers) |
+|---|---|---|---|---|
+| `scripts/magicpairing_xtensa/` | AB1561M | H230 (V152.6.230.5), H20 (V152.6.20.125/.126) — single-unit Max headsets | `CODE_BASE 0x08013000` | 3 movers: 0x12000 (0x1000), 0x13000 (main), 0x1E0000 (0xA000) |
+| `scripts/magicpairing_xtensa_1562ae/` | AB1562AE | H25 (V310.6.25.13), S505 (V310.6.505.190) — dual L/R | `CODE_BASE 0x08015000` | 4 movers: 0x14000 (0x1000), 0x15000 (main), 0x19B000 (NVDM 0xB000), 0x1A6000 (ROFS 0x9C000) |
+| `scripts/magicpairing_xtensa_1562e/` | AB1562E, AB1563E | S65, S45, S235 (E), S62 (63E) — dual L/R | `CODE_BASE 0x08015000`, relay at 0x080151C0 | same 4-mover layout |
+
+### 3.2 Builder mechanics (all three trees, same pattern)
+
+1. Compile the per-chip C module (`magicpairing_xtensa.c` /
+   `magicpairing_1562ae.c` / `magicpairing_1562e.c`, 840–945 lines each)
+   with the Xtensa ESP32 GCC from a local PlatformIO toolchain, `-Os
+   -mlongcalls -mtext-section-literals`, linked at the fixed `CODE_BASE`
+   (the AB1561M tree carries its own linker script, `ab1561m_mp.ld`).
+   Module must fit `MP_EXPAND` = 0x2000.
+2. **Flash expansion:** append 0x2000 bytes at the end of the stock main
+   segment and place the module there (`CODE_BASE + len(stock main)`);
+   later movers' source offsets shift by 0x2000. Nothing in stock code is
+   overwritten by the module itself.
+3. **In-place patches** inside stock code, addressed from per-chip target
+   headers (`ab1561m_targets.h` 208 lines, `targets_1562ae.h` 248,
+   `targets_1562e.h` 300): on AB1562AE these are five L2CAP getter
+   trampolines (11–12 B each at fn+3: src/sink handler, remote CID, MTU,
+   RX lock — redirecting ROM accessors at 0x0430B9A4… to the module), a
+   27-byte AACP RX hook, a 38-byte AWS RX hook, two mid-segment blobs, and
+   the BT-name rodata fix. The 1562E tree additionally hides a relay stub
+   in boot-stub zero padding (`RELAY_BASE 0x080151C0`) and shifts a BSS
+   word by 16 bytes so a boot-zeroed word anchors the module state
+   (`mp_anchor_t` at 0x0420C750).
+4. **Data patches** (1562 families, via the shared
+   `scripts/build_max_chimes.py` helpers): NVKEY name records and the
+   two-block ROFS chime replacement — the same chime/name content as the
+   bundled `ultra_chimes` packs. AB1561M: name fix only
+   (`cc pro max` → `AirPods Max`).
+5. Recompute header + per-segment SHA-256s, set the version TLV
+   (`…ULTRA_ICLOUD[_L/_R]`, S505: `…U_ICLOUD_L/R`), LZMA1 repack.
+   Each tree also ships a `verify_*_icloud.py` and a host-side C test
+   (`test_*_host.c`) — upstream's own static/host verification, not run
+   against hardware.
+
+### 3.3 Measured delta vs the bundled sibling packs
+
+Each beta package was diffed against its same-base bundled sibling
+(`ultra_chimes`, or `ultra_name` for H20), which shares the stock base and
+the chime/name data changes — isolating the MagicPairing delta:
+
+| Pair (L units) | Main-seg growth | Diff bytes in shared prefix | NVDM seg | ROFS seg |
+|---|---|---|---|---|
+| S505 (AB1562AE) | +0x2000 | 230 B / 10 ranges | identical | identical |
+| H25 (AB1562AE) | +0x2000 | 214 B / 9 ranges | identical | identical |
+| S45 (AB1562E) | +0x2000 | 217 B / 15 ranges | identical | identical |
+| S62 (AB1563E) | +0x2000 | 212 B / 15 ranges | identical | identical |
+| S235 (AB1562E) | +0x2000 | 217 B / 15 ranges | identical | identical |
+| H20 (AB1561M) | +0x2000 | 184 B / 12 ranges | — (3-mover; tail seg identical) | — |
+
+The prefix diffs land exactly where §3.2 step 3 says they should: a small
+range at main+0x1C0 (segment bookkeeping), the getter/hook patch sites, the
+two mid blobs, and a 1-byte range near the segment tail. The first segment
+differs only in its version-string area (+0x13). **Zero unexplained ranges
+on all six measured pairs** — the packages are precisely "sibling pack +
+compiled module in an 8 KB expansion + the enumerated hook patches", which
+matches the builders' claims.
+
+L vs R (S505 beta pair, measured): the main, NVDM and ROFS segments are
+byte-identical; the first segment differs in **exactly 1 byte** at +0x82B —
+the same side-letter byte as the stock AB1562 L/R pairs in our corpus.
+
+Version-string quirk: S235's header tag is `V31.6.235.138.ULTRAICLOUD_L`
+(missing the underscore its siblings have). Cosmetic; recorded for
+completeness.
+
+### 3.4 Disposition (source-only rule)
+
+- **The three builder trees are NOT adopted as build paths.** They are
+  patch-style builders (binary insertion + in-place hook patches on a
+  stock image) of exactly the kind the source-only rule retired for
+  AB157x; there they survive only as oracles under `decomp/tools/`. The
+  Xtensa trees land in the merge as upstream reference material with the
+  same status: available for verification and study, never invoked by
+  our build or CI.
+- **The module C sources are genuine source** and are the porting basis —
+  unlike the AB157x module, no decompilation step stands between us and
+  the implementation. The protocol delta vs our CM4 module is small and
+  identified (the CID 0x0001 InfoReq wrapper; per-chip ROM accessor
+  tables; AWS sub-opcode 0x5A for key sync vs the CM4 build's event 0x5A
+  path — same value, Xtensa-side framing).
+- **Catalogued completely (§3.1–3.3). Port follow-ups, named plainly as
+  NOT done in this merge:** (a) dynamic verification of the module
+  placement and hook sites in our Xtensa emulator against the S505 .190
+  image (our AB1562 images are plaintext and the emulator already loads
+  this family); (b) bringing the three C modules under `decomp/src/`
+  conventions with a harness battery comparable to the CM4 module's.
+  Until (a) lands, the beta packages' correctness rests on upstream's
+  host/static verification plus this catalogue's byte-level accounting.
+
+---
+
+## 4. HR iOS 27 community patches (v1.8.2)
+
+Two packages for the HR line (`pro2-v53-hr`, "Airoha AB1562AE · BullSuper
+SPP" per the model record — an Airoha-chip board family with a BullSuper
+host stack, distinct from both the TB/YFY and Huilian lines):
+
+- Both are well-formed TB FOTA packages: compression type 1, the standard
+  AB1562 4-mover layout (main segment 0x156000), header SHA and all
+  segment SHAs verify with the repo unpacker.
+- Both carry the literal placeholder string `version_string` in the
+  version TLV 0x0013 — the header was produced from a template and never
+  stamped; the real versions live only in the catalog metadata
+  (`HR_M03_EQ2_V012.iOS27`, `HRplus_V007.iOS27`).
+- Upstream's catalog describes the M03 package as a third-party community
+  patch (author credit carried in the catalog entry) built on an official
+  BullSuper base, applying a minimal 18-byte negotiation patch for iOS 27
+  pairing/playback. That description is upstream's; no base package is
+  bundled, so the 18-byte claim is **not independently verified here**.
+- **Profile lock:** each entry carries an exact BullSuper `deviceType`
+  (first five `VER=` segments, e.g. `A5G_BY_G23_M03_EQ2`), and the merged
+  host code refuses non-matching devices. The lock is a host-side check
+  in `fota.ts`/`HrFotaCard.tsx`, not a property of the packages.
+
+Disposition: **catalogued only.** The HR line is outside our
+decompilation/emulator programme (different host stack, third-party
+binary patches with no source), so there is nothing to port; the packages
+and their profile-locked UI ship as upstream catalog data, untouched.
+
+---
+
+## 5. Host-side changes (merged as the union)
+
+- `src/lib/fota.ts` (+506 over the range): the `libfota1562` single-unit
+  protocol (`flashSingle1562Fota`, status set {0, −48, −47} treated as
+  success on erase/write/commit, one page per write frame) and the HR
+  profile-lock path. Host code only; no interaction with our firmware
+  build.
+- `src/lib/dumper.ts`: 4 MB dump presets per chip family — the AB1561M's
+  flash is 4 MB, so the previous generic presets under-read it.
+- `src/tabs/FirmwareTab.tsx`: scrollable catalog region (v1.8.2), beta
+  badge surfacing (v1.8.0), HR device-type-aware connected filter label
+  (v1.8.2). Merged with the fork's custom-firmware section (§6).
+- `src/tabs/LabTab.tsx`: dump-preset wiring.
+- `src/lib/models.ts` (+270): all §2/§4 catalog entries; the fork's
+  custom entries are generated from the custom manifest and do not live
+  in this file, so there was no interaction.
+
+---
+
+## 6. Merge notes
+
+- **One conflict**, `src/tabs/FirmwareTab.tsx`: upstream's refined
+  connected-device filter label (HR device-type aware) vs the fork's
+  `catalogAll` definition on the adjacent line. Resolved as a union —
+  upstream's label expression kept verbatim, the fork's
+  `catalogAll = [...COMMUNITY_FIRMWARES, ...CUSTOM_FIRMWARE_ENTRIES]`
+  kept directly beneath it. The auto-merge had already taken the fork's
+  `catalogAll` for every downstream use (model filter set, visible
+  catalog, compatibility count), so upstream's catalog logic — including
+  the new scrollable region — operates over community + custom entries
+  exactly as the fork's did, and the fork's dedicated "Custom
+  source-built firmware" section renders inside upstream's scroll
+  container.
+- **Fork features verified intact after the merge:** the custom
+  source-built firmware section + `src/lib/customFirmware.ts`; the
+  manifest twins `public/firmware/custom/manifest.json` and
+  `src/lib/custom-manifest.json` are byte-identical to each other and
+  untouched by the merge, as are both custom packages; the emulator
+  tree, `decomp/` tree, `.github/workflows/pages.yml` (deploy gating +
+  firmware witness jobs) and `scripts/ci/` staging are all untouched
+  (the merge's changed-file list outside `public/firmware/` and the new
+  `scripts/magicpairing_xtensa*/` trees is exactly upstream's own list).
+- Upstream head after this merge: `8459557b6670764a38c8c34e67117dc99a83eaf7`
+  (v1.8.2) — the sync state file's `last_integrated_upstream_sha` should
+  advance to it.
