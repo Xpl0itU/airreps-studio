@@ -191,7 +191,7 @@ Query payload is a single type byte: `0x02` = wind, `0x03` = ambient.
   message is not isolated (§4). Hence PLAUSIBLE overall, with the
   record-format identity itself PROVEN.
 
-### 3.2 ANC / PassThru runtime gain → DSP ANC gains — **PLAUSIBLE (no direct field mapping)**
+### 3.2 ANC / PassThru runtime gain → DSP ANC gains — **PROVEN (delivery path; DSP-side landing PLAUSIBLE)**
 
 * **NO MAPPING FOUND** for a DSP-side structure with the `0xE1E0`
   layout: no DSP code reads NVKEY at all (§4, proven negative), and no
@@ -208,6 +208,21 @@ Query payload is a single type byte: `0x02` = wind, `0x03` = ambient.
   small trim around unity, consistent with a post-selection trim on
   those gains rather than a coefficient change. The dispatch link
   (which CCNI msgid carries it) is not isolated — §4.
+* **Update (msgid isolation pass, §9): the dispatch link is now
+  isolated and PROVEN end-to-end on the CM4 side.** RACE `0x0E06`
+  subcmd `0x0F` is parsed by fn `0x0824D820` (gain = `ldrsh
+  [pkt+0xC]`, selector byte = `[pkt+0xE]`) and applied by fn
+  `0x0824D420`, which posts the gain into the audio-common ANC event
+  machinery (event 8 via fn `0x082FBECC`, or queued event `0x6B`
+  while streaming); the `anc_control` apply function (`0x082F981C`,
+  driven by `audio_common_ANC_handler`) then reads the current gain
+  set from the ANC context (`0x142470A4`) via getter `0x082F83E0`
+  and sends **CCNI msgid `0x0D33`, param `0x063F`, word1 → 12-byte
+  block of six s16 gain values** to the DSP, waiting for its ack.
+  The CM4 RX handler has an explicit `0x0D33–0x0D35` case
+  (`0x081DA5A6`), so the DSP speaks this family back. What remains
+  PLAUSIBLE is only the last hop: which DSP-side gain the six s16
+  values land on (§9.5).
 
 ### 3.3 `0xE1E0` byte-1 "filter" selector → OMIX / config-code selection — **NO MAPPING FOUND**
 
@@ -265,12 +280,18 @@ are CM4-side and the DSP dispatch opcode is not isolated (§4), so the
 grade is PLAUSIBLE, not PROVEN. For the optimization loop these are
 read-only observables, not tuning inputs.
 
-### 3.8 PEQ group activation (`0x0900`, `0xE401`/`0xE402`) → DSP — **NO MAPPING FOUND (CM4 bookkeeping)**
+### 3.8 PEQ group activation (`0x0900`, `0xE401`/`0xE402`) → DSP — **CM4 bookkeeping (PROVEN); its resolved output IS delivered (PROVEN, §9)**
 
 The audio-path map and subset table are CM4-side registries that
 decide *which* coefficient record the CM4 loads/forwards; the DSP
 receives coefficients (§3.1), not group indices. No DSP-side group
-structure was found.
+structure was found. **Update (§9):** the resolution happens at
+apply time inside `aud_set_peq_param` (`0x08229A98`) via the
+`0xE401` manager (`0x08229784`) and serializer (`0x08229728`), and
+the resolved set is pushed to the DSP as **CCNI msgid `0x0052`**
+with a 16-byte descriptor staged in shared RAM, keyed by `0xE401` —
+so the group tables themselves stay CM4-side, but the delivery they
+gate is a real, isolated DSP message.
 
 ---
 
@@ -288,10 +309,16 @@ structure was found.
    CM4↔DSP shared RAM the app demonstrably touches is the CCNI window
    `0x0428FC5C–0x0428FD5C`.
 3. Therefore **CCNI channel 0 is the only CM4→DSP control path**:
-   2-word messages, `msgid = word0 >> 16`, dense audio ID space
-   `0x8000–0x8Cxx` in the channel-0 handler `0x081DA06C` (all proven,
-   ibid. §3). DSP-side, the AUDIO CCNI callback machinery is at file
-   `0x322F4` (`anc-control-path.md` §5).
+   2-word messages, `msgid = word0 >> 16` (all proven, ibid. §3).
+   DSP-side, the AUDIO CCNI callback machinery is at file `0x322F4`
+   (`anc-control-path.md` §5). **Correction to the earlier reading
+   of the ID space (§9):** the `0x8000–0x8Cxx` range visible in the
+   channel-0 handler `0x081DA06C` is the DSP→CM4 *report* family.
+   CM4→DSP **sends** use a small message enum (observed
+   `0x0002–0x0D35`): one funnel function builds
+   `word0 = id << 16 | param16`, `word1 = arg`, and the RX handler
+   dispatches the same small IDs (explicit cases incl. `0x0D05`,
+   `0x0D07`, `0x0D33–0x0D35`) alongside the `0x8xxx` reports.
 
 **CM4-side readers (this task):** a u32 literal scan of the CM4 app
 segment surfaced the firmware's NVDM item registry table (raw offset
@@ -310,21 +337,16 @@ configuration items with flash-resident defaults. Two further facts:
   `0xE410`, `0xE42B`, `0xE449` (§3.1).
 * `0xE1E0` and `0xE440` have stock NVDM records (§1) but no registry
   table entry found — they are likewise runtime-managed items rather
-  than flash-default items. No CCNI send site could be tied to a
-  specific key reader in this pass: **the exact msgids that carry the
-  ANC gain and the PEQ coefficients inside the `0x8xxx` space are
-  NO MAPPING FOUND.** The step that settles it is a targeted
-  disassembly of the CM4 `anc_control` cluster (`0x082F9000–0x082FD000`
-  flash, whose existence and NVDM-flash helpers are proven, ibid. §4)
-  and of the RACE `0x0E03`/`0x0E06` handlers' call graph into
-  `ccni_send`.
+  than flash-default items. **The exact msgids are now isolated
+  (§9): PEQ = `0x0052`, ANC gain/config = `0x0D33`** — both in the
+  small send enum, not the `0x8xxx` space (that space is the
+  DSP→CM4 report direction).
 
 **Conclusion:** the host controls are **not** a CM4-side post-gain
 only. The PEQ surface terminates in a real DSP-side PEQ engine and the
 ANC gain surface has a real DSP-side ramped-gain mechanism to land on;
-both necessarily traverse CM4→CCNI channel 0. Latency and chime are
-genuinely CM4-only. The one unproven link is the per-parameter CCNI
-msgid, not the existence of the path.
+both traverse CM4→CCNI channel 0 on the isolated msgids in §9.
+Latency and chime are genuinely CM4-only.
 
 ---
 
@@ -336,8 +358,8 @@ stay inside the documented safe caps):
 
 | Surface | Parameters the loop can sweep | Units | Grade |
 |---|---|---|---|
-| PEQ (music path, DSP DSO #10) | 10 bands × (freq, gain, Q, type) per rate (44.1/48 kHz), packed Q31/Q30/Q31/+Q30/+Q31 with Q26 master | exact fixed-point shorts | format PROVEN, DSP delivery PLAUSIBLE |
-| ANC trim | ANC gain −6…+3 dB, PassThru gain −6…+6 dB, 0.01 dB steps, live via `0x0E06/0x0F` or persisted via `0xE1E0` | 0.01 dB | PLAUSIBLE landing on DSP ramped gains |
+| PEQ (music path, DSP DSO #10) | 10 bands × (freq, gain, Q, type) per rate (44.1/48 kHz), packed Q31/Q30/Q31/+Q30/+Q31 with Q26 master | exact fixed-point shorts | format PROVEN, DSP delivery PROVEN (msgid `0x0052`, §9) |
+| ANC trim | ANC gain −6…+3 dB, PassThru gain −6…+6 dB, 0.01 dB steps, live via `0x0E06/0x0F` or persisted via `0xE1E0` | 0.01 dB | delivery PROVEN (msgid `0x0D33`/`0x063F`, §9); landing on DSP ramped gains PLAUSIBLE |
 | Observables | env level (u8), FF/FB gain (0.01 dB), wind gain (0.01 dB), leakage seal codes per bud | as §1.6/1.7 | PLAUSIBLE DSP-originated |
 
 Explicitly **not** a tuning surface: the OMIX config tables/codes
@@ -361,7 +383,8 @@ maintainer's per-step approval and the project's hard safety rule:**
    behaviour).
 3. CM4 stores/loads the NVDM records (registry-proven items, §4) and
    forwards the live values to DSP0 over CCNI channel 0 (the only
-   path, §4) — per-parameter msgids still to be isolated.
+   path, §4) on the isolated msgids: PEQ `0x0052`, ANC `0x0D33`
+   (§9).
 4. DSP applies: PEQ2 DSO processes the coefficient set; ANC gains are
    applied through the timer-context ramp machinery.
    Factory ANC calibration (`0xE1E5`, `0xE1C0`) is **not** on this
@@ -386,9 +409,12 @@ descriptor model, §3.4).
 
 ## 8. Open items
 
-1. Per-parameter CCNI msgids (ANC gain, PEQ coef) in the `0x8xxx`
-   space → disassemble the CM4 `anc_control` cluster + RACE
-   `0x0E03`/`0x0E06` handlers (§4).
+1. ~~Per-parameter CCNI msgids (ANC gain, PEQ coef)~~ — **isolated,
+   §9** (PEQ `0x0052`; ANC `0x0D33` family). Remaining on this axis:
+   the DSP-side consumers — what the DSP's `0x0052` handler does
+   with the staged descriptor's second-level pointer, and which
+   DSP gain fields the `0x0D33`/`0x063F` six-s16 block lands on
+   (§9.5).
 2. `PEQ2_PROC` coefficient consumption (Q-format inside DSO #10) →
    decompile DSO #10's `.text` (it is a standalone ELF with sections).
 3. `0xE449`'s rateId-3 table and the `0xE410` vs `0xE42B`/`0xE449`
@@ -396,3 +422,189 @@ descriptor model, §3.4).
 4. Whether the CM4 translates the `0xE1E0` byte-1 selector into OMIX
    states → same cluster as (1); DSP-side correspondence is
    NO MAPPING FOUND regardless (§3.3).
+
+---
+
+## 9. CCNI message map — ANC gain & PEQ isolated (msgid isolation pass)
+
+All addresses are S865 flash XIP (`0x081CA000` base). Every claim
+below is from direct disassembly of the stock image this pass; the
+functions named were read in full or at every relevant call site.
+
+### 9.1 The send machinery (PROVEN)
+
+Three layers, all CM4-side:
+
+* **Funnel** — fn `0x081D92F8` is the *only* builder of channel-0
+  audio messages. It forms `word0 = (r0 << 16) | r1`,
+  `word1 = r2`, and calls `ccni_send` (veneer `0x08309870`) with
+  event word `0x01020000` (channel 0). A raw BL scan of the whole
+  segment finds exactly **one** caller of the funnel.
+* **Wrapper** — fn `0x081D9428(id, param, word1, wait_flag)` is that
+  caller. It classifies the id into slots of the session state
+  struct at `0x14206D78` with per-class in-flight flag bytes at
+  `0x1420A264 + 0x108…`, forwards the id **unchanged** to the
+  funnel, and if `wait_flag ≠ 0` polls the class flag with a
+  millisecond timeout (udiv-by-1000 loop) until the DSP's reply
+  clears it. 116 call sites segment-wide.
+* **Staging helper** — fn `0x081D96B0(src, len ≤ 0x200, class)`
+  memcpy's a bulk payload into the shared sysram window at
+  **`0x04258500 + class_offset`** (class 7 → +0x200, 6 → +0x400,
+  2 → +0x600, default → +0) and returns that address, which becomes
+  the message's word1. It refuses (logs + returns 0) if the class's
+  in-flight flag is still set. So bulk data does **not** travel in
+  the 2-word message: the message carries a shared-RAM address and
+  the DSP reads the block itself.
+
+**ID space (corrects the earlier reading):** CM4→DSP ids are a
+small enum — observed sends: `0x02, 0x10, 0x12, 0x13, 0x20–0x25,
+0x40–0x42, 0x4B, 0x50, 0x52, 0x54, 0x55, 0x58, 0x70, 0x72, 0x201,
+0x301, 0x401, 0x409, 0x501, 0x601, 0x701, 0x704, 0x806, 0x807,
+0xC01, 0xC04, 0xD31, 0xD33`. The RX handler `0x081DA06C` dispatches
+the same small ids (explicit cases `0x0D05`, `0x0D07`,
+`0x0D33–0x0D35` at `0x081DA5A6`, …) **plus** the `0x8000–0x8Cxx`
+family, which is therefore the DSP-originated report space, not
+the send space. **ELIMINATED:** any ANC/PEQ send in the `0x8xxx`
+space; the three direct `ccni_send` users outside the funnel
+(`0x082327BC`, `0x08232FB0` — a channel-5 send, `0x082350FC`) for
+these two parameters (no path from the ANC/PEQ code reaches them).
+
+### 9.2 PEQ — msgid `0x0052` (PROVEN)
+
+| Field | Value |
+|---|---|
+| msgid | `0x0052` |
+| word0 | `0x0052 << 16 \| param16` — param = caller-supplied phase/context id (the PEQ apply caller's arg) |
+| word1 | shared-RAM address returned by the staging helper (`0x04258500` for the class used), pointing at a **16-byte descriptor** |
+| descriptor | `{+0: ptr to serialized coefficient block, +4: u16 0xE401 (path-map key), +6: u8 1, +7: u8 phase, +8: u32, +0xC: u8 enable}` — built by `aud_peq_realtime_update` from its ctx struct; `aud_set_peq_param` builds the same shape on its stack |
+| senders | `aud_peq_realtime_update` `0x08229930` (site `0x08229A06`); `aud_set_peq_param` `0x08229A98` (sites `0x08229AC4` — word1 = 0, enable/disable-only form — and `0x08229B2C` — full form) |
+| wait | `wait_flag = 1` at all three sites (ack-tracked) |
+| trigger | **Live, on parameter set.** `aud_set_peq_param` is called from the audio command layer (sites `0x082240DC`, `0x0825832`, `0x0825852`, `0x0825B78`, `0x082A472`); it resolves the active group at apply time via the `0xE401` manager (`0x08229784`) and serializer (`0x08229728`), then chains into `aud_peq_realtime_update` (site `0x08229B72`). Not boot-only; nothing in the path defers to stream start. The log strings in both functions (`PEQ phase:%d enable:%d realtime` / `… nvkey:0x%x`) confirm the realtime-vs-persisted split. |
+| coefficient format | The serialized block behind the descriptor pointer is built from the resolved `0xE402` coef record — the §1.5/§3.1 packing (PROVEN format). The descriptor's first word pointing into CM4 heap, and the DSP dereferencing it, is PLAUSIBLE (heap is sysram; the first-level staging is PROVEN). |
+
+The persisted side stays as §3.8 described: NVKEY writes to
+`0xE42C…0xE42F` are performed by the PEQ persistence functions
+(`0x0822A10C` family); the slots are never named by immediate in
+the apply path — resolution goes through `0xE401`/`0xE402`, which
+is why no `0xE42C` literal exists anywhere in the image.
+
+### 9.3 ANC gain — msgid `0x0D33` family (PROVEN sends; landing PLAUSIBLE)
+
+The RACE chain, every link disassembled:
+
+1. **Parse** — fn `0x08252064` accepts RACE cmd `0x0E06` and routes
+   payload-bearing subcmds `0x0A/0x0B/0x0F` to fn `0x0824D820`.
+   Subcmd `0x0F` branch (`0x0824D8F8`): `gain = ldrsh [pkt+0xC]`
+   (the int16 0.01 dB value), selector = byte `[pkt+0xE]`; calls
+   the apply fn with `(state->ctx, gain)`; the response echoes
+   `[status, 0x0F, gain_lo, gain_hi, selector]` — matching §1.1.
+2. **Apply** — fn `0x0824D420(ctx, gain)`: gated on a busy byte in
+   the DSP-control state struct (`0x1423AF58 + 0xA`; nonzero →
+   reject). Stores the gain at `state + 8` (the same field subcmd
+   `0x0A` reads back as "current gain"). Then either (streaming
+   state `0x40` active) posts queued event `0x6B` carrying
+   `{ctx, gain}` via fn `0x0825576C`, or calls fn `0x082FD8AE`
+   directly.
+3. **Event** — fn `0x082FD8AE(gain, ctx)`: gain `0x7FFF` is a
+   no-op sentinel; otherwise fn `0x082FBECC` builds the 0x54-byte
+   audio-common event struct (event id **8**, subtype 3, gain as
+   s16 at struct `+0x1C`) and dispatches it through the callback
+   pointer at `0x14208D18` — the same dispatcher the rest of the
+   ANC event family uses.
+4. **DSP push** — the `anc_control` apply function `0x082F981C`
+   (called 7× from `audio_common_ANC_handler` `0x082FDC7C`)
+   collects the current gain set from the ANC context
+   (`0x142470A4`) via getter `0x082F83E0` and sends:
+
+| Field | Value |
+|---|---|
+| msgid | `0x0D33` |
+| param (runtime gain) | `0x063F` |
+| word1 | pointer to a 12-byte block: **six s16 gain values** for getter indices `{0, 1, 2, 3, 6, 7}` (heap block in shared sysram; sent when the ANC state byte `[ctx+0x1A9] ≠ 1`) |
+| sender | fn `0x082F981C`, site `0x082F9BC4`; `wait_flag = 1` |
+| trigger | **Live, event-driven**: on the ANC event flow (mode/gain changes, stream RESUME) — not deferred to next boot; if ANC is inactive the gain simply sits in the context (and in the persisted `0xE1E0` record, written by the flash-helper family, not by the gain handler itself) and is included in the next apply. |
+
+Sibling `0x0D33` uses (same family, context for the emulator):
+param `0xB000` + word1 = staging-helper address of a **0x1E0-byte
+ANC config block** sourced from NVKEY `0xE1E8` (fn `0x082FBF0C`,
+site `0x082FBF86`; called from the calibration/init flow
+`0x082FF52C`); and the per-item upload loop fn `0x082F8B70`, which
+sends five `0xBC`-byte config items with param `0x1000 | item-bits`
+and word1 = item block address. Fn `0x082FBBB0` sends the related
+msgid `0x0D31` (site `0x082FBC90`) from the same handler flow.
+
+**Grades:** the full CM4 chain and both `0x0D33` payloads —
+**PROVEN**. DSP consumption of the family — **PROVEN** at the
+protocol level (explicit `0x0D33–0x0D35` case in the CM4 RX
+handler; all sends wait for ack). Which DSP-side gain fields the
+six s16 values land on — **PLAUSIBLE** (§3.2's ramped-gain
+machinery is the only candidate landing; the values are read from
+the same ANC context tables the getter exposes, in the DSP's
+fixed-point, not in 0.01 dB — the conversion lives in the
+`anc_control` context maintenance, not in the send path).
+
+### 9.4 Emulator consequence — CCNI model spec
+
+For the integrated emulator (`emulator/soc.ts` / `dspCore.ts`) so
+the optimization loop can drive tuning into the Xtensa core:
+
+1. **Message format:** channel-0 sends are 2 words:
+   `word0 = id << 16 | param16`, `word1 = arg`. Implement the id
+   space as the small enum (§9.1), *not* `0x8xxx`; reserve
+   `0x8000–0x8Cxx` for DSP→CM4 reports.
+2. **Ack semantics:** sends with `wait_flag = 1` (all ANC/PEQ
+   sends) must complete only when the DSP side posts a reply with
+   the same id, clearing the sender's per-class in-flight flag
+   (`0x1420A264 + 0x108…` classes: default class for `0x0D33`,
+   class of id-range `0x600–0x61F` etc. per the wrapper table);
+   the CM4 wait loop times out in ms — the model must reproduce
+   the timeout, not block forever (fail-faithful: a DSP that
+   never replies must surface as the firmware-visible stall).
+3. **Shared staging window:** implement `0x04258500 + {0, 0x200,
+   0x400, 0x600}` as DSP-readable shared RAM with the helper's
+   rules: ≤ 0x200 bytes per message, one in-flight block per
+   class. word1 values in this window are addresses the DSP
+   dereferences; word1 values elsewhere in sysram (the
+   `0x0D33`/`0x063F` gain block, the `0xBC` item blocks) are
+   likewise direct pointers — the DSP model needs read access to
+   the whole shared sysram range, not just the CCNI window.
+4. **Loop entry points:** to sweep ANC gain, drive msgid
+   `0x0D33`, param `0x063F`, word1 → six-s16 block (indices
+   0,1,2,3,6,7 of the gain table — the loop must work in the
+   firmware's fixed-point gain units, calibrated against the
+   0.01 dB host value via the context tables, not assume 0.01 dB
+   on the wire). To sweep PEQ, drive msgid `0x0052` with the
+   16-byte descriptor staged at `0x04258500`, its first word
+   pointing at a coefficient block in the §1.5 packing. Both are
+   **live** (no stream restart needed in the model), matching the
+   firmware's event-driven apply.
+5. **Do not model** the w1–w4 HAL descriptors (§3.4) or the OMIX
+   config codes (§3.3) as loop inputs; they are not on this path.
+
+### 9.5 What remains un-isolated from static analysis
+
+* The DSP-side handlers themselves: what the Xtensa code does on
+  receipt of `0x0052` (in particular whether it dereferences the
+  descriptor's coefficient pointer directly) and of
+  `0x0D33`/`0x063F` (which gain registers the six s16 values
+  update, and their fixed-point scaling). Settling this needs the
+  DSP CCNI dispatch decompiled (callback machinery at DSP file
+  `0x322F4`) — a DSP-track task, now with exact ids to look for.
+* The queued event `0x6B` consumer (fn `0x0825576C`'s queue) was
+  identified but not traced to its handler; the direct path
+  (event 8) proves the same endpoint, so this does not gate the
+  message map.
+* The RACE `0x0E03` parser itself was not disassembled; the PEQ
+  apply mechanism and its command-layer callers are proven, the
+  last hop from the `0x0E03` frame to `aud_set_peq_param` is
+  PLAUSIBLE (caller sites sit in the same command module, in
+  per-rate pairs consistent with the §1.5 payload).
+* No functions were promoted to byte-identical in this pass
+  (ledger delta 0): the traced functions live in census gaps
+  (`0x08229930`, `0x08229A98`, `0x082F981C`) or heuristic extents,
+  and the message map — this section — was the deliverable. The
+  disassembled set (`0x081D92F8`, `0x081D9428`, `0x081D96B0`,
+  `0x08229930`, `0x08229A98`, `0x0824D820`, `0x0824D420`,
+  `0x082F83E0`, `0x082F8B70`, `0x082F981C`, `0x082FBF0C`,
+  `0x082FBECC`, `0x082FD8AE`) is the promotion candidate list for
+  the next decomp tranche.
