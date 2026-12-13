@@ -588,11 +588,18 @@ const EN = {
   "eq.shareCodeCopied": "Share code copied",
   "eq.sharesAs":
     "Shares as “{name}”, all 10 bands with frequency, gain, Q and on/off.",
-  "eq.importCode": "Import a share code",
+  "eq.importCode": "Import share code or AutoEQ .txt",
   "eq.loadedToast": "Loaded “{name}”",
-  "eq.importModalTitle": "Import EQ share code",
+  "eq.importModalTitle": "Import EQ curve",
   "eq.loadCurve": "Load curve",
-  "eq.pastePrompt": "Paste a code starting with",
+  "eq.pastePrompt": "Paste an",
+  "eq.pastePromptAutoEq": "code or AutoEQ / Squiglink .txt filters:",
+  "eq.uploadTxt": "Upload .txt",
+  "eq.autoeqDetected": "AutoEQ / EqualizerAPO ({count} bands)",
+  "eq.autoeqPreamp": "Preamp {val} (auto-headroom handles clipping on buds)",
+  "eq.autoeqTruncated": "Loaded first 10 filters ({dropped} omitted)",
+  "eq.autoeqSkipped": "Skipped {count} unsupported filter(s)",
+  "eq.fileTooLarge": "File is too large (max 128 KB for EQ text files).",
 
   // Identity Tab
   "identity.passportEyebrow": "Device passport",
@@ -1039,6 +1046,26 @@ const EN = {
     "Staged and verified on both buds. Commit to swap it in and reboot.",
   "firmware.discard": "Discard",
   "firmware.commitReboot": "Commit & Reboot",
+
+  // Pre-flash settings backup & restore
+  "backup.eyebrow": "Pre-flash safety · JSON snapshot",
+  "backup.title": "Settings Backup & Restore",
+  "backup.desc":
+    "Export Case Chime, gestures, A2DP latency, chime volume, ANC gain trim, Bluetooth name, and custom EQ slots before flashing so you can restore everything in one click after an NVDM reset.",
+  "backup.exportBtn": "Backup JSON",
+  "backup.loadBtn": "Load backup",
+  "backup.exportSuccess": "Settings backup downloaded",
+  "backup.exportFailed": "Settings backup failed",
+  "backup.restoreFailed": "Settings restore failed",
+  "backup.loadedMeta":
+    "{settings} controls · {dsp} DSP tunings · {eqSlots} custom EQ slot(s)",
+  "backup.restoreNameOption": "Also restore Bluetooth name (“{name}”)",
+  "backup.restoreBtn": "Restore to Buds",
+  "backup.restoreSummaryToast":
+    "Restored {restored} setting(s) ({unchanged} already matched)",
+  "backup.restoreReportLine":
+    "Restored {restored} · Unchanged {unchanged} · Skipped {skipped}",
+  "backup.fileTooLarge": "Backup file is too large (max 256 KB).",
 } as const;
 
 export type MessageKey = keyof typeof EN;
@@ -1600,11 +1627,18 @@ const ZH: Record<MessageKey, string> = {
   "eq.shareCodeCopied": "分享码已复制",
   "eq.sharesAs":
     "导出名称「{name}」，包含全部 10 段频点、增益、Q 值与开关状态。",
-  "eq.importCode": "导入 EQ 分享码",
+  "eq.importCode": "导入分享码或 AutoEQ .txt",
   "eq.loadedToast": "已加载「{name}」",
-  "eq.importModalTitle": "导入 EQ 分享码",
+  "eq.importModalTitle": "导入 EQ 曲线",
   "eq.loadCurve": "加载曲线",
-  "eq.pastePrompt": "粘贴以该前缀开头的分享码：",
+  "eq.pastePrompt": "粘贴分享码",
+  "eq.pastePromptAutoEq": "或 AutoEQ / Squiglink 参数均衡 .txt：",
+  "eq.uploadTxt": "导入 .txt",
+  "eq.autoeqDetected": "已识别 AutoEQ / EqualizerAPO（{count} 段）",
+  "eq.autoeqPreamp": "原文件 Preamp {val}（耳机写入时将自动防削波）",
+  "eq.autoeqTruncated": "已加载前 10 段滤波器（其余 {dropped} 段已省略）",
+  "eq.autoeqSkipped": "已跳过 {count} 个不支持的滤波器类型",
+  "eq.fileTooLarge": "文件过大（EQ 文本文件上限为 128 KB）。",
 
   // Identity Tab
   "identity.passportEyebrow": "设备档案",
@@ -2033,6 +2067,26 @@ const ZH: Record<MessageKey, string> = {
   "firmware.stagedNotice": "双耳均已写入并校验通过，点击下方按钮立即生效并重启。",
   "firmware.discard": "放弃更新",
   "firmware.commitReboot": "生效并重启",
+
+  // Pre-flash settings backup & restore
+  "backup.eyebrow": "刷机前备份 · JSON 快照",
+  "backup.title": "配置备份与恢复",
+  "backup.desc":
+    "刷机前一键导出充电仓提示音、手势、A2DP 延迟、提示音量、降噪增益、蓝牙名称和自定义 EQ 槽位，刷机重置 NVDM 后可一键恢复。",
+  "backup.exportBtn": "导出备份 JSON",
+  "backup.loadBtn": "加载备份",
+  "backup.exportSuccess": "配置备份已下载",
+  "backup.exportFailed": "导出配置备份失败",
+  "backup.restoreFailed": "恢复配置失败",
+  "backup.loadedMeta":
+    "{settings} 项控制设置 · {dsp} 项 DSP 参数 · {eqSlots} 个自定义 EQ 槽位",
+  "backup.restoreNameOption": "同时恢复蓝牙名称（「{name}」）",
+  "backup.restoreBtn": "恢复到耳机",
+  "backup.restoreSummaryToast":
+    "已恢复 {restored} 项设置（{unchanged} 项原本一致）",
+  "backup.restoreReportLine":
+    "已恢复 {restored} · 无需改动 {unchanged} · 已跳过 {skipped}",
+  "backup.fileTooLarge": "备份文件过大（JSON 备份上限为 256 KB）。",
 };
 
 export const MESSAGES: Record<Locale, Record<MessageKey, string>> = {

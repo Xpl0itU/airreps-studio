@@ -7,9 +7,13 @@ import {
   type ReactNode,
 } from "react";
 import {
+  ChevronDown,
+  ChevronRight,
   CircleCheck,
   CloudDownload,
   Copy,
+  Database,
+  Download,
   FileUp,
   FlaskConical,
   HardDriveDownload,
@@ -29,16 +33,33 @@ import {
   HUILIAN_MIN_BATTERY_PERCENT,
   buildDemoHuilianUpPackage,
   checkHuilianOtaPreflight,
+  checkHuilianSafetyGates,
+  dumpHuilianFirmware,
   flashHuilianOta,
+  isHuilianVersionDateOk,
+  normalizeHuilianProductMode,
   parseHuilianUpPackage,
+  readHuilianLivePartitionTable,
+  type HuilianDumpMode,
+  type HuilianFirmwareDumpResult,
+  type HuilianFlashReadProgress,
+  type HuilianLivePartitionTable,
   type HuilianOtaPreflightResult,
   type HuilianOtaProgress,
   type HuilianOtaResult,
   type HuilianUpPackageInfo,
 } from "../lib/huilianFota";
+import type { CommunityFirmwareEntry } from "../lib/models";
 import { Button, Card, CheckItem, ProgressBar, Spinner } from "./ui";
 import { copyText, cx, formatBytes, hex16, hex32 } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
+
+export interface HuilianCatalogPackage {
+  entry: CommunityFirmwareEntry;
+  fileName: string;
+  bytes: Uint8Array<ArrayBuffer>;
+  loadedAt: number;
+}
 
 type FlashState =
   | { phase: "idle" }
@@ -58,7 +79,27 @@ function stepIndex(stage: HuilianOtaProgress["stage"]): number {
   return STEPS.findIndex((s) => s.stages.includes(stage));
 }
 
-export function HuilianFotaCard() {
+function downloadBlob(bytes: Uint8Array, filename: string): void {
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  const blob = new Blob([copy.buffer], { type: "application/octet-stream" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function HuilianFotaCard({
+  catalogPackage,
+  onClearCatalogPackage,
+}: {
+  catalogPackage?: HuilianCatalogPackage | null;
+  onClearCatalogPackage?: () => void;
+} = {}) {
   const { session, toast, setFotaLock, patchHlInfo, refreshBattery, pending } =
     useSession();
   const { t } = useI18n();
@@ -66,13 +107,20 @@ export function HuilianFotaCard() {
 
   const [file, setFile] = useState<File | null>(null);
   const [pkg, setPkg] = useState<HuilianUpPackageInfo | null>(null);
+  const [loadedCatalogEntry, setLoadedCatalogEntry] =
+    useState<CommunityFirmwareEntry | null>(null);
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [ack, setAck] = useState(false);
+  const [preserveLiveEq2p, setPreserveLiveEq2p] = useState(true);
   const [preflight, setPreflight] = useState<HuilianOtaPreflightResult | null>(
     null,
   );
+  const [liveTable, setLiveTable] = useState<HuilianLivePartitionTable | null>(
+    null,
+  );
+  const [liveTableError, setLiveTableError] = useState<string | null>(null);
   const [checkingPreflight, setCheckingPreflight] = useState(false);
   const [preflightError, setPreflightError] = useState<string | null>(null);
   const [otaChecking, setOtaChecking] = useState(false);
@@ -86,10 +134,22 @@ export function HuilianFotaCard() {
   } | null>(null);
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
 
-  const abortRef = useRef<AbortController | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  // Advanced read-only C0 83 firmware dumper
+  const [dumpOpen, setDumpOpen] = useState(false);
+  const [dumping, setDumping] = useState(false);
+  const [dumpProgress, setDumpProgress] = useState<
+    (HuilianFlashReadProgress & { label: string }) | null
+  >(null);
+  const [dumpResult, setDumpResult] =
+    useState<HuilianFirmwareDumpResult | null>(null);
+  const [dumpError, setDumpError] = useState<string | null>(null);
 
-  const busy = flash.phase === "flashing";
+  const abortRef = useRef<AbortController | null>(null);
+  const dumpAbortRef = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const appliedCatalogAtRef = useRef<number | null>(null);
+
+  const busy = flash.phase === "flashing" || dumping;
   useEffect(() => {
     setFotaLock(busy);
   }, [busy, setFotaLock]);
@@ -99,6 +159,7 @@ export function HuilianFotaCard() {
     if (!huilian || busy) return;
     setCheckingPreflight(true);
     setPreflightError(null);
+    setLiveTableError(null);
     try {
       const res = await checkHuilianOtaPreflight(huilian.hl, {
         minBatteryPercent: HUILIAN_MIN_BATTERY_PERCENT,
@@ -111,6 +172,14 @@ export function HuilianFotaCard() {
         leftConnected: res.leftConnected,
         rightConnected: res.rightConnected,
       });
+      try {
+        const table = await readHuilianLivePartitionTable(huilian.hl);
+        setLiveTable(table);
+        setLiveTableError(null);
+      } catch (e) {
+        setLiveTable(null);
+        setLiveTableError(errorMessage(e));
+      }
     } catch (e) {
       setPreflightError(errorMessage(e));
     } finally {
@@ -124,6 +193,10 @@ export function HuilianFotaCard() {
     setOtaError(null);
     setOtaChecking(false);
     setOtaDownloading(null);
+    setLiveTable(null);
+    setLiveTableError(null);
+    setDumpResult(null);
+    setDumpError(null);
     if (!sessionId) {
       setPreflight(null);
       return;
@@ -132,6 +205,67 @@ export function HuilianFotaCard() {
     // Only auto-run once per Huilian connection
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
+
+  // 1-click Load & Verify from the catalog in FirmwareTab
+  const connectedProductModel = huilian?.info.productModel ?? null;
+  useEffect(() => {
+    if (!catalogPackage || !huilian) return;
+    if (appliedCatalogAtRef.current === catalogPackage.loadedAt) return;
+    appliedCatalogAtRef.current = catalogPackage.loadedAt;
+    let cancelled = false;
+    void (async () => {
+      setParsing(true);
+      setParseError(null);
+      setFlash({ phase: "idle" });
+      setAck(false);
+      setPkg(null);
+      setLoadedCatalogEntry(null);
+      const nextFile = new File(
+        [catalogPackage.bytes],
+        catalogPackage.fileName,
+        { type: "application/octet-stream" },
+      );
+      setFile(nextFile);
+      try {
+        if (
+          catalogPackage.entry.huilianProductMode &&
+          (!connectedProductModel ||
+            normalizeHuilianProductMode(connectedProductModel) !==
+              normalizeHuilianProductMode(
+                catalogPackage.entry.huilianProductMode,
+              ))
+        ) {
+          throw new Error(
+            `Blocked: ${catalogPackage.entry.version} strictly targets "${catalogPackage.entry.huilianProductMode}", but your earbuds report "${connectedProductModel ?? "unknown"}".`,
+          );
+        }
+        const parsed = await parseHuilianUpPackage(catalogPackage.bytes);
+        if (
+          catalogPackage.entry.sha256 &&
+          parsed.sha256.toLowerCase() !==
+            catalogPackage.entry.sha256.toLowerCase()
+        ) {
+          throw new Error(
+            "Catalog Huilian .up image failed SHA-256 verification. Do not flash it.",
+          );
+        }
+        if (cancelled) return;
+        setPkg(parsed);
+        setLoadedCatalogEntry(catalogPackage.entry);
+      } catch (e) {
+        if (!cancelled) {
+          setParseError(errorMessage(e));
+        }
+      } finally {
+        if (!cancelled) {
+          setParsing(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [catalogPackage, huilian, connectedProductModel]);
 
   const checkStarfunOta = async () => {
     if (!huilian || busy || otaChecking) return;
@@ -183,6 +317,8 @@ export function HuilianFotaCard() {
     if (busy) return;
     setFile(f);
     setPkg(null);
+    setLoadedCatalogEntry(null);
+    onClearCatalogPackage?.();
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
@@ -209,6 +345,8 @@ export function HuilianFotaCard() {
     if (busy) return;
     setFile(null);
     setPkg(null);
+    setLoadedCatalogEntry(null);
+    onClearCatalogPackage?.();
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
@@ -239,9 +377,38 @@ export function HuilianFotaCard() {
     batteryRight >= HUILIAN_MIN_BATTERY_PERCENT;
 
   const otaFlagOk = preflight?.otaSupported === true;
-  const imageOk = pkg !== null;
+  const versionDateOk = huilian
+    ? isHuilianVersionDateOk(
+        huilian.info.firmwareVersion,
+        huilian.info.productModel,
+      )
+    : false;
+  const safetyGates =
+    huilian && pkg
+      ? checkHuilianSafetyGates({
+          pkg,
+          livePartitionTable: liveTable,
+          deviceProductModel: huilian.info.productModel,
+          deviceChipModel: huilian.info.chipModel,
+          deviceFirmwareVersion: huilian.info.firmwareVersion,
+          isDemo: huilian.kind === "demo",
+        })
+      : null;
+  const imageOk = pkg !== null && Boolean(safetyGates?.crcIntegrityOk);
+  const partitionLockOk = Boolean(safetyGates?.partitionLockOk);
+  const modelChipLockOk = Boolean(
+    safetyGates?.productModeOk && safetyGates?.chipLockOk,
+  );
   const allOk =
-    Boolean(huilian) && bothConnected && batteryOk && otaFlagOk && imageOk;
+    Boolean(huilian) &&
+    bothConnected &&
+    batteryOk &&
+    otaFlagOk &&
+    versionDateOk &&
+    imageOk &&
+    partitionLockOk &&
+    modelChipLockOk &&
+    Boolean(safetyGates?.ok);
 
   const batteryDetail: ReactNode = !huilian ? (
     t("huilianFota.connectFirst")
@@ -311,6 +478,13 @@ export function HuilianFotaCard() {
       const result = await flashHuilianOta(huilian.hl, pkg, {
         signal: ctrl.signal,
         minBatteryPercent: HUILIAN_MIN_BATTERY_PERCENT,
+        livePartitionTable: liveTable,
+        enforceLivePartitionLock: true,
+        expectedProductModel: huilian.info.productModel,
+        expectedChipModel: huilian.info.chipModel,
+        expectedDeviceVersion: huilian.info.firmwareVersion,
+        isDemo: huilian.kind === "demo",
+        preserveLiveEq2p,
         onProgress: (p) => {
           last = p;
           setFlash((prev) =>
@@ -336,8 +510,8 @@ export function HuilianFotaCard() {
         tone: "success",
         title: `${result.sideLabel} updated to v${result.version}`,
         body: result.needsSecondBudPass
-          ? "Wait for the bud to reboot, then reconnect and run the same .up file for the second bud."
-          : "Place both buds in the case and close the lid for 5 seconds.",
+          ? `${result.eq2pPreserved ? "Live EQ2P calibration preserved. " : ""}Wait for the bud to reboot, then reconnect and run the same .up file for the second bud.`
+          : `${result.eq2pPreserved ? "Live EQ2P calibration preserved. " : ""}Place both buds in the case and close the lid for 5 seconds.`,
       });
     } catch (e) {
       const cancelled = ctrl.signal.aborted;
@@ -350,6 +524,48 @@ export function HuilianFotaCard() {
       });
     } finally {
       abortRef.current = null;
+    }
+  };
+
+  const startDump = async (mode: HuilianDumpMode) => {
+    if (!huilian || busy) return;
+    const ctrl = new AbortController();
+    dumpAbortRef.current = ctrl;
+    setDumping(true);
+    setDumpError(null);
+    setDumpResult(null);
+    setDumpProgress({
+      bytesRead: 0,
+      bytesTotal: 200,
+      percent: 0,
+      etaSeconds: null,
+      label: "Starting read-only C0 83 flash dump…",
+    });
+    try {
+      const res = await dumpHuilianFirmware(huilian.hl, {
+        mode,
+        chipModel: huilian.info.chipModel,
+        productModel: huilian.info.productModel,
+        firmwareVersion: huilian.info.firmwareVersion,
+        signal: ctrl.signal,
+        onProgress: (p) => setDumpProgress(p),
+      });
+      setLiveTable(res.liveTable);
+      setLiveTableError(null);
+      setDumpResult(res);
+      downloadBlob(res.bytes, res.suggestedFileName);
+      toast({
+        tone: "success",
+        title: "Huilian firmware dump saved",
+        body: `${res.suggestedFileName} (${formatBytes(res.bytes.length)}) downloaded cleanly via C0 83.`,
+      });
+    } catch (e) {
+      setDumpError(
+        ctrl.signal.aborted ? "Huilian firmware dump cancelled." : errorMessage(e),
+      );
+    } finally {
+      dumpAbortRef.current = null;
+      setDumping(false);
     }
   };
 
@@ -522,7 +738,14 @@ export function HuilianFotaCard() {
                     variant="teal"
                     icon={FlaskConical}
                     onClick={async () => {
-                      const f = await buildDemoHuilianUpPackage();
+                      const f = await buildDemoHuilianUpPackage({
+                        version: 261212,
+                        firmwareKb: 8,
+                        productMode: huilian.info.productModel || "H2S Ultra",
+                        includePsmp: Boolean(liveTable?.psmp),
+                        otaPosition: liveTable?.otap?.offset,
+                        psmpPosition: liveTable?.psmp?.offset,
+                      });
                       void loadFile(f);
                     }}
                   >
@@ -568,8 +791,18 @@ export function HuilianFotaCard() {
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-ink-3">
                     {formatBytes(file.size)}
                     {pkg && (
-                      <span className="badge badge-hl !font-sans">
-                        Huilian .up · v{pkg.version}
+                      <>
+                        <span className="badge badge-hl !font-sans">
+                          Huilian .up · v{pkg.version}
+                        </span>
+                        <span className="badge badge-neutral !font-sans">
+                          {pkg.chipId || "?"} · {pkg.productMode || "Unknown mode"} · {pkg.flashSizeMb} MB
+                        </span>
+                      </>
+                    )}
+                    {loadedCatalogEntry && (
+                      <span className="badge badge-teal !font-sans">
+                        AirReps Catalog
                       </span>
                     )}
                   </div>
@@ -638,6 +871,10 @@ export function HuilianFotaCard() {
                   <dl className="kv mt-4">
                     <dt>{t("huilianFota.imageVersion")}</dt>
                     <dd>v{pkg.version}</dd>
+                    <dt>Chip / Mode</dt>
+                    <dd>
+                      {pkg.chipId || "—"} · {pkg.productMode ?? "—"} ({pkg.flashSizeMb} MB)
+                    </dd>
                     <dt>{t("huilianFota.fileSize")}</dt>
                     <dd>{formatBytes(pkg.fileSize)}</dd>
                     <dt>{t("huilianFota.otaPayload")}</dt>
@@ -647,10 +884,12 @@ export function HuilianFotaCard() {
                     </dd>
                     <dt>{t("huilianFota.transferChunks")}</dt>
                     <dd>{pkg.chunkCount}</dd>
-                    <dt>Index / FIRM / OTAP</dt>
+                    <dt>OTAP / PSMP</dt>
                     <dd className="!text-[11.5px]">
-                      {hex32(pkg.indexPosition)} · {hex32(pkg.firmwarePosition)}{" "}
-                      · {hex32(pkg.otaPosition)}
+                      {hex32(pkg.otaPosition)} ·{" "}
+                      {pkg.psmpPosition !== null
+                        ? hex32(pkg.psmpPosition)
+                        : "—"}
                     </dd>
                   </dl>
 
@@ -770,18 +1009,86 @@ export function HuilianFotaCard() {
               }
             />
             <CheckItem
+              ok={versionDateOk}
+              waiting={!huilian}
+              title="StarFun OTA version floor (isVersionDateOk)"
+              detail={
+                !huilian
+                  ? t("huilianFota.connectFirst")
+                  : versionDateOk
+                    ? `v${huilian.info.firmwareVersion} (${normalizeHuilianProductMode(huilian.info.productModel) === "a10" ? "> 220411" : "> 220408"} OK)`
+                    : `v${huilian.info.firmwareVersion || "unknown"} fails StarFun date floor (${normalizeHuilianProductMode(huilian.info.productModel) === "a10" ? "> 220411" : "> 220408"}).`
+              }
+            />
+            <CheckItem
               ok={imageOk}
               waiting={!file}
               title={t("huilianFota.checkImageTitle")}
               detail={
                 pkg
-                  ? `v${pkg.version} · CRC-16 ${hex16(pkg.crc16Ccitt)} · ${pkg.chunkCount}`
+                  ? `${safetyGates?.crcIntegrityDetail ?? `v${pkg.version}`} · CRC-16 ${hex16(pkg.crc16Ccitt)}`
                   : parseError
                     ? t("huilianFota.validationFailed")
                     : t("huilianFota.chooseUpHint")
               }
             />
+            <CheckItem
+              ok={partitionLockOk}
+              waiting={!huilian || (!pkg && checkingPreflight)}
+              title="On-chip OTAP / PSMP partition lock (C0 83)"
+              detail={
+                !huilian
+                  ? t("huilianFota.connectFirst")
+                  : checkingPreflight && !liveTable && !liveTableError
+                    ? "Reading live partition table at 0x3000…"
+                    : safetyGates
+                      ? safetyGates.partitionLockDetail
+                      : liveTable
+                        ? `Live ${liveTable.flashSizeMb ?? "?"} MB · OTAP ${liveTable.otap ? hex32(liveTable.otap.offset) : "—"}${liveTable.psmp ? ` · PSMP ${hex32(liveTable.psmp.offset)}` : ""}`
+                        : liveTableError
+                          ? `C0 83 read failed: ${liveTableError}`
+                          : "Choose a .up image to verify against live flash."
+              }
+            />
+            <CheckItem
+              ok={modelChipLockOk}
+              waiting={!huilian || !pkg}
+              title="Strict product_mode & SL6801 chip lock"
+              detail={
+                !huilian
+                  ? t("huilianFota.connectFirst")
+                  : !pkg
+                    ? `Device: ${huilian.info.productModel || "—"} (${huilian.info.chipModel || "—"})`
+                    : safetyGates
+                      ? !safetyGates.chipLockOk
+                        ? safetyGates.chipLockDetail
+                        : !safetyGates.productModeOk
+                          ? safetyGates.productModeDetail
+                          : `${safetyGates.productModeDetail} · ${safetyGates.chipLockDetail}`
+                      : "—"
+              }
+            />
           </ul>
+
+          {/* Preserve live EQ2P calibration toggle (default ON) */}
+          <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-well px-3.5 py-2.5 text-[12.5px] leading-relaxed text-ink-2">
+            <input
+              type="checkbox"
+              className="mt-0.5 size-4 flex-none accent-[#47c1bf]"
+              checked={preserveLiveEq2p}
+              disabled={busy}
+              onChange={(e) => setPreserveLiveEq2p(e.target.checked)}
+            />
+            <span>
+              <strong className="font-medium text-ink">
+                Preserve live EQ2P calibration via C0 83
+              </strong>{" "}
+              <span className="text-ink-3">
+                (recommended — backs up your earbuds’ current EQ2P partition and
+                splices it into the .up image before flashing)
+              </span>
+            </span>
+          </label>
 
           {/* Mandatory Discretion Advised acknowledgment checkbox */}
           <label
@@ -962,6 +1269,169 @@ export function HuilianFotaCard() {
           )}
         </div>
       </div>
+
+      {/* Advanced / Community Dump collapsible section (read-only C0 83) */}
+      {huilian && (
+        <div className="mt-6 border-t border-line pt-4">
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-3 text-left"
+            onClick={() => setDumpOpen((v) => !v)}
+          >
+            <div className="flex items-center gap-2">
+              {dumpOpen ? (
+                <ChevronDown size={15} className="text-ink-3" />
+              ) : (
+                <ChevronRight size={15} className="text-ink-3" />
+              )}
+              <Database size={14} className="text-teal" />
+              <span className="text-[13px] font-medium text-ink">
+                Advanced · Dump Huilian Firmware (C0 83)
+              </span>
+              <span className="badge badge-neutral">Read-Only</span>
+            </div>
+            <span className="text-[11.5px] text-ink-3">
+              {dumpOpen ? "Hide" : "For Pro 3 V7 / 377H3 & community modding"}
+            </span>
+          </button>
+
+          {dumpOpen && (
+            <div className="mt-3 rounded-xl border border-line bg-well p-4 text-[12.5px]">
+              <p className="leading-relaxed text-ink-2">
+                Safely read your earbuds’ stock partition table and SPI flash
+                using StarFun’s read-only{" "}
+                <code className="font-mono text-ink">C0 83</code> command —
+                nothing is written or erased. Ideal for Pro 3 V7 / Pro 2 V5.4 /
+                AirPods 4 Huilian (<code className="font-mono text-ink">377H3</code>)
+                owners sharing stock firmware dumps for community chime packs.
+              </p>
+
+              {liveTable && (
+                <div className="mt-3 rounded-lg border border-line bg-raised px-3 py-2 font-mono text-[11.5px] text-ink-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-ink">
+                    <span>
+                      Live flash: {liveTable.flashSizeMb ?? "?"} MB · v
+                      {liveTable.version} · {liveTable.partitionCount} partitions
+                    </span>
+                    <span className="text-ink-3">
+                      OTAP {liveTable.otap ? hex32(liveTable.otap.offset) : "—"}
+                      {liveTable.psmp
+                        ? ` · PSMP ${hex32(liveTable.psmp.offset)}`
+                        : ""}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-ink-3">
+                    {liveTable.partitions.map((p) => (
+                      <span key={`${p.tag}-${p.offset}`}>
+                        <strong className="text-ink-2">{p.tag}</strong>@
+                        {hex32(p.offset)} ({formatBytes(p.length)})
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  icon={Download}
+                  disabled={busy}
+                  onClick={() => void startDump("partition-table")}
+                >
+                  Dump Partition Table (0x3000)
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  icon={Download}
+                  disabled={busy}
+                  onClick={() => void startDump("tone-eq")}
+                >
+                  Dump TONE + EQ2P
+                </Button>
+                <Button
+                  size="sm"
+                  variant="teal"
+                  icon={Download}
+                  disabled={busy}
+                  onClick={() => void startDump("full-flash")}
+                >
+                  Dump Huilian Firmware (C0 83)
+                </Button>
+              </div>
+
+              {dumping && dumpProgress && (
+                <div className="mt-3 space-y-2">
+                  <div className="flex items-baseline justify-between gap-2 text-[12px] text-ink-2">
+                    <span className="truncate">{dumpProgress.label}</span>
+                    <span className="font-mono tabular-nums text-ink">
+                      {dumpProgress.percent}%
+                      {dumpProgress.etaSeconds !== null
+                        ? ` · ~${dumpProgress.etaSeconds}s`
+                        : ""}
+                    </span>
+                  </div>
+                  <ProgressBar percent={dumpProgress.percent} animated />
+                  <div className="flex items-center justify-between gap-2 text-[11.5px] text-ink-3">
+                    <span className="font-mono">
+                      {formatBytes(dumpProgress.bytesRead)} /{" "}
+                      {formatBytes(dumpProgress.bytesTotal)}
+                    </span>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      icon={X}
+                      onClick={() => dumpAbortRef.current?.abort()}
+                    >
+                      Cancel dump
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {dumpError && (
+                <div className="notice notice-bad mt-3 text-[12px]">
+                  <ShieldAlert size={14} className="mt-0.5 flex-none" />
+                  <span>{dumpError}</span>
+                </div>
+              )}
+
+              {dumpResult && !dumping && (
+                <div className="mt-3 rounded-lg border border-ok/30 bg-ok/[0.06] px-3 py-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 font-medium text-ok">
+                      <CircleCheck size={14} />
+                      <span>
+                        Saved {dumpResult.suggestedFileName} (
+                        {formatBytes(dumpResult.bytes.length)})
+                      </span>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      icon={Copy}
+                      onClick={async () => {
+                        if (await copyText(dumpResult.sha256)) {
+                          toast({
+                            tone: "info",
+                            title: "Dump SHA-256 copied",
+                          });
+                        }
+                      }}
+                    >
+                      Copy SHA-256
+                    </Button>
+                  </div>
+                  <div className="mt-1 font-mono text-[11px] break-all text-ink-3">
+                    sha-256 {dumpResult.sha256}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </Card>
   );
 }
