@@ -383,10 +383,30 @@ load-flaky fake-timer tests in `src/lib/protocol.test.ts`,
 which pass standalone (53/53 together with emulator.test.ts).
 
 **CUSTOM.v1 flags.** No claim in the CUSTOM.v1 listing changes
-(it is a v1.5.0-baseline build and says so). Noted for the next
-custom build: the listing should gain Charging Case Sounds (now
-in our source via this union), and the Gate-2 oracle baseline
-needs a conscious v1.5.0-vs-new-module decision.
+(it is a v1.5.0-baseline build and says so). Two consequences of
+the union, stated plainly:
+1. **The committed CUSTOM.v1 packages are now stale relative to
+   source.** The CI custom witness (`build-custom-firmware.sh`,
+   verified in local simulation after this merge) fails its
+   byte-compare — "rebuilt package hash differs from the
+   committed manifest" — because the source module gained the
+   case-sounds code while the committed packages predate it.
+   This is the expected result of the source change, not a build
+   defect (the segment gates all pass; Gate 2 included). The
+   witness is not in the deploy chain, so the site is unaffected.
+   Resolution is a deliberate custom-package rebuild from current
+   source (with the version-tag and listing decisions that
+   deserves), not a silent re-stamp under the .CUSTOM.v1 tag.
+2. **Hook placement follow-up.** The union put the case-sounds
+   code in the module, but `build_segment.py` does not yet place
+   the two new D3 hook sites (no `targets.json` entries), so a
+   source-built package has the case-sound state machine and the
+   0x3A bearer but not yet the post-registration push or the
+   0x0009 write hooks (catalogue §13.3). Wiring those placements
+   is named follow-up work for the port track, together with the
+   Gate-2 oracle-baseline decision (v1.5.0 vs the new module) and
+   the listing update (gain Charging Case Sounds) at the next
+   custom build.
 
 ## 9. Dispositions (Part II)
 

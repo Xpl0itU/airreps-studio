@@ -551,7 +551,15 @@ stated for a B1-only fix; B2/B3 remain design-only on both sides.
 source module (`decomp/src/magicpairing/`) as part of the v1.9.x
 merge union and validated there (Gate 2 PASS, harness 66/66,
 targeted case-sound checks 7/7 per model) — our tree now carries
-D3 as source. The rest of v1.6.0 needed no port: (a) and (b) were
+D3 as source, and the segment build compiles it into the module
+(the 0x3A bearer is live through the already-hooked
+`mp_aacp_handle_ext` path). One wiring step remains for the port
+track: the two **new hook sites** (post-reg BL, ctrl-trampoline
+B) are not yet placed by `build_segment.py` — `targets.json` has
+no entries for them — so a source-built package does not yet
+perform the post-registration push or the 0x0009 write handling
+until those placements (and the Gate-2 envelope's hook list) are
+added. The rest of v1.6.0 needed no port: (a) and (b) were
 already ours in superset form.
 
 ### 13.4 Dispositions
