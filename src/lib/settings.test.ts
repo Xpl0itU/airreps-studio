@@ -364,11 +364,13 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     await race.close();
   });
 
-  it("recognizes AirPods Max V2/V3 TB via isAirPodsMax capability or H20/H25/H230 firmware tag", () => {
+  it("recognizes AirPods Max V2/V3 TB via isAirPodsMax capability or H20/H22/H25/H230 firmware tag", () => {
     expect(resolveModel(null, { isAirPodsMax: true })?.id).toBe("max-v3-tb");
     expect(resolveModel("V310.1.999.1", { isAirPodsMax: true })?.id).toBe("max-v3-tb");
     expect(resolveModel("152.6.230.5")?.id).toBe("max-v3-tb");
     expect(resolveModel("H230_cc pro max")?.id).toBe("max-v3-tb");
+    expect(resolveModel("V152.6.22.23")?.id).toBe("max-v3-tb");
+    expect(resolveModel("V152.6.20.22", { fotaCompany: "H22_cc pro max" })?.id).toBe("max-v3-tb");
     expect(resolveModel("V310.1.865.10.ULTRA")?.id).toBe("pro3-v7-tb");
     expect(resolveModel("V310.1.705.59.ULTRA")?.id).toBe("pro2-v53-tb");
   });

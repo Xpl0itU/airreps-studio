@@ -91,6 +91,7 @@ export function ConnectPanel() {
     support,
     bleSupport,
     isMacOs,
+    bridgeDetected,
     bridgeNeedsSetup,
     bridgeDevices,
     connect,
@@ -101,6 +102,7 @@ export function ConnectPanel() {
   const { t } = useI18n();
   const [copiedBridge, setCopiedBridge] = useState(false);
   const busy = connecting !== null;
+  const preferBridge = isMacOs && bridgeDetected !== null;
   const serialDisabled = !support.supported || busy;
   const bleDisabled = !bleSupport.supported || busy;
 
@@ -155,14 +157,20 @@ export function ConnectPanel() {
 
           <div className="studio-actions">
             <Button
-              icon={Bluetooth}
+              icon={preferBridge ? Terminal : Bluetooth}
               size="lg"
               className="studio-connect"
               loading={busy}
-              disabled={serialDisabled}
-              onClick={() => void connect("webserial")}
+              disabled={preferBridge ? busy : serialDisabled}
+              onClick={() => void connect(preferBridge ? "bridge" : "webserial")}
             >
-              {busy ? t("common.connecting") : t("connect.connectEarbuds")}
+              {busy
+                ? connecting === "bridge"
+                  ? t("connect.connectingBridge")
+                  : t("common.connecting")
+                : preferBridge
+                  ? t("connect.connectBridge")
+                  : t("connect.connectEarbuds")}
             </Button>
             <Button
               icon={HardDriveDownload}
@@ -176,7 +184,14 @@ export function ConnectPanel() {
           </div>
 
           <div className="studio-support">
-            {support.supported ? (
+            {preferBridge ? (
+              <span>
+                <span className="studio-ready" />
+                {t("connect.bridgeDetectedReady", {
+                  version: bridgeDetected.version,
+                })}
+              </span>
+            ) : support.supported ? (
               <span>
                 <span className="studio-ready" />
                 {t("connect.readyInBrowser")}

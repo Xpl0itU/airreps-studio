@@ -106,6 +106,7 @@ export function extractProjectCode(version: string | null | undefined): string |
     if (
       major === "152" ||
       projNum === "20" ||
+      projNum === "22" ||
       projNum === "230" ||
       (projNum === "25" && (major === "31" || major === "310"))
     ) {
@@ -138,8 +139,10 @@ export function checkFotaProjectMatch(
   deviceVersion: string | null | undefined,
   pkgVersion: string | null | undefined,
   fallbackPkgHint?: string | null,
+  deviceCompanyHint?: string | null,
 ): FotaProjectMatch {
-  const deviceProject = extractProjectCode(deviceVersion);
+  const deviceProject =
+    extractProjectCode(deviceCompanyHint) ?? extractProjectCode(deviceVersion);
   const pkgProject =
     extractProjectCode(pkgVersion) ?? extractProjectCode(fallbackPkgHint);
   if (!deviceProject) {
@@ -371,13 +374,17 @@ export function parseFlyccFotaManifest(xml: string): Record<string, string> {
  * Derive the official FlyCC FOTA server URLs for a given YFY firmware version
  * (e.g. `V310.1.865.8` → `S865/AB1571AM`, `31.6.505.109` → `S505/AB1562AE`).
  */
-export function getFlyccFotaUrls(currentVersion: string): {
+export function getFlyccFotaUrls(
+  currentVersion: string,
+  companyHint?: string | null,
+): {
   project: string;
   chip: string;
   manifestUrl: string;
   buildBinUrl: (folderName: string) => string;
 } | null {
-  const project = extractProjectCode(currentVersion);
+  const project =
+    extractProjectCode(companyHint) ?? extractProjectCode(currentVersion);
   if (!project) return null;
   const dotted = /V?(\d+)\.(\d+)\.(\d+)\.(\d+)/i.exec(currentVersion.trim());
   const minor = dotted?.[2] ?? "";
@@ -394,6 +401,7 @@ export function getFlyccFotaUrls(currentVersion: string): {
     S45: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
     S235: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
     H230: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+    H22: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
     H20: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
   };
   const known = knownChipByProject[project];

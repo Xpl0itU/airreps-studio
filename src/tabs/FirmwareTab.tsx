@@ -259,7 +259,7 @@ export function FirmwareTab() {
   const info = yfy?.info ?? null;
   const view = session ? describeSession(session) : null;
   const urls = info?.firmwareVersion
-    ? getFlyccFotaUrls(info.firmwareVersion)
+    ? getFlyccFotaUrls(info.firmwareVersion, info.fotaCompany)
     : null;
   const connectedProject = urls?.project ?? null;
   const connectedFilterLabel =
@@ -727,6 +727,7 @@ export function FirmwareTab() {
         info?.firmwareVersion,
         pkg.version,
         file?.name ?? otaResult?.project ?? null,
+        info?.fotaCompany,
       )
     : null;
   const projectOk = Boolean(pkg && projectMatch?.ok);
@@ -2012,7 +2013,11 @@ export function FirmwareTab() {
                         <dd>{pkg.version ?? "—"}</dd>
                         <dt>Target chip</dt>
                         <dd
-                          className={pkg.isAB1571Compatible ? "" : "!text-bad"}
+                          className={
+                            (session ? chipOk : pkg.isAirohaFotaCompatible)
+                              ? ""
+                              : "!text-bad"
+                          }
                         >
                           {pkg.targetChip ?? "unknown"}
                         </dd>

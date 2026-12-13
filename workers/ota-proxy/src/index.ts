@@ -138,6 +138,13 @@ const FLYCC_PROJECTS: Readonly<Record<string, FlyccProjectSpec>> = {
     mode: "single-rofs",
     needsFilesystem: true,
   },
+  H22: {
+    project: "H22",
+    chip: "AB1561M",
+    baseDir: "headset_fota_bin",
+    mode: "single-rofs",
+    needsFilesystem: true,
+  },
   H20: {
     project: "H20",
     chip: "AB1561M",
@@ -432,7 +439,11 @@ async function handleFlyccCheck(
   const moduleParam = url.searchParams.get("module")?.trim() ?? "";
   const flashSize = url.searchParams.get("flashSize")?.trim().toUpperCase() ?? "4M";
 
-  const spec = resolveFlyccSpec(rawVersion, chipParam, projectParam);
+  const companyProjectMatch = companyParam.match(/^([A-Za-z]\d{2,4})(?:[_\s-]|$)/);
+  const effectiveProjectParam =
+    projectParam?.trim() || (companyProjectMatch ? companyProjectMatch[1].toUpperCase() : null);
+
+  const spec = resolveFlyccSpec(rawVersion, chipParam, effectiveProjectParam);
   if (!spec) {
     return jsonResponse(
       {

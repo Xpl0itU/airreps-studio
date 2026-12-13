@@ -1433,6 +1433,38 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
       false,
     );
   });
+
+  it("resolves AirPods Max V2 TB Metal (H22 / AB1561M) OTA URLs and factory V152.6.20.22 company hint", () => {
+    const h22Urls = getFlyccFotaUrls("V152.6.22.23");
+    expect(h22Urls?.project).toBe("H22");
+    expect(h22Urls?.chip).toBe("AB1561M");
+    expect(h22Urls?.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/headset_fota_bin/H22/AB1561M/fota",
+    );
+
+    // Factory H22 units report V152.6.20.22 with fotaCompany "H22_cc pro max"
+    const h22FactoryUrls = getFlyccFotaUrls("V152.6.20.22", "H22_cc pro max");
+    expect(h22FactoryUrls?.project).toBe("H22");
+    expect(h22FactoryUrls?.chip).toBe("AB1561M");
+
+    expect(
+      checkFotaProjectMatch(
+        "V152.6.20.22",
+        "version_string",
+        "H22_cc pro max_AB1561M_V152.6.22.131_FotaPackage.bin",
+        "H22_cc pro max",
+      ).ok,
+    ).toBe(true);
+    // H22 must still reject H20 cross-model binaries
+    expect(
+      checkFotaProjectMatch(
+        "V152.6.20.22",
+        "version_string",
+        "H20_V152.6.20.126_ultra_name_fota.bin",
+        "H22_cc pro max",
+      ).ok,
+    ).toBe(false);
+  });
 });
 
 void RACE_TYPE_RESPONSE;
