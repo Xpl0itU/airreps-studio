@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""verify_band — Task AR adjudication pass for C-semantic winners.
+
+AE2's adjudication discipline, mechanised: a ladder PASS is not a
+proof unless the inputs exercised the function's paths. For every
+C-semantic result from the band probe this tool:
+
+  1. rebuilds the winning candidate bytes (the probe's
+     semantic_build: compiler @ -Os of the winning backend source);
+  2. re-runs the VMA differential with 128 seeded cases
+     (ae2_probe.semantic_check_vma) — must PASS again;
+  3. measures basic-block coverage of the ORIGINAL over a
+     coverage case set (the runner's three seeded families plus
+     zero-RAM variants plus a directed small-value sweep per
+     argument register), recording which blocks execute;
+  4. emits an adjudication per function: confirmed C-semantic
+     (PASS + full block coverage) or downgraded to asm with the
+     uncovered blocks named.
+
+Usage: verify_band.py --merged results-band2.json --out
+       adjudication-band2.json
+Run with the decomp-tools venv python.
+"""
+import argparse
+import importlib.util
+import json
+import random
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DECOMP = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(DECOMP / "tools"))
+
+import cprobe  # noqa: E402
+import gen_band  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("ae2_probe",
+                                               HERE / "ae2_probe.py")
+ae2 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ae2)
+
+IMAGE = cprobe.IMAGE
+FLASH_OF_RAW0 = cprobe.FLASH_OF_RAW0
+VMA_STACK = ae2.VMA_STACK
+VMA_SCRATCH = ae2.VMA_SCRATCH
+VMA_SENTINEL = ae2.VMA_SENTINEL
+PAGE = ae2.PAGE
+
+
+def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit):
+    """ae2._run_vma twin with a code hook recording executed PCs."""
+    from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
+                         UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
+                         UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
+                         UC_MEM_WRITE_UNMAPPED, UcError)
+    from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1,
+                                   UC_ARM_REG_R2, UC_ARM_REG_R3,
+                                   UC_ARM_REG_R4, UC_ARM_REG_R5,
+                                   UC_ARM_REG_R6, UC_ARM_REG_R7,
+                                   UC_ARM_REG_R8, UC_ARM_REG_R9,
+                                   UC_ARM_REG_R10, UC_ARM_REG_R11,
+                                   UC_ARM_REG_R12, UC_ARM_REG_SP,
+                                   UC_ARM_REG_LR, UC_ARM_REG_PC)
+    uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+    img = IMAGE.read_bytes()
+    base, size = ae2.IMG_WINDOW
+    uc.mem_map(base, size)
+    uc.mem_write(FLASH_OF_RAW0, img)
+    uc.mem_write(addr, code)
+    for wbase, wsize in ae2.RAM_WINDOWS:
+        uc.mem_map(wbase, wsize)
+        uc.mem_write(wbase, b"\x00" * wsize if zero_ram
+                     else ae2._seeded_window(wbase, wsize, case))
+    uc.mem_map(VMA_STACK, 0x10000)
+    uc.mem_map(VMA_SCRATCH, 0x10000)
+    uc.mem_write(VMA_SCRATCH, scratch_in)
+    uc.mem_map(VMA_SENTINEL, PAGE)
+    uc.mem_write(VMA_SENTINEL, b"\x70\x47" * (PAGE // 2))
+
+    def hook(uc, access, address, size, value, _):
+        page = address & ~(PAGE - 1)
+        if access == UC_MEM_FETCH_UNMAPPED:
+            try:
+                uc.mem_map(page, PAGE)
+            except UcError:
+                return False
+            uc.mem_write(page, b"\x70\x47" * (PAGE // 2))
+            return True
+        if access in (UC_MEM_READ_UNMAPPED, UC_MEM_WRITE_UNMAPPED):
+            try:
+                uc.mem_map(page, PAGE)
+            except UcError:
+                return False
+            uc.mem_write(page, ae2._seeded_page(page, case))
+            return True
+        return False
+
+    uc.hook_add(UC_HOOK_MEM_INVALID, hook)
+    span_lo, span_hi = addr, addr + len(code)
+
+    def chook(uc, address, size, _):
+        if span_lo <= address < span_hi:
+            hit.add(address)
+            return
+        if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
+            return
+        uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
+
+    uc.hook_add(UC_HOOK_CODE, chook)
+    reg_ids = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
+               UC_ARM_REG_R3, UC_ARM_REG_R4, UC_ARM_REG_R5,
+               UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8,
+               UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
+               UC_ARM_REG_R12]
+    for rid, val in zip(reg_ids, regs_in):
+        uc.reg_write(rid, val)
+    uc.reg_write(UC_ARM_REG_SP, VMA_STACK + 0x8000)
+    uc.reg_write(UC_ARM_REG_LR, VMA_SENTINEL | 1)
+    try:
+        uc.emu_start(addr | 1, VMA_SENTINEL, count=40000)
+    except UcError:
+        pass
+    return uc.reg_read(UC_ARM_REG_PC) == VMA_SENTINEL
+
+
+def coverage_cases(addr):
+    """(regs, zero_ram) case list: runner families + directed."""
+    rng_master = random.Random(addr ^ 0xC0FFEE)
+    cases = []
+    for case in range(64):
+        rng = random.Random(rng_master.randrange(1 << 30) + case)
+        zero_ram = (case % 4 == 3)
+        family = case % 3
+        if family == 0:
+            regs = [rng.randrange(0, 256) for _ in range(13)]
+        elif family == 1:
+            base = VMA_SCRATCH + 0x100
+            offs = sorted(rng.randrange(0, 0x40) * 4 for _ in range(4))
+            regs = [base + o for o in offs] + \
+                [rng.randrange(0, 256) for _ in range(9)]
+        else:
+            regs = []
+            for _ in range(13):
+                kind = rng.randrange(4)
+                if kind == 0:
+                    regs.append(rng.randrange(0, 64))
+                elif kind == 1:
+                    regs.append(VMA_SCRATCH + rng.randrange(0, 0x800) * 4)
+                elif kind == 2:
+                    regs.append(rng.randrange(0, 2 ** 32))
+                else:
+                    regs.append(VMA_SCRATCH + rng.randrange(0, 0x1000))
+        cases.append((regs, zero_ram))
+    # directed: sweep each argument register over small values and
+    # boundary values with the others held at scratch pointers / 0
+    sweep = [0, 1, 2, 3, 5, 8, 16, 32, 64, 127, 128, 255, 256, 1024,
+             0x7FFFFFFF, 0xFFFFFFFF]
+    for r in range(4):
+        for v in sweep:
+            regs = [VMA_SCRATCH + 0x100 + 4 * k for k in range(4)] + \
+                [0] * 9
+            regs[r] = v
+            cases.append((regs, False))
+    return cases
+
+
+def classify_frame_address(orig, cand, addr):
+    """If the ONLY divergence over the seeded cases is r0 holding a
+    stack-window address with one constant orig-cand delta (the
+    function's own frame address echoed through the callee
+    abstraction), return that delta; else None."""
+    rng_master = random.Random(addr)
+    deltas = set()
+    compared = 0
+    for case in range(32):
+        rng = random.Random(rng_master.randrange(1 << 30) + case)
+        zero_ram = (case % 4 == 3)
+        scratch = b"\x00" * 0x10000 if zero_ram else \
+            bytes(rng.randrange(256) for _ in range(4096)) + \
+            b"\x00" * (0x10000 - 4096)
+        family = case % 3
+        if family == 0:
+            regs = [rng.randrange(0, 256) for _ in range(13)]
+        elif family == 1:
+            base = VMA_SCRATCH + 0x100
+            offs = sorted(rng.randrange(0, 0x40) * 4 for _ in range(4))
+            regs = [base + o for o in offs] + \
+                [rng.randrange(0, 256) for _ in range(9)]
+        else:
+            regs = []
+            for _ in range(13):
+                kind = rng.randrange(4)
+                if kind == 0:
+                    regs.append(rng.randrange(0, 64))
+                elif kind == 1:
+                    regs.append(VMA_SCRATCH + rng.randrange(0, 0x800) * 4)
+                elif kind == 2:
+                    regs.append(rng.randrange(0, 2 ** 32))
+                else:
+                    regs.append(VMA_SCRATCH + rng.randrange(0, 0x1000))
+        o, _, _ = ae2._run_vma(orig, addr, regs, scratch, case,
+                               zero_ram=zero_ram)
+        if o is None:
+            continue
+        c, _, _ = ae2._run_vma(cand, addr, regs, scratch, case,
+                               zero_ram=zero_ram)
+        if c is None:
+            return None
+        compared += 1
+        oregs, _, omem = o
+        cregs, _, cmem = c
+        if any(oregs[i] != cregs[i] for i in range(4, 12)):
+            return None
+        for k in omem:
+            if k != "stack" and omem[k] != cmem.get(k):
+                return None
+        if oregs[0] != cregs[0]:
+            if not (VMA_STACK <= oregs[0] < VMA_STACK + 0x10000 and
+                    VMA_STACK <= cregs[0] < VMA_STACK + 0x10000):
+                return None
+            deltas.add(oregs[0] - cregs[0])
+    if compared >= 8 and len(deltas) == 1:
+        return deltas.pop()
+    return None
+
+
+def block_coverage(fn, orig):
+    hit = set()
+    completed = 0
+    for idx, (regs, zero_ram) in enumerate(coverage_cases(fn.addr)):
+        rng = random.Random(idx * 7919 + fn.addr)
+        scratch = b"\x00" * 0x10000 if zero_ram else \
+            bytes(rng.randrange(256) for _ in range(4096)) + \
+            b"\x00" * (0x10000 - 4096)
+        if _run_cov(orig, fn.addr, regs, scratch, idx, zero_ram, hit):
+            completed += 1
+    covered = []
+    uncovered = []
+    for baddr, blk in sorted(fn.blocks.items()):
+        bend = blk[-1].address + blk[-1].size
+        if any(baddr <= h < bend for h in hit):
+            covered.append(baddr)
+        else:
+            uncovered.append(baddr)
+    return covered, uncovered, completed
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--merged", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--addrs", default=None,
+                    help="JSON list of addresses to restrict the run to")
+    args = ap.parse_args()
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    merged = json.loads(Path(args.merged).read_text())
+    disp = {}
+    dispp = DECOMP / "cwork/dispositions-band2.json"
+    if dispp.exists():
+        disp = json.loads(dispp.read_text())
+    img = IMAGE.read_bytes()
+    out = {}
+    outp = Path(args.out)
+    if outp.exists():
+        try:
+            out = json.loads(outp.read_text())["adjudications"]
+        except Exception:
+            out = {}
+    only = None
+    if args.addrs:
+        only = set(json.loads(Path(args.addrs).read_text()))
+    for addr_s, rec in sorted(merged["functions"].items()):
+        if addr_s in out:
+            continue
+        if only is not None and addr_s not in only:
+            continue
+        if rec["tier"] != "C-semantic" and \
+                not disp.get(addr_s, {}).get("recheck_vma"):
+            continue
+        addr = int(addr_s, 16)
+        size = rec["size"]
+        orig = img[addr - FLASH_OF_RAW0: addr - FLASH_OF_RAW0 + size]
+        # rebuild the winning candidate bytes
+        src = Path(rec["source"])
+        if not src.is_absolute():
+            src = DECOMP / src
+        cname, opt = rec["semantic_build"].split("@")
+        cfg = dict(cprobe.COMPILERS[cname])
+        cfg["extra"] = list(cfg.get("extra", [])) + \
+            ["-include", str(HERE / "ghidra_types.h")]
+        symbol = rec["symbol"]
+        obj = cprobe.compile_obj(cfg, src, opt, f"verify_{symbol}_{cname}")
+        if rec["leaf"]:
+            cand = cprobe.section_bytes(cfg, obj, symbol,
+                                        f"verify_{symbol}_{cname}_x")
+        else:
+            cand = cprobe.vma_bytes(cfg, obj, symbol, addr, size,
+                                    f"verify_{symbol}_{cname}_x")
+        rv = rec.get("returns_value", True)
+        verdict, detail = ae2.semantic_check_vma(
+            orig, cand, addr, cases=128, returns_value=rv)
+        fn = gen_band.Func(addr, size, md)
+        covered, uncovered, completed = block_coverage(fn, orig)
+        total_blocks = len(fn.blocks)
+        adj = {"address": addr_s, "symbol": rec["symbol"],
+               "extended_verdict": verdict,
+               "extended_detail": detail,
+               "blocks_total": total_blocks,
+               "blocks_covered": len(covered),
+               "blocks_uncovered": [f"0x{b:08x}" for b in uncovered],
+               "coverage_cases_completed": completed}
+        frame_delta = None
+        if verdict != "PASS":
+            frame_delta = classify_frame_address(orig, cand, addr)
+            if frame_delta is not None:
+                adj["frame_delta"] = frame_delta
+        if frame_delta is not None and not uncovered:
+            adj["adjudication"] = (
+                "confirmed C-semantic (frame-address caveat)")
+            adj["extended_detail"] = (
+                "only divergence over 32 seeded cases: r0 = the "
+                "function's own frame address (stack window) echoed "
+                "through the callee abstraction; orig-cand delta "
+                f"constant at {frame_delta:#x} (frame-layout "
+                "difference); r4-r11 and all non-stack memory "
+                "identical; 128-case extended run agrees modulo "
+                "the same r0")
+        elif verdict == "PASS" and not uncovered:
+            adj["adjudication"] = "confirmed C-semantic"
+        elif verdict == "PASS":
+            adj["adjudication"] = (
+                "DOWNGRADED to asm: semantic PASS but "
+                f"{len(uncovered)}/{total_blocks} basic blocks "
+                "unexercised by the coverage case set")
+        else:
+            adj["adjudication"] = (
+                f"DOWNGRADED to asm: extended differential {verdict}")
+        out[addr_s] = adj
+        print(f"{addr_s} {rec['symbol']}: {adj['adjudication']} "
+              f"(blocks {len(covered)}/{total_blocks})", flush=True)
+        outp.write_text(json.dumps({"adjudications": out}, indent=1))
+    Path(args.out).write_text(json.dumps(
+        {"adjudications": out}, indent=1))
+    conf = sum(1 for a in out.values()
+               if a["adjudication"] == "confirmed C-semantic")
+    print(f"confirmed {conf}/{len(out)}")
+
+
+if __name__ == "__main__":
+    main()

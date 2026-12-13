@@ -15623,7 +15623,16 @@
    "name": null,
    "size": 42,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081e4e00__081e4e00.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081e4e34": {
    "address": 136203828,
@@ -16899,7 +16908,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081e63e0__081e63e0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081e640c": {
    "address": 136209420,
@@ -27587,7 +27605,16 @@
    "name": null,
    "size": 106,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fa0c8__081fa0c8.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 10/10 blocks over the verify_band coverage case set (140 completed runs); extended differential: 32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+   }
   },
   "0x081fa148": {
    "address": 136290632,
@@ -27714,7 +27741,16 @@
    "name": null,
    "size": 76,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fa2c4__081fa2c4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fa320": {
    "address": 136291104,
@@ -27736,7 +27772,16 @@
    "name": null,
    "size": 92,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fa320__081fa320.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fa390": {
    "address": 136291216,
@@ -27789,7 +27834,16 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fa404__081fa404.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fa448": {
    "address": 136291400,
@@ -27809,7 +27863,14 @@
    "name": null,
    "size": 38,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fa454",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x081fa474": {
    "address": 136291444,
@@ -27872,7 +27933,14 @@
    "name": null,
    "size": 110,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fa58e",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x081fa5c8": {
    "address": 136291784,
@@ -28041,7 +28109,16 @@
    "name": null,
    "size": 102,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fae08__081fae08.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 9/9 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fae88": {
    "address": 136294024,
@@ -28177,7 +28254,14 @@
    "name": null,
    "size": 66,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fafb6",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x081fafec": {
    "address": 136294380,
@@ -28867,7 +28951,16 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fc2e4__081fc2e4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fc310": {
    "address": 136299280,
@@ -28889,7 +28982,16 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fc310__081fc310.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fc33c": {
    "address": 136299324,
@@ -28911,7 +29013,16 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fc33c__081fc33c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fc368": {
    "address": 136299368,
@@ -29210,7 +29321,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fc7d8__081fc7d8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)"
+   }
   },
   "0x081fc7fc": {
    "address": 136300540,
@@ -30196,7 +30316,16 @@
    "name": null,
    "size": 38,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fd344__081fd344.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081fd370": {
    "address": 136303472,
@@ -30463,7 +30592,16 @@
    "name": null,
    "size": 58,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fd6ec__081fd6ec.c",
+    "proof": "semantic PASS (gcc13@-Os): 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 55 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (188 completed runs); extended differential: 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 55 case(s) (not gated, see model note)"
+   }
   },
   "0x081fd730": {
    "address": 136304432,
@@ -31407,7 +31545,14 @@
    "name": null,
    "size": 60,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fe860",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x081fe888": {
    "address": 136308872,
@@ -31819,7 +31964,14 @@
    "name": null,
    "size": 32,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81ff1e8",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x081ff1f4": {
    "address": 136311284,
@@ -31875,7 +32027,14 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81ff2ce",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x081ff2dc": {
    "address": 136311516,
@@ -31896,7 +32055,16 @@
    "name": null,
    "size": 98,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081ff2dc__081ff2dc.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 12/12 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081ff350": {
    "address": 136311632,
@@ -32077,7 +32245,16 @@
    "name": null,
    "size": 92,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081ff830__081ff830.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081ff8a0": {
    "address": 136312992,
@@ -32101,7 +32278,16 @@
    "name": null,
    "size": 66,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081ff8a0__081ff8a0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 8/8 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081ff8f0": {
    "address": 136313072,
@@ -33016,7 +33202,16 @@
    "name": null,
    "size": 104,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08202230__08202230.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082022bc": {
    "address": 136323772,
@@ -38247,7 +38442,14 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x820cb82",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0820cbac": {
    "address": 136367020,
@@ -38289,7 +38491,16 @@
    "name": null,
    "size": 32,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0820cbe8__0820cbe8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0820cc20": {
    "address": 136367136,
@@ -38630,7 +38841,16 @@
    "name": null,
    "size": 38,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0820e268__0820e268.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0820e290": {
    "address": 136372880,
@@ -40375,7 +40595,16 @@
    "name": null,
    "size": 40,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08210ae8__08210ae8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08210b1c": {
    "address": 136383260,
@@ -40573,7 +40802,14 @@
    "name": null,
    "size": 120,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 6/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8211080, 0x8211082, 0x8211086, 0x8211088, 0x82110d0, 0x82110d4",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x082110e0": {
    "address": 136384736,
@@ -41328,7 +41564,16 @@
    "name": null,
    "size": 64,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08212b4c__08212b4c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (127 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08212b9c": {
    "address": 136391580,
@@ -41348,7 +41593,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08212b9c__08212b9c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08212bc8": {
    "address": 136391624,
@@ -41695,7 +41949,16 @@
    "name": null,
    "size": 68,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08213174__08213174.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082131d4": {
    "address": 136393172,
@@ -42408,7 +42671,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821477c__0821477c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082147ac": {
    "address": 136398764,
@@ -42797,7 +43069,16 @@
    "name": null,
    "size": 62,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08215634__08215634.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08215684": {
    "address": 136402564,
@@ -42987,7 +43268,16 @@
    "name": null,
    "size": 92,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082163d0__082163d0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 96 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 96 case(s) (not gated, see model note)"
+   }
   },
   "0x0821643c": {
    "address": 136406076,
@@ -43639,7 +43929,14 @@
    "name": null,
    "size": 102,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8217428",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08217438": {
    "address": 136410168,
@@ -43771,7 +44068,16 @@
    "name": null,
    "size": 38,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082176e0__082176e0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08217706": {
    "address": 136410886,
@@ -43794,7 +44100,16 @@
    "name": null,
    "size": 50,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08217706__08217706.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08217738": {
    "address": 136410936,
@@ -45004,7 +45319,14 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8219de4, 0x8219dec, 0x8219df0, 0x8219df4",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08219dfc": {
    "address": 136420860,
@@ -46389,7 +46711,16 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821c848__0821c848.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0821c87c": {
    "address": 136431740,
@@ -46683,7 +47014,14 @@
    "name": null,
    "size": 84,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/11 basic blocks unexercised by the coverage case set; uncovered blocks: 0x821e124",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0821e15c": {
    "address": 136438108,
@@ -46739,7 +47077,16 @@
    "name": null,
    "size": 94,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821e264__0821e264.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 9/9 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0821e2d8": {
    "address": 136438488,
@@ -46795,7 +47142,16 @@
    "name": null,
    "size": 76,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821e338__0821e338.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 9/9 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0821e390": {
    "address": 136438672,
@@ -47277,7 +47633,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821ece4__0821ece4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0821ed08": {
    "address": 136441096,
@@ -48140,7 +48505,16 @@
    "name": null,
    "size": 72,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821ff1c__0821ff1c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0821ff74": {
    "address": 136445812,
@@ -48163,7 +48537,14 @@
    "name": null,
    "size": 64,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x821ff8c",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0821ffc4": {
    "address": 136445892,
@@ -48186,7 +48567,16 @@
    "name": null,
    "size": 82,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821ffc4__0821ffc4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0822002c": {
    "address": 136445996,
@@ -49065,7 +49455,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08220000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08221b50__08221b50.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08221b84": {
    "address": 136452996,
@@ -49182,7 +49581,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08220000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08221d94__08221d94.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08221dc8": {
    "address": 136453576,
@@ -54676,7 +55084,17 @@
    "name": null,
    "size": 84,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082339f8__082339f8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 12/12 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "note": "The pipeline (leaf) check's only divergence is the final value of a caller-saved scratch register (r2/r3 across builds): the original's last write to it is a loop-internal computation whose value is dead at return (no use after the final write on any path), so it is not part of the function's AAPCS contract. Adjudicated on the VMA check (r0, r4-r11, memory), which the verify step re-runs at 128 cases with block coverage."
+   }
   },
   "0x08233a4c": {
    "address": 136526412,
@@ -74703,7 +75121,16 @@
    "name": null,
    "size": 90,
    "source": "src/unassigned/cluster_08258000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08259b54__08259b54.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08259bc0": {
    "address": 136682432,
@@ -82186,7 +82613,14 @@
    "name": null,
    "size": 58,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826531c",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08265340": {
    "address": 136729408,
@@ -84104,7 +84538,14 @@
    "name": null,
    "size": 64,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Differential INCONCLUSIVE by construction: the function's error path posts a record to 0xFFFFFFF1 and spins forever (b . at 0x08267E12) \u2014 a deliberate non-returning fatal hang, the same shape as 0x08267E20. The seeded differential requires a return, and the callee abstraction's deterministic return values route every seeded case to the hang, so no comparable case exists. Stays asm.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08267e20": {
    "address": 136740384,
@@ -84128,7 +84569,14 @@
    "name": null,
    "size": 70,
    "source": "src/unassigned/cluster_08260000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Differential INCONCLUSIVE by construction: on the path every seeded case reaches, the function posts a fatal record (str to 0xFFFFFFF1) and spins forever (b . at 0x08267E64) \u2014 a deliberate non-returning fatal hang. The differential requires a return; no comparable case exists under the callee-stub model. Stays asm.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08267e78": {
    "address": 136740472,
@@ -85035,7 +85483,16 @@
    "name": null,
    "size": 42,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0826b9e4__0826b9e4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0826ba20": {
    "address": 136755744,
@@ -85270,7 +85727,14 @@
    "name": null,
    "size": 82,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826bc38",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0826bc54": {
    "address": 136756308,
@@ -85312,7 +85776,16 @@
    "name": null,
    "size": 72,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0826bcb0__0826bcb0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0826bd08": {
    "address": 136756488,
@@ -85476,7 +85949,14 @@
    "name": null,
    "size": 116,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826c60c, 0x826c63a, 0x826c63c",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0826c668": {
    "address": 136758888,
@@ -85928,7 +86408,14 @@
    "name": null,
    "size": 120,
    "source": "src/unassigned/cluster_08268000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Differential INCONCLUSIVE: the original does not return within the instruction cap on any of the 32 seeded cases \u2014 its accumulate loop's trip count is driven by state the seeded inputs fill with garbage, so the loop is effectively unbounded under the model. No comparable case exists; stays asm until a model with realistic buffer/length state exists.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0826e1fc": {
    "address": 136765948,
@@ -87515,7 +88002,14 @@
    "name": null,
    "size": 70,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8270a3e",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08270a78": {
    "address": 136776312,
@@ -87726,7 +88220,14 @@
    "name": null,
    "size": 58,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8271264",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827127c": {
    "address": 136778364,
@@ -87832,7 +88333,16 @@
    "name": null,
    "size": 92,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_le_connection_destroy_internal__0827161c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0827167c": {
    "address": 136779388,
@@ -87854,7 +88364,14 @@
    "name": null,
    "size": 110,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 6/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8271690, 0x82716a6, 0x82716ac, 0x82716b6, 0x82716c2, 0x82716e2",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x082716fc": {
    "address": 136779516,
@@ -87899,7 +88416,14 @@
    "name": null,
    "size": 126,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82717ec, 0x8271804, 0x827182a, 0x8271832",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827185c": {
    "address": 136779868,
@@ -88077,7 +88601,16 @@
    "name": null,
    "size": 92,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08271d2c__08271d2c.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08271d9c": {
    "address": 136781212,
@@ -88169,7 +88702,16 @@
    "name": null,
    "size": 50,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08272034__08272034.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08272070": {
    "address": 136781936,
@@ -88195,7 +88737,16 @@
    "name": null,
    "size": 124,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_le_entry_lookup__08272070.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08272104": {
    "address": 136782084,
@@ -88215,7 +88766,14 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8272116",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827212c": {
    "address": 136782124,
@@ -88545,7 +89103,16 @@
    "name": null,
    "size": 112,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08272dc8__08272dc8.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08272e54": {
    "address": 136785492,
@@ -88720,7 +89287,14 @@
    "name": null,
    "size": 96,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8273b70",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08273bcc": {
    "address": 136788940,
@@ -88800,7 +89374,16 @@
    "name": null,
    "size": 84,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_le_adv_config__08273cdc.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08273e1c": {
    "address": 136789532,
@@ -88845,7 +89428,16 @@
    "name": null,
    "size": 96,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_le_clear_adv_set__08273e20.c",
+    "proof": "semantic PASS (gcc13@-Os): 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (126 completed runs); extended differential: 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)"
+   }
   },
   "0x08273e94": {
    "address": 136789652,
@@ -89034,7 +89626,14 @@
    "name": null,
    "size": 102,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8274c08",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08274c3c": {
    "address": 136793148,
@@ -89087,7 +89686,16 @@
    "name": null,
    "size": 86,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08274ccc__08274ccc.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08274d3c": {
    "address": 136793404,
@@ -89197,7 +89805,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08274ef8__08274ef8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08274f20": {
    "address": 136793888,
@@ -89234,7 +89851,16 @@
    "name": null,
    "size": 80,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_le_adv_data_build__08274f34.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08274f8c": {
    "address": 136793996,
@@ -89297,7 +89923,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08275004__08275004.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0827502c": {
    "address": 136794156,
@@ -89325,7 +89960,16 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_le_conn_part_free__0827502c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08275060": {
    "address": 136794208,
@@ -89365,7 +90009,14 @@
    "name": null,
    "size": 58,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275106",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827512c": {
    "address": 136794412,
@@ -89408,7 +90059,16 @@
    "name": null,
    "size": 60,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082751e4__082751e4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0827522c": {
    "address": 136794668,
@@ -89430,7 +90090,16 @@
    "name": null,
    "size": 60,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827522c__0827522c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08275274": {
    "address": 136794740,
@@ -89599,7 +90268,14 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 2/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82753b0, 0x82753b8",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x082753e4": {
    "address": 136795108,
@@ -89711,7 +90387,16 @@
    "name": null,
    "size": 50,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082756cc__082756cc.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0827570c": {
    "address": 136795916,
@@ -89760,7 +90445,16 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082757a0__082757a0.c",
+    "proof": "semantic PASS (gcc13@-Os): 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (127 completed runs); extended differential: 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)"
+   }
   },
   "0x082757dc": {
    "address": 136796124,
@@ -89840,7 +90534,14 @@
    "name": null,
    "size": 80,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/11 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275c72, 0x8275c76, 0x8275c7e",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08275c98": {
    "address": 136797336,
@@ -89868,7 +90569,14 @@
    "name": null,
    "size": 106,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275cd4, 0x8275cdc, 0x8275cee",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08275d14": {
    "address": 136797460,
@@ -89956,7 +90664,16 @@
    "name": null,
    "size": 52,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08275ee0__08275ee0.c",
+    "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (16 completed runs); extended differential: 32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+   }
   },
   "0x08275ff8": {
    "address": 136798200,
@@ -90495,7 +91212,16 @@
    "name": null,
    "size": 86,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277240__08277240.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x082772a8": {
    "address": 136802984,
@@ -90580,7 +91306,16 @@
    "name": null,
    "size": 70,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082773ec__082773ec.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08277440": {
    "address": 136803392,
@@ -90601,7 +91336,14 @@
    "name": null,
    "size": 58,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827745e, 0x8277462, 0x827746a",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08277480": {
    "address": 136803456,
@@ -90643,7 +91385,14 @@
    "name": null,
    "size": 112,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82774fe",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08277510": {
    "address": 136803600,
@@ -90732,7 +91481,14 @@
    "name": null,
    "size": 98,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827771a",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08277764": {
    "address": 136804196,
@@ -90883,7 +91639,14 @@
    "name": null,
    "size": 122,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "gen_band produced no candidate: sim: sp arithmetic with non-imm operand. Stays asm until the generator grows support for this shape.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08277a68": {
    "address": 136804968,
@@ -90905,7 +91668,16 @@
    "name": null,
    "size": 86,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277a68__08277a68.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08277acc": {
    "address": 136805068,
@@ -91053,7 +91825,16 @@
    "name": null,
    "size": 46,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277cfc__08277cfc.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08277d68": {
    "address": 136805736,
@@ -91073,7 +91854,16 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277d68__08277d68.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08277da4": {
    "address": 136805796,
@@ -91108,7 +91898,16 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277db4__08277db4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08277df4": {
    "address": 136805876,
@@ -91145,7 +91944,16 @@
    "name": null,
    "size": 82,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_send_auth_operation__08277e0c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08277ef4": {
    "address": 136806132,
@@ -91166,7 +91974,16 @@
    "name": null,
    "size": 80,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277ef4__08277ef4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08277f58": {
    "address": 136806232,
@@ -91892,7 +92709,14 @@
    "name": null,
    "size": 86,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8279168, 0x8279172, 0x827917a, 0x827917e",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x082791a8": {
    "address": 136810920,
@@ -92268,7 +93092,14 @@
    "name": null,
    "size": 58,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Differential INCONCLUSIVE: the original does not return within the instruction cap on any seeded case \u2014 it chases next-pointers (ldr r0, [r4, #4]) through seeded garbage memory, an effectively unbounded list walk under the model. No comparable case exists; stays asm.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08279c94": {
    "address": 136813716,
@@ -92513,7 +93344,14 @@
    "name": null,
    "size": 90,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS re-verified at 128 cases, but basic-block coverage could not be completed \u2014 the coverage runner segfaults inside Unicorn while executing the ORIGINAL over the coverage case set (engine fault on this function's wild-pointer paths, reproduced in isolation), so no coverage figure can be stated and the coverage discipline keeps it asm",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827a028": {
    "address": 136814632,
@@ -92675,7 +93513,14 @@
    "name": null,
    "size": 90,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Differential INCONCLUSIVE: the original does not return within the instruction cap on any seeded case \u2014 a scan/accumulate loop (ldr.w r0, [r3, r8], counter in r4) whose bound comes from seeded garbage state. No comparable case exists; stays asm.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827a380": {
    "address": 136815488,
@@ -92694,7 +93539,14 @@
    "name": null,
    "size": 44,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Stays asm on coverage grounds. The function scans a table whose pointer is filled by a callee into a stack out-slot; the callee-stub model leaves the slot null, turning the scan into an unbounded walk over seeded garbage (bound = a stack address), so most seeded cases never terminate within model limits and the not-found exit is unexercisable under the model \u2014 a path-covering case set cannot be built. (This function's round-1 divergence exposed the dropped wide-encoding index scale in gen_band, since fixed; the fixed candidate was not re-proven because the coverage gap is structural, not translational.)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827a3ac": {
    "address": 136815532,
@@ -92838,7 +93690,16 @@
    "name": null,
    "size": 46,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827a830__0827a830.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0827a868": {
    "address": 136816744,
@@ -93860,7 +94721,16 @@
    "name": null,
    "size": 60,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827c848__0827c848.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 8/8 blocks over the verify_band coverage case set (327 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0827c88c": {
    "address": 136824972,
@@ -94045,7 +94915,16 @@
    "name": null,
    "size": 84,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827ca40__0827ca40.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 11/11 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0827caa4": {
    "address": 136825508,
@@ -94088,7 +94967,16 @@
    "name": null,
    "size": 72,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_l2cap_rho_update_context_internal__0827cbd8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 8/8 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0827cc2c": {
    "address": 136825900,
@@ -94129,7 +95017,14 @@
    "name": null,
    "size": 114,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827cd66",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0827cdac": {
    "address": 136826284,
@@ -95448,7 +96343,16 @@
    "name": null,
    "size": 78,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828170c__0828170c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0828176c": {
    "address": 136845164,
@@ -95768,7 +96672,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08281a24__08281a24.c",
+    "proof": "semantic PASS (gcc13@-Os): 126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (126 completed runs); extended differential: 126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)"
+   }
   },
   "0x08281a4c": {
    "address": 136845900,
@@ -95867,7 +96780,16 @@
    "name": null,
    "size": 40,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08281ac4__08281ac4.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08281af0": {
    "address": 136846064,
@@ -95890,7 +96812,14 @@
    "name": null,
    "size": 64,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8281b10",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08281b34": {
    "address": 136846132,
@@ -95946,7 +96875,16 @@
    "name": null,
    "size": 56,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08281b58__08281b58.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 9/9 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08281b94": {
    "address": 136846228,
@@ -96139,7 +97077,16 @@
    "name": null,
    "size": 38,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08281eba__08281eba.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08281ee0": {
    "address": 136847072,
@@ -96191,7 +97138,14 @@
    "name": null,
    "size": 32,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Differential INCONCLUSIVE: the original faults / does not return on synthetic inputs in all 32 seeded cases in both the pipeline and VMA models \u2014 its argument must be a valid object pointer of a specific shape, which the seeded register families never supply. No comparable case exists; stays asm until the differential can seed a valid object.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08281f12": {
    "address": 136847122,
@@ -96507,7 +97461,16 @@
    "name": null,
    "size": 84,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828298c__0828298c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (127 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082829f0": {
    "address": 136849904,
@@ -96611,7 +97574,14 @@
    "name": null,
    "size": 76,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8282b98",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08282bac": {
    "address": 136850348,
@@ -96696,7 +97666,14 @@
    "name": null,
    "size": 110,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8282cdc, 0x8282d04, 0x8282d10, 0x8282d1a",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08282d38": {
    "address": 136850744,
@@ -97445,7 +98422,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08283348__08283348.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08283370": {
    "address": 136852336,
@@ -98502,7 +99488,16 @@
    "name": null,
    "size": 98,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08285900__08285900.c",
+    "proof": "semantic PASS (gcc13@-Os): 126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 9/9 blocks over the verify_band coverage case set (127 completed runs); extended differential: 126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)"
+   }
   },
   "0x08285974": {
    "address": 136862068,
@@ -101421,7 +102416,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828b074__0828b074.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828b0a4": {
    "address": 136884388,
@@ -102174,7 +103178,16 @@
    "name": null,
    "size": 32,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828bc5c__0828bc5c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828bc80": {
    "address": 136887424,
@@ -102197,7 +103210,16 @@
    "name": null,
    "size": 48,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_hfp_util_alloc_channel__0828bc80.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828bcd6": {
    "address": 136887510,
@@ -102304,7 +103326,16 @@
    "name": null,
    "size": 68,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/hfp_channel_register__0828be3c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828be94": {
    "address": 136887956,
@@ -102325,7 +103356,16 @@
    "name": null,
    "size": 48,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/hfp_channel_clear__0828be94.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0828bed0": {
    "address": 136888016,
@@ -103143,7 +104183,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828d230__0828d230.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828d260": {
    "address": 136893024,
@@ -103361,7 +104410,16 @@
    "name": null,
    "size": 72,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_a2dp_allocate_memory__0828d724.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0828d77c": {
    "address": 136894332,
@@ -103402,7 +104460,16 @@
    "name": null,
    "size": 36,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_a2dp_remove_a2dp_node__0828d7dc.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828d85c": {
    "address": 136894556,
@@ -103520,7 +104587,14 @@
    "name": null,
    "size": 94,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/10 basic blocks unexercised by the coverage case set; uncovered blocks: 0x828db26",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0828db40": {
    "address": 136895296,
@@ -103567,7 +104641,14 @@
    "name": null,
    "size": 78,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 5/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x828dbfc, 0x828dc18, 0x828dc22, 0x828dc28, 0x828dc30",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0828dc48": {
    "address": 136895560,
@@ -105554,7 +106635,16 @@
    "name": null,
    "size": 42,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08291764__08291764.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0829179c": {
    "address": 136910748,
@@ -105775,7 +106865,16 @@
    "name": null,
    "size": 88,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08291c2c__08291c2c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 10/10 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08291c90": {
    "address": 136912016,
@@ -106021,7 +107120,14 @@
    "name": null,
    "size": 112,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829273c",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08292984": {
    "address": 136915332,
@@ -106376,7 +107482,16 @@
    "name": null,
    "size": 72,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08293a88__08293a88.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 8/8 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08293c70": {
    "address": 136920176,
@@ -106924,7 +108039,17 @@
    "name": null,
    "size": 48,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082950f2__082950f2.c",
+    "proof": "semantic PASS (gcc13@-Os): case 7: memory writes differ ([]) (orig r0=0x00000001 cand r0=0x00000001)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (328 completed runs); extended differential: case 7: memory writes differ ([]) (orig r0=0x00000001 cand r0=0x00000001)",
+    "note": "The pipeline (leaf) check's only divergence is the final value of a caller-saved scratch register (r1/r3 across builds), dead at return in the original; not part of the AAPCS contract. Adjudicated on the VMA check (r0, r4-r11, memory), re-run by the verify step at 128 cases with block coverage."
+   }
   },
   "0x08295124": {
    "address": 136925476,
@@ -106943,7 +108068,16 @@
    "name": null,
    "size": 48,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08295124__08295124.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08295158": {
    "address": 136925528,
@@ -107018,7 +108152,16 @@
    "name": null,
    "size": 52,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_aws_mce_allocate_channel__082953b0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x082953f0": {
    "address": 136926192,
@@ -107100,7 +108243,14 @@
    "name": null,
    "size": 50,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295460",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0829548c": {
    "address": 136926348,
@@ -107171,7 +108321,14 @@
    "name": null,
    "size": 66,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295504",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0829552c": {
    "address": 136926508,
@@ -107247,7 +108404,14 @@
    "name": null,
    "size": 102,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82956f0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0829572c": {
    "address": 136927020,
@@ -107264,7 +108428,14 @@
    "name": null,
    "size": 96,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 8/16 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829574a, 0x829575a, 0x8295766, 0x829576a, 0x829576c, 0x8295770, 0x8295776, 0x8295788 The pipeline (leaf) check reported an r0 divergence (case 1: orig 0, cand 0x03FFFFFA); under the VMA runner the same case families agree on r0 in every case (diagnose_band), i.e. the pipeline model's memory layout, not the candidate, drives that divergence. Adjudicated on the VMA check at 128 cases with block coverage.",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08295798": {
    "address": 136927128,
@@ -107333,7 +108504,14 @@
    "name": null,
    "size": 118,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/13 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82959de",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08295a08": {
    "address": 136927752,
@@ -107353,7 +108531,16 @@
    "name": null,
    "size": 106,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08295a08__08295a08.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08295a78": {
    "address": 136927864,
@@ -107467,7 +108654,14 @@
    "name": null,
    "size": 124,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 7/10 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295d84, 0x8295d88, 0x8295da6, 0x8295db4, 0x8295dba, 0x8295dc4, 0x8295dca",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08295e68": {
    "address": 136928872,
@@ -107503,7 +108697,14 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295e9c",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08295eb0": {
    "address": 136928944,
@@ -107590,7 +108791,14 @@
    "name": null,
    "size": 50,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS re-verified at 128 cases, but basic-block coverage could not be completed \u2014 the coverage runner segfaults inside Unicorn while executing the ORIGINAL over the coverage case set (engine fault on this function's wild-pointer paths, reproduced in isolation), so no coverage figure can be stated and the coverage discipline keeps it asm",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x08296038": {
    "address": 136929336,
@@ -107653,7 +108861,16 @@
    "name": null,
    "size": 34,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082961ac__082961ac.c",
+    "proof": "semantic PASS (gcc13@-Os): 52 seeded input cases (76 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 52 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (184 completed runs); extended differential: 52 seeded input cases (76 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 52 case(s) (not gated, see model note)"
+   }
   },
   "0x082961ce": {
    "address": 136929742,
@@ -108162,7 +109379,16 @@
    "name": null,
    "size": 80,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296238__08296238.c",
+    "proof": "semantic PASS (gcc13@-Os): 53 seeded input cases (75 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 53 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (46 completed runs); extended differential: 53 seeded input cases (75 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 53 case(s) (not gated, see model note)"
+   }
   },
   "0x08296290": {
    "address": 136929936,
@@ -108226,7 +109452,16 @@
    "name": null,
    "size": 48,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_channel_open__082963c0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082963fc": {
    "address": 136930300,
@@ -108288,7 +109523,16 @@
    "name": null,
    "size": 118,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296578__08296578.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 11/11 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08296600": {
    "address": 136930816,
@@ -108309,7 +109553,16 @@
    "name": null,
    "size": 52,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296600__08296600.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08296634": {
    "address": 136930868,
@@ -108356,7 +109609,16 @@
    "name": null,
    "size": 40,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296654__08296654.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x08296680": {
    "address": 136930944,
@@ -108375,7 +109637,16 @@
    "name": null,
    "size": 52,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296680__08296680.c",
+    "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0"
+   }
   },
   "0x082966b8": {
    "address": 136931000,
@@ -108418,7 +109689,14 @@
    "name": null,
    "size": 52,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829677c",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json"
+   }
   },
   "0x0829679c": {
    "address": 136931228,
@@ -108506,7 +109784,16 @@
    "name": null,
    "size": 52,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0829688c__0829688c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082968cc": {
    "address": 136931532,
@@ -108535,7 +109822,16 @@
    "name": null,
    "size": 54,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082968cc__082968cc.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x08296910": {
    "address": 136931600,
@@ -137854,7 +139150,16 @@
    "name": null,
    "size": 102,
    "source": "src/bt/dm2l/dm2l_core.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/bt/dm2l/fn_082d2d38__082d2d38.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 13/13 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082d2da8": {
    "address": 137178536,
@@ -140987,7 +142292,16 @@
    "name": null,
    "size": 106,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/bt/lc/fn_082da360__082da360.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082da3d8": {
    "address": 137208792,
@@ -141331,7 +142645,16 @@
    "name": null,
    "size": 100,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/bt/lc/lc_rho_util__082dc204.c",
+    "proof": "semantic PASS (gcc13@-Os): 85 seeded input cases (43 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 85 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (98 completed runs); extended differential: 85 seeded input cases (43 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 85 case(s) (not gated, see model note)"
+   }
   },
   "0x082dc280": {
    "address": 137216640,
@@ -150042,7 +151365,17 @@
    "name": null,
    "size": 98,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/bt/lc/fn_083062e0__083062e0.c",
+    "proof": "hookless full-system differential PASS (Task AR diagnose, 2026-12-13): original and candidate executed with REAL callees (no callee abstraction), 6 seeded cases, r0 + r4-r11 + all RAM windows identical in every case",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "Coverage basis: the 6 hookless differential cases exercise the entry block, the negative-length error exit, the main formatting path, the error-store path (itt lt) and the NUL-terminate exit. A fuller block-coverage sweep could not be completed: the coverage runner segfaults inside Unicorn on this function (wild pointer state from the seeded cases), so no fuller coverage number is claimed.",
+    "note": "The callee-abstraction differential cannot prove this function: in the hooked runner the original's ldr r3, [sp, #8] at 0x0830633A (which reloads the pointer the callee was handed) is dropped after the PC-rewriting abstraction of its bl, so the original appears to store through the stale error-code value 0x8B while the candidate stores through the reloaded pointer. Hookless execution executes the ldr on both sides and they agree exactly (see proof). The candidate is a faithful instruction-level translation; the divergence is a runner artifact, recorded here rather than tuned away in the model."
+   }
   },
   "0x08306348": {
    "address": 137388872,
@@ -150079,7 +151412,16 @@
    "name": null,
    "size": 78,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/bt/lc/fn_08306388__08306388.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x083063e0": {
    "address": 137389024,
@@ -150187,7 +151529,16 @@
    "name": null,
    "size": 38,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/bt/lc/fn_08306458__08306458.c",
+    "proof": "semantic PASS (gcc13@-Os): 57 seeded input cases (71 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task AR",
+    "date": "2026-12-13",
+    "results": "decomp/cwork/results-band2.json",
+    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (41 completed runs); extended differential: 57 seeded input cases (71 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0830647e": {
    "address": 137389182,

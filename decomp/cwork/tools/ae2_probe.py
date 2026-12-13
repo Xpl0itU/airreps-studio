@@ -381,8 +381,9 @@ def probe_fn(fn, cases):
         res["tier"] = "asm"
         res["tier_detail"] = "no compilable candidate bytes for semantic check"
         return res, orig, cand_store
-    rv = RETURNS_VALUE.get(fn["address"], True)
-    if fn.get("leaf", True):
+    rv = fn.get("returns_value",
+                RETURNS_VALUE.get(fn["address"], True))
+    if fn.get("leaf", True) and rv:
         verdict, detail = pipeline.semantic_check(orig, cand, addr, cases=cases)
         if verdict == "INCONCLUSIVE":
             # The pipeline model faults on inputs whose pointer

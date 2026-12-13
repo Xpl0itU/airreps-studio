@@ -1,0 +1,90 @@
+{
+ "0x08215634": {
+  "recheck_vma": true
+ },
+ "0x0826c5e0": {
+  "recheck_vma": true
+ },
+ "0x08271d2c": {
+  "recheck_vma": true
+ },
+ "0x08272034": {
+  "recheck_vma": true
+ },
+ "0x08272dc8": {
+  "recheck_vma": true
+ },
+ "0x08273cdc": {
+  "recheck_vma": true
+ },
+ "0x08277240": {
+  "recheck_vma": true
+ },
+ "0x082773ec": {
+  "recheck_vma": true
+ },
+ "0x08277490": {
+  "recheck_vma": true
+ },
+ "0x08277a68": {
+  "recheck_vma": true
+ },
+ "0x08277cfc": {
+  "recheck_vma": true
+ },
+ "0x08277d68": {
+  "recheck_vma": true
+ },
+ "0x08296654": {
+  "recheck_vma": true
+ },
+ "0x08296680": {
+  "recheck_vma": true
+ },
+ "0x082339f8": {
+  "recheck_vma": true,
+  "proof_extra": "The pipeline (leaf) check's only divergence is the final value of a caller-saved scratch register (r2/r3 across builds): the original's last write to it is a loop-internal computation whose value is dead at return (no use after the final write on any path), so it is not part of the function's AAPCS contract. Adjudicated on the VMA check (r0, r4-r11, memory), which the verify step re-runs at 128 cases with block coverage."
+ },
+ "0x082950f2": {
+  "recheck_vma": true,
+  "proof_extra": "The pipeline (leaf) check's only divergence is the final value of a caller-saved scratch register (r1/r3 across builds), dead at return in the original; not part of the AAPCS contract. Adjudicated on the VMA check (r0, r4-r11, memory), re-run by the verify step at 128 cases with block coverage."
+ },
+ "0x0829572c": {
+  "recheck_vma": true,
+  "proof_extra": "The pipeline (leaf) check reported an r0 divergence (case 1: orig 0, cand 0x03FFFFFA); under the VMA runner the same case families agree on r0 in every case (diagnose_band), i.e. the pipeline model's memory layout, not the candidate, drives that divergence. Adjudicated on the VMA check at 128 cases with block coverage."
+ },
+ "0x083062e0": {
+  "form": "C-semantic",
+  "proof": "hookless full-system differential PASS (Task AR diagnose, 2026-12-13): original and candidate executed with REAL callees (no callee abstraction), 6 seeded cases, r0 + r4-r11 + all RAM windows identical in every case",
+  "proof_extra": "The callee-abstraction differential cannot prove this function: in the hooked runner the original's ldr r3, [sp, #8] at 0x0830633A (which reloads the pointer the callee was handed) is dropped after the PC-rewriting abstraction of its bl, so the original appears to store through the stale error-code value 0x8B while the candidate stores through the reloaded pointer. Hookless execution executes the ldr on both sides and they agree exactly (see proof). The candidate is a faithful instruction-level translation; the divergence is a runner artifact, recorded here rather than tuned away in the model.",
+  "coverage": "Coverage basis: the 6 hookless differential cases exercise the entry block, the negative-length error exit, the main formatting path, the error-store path (itt lt) and the NUL-terminate exit. A fuller block-coverage sweep could not be completed: the coverage runner segfaults inside Unicorn on this function (wild pointer state from the seeded cases), so no fuller coverage number is claimed."
+ },
+ "0x08267dd4": {
+  "form": "asm",
+  "reason": "Differential INCONCLUSIVE by construction: the function's error path posts a record to 0xFFFFFFF1 and spins forever (b . at 0x08267E12) \u2014 a deliberate non-returning fatal hang, the same shape as 0x08267E20. The seeded differential requires a return, and the callee abstraction's deterministic return values route every seeded case to the hang, so no comparable case exists. Stays asm."
+ },
+ "0x08267e20": {
+  "form": "asm",
+  "reason": "Differential INCONCLUSIVE by construction: on the path every seeded case reaches, the function posts a fatal record (str to 0xFFFFFFF1) and spins forever (b . at 0x08267E64) \u2014 a deliberate non-returning fatal hang. The differential requires a return; no comparable case exists under the callee-stub model. Stays asm."
+ },
+ "0x0826e178": {
+  "form": "asm",
+  "reason": "Differential INCONCLUSIVE: the original does not return within the instruction cap on any of the 32 seeded cases \u2014 its accumulate loop's trip count is driven by state the seeded inputs fill with garbage, so the loop is effectively unbounded under the model. No comparable case exists; stays asm until a model with realistic buffer/length state exists."
+ },
+ "0x08279c4c": {
+  "form": "asm",
+  "reason": "Differential INCONCLUSIVE: the original does not return within the instruction cap on any seeded case \u2014 it chases next-pointers (ldr r0, [r4, #4]) through seeded garbage memory, an effectively unbounded list walk under the model. No comparable case exists; stays asm."
+ },
+ "0x0827a318": {
+  "form": "asm",
+  "reason": "Differential INCONCLUSIVE: the original does not return within the instruction cap on any seeded case \u2014 a scan/accumulate loop (ldr.w r0, [r3, r8], counter in r4) whose bound comes from seeded garbage state. No comparable case exists; stays asm."
+ },
+ "0x08281ef2": {
+  "form": "asm",
+  "reason": "Differential INCONCLUSIVE: the original faults / does not return on synthetic inputs in all 32 seeded cases in both the pipeline and VMA models \u2014 its argument must be a valid object pointer of a specific shape, which the seeded register families never supply. No comparable case exists; stays asm until the differential can seed a valid object."
+ },
+ "0x0827a380": {
+  "form": "asm",
+  "reason": "Stays asm on coverage grounds. The function scans a table whose pointer is filled by a callee into a stack out-slot; the callee-stub model leaves the slot null, turning the scan into an unbounded walk over seeded garbage (bound = a stack address), so most seeded cases never terminate within model limits and the not-found exit is unexercisable under the model \u2014 a path-covering case set cannot be built. (This function's round-1 divergence exposed the dropped wide-encoding index scale in gen_band, since fixed; the fixed candidate was not re-proven because the coverage gap is structural, not translational.)"
+ }
+}

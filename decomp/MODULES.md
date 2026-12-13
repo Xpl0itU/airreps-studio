@@ -52,20 +52,7 @@ Grades used in `modules.json` and the tables below:
 | **locality** | Link-order locality inside an anchor-bounded region (inference, marked) |
 | **unassigned** | No module evidence; filed in an explicitly-marked address-band cluster file |
 
-Result for the 454 mapped functions (441 byte-verified + the NVDM
-C candidate + 12 decompiled-only views): **known 3, evidence 3,
-locality 158, unassigned 290.** *(Task Y note, 2026-12-13: the
-manifest has since grown to 1,000 functions — 999 byte-identical
-plus the NVDM candidate — via the Task U/Y tranches, attributed by
-the same `tools/restructure.py` rules at merge time; the tables
-below describe the Task Q population and have not been re-rendered.
-`src/modules.json` is the current map.)* The unassigned majority is the
-honest state of the evidence: most of the app segment (everything
-below ~0x0829B000 and the app's own code throughout) contains no
-path strings at all — only the DM2L/LC controller components were
-built with full assert paths — and tiny leaves carry no references
-of their own. Unassigned functions are grouped by address band
-purely for navigation; the grouping claims nothing.
+Result for the 1012 mapped functions (1000 in the promoted set — 999 byte-identical plus the NVDM candidate — and 12 decompiled-only views): **known 3, evidence 26, locality 249, unassigned 734.** *(Re-rendered by Task AR, 2026-12-13, from the current `src/modules.json`; the tables in §7 are the same re-render. The Task Q-era text described the original 454-function population.)* The unassigned majority is the honest state of the evidence: most of the app segment (everything below ~0x0829B000 and the app's own code throughout) contains no path strings at all — only the DM2L/LC controller components were built with full assert paths — and tiny leaves carry no references of their own. Unassigned functions are grouped by address band purely for navigation; the grouping claims nothing.
 
 ## 2. Proven modules in the tree
 
@@ -199,43 +186,19 @@ in the function bodies and headers.
 
 ## 7. Member tables
 
-Generated from `src/modules.json` + `names.json`. Full per-function
-rows for the small modules; per-file summaries for the band-filed
-modules (every member is listed in `modules.json`).
+Generated from `src/modules.json` + `names.json`. Full per-function rows for the small modules; per-file summaries for the band-filed modules (every member is listed in `modules.json`).
 
 ### startup / nvdm / bt-dm2l (full member lists)
 
 | Address | Name | Grade | File |
 |---|---|---|---|
-| 0x081CA180 | scatter_copy | known | startup/scatter_copy.S |
-| 0x081CA190 | scatter_zero | known | startup/startup.S |
-| 0x081CA424 | leaf_teq_itt_mov_bx__081ca424 | locality | startup/startup.S |
-| 0x081CA444 | leaf_teq_itt_mov_bx__081ca444 | locality | startup/startup.S |
-| 0x081CA468 | leaf_lsls_asr_rrx_lsl__081ca468 | locality | startup/startup.S |
-| 0x081E64C0 | — | known | nvdm/nvdm_cksum.c |
-| 0x082A35E4 | word_copy_loop__082a35e4 | locality | bt/dm2l/dm2l_event.S |
-| 0x082A3794 | ret_const_0__082a3794 | locality | bt/dm2l/dm2l_event.S |
-| 0x082A8124 | leaf_ldr_ldr_orrs_ldr__082a8124 | locality | bt/dm2l/hci_cmd_evt.S |
-| 0x082ABD52 | leaf_push_mov_movs_strh__082abd52 | locality | bt/dm2l/hci_cmd_evt.S |
-| 0x082ABD62 | arith_adds_r0_imm0xe__082abd62 | locality | bt/dm2l/hci_cmd_evt.S |
-| 0x082AC82C | ret_const_1__082ac82c | locality | bt/dm2l/hci_cmd_evt.S |
-| 0x082AEAC8 | scan_loop__082aeac8 | locality | bt/dm2l/hci_vcmd_vevt.S |
-| 0x082B02D4 | scan_loop__082b02d4 | locality | bt/dm2l/ll.S |
-| 0x082B4748 | word_copy_loop__082b4748 | locality | bt/dm2l/ll.S |
-| 0x082B5480 | leaf_ldrh_add_ldrh_strh__082b5480 | locality | bt/dm2l/ll.S |
-| 0x082B5F34 | scan_loop__082b5f34 | locality | bt/dm2l/ll.S |
-| 0x082B7C30 | leaf_push_ldrd_ldrb_subs__082b7c30 | locality | bt/dm2l/ll.S |
-| 0x082B9878 | leaf_cmn_b_cmp_b__082b9878 | locality | bt/dm2l/ll.S |
-| 0x082BB808 | field8_load_r0_off0x2e0__082bb808 | locality | bt/dm2l/lm.S |
-| 0x082C076A | leaf_movs_pop__082c076a | locality | bt/dm2l/lm.S |
-| 0x082C0BAA | leaf_movs_pop__082c0baa | locality | bt/dm2l/lm.S |
-| 0x082C376C | word_copy_loop__082c376c | locality | bt/dm2l/lm.S |
-| 0x082CC06C | leaf_ldr_cbz_ldr_subs__082cc06c | locality | bt/dm2l/lm.S |
-| 0x082CC2B8 | leaf_ldr_cbz_ldrb_cmp__082cc2b8 | locality | bt/dm2l/lm.S |
-| 0x082CF654 | arith_adds_r0_imm0x1c__082cf654 | locality | bt/dm2l/lm.S |
-| 0x082CF6EC | leaf_subs_eor_ubfx_bx__082cf6ec | locality | bt/dm2l/lm.S |
+| 0x0829C030 | fn_0829c030 | locality | bt/dm2l/dm2l_command.S |
+| 0x0829C930 | fn_0829c930 | locality | bt/dm2l/dm2l_command.S |
+| 0x082CFD14 | fn_082cfd14 | evidence | bt/dm2l/dm2l_core.S |
+| 0x082D1B4C | fn_082d1b4c | evidence | bt/dm2l/dm2l_core.S |
 | 0x082D259E | leaf_ldrh_add_ldrb_cbnz__082d259e | locality | bt/dm2l/dm2l_core.S |
 | 0x082D2604 | scan_loop__082d2604 | locality | bt/dm2l/dm2l_core.S |
+| 0x082D2D38 | fn_082d2d38 | evidence | bt/dm2l/dm2l_core.S |
 | 0x082D2E0C | struct_init_fields__082d2e0c | locality | bt/dm2l/dm2l_core.S |
 | 0x082D2F80 | scan_loop__082d2f80 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D3114 | leaf_push_strb_ldrb_strb__082d3114 | locality | bt/dm2l/dm2l_core.S |
@@ -244,67 +207,125 @@ modules (every member is listed in `modules.json`).
 | 0x082D3A9C | ret_const_0__082d3a9c | locality | bt/dm2l/dm2l_core.S |
 | 0x082D3AA0 | ret_const_0__082d3aa0 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D3AA4 | field8_store_off4__082d3aa4 | locality | bt/dm2l/dm2l_core.S |
+| 0x082D3AB0 | fn_082d3ab0 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D3DF0 | scan_loop__082d3df0 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D4834 | leaf_push_lsls_push_lsls__082d4834 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D4838 | leaf_push_lsls_push_lsls__082d4838 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D483C | leaf_push_lsls__082d483c | evidence | bt/dm2l/dm2l_core.S |
-| 0x082BA7FC | check_with_log__082ba7fc | evidence | src/reference/decompiled/bt/dm2l/082ba7fc.c — readable-C view |
-| 0x082C5A2C | byte_opcode_dispatch__082c5a2c | evidence | src/reference/decompiled/bt/dm2l/082c5a2c.c — readable-C view |
+| 0x0829DD78 | fn_0829dd78 | locality | bt/dm2l/dm2l_event.S |
+| 0x0829EFB8 | fn_0829efb8 | locality | bt/dm2l/dm2l_event.S |
+| 0x0829F684 | fn_0829f684 | locality | bt/dm2l/dm2l_event.S |
+| 0x0829FAA4 | fn_0829faa4 | locality | bt/dm2l/dm2l_event.S |
+| 0x082A35E4 | word_copy_loop__082a35e4 | locality | bt/dm2l/dm2l_event.S |
+| 0x082A3794 | ret_const_0__082a3794 | locality | bt/dm2l/dm2l_event.S |
+| 0x082A386C | fn_082a386c | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082A3B30 | fn_082a3b30 | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082A8124 | leaf_ldr_ldr_orrs_ldr__082a8124 | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082AA388 | fn_082aa388 | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082AAF50 | fn_082aaf50 | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082ABD52 | leaf_push_mov_movs_strh__082abd52 | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082ABD62 | arith_adds_r0_imm0xe__082abd62 | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082AC82C | ret_const_1__082ac82c | locality | bt/dm2l/hci_cmd_evt.S |
+| 0x082AEAC8 | scan_loop__082aeac8 | locality | bt/dm2l/hci_vcmd_vevt.S |
+| 0x082B02D4 | scan_loop__082b02d4 | locality | bt/dm2l/ll.S |
+| 0x082B3600 | fn_082b3600 | evidence | bt/dm2l/ll.S |
+| 0x082B4748 | word_copy_loop__082b4748 | locality | bt/dm2l/ll.S |
+| 0x082B506C | fn_082b506c | evidence | bt/dm2l/ll.S |
+| 0x082B5480 | leaf_ldrh_add_ldrh_strh__082b5480 | locality | bt/dm2l/ll.S |
+| 0x082B5F34 | scan_loop__082b5f34 | locality | bt/dm2l/ll.S |
+| 0x082B613C | fn_082b613c | evidence | bt/dm2l/ll.S |
+| 0x082B7028 | fn_082b7028 | evidence | bt/dm2l/ll.S |
+| 0x082B7C30 | leaf_push_ldrd_ldrb_subs__082b7c30 | locality | bt/dm2l/ll.S |
+| 0x082B7CF0 | fn_082b7cf0 | evidence | bt/dm2l/ll.S |
+| 0x082B9878 | leaf_cmn_b_cmp_b__082b9878 | locality | bt/dm2l/ll.S |
+| 0x082BB808 | field8_load_r0_off0x2e0__082bb808 | locality | bt/dm2l/lm.S |
+| 0x082BDCAC | fn_082bdcac | evidence | bt/dm2l/lm.S |
+| 0x082C076A | leaf_movs_pop__082c076a | locality | bt/dm2l/lm.S |
+| 0x082C0BAA | leaf_movs_pop__082c0baa | locality | bt/dm2l/lm.S |
+| 0x082C1210 | fn_082c1210 | evidence | bt/dm2l/lm.S |
+| 0x082C1650 | fn_082c1650 | evidence | bt/dm2l/lm.S |
+| 0x082C376C | word_copy_loop__082c376c | locality | bt/dm2l/lm.S |
+| 0x082C462C | fn_082c462c | evidence | bt/dm2l/lm.S |
+| 0x082C5DEC | fn_082c5dec | evidence | bt/dm2l/lm.S |
+| 0x082C61CC | fn_082c61cc | evidence | bt/dm2l/lm.S |
+| 0x082C648C | fn_082c648c | evidence | bt/dm2l/lm.S |
+| 0x082C68CC | fn_082c68cc | evidence | bt/dm2l/lm.S |
+| 0x082C6F90 | fn_082c6f90 | evidence | bt/dm2l/lm.S |
+| 0x082C744C | fn_082c744c | evidence | bt/dm2l/lm.S |
+| 0x082C7780 | fn_082c7780 | evidence | bt/dm2l/lm.S |
+| 0x082CA248 | rho_state_dispatch__082ca248 | evidence | bt/dm2l/lm.S |
+| 0x082CA640 | lm_rho_link_proc__082ca640 | evidence | bt/dm2l/lm.S |
+| 0x082CA914 | lm_rho_context_proc__082ca914 | evidence | bt/dm2l/lm.S |
+| 0x082CC06C | leaf_ldr_cbz_ldr_subs__082cc06c | locality | bt/dm2l/lm.S |
+| 0x082CC2B8 | leaf_ldr_cbz_ldrb_cmp__082cc2b8 | locality | bt/dm2l/lm.S |
+| 0x082CD4D8 | fn_082cd4d8 | locality | bt/dm2l/lm.S |
+| 0x082CD9A0 | fn_082cd9a0 | evidence | bt/dm2l/lm.S |
+| 0x082CF654 | arith_adds_r0_imm0x1c__082cf654 | locality | bt/dm2l/lm.S |
+| 0x082CF6EC | leaf_subs_eor_ubfx_bx__082cf6ec | locality | bt/dm2l/lm.S |
+| 0x081E64C0 | nvdm_cksum_section | known | nvdm/nvdm_cksum.c |
+| 0x081CA180 | scatter_copy | known | startup/scatter_copy.S |
+| 0x081CA190 | scatter_zero | known | startup/startup.S |
+| 0x081CA1AC | fn_081ca1ac | locality | startup/startup.S |
+| 0x081CA424 | leaf_teq_itt_mov_bx__081ca424 | locality | startup/startup.S |
+| 0x081CA444 | leaf_teq_itt_mov_bx__081ca444 | locality | startup/startup.S |
+| 0x081CA468 | leaf_lsls_asr_rrx_lsl__081ca468 | locality | startup/startup.S |
+| 0x082BA7FC | — | evidence | reference/decompiled/bt/dm2l/082ba7fc.c — readable-C view |
+| 0x082C5A2C | — | evidence | reference/decompiled/bt/dm2l/082c5a2c.c — readable-C view |
 
 ### bt/lc (per-file summary)
 
 | File | Members | Address range |
 |---|---|---|
-| bt/lc/lc_082d.S | 4 | 0x082D5124 – 0x082D7C08 |
-| bt/lc/lc_082e.S | 14 | 0x082E4706 – 0x082EE9D8 |
-| bt/lc/lc_082f.S | 1 | 0x082F7846 – 0x082F7846 |
-| bt/lc/lc_0830.S | 24 | 0x08302B78 – 0x0830F7A4 |
+| bt/lc/lc_082d.S | 18 | 0x082D5124 – 0x082DFDF4 |
+| bt/lc/lc_082e.S | 35 | 0x082E0348 – 0x082EF4A4 |
+| bt/lc/lc_082f.S | 17 | 0x082F0978 – 0x082FF52C |
+| bt/lc/lc_0830.S | 38 | 0x08300E80 – 0x0830F7A4 |
 | bt/lc/lc_0831.S | 14 | 0x083101F6 – 0x0831F040 |
 | bt/lc/lc_0832.S | 10 | 0x08320BAE – 0x0832F6C0 |
 | bt/lc/lc_0833.S | 9 | 0x08330A98 – 0x0833EDD2 |
-| bt/lc/lc_0834.S | 28 | 0x08340384 – 0x0834FAEE |
-| bt/lc/lc_0835.S | 3 | 0x0835B028 – 0x0835EAB4 |
-| bt/lc/lc_0836.S | 10 | 0x083611D8 – 0x083653DC |
-| src/reference/decompiled/bt/lc/082eb220.c | 1 | 0x082EB220 – 0x082EB220 |
-| src/reference/decompiled/bt/lc/08313788.c | 1 | 0x08313788 – 0x08313788 |
-| src/reference/decompiled/bt/lc/083138f8.c | 1 | 0x083138F8 – 0x083138F8 |
-| src/reference/decompiled/bt/lc/0832954e.c | 1 | 0x0832954E – 0x0832954E |
+| bt/lc/lc_0834.S | 35 | 0x08340384 – 0x0834FB00 |
+| bt/lc/lc_0835.S | 7 | 0x08350BB4 – 0x0835EAB4 |
+| bt/lc/lc_0836.S | 12 | 0x083611D8 – 0x083653F0 |
+| reference/decompiled/bt/lc/082eb220.c | 1 | 0x082EB220 – 0x082EB220 |
+| reference/decompiled/bt/lc/08313788.c | 1 | 0x08313788 – 0x08313788 |
+| reference/decompiled/bt/lc/083138f8.c | 1 | 0x083138F8 – 0x083138F8 |
+| reference/decompiled/bt/lc/0832954e.c | 1 | 0x0832954E – 0x0832954E |
 
 ### unassigned (per-file summary)
 
 | File | Members | Address range |
 |---|---|---|
-| src/reference/decompiled/unassigned/081d6d98.c | 1 | 0x081D6D98 – 0x081D6D98 |
-| src/reference/decompiled/unassigned/081e46cc.c | 1 | 0x081E46CC – 0x081E46CC |
-| src/reference/decompiled/unassigned/0820bc84.c | 1 | 0x0820BC84 – 0x0820BC84 |
-| src/reference/decompiled/unassigned/0821643c.c | 1 | 0x0821643C – 0x0821643C |
-| src/reference/decompiled/unassigned/08245650.c | 1 | 0x08245650 – 0x08245650 |
-| src/reference/decompiled/unassigned/08283a08.c | 1 | 0x08283A08 – 0x08283A08 |
-| unassigned/cluster_081c8000.S | 17 | 0x081CAD0C – 0x081CEE8C |
-| unassigned/cluster_081d0000.S | 3 | 0x081D035C – 0x081D4BB8 |
-| unassigned/cluster_081d8000.S | 7 | 0x081DA740 – 0x081DF5CE |
-| unassigned/cluster_081e0000.S | 19 | 0x081E309C – 0x081E68E0 |
-| unassigned/cluster_081e8000.S | 15 | 0x081E934C – 0x081ED06A |
-| unassigned/cluster_081f0000.S | 4 | 0x081F4E84 – 0x081F70B0 |
-| unassigned/cluster_081f8000.S | 17 | 0x081F99AE – 0x081FEBF0 |
-| unassigned/cluster_08200000.S | 6 | 0x0820265C – 0x082060EC |
-| unassigned/cluster_08208000.S | 3 | 0x0820C1AE – 0x0820E5F0 |
-| unassigned/cluster_08210000.S | 2 | 0x0821338C – 0x08217088 |
-| unassigned/cluster_08218000.S | 2 | 0x082184F8 – 0x08218500 |
-| unassigned/cluster_08228000.S | 2 | 0x0822B4A8 – 0x0822E704 |
-| unassigned/cluster_08230000.S | 30 | 0x08230B68 – 0x08236922 |
-| unassigned/cluster_08238000.S | 12 | 0x08238184 – 0x0823FCB2 |
-| unassigned/cluster_08240000.S | 9 | 0x082423F8 – 0x08246F7C |
-| unassigned/cluster_08248000.S | 3 | 0x08249F20 – 0x0824EF98 |
-| unassigned/cluster_08250000.S | 8 | 0x082505AC – 0x08255758 |
-| unassigned/cluster_08258000.S | 3 | 0x08258F30 – 0x0825C4BC |
-| unassigned/cluster_08260000.S | 12 | 0x08260404 – 0x08267054 |
-| unassigned/cluster_08268000.S | 7 | 0x0826B9CC – 0x0826E90C |
-| unassigned/cluster_08270000.S | 6 | 0x08271178 – 0x08275394 |
-| unassigned/cluster_08278000.S | 11 | 0x0827898C – 0x0827C8B0 |
-| unassigned/cluster_08280000.S | 29 | 0x0828196C – 0x08287C7E |
-| unassigned/cluster_08288000.S | 11 | 0x0828A434 – 0x0828F14E |
-| unassigned/cluster_08290000.S | 41 | 0x08290F44 – 0x08297EB0 |
-| unassigned/cluster_08298000.S | 4 | 0x08298D5A – 0x0829B5DE |
+| reference/decompiled/unassigned/081d6d98.c | 1 | 0x081D6D98 – 0x081D6D98 |
+| reference/decompiled/unassigned/081e46cc.c | 1 | 0x081E46CC – 0x081E46CC |
+| reference/decompiled/unassigned/0820bc84.c | 1 | 0x0820BC84 – 0x0820BC84 |
+| reference/decompiled/unassigned/0821643c.c | 1 | 0x0821643C – 0x0821643C |
+| reference/decompiled/unassigned/08245650.c | 1 | 0x08245650 – 0x08245650 |
+| reference/decompiled/unassigned/08283a08.c | 1 | 0x08283A08 – 0x08283A08 |
+| unassigned/cluster_081c8000.S | 20 | 0x081CAD0C – 0x081CEE8C |
+| unassigned/cluster_081d0000.S | 6 | 0x081D035C – 0x081D4EFC |
+| unassigned/cluster_081d8000.S | 17 | 0x081D8AA8 – 0x081DFFE0 |
+| unassigned/cluster_081e0000.S | 24 | 0x081E1200 – 0x081E6EC0 |
+| unassigned/cluster_081e8000.S | 19 | 0x081E80FC – 0x081ED06A |
+| unassigned/cluster_081f0000.S | 6 | 0x081F0F90 – 0x081F70B0 |
+| unassigned/cluster_081f8000.S | 55 | 0x081F99AE – 0x081FFF24 |
+| unassigned/cluster_08200000.S | 19 | 0x08200390 – 0x08206FC4 |
+| unassigned/cluster_08208000.S | 21 | 0x0820A0F4 – 0x0820E5F0 |
+| unassigned/cluster_08210000.S | 23 | 0x08210AE8 – 0x08217706 |
+| unassigned/cluster_08218000.S | 23 | 0x082184F8 – 0x0821FFC4 |
+| unassigned/cluster_08220000.S | 10 | 0x082204F0 – 0x08227DF0 |
+| unassigned/cluster_08228000.S | 6 | 0x08228FA4 – 0x0822E704 |
+| unassigned/cluster_08230000.S | 35 | 0x08230B68 – 0x08236922 |
+| unassigned/cluster_08238000.S | 18 | 0x08238184 – 0x0823FCB2 |
+| unassigned/cluster_08240000.S | 17 | 0x082411A4 – 0x08246F7C |
+| unassigned/cluster_08248000.S | 10 | 0x08248A44 – 0x0824FF04 |
+| unassigned/cluster_08250000.S | 9 | 0x082505AC – 0x08255758 |
+| unassigned/cluster_08258000.S | 5 | 0x08258F30 – 0x0825D5EC |
+| unassigned/cluster_08260000.S | 24 | 0x08260404 – 0x08267E20 |
+| unassigned/cluster_08268000.S | 26 | 0x082681EC – 0x0826E90C |
+| unassigned/cluster_08270000.S | 86 | 0x08270A10 – 0x08277EF4 |
+| unassigned/cluster_08278000.S | 38 | 0x0827801C – 0x0827F500 |
+| unassigned/cluster_08280000.S | 65 | 0x08280480 – 0x08287CB0 |
+| unassigned/cluster_08288000.S | 33 | 0x08288A30 – 0x0828FB28 |
+| unassigned/cluster_08290000.S | 103 | 0x0829034C – 0x08297FA0 |
+| unassigned/cluster_08298000.S | 9 | 0x08298D5A – 0x0829B5DE |
 | unassigned/cluster_08360000.S | 1 | 0x08365890 – 0x08365890 |
-

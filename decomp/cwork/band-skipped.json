@@ -1,0 +1,8 @@
+{
+ "skipped": [
+  {
+   "address": "0x082779e0",
+   "reason": "sim: sp arithmetic with non-imm operand"
+  }
+ ]
+}

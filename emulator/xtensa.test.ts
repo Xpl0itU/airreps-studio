@@ -414,7 +414,15 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     // wall both runs stopped at the same fault and any chunking matched;
     // since the wall fell (Task AH) the chunking has to match for the
     // bit-identical comparison to mean "the DSP changed nothing".
-    while (!solo.core.lockup && solo.core.cycles < 70_000_000) solo.runCycles(1024);
+    // Task BE: the loop must also stop on `halted` — since the
+    // peripheral wall fell (AH4/AZ) the erased boot ends in the
+    // fault handler's WFI park (halted, NOT lockup), and runCycles
+    // returns instantly on a halted core, so the previous condition
+    // spun forever without the cycle count ever advancing (a
+    // synchronous loop vitest's timeout cannot interrupt). The
+    // assertions below are unchanged: the solo core stops at the
+    // same halted state soc.run reports.
+    while (!solo.core.lockup && !solo.core.halted && solo.core.cycles < 70_000_000) solo.runCycles(1024);
     expect(rep.cm4.instructions).toBe(solo.core.instructions);
     expect(rep.cm4.cycles).toBe(solo.core.cycles);
     expect(rep.cm4.pc).toBe(solo.core.pc);

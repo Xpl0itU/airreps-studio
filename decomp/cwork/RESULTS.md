@@ -200,3 +200,17 @@ were recovered by repointing at the in-place-cleaned reference
 views, which are the same candidates. Anything under
 `decomp/cwork/` is still untracked; the parent may want it
 committed so a sync cannot repeat this.
+
+---
+
+## Tranche 2 addendum (Task AR, 2026-12-13)
+
+The 32–127 B band (162 targets after AE2's 8 prior records) was run
+through the extended generator (`cwork/tools/gen_band.py`, CFG +
+SIM/NAT backends) and the full ladder: **107 C-semantic, 0 C-byte,
+55 asm**, all adjudicated under the same coverage discipline as AE2
+(45 of the 55 are semantic passes refused on basic-block coverage).
+Programme totals now: 150 C-byte, 123 C-semantic, 58 asm, 668
+unattempted of the 999. Full record: `cwork/RESULTS-TRANCHE2.md`;
+machine records in `cwork/results-band2.json` and
+`cwork/adjudication-band2.json`.

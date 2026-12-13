@@ -1,0 +1,13 @@
+{
+ "functions": [
+  {
+   "address": "0x0827a380",
+   "symbol": "func_0827a380",
+   "size": 44,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0827a380__0827a380.c",
+   "group": "band-sim"
+  }
+ ]
+}

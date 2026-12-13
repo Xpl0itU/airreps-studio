@@ -1,0 +1,1771 @@
+#!/usr/bin/env python3
+"""gen_band — C candidate generator for the 32-127 B band (Task AR).
+
+Extends the AE2 bulk generator to the shapes this band actually
+contains (the ledger's 170 byte-identical functions of 32-127 B are
+NOT leaves in the main: 152 carry calls, most have frames, loops
+and IT blocks — see RESULTS-TRANCHE2.md). Two rendering backends
+over one recursive-descent CFG translation:
+
+  nat — natural-expression C for simple schemas (linear block
+        sequences with calls/stores, guard branches to the exit,
+        one if/else diamond). This is the byte-tier candidate.
+  sim — register-file simulation C: r0-r12/lr as locals, CPSR
+        flags as locals, basic blocks as goto labels, frame slots
+        in a local array. Faithful by construction; this is the
+        semantic-tier candidate for everything else.
+
+The generator only AUTHORS candidates; conversion happens solely
+through the ae2_probe proof ladder. Functions whose shapes fall
+outside both backends are reported as skipped with a reason.
+
+Usage: gen_band.py [--out-dir cwork/band] [--manifest-prefix band]
+Run with the decomp-tools venv python (capstone lives there).
+"""
+import argparse
+import json
+import struct
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DECOMP = HERE.parent.parent
+IMAGE = Path.home() / "workspace/airreps/firmware/unpacked_V310.1.865.10_fota.bin.raw"
+FLASH_OF_RAW0 = 0x08122000
+
+CC = {1: "eq", 2: "ne", 3: "cs", 4: "cc", 5: "mi", 6: "pl", 7: "vs",
+      8: "vc", 9: "hi", 10: "ls", 11: "ge", 12: "lt", 13: "gt",
+      14: "le", 15: "al"}
+LOADS = {"ldr": ("uint32_t", 4, None), "ldrb": ("uint8_t", 1, None),
+         "ldrh": ("uint16_t", 2, None), "ldrsb": ("int8_t", 1, "s"),
+         "ldrsh": ("int16_t", 2, "s")}
+STORES = {"str": "uint32_t", "strb": "uint8_t", "strh": "uint16_t"}
+BRANCHES = {"b", "beq", "bne", "bcs", "bhs", "bcc", "blo", "bmi",
+            "bpl", "bvs", "bvc", "bhi", "bls", "bge", "blt", "bgt",
+            "ble"}
+
+
+class Unsupported(Exception):
+    pass
+
+
+def img_bytes(addr, n):
+    img = IMAGE.read_bytes()
+    off = addr - FLASH_OF_RAW0
+    return img[off:off + n]
+
+
+def pool_word(addr):
+    return struct.unpack("<I", img_bytes(addr, 4))[0]
+
+
+# ---------------------------------------------------------------- CFG build
+
+class Func:
+    def __init__(self, addr, size, md):
+        self.addr = addr
+        self.size = size
+        self.end = addr + size
+        self.insns = {}          # addr -> insn
+        self.eff_cc = {}         # addr -> effective condition (IT arms)
+        self.blocks = {}         # start addr -> [insn]
+        self._decode(md)
+        self._apply_it_conditions()
+        self._split_blocks()
+        self.ext_calls = set()   # addresses called via bl/blx-imm
+        for i in self.insns.values():
+            if i.mnemonic in ("bl", "blx") and i.operands and \
+                    i.operands[-1].type == 2:  # IMM
+                self.ext_calls.add(i.operands[-1].imm & ~1)
+
+    def _decode(self, md):
+        """Recursive-descent disassembly: follow control flow only,
+        so literal pools inside the span are never decoded as code."""
+        work = [self.addr]
+        seen = set()
+        while work:
+            a = work.pop()
+            while self.addr <= a < self.end and a not in seen:
+                got = list(md.disasm(img_bytes(a, min(4, self.end - a))
+                                     if False else
+                                     img_bytes(a, self.end - a), a, count=1))
+                if not got:
+                    raise Unsupported(f"undecodable at 0x{a:08x}")
+                i = got[0]
+                seen.add(a)
+                self.insns[a] = i
+                nxt = a + i.size
+                m = base_mnemonic(i)
+                if m == "b" or i.mnemonic in BRANCHES:
+                    t = i.operands[-1].imm
+                    if self.addr <= t < self.end:
+                        work.append(t)
+                    if i.cc == 15 or m == "b" and i.cc == 15:
+                        break  # unconditional: no fall-through
+                    a = nxt
+                    continue
+                if i.mnemonic in ("cbz", "cbnz"):
+                    t = i.operands[-1].imm
+                    if self.addr <= t < self.end:
+                        work.append(t)
+                    a = nxt
+                    continue
+                if i.mnemonic == "bx":
+                    break
+                if base_mnemonic(i) == "pop" and has_pc(i):
+                    break
+                if is_load_pc(i):
+                    break
+                a = nxt
+
+    # capstone only propagates IT conditions when disassembling a
+    # stream; this decoder works one instruction at a time, so the
+    # arm instructions arrive with cc=AL and the bare mnemonic.
+    # Reconstruct the IT state machine over the decoded map and
+    # write each arm's effective condition back into its .cc —
+    # every consumer (wrap, branch, delta tracking) keys off .cc.
+    _IT_MNS = ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
+               "ittte", "itete", "ittee", "ittet", "ittee")
+
+    def _apply_it_conditions(self):
+        # NOTE: capstone Insn.cc assignments do not stick (the
+        # property re-reads the detail struct), so effective
+        # conditions live in this side table; every consumer must
+        # use cc_of() rather than insn.cc.
+        pending = []
+        expect = None
+        for a in sorted(self.insns):
+            i = self.insns[a]
+            if pending and a == expect:
+                self.eff_cc[a] = pending.pop(0)
+            else:
+                pending = []
+            m = i.mnemonic.replace(".w", "")
+            if m in self._IT_MNS:
+                cond = i.cc
+                if 1 <= cond <= 14:
+                    inv = cond + 1 if cond % 2 == 1 else cond - 1
+                else:
+                    inv = cond
+                pending = [cond] + [cond if ch == "t" else inv
+                                    for ch in m[2:]]
+            expect = a + i.size
+
+    def cc_of(self, i):
+        return self.eff_cc.get(i.address, i.cc)
+
+    def _split_blocks(self):
+        leaders = {self.addr}
+        for a, i in self.insns.items():
+            m = base_mnemonic(i)
+            if m == "b" or i.mnemonic in BRANCHES or \
+                    i.mnemonic in ("cbz", "cbnz"):
+                t = i.operands[-1].imm
+                if t in self.insns:
+                    leaders.add(t)
+                if a + i.size in self.insns:
+                    leaders.add(a + i.size)
+            if i.mnemonic == "bx" or (base_mnemonic(i) == "pop"
+                                      and has_pc(i)) or is_load_pc(i):
+                if a + i.size in self.insns:
+                    leaders.add(a + i.size)
+        for start in sorted(leaders):
+            blk = []
+            a = start
+            while a in self.insns:
+                blk.append(self.insns[a])
+                a += self.insns[a].size
+                if a in leaders:
+                    break
+            self.blocks[start] = blk
+
+    def successors(self, blk):
+        last = blk[-1]
+        m = base_mnemonic(last)
+        out = []
+        fall = last.address + last.size
+        if m == "b" or last.mnemonic in BRANCHES:
+            t = last.operands[-1].imm
+            if t in self.blocks:
+                out.append(t)
+            if self.cc_of(last) != 15 and fall in self.blocks:
+                out.append(fall)
+        elif last.mnemonic in ("cbz", "cbnz"):
+            t = last.operands[-1].imm
+            if t in self.blocks:
+                out.append(t)
+            if fall in self.blocks:
+                out.append(fall)
+        elif last.mnemonic == "bx" or (base_mnemonic(last) == "pop"
+                                       and has_pc(last)) or \
+                is_load_pc(last):
+            pass
+        else:
+            if fall in self.blocks:
+                out.append(fall)
+        return out
+
+
+_ALU_STEMS = ("mov", "add", "sub", "ldr", "str", "ldrb", "strb",
+              "ldrh", "strh", "mul", "and", "orr", "eor", "bic",
+              "lsl", "lsr", "asr", "cmp", "ldrsb", "ldrsh", "uxtb",
+              "uxth", "sxtb", "sxth", "mvn", "adc", "sbc", "rsb")
+
+
+def base_mnemonic(i):
+    m = i.mnemonic.replace(".w", "")
+    for cc in ("eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs",
+               "vc", "hi", "ls", "ge", "lt", "gt", "le"):
+        if m.endswith(cc) and len(m) > len(cc):
+            stem = m[:-len(cc)]
+            if stem in _ALU_STEMS:
+                return stem
+    # flag-setting 's' suffix on ALU stems (movs, adds, ands, ...)
+    if m.endswith("s") and m[:-1] in _ALU_STEMS:
+        return m[:-1]
+    return m
+
+
+def is_load_pc(i):
+    if base_mnemonic(i) not in LOADS and base_mnemonic(i) != "ldrd":
+        return False
+    return i.operands and reg_idx(i, i.operands[0]) == 15
+
+
+def has_pc(i):
+    from capstone.arm import ARM_OP_REG
+    return any(o.type == ARM_OP_REG and i.reg_name(o.reg) == "pc"
+               for o in i.operands)
+
+
+_REG_ALIASES = {"sb": 9, "sl": 10, "fp": 11, "ip": 12, "sp": 13,
+                "lr": 14, "pc": 15}
+
+
+def reg_name_idx(name):
+    if name in _REG_ALIASES:
+        return _REG_ALIASES[name]
+    if name and name.startswith("r") and name[1:].isdigit():
+        return int(name[1:])
+    return None
+
+
+def reg_idx(i, o):
+    return reg_name_idx(i.reg_name(o.reg))
+
+
+def sets_flags(i):
+    if getattr(i, "update_flags", False):
+        return True
+    m = i.mnemonic.replace(".w", "")
+    return m in ("adds", "subs", "movs", "ands", "orrs", "eors",
+                 "lsls", "lsrs", "asrs", "muls", "adcs", "sbcs",
+                 "rsbs", "cmp", "cmn", "tst", "teq")
+
+
+# ------------------------------------------------------- shared expr pieces
+
+def shift_expr(val, shift):
+    """Apply a capstone operand shift to a C value expression."""
+    if shift.type == 0:
+        return val
+    from capstone.arm import (ARM_SFT_LSL, ARM_SFT_LSR, ARM_SFT_ASR,
+                              ARM_SFT_ROR)
+    s = shift.value
+    if shift.type == ARM_SFT_LSL:
+        return f"({val} << {s})" if s else val
+    if shift.type == ARM_SFT_LSR:
+        return f"({val} >> {s})" if s else val
+    if shift.type == ARM_SFT_ASR:
+        return f"((uint32_t)((int32_t){val} >> {s}))" if s else val
+    if shift.type == ARM_SFT_ROR:
+        return f"(({val} >> {s}) | ({val} << {32 - s}))" if s else val
+    raise Unsupported(f"shift type {shift.type}")
+
+
+
+def scaled_index(iexpr, o):
+    """Index-register scale for a MEM operand. Narrow encodings
+    carry it in mem.lshift; wide (.w) encodings carry it in the
+    operand's shift field instead — reading only lshift silently
+    drops the scale on wide loads/stores (found by Task AR via
+    func_0827a380, whose [r1, r3, lsl #2] rendered as [r1 + r3])."""
+    mem = o.mem
+    if getattr(mem, "lshift", 0):
+        return f"({iexpr} << {mem.lshift})"
+    sh = getattr(o, "shift", None)
+    if sh is not None and sh.value:
+        if sh.type == 2:    # LSL
+            return f"({iexpr} << {sh.value})"
+        if sh.type == 3:    # LSR
+            return f"({iexpr} >> {sh.value})"
+        if sh.type == 1:    # ASR
+            return f"((uint32_t)((int32_t)({iexpr}) >> {sh.value}))"
+        if sh.type == 4:    # ROR
+            return (f"(({iexpr} >> {sh.value}) | "
+                    f"({iexpr} << (32 - {sh.value})))")
+        raise Unsupported(f"mem index shift type {sh.type}")
+    return iexpr
+
+
+class _ShiftView:
+    """Adapt a capstone mem-operand shift to the operand-shift shape
+    _apply_shift expects (it reads .type/.value/.reg)."""
+    def __init__(self, sh):
+        self.type = sh.type
+        self.value = sh.value
+        self.reg = getattr(sh, "reg", 0)
+
+
+def cond_expr(cc, p="f"):
+    return {1: f"{p}Z", 2: f"!{p}Z", 3: f"{p}C", 4: f"!{p}C",
+            5: f"{p}N", 6: f"!{p}N",
+            7: f"{p}V", 8: f"!{p}V", 9: f"({p}C && !{p}Z)",
+            10: f"(!{p}C || {p}Z)",
+            11: f"({p}N == {p}V)", 12: f"({p}N != {p}V)",
+            13: f"(!{p}Z && ({p}N == {p}V))",
+            14: f"({p}Z || ({p}N != {p}V))",
+            15: "1"}[cc]
+
+
+# ---------------------------------------------------------------- SIM backend
+
+FRAME_PAD = 1024
+HELPERS = """
+static int _shc;
+static inline uint32_t sh_lsl(uint32_t v, uint32_t n)
+{   n &= 0xFFu;
+    if (n == 0) { _shc = -1; return v; }
+    if (n < 32) { _shc = (int)((v >> (32 - n)) & 1u); return v << n; }
+    if (n == 32) { _shc = (int)(v & 1u); return 0; }
+    _shc = 0; return 0; }
+static inline uint32_t sh_lsr(uint32_t v, uint32_t n)
+{   n &= 0xFFu;
+    if (n == 0) { _shc = -1; return v; }
+    if (n < 32) { _shc = (int)((v >> (n - 1)) & 1u); return v >> n; }
+    if (n == 32) { _shc = (int)((v >> 31) & 1u); return 0; }
+    _shc = 0; return 0; }
+static inline uint32_t sh_asr(uint32_t v, uint32_t n)
+{   n &= 0xFFu;
+    if (n == 0) { _shc = -1; return (uint32_t)(int32_t)v; }
+    if (n < 32) { _shc = (int)(((int32_t)v >> (n - 1)) & 1); return (uint32_t)((int32_t)v >> n); }
+    _shc = (int)((v >> 31) & 1u); return (uint32_t)((int32_t)v >> 31); }
+static inline uint32_t sh_ror(uint32_t v, uint32_t n)
+{   uint32_t m;
+    n &= 0xFFu;
+    if (n == 0) { _shc = -1; return v; }
+    m = n & 31u;
+    if (m == 0) { _shc = (int)((v >> 31) & 1u); return v; }
+    v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
+"""
+
+
+class Sim:
+    def __init__(self, fn):
+        self.fn = fn
+        self.lines = []
+        self.delta_in = {}
+        self._compute_deltas()
+
+    # -- register naming
+    @staticmethod
+    def rv(r):
+        return "lr_" if r == 14 else f"r{r}"
+
+    def _sp_effect(self, i, delta):
+        m = base_mnemonic(i)
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+        if m == "push":
+            return delta - 4 * len(i.operands)
+        if m == "pop":
+            return delta + 4 * len(i.operands)
+        if m in ("add", "sub") and len(i.operands) >= 2 and \
+                reg_idx(i, i.operands[0]) == 13:
+            if len(i.operands) == 2 and \
+                    i.operands[1].type == ARM_OP_IMM:
+                d = i.operands[1].imm
+                return delta + d if m == "add" else delta - d
+            if len(i.operands) == 3 and \
+                    reg_idx(i, i.operands[1]) == 13 and \
+                    i.operands[2].type == ARM_OP_IMM:
+                d = i.operands[2].imm
+                return delta + d if m == "add" else delta - d
+            raise Unsupported("sp arithmetic with non-imm operand")
+        if m == "mov" and reg_idx(i, i.operands[0]) == 13:
+            raise Unsupported("mov into sp")
+        if (m in LOADS or m in STORES or m in ("ldrd", "strd")) \
+                and i.writeback:
+            from capstone.arm import ARM_OP_MEM as _MEM, ARM_OP_IMM as _IMM
+            mo = next((o for o in i.operands if o.type == _MEM), None)
+            if mo is not None and i.reg_name(mo.mem.base) == "sp":
+                if getattr(i, "post_index", False):
+                    off = i.operands[-1].imm \
+                        if i.operands[-1].type == _IMM else mo.mem.disp
+                    return delta + off
+                return delta + mo.mem.disp
+        if m in ("ldm", "stm") and i.writeback and \
+                reg_idx(i, i.operands[0]) == 13:
+            n = 4 * (len(i.operands) - 1)
+            return delta - n if m == "stm" else delta + n
+        return delta
+
+    def _compute_deltas(self):
+        fn = self.fn
+        self.delta_in = {fn.addr: 0}
+        work = [fn.addr]
+        delta_out = {}
+        while work:
+            b = work.pop()
+            d = self.delta_in[b]
+            for i in fn.blocks[b]:
+                if self.fn.cc_of(i) not in (0, 15):
+                    # predicated sp effect would be data-dependent
+                    before = d
+                    d2 = self._sp_effect(i, d)
+                    if d2 != before:
+                        raise Unsupported("predicated sp-changing insn")
+                    continue
+                d = self._sp_effect(i, d)
+            delta_out[b] = d
+            for s in fn.successors(fn.blocks[b]):
+                if s in self.delta_in:
+                    if self.delta_in[s] != d:
+                        raise Unsupported(
+                            f"sp delta mismatch at 0x{s:08x}")
+                else:
+                    self.delta_in[s] = d
+                    work.append(s)
+        self.delta_out = delta_out
+
+    # -- operand rendering
+    def op_val(self, i, o, delta=0):
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+        if o.type == ARM_OP_IMM:
+            return f"0x{o.imm & 0xFFFFFFFF:08X}u"
+        if o.type == ARM_OP_REG:
+            r = reg_idx(i, o)
+            if r == 13:
+                return ("(uint32_t)(uintptr_t)(_frame + "
+                        f"{FRAME_PAD + delta})")
+            if r == 15:
+                return f"0x{(i.address + 4) & ~3:08X}u"
+            v = self.rv(r)
+            return self._apply_shift(v, o)
+        raise Unsupported("operand kind")
+
+    def _apply_shift(self, v, o):
+        from capstone.arm import (ARM_SFT_LSL, ARM_SFT_LSR, ARM_SFT_ASR,
+                                  ARM_SFT_ROR)
+        sh = o.shift
+        if sh.type == 0:
+            return v
+        names = {ARM_SFT_LSL: "lsl", ARM_SFT_LSR: "lsr",
+                 ARM_SFT_ASR: "asr", ARM_SFT_ROR: "ror"}
+        # register-amount shifts encode as distinct type codes in
+        # capstone (>= ARM_SFT_LSL_REG); detect via the module attrs
+        import capstone.arm as carm
+        regmap = {}
+        for nm in ("LSL", "LSR", "ASR", "ROR"):
+            plain = getattr(carm, f"ARM_SFT_{nm}")
+            regv = getattr(carm, f"ARM_SFT_{nm}_REG", None)
+            if regv is not None:
+                regmap[regv] = plain
+        if sh.type in regmap:
+            base = names[regmap[sh.type]]
+            amt = self.rv(sh.reg) if hasattr(sh, "reg") else None
+            if amt is None:
+                raise Unsupported("register shift without reg field")
+            self._need_helpers = True
+            return f"sh_{base}({v}, {amt})"
+        if sh.type in names:
+            self._need_helpers = True
+            return f"sh_{names[sh.type]}({v}, {sh.value}u)"
+        raise Unsupported(f"shift type {sh.type}")
+
+    def mem_addr(self, i, o, delta):
+        """Return (kind, payload) for a MEM operand.
+        kind 'literal': payload = pool address.
+        kind 'ea': payload = (ea_expr, base_reg, wb) where wb is
+        None, ('pre', disp) or ('post', disp); the caller emits the
+        writeback around the access. ea_expr is a uint8_t* expr."""
+        mem = o.mem
+        base_name = i.reg_name(mem.base)
+        if base_name == "pc":
+            pool = ((i.address + 4) & ~3) + mem.disp
+            return ("literal", pool)
+        if base_name == "sp":
+            if mem.index:
+                raise Unsupported("sp-relative with register index")
+            # writeback on sp is owned by the delta tracker; the
+            # access itself uses the pre- or post-adjust offset
+            idx = f"(_frame + {FRAME_PAD + delta + mem.disp})"
+            return ("ea", (idx, 13, None))
+        rb = reg_name_idx(base_name)
+        if rb is None:
+            raise Unsupported(f"mem base {base_name}")
+        base = f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+        index = ""
+        if mem.index:
+            ir = reg_name_idx(i.reg_name(mem.index))
+            iexpr = scaled_index(self.rv(ir), o)
+            index = f" + {iexpr}"
+        post = getattr(i, "post_index", False)
+        if i.writeback and post:
+            from capstone.arm import ARM_OP_IMM as _IMM
+            off = i.operands[-1].imm \
+                if i.operands[-1].type == _IMM else mem.disp
+            ea = base + index + ")"
+            return ("ea", (ea, rb, ("post", off)))
+        ea = base + (f" + {mem.disp}" if mem.disp else "") + index + ")"
+        if i.writeback:
+            return ("ea", (ea, rb, ("pre", None)))
+        return ("ea", (ea, rb, None))
+
+    # -- flag emission
+    def emit_addsub_flags(self, a, b, is_sub, carry_in):
+        L = self.lines
+        if not is_sub:
+            cin = f" + {carry_in}" if carry_in else ""
+            L.append(f"{{ uint64_t _s = (uint64_t)({a}) + ({b}){cin};")
+            L.append("  _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);")
+            L.append(f"  fV = (int)(((({a}) ^ _res) & (({b}) ^ _res)) >> 31) & 1; }}")
+        else:
+            bin_ = f" - {carry_in}" if carry_in else ""
+            L.append(f"{{ int64_t _d = (int64_t)({a}) - ({b}){bin_};")
+            L.append("  _res = (uint32_t)_d; fC = (_d >= 0);")
+            L.append(f"  fV = (int)(((({a}) ^ ({b})) & (({a}) ^ _res)) >> 31) & 1; }}")
+        L.append("fN = (int)(_res >> 31); fZ = (_res == 0);")
+
+    def emit_logical_flags(self, res_expr, carry_known=None):
+        L = self.lines
+        L.append(f"_res = {res_expr};")
+        L.append("fN = (int)(_res >> 31); fZ = (_res == 0);")
+        if carry_known == "helper":
+            L.append("if (_shc >= 0) fC = _shc;")
+
+    # -- main per-insn rendering; returns list of C statements
+    def render_insn(self, i, delta):
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM
+        m = base_mnemonic(i)
+        ops = i.operands
+        L = []
+        sf = sets_flags(i)
+
+        def val(o):
+            return self.op_val(i, o)
+
+        def wrap(stmts):
+            cc = self.fn.cc_of(i)
+            if cc not in (0, 15):
+                # IT arms: the condition is latched from the flags
+                # as they were at the IT instruction; an arm that
+                # sets flags must not change whether later arms
+                # execute (Task AR find via func_0821ff1c).
+                p = "_itf" if i.address in self.fn.eff_cc else "f"
+                return [f"if ({cond_expr(cc, p)}) {{"] + \
+                    [f"    {s}" for s in stmts] + ["}"]
+            return stmts
+
+        # frame ops
+        if m == "push":
+            regs = [reg_idx(i, o) for o in ops]
+            n = len(regs)
+            for k, r in enumerate(sorted(regs)):
+                idx = FRAME_PAD + delta - 4 * n + 4 * k
+                if r == 14:
+                    L.append(f"*(uint32_t *)(_frame + {idx}) = lr_;")
+                elif r == 15:
+                    L.append(f"*(uint32_t *)(_frame + {idx}) = 0;")
+                else:
+                    L.append(f"*(uint32_t *)(_frame + {idx}) = {self.rv(r)};")
+            return wrap(L)
+        if m == "pop":
+            regs = [reg_idx(i, o) for o in ops]
+            n = len(regs)
+            ret = False
+            for k, r in enumerate(sorted(regs)):
+                idx = FRAME_PAD + delta + 4 * k
+                if r == 15:
+                    ret = True
+                elif r == 14:
+                    L.append(f"lr_ = *(uint32_t *)(_frame + {idx});")
+                else:
+                    L.append(f"{self.rv(r)} = *(uint32_t *)(_frame + {idx});")
+            if ret:
+                L.append("return r0;")
+            return wrap(L)
+        if m in ("add", "sub") and len(ops) >= 2 and \
+                reg_idx(i, ops[0]) == 13 and \
+                (reg_idx(i, ops[1]) == 13 or
+                 (len(ops) == 2 and ops[1].type == ARM_OP_IMM)):
+            return []  # pure sp adjustment: tracked, no code
+        if m in LOADS or m in STORES or m in ("ldrd", "strd"):
+            return wrap(self.render_mem(i, delta))
+        if m in ("ldm", "stm"):
+            return wrap(self.render_ldm_stm(i, delta))
+        if m == "bl":
+            t = ops[-1].imm & ~1
+            L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
+            return wrap(L)
+        if m == "blx":
+            if ops[-1].type == ARM_OP_IMM:
+                t = ops[-1].imm & ~1
+                L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
+            else:
+                r = reg_idx(i, ops[-1])
+                L.append("r0 = ((uint32_t (*)(uint32_t, uint32_t, "
+                         f"uint32_t, uint32_t))(uintptr_t){self.rv(r)})"
+                         "(r0, r1, r2, r3);")
+            return wrap(L)
+        if m == "bx":
+            return ["return r0;"]
+        if m == "b" or i.mnemonic in BRANCHES:
+            return self.render_branch(i)
+        if i.mnemonic in ("cbz", "cbnz"):
+            r = reg_idx(i, ops[0])
+            cond = f"{self.rv(r)} == 0" if i.mnemonic == "cbz" \
+                else f"{self.rv(r)} != 0"
+            t = ops[-1].imm
+            if self.fn.addr <= t < self.fn.end:
+                return [f"if ({cond}) goto L{t:08x};"]
+            return [f"if ({cond}) return r0;"]
+        if m in ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
+                 "ittte"):
+            return ["_itfN = fN; _itfZ = fZ; _itfC = fC; _itfV = fV;"]
+        if m in ("nop", "yield", "dmb", "dsb", "isb", "cpsid", "cpsie",
+                 "sev", "wfe", "wfi"):
+            return [f"/* {i.mnemonic} (no observable effect in model) */"]
+        if m == "mrs":
+            rd = reg_idx(i, ops[0])
+            src = i.op_str.split(",")[-1].strip()
+            if "apsr" in src:
+                L.append(f"{self.rv(rd)} = ((uint32_t)fN << 31) | "
+                         "((uint32_t)fZ << 30) | ((uint32_t)fC << 29) | "
+                         "((uint32_t)fV << 28);")
+            else:
+                L.append(f"{self.rv(rd)} = 0; /* mrs {src}: modelled 0 */")
+            return wrap(L)
+        if m == "msr":
+            return wrap([f"/* msr {i.op_str} (modelled no-op) */"])
+        # ALU family
+        return wrap(self.render_alu(i, m, sf, delta))
+
+    def render_branch(self, i):
+        t = i.operands[-1].imm
+        inside = self.fn.addr <= t < self.fn.end
+        if self.fn.cc_of(i) in (0, 15):
+            return [f"goto L{t:08x};"] if inside else ["return r0;"]
+        c = cond_expr(self.fn.cc_of(i))
+        if inside:
+            return [f"if ({c}) goto L{t:08x};"]
+        return [f"if ({c}) return r0;"]
+
+    def render_mem(self, i, delta):
+        from capstone.arm import ARM_OP_MEM
+        m = base_mnemonic(i)
+        L = []
+        mo = next(o for o in i.operands if o.type == ARM_OP_MEM)
+        kind, payload = self.mem_addr(i, mo, delta)
+        rd = reg_idx(i, i.operands[0])
+        if m in LOADS and rd == 15 and \
+                i.reg_name(mo.mem.base) == "sp":
+            return ["return r0; /* ldr pc, [sp..] */"]
+        if m in LOADS and rd in (13, 15):
+            raise Unsupported(f"load into r{rd}")
+        if kind == "literal":
+            if m not in LOADS:
+                raise Unsupported("store to pc-relative")
+            v = pool_word(payload)
+            L.append(f"{self.rv(rd)} = 0x{v:08X}u;")
+            return L
+        aexpr, rb, wb = payload
+        if wb is not None and wb[0] == "pre":
+            L.append(f"_ea = (uintptr_t)({aexpr});")
+            aexpr = "((uint8_t *)_ea)"
+        if m in ("ldrd", "strd"):
+            r2 = reg_idx(i, i.operands[1])
+            if m == "ldrd":
+                L.append(f"{self.rv(rd)} = *(uint32_t *)({aexpr});")
+                L.append(f"{self.rv(r2)} = *(uint32_t *)((uint8_t *)({aexpr}) + 4);")
+            else:
+                L.append(f"*(uint32_t *)({aexpr}) = {self.rv(rd)};")
+                L.append(f"*(uint32_t *)((uint8_t *)({aexpr}) + 4) = {self.rv(r2)};")
+        elif m in LOADS:
+            ctype, _, sign = LOADS[m]
+            if sign:
+                L.append(f"{self.rv(rd)} = (uint32_t)(int32_t)"
+                         f"(*({ctype} *)({aexpr}));")
+            else:
+                L.append(f"{self.rv(rd)} = *({ctype} *)({aexpr});")
+        else:
+            ctype = STORES[m]
+            L.append(f"*({ctype} *)({aexpr}) = ({ctype}){self.rv(rd)};")
+        if wb is not None:
+            if wb[0] == "pre":
+                if rb != 13:
+                    L.append(f"{self.rv(rb)} = (uint32_t)_ea;")
+            else:
+                if rb != 13:
+                    L.append(f"{self.rv(rb)} += {wb[1]};")
+        return L
+
+    def render_ldm_stm(self, i, delta):
+        m = base_mnemonic(i)
+        ops = i.operands
+        rb = reg_idx(i, ops[0])
+        regs = sorted(reg_idx(i, o) for o in ops[1:])
+        L = []
+        if m == "stm":
+            for k, r in enumerate(regs):
+                L.append(f"*(uint32_t *)((uint8_t *)(uintptr_t){self.rv(rb)}"
+                         f" + {4 * k}) = {self.rv(r)};")
+            if i.writeback:
+                L.append(f"{self.rv(rb)} += {4 * len(regs)};")
+        else:
+            ret = False
+            for k, r in enumerate(regs):
+                if r == 15:
+                    ret = True
+                else:
+                    L.append(f"{self.rv(r)} = *(uint32_t *)"
+                             f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+                             f" + {4 * k});")
+            if i.writeback:
+                L.append(f"{self.rv(rb)} += {4 * len(regs)};")
+            if ret:
+                L.append("return r0;")
+        return L
+
+    def render_alu(self, i, m, sf, delta=0):
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+        ops = i.operands
+        L = []
+
+        def val(o):
+            return self.op_val(i, o, delta)
+
+        if m in ("cmp", "cmn"):
+            a, b = val(ops[0]), val(ops[1])
+            self.lines = L
+            self.emit_addsub_flags(a, b, m == "cmp", None)
+            return L
+        if m in ("tst", "teq"):
+            a, b = val(ops[0]), val(ops[1])
+            op = "&" if m == "tst" else "^"
+            carry = "helper" if ops[1].shift.type else None
+            self.lines = L
+            self.emit_logical_flags(f"({a} {op} {b})", carry)
+            return L
+        if m == "movw":
+            rd = reg_idx(i, ops[0])
+            L.append(f"{self.rv(rd)} = 0x{ops[1].imm & 0xFFFF:04X}u;")
+            return L
+        if m == "movt":
+            rd = reg_idx(i, ops[0])
+            L.append(f"{self.rv(rd)} = ({self.rv(rd)} & 0xFFFFu) | "
+                     f"0x{(ops[1].imm & 0xFFFF) << 16:08X}u;")
+            return L
+        if m in ("bfi", "bfc"):
+            rd = reg_idx(i, ops[0])
+            lsb, width = ops[-2].imm, ops[-1].imm
+            mask = f"0x{((1 << width) - 1) << lsb:08X}u"
+            if m == "bfc":
+                L.append(f"{self.rv(rd)} &= ~{mask};")
+            else:
+                rs = val(ops[1])
+                L.append(f"{self.rv(rd)} = ({self.rv(rd)} & ~{mask}) | "
+                         f"(({rs} << {lsb}) & {mask});")
+            return L
+        if m in ("ubfx", "sbfx"):
+            rd = reg_idx(i, ops[0])
+            rs = val(ops[1])
+            lsb, width = ops[2].imm, ops[3].imm
+            if m == "ubfx":
+                L.append(f"{self.rv(rd)} = ({rs} >> {lsb}) & "
+                         f"0x{(1 << width) - 1:08X}u;")
+            else:
+                L.append(f"{self.rv(rd)} = (uint32_t)((int32_t)"
+                         f"({rs} << {32 - lsb - width}) >> "
+                         f"{32 - width});")
+            return L
+        if m == "clz":
+            rd = reg_idx(i, ops[0])
+            v = val(ops[1])
+            L.append(f"{self.rv(rd)} = {v} ? (uint32_t)__builtin_clz({v})"
+                     " : 32u;")
+            return L
+        if m == "rev":
+            rd = reg_idx(i, ops[0])
+            L.append(f"{self.rv(rd)} = __builtin_bswap32({val(ops[1])});")
+            return L
+        if m == "rev16":
+            rd = reg_idx(i, ops[0])
+            v = val(ops[1])
+            L.append(f"{self.rv(rd)} = (({v} >> 8) & 0x00FF00FFu) | "
+                     f"(({v} << 8) & 0xFF00FF00u);")
+            return L
+        if m in ("uxtb", "uxth", "sxtb", "sxth"):
+            rd = reg_idx(i, ops[0])
+            v = val(ops[1])
+            bits = 8 if m.endswith("tb") else 16
+            if m.startswith("ux"):
+                L.append(f"{self.rv(rd)} = {v} & 0x{(1 << bits) - 1:X}u;")
+            else:
+                L.append(f"{self.rv(rd)} = (uint32_t)((int32_t)"
+                         f"({v} << {32 - bits}) >> {32 - bits});")
+            if sf:
+                self.lines = L
+                self.emit_logical_flags(self.rv(rd), None)
+            return L
+        if m in ("mov",):
+            rd = reg_idx(i, ops[0])
+            if rd == 15:
+                raise Unsupported("mov into pc")
+            if rd == 13:
+                raise Unsupported("mov into sp")
+            v = val(ops[1])
+            L.append(f"{self.rv(rd)} = {v};")
+            if sf:
+                carry = "helper" if ops[1].shift.type else None
+                self.lines = L
+                self.emit_logical_flags(self.rv(rd), carry)
+            return L
+        if m == "mvn":
+            rd = reg_idx(i, ops[0])
+            v = val(ops[1])
+            L.append(f"{self.rv(rd)} = ~{v};")
+            if sf:
+                carry = "helper" if ops[1].shift.type else None
+                self.lines = L
+                self.emit_logical_flags(self.rv(rd), carry)
+            return L
+        if m == "mla":
+            rd = reg_idx(i, ops[0])
+            a, b, c = val(ops[1]), val(ops[2]), val(ops[3])
+            L.append(f"{self.rv(rd)} = {a} * {b} + {c};")
+            return L
+        # three/two-operand arithmetic
+        if len(ops) == 3:
+            rd, a, b = reg_idx(i, ops[0]), val(ops[1]), val(ops[2])
+        elif len(ops) == 2:
+            rd = reg_idx(i, ops[0])
+            a, b = self.rv(rd), val(ops[1])
+        else:
+            raise Unsupported(f"alu arity {m}")
+        if rd == 15 or rd == 13:
+            raise Unsupported(f"alu into r{rd}")
+        dst = self.rv(rd)
+        if m in ("add", "adc"):
+            if sf or m == "adc":
+                self.lines = L
+                self.emit_addsub_flags(a, b, False,
+                                       "fC" if m == "adc" else None)
+                L.append(f"{dst} = _res;")
+            else:
+                L.append(f"{dst} = {a} + {b};")
+            return L
+        if m in ("sub", "sbc"):
+            if sf or m == "sbc":
+                self.lines = L
+                self.emit_addsub_flags(a, b, True,
+                                       "(1 - fC)" if m == "sbc" else None)
+                L.append(f"{dst} = _res;")
+            else:
+                L.append(f"{dst} = {a} - {b};")
+            return L
+        if m == "rsb":
+            if sf:
+                self.lines = L
+                self.emit_addsub_flags(b, a, True, None)
+                L.append(f"{dst} = _res;")
+            else:
+                L.append(f"{dst} = {b} - {a};")
+            return L
+        if m in ("and", "orr", "eor", "bic"):
+            op = {"and": "&", "orr": "|", "eor": "^"}[m] if m != "bic" \
+                else None
+            expr = f"({a} & ~{b})" if m == "bic" else f"({a} {op} {b})"
+            L.append(f"{dst} = {expr};")
+            if sf:
+                carry = "helper" if ops[-1].shift.type else None
+                self.lines = L
+                self.emit_logical_flags(dst, carry)
+            return L
+        if m == "mul":
+            L.append(f"{dst} = {a} * {b};")
+            if sf:
+                self.lines = L
+                self.emit_logical_flags(dst, None)
+            return L
+        if m in ("lsl", "lsr", "asr"):
+            fn = {"lsl": "sh_lsl", "lsr": "sh_lsr", "asr": "sh_asr"}[m]
+            self._need_helpers = True
+            if sf:
+                L.append(f"{dst} = {fn}({a}, {b});")
+                self.lines = L
+                self.emit_logical_flags(dst, "helper")
+            else:
+                if m == "lsl":
+                    L.append(f"{dst} = {a} << ({b} & 0xFFu);")
+                elif m == "lsr":
+                    L.append(f"{dst} = {a} >> ({b} & 0xFFu);")
+                else:
+                    L.append(f"{dst} = (uint32_t)((int32_t){a} >> "
+                             f"({b} & 0xFFu));")
+            return L
+        raise Unsupported(f"alu {m}")
+
+    _need_helpers = False
+
+    def render(self, name):
+        fn = self.fn
+        body = []
+        used_helpers = False
+        blocks_out = []
+        for baddr in sorted(fn.blocks):
+            blk = fn.blocks[baddr]
+            delta = self.delta_in[baddr]
+            lines = [f"L{baddr:08x}:"]
+            for i in blk:
+                lines.extend("    " + s
+                             for s in self.render_insn(i, delta))
+                delta = self._sp_effect(i, delta) if self.fn.cc_of(i) in (0, 15) \
+                    else delta
+            blocks_out.append(lines)
+        if self._need_helpers:
+            used_helpers = True
+        decls = [f"uint32_t {self.rv(r)} = 0;" for r in
+                 list(range(4, 13))]
+        src = []
+        src.append("uint32_t %s(uint32_t a0, uint32_t a1, uint32_t a2, "
+                   "uint32_t a3)" % name)
+        src.append("{")
+        src.append("    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;")
+        for d in decls:
+            src.append(f"    {d}")
+        src.append("    uint32_t lr_ = 0, _res = 0;")
+        src.append("    uintptr_t _ea = 0; (void)_ea;")
+        src.append("    int fN = 0, fZ = 0, fC = 0, fV = 0;")
+        if fn.eff_cc:
+            src.append("    int _itfN = 0, _itfZ = 0, _itfC = 0, "
+                       "_itfV = 0;")
+        src.append(f"    uint8_t _frame[{FRAME_PAD * 2}];")
+        src.append("    (void)_frame; (void)lr_;")
+        src.append(f"    goto L{fn.addr:08x};")
+        for lines in blocks_out:
+            src.extend(lines)
+        src.append("    return r0;")
+        src.append("}")
+        return "\n".join(src) + "\n", used_helpers
+
+
+# ---------------------------------------------------------------- NAT backend
+# Forward-only schemas over the block graph, gen_bulk-style register
+# expression tracking. Supported: linear sequences with calls and
+# stores; conditional branches to return blocks (guard pattern,
+# return block inlined at each site with that site's expressions);
+# one if/else diamond with join materialisation. No back-edges, no
+# stack-slot access, no register-amount operand shifts.
+
+class Nat:
+    def __init__(self, fn):
+        if fn.eff_cc:
+            raise Unsupported("IT block in nat (flag latching is "
+                              "only modelled by the sim backend)")
+        self.fn = fn
+        self.exprs = {}       # reg -> C expr string
+        self.locals = []      # declaration lines
+        self.counter = 0
+        self.flag = None      # flag-state tuple
+        self.exts = set()
+
+    def fresh(self, prefix="t"):
+        self.counter += 1
+        return f"{prefix}{self.counter}"
+
+    def expr(self, r):
+        if r in self.exprs:
+            return self.exprs[r]
+        if r <= 3:
+            return f"a{r}"
+        if r == 14:
+            return "0"
+        name = f"v{r}"
+        self.locals.append(f"uint32_t {name} = 0;")
+        self.exprs[r] = name
+        return name
+
+    def set_expr(self, r, e):
+        self.exprs[r] = e
+
+    def op_val(self, i, o):
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+        if o.type == ARM_OP_IMM:
+            return f"0x{o.imm & 0xFFFFFFFF:08X}u"
+        if o.type == ARM_OP_REG:
+            r = reg_idx(i, o)
+            if r == 13:
+                if not getattr(self, "_frame_declared", False):
+                    self._frame_declared = True
+                    self.locals.append(
+                        "uint8_t _frame_nat[512]; (void)_frame_nat;")
+                return "(uint32_t)(uintptr_t)_frame_nat"
+            if r == 15:
+                return f"0x{(i.address + 4) & ~3:08X}u"
+            v = self.expr(r)
+            sh = o.shift
+            if sh.type:
+                from capstone.arm import (ARM_SFT_LSL, ARM_SFT_LSR,
+                                          ARM_SFT_ASR, ARM_SFT_ROR)
+                if sh.type == ARM_SFT_LSL:
+                    return f"({v} << {sh.value})" if sh.value else v
+                if sh.type == ARM_SFT_LSR:
+                    return f"({v} >> {sh.value})" if sh.value else v
+                if sh.type == ARM_SFT_ASR:
+                    return f"((uint32_t)((int32_t){v} >> {sh.value}))" \
+                        if sh.value else v
+                if sh.type == ARM_SFT_ROR:
+                    return f"(({v} >> {sh.value}) | ({v} << {32 - sh.value}))" \
+                        if sh.value else v
+                raise Unsupported("register-amount operand shift in nat")
+            return v
+        raise Unsupported("operand kind in nat")
+
+    # -- flag conditions from tracked state
+    def cond(self, cc):
+        if self.flag is None:
+            raise Unsupported("branch with unknown flag state")
+        kind = self.flag[0]
+        if kind == "cmp":
+            _, a, b = self.flag
+            d = f"((int32_t)({a}) - (int32_t)({b}))"
+            ovf = f"((({a} ^ {b}) & ({a} ^ {d})) >> 31 & 1u)"
+            return {1: f"{a} == {b}", 2: f"{a} != {b}",
+                    3: f"{a} >= {b}", 4: f"{a} < {b}",
+                    5: f"(int32_t){d} < 0", 6: f"(int32_t){d} >= 0",
+                    7: f"{ovf} != 0", 8: f"{ovf} == 0",
+                    9: f"{a} > {b}", 10: f"{a} <= {b}",
+                    11: f"(int32_t){a} >= (int32_t){b}",
+                    12: f"(int32_t){a} < (int32_t){b}",
+                    13: f"(int32_t){a} > (int32_t){b}",
+                    14: f"(int32_t){a} <= (int32_t){b}", 15: "1"}[cc]
+        if kind == "adds":
+            _, a, b, e = self.flag
+            s = f"((uint64_t){a} + {b})"
+            ovf = (f"((({a} ^ {e}) & ({b} ^ {e})) >> 31 & 1u)")
+            table = {1: f"{e} == 0", 2: f"{e} != 0",
+                     3: f"({s} >> 32) != 0", 4: f"({s} >> 32) == 0",
+                     5: f"(int32_t){e} < 0", 6: f"(int32_t){e} >= 0",
+                     7: f"{ovf} != 0", 8: f"{ovf} == 0", 15: "1"}
+            if cc not in table:
+                raise Unsupported("adds condition")
+            return table[cc]
+        if kind == "cmn":
+            _, s, a, b = self.flag
+            r = f"((uint32_t){s})"
+            table = {1: f"{r} == 0", 2: f"{r} != 0",
+                     3: f"({s} >> 32) != 0", 4: f"({s} >> 32) == 0",
+                     5: f"(int32_t){r} < 0", 6: f"(int32_t){r} >= 0",
+                     15: "1"}
+            if cc not in table:
+                raise Unsupported("cmn condition")
+            return table[cc]
+        if kind == "tst":
+            _, a, b = self.flag
+            v = f"({a} & {b})"
+            return {1: f"{v} == 0", 2: f"{v} != 0",
+                    5: f"(int32_t){v} < 0", 6: f"(int32_t){v} >= 0",
+                    15: "1"}.get(cc) or (_ for _ in ()).throw(
+                        Unsupported("tst condition"))
+        if kind == "alu0":
+            _, v = self.flag
+            return {1: f"{v} == 0", 2: f"{v} != 0",
+                    5: f"(int32_t){v} < 0", 6: f"(int32_t){v} >= 0",
+                    15: "1"}.get(cc) or (_ for _ in ()).throw(
+                        Unsupported("alu0 condition"))
+        raise Unsupported(f"flag kind {kind}")
+
+    # -- per-insn translation; appends statements to out
+    def insn(self, i, out):
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM
+        m = base_mnemonic(i)
+        ops = i.operands
+        sf = sets_flags(i)
+
+        def wrap(stmts):
+            cc = self.fn.cc_of(i)
+            if cc not in (0, 15):
+                c = self.cond(cc)
+                return [f"if ({c}) {{"] + [f"    {s}" for s in stmts] + ["}"]
+            return stmts
+
+        if m in ("push", "pop"):
+            return
+        if m in ("add", "sub") and len(ops) >= 2 and \
+                reg_idx(i, ops[0]) == 13 and \
+                (reg_idx(i, ops[1]) == 13 or
+                 (len(ops) == 2 and ops[1].type == ARM_OP_IMM)):
+            return
+        if m in LOADS or m in STORES or m in ("ldrd", "strd"):
+            out.extend(wrap(self.mem(i)))
+            return
+        if m in ("ldm", "stm"):
+            raise Unsupported("ldm/stm in nat")
+        if m in ("bl", "blx"):
+            out.extend(wrap(self.call(i)))
+            return
+        if m in ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
+                 "ittte", "nop", "yield", "dmb", "dsb", "isb", "cpsid",
+                 "cpsie", "sev", "wfe", "wfi"):
+            return
+        if m == "mrs":
+            rd = reg_idx(i, ops[0])
+            self.set_expr(rd, "0")
+            return
+        if m == "msr":
+            return
+        out.extend(wrap(self.alu(i, m, sf)))
+
+    def call(self, i):
+        from capstone.arm import ARM_OP_IMM
+        # materialise live caller-saved exprs before the call
+        out = []
+        live = self.live_after(i)
+        for r in (0, 1, 2, 3, 12):
+            if r in live and r in self.exprs and \
+                    self.exprs[r] not in (f"a{r}",) and \
+                    not self.exprs[r].startswith("m"):
+                name = self.fresh("m")
+                self.locals.append(f"uint32_t {name};")
+                out.append(f"{name} = {self.exprs[r]};")
+                self.exprs[r] = name
+        args = ", ".join(self.expr(r) for r in range(4))
+        if i.operands[-1].type == ARM_OP_IMM:
+            t = i.operands[-1].imm & ~1
+            self.exts.add(t)
+            call = f"ext_{t:08x}({args})"
+        else:
+            r = reg_idx(i, i.operands[-1])
+            call = ("((uint32_t (*)(uint32_t, uint32_t, uint32_t, "
+                    f"uint32_t))(uintptr_t){self.expr(r)})({args})")
+        res = self.fresh("c")
+        self.locals.append(f"uint32_t {res};")
+        out.append(f"{res} = {call};")
+        self.exprs[0] = res
+        for r in (1, 2, 3, 12):
+            if r not in live:
+                self.exprs.pop(r, None)
+        self.flag = None
+        return out
+
+    def live_after(self, insn):
+        """Registers read later (any block, address order) before a
+        write — a safe over-approximation for linear walks."""
+        live = set()
+        started = False
+        for baddr in sorted(self.fn.blocks):
+            for j in self.fn.blocks[baddr]:
+                if j is insn:
+                    started = True
+                    continue
+                if not started:
+                    continue
+                reads, writes = insn_rw(j)
+                live |= (reads - writes)
+                live -= writes
+        return live
+
+    def mem(self, i):
+        from capstone.arm import ARM_OP_MEM
+        m = base_mnemonic(i)
+        mo = next(o for o in i.operands if o.type == ARM_OP_MEM)
+        mem = mo.mem
+        rd = reg_idx(i, i.operands[0])
+        base_name = i.reg_name(mem.base)
+        if base_name == "pc":
+            if m not in LOADS:
+                raise Unsupported("store pc-relative in nat")
+            v = pool_word(((i.address + 4) & ~3) + mem.disp)
+            self.set_expr(rd, f"0x{v:08X}u")
+            return []
+        if base_name == "sp":
+            raise Unsupported("stack-slot access in nat")
+        rb = reg_name_idx(base_name)
+        if rb is None:
+            raise Unsupported(f"mem base {base_name} in nat")
+        bexpr = self.expr(rb)
+        addr = f"((uint8_t *)(uintptr_t){bexpr}"
+        if mem.disp:
+            addr += f" + {mem.disp}"
+        if mem.index:
+            ir = reg_name_idx(i.reg_name(mem.index))
+            iexpr = scaled_index(self.expr(ir), mo)
+            addr += f" + {iexpr}"
+        addr += ")"
+        if i.writeback:
+            raise Unsupported("writeback addressing in nat")
+        if m in ("ldrd", "strd"):
+            r2 = reg_idx(i, i.operands[1])
+            if m == "ldrd":
+                t1, t2 = self.fresh(), self.fresh()
+                self.locals.append(f"uint32_t {t1}, {t2};")
+                self.set_expr(rd, t1)
+                self.set_expr(r2, t2)
+                return [f"{t1} = *(uint32_t *)({addr});",
+                        f"{t2} = *(uint32_t *)((uint8_t *)({addr}) + 4);"]
+            return [f"*(uint32_t *)({addr}) = {self.expr(rd)};",
+                    f"*(uint32_t *)((uint8_t *)({addr}) + 4) = "
+                    f"{self.expr(r2)};"]
+        if m in LOADS:
+            ctype, _, sign = LOADS[m]
+            t = self.fresh()
+            self.locals.append(f"uint32_t {t};")
+            if sign:
+                self.set_expr(rd, f"(uint32_t)(int32_t)(*{ctype} *)0")  # placeholder
+                self.exprs[rd] = t
+                return [f"{t} = (uint32_t)(int32_t)(*({ctype} *)({addr}));"]
+            self.exprs[rd] = t
+            return [f"{t} = *({ctype} *)({addr});"]
+        ctype = STORES[m]
+        return [f"*({ctype} *)({addr}) = ({ctype}){self.expr(rd)};"]
+
+    def _mem_shift(self, v, shift):
+        from capstone.arm import ARM_SFT_LSL, ARM_SFT_LSR, ARM_SFT_ASR
+        if shift.type == ARM_SFT_LSL:
+            return f"({v} << {shift.value})"
+        if shift.type == ARM_SFT_LSR:
+            return f"({v} >> {shift.value})"
+        if shift.type == ARM_SFT_ASR:
+            return f"((uint32_t)((int32_t){v} >> {shift.value}))"
+        raise Unsupported("mem shift in nat")
+
+    def alu(self, i, m, sf):
+        from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+        ops = i.operands
+        out = []
+
+        def val(o):
+            return self.op_val(i, o)
+
+        if m in ("cmp", "cmn"):
+            a, b = val(ops[0]), val(ops[1])
+            self.flag = ("cmp", a, b) if m == "cmp" else ("cmn", a, b)
+            if m == "cmn":
+                s = f"((uint64_t){a} + {b})"
+                self.flag = ("cmn", s, a, b)
+            return out
+        if m in ("tst", "teq"):
+            a, b = val(ops[0]), val(ops[1])
+            self.flag = ("tst", a, b)
+            return out
+        if m == "movw":
+            rd = reg_idx(i, ops[0])
+            self.set_expr(rd, f"0x{ops[1].imm & 0xFFFF:04X}u")
+            return out
+        if m == "movt":
+            rd = reg_idx(i, ops[0])
+            cur = self.expr(rd)
+            self.set_expr(rd, f"(({cur} & 0xFFFFu) | "
+                              f"0x{(ops[1].imm & 0xFFFF) << 16:08X}u)")
+            return out
+        if m in ("bfi", "bfc"):
+            rd = reg_idx(i, ops[0])
+            lsb, width = ops[-2].imm, ops[-1].imm
+            mask = f"0x{((1 << width) - 1) << lsb:08X}u"
+            cur = self.expr(rd)
+            if m == "bfc":
+                self.set_expr(rd, f"({cur} & ~{mask})")
+            else:
+                rs = val(ops[1])
+                self.set_expr(rd, f"(({cur} & ~{mask}) | "
+                                  f"(({rs} << {lsb}) & {mask}))")
+            return out
+        if m in ("ubfx", "sbfx"):
+            rd = reg_idx(i, ops[0])
+            rs = val(ops[1])
+            lsb, width = ops[2].imm, ops[3].imm
+            if m == "ubfx":
+                self.set_expr(rd, f"(({rs} >> {lsb}) & "
+                                  f"0x{(1 << width) - 1:08X}u)")
+            else:
+                self.set_expr(rd, f"(uint32_t)((int32_t)({rs} << "
+                                  f"{32 - lsb - width}) >> {32 - width})")
+            return out
+        if m == "clz":
+            rd = reg_idx(i, ops[0])
+            v = val(ops[1])
+            self.set_expr(rd, f"({v} ? (uint32_t)__builtin_clz({v}) : 32u)")
+            return out
+        if m == "rev":
+            rd = reg_idx(i, ops[0])
+            self.set_expr(rd, f"__builtin_bswap32({val(ops[1])})")
+            return out
+        if m in ("uxtb", "uxth", "sxtb", "sxth"):
+            rd = reg_idx(i, ops[0])
+            v = val(ops[1])
+            bits = 8 if m.endswith("tb") else 16
+            if m.startswith("ux"):
+                self.set_expr(rd, f"({v} & 0x{(1 << bits) - 1:X}u)")
+            else:
+                self.set_expr(rd, f"(uint32_t)((int32_t)({v} << "
+                                  f"{32 - bits}) >> {32 - bits})")
+            if sf:
+                self.flag = ("alu0", self.exprs[rd])
+            return out
+        if m == "mov":
+            rd = reg_idx(i, ops[0])
+            if rd in (13, 15):
+                raise Unsupported("mov to sp/pc in nat")
+            self.set_expr(rd, val(ops[1]))
+            if sf:
+                self.flag = ("alu0", self.exprs[rd])
+            return out
+        if m == "mvn":
+            rd = reg_idx(i, ops[0])
+            self.set_expr(rd, f"~{val(ops[1])}")
+            if sf:
+                self.flag = ("alu0", self.exprs[rd])
+            return out
+        if len(ops) == 3:
+            rd, a, b = reg_idx(i, ops[0]), val(ops[1]), val(ops[2])
+        elif len(ops) == 2:
+            rd = reg_idx(i, ops[0])
+            a, b = self.expr(rd), val(ops[1])
+        else:
+            raise Unsupported(f"alu arity {m} in nat")
+        if rd in (13, 15):
+            raise Unsupported("alu to sp/pc in nat")
+        if m in ("add", "sub"):
+            e = f"({a} + {b})" if m == "add" else f"({a} - {b})"
+            self.set_expr(rd, e)
+            if sf:
+                self.flag = ("cmp", a, b) if m == "sub" else \
+                    ("addf", a, b, e)
+                if m == "add":
+                    # conditions after adds: reuse cmp-style via sum
+                    self.flag = ("adds", a, b, e)
+            return out
+        if m in ("adc", "sbc"):
+            raise Unsupported("adc/sbc in nat")
+        if m == "rsb":
+            self.set_expr(rd, f"({b} - {a})")
+            if sf:
+                self.flag = ("adds", b, a, self.exprs[rd])
+            return out
+        if m in ("and", "orr", "eor", "bic"):
+            op = {"and": "&", "orr": "|", "eor": "^"}.get(m)
+            e = f"({a} & ~{b})" if m == "bic" else f"({a} {op} {b})"
+            self.set_expr(rd, e)
+            if sf:
+                if ops[-1].shift.type:
+                    raise Unsupported("shifted logical flags in nat")
+                self.flag = ("alu0", e)
+            return out
+        if m == "mul":
+            self.set_expr(rd, f"({a} * {b})")
+            if sf:
+                self.flag = ("alu0", self.exprs[rd])
+            return out
+        if m == "mla":
+            c = val(i.operands[3])
+            self.set_expr(rd, f"({a} * {b} + {c})")
+            return out
+        if m in ("lsl", "lsr", "asr"):
+            amt = ops[2] if len(ops) == 3 else ops[1]
+            if amt.type == ARM_OP_IMM:
+                k = amt.imm & 0xFF
+                if m == "lsl":
+                    e = f"({a} << {k})" if k < 32 else "0"
+                elif m == "lsr":
+                    e = f"({a} >> {k})" if k < 32 else "0"
+                else:
+                    e = f"((uint32_t)((int32_t){a} >> {min(k, 31)}))"
+                self.set_expr(rd, e)
+            else:
+                bv = val(amt)
+                if m == "lsl":
+                    e = f"({a} << ({bv} & 31u))"
+                elif m == "lsr":
+                    e = f"({a} >> ({bv} & 31u))"
+                else:
+                    e = f"((uint32_t)((int32_t){a} >> ({bv} & 31u)))"
+                self.set_expr(rd, e)
+            if sf:
+                self.flag = ("alu0", self.exprs[rd])
+            return out
+        raise Unsupported(f"alu {m} in nat")
+
+    # -- schema walk
+    def is_return_block(self, baddr):
+        blk = self.fn.blocks[baddr]
+        if self.fn.successors(blk):
+            return False
+        return any(base_mnemonic(i) == "bx" or
+                   (base_mnemonic(i) == "pop" and has_pc(i)) or
+                   (base_mnemonic(i) == "b" and
+                    not (self.fn.addr <= i.operands[-1].imm < self.fn.end))
+                   for i in blk)
+
+    def render(self, name):
+        fn = self.fn
+        # reject back-edges
+        for baddr, blk in fn.blocks.items():
+            for s in fn.successors(blk):
+                if s <= baddr:
+                    raise Unsupported("back-edge in nat")
+        order = sorted(fn.blocks)
+        out = []
+        idx = 0
+        diamonds = 0
+        walk_live = True
+        while idx < len(order):
+            baddr = order[idx]
+            if not walk_live:
+                # unreachable via the sequential walk: return
+                # blocks were inlined at their branch sites and
+                # diamond blocks were consumed by the diamond path
+                idx += 1
+                continue
+            blk = fn.blocks[baddr]
+            last = blk[-1]
+            lm = base_mnemonic(last)
+            body = blk[:-1] if self._is_branch(last) else blk
+            for i in body:
+                self.insn(i, out)
+            if not self._is_branch(last):
+                idx += 1
+                continue
+            # branch handling
+            if last.mnemonic in ("cbz", "cbnz"):
+                t = last.operands[-1].imm
+                r = reg_idx(last, last.operands[0])
+                c = f"{self.expr(r)} == 0" if last.mnemonic == "cbz" \
+                    else f"{self.expr(r)} != 0"
+                out.extend(self._branch_to(t, c, blk))
+                idx += 1
+                continue
+            if lm == "bx" or (lm == "pop" and has_pc(last)):
+                out.append(f"return {self.expr(0)};")
+                walk_live = False
+                idx += 1
+                continue
+            if lm == "b" or last.mnemonic in BRANCHES:
+                t = last.operands[-1].imm
+                inside = fn.addr <= t < fn.end
+                if fn.cc_of(last) in (0, 15):
+                    if not inside:
+                        out.append(f"return {self.expr(0)};")
+                        walk_live = False
+                        idx += 1
+                        continue
+                    # unconditional forward jump: only to a return
+                    # block (inline it) or the diamond join handled
+                    # by the diamond path; else bail
+                    raise Unsupported("unconditional forward branch "
+                                      "in nat")
+                c = self.cond(fn.cc_of(last))
+                # diamond? fall-through block ends with b to the
+                # block after the target block
+                nxt = order[idx + 1] if idx + 1 < len(order) else None
+                tgt_idx = order.index(t) if t in fn.blocks else None
+                if nxt is not None and tgt_idx == idx + 2 and \
+                        idx + 3 < len(order) and diamonds == 0:
+                    join = order[idx + 3]
+                    then_blk = fn.blocks[nxt]
+                    else_blk = fn.blocks[t]
+                    if self._diamond_ok(then_blk, else_blk, join):
+                        out.extend(self._diamond(last, then_blk,
+                                                 else_blk, join, c))
+                        diamonds += 1
+                        idx += 3
+                        continue
+                out.extend(self._branch_to(t, c, blk))
+                idx += 1
+                continue
+            idx += 1
+        if not out or not out[-1].startswith("return"):
+            out.append(f"return {self.expr(0)};")
+        decls = "".join(f"    {d}\n" for d in self.locals)
+        extdecls = "".join(
+            f"uint32_t ext_{t:08x}(uint32_t, uint32_t, uint32_t, "
+            f"uint32_t);\n" for t in sorted(self.exts))
+        src = (f"{extdecls}uint32_t {name}(uint32_t a0, uint32_t a1, "
+               f"uint32_t a2, uint32_t a3)\n{{\n{decls}")
+        src += "".join(f"    {s}\n" for s in out)
+        src += "}\n"
+        return src
+
+    def _is_branch(self, i):
+        return base_mnemonic(i) == "b" or i.mnemonic in BRANCHES or \
+            i.mnemonic in ("cbz", "cbnz") or base_mnemonic(i) == "bx" or \
+            (base_mnemonic(i) == "pop" and has_pc(i))
+
+    def _branch_to(self, t, cond, from_blk):
+        fn = self.fn
+        if not (fn.addr <= t < fn.end):
+            return [f"if ({cond}) return {self.expr(0)};"]
+        if t not in fn.blocks or not self.is_return_block(t):
+            raise Unsupported("conditional branch to non-return "
+                              "block in nat")
+        # inline the return block with a snapshot of the expr state
+        saved = dict(self.exprs)
+        saved_flag = self.flag
+        out = [f"if ({cond}) {{"]
+        blk = fn.blocks[t]
+        for i in blk:
+            if self._is_branch(i):
+                if base_mnemonic(i) == "bx" or \
+                        (base_mnemonic(i) == "pop" and has_pc(i)):
+                    out.append(f"    return {self.expr(0)};")
+                elif base_mnemonic(i) == "b" and \
+                        not (fn.addr <= i.operands[-1].imm < fn.end):
+                    out.append(f"    return {self.expr(0)};")
+                continue
+            tmp = []
+            self.insn(i, tmp)
+            out.extend(f"    {s}" for s in tmp)
+        out.append("}")
+        self.exprs = saved
+        self.flag = saved_flag
+        return out
+
+    def _diamond_ok(self, then_blk, else_blk, join):
+        # then block must end with unconditional b to join; else
+        # block must fall through (or also branch) to join
+        t_last = then_blk[-1]
+        if not (base_mnemonic(t_last) == "b" and self.fn.cc_of(t_last) in (0, 15)
+                and t_last.operands[-1].imm == join):
+            return False
+        e_last = else_blk[-1]
+        if self._is_branch(e_last):
+            return base_mnemonic(e_last) == "b" and \
+                self.fn.cc_of(e_last) in (0, 15) and e_last.operands[-1].imm == join
+        return True
+
+    def _diamond(self, branch_insn, then_blk, else_blk, join, cond):
+        saved = dict(self.exprs)
+        saved_flag = self.flag
+        # translate the branch-target (else) body on a snapshot
+        else_stmts = []
+        for i in else_blk:
+            if self._is_branch(i):
+                continue
+            self.insn(i, else_stmts)
+        else_exprs = dict(self.exprs)
+        else_flag = self.flag
+        self.exprs = dict(saved)
+        self.flag = saved_flag
+        # translate the fall-through (then) body on a snapshot
+        then_stmts = []
+        for i in then_blk:
+            if self._is_branch(i):
+                continue
+            self.insn(i, then_stmts)
+        then_exprs = dict(self.exprs)
+        then_flag = self.flag
+        # join materialisation for divergent registers
+        joins = []
+        self.exprs = dict(saved)
+        for r in sorted(set(else_exprs) | set(then_exprs)):
+            e_e = else_exprs.get(r)
+            e_t = then_exprs.get(r)
+            if e_e == e_t:
+                if e_e is not None:
+                    self.exprs[r] = e_e
+                continue
+            if e_e is None or e_t is None:
+                raise Unsupported("diamond join: reg defined on "
+                                  "one side only")
+            name = self.fresh("j")
+            self.locals.append(f"uint32_t {name};")
+            joins.append((name, e_e, e_t))
+            self.exprs[r] = name
+        self.flag = else_flag if else_flag == then_flag else None
+        out = [f"if ({cond}) {{"]
+        out.extend(f"    {s}" for s in else_stmts)
+        out.extend(f"    {n} = {e};" for n, e, _ in joins)
+        out.append("} else {")
+        out.extend(f"    {s}" for s in then_stmts)
+        out.extend(f"    {n} = {e};" for n, _, e in joins)
+        out.append("}")
+        return out
+
+
+def insn_rw(i):
+    """(reads, writes) register sets for liveness (approx)."""
+    from capstone.arm import ARM_OP_REG, ARM_OP_MEM
+    m = base_mnemonic(i)
+    reads, writes = set(), set()
+    ops = i.operands
+    if m in LOADS:
+        if ops[-1].type == ARM_OP_MEM:
+            b = reg_name_idx(i.reg_name(ops[-1].mem.base))
+            if b is not None:
+                reads.add(b)
+            if ops[-1].mem.index:
+                ix = reg_name_idx(i.reg_name(ops[-1].mem.index))
+                if ix is not None:
+                    reads.add(ix)
+        r = reg_idx(i, ops[0])
+        if r is not None:
+            writes.add(r)
+    elif m in STORES:
+        r = reg_idx(i, ops[0])
+        if r is not None:
+            reads.add(r)
+        if ops[-1].type == ARM_OP_MEM:
+            b = reg_name_idx(i.reg_name(ops[-1].mem.base))
+            if b is not None:
+                reads.add(b)
+            if ops[-1].mem.index:
+                ix = reg_name_idx(i.reg_name(ops[-1].mem.index))
+                if ix is not None:
+                    reads.add(ix)
+    elif m in ("bl", "blx"):
+        reads |= {0, 1, 2, 3}
+        writes.add(0)
+    else:
+        for k, o in enumerate(ops):
+            if o.type == ARM_OP_REG:
+                r = reg_idx(i, o)
+                if r is None:
+                    continue
+                if k == 0 and m not in ("cmp", "cmn", "tst", "teq",
+                                        "push"):
+                    writes.add(r)
+                else:
+                    reads.add(r)
+    return reads, writes
+
+
+# ---------------------------------------------------------------- driver
+
+def r0_dead_at_exits(fn):
+    """Heuristic for the semantic runner's returns_value flag: True
+    when no instruction other than a call writes r0 (so the value
+    in r0 at exit is never a computed result)."""
+    for blk in fn.blocks.values():
+        for i in blk:
+            m = base_mnemonic(i)
+            if m in ("bl", "blx", "push", "pop", "cmp", "cmn", "tst",
+                     "teq") or m in STORES or m == "b" or \
+                    i.mnemonic in BRANCHES or i.mnemonic in ("cbz",
+                                                             "cbnz"):
+                continue
+            if i.operands and i.operands[0].type == 1:  # REG
+                if reg_idx(i, i.operands[0]) == 0:
+                    return False
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-root", default="cwork")
+    ap.add_argument("--min-size", type=int, default=32)
+    ap.add_argument("--max-size", type=int, default=127)
+    args = ap.parse_args()
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+    led = json.loads((DECOMP / "ledger.json").read_text())["functions"]
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    root = DECOMP / args.out_root
+    nat_dir = root / "band-nat"
+    sim_dir = root / "band-sim"
+    nat_dir.mkdir(parents=True, exist_ok=True)
+    sim_dir.mkdir(parents=True, exist_ok=True)
+    nat_entries, sim_entries, skipped = [], [], []
+    used_names = set()
+    for key, row in sorted(led.items()):
+        if row.get("tier") != "byte-identical-recompiled":
+            continue
+        if not (args.min_size <= row["size"] <= args.max_size):
+            continue
+        if row.get("c_conversion"):
+            continue
+        addr = row["address"]
+        try:
+            fn = Func(addr, row["size"], md)
+        except Unsupported as e:
+            skipped.append({"address": f"0x{addr:08x}",
+                            "reason": f"cfg: {e}"})
+            continue
+        name = row.get("name") or f"func_{addr:08x}"
+        if not name.isidentifier() or name in used_names:
+            name = f"func_{addr:08x}"
+        used_names.add(name)
+        dis = "\n".join(f" *   0x{i.address:08x}  {i.mnemonic} {i.op_str}"
+                        for _, i in sorted(fn.insns.items()))
+        leaf = not fn.ext_calls and not any(
+            (base_mnemonic(i) == "bx" and
+             reg_idx(i, i.operands[0]) not in (14,)) or
+            ((base_mnemonic(i) == "b" or i.mnemonic in BRANCHES) and
+             not (addr <= i.operands[-1].imm < addr + row["size"]))
+            for blk in fn.blocks.values() for i in blk)
+        rv = not r0_dead_at_exits(fn)
+        common = {"address": f"0x{addr:08x}", "symbol": name,
+                  "size": row["size"], "leaf": leaf,
+                  "returns_value": rv}
+        # SIM (always attempted)
+        try:
+            sim = Sim(fn)
+            body, helpers = sim.render(name)
+            extdecls = "".join(
+                f"uint32_t ext_{t:08x}(uint32_t, uint32_t, uint32_t, "
+                f"uint32_t);\n" for t in sorted(fn.ext_calls))
+            src = f"""/*
+ * {name} — S865 CM4 image, flash 0x{addr:08X}, {row['size']} bytes.
+ * GENERATED candidate (tools/gen_band.py, sim backend:
+ * register-file simulation) from the original:
+{dis}
+ * Proof decides: this file converts nothing until ae2_probe.py
+ * records C-byte or C-semantic for it.
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+{extdecls}{HELPERS if helpers else ''}{body}"""
+            fname = f"{name}__{addr:08x}.c"
+            (sim_dir / fname).write_text(src)
+            sim_entries.append({**common,
+                                "source": f"cwork/band-sim/{fname}",
+                                "group": "band-sim"})
+        except Unsupported as e:
+            skipped.append({"address": f"0x{addr:08x}",
+                            "reason": f"sim: {e}"})
+        # NAT (simple schemas only)
+        try:
+            nat = Nat(fn)
+            body = nat.render(name)
+            src = f"""/*
+ * {name} — S865 CM4 image, flash 0x{addr:08X}, {row['size']} bytes.
+ * GENERATED candidate (tools/gen_band.py, nat backend:
+ * natural-expression translation) from the original:
+{dis}
+ * Proof decides: this file converts nothing until ae2_probe.py
+ * records C-byte or C-semantic for it.
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+{body}"""
+            fname = f"{name}__{addr:08x}.c"
+            (nat_dir / fname).write_text(src)
+            nat_entries.append({**common,
+                                "source": f"cwork/band-nat/{fname}",
+                                "group": "band-nat"})
+        except Unsupported:
+            pass
+    for entries, mname in ((nat_entries, "band-nat-manifest.json"),
+                           (sim_entries, "band-sim-manifest.json")):
+        doc = {"purpose": "Task AR tranche-2 (32-127 B band): "
+                          "generated candidates; proof via ae2_probe "
+                          "ladder", "functions": entries}
+        (root / mname).write_text(json.dumps(doc, indent=1))
+    (root / "band-skipped.json").write_text(json.dumps(
+        {"skipped": skipped}, indent=1))
+    print(f"nat candidates: {len(nat_entries)}, "
+          f"sim candidates: {len(sim_entries)}, skipped: {len(skipped)}")
+
+
+if __name__ == "__main__":
+    main()

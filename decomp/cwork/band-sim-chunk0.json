@@ -1,0 +1,373 @@
+{
+ "functions": [
+  {
+   "address": "0x081e4e00",
+   "symbol": "func_081e4e00",
+   "size": 42,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_081e4e00__081e4e00.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x081fa320",
+   "symbol": "func_081fa320",
+   "size": 92,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_081fa320__081fa320.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x081fae08",
+   "symbol": "func_081fae08",
+   "size": 102,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_081fae08__081fae08.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x081fc33c",
+   "symbol": "func_081fc33c",
+   "size": 44,
+   "leaf": false,
+   "returns_value": false,
+   "source": "cwork/band-sim/func_081fc33c__081fc33c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x081fe83c",
+   "symbol": "func_081fe83c",
+   "size": 60,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_081fe83c__081fe83c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x081ff830",
+   "symbol": "func_081ff830",
+   "size": 92,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_081ff830__081ff830.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0820cbe8",
+   "symbol": "func_0820cbe8",
+   "size": 32,
+   "leaf": true,
+   "returns_value": false,
+   "source": "cwork/band-sim/func_0820cbe8__0820cbe8.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08212b4c",
+   "symbol": "func_08212b4c",
+   "size": 64,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08212b4c__08212b4c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08215634",
+   "symbol": "func_08215634",
+   "size": 62,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08215634__08215634.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08217706",
+   "symbol": "func_08217706",
+   "size": 50,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08217706__08217706.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0821e264",
+   "symbol": "func_0821e264",
+   "size": 94,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0821e264__0821e264.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0821ff74",
+   "symbol": "func_0821ff74",
+   "size": 64,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0821ff74__0821ff74.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x082339f8",
+   "symbol": "func_082339f8",
+   "size": 84,
+   "leaf": true,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_082339f8__082339f8.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08267e20",
+   "symbol": "func_08267e20",
+   "size": 70,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08267e20__08267e20.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0826c5e0",
+   "symbol": "func_0826c5e0",
+   "size": 116,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0826c5e0__0826c5e0.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0827161c",
+   "symbol": "func_0827161c",
+   "size": 92,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0827161c__0827161c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08272034",
+   "symbol": "func_08272034",
+   "size": 50,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08272034__08272034.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08273b50",
+   "symbol": "func_08273b50",
+   "size": 96,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08273b50__08273b50.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08274ccc",
+   "symbol": "func_08274ccc",
+   "size": 86,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08274ccc__08274ccc.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0827502c",
+   "symbol": "func_0827502c",
+   "size": 44,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0827502c__0827502c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0827539c",
+   "symbol": "func_0827539c",
+   "size": 54,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0827539c__0827539c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08275c98",
+   "symbol": "func_08275c98",
+   "size": 106,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08275c98__08275c98.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08277440",
+   "symbol": "func_08277440",
+   "size": 58,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08277440__08277440.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08277cfc",
+   "symbol": "func_08277cfc",
+   "size": 46,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08277cfc__08277cfc.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08277ef4",
+   "symbol": "func_08277ef4",
+   "size": 80,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08277ef4__08277ef4.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0827a318",
+   "symbol": "func_0827a318",
+   "size": 90,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0827a318__0827a318.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0827ca40",
+   "symbol": "func_0827ca40",
+   "size": 84,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0827ca40__0827ca40.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08281a24",
+   "symbol": "func_08281a24",
+   "size": 34,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08281a24__08281a24.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08281eba",
+   "symbol": "func_08281eba",
+   "size": 38,
+   "leaf": true,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08281eba__08281eba.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08282cb4",
+   "symbol": "func_08282cb4",
+   "size": 110,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08282cb4__08282cb4.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0828bc5c",
+   "symbol": "func_0828bc5c",
+   "size": 32,
+   "leaf": true,
+   "returns_value": false,
+   "source": "cwork/band-sim/func_0828bc5c__0828bc5c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0828d230",
+   "symbol": "func_0828d230",
+   "size": 36,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0828d230__0828d230.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0828dbe8",
+   "symbol": "func_0828dbe8",
+   "size": 78,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0828dbe8__0828dbe8.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08293a88",
+   "symbol": "func_08293a88",
+   "size": 72,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08293a88__08293a88.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08295454",
+   "symbol": "func_08295454",
+   "size": 50,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08295454__08295454.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x0829598c",
+   "symbol": "func_0829598c",
+   "size": 118,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_0829598c__0829598c.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08295ff8",
+   "symbol": "func_08295ff8",
+   "size": 50,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08295ff8__08295ff8.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08296578",
+   "symbol": "func_08296578",
+   "size": 118,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08296578__08296578.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08296754",
+   "symbol": "func_08296754",
+   "size": 52,
+   "leaf": false,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_08296754__08296754.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x082da360",
+   "symbol": "func_082da360",
+   "size": 106,
+   "leaf": true,
+   "returns_value": true,
+   "source": "cwork/band-sim/func_082da360__082da360.c",
+   "group": "band-sim"
+  },
+  {
+   "address": "0x08306458",
+   "symbol": "func_08306458",
+   "size": 38,
+   "leaf": true,
+   "returns_value": false,
+   "source": "cwork/band-sim/func_08306458__08306458.c",
+   "group": "band-sim"
+  }
+ ]
+}
