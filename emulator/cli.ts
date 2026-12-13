@@ -4,6 +4,7 @@
  *
  *   node emulator/cli.ts --pkg <fota.bin> --raw <unpacked.raw> [--cycles N]
  *                        [--break 0xADDR] [--clock HZ] [--json]
+ *                        [--synthetic-factory-state]
  *   node emulator/cli.ts --bench crc8|nvdm_cksum|scatter_copy|siv|all
  *                        [--pkg ... --raw ...] [--raw150 ...]
  *
@@ -98,6 +99,14 @@ function main(): number {
     console.error(`LOAD FAILED: ${e instanceof Error ? e.message : String(e)}`);
     return 2;
   }
+  if (flag("synthetic-factory-state")) {
+    // Exploration only: invented security-register contents so
+    // the boot can pass the factory-config reader's wall. Any
+    // trajectory from this run is NOT evidence about the
+    // genuine boot (Task BO, docs/fault-model.md).
+    m.useSyntheticFactoryState();
+    console.error("WARNING: --synthetic-factory-state is ON: security registers hold invented bytes; this run's trajectory is exploratory, not evidence.");
+  }
   m.boot();
   let reason: string;
   if (breakAt !== null) {
@@ -117,6 +126,7 @@ function main(): number {
   }
   const c = m.core;
   const report = {
+    syntheticFactoryState: m.syntheticFactoryState,
     reason,
     cycles: c.cycles,
     instructions: c.instructions,
@@ -132,6 +142,7 @@ function main(): number {
   };
   if (flag("json")) console.log(JSON.stringify(report, null, 2));
   else {
+    if (report.syntheticFactoryState) console.log(`factory state: SYNTHETIC (exploration only — not genuine, not evidence)`);
     console.log(`stop reason : ${report.reason}`);
     console.log(`cycles      : ${report.cycles}  instructions: ${report.instructions}`);
     console.log(`modelled    : ${report.microsecondsAtClock.toFixed(1)} µs at ${clockHz / 1e6} MHz`);

@@ -148,6 +148,38 @@ export class Ab1571Machine implements Bus {
   // A hardware capture of the registers, when one exists,
   // loads into this store.
   securityRegisters = new Uint8Array(0x300).fill(0xff);
+  // True only when the store above holds SYNTHETIC factory
+  // state (see useSyntheticFactoryState). Read it to label any
+  // run's output: a trajectory produced with this flag set is
+  // exploratory and is not evidence about the genuine boot.
+  syntheticFactoryState = false;
+
+  /**
+   * DEVELOPMENT AFFORDANCE — exploration only, NOT genuine
+   * state. Fills the security-register store with a fixed,
+   * recognisable synthetic pattern (the ASCII string
+   * "SYNTHETIC-FACTORY-STATE!" repeated) so post-wall boot
+   * exploration can continue while the genuine capture is
+   * outstanding (Task BO established that the firmware
+   * exposes no host route to the real registers: the RACE
+   * 0x0403 read serves the main array only, storage types
+   * other than 0 are rejected, and the checked storage
+   * dispatch that reaches the security registers has no
+   * host-visible caller — see the Task BO addendum in
+   * docs/fault-model.md). The pattern's bytes are invented
+   * and meaningless as calibration data; the factory-config
+   * reader accepts them only because its rule is "not
+   * 0xFF". Rules: off by default; never enable in a pinned
+   * test, a gate, or the custom-firmware build; any report
+   * from a run with this on must say so.
+   */
+  useSyntheticFactoryState(): void {
+    const pattern = "SYNTHETIC-FACTORY-STATE!";
+    for (let i = 0; i < this.securityRegisters.length; i++) {
+      this.securityRegisters[i] = pattern.charCodeAt(i % pattern.length);
+    }
+    this.syntheticFactoryState = true;
+  }
   private sysram = new Uint8Array(SYSRAM_SIZE);
   private ram2 = new Uint8Array(RAM2_SIZE);
   private dspRam = new Uint8Array(DSP_SYSRAM_SIZE);

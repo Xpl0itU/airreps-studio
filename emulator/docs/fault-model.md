@@ -1237,6 +1237,105 @@ securityRegisters store takes the bytes and this boot
 proceeds on genuine state. The erased configuration is
 unchanged (its trajectory faults at the registry
 search, long before the storage layer runs).
+**Addendum (Task BO, 2026-12-14) — no host route to
+the security registers exists: the capture BN named
+cannot be taken through the firmware, and the wall's
+settling evidence must come from an external read of
+the flash part. In its place the emulator gains an
+explicitly-labelled synthetic factory-state affordance
+for exploration runs.** BN's addendum left one door
+open — "a RACE/AT path if the firmware exposes one".
+This task walked every host-visible surface that could
+plausibly reach the checked storage backend (RAM2
+0x142011D0). The dispatch map, all addresses S865
+stock:
+
+*The checked space (the only path to the registers).*
+The bounds-checked dispatch (flash 0x081CF5A8)
+validates (offset, len) against the storage geometry
+(RAM2 0x14209558: u16 +0xBC = 0x300, u16 +0xBE =
+0x100 — offset must be < 0x300, offset+len <= 0x400)
+and tail-calls the serial-flash ops table's read slot
+(+0x28 = RAM2 0x14200FE9), passing its fifth argument
+— a flag byte — through. The ops wrapper selects the
+backend from the geometry's own slots by flag: **1 →
++0xDC = 0x142011D0, the Read Security Register (0x48)
+reader** (opcode from the chip-info record +0x15);
+2 → +0xE0 = 0x142019A8, the Program Security Register
+path (opcode from chip-info +0x14 = 0x42; it
+transmits caller bytes into the part — the write
+direction); 3 → +0xD8 = 0x14201920, a control
+sequence that consumes neither offset nor buffer.
+The dispatch has **exactly one caller in the whole
+image**: the raw read (flash 0x081CF610), which
+hardcodes flag = 1. Its callers are the checked
+wrapper (0x081D4DA8 — the calibration chain's 24
+readers) and five module-internal functions; none is
+a RACE or AT handler, no veneer in the flash↔RAM
+glue block branches to the dispatch, the raw read or
+the checked wrapper, and neither the RAM2 nor the
+sysram image contains a direct branch to any of
+them. Flags 2 and 3 therefore have no caller at all:
+the Program path (and the part's Erase command,
+0x44, which the driver never issues) is dead code
+in this firmware — characterised here for the map,
+never exposed or invoked by this work, which was
+read-only throughout.
+
+*The host surfaces.* RACE 0x0403 STORAGE_READ_PAGE:
+the response builder (flash 0x81EE186) takes the
+request's storage-type byte and calls the read gate
+(0x81EDA1C) — **any type other than 0 returns error
+2 without a read**; type 0 goes through the veneer
+0x81E1DF6 to the main-array read (0x81CF478), which
+masks the request address into flash phys and calls
+the driver's main-array read. The storage type
+selects nothing else; the checked dispatch is never
+consulted, and no address or flag turns a 0x0403
+request toward the OTP space. (Studio's dumper sends
+type 0; every other type a host could send is
+rejected by the gate the same way.) The sibling
+storage commands ride the same gate (the program
+gate 0x81EDA08 likewise accepts only type 0, into
+the main-array program path 0x81CF2D0). RACE NVKEY
+read (0x0A00) serves the NVDM record store on the
+main array; 0x0431 hashes main-array partitions;
+neither aliases the OTP space — the calibration
+chain uses the checked wrapper precisely because
+this data is not NVDM. The AT surface: the ATCI
+table's AT+SFLASH (handler 0x0822C6C4) exposes only
+an ID query (the part's JEDEC ID, three words) and a
+UID query (one word, "+FAB") through the sysram
+flash-controller helper; its call list contains no
+storage-layer function. AT+ENVDM works the NVDM
+record store, AT+EREG reads MMIO registers. No AT
+command reaches the backend either.
+
+*Consequence and affordance.* A Studio "dump
+security registers" button would have nothing to
+talk to: the firmware side of the route does not
+exist, on any storage type, flag, or command. The
+genuine 768 bytes can only be read off the physical
+part (an external SPI read of the bud's flash), and
+until then the wall stands in emulation exactly as
+BN left it — every bootregion pin unmodified. For
+post-wall exploration the machine now offers
+`useSyntheticFactoryState()` (machine.ts) and the
+CLI's `--synthetic-factory-state`: an invented,
+deterministic fill (the ASCII string
+"SYNTHETIC-FACTORY-STATE!" repeated over the 768
+bytes) behind a `syntheticFactoryState` flag that
+the CLI prints in its report. It is off by default,
+used by no pinned test, gate, or the custom-firmware
+build, and any trajectory produced under it is
+exploratory, not evidence. A scratch exploration run
+through the shipped affordance reproduces BN's
+diagnostic result — the full 120M-cycle budget,
+65,520,543 instructions, zero assert entries, zero
+fault events — and is recorded as exactly that: a
+scratch result about the wall's composition, not a
+genuine furthest point. The genuine furthest point
+remains the line-501 park at instruction 9,935,675.
 
 ## Tests
 
@@ -1315,3 +1414,9 @@ erased-configuration furthest point is pinned (1,447,659
 instructions, cycle 2,653,399, the search probe fault on
 0x1C20B460 at 0x081E5ABA, halted in WFI at pc 0x08265AA8,
 ipsr 5).
+factoryState.test.ts pins the Task BO affordance's
+mechanics only: off by default (security-register store
+all 0xFF, syntheticFactoryState flag clear), the
+deterministic labelled fill and flag when deliberately
+enabled, and fill determinism across machines. No boot
+runs under synthetic state in any test.
