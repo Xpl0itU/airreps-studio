@@ -91,6 +91,7 @@ export function ConnectPanel() {
     support,
     bleSupport,
     isMacOs,
+    macPickerHint,
     bridgeDetected,
     bridgeNeedsSetup,
     bridgeDevices,
@@ -250,6 +251,48 @@ export function ConnectPanel() {
                     </p>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {macPickerHint && isMacOs && !connectError && !bridgeNeedsSetup && (
+            <div className="notice mt-4" role="status">
+              <CircleHelp size={17} className="mt-0.5 flex-none" />
+              <div className="min-w-0 flex-1">
+                <div className="font-medium">
+                  {t("connect.macPickerHintTitle")}
+                </div>
+                <p className="mt-0.5 text-[12.5px] text-ink-2">
+                  {t("connect.macPickerHintBody")}
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={Terminal}
+                    loading={connecting === "bridge"}
+                    disabled={busy}
+                    onClick={() => void connect("bridge")}
+                  >
+                    {connecting === "bridge"
+                      ? t("connect.connectingBridge")
+                      : t("connect.connectBridge")}
+                  </Button>
+                  {bleSupport.supported && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={Bluetooth}
+                      loading={connecting === "ble"}
+                      disabled={bleDisabled}
+                      onClick={() => void connect("webbluetooth")}
+                    >
+                      {connecting === "ble"
+                        ? t("connect.connectingBle")
+                        : t("connect.tryBle")}
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           )}

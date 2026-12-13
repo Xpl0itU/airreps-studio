@@ -159,6 +159,7 @@ interface SessionContextValue {
   support: WebSerialSupport;
   bleSupport: WebSerialSupport;
   isMacOs: boolean;
+  macPickerHint: boolean;
   bridgeDetected: { version: string; deviceCount: number } | null;
   bridgeNeedsSetup: boolean;
   bridgeDevices: BridgeDeviceInfo[];
@@ -340,6 +341,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     checkWebBluetoothSupport(),
   );
   const [isMacOs] = useState<boolean>(() => isMacOsHost());
+  const [macPickerHint, setMacPickerHint] = useState(false);
   const [bridgeDetected, setBridgeDetected] = useState<{
     version: string;
     deviceCount: number;
@@ -448,6 +450,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             ? "bridge"
             : (opts.target ?? "airoha");
       setConnectError(null);
+      setMacPickerHint(false);
       if (kind !== "bridge") {
         setBridgeNeedsSetup(false);
         setBridgeDevices([]);
@@ -729,6 +732,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                 setBridgeDetected(null);
               });
           }
+        } else if (kind === "webserial" && isMacOs) {
+          setMacPickerHint(true);
+          void probeLocalBridge({ connectTimeoutMs: 450, openTimeoutMs: 1200 })
+            .then((res) => {
+              setBridgeDetected({
+                version: res.version,
+                deviceCount: res.devices.length,
+              });
+              setBridgeNeedsSetup(false);
+            })
+            .catch(() => {
+              setBridgeDetected(null);
+            });
         }
       } finally {
         setConnecting(null);
@@ -1008,6 +1024,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       support,
       bleSupport,
       isMacOs,
+      macPickerHint,
       bridgeDetected,
       bridgeNeedsSetup,
       bridgeDevices,
@@ -1044,6 +1061,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       support,
       bleSupport,
       isMacOs,
+      macPickerHint,
       bridgeDetected,
       bridgeNeedsSetup,
       bridgeDevices,

@@ -43,6 +43,7 @@ import {
 } from "./peq";
 import {
   checkFotaProjectMatch,
+  isRofsOnlyFotaPackage,
   crc8Airoha,
   extractProjectCode,
   flashTwsFota,
@@ -754,6 +755,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
           expect(parsed.sha256Valid).toBe(true);
           expect(parsed.isAirohaFotaCompatible).toBe(true);
           expect(parsed.headerSha256).toBe(entry.sha256);
+          expect(isRofsOnlyFotaPackage(parsed)).toBe(entry.id.endsWith("-fs"));
           if (entry.targetProject) {
             expect(parsed.targetProject).toBe(entry.targetProject);
           }

@@ -73,6 +73,21 @@ export function classifyAirohaChipFamily(
 }
 
 /**
+ * True when a parsed Airoha FOTA package only writes the ROFS chime/voice-prompt
+ * partition (leaving the OS/CM4 partition and its 0x1C07 version string untouched).
+ */
+export function isRofsOnlyFotaPackage(
+  pkg: Pick<FotaPackageInfo, "movers" | "version"> | null | undefined,
+): boolean {
+  if (!pkg) return false;
+  if (pkg.movers.length === 1) {
+    const dst = pkg.movers[0].dstAddress;
+    if (dst === 0x1ea000 || dst === 0x1a6000 || dst === 0x46f000) return true;
+  }
+  return Boolean(pkg.version && /(?:^|[._-])FS$/i.test(pkg.version.trim()));
+}
+
+/**
  * Detect whether a BullSuper / Airoha FOTA filename or version string hints Left vs Right bud
  * (e.g. `G3P_A17_V204_20220322_L_FotaPackage.bin` / `..._R_FotaPackage.bin`).
  */
