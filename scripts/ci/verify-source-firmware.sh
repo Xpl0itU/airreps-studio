@@ -1,25 +1,35 @@
 #!/usr/bin/env bash
-# Verify the SOURCE firmware build (Task AD). This is a checking job,
-# not a build path for shipped packages: under the maintainer's
+# Verify the SOURCE firmware build. This is a checking job, not a
+# build path for shipped packages: under the maintainer's
 # source-only rule, no CI step may write patch bytes into a firmware
-# image. This script therefore
-#   1. stages a firmware corpus (locally: the existing corpus in
-#      ~/workspace/airreps/firmware; in CI: scripts/ci/stage_corpus.py
-#      rebuilds it from the committed public/firmware packages —
-#      stock and ULTRA v1.5.0 unpacked after SHA-256 identity
-#      checks, the v1.4.x ULTRA images reproduced by the ULTRA
-#      oracle and segment-verified against the shipped values
-#      recorded in decomp/segment-build.md — their ROFS is the
-#      v1.5.0 chime generation and no gate reads it),
-#   2. runs the source build of record (decomp/tools/build_segment.py)
-#      for every model/baseline available: stock and ULTRA v1.4.x
-#      must come out byte-identical, ULTRA v1.5.0 (Gate 2) must pass
-#      its envelope check,
-#   3. runs the native-form oracle check
-#      (decomp/tools/verify_ultra_native.py, basic set).
+# image. Since Task AK the custom firmware is INDEPENDENT of the
+# ULTRA firmware, and this script's structure reflects that:
+#   GATING checks (their failure fails this script):
+#     - the stock baseline of the segment build
+#       (decomp/tools/build_segment.py) reproduces the stock CM4
+#       byte-for-byte on both models (the build's no-op gate);
+#     - the custom baseline — stock image in, our source changes
+#       placed by the link — passes stock-confinement on both
+#       models (every diff vs stock inside the declared change
+#       set). The custom baseline never opens a ULTRA image.
+#   REFERENCE report (non-gating; failures are reported as
+#   REFERENCE DIVERGENCE and never change the exit code):
+#     - the ULTRA baselines (v1.4.x byte-identity, v1.5.0 Gate 2
+#       envelope) and the native-form oracle check
+#       (decomp/tools/verify_ultra_native.py). ULTRA is a
+#       behavioural reference: parity with it is useful signal
+#       about our native forms, but our firmware does not depend
+#       on it, so a divergence is a report, not a gate.
+# Corpus staging (locally: the existing corpus in
+# ~/workspace/airreps/firmware; in CI: scripts/ci/stage_corpus.py
+# rebuilds it from the committed public/firmware packages — stock
+# and ULTRA v1.5.0 unpacked after SHA-256 identity checks, the
+# v1.4.x ULTRA images reproduced by the ULTRA oracle and
+# segment-verified against the shipped values recorded in
+# decomp/segment-build.md; the ULTRA raws feed only the reference
+# report).
 # It produces NO packages. The Pages deploy serves the committed
-# public/firmware packages; wiring the source-built packages into
-# the deploy is distribution work and lands separately.
+# public/firmware packages.
 #
 # Contract:
 #   - FOTA_KEY_HEX / FOTA_IV_HEX in the environment (CI: Actions
@@ -79,20 +89,45 @@ else
   fi
 fi
 
-# Source build gates.
+# Gating checks: the stock no-op gate and the independent custom
+# build's stock-confinement. A failure in either fails this script.
 for model in 865 705; do
-  for baseline in stock ultra ultra150; do
-    if [ "$baseline" = ultra ] && [ ! -f "$AIRREPS_FIRMWARE_DIR/unpacked_V310.1.${model}.$([ "$model" = 865 ] && echo 10 || echo 59)_ultra_fota.bin.raw" ]; then
-      echo "== build_segment $model ultra — SKIPPED (no v1.4.x raw) =="
-      continue
-    fi
-    echo "== build_segment $model $baseline =="
+  for baseline in stock custom; do
+    echo "== build_segment $model $baseline (GATING) =="
     python3 decomp/tools/build_segment.py --model "$model" --baseline "$baseline" > /dev/null
     echo "   PASS"
   done
 done
 
-# Native-form oracle check (basic set).
-python3 decomp/tools/verify_ultra_native.py
+# Reference report (NON-GATING): ULTRA parity of the native forms.
+# ULTRA is a behavioural reference only — nothing our firmware
+# ships depends on these checks, so a divergence is reported and
+# the script still succeeds.
+reference_diverged=0
+for model in 865 705; do
+  for baseline in ultra ultra150; do
+    if [ "$baseline" = ultra ] && [ ! -f "$AIRREPS_FIRMWARE_DIR/unpacked_V310.1.${model}.$([ "$model" = 865 ] && echo 10 || echo 59)_ultra_fota.bin.raw" ]; then
+      echo "== build_segment $model ultra (REFERENCE) — SKIPPED (no v1.4.x raw) =="
+      continue
+    fi
+    echo "== build_segment $model $baseline (REFERENCE) =="
+    if python3 decomp/tools/build_segment.py --model "$model" --baseline "$baseline" > /dev/null; then
+      echo "   reference: parity holds"
+    else
+      echo "   REFERENCE DIVERGENCE: build_segment $model $baseline no longer matches the shipped ULTRA reference (non-gating — the custom firmware does not depend on ULTRA)"
+      reference_diverged=1
+    fi
+  done
+done
+echo "== verify_ultra_native (REFERENCE) =="
+if python3 decomp/tools/verify_ultra_native.py; then
+  echo "   reference: native forms match the reference builds"
+else
+  echo "   REFERENCE DIVERGENCE: verify_ultra_native reports a mismatch against the ULTRA reference (non-gating)"
+  reference_diverged=1
+fi
+if [ "$reference_diverged" = 1 ]; then
+  echo "Reference report: one or more ULTRA-parity checks diverged (see above). This is reported for information; the gating checks above are what this job stands on."
+fi
 
 echo "Source firmware build verified."

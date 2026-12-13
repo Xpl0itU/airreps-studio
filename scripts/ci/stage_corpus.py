@@ -55,11 +55,12 @@ gate consumes it. Any mismatch aborts staging with a labelled
 STAGING FAILED message instead of surfacing later as a confusing
 missing-file or byte-diff crash inside a gate.
 
---for custom additionally copies the packages themselves into
-the corpus under their corpus names (stock name unchanged; the
-v1.5.0 package under its corpus name *_ultra_v150_fota.bin),
-because scripts/build_custom_firmware.py reads the packages from
-the corpus and unpacks them itself.
+--for custom stages ONLY the stock packages + stock raws: since
+Task AK the custom firmware build is independent of ULTRA — its
+only firmware inputs are the stock packages (which
+scripts/build_custom_firmware.py unpacks itself) and the stock
+raws (which the segment build it drives consumes). No ULTRA
+package is staged for the custom path.
 
 FOTA_KEY_HEX / FOTA_IV_HEX come from the environment (CI: Actions
 secrets; locally: the gitignored fota-keys.env). Values are never
@@ -79,7 +80,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "decomp" / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import verify_ultra_oracle as bu  # noqa: E402
-import build_custom_firmware as bcf  # noqa: E402  (for nvdm_records)
+import nvdm_assemble as nv  # noqa: E402  (for parse_records)
 
 # Expected package SHA-256s. Stock values are asserted against
 # bu.MODELS[model]["stock_sha"] at runtime (single source of
@@ -176,8 +177,8 @@ def build_ultra14_raw(model, stock_rel, ultra150_rel, workdir,
         fail(f"{model}: oracle ultra14 DSP0 segment differs "
              f"from stock — refusing to stage it")
     try:
-        records = bcf.nvdm_records(raw, bounds)
-        records150 = bcf.nvdm_records(ultra150_raw, bounds)
+        records = nv.parse_records(raw, bounds)
+        records150 = nv.parse_records(ultra150_raw, bounds)
     except Exception as exc:
         fail(f"{model}: NVDM record parse failed: {exc}")
     changed = {k for k in set(records) | set(records150)
@@ -208,8 +209,9 @@ def main():
     ap.add_argument("--for", dest="audience",
                     choices=("verify", "custom"), required=True,
                     help="verify: the six raws the segment gates + "
-                         "native-form check consume; custom: the "
-                         "raws + packages the custom build consumes")
+                         "reference checks consume; custom: the "
+                         "stock raws + stock packages the "
+                         "independent custom build consumes")
     args = ap.parse_args()
 
     corpus = Path(args.dir)
@@ -234,6 +236,13 @@ def main():
                 f"unpacked_{tag}_fota.bin.raw", stock_rel)
             staged.append(f"unpacked_{tag}_fota.bin.raw")
 
+            if args.audience == "custom":
+                (corpus / f"{tag}_fota.bin").write_bytes(stock_pkg)
+                staged.append(f"{tag}_fota.bin")
+                print(f"staged {tag}_fota.bin  (stock package, "
+                      f"SHA-256 verified above)")
+                continue
+
             ultra150_pkg = read_verified_pkg(
                 ultra150_rel, ULTRA150_SHA[model],
                 f"{model} ULTRA v1.5.0")
@@ -254,16 +263,6 @@ def main():
                       f"{sha256(raw14)[:16]}…)")
                 staged.append(name14)
 
-            if args.audience == "custom":
-                (corpus / f"{tag}_fota.bin").write_bytes(stock_pkg)
-                (corpus / f"{tag}_ultra_v150_fota.bin").write_bytes(
-                    ultra150_pkg)
-                staged += [f"{tag}_fota.bin",
-                           f"{tag}_ultra_v150_fota.bin"]
-                print(f"staged {tag}_fota.bin + "
-                      f"{tag}_ultra_v150_fota.bin  (packages, "
-                      f"SHA-256 verified above)")
-
     print(f"Corpus staged into {corpus}: {len(staged)} files "
           f"({', '.join(staged)}).")
     if args.audience == "verify":
@@ -271,8 +270,9 @@ def main():
               "ultra150) and the native-form check images are "
               "covered — no gate needs to skip.")
     else:
-        print("All custom-build inputs (stock + shipped v1.5.0 "
-              "packages, stock + ultra150 raws) are covered.")
+        print("All custom-build inputs (stock packages + stock "
+              "raws only — the independent build has no ULTRA "
+              "inputs) are covered.")
     return 0
 
 

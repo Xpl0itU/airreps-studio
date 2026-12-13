@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Reproducibility witness for OUR custom firmware packages
 # (public/firmware/custom/, built by scripts/build_custom_firmware.py
-# from the Gate-2 whole-segment source build).
+# from the independent whole-segment source build — stock firmware
+# plus this repo's source; no ULTRA artifact is a build input, and
+# the staged corpus below contains stock packages only).
 #
 # This script does NOT produce the deployed packages — the deploy
 # serves the committed ones, exactly like the rest of the catalog.
@@ -20,13 +22,17 @@
 #     toolchain-pinned).
 #   - node >= 22 must be on PATH (the build's audit includes the
 #     emulator boot-trace comparison via emulator/cli.ts).
-#   - a firmware corpus: locally the existing corpus in
-#     ~/workspace/airreps/firmware; in CI, scripts/ci/
-#     stage_corpus.py rebuilds the needed packages + raws from
-#     the committed public/firmware packages (SHA-256 identity
+#   - a firmware corpus with the STOCK packages + raws only:
+#     locally the existing corpus in ~/workspace/airreps/firmware;
+#     in CI, scripts/ci/stage_corpus.py rebuilds them from the
+#     committed public/firmware stock packages (SHA-256 identity
 #     checks first) into a temp dir, exported as
 #     AIRREPS_FIRMWARE_DIR — both scripts/build_custom_firmware.py
 #     and the segment build it drives honour that variable.
+#   - a Python with the unicorn module for the build's harness
+#     battery audit: MP_HARNESS_PYTHON if set, else a project venv
+#     if one exists, else this script creates .venv-harness and
+#     pip-installs the pinned unicorn into it.
 #
 # Exit codes: 0 = rebuild matches the committed packages + manifest;
 # 3 = secrets missing; 4 = toolchain missing or not the pinned
@@ -67,12 +73,13 @@ fi
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO_ROOT"
 
-# Corpus staging (see header): the custom build reads the stock +
-# shipped v1.5.0 packages from the corpus, and the segment build
-# it drives reads the stock + ultra150 raws from the same place.
+# Corpus staging (see header): the custom build reads the stock
+# packages from the corpus, and the segment build it drives reads
+# the stock raws from the same place. Nothing else is staged —
+# the build has no other firmware inputs.
 LOCAL_CORPUS="$HOME/workspace/airreps/firmware"
-if [ -f "$LOCAL_CORPUS/V310.1.865.10_ultra_v150_fota.bin" ] \
-   && [ -f "$LOCAL_CORPUS/unpacked_V310.1.865.10_ultra_v150_fota.bin.raw" ]; then
+if [ -f "$LOCAL_CORPUS/V310.1.865.10_fota.bin" ] \
+   && [ -f "$LOCAL_CORPUS/unpacked_V310.1.865.10_fota.bin.raw" ]; then
   export AIRREPS_FIRMWARE_DIR="$LOCAL_CORPUS"
   echo "Using local firmware corpus: $LOCAL_CORPUS"
 else
@@ -84,6 +91,20 @@ else
     echo "Corpus staging failed — the rebuild was NOT run (see STAGING FAILED above)." >&2
     exit 1
   fi
+fi
+
+# Harness-battery Python (see header): the build's audit runs the
+# MagicPairing Unicorn harness and needs an interpreter that can
+# import unicorn. Locally the project venvs provide it; in a clean
+# CI checkout, create a pinned venv here.
+if [ -z "${MP_HARNESS_PYTHON:-}" ] \
+   && ! python3 -c "import unicorn" >/dev/null 2>&1 \
+   && [ ! -x "$HOME/workspace/airreps/mp-build/venv/bin/python" ] \
+   && [ ! -x "$HOME/workspace/airreps/decomp-tools/venv/bin/python" ]; then
+  echo "Creating harness venv (.venv-harness) with pinned unicorn…"
+  python3 -m venv .venv-harness
+  .venv-harness/bin/pip install --quiet "unicorn==2.1.4"
+  export MP_HARNESS_PYTHON="$PWD/.venv-harness/bin/python"
 fi
 
 # The boot-trace audit runs the emulator CLI through vite-node
