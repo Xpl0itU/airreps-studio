@@ -736,3 +736,98 @@ reconstruction-only. The build output exists so the emulator
 can map the region from source; nothing here is a flash
 target, and the bootloader segment stays untouchable for
 modification.
+
+### 9.1 Re-capture retirement (Task BC, 2026-12-13)
+
+The maintainer re-captured the region with the corrected
+dumper (Task AY's fix). The re-capture
+(`bootregion_s865_V310.1.865.10_fixed.bin`, exactly 0x14000
+bytes, SHA-256 `f0860892721a4311…`, corpus evidence outside
+the repo) was cross-checked by the new evidence-side tool
+`tools/bootregion_retire.py` against everything the first
+capture established, before any byte was folded in:
+
+- **Registry identical** — the same 11 records, DUMMYEND at
+  slot 11 (offset 0x210).
+- **Non-hole agreement total** — the re-capture equals the
+  reconstruction at all 81,600 directly-read positions.
+- **Proven bytes: 211/211 agree.** Every byte the extent
+  rules, corpus-match, string forcing, registry tiling and
+  pool usage claimed as proven is confirmed. No recovery
+  proof was wrong.
+- **The 109 ambiguous bytes are retired** with their true
+  values. 6 of the first capture's marked choices were
+  already right; 103 were wrong, all in the code extent.
+
+**The one prediction that failed — and why.** §9 said the
+re-capture would be self-verifying because every true byte
+must "land inside every candidate set". 83 of 109 did; **26
+landed outside their recorded sets**. The sets were
+predictions, not proofs, and the misses trace to two flaws
+in the set generators (recorded per-hole in `holes.json` and
+in the ledger's `recapture` block, and flagged in
+`bootregion_recover.py` so future captures don't repeat
+them):
+
+1. **Decode-resync sets (25 misses).** Channel 4's survivor
+   test anchored on a lattice decoded with the hole byte =
+   0x00 (a 16-bit decode) and required the post-hole decode
+   to re-align with that lattice at the next boundary, plus a
+   branch-target-in-that-lattice filter. Any candidate
+   ≥ 0xE8 — every value making the halfword at hole−1 a
+   32-bit Thumb-2 prefix (hw1 ≥ 0xE800) — shifts the boundary
+   by two and was systematically rejected; every affected set
+   caps at 0xE5..0xE7. All 25 true bytes are byte #1 or #3 of
+   a 32-bit instruction (`sub.w`, `str.w`, `ldr.w`, `bl`,
+   `bne.w`, `bfc`, `strd`, …). The sets were labelled
+   decode-consistent survivors; they were not the full
+   decode-consistent superset.
+2. **The hand-narrowed pool set at phys 0xA3FF (1 miss).**
+   The candidate list {0x14, 0x40, 0xA2} missed the 0xA0
+   MMIO address space: the true byte is 0xA0 and the pool
+   word is **0xA0070800** — an address in the same
+   0xA007xxxx block as the status-poll register 0xA0070044,
+   loaded by the `ldr` at phys 0xA3DE.
+
+That the re-capture (not the sets) is right at these 26
+bytes is corroborated independently of the sets: total
+non-hole agreement, 211/211 proven agreement, an identical
+registry, and true bytes that decode into coherent wide
+instructions whose BL/B.W targets land on census function
+starts or valid instruction boundaries of the true decode.
+
+**Source + gate, upgraded.** The retirement folded the true
+bytes into `holes.json` (each retired hole keeps its
+candidate set, its first-capture choice, and a containment
+flag) and into the reconstruction; `bootregion_gen.py` then
+regenerated the `.S` bands and the ledger — 46 functions now
+carry `retired_detail` covering the 103 in-span bytes, and
+no `uncertain_detail` remains. **Deviation 1 above is
+retired:** `bootregion_build.py --verify` now compares the
+build output against the **re-capture itself** (and, for
+consistency, the reconstruction, which the retirement made
+identical to it) — **PASS: the source build emits exactly
+0x14000 bytes byte-identical to the hardware-read region.**
+The new build differs from the old in exactly 103 bytes, all
+in the code extent. The capture stays outside the repo and
+out of the build path: its filename occurs only in the
+intake/retirement tools, the build's verify-only default,
+the ledger's provenance record, and this dossier
+(grep-verified; no test, emulator or build path reads it).
+
+**Boot acceptance, re-run.** Unmoved, as expected: the 103
+corrected bytes sit in the bootloader code extent, which the
+CM4 boot never executes (only the registry page is read), so
+`emulator/bootregion.test.ts` passes unmodified (index
+builds, search(3) found, zero faults/asserts over the
+budget) and the Phase-3 instrument reports the same
+milestone state (host-init entry hit, 9 channel sends, all
+RHOS/AWS suspects 0). No fault-model numbers moved.
+
+**Promotion gate: satisfied.** With every byte of the
+region now capture-exact, the re-capture gate for the
+instruction-level promotion tranche (asm-bytes →
+instruction-level .S → C, §9's "what remains of this
+region's decompilation") is **satisfied**; the ledger
+records this (`promotion_gate`). The tranche itself is
+queued, not done — the tier stays asm-bytes until it runs.

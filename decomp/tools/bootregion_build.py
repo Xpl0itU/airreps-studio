@@ -14,25 +14,33 @@ Builds flash phys [0, 0x14000) from checked-in source only:
   all composed per decomp/src/boot/extents.json.
 
 The build reads NOTHING from the capture or the corpus: the
-dump's only consumers are the intake/recovery tools
-(bootregion_parse.py / bootregion_recover.py), which are not
-part of this path. --verify compares the output against the
-recovered reconstruction (decomp/build/bootregion/
-reconstruction.bin) — itself an evidence artifact, read only by
-this verification, never by the build — and fails on any
-difference. The reconstruction differs from the raw capture at
-exactly the 320 page-tail bytes the dumper lost; of those, 211
-are proven recoveries and 109 carry enumerated candidate sets
-(decomp/build/bootregion/holes.json), so the gate's claim is:
-source reproduces the reconstruction byte-for-byte, and the
-reconstruction's provenance is fully documented.
+dump's only consumers are the intake/recovery/retirement tools
+(bootregion_parse.py / bootregion_recover.py /
+bootregion_retire.py), which are not part of this path.
+--verify is the gate, and since the corrected re-capture
+(2026-12-13) it compares the output against the RE-CAPTURE
+ITSELF (the true byte image of the region, read by this
+verification only, never by the build — the capture stays
+outside the repo and out of the build path), and also against
+the reconstruction, which the retirement folded to be identical
+to the re-capture. Both comparisons must pass. History: the
+gate originally compared against the reconstruction alone,
+because the first capture was frame-shifted (the dumper lost
+byte 255 of every page; 211 of the 320 lost bytes were proven
+recoveries, 109 carried candidate sets — see
+decomp/build/bootregion/holes.json). The re-capture confirmed
+all 211 proven bytes and retired the 109 (83 inside their
+candidate sets; 26 outside, for the two generator flaws the
+retirement recorded — no proven recovery was wrong). The
+gate's claim is now the strong one: source reproduces the
+hardware-read region byte-for-byte.
 
 RECONSTRUCTION-ONLY: the output exists so the emulator can map
 the region from source. It is never a flash target.
 
 Usage:
     bootregion_build.py [--out decomp/build/bootregion/bootregion.bin]
-    bootregion_build.py --verify
+    bootregion_build.py --verify [--capture PATH]
 """
 import argparse
 import json
@@ -149,26 +157,47 @@ def build(out_path):
     return bytes(region)
 
 
+DEFAULT_CAPTURE = (Path.home() / "workspace/airreps/firmware"
+                   / "bootregion_s865_V310.1.865.10_fixed.bin")
+
+
+def compare(region, target, label):
+    if region == target:
+        print(f"VERIFY PASS: build output is byte-identical to {label} "
+              "(0x14000 bytes)")
+        return True
+    diffs = [i for i in range(REGION_LEN) if region[i] != target[i]]
+    print(f"VERIFY FAIL vs {label}: {len(diffs)} differing bytes, "
+          f"first at 0x{diffs[0]:05x}")
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path,
                     default=DECOMP / "build/bootregion/bootregion.bin")
     ap.add_argument("--verify", action="store_true",
-                    help="also compare against the recovered reconstruction")
+                    help="gate: compare against the corrected re-capture "
+                         "and the reconstruction (evidence only; neither "
+                         "is a build input)")
+    ap.add_argument("--capture", type=Path, default=DEFAULT_CAPTURE,
+                    help="the corrected re-capture (evidence side)")
     args = ap.parse_args()
 
     region = build(args.out)
     print(f"built {args.out} ({len(region)} bytes)")
     if args.verify:
+        if not args.capture.exists():
+            print(f"VERIFY FAIL: re-capture not found at {args.capture} "
+                  "— the gate needs the evidence file (it lives in the "
+                  "local corpus, outside the repo)")
+            return 1
+        capture = args.capture.read_bytes()
         recon = (DECOMP / "build/bootregion/reconstruction.bin").read_bytes()
-        if region == recon:
-            print("VERIFY PASS: build output is byte-identical to the "
-                  "recovered reconstruction (0x14000 bytes)")
-            return 0
-        diffs = [i for i in range(REGION_LEN) if region[i] != recon[i]]
-        print(f"VERIFY FAIL: {len(diffs)} differing bytes, first at "
-              f"0x{diffs[0]:05x}")
-        return 1
+        ok = compare(region, capture,
+                     f"the corrected re-capture ({args.capture.name})")
+        ok = compare(region, recon, "the reconstruction") and ok
+        return 0 if ok else 1
     return 0
 
 

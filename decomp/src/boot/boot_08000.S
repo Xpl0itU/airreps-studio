@@ -7,12 +7,17 @@
  * emulator and the builds no longer depend on the capture; it is
  * never a flash target (the bootloader segment is untouchable).
  *
- * Provenance: the maintainer's Studio dump of a real S865 bud,
- * frame-corrected and hole-recovered by tools/bootregion_parse.py
- * + tools/bootregion_recover.py (the dumper lost one byte per
- * 256-byte page; 109 bytes region-wide are not uniquely decided
- * by the capture and are enumerated in the ledger —
- * decomp/ledger-bootregion.json — with their candidate sets).
+ * Provenance: the maintainer's Studio dumps of a real S865 bud.
+ * The first capture was frame-corrected and hole-recovered by
+ * tools/bootregion_parse.py + tools/bootregion_recover.py (the
+ * dumper lost one byte per 256-byte page; 211 of the 320 lost
+ * bytes were proven from that capture alone and 109 stayed
+ * ambiguous with enumerated candidate sets). The corrected
+ * re-capture (2026-12-13, tools/bootregion_retire.py) agreed
+ * with all 211 proven bytes and retired the 109 — every byte
+ * below is now the true byte, read directly from hardware;
+ * the ledger (decomp/ledger-bootregion.json) records each
+ * retired byte per function.
  *
  * Each function body below is its recovered bytes (.byte rows,
  * one decoded instruction per line, disassembly in the comment;
@@ -304,7 +309,7 @@ boot_08008658:
 /*
  * boot_080086b4 — flash 0x080086b4 (phys 0x086b4), 300 bytes, non-leaf, calls 3.
  * Tier asm-bytes (see file header).
- * UNCERTAIN bytes in this function: phys 0x086ff
+ * Bytes settled by the corrected re-capture: phys 0x086ff = 0xfb (first-capture choice 0x00 was wrong)
  */
     .section .text.func_080086b4, "ax", %progbits
     .global boot_080086b4
@@ -341,8 +346,7 @@ boot_080086b4:
     .byte 0xfc, 0xf7, 0x5c, 0xfb  /* 0x080086f4: bl #0x8004db0 */
     .byte 0xe0, 0x60  /* 0x080086f8: str r0, [r4, #0xc] */
     .byte 0x32, 0x48  /* 0x080086fa: ldr r0, [pc, #0xc8] */
-    .byte 0xfc, 0xf7  /* 0x080086fc: <undecoded> */
-    .byte 0x58, 0x00  /* 0x080086fe: lsls r0, r3, #1 */ /* UNCERTAIN byte: candidates [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 180, 181, 185, 186, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227, 228, 231] */
+    .byte 0xfc, 0xf7, 0x58, 0xfb  /* 0x080086fc: bl #0x8004db0 */ /* byte settled by the corrected re-capture: 0xfb */
     .byte 0xe0, 0x61  /* 0x08008700: str r0, [r4, #0x1c] */
     .byte 0xd6, 0xf8, 0xc8, 0x20  /* 0x08008702: ldr.w r2, [r6, #0xc8] */
     .byte 0x3f, 0x2a  /* 0x08008706: cmp r2, #0x3f */
@@ -431,7 +435,7 @@ boot_080086b4:
 /*
  * boot_080087e0 — flash 0x080087e0 (phys 0x087e0), 160 bytes, non-leaf, calls 3.
  * Tier asm-bytes (see file header).
- * UNCERTAIN bytes in this function: phys 0x087ff
+ * Bytes settled by the corrected re-capture: phys 0x087ff = 0x0a (first-capture choice 0x00 was wrong)
  */
     .section .text.func_080087e0, "ax", %progbits
     .global boot_080087e0
@@ -448,7 +452,7 @@ boot_080087e0:
     .byte 0x3c, 0xd9  /* 0x080087f4: bls #0x8008870 */
     .byte 0x04, 0xf1, 0x44, 0x08  /* 0x080087f6: add.w r8, r4, #0x44 */
     .byte 0xb8, 0xb3  /* 0x080087fa: cbz r0, #0x800886c */
-    .byte 0xc0, 0xf1, 0x40, 0x00  /* 0x080087fc: rsb.w r0, r0, #0x40 */ /* UNCERTAIN byte: candidates [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255] */
+    .byte 0xc0, 0xf1, 0x40, 0x0a  /* 0x080087fc: rsb.w sl, r0, #0x40 */ /* byte settled by the corrected re-capture: 0x0a */
     .byte 0x44, 0x30  /* 0x08008800: adds r0, #0x44 */
     .byte 0x52, 0x46  /* 0x08008802: mov r2, sl */
     .byte 0x20, 0x44  /* 0x08008804: add r0, r4 */
@@ -499,7 +503,7 @@ boot_080087e0:
 /*
  * boot_08008880 — flash 0x08008880 (phys 0x08880), 184 bytes, non-leaf, calls 3.
  * Tier asm-bytes (see file header).
- * UNCERTAIN bytes in this function: phys 0x088ff
+ * Bytes settled by the corrected re-capture: phys 0x088ff = 0x46 (first-capture choice 0x00 was wrong)
  */
     .section .text.func_08008880, "ax", %progbits
     .global boot_08008880
@@ -552,7 +556,7 @@ boot_08008880:
     .byte 0x08, 0x22  /* 0x080088f6: movs r2, #8 */
     .byte 0x38, 0x30  /* 0x080088f8: adds r0, #0x38 */
     .byte 0x00, 0xf0, 0x0f, 0xf9  /* 0x080088fa: bl #0x8008b1c */
-    .byte 0x41, 0x00  /* 0x080088fe: lsls r1, r0, #1 */ /* UNCERTAIN byte: candidates [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 222, 223, 225, 226, 227, 228, 229] */
+    .byte 0x41, 0x46  /* 0x080088fe: mov r1, r8 */ /* byte settled by the corrected re-capture: 0x46 */
     .byte 0x20, 0x46  /* 0x08008900: mov r0, r4 */
     .byte 0xff, 0xf7, 0xd7, 0xfe  /* 0x08008902: bl #0x80086b4 */
     .byte 0x04, 0xeb, 0x86, 0x06  /* 0x08008906: add.w r6, r4, r6, lsl #2 */
@@ -811,7 +815,7 @@ boot_08008a2a:
 /*
  * boot_08008af8 — flash 0x08008af8 (phys 0x08af8), 8 bytes, leaf.
  * Tier asm-bytes (see file header).
- * UNCERTAIN bytes in this function: phys 0x08aff
+ * Bytes settled by the corrected re-capture: phys 0x08aff = 0x47 (first-capture choice 0x00 was wrong)
  */
     .section .text.func_08008af8, "ax", %progbits
     .global boot_08008af8
@@ -820,7 +824,7 @@ boot_08008af8:
     .byte 0x00, 0x28  /* 0x08008af8: cmp r0, #0 */
     .byte 0xb8, 0xbf  /* 0x08008afa: it lt */
     .byte 0x40, 0x42  /* 0x08008afc: rsbs r0, r0, #0 */
-    .byte 0x70, 0x00  /* 0x08008afe: lsls r0, r6, #1 */ /* UNCERTAIN byte: candidates [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 231] */
+    .byte 0x70, 0x47  /* 0x08008afe: bx lr */ /* byte settled by the corrected re-capture: 0x47 */
     .size boot_08008af8, . - boot_08008af8
 
 /*
@@ -1334,7 +1338,7 @@ boot_08008d3c:
 /*
  * boot_08008e62 — flash 0x08008e62 (phys 0x08e62), 810 bytes, leaf.
  * Tier asm-bytes (see file header).
- * UNCERTAIN bytes in this function: phys 0x090ff
+ * Bytes settled by the corrected re-capture: phys 0x090ff = 0x00 (first-capture choice 0x00 was right)
  */
     .section .text.func_08008e62, "ax", %progbits
     .global boot_08008e62
@@ -1665,7 +1669,7 @@ boot_08008e62:
     .byte 0x00, 0x00  /* 0x080090f8: movs r0, r0 */
     .byte 0x00, 0x01  /* 0x080090fa: lsls r0, r0, #4 */
     .byte 0x01, 0x00  /* 0x080090fc: movs r1, r0 */
-    .byte 0x00, 0x00  /* 0x080090fe: movs r0, r0 */ /* UNCERTAIN byte: candidates [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 181, 185, 186, 187, 189, 190, 191, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231] */
+    .byte 0x00, 0x00  /* 0x080090fe: movs r0, r0 */ /* byte settled by the corrected re-capture: 0x00 */
     .byte 0x00, 0x00  /* 0x08009100: movs r0, r0 */
     .byte 0x00, 0x00  /* 0x08009102: movs r0, r0 */
     .byte 0x00, 0x00  /* 0x08009104: movs r0, r0 */

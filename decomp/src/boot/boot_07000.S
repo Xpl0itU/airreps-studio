@@ -7,12 +7,17 @@
  * emulator and the builds no longer depend on the capture; it is
  * never a flash target (the bootloader segment is untouchable).
  *
- * Provenance: the maintainer's Studio dump of a real S865 bud,
- * frame-corrected and hole-recovered by tools/bootregion_parse.py
- * + tools/bootregion_recover.py (the dumper lost one byte per
- * 256-byte page; 109 bytes region-wide are not uniquely decided
- * by the capture and are enumerated in the ledger —
- * decomp/ledger-bootregion.json — with their candidate sets).
+ * Provenance: the maintainer's Studio dumps of a real S865 bud.
+ * The first capture was frame-corrected and hole-recovered by
+ * tools/bootregion_parse.py + tools/bootregion_recover.py (the
+ * dumper lost one byte per 256-byte page; 211 of the 320 lost
+ * bytes were proven from that capture alone and 109 stayed
+ * ambiguous with enumerated candidate sets). The corrected
+ * re-capture (2026-12-13, tools/bootregion_retire.py) agreed
+ * with all 211 proven bytes and retired the 109 — every byte
+ * below is now the true byte, read directly from hardware;
+ * the ledger (decomp/ledger-bootregion.json) records each
+ * retired byte per function.
  *
  * Each function body below is its recovered bytes (.byte rows,
  * one decoded instruction per line, disassembly in the comment;

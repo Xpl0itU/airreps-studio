@@ -13,6 +13,20 @@ reconstruction is exactly enumerable (and a re-capture with the
 corrected dumper can be cross-checked against every proven byte
 and every candidate set).
 
+KNOWN FLAW in the candidate sets (found by the 2026-12-13
+re-capture, which confirmed all 211 proven bytes but landed
+outside 26 of the 109 sets — full analysis in
+bootregion_retire.py / the dossier §9): the sets are NOT
+guaranteed supersets. Channel 4's survivor test anchors on a
+lattice decoded with the hole byte = 0x00 and rejects any
+candidate that shifts the decode boundary — systematically
+excluding every value >= 0xE8 (32-bit Thumb-2 prefixes), which
+is exactly where 25 of the 26 true bytes lived; and the
+hand-narrowed POOL_AMBIGUOUS list missed the 0xA0 MMIO address
+space (1 miss). Treat the sets as a heuristic prediction, never
+as a bound on the truth; a re-capture remains the only
+settlement. Do not "fix" a future capture to fit these sets.
+
 Channels, in order:
 
   corpus-match — the 33-byte context around the hole (16 known

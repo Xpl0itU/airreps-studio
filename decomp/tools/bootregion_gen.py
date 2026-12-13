@@ -27,16 +27,18 @@ registry.json} and decomp/census-bootregion.json, and emits:
     capture could not decide carry "uncertain_bytes" with the
     candidate sets from holes.json.
 
-Why .byte bodies: 109 of the region's bytes are not uniquely
-determined by the capture (the dumper lost one byte per page;
-see bootregion_parse.py). Emitting instruction-level assembly
-for functions whose bytes are partly undecided would bake
-guesses into code. The .byte form is byte-exact by construction,
-keeps the full disassembly visible as comments, and promotes
-function-by-function to instruction-level .S (and then C) once
-a re-capture with the corrected dumper retires the uncertainty
-— the same promotion ladder as the CM4 build, entered at the
-residue tier the evidence supports.
+Why .byte bodies: 109 of the region's bytes were not uniquely
+determined by the first capture (the dumper lost one byte per
+page; see bootregion_parse.py). Emitting instruction-level
+assembly for functions whose bytes are partly undecided would
+bake guesses into code, so the tree entered at the .byte
+residue tier. The corrected re-capture (2026-12-13, folded in
+by bootregion_retire.py) retired all 109 bytes — every byte of
+the region is now capture-exact, and the ledger records each
+retired byte per function. The .byte form stays until the
+promotion tranche (instruction-level .S, then C — the same
+ladder as the CM4 build) runs; that tranche's re-capture gate
+is satisfied and it is queued, not done.
 
 Usage: bootregion_gen.py [--dir decomp/build/bootregion]
 """
@@ -65,12 +67,17 @@ HEADER = """/*
  * emulator and the builds no longer depend on the capture; it is
  * never a flash target (the bootloader segment is untouchable).
  *
- * Provenance: the maintainer's Studio dump of a real S865 bud,
- * frame-corrected and hole-recovered by tools/bootregion_parse.py
- * + tools/bootregion_recover.py (the dumper lost one byte per
- * 256-byte page; 109 bytes region-wide are not uniquely decided
- * by the capture and are enumerated in the ledger —
- * decomp/ledger-bootregion.json — with their candidate sets).
+ * Provenance: the maintainer's Studio dumps of a real S865 bud.
+ * The first capture was frame-corrected and hole-recovered by
+ * tools/bootregion_parse.py + tools/bootregion_recover.py (the
+ * dumper lost one byte per 256-byte page; 211 of the 320 lost
+ * bytes were proven from that capture alone and 109 stayed
+ * ambiguous with enumerated candidate sets). The corrected
+ * re-capture (2026-12-13, tools/bootregion_retire.py) agreed
+ * with all 211 proven bytes and retired the 109 — every byte
+ * below is now the true byte, read directly from hardware;
+ * the ledger (decomp/ledger-bootregion.json) records each
+ * retired byte per function.
  *
  * Each function body below is its recovered bytes (.byte rows,
  * one decoded instruction per line, disassembly in the comment;
@@ -126,13 +133,27 @@ def gen_band(region, holes_by_off, census, lo, hi):
         end = start + f["size"]
         vma = f["address"]
         unc = [u for u in f.get("uncertain_bytes", [])]
+        still = [u for u in unc
+                 if holes_by_off.get(u, {}).get("status") == "ambiguous"]
+        retired = [u for u in unc
+                   if holes_by_off.get(u, {}).get("method") == "recapture"]
         out.append(f"/*\n * {f['name']} — flash 0x{vma:08x} (phys 0x{start:05x}), "
                    f"{f['size']} bytes, {'leaf' if f['leaf'] else 'non-leaf'}"
                    + (f", calls {len(f['calls'])}" if f['calls'] else "")
                    + ".\n * Tier asm-bytes (see file header)."
                    + (f"\n * UNCERTAIN bytes in this function: "
-                      + ", ".join(f"phys 0x{u:05x}" for u in unc)
-                      if unc else "")
+                      + ", ".join(f"phys 0x{u:05x}" for u in still)
+                      if still else "")
+                   + (f"\n * Bytes settled by the corrected re-capture: "
+                      + ", ".join(
+                          f"phys 0x{u:05x} = 0x{holes_by_off[u]['value']:02x} "
+                          f"(first-capture choice "
+                          f"0x{holes_by_off[u].get('chosen', 0):02x} "
+                          + ("was right)" if holes_by_off[u]['value']
+                             == holes_by_off[u].get('chosen')
+                             else "was wrong)")
+                          for u in retired)
+                      if retired else "")
                    + "\n */")
         out.append(f"    .section .text.func_{vma:08x}, \"ax\", %progbits")
         out.append(f"    .global {f['name']}")
@@ -161,9 +182,16 @@ def gen_band(region, holes_by_off, census, lo, hi):
             if o in pool:
                 val = struct.unpack_from("<I", region, o)[0]
                 note = "  /* literal pool */"
-                if o in holes_by_off and holes_by_off[o]["status"] == "ambiguous":
-                    note += (" /* UNCERTAIN byte 3: candidates "
-                             + str(holes_by_off[o].get("candidates")) + " */")
+                for u in range(o, o + 4):
+                    hb = holes_by_off.get(u)
+                    if hb is None:
+                        continue
+                    if hb.get("status") == "ambiguous":
+                        note += (f" /* UNCERTAIN byte {u - o}: candidates "
+                                 + str(hb.get("candidates")) + " */")
+                    elif hb.get("method") == "recapture":
+                        note += (f" /* byte {u - o} settled by the "
+                                 f"corrected re-capture: 0x{hb['value']:02x} */")
                 out.append(f"    .word 0x{val:08x}{note}")
                 o += 4
                 continue
@@ -177,9 +205,14 @@ def gen_band(region, holes_by_off, census, lo, hi):
             bs = region[o:o + ins.size]
             note = f"  /* 0x{ins.address:08x}: {ins.mnemonic} {ins.op_str} */"
             hit = [u for u in unc if o <= u < o + ins.size]
-            if hit:
-                note += (" /* UNCERTAIN byte: candidates "
-                         + str(holes_by_off[hit[0]].get("candidates")) + " */")
+            for u in hit:
+                hb = holes_by_off[u]
+                if hb.get("status") == "ambiguous":
+                    note += (" /* UNCERTAIN byte: candidates "
+                             + str(hb.get("candidates")) + " */")
+                elif hb.get("method") == "recapture":
+                    note += (" /* byte settled by the corrected "
+                             f"re-capture: 0x{hb['value']:02x} */")
             out.append("    .byte " + ", ".join(f"0x{b:02x}" for b in bs) + note)
             o += ins.size
         out.append(f"    .size {f['name']}, . - {f['name']}")
@@ -193,7 +226,8 @@ def main():
     args = ap.parse_args()
 
     region = (args.dir / "reconstruction.bin").read_bytes()
-    holes = json.loads((args.dir / "holes.json").read_text())["holes"]
+    holes_doc = json.loads((args.dir / "holes.json").read_text())
+    holes = holes_doc["holes"]
     holes_by_off = {h["offset"]: h for h in holes}
     registry = json.loads((args.dir / "registry.json").read_text())
     census = json.loads((HERE.parent / "census-bootregion.json").read_text())
@@ -259,22 +293,50 @@ def main():
     for f in census["functions"]:
         e = dict(f)
         e["tier"] = "asm-bytes"
-        e["byte_compare"] = "exact (source bytes vs reconstruction)"
+        e["byte_compare"] = ("exact (source bytes vs the corrected "
+                             "re-capture; every byte capture-exact)")
         if e.get("uncertain_bytes"):
-            e["uncertain_detail"] = [
-                {"offset": u,
-                 "candidates": holes_by_off[u].get("candidates"),
-                 "chosen": holes_by_off[u].get("value")}
-                for u in e["uncertain_bytes"]]
+            detail = []
+            for u in e["uncertain_bytes"]:
+                hb = holes_by_off[u]
+                d = {"offset": u,
+                     "candidates": hb.get("candidates"),
+                     "chosen": hb.get("chosen", hb.get("value"))}
+                if hb.get("method") == "recapture":
+                    d["retired_by"] = "corrected re-capture (2026-12-13)"
+                    d["value"] = hb["value"]
+                    d["candidate_set_contained"] = \
+                        hb.get("candidate_set_contained")
+                detail.append(d)
+            if all(holes_by_off[u].get("method") == "recapture"
+                   for u in e["uncertain_bytes"]):
+                e["retired_detail"] = detail
+            else:
+                e["uncertain_detail"] = detail
         ledger_fns[f"0x{f['address']:08x}"] = e
     ledger = {
         "functions": ledger_fns,
         "generated_by": "tools/bootregion_gen.py",
-        "image": "bootregion reconstruction (S865 Studio capture, "
-                 "frame-corrected + hole-recovered)",
+        "image": "bootregion (S865 Studio captures: frame-defect "
+                 "capture, frame-corrected + hole-recovered, then "
+                 "retired byte-exact by the corrected re-capture)",
         "segment_base": XIP,
         "version": 1,
     }
+    if "recapture" in holes_doc:
+        ledger["recapture"] = holes_doc["recapture"]
+        ledger["promotion_gate"] = (
+            "SATISFIED (2026-12-13): the corrected re-capture "
+            "retired all 109 first-capture-uncertain bytes — "
+            "211/211 proven bytes confirmed, 83/109 candidate "
+            "sets contained the true byte, 26 outside for the "
+            "two generator flaws recorded in the recapture "
+            "analysis (no proven recovery was wrong). Every byte "
+            "of the region is now capture-exact, so the "
+            "instruction-level promotion tranche (asm-bytes -> "
+            "instruction-level .S -> C) is unblocked. The "
+            "tranche itself is QUEUED, not done: tier remains "
+            "asm-bytes until it runs.")
     (HERE.parent / "ledger-bootregion.json").write_text(
         json.dumps(ledger, indent=1) + "\n")
 

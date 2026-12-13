@@ -19,7 +19,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08003044": {
    "address": 134230084,
@@ -39,7 +39,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08003048": {
    "address": 134230088,
@@ -57,7 +57,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800304e": {
    "address": 134230094,
@@ -75,7 +75,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08003110": {
    "address": 134230288,
@@ -93,7 +93,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08003174": {
    "address": 134230388,
@@ -111,7 +111,7 @@
    "caller_count": 5,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080031a0": {
    "address": 134230432,
@@ -129,7 +129,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080031b0": {
    "address": 134230448,
@@ -147,7 +147,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080031fc": {
    "address": 134230524,
@@ -167,8 +167,8 @@
     12799
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 12799,
      "candidates": [
@@ -400,7 +400,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -420,7 +423,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800326c": {
    "address": 134230636,
@@ -438,7 +441,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800326e": {
    "address": 134230638,
@@ -456,7 +459,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080032d4": {
    "address": 134230740,
@@ -474,7 +477,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080032fc": {
    "address": 134230780,
@@ -498,8 +501,8 @@
     14079
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 13055,
      "candidates": [
@@ -568,7 +571,10 @@
       94,
       95
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 79,
+     "candidate_set_contained": true
     },
     {
      "offset": 13311,
@@ -800,7 +806,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 69,
+     "candidate_set_contained": true
     },
     {
      "offset": 13567,
@@ -1030,7 +1039,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 69,
+     "candidate_set_contained": true
     },
     {
      "offset": 13823,
@@ -1258,7 +1270,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 66,
+     "candidate_set_contained": true
     },
     {
      "offset": 14079,
@@ -1492,7 +1507,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 8,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -1521,8 +1539,8 @@
     16127
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 14335,
      "candidates": [
@@ -1751,7 +1769,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 68,
+     "candidate_set_contained": true
     },
     {
      "offset": 14591,
@@ -2013,7 +2034,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 254,
+     "candidate_set_contained": true
     },
     {
      "offset": 14847,
@@ -2246,7 +2270,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 235,
+     "candidate_set_contained": false
     },
     {
      "offset": 15103,
@@ -2475,7 +2502,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 153,
+     "candidate_set_contained": true
     },
     {
      "offset": 15359,
@@ -2694,7 +2724,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 2,
+     "candidate_set_contained": true
     },
     {
      "offset": 15615,
@@ -2956,7 +2989,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 2,
+     "candidate_set_contained": true
     },
     {
      "offset": 15871,
@@ -3218,7 +3254,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 12,
+     "candidate_set_contained": true
     },
     {
      "offset": 16127,
@@ -3480,7 +3519,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 14,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -3500,7 +3542,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08003fc4": {
    "address": 134234052,
@@ -3518,7 +3560,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08003ff4": {
    "address": 134234100,
@@ -3538,8 +3580,8 @@
     16383
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 16383,
      "candidates": [
@@ -3771,7 +3813,10 @@
       230,
       231
      ],
-     "chosen": 124
+     "chosen": 124,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 124,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -3794,7 +3839,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800406c": {
    "address": 134234220,
@@ -3815,7 +3860,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080040a4": {
    "address": 134234276,
@@ -3838,8 +3883,8 @@
     16639
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 16639,
      "candidates": [
@@ -4071,7 +4116,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 189,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -4093,7 +4141,7 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004114": {
    "address": 134234388,
@@ -4127,8 +4175,8 @@
     17663
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 16895,
      "candidates": [
@@ -4345,7 +4393,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 34,
+     "candidate_set_contained": true
     },
     {
      "offset": 17151,
@@ -4607,7 +4658,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 33,
+     "candidate_set_contained": true
     },
     {
      "offset": 17407,
@@ -4840,7 +4894,10 @@
       228,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 248,
+     "candidate_set_contained": false
     },
     {
      "offset": 17663,
@@ -5074,7 +5131,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -5101,8 +5161,8 @@
     18431
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 17919,
      "candidates": [
@@ -5299,7 +5359,10 @@
       228,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 148,
+     "candidate_set_contained": true
     },
     {
      "offset": 18175,
@@ -5516,7 +5579,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 34,
+     "candidate_set_contained": true
     },
     {
      "offset": 18431,
@@ -5749,7 +5815,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 28,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -5773,8 +5842,8 @@
     18687
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 18687,
      "candidates": [
@@ -6006,7 +6075,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 36,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -6028,7 +6100,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800495a": {
    "address": 134236506,
@@ -6048,7 +6120,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080049b0": {
    "address": 134236592,
@@ -6071,8 +6143,8 @@
     18943
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 18943,
      "candidates": [
@@ -6081,7 +6153,10 @@
       8,
       20
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 4,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -6104,7 +6179,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004a3e": {
    "address": 134236734,
@@ -6122,7 +6197,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004a44": {
    "address": 134236740,
@@ -6142,7 +6217,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004a9c": {
    "address": 134236828,
@@ -6171,8 +6246,8 @@
     19455
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 19199,
      "candidates": [
@@ -6406,7 +6481,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 241,
+     "candidate_set_contained": false
     },
     {
      "offset": 19455,
@@ -6638,7 +6716,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -6660,7 +6741,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004c88": {
    "address": 134237320,
@@ -6680,7 +6761,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004ce0": {
    "address": 134237408,
@@ -6703,8 +6784,8 @@
     19711
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 19711,
      "candidates": [
@@ -6938,7 +7019,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 247,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -6960,7 +7044,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004d98": {
    "address": 134237592,
@@ -6980,7 +7064,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004db0": {
    "address": 134237616,
@@ -6998,7 +7082,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08004db2": {
    "address": 134237618,
@@ -7027,8 +7111,8 @@
     19967
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 19967,
      "candidates": [
@@ -7251,7 +7335,10 @@
       253,
       254
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 253,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -7277,8 +7364,8 @@
     20223
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 20223,
      "candidates": [
@@ -7510,7 +7597,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 240,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -7543,8 +7633,8 @@
     20735
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 20479,
      "candidates": [
@@ -7770,7 +7860,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 253,
+     "candidate_set_contained": true
     },
     {
      "offset": 20735,
@@ -7991,7 +8084,10 @@
       252,
       254
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 252,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -8015,7 +8111,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08005170": {
    "address": 134238576,
@@ -8037,7 +8133,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080051ec": {
    "address": 134238700,
@@ -8059,8 +8155,8 @@
     20991
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 20991,
      "candidates": [
@@ -8292,7 +8388,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 145,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -8324,8 +8423,8 @@
     21247
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 21247,
      "candidates": [
@@ -8557,7 +8656,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 240,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -8582,7 +8684,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080053bc": {
    "address": 134239164,
@@ -8610,8 +8712,8 @@
     21759
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 21503,
      "candidates": [
@@ -8845,7 +8947,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 248,
+     "candidate_set_contained": false
     },
     {
      "offset": 21759,
@@ -9107,7 +9212,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 32,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -9138,8 +9246,8 @@
     22015
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 22015,
      "candidates": [
@@ -9368,7 +9476,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 15,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -9395,8 +9506,8 @@
     22271
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 22271,
      "candidates": [
@@ -9612,7 +9723,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 36,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -9649,8 +9763,8 @@
     22783
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 22527,
      "candidates": [
@@ -9869,7 +9983,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 67,
+     "candidate_set_contained": true
     },
     {
      "offset": 22783,
@@ -10085,7 +10202,10 @@
       228,
       229
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 241,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -10108,7 +10228,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08005984": {
    "address": 134240644,
@@ -10136,8 +10256,8 @@
     23551
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 23039,
      "candidates": [
@@ -10398,7 +10518,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 83,
+     "candidate_set_contained": true
     },
     {
      "offset": 23295,
@@ -10628,7 +10751,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 66,
+     "candidate_set_contained": true
     },
     {
      "offset": 23551,
@@ -10843,7 +10969,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 34,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -10872,8 +11001,8 @@
     23807
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 23807,
      "candidates": [
@@ -11102,7 +11231,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 3,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -11125,7 +11257,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08005d96": {
    "address": 134241686,
@@ -11146,7 +11278,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08005dc6": {
    "address": 134241734,
@@ -11170,8 +11302,8 @@
     24063
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 24063,
      "candidates": [
@@ -11404,7 +11536,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 224,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -11424,7 +11559,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08005e64": {
    "address": 134241892,
@@ -11442,7 +11577,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080060dc": {
    "address": 134242524,
@@ -11460,7 +11595,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080060e6": {
    "address": 134242534,
@@ -11478,7 +11613,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08006106": {
    "address": 134242566,
@@ -11496,7 +11631,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08006152": {
    "address": 134242642,
@@ -11514,7 +11649,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800616c": {
    "address": 134242668,
@@ -11532,7 +11667,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800617c": {
    "address": 134242684,
@@ -11550,7 +11685,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080061d0": {
    "address": 134242768,
@@ -11570,7 +11705,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080063ac": {
    "address": 134243244,
@@ -11588,7 +11723,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08006424": {
    "address": 134243364,
@@ -11608,7 +11743,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08006592": {
    "address": 134243730,
@@ -11626,7 +11761,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080065f4": {
    "address": 134243828,
@@ -11646,8 +11781,8 @@
     26111
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 26111,
      "candidates": [
@@ -11878,7 +12013,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 245,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -11898,7 +12036,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080068b0": {
    "address": 134244528,
@@ -11918,7 +12056,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080068e0": {
    "address": 134244576,
@@ -11936,7 +12074,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08006ba8": {
    "address": 134245288,
@@ -12025,8 +12163,8 @@
     33791
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 27647,
      "candidates": [
@@ -12287,7 +12425,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 34,
+     "candidate_set_contained": true
     },
     {
      "offset": 27903,
@@ -12517,7 +12658,10 @@
       227,
       229
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 243,
+     "candidate_set_contained": false
     },
     {
      "offset": 28159,
@@ -12747,7 +12891,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 114,
+     "candidate_set_contained": true
     },
     {
      "offset": 28415,
@@ -12982,7 +13129,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 119,
+     "candidate_set_contained": true
     },
     {
      "offset": 28671,
@@ -13200,7 +13350,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 248,
+     "candidate_set_contained": false
     },
     {
      "offset": 28927,
@@ -13222,7 +13375,10 @@
       253,
       254
      ],
-     "chosen": 232
+     "chosen": 232,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 247,
+     "candidate_set_contained": true
     },
     {
      "offset": 29183,
@@ -13437,7 +13593,10 @@
       228,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 120,
+     "candidate_set_contained": true
     },
     {
      "offset": 29439,
@@ -13665,7 +13824,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 1,
+     "candidate_set_contained": true
     },
     {
      "offset": 29695,
@@ -13881,7 +14043,10 @@
       228,
       229
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 73,
+     "candidate_set_contained": true
     },
     {
      "offset": 29951,
@@ -13891,7 +14056,10 @@
       8,
       20
      ],
-     "chosen": 4
+     "chosen": 4,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 4,
+     "candidate_set_contained": true
     },
     {
      "offset": 30207,
@@ -14123,7 +14291,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 250,
+     "candidate_set_contained": false
     },
     {
      "offset": 30463,
@@ -14385,7 +14556,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 6,
+     "candidate_set_contained": true
     },
     {
      "offset": 30719,
@@ -14395,7 +14569,10 @@
       8,
       20
      ],
-     "chosen": 4
+     "chosen": 4,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 4,
+     "candidate_set_contained": true
     },
     {
      "offset": 30975,
@@ -14615,7 +14792,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     },
     {
      "offset": 31231,
@@ -14842,7 +15022,10 @@
       226,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 209,
+     "candidate_set_contained": true
     },
     {
      "offset": 31487,
@@ -15104,7 +15287,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 37,
+     "candidate_set_contained": true
     },
     {
      "offset": 31743,
@@ -15333,7 +15519,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 233,
+     "candidate_set_contained": false
     },
     {
      "offset": 31999,
@@ -15595,7 +15784,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 48,
+     "candidate_set_contained": true
     },
     {
      "offset": 32255,
@@ -15827,7 +16019,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 248,
+     "candidate_set_contained": false
     },
     {
      "offset": 32511,
@@ -16059,7 +16254,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 147,
+     "candidate_set_contained": true
     },
     {
      "offset": 32767,
@@ -16258,7 +16456,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 240,
+     "candidate_set_contained": false
     },
     {
      "offset": 33023,
@@ -16491,7 +16692,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 153,
+     "candidate_set_contained": true
     },
     {
      "offset": 33279,
@@ -16725,7 +16929,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 146,
+     "candidate_set_contained": true
     },
     {
      "offset": 33535,
@@ -16958,7 +17165,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 244,
+     "candidate_set_contained": false
     },
     {
      "offset": 33791,
@@ -17191,7 +17401,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 244,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -17211,7 +17424,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080084b6": {
    "address": 134251702,
@@ -17229,7 +17442,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080084f0": {
    "address": 134251760,
@@ -17247,7 +17460,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008524": {
    "address": 134251812,
@@ -17265,7 +17478,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800854c": {
    "address": 134251852,
@@ -17285,7 +17498,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008564": {
    "address": 134251876,
@@ -17307,7 +17520,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008624": {
    "address": 134252068,
@@ -17325,7 +17538,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008658": {
    "address": 134252120,
@@ -17346,7 +17559,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x080086b4": {
    "address": 134252212,
@@ -17370,8 +17583,8 @@
     34559
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 34559,
      "candidates": [
@@ -17600,7 +17813,10 @@
       228,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 251,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -17626,8 +17842,8 @@
     34815
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 34815,
      "candidates": [
@@ -17856,7 +18072,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 10,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -17882,8 +18101,8 @@
     35071
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 35071,
      "candidates": [
@@ -18100,7 +18319,10 @@
       228,
       229
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -18120,7 +18342,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008960": {
    "address": 134252896,
@@ -18138,7 +18360,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008970": {
    "address": 134252912,
@@ -18158,7 +18380,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008a28": {
    "address": 134253096,
@@ -18176,7 +18398,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008a2a": {
    "address": 134253098,
@@ -18196,7 +18418,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008af8": {
    "address": 134253304,
@@ -18216,8 +18438,8 @@
     35583
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 35583,
      "candidates": [
@@ -18450,7 +18672,10 @@
       228,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 71,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -18470,7 +18695,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008b1c": {
    "address": 134253340,
@@ -18488,7 +18713,7 @@
    "caller_count": 9,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008b28": {
    "address": 134253352,
@@ -18506,7 +18731,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008b38": {
    "address": 134253368,
@@ -18524,7 +18749,7 @@
    "caller_count": 14,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008b48": {
    "address": 134253384,
@@ -18542,7 +18767,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008bc4": {
    "address": 134253508,
@@ -18560,7 +18785,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008bc6": {
    "address": 134253510,
@@ -18578,7 +18803,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008c08": {
    "address": 134253576,
@@ -18596,7 +18821,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008c80": {
    "address": 134253696,
@@ -18614,7 +18839,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008d3c": {
    "address": 134253884,
@@ -18632,7 +18857,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x08008e62": {
    "address": 134254178,
@@ -18652,8 +18877,8 @@
     37119
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 37119,
      "candidates": [
@@ -18869,7 +19094,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 0,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -18889,7 +19117,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a348": {
    "address": 134259528,
@@ -18907,7 +19135,7 @@
    "caller_count": 8,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a360": {
    "address": 134259552,
@@ -18925,7 +19153,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a3d0": {
    "address": 134259664,
@@ -18947,8 +19175,8 @@
     41983
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 41983,
      "candidates": [
@@ -18956,7 +19184,10 @@
       64,
       162
      ],
-     "chosen": 162
+     "chosen": 162,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 160,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -18976,7 +19207,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a40c": {
    "address": 134259724,
@@ -18997,7 +19228,7 @@
    "caller_count": 5,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a47c": {
    "address": 134259836,
@@ -19017,7 +19248,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a4ac": {
    "address": 134259884,
@@ -19035,7 +19266,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a4b4": {
    "address": 134259892,
@@ -19053,7 +19284,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a4fa": {
    "address": 134259962,
@@ -19075,8 +19306,8 @@
     42239
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 42239,
      "candidates": [
@@ -19309,7 +19540,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 104,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -19331,8 +19565,8 @@
     42495
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 42495,
      "candidates": [
@@ -19565,7 +19799,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 243,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -19585,7 +19822,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a644": {
    "address": 134260292,
@@ -19603,7 +19840,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a75c": {
    "address": 134260572,
@@ -19621,7 +19858,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a7e0": {
    "address": 134260704,
@@ -19639,7 +19876,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a874": {
    "address": 134260852,
@@ -19661,7 +19898,7 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800a8bc": {
    "address": 134260924,
@@ -19697,8 +19934,8 @@
     44031
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 43263,
      "candidates": [
@@ -19915,7 +20152,10 @@
       230,
       231
      ],
-     "chosen": 35
+     "chosen": 35,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 35,
+     "candidate_set_contained": true
     },
     {
      "offset": 43519,
@@ -20142,7 +20382,10 @@
       228,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 66,
+     "candidate_set_contained": true
     },
     {
      "offset": 43775,
@@ -20369,7 +20612,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 252,
+     "candidate_set_contained": false
     },
     {
      "offset": 44031,
@@ -20565,7 +20811,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 240,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -20587,7 +20836,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800ac70": {
    "address": 134261872,
@@ -20605,7 +20854,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800ac72": {
    "address": 134261874,
@@ -20628,7 +20877,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800acf8": {
    "address": 134262008,
@@ -20658,8 +20907,8 @@
     44799
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 44287,
      "candidates": [
@@ -20893,7 +21142,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 45,
+     "candidate_set_contained": true
     },
     {
      "offset": 44543,
@@ -21125,7 +21377,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 209,
+     "candidate_set_contained": true
     },
     {
      "offset": 44799,
@@ -21387,7 +21642,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 53,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -21411,7 +21669,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800aff8": {
    "address": 134262776,
@@ -21438,8 +21696,8 @@
     45055
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 45055,
      "candidates": [
@@ -21655,7 +21913,10 @@
       227,
       229
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 67,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -21684,8 +21945,8 @@
     45311
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 45311,
      "candidates": [
@@ -21916,7 +22177,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 67,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -21958,8 +22222,8 @@
     46335
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 45567,
      "candidates": [
@@ -22189,7 +22453,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 254,
+     "candidate_set_contained": false
     },
     {
      "offset": 45823,
@@ -22421,7 +22688,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 73,
+     "candidate_set_contained": true
     },
     {
      "offset": 46079,
@@ -22652,7 +22922,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 168,
+     "candidate_set_contained": true
     },
     {
      "offset": 46335,
@@ -22886,7 +23159,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 248,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -22908,8 +23184,8 @@
     46591
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 46591,
      "candidates": [
@@ -23141,7 +23417,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 213,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -23161,7 +23440,7 @@
    "caller_count": 8,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b650": {
    "address": 134264400,
@@ -23182,7 +23461,7 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b684": {
    "address": 134264452,
@@ -23200,7 +23479,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b686": {
    "address": 134264454,
@@ -23220,7 +23499,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b6bc": {
    "address": 134264508,
@@ -23238,7 +23517,7 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b6be": {
    "address": 134264510,
@@ -23258,8 +23537,8 @@
     46847
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 46847,
      "candidates": [
@@ -23489,7 +23768,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 231,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -23509,7 +23791,7 @@
    "caller_count": 9,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b7c8": {
    "address": 134264776,
@@ -23534,8 +23816,8 @@
     47103
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 47103,
      "candidates": [
@@ -23750,7 +24032,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 191,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -23770,7 +24055,7 @@
    "caller_count": 8,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b818": {
    "address": 134264856,
@@ -23788,7 +24073,7 @@
    "caller_count": 7,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b84c": {
    "address": 134264908,
@@ -23806,7 +24091,7 @@
    "caller_count": 6,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b84e": {
    "address": 134264910,
@@ -23828,7 +24113,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b8c0": {
    "address": 134265024,
@@ -23846,7 +24131,7 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800b8d4": {
    "address": 134265044,
@@ -23868,8 +24153,8 @@
     47359
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 47359,
      "candidates": [
@@ -24088,7 +24373,10 @@
       230,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 189,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -24117,8 +24405,8 @@
     47615
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 47615,
      "candidates": [
@@ -24333,7 +24621,10 @@
       229,
       230
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 248,
+     "candidate_set_contained": false
     }
    ]
   },
@@ -24353,7 +24644,7 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800ba4e": {
    "address": 134265422,
@@ -24374,7 +24665,7 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800bab4": {
    "address": 134265524,
@@ -24396,8 +24687,8 @@
     47871
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 47871,
      "candidates": [
@@ -24628,7 +24919,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -24658,8 +24952,8 @@
     48895
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 48127,
      "candidates": [
@@ -24920,7 +25214,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 18,
+     "candidate_set_contained": true
     },
     {
      "offset": 48383,
@@ -25152,7 +25449,10 @@
       229,
       231
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 70,
+     "candidate_set_contained": true
     },
     {
      "offset": 48639,
@@ -25414,7 +25714,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 34,
+     "candidate_set_contained": true
     },
     {
      "offset": 48895,
@@ -25644,7 +25947,10 @@
       254,
       255
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 98,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -25672,7 +25978,7 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   },
   "0x0800c0e0": {
    "address": 134267104,
@@ -25694,8 +26000,8 @@
     49407
    ],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)",
-   "uncertain_detail": [
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "retired_detail": [
     {
      "offset": 49407,
      "candidates": [
@@ -25924,7 +26230,10 @@
       227,
       228
      ],
-     "chosen": 0
+     "chosen": 0,
+     "retired_by": "corrected re-capture (2026-12-13)",
+     "value": 96,
+     "candidate_set_contained": true
     }
    ]
   },
@@ -25944,11 +26253,52 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs reconstruction)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
   }
  },
  "generated_by": "tools/bootregion_gen.py",
- "image": "bootregion reconstruction (S865 Studio capture, frame-corrected + hole-recovered)",
+ "image": "bootregion (S865 Studio captures: frame-defect capture, frame-corrected + hole-recovered, then retired byte-exact by the corrected re-capture)",
  "segment_base": 134217728,
- "version": 1
+ "version": 1,
+ "recapture": {
+  "file": "bootregion_s865_V310.1.865.10_fixed.bin",
+  "sha256": "f0860892721a4311d4ae5ae38405e6266498c9c17972ddebd79245afba1ed5f2",
+  "registry_identical": true,
+  "non_hole_agreement": 81600,
+  "proven_agreement": "211/211",
+  "ambiguous_retired": 109,
+  "candidate_set_contained": 83,
+  "candidate_set_outside": 26,
+  "candidate_set_outside_offsets": [
+   "0x039ff",
+   "0x043ff",
+   "0x04aff",
+   "0x04cff",
+   "0x04eff",
+   "0x052ff",
+   "0x053ff",
+   "0x058ff",
+   "0x065ff",
+   "0x06cff",
+   "0x06fff",
+   "0x075ff",
+   "0x07bff",
+   "0x07dff",
+   "0x07fff",
+   "0x082ff",
+   "0x083ff",
+   "0x086ff",
+   "0x0a3ff",
+   "0x0a5ff",
+   "0x0aaff",
+   "0x0abff",
+   "0x0b1ff",
+   "0x0b4ff",
+   "0x0b9ff",
+   "0x0c1ff"
+  ],
+  "first_capture_choices_right": 6,
+  "candidate_set_analysis": "83 of 109 true bytes fell inside their recorded candidate sets; 26 fell outside, and no proven recovery was wrong (211/211 confirmed). The 26 misses have two root causes, both in the candidate-set generators, neither in a recovery proof. (1) 25 misses are decode-resync sets (bootregion_recover.py channel 4): the survivor test anchored on a lattice decoded with the hole byte = 0x00 (a 16-bit decode) and required the post-hole decode to re-align with that lattice at the next boundary, plus a branch-target-in-that-lattice filter. Every candidate >= 0xE8 \u2014 i.e. every value making the halfword at hole-1 a 32-bit Thumb-2 prefix (hw1 >= 0xE800) \u2014 shifts the boundary by 2 and was systematically rejected: all 25 true bytes are byte #1 or byte #3 of a 32-bit instruction (sub.w, str.w, ldr.w, bl, bne.w, bfc, strd...), and every affected set caps at 0xE5..0xE7. The sets were labelled decode-consistent survivors; they were not the full decode-consistent superset. (2) 1 miss is the hand-narrowed pool set at 0x0A3FF ({0x14, 0x40, 0xA2}): the true byte is 0xA0 \u2014 the pool word is 0xA0070800, an address in the 0xA007xxxx MMIO block (loaded by the ldr at phys 0x0A3DE); the hand list simply missed the 0xA0 address space the firmware also uses. Corroboration that the re-capture, not the sets, is right at these 26 bytes: the capture agrees with the reconstruction at all 81,600 non-hole bytes and with all 211 proven bytes, its registry is byte-identical, and the 26 true bytes decode into coherent wide instructions whose BL/B.W targets land on census function starts or valid true-lattice starts."
+ },
+ "promotion_gate": "SATISFIED (2026-12-13): the corrected re-capture retired all 109 first-capture-uncertain bytes \u2014 211/211 proven bytes confirmed, 83/109 candidate sets contained the true byte, 26 outside for the two generator flaws recorded in the recapture analysis (no proven recovery was wrong). Every byte of the region is now capture-exact, so the instruction-level promotion tranche (asm-bytes -> instruction-level .S -> C) is unblocked. The tranche itself is QUEUED, not done: tier remains asm-bytes until it runs."
 }
