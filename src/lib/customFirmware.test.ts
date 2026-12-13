@@ -5,7 +5,8 @@
  * src/lib/custom-manifest.json) is written by
  * scripts/build_custom_firmware.py from the build + audit outputs.
  * These tests are the listing gate: they fail unless the committed
- * packages exist, parse, carry our .CUSTOM.v2 tag, and match every
+ * packages exist, parse, carry our .CUSTOM tag (v2 for the founding
+ * S865/S705 builds, v1 for S605's first), and match every
  * hash the manifest (and therefore the UI) claims for them.
  */
 import { describe, expect, it } from "vitest";
@@ -19,18 +20,27 @@ import { COMMUNITY_FIRMWARES } from "./models";
 import { parseFotaPackage } from "./fota";
 
 describe("custom firmware catalog entries", () => {
-  it("lists exactly the two source-built models, mapped to the right Studio models", () => {
+  it("lists exactly the three source-built models, mapped to the right Studio models", () => {
     expect(CUSTOM_FIRMWARE_ENTRIES.map((e) => e.id).sort()).toEqual([
+      "s605-605.27-custom",
       "s705-705.59-custom",
       "s865-865.10-custom",
     ]);
     const byId = new Map(CUSTOM_FIRMWARE_ENTRIES.map((e) => [e.id, e]));
     expect(byId.get("s865-865.10-custom")?.modelId).toBe("pro3-v7-tb");
     expect(byId.get("s705-705.59-custom")?.modelId).toBe("pro2-v53-tb");
+    expect(byId.get("s605-605.27-custom")?.modelId).toBe("airpods4-v3-tb");
+    // The tag suffix counts each model's own custom-build
+    // generations: v2 for the founding models, v1 for S605's first.
+    const suffixById = new Map([
+      ["s865-865.10-custom", ".CUSTOM.v2"],
+      ["s705-705.59-custom", ".CUSTOM.v2"],
+      ["s605-605.27-custom", ".CUSTOM.v1"],
+    ]);
     for (const e of CUSTOM_FIRMWARE_ENTRIES) {
       expect(e.chip).toBe("AB1571AM_Earbuds");
       expect(e.channel).toBe("community-mod");
-      expect(e.version).toContain(".CUSTOM.v2");
+      expect(e.version).toContain(suffixById.get(e.id)!);
       expect(e.bundledUrl).toContain("./firmware/custom/");
       // No id collisions with the community catalog.
       expect(COMMUNITY_FIRMWARES.find((f) => f.id === e.id)).toBeUndefined();
@@ -121,7 +131,7 @@ describe("custom firmware packages match the manifest", () => {
       expect(parsed.isAB1571Compatible).toBe(true);
       expect(parsed.headerSha256).toBe(m.headerSha256);
       expect(parsed.version).toBe(m.versionTag);
-      expect(parsed.version).toMatch(/\.CUSTOM\.v2$/);
+      expect(parsed.version).toMatch(/\.CUSTOM\.v\d+$/);
       expect(parsed.targetProject).toBe(m.model);
 
       const entry = CUSTOM_FIRMWARE_ENTRIES.find((e) => e.id === m.entryId)!;

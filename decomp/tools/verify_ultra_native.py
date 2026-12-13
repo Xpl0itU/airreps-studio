@@ -104,6 +104,16 @@ EXTERN = {
         "fn_08225e4c": 0x08225E4C,
         "vp_request__082535e0": 0x082535E0,
     },
+    "605": {
+        "nvkey_read__081e6418": 0x081E6418,
+        "log_print__08305298": 0x08305298,
+        "apple_mode_gate__08261ee0": 0x08261EE0,
+        "popup_conditional_query__082588d4": 0x082588D4,
+        "fn_0820ef7c": 0x0820EF7C,
+        "fn_0820ed68": 0x0820ED68,
+        "fn_08226978": 0x08226978,
+        "vp_request__08254fd4": 0x08254FD4,
+    },
 }
 
 # Function spans: (model, stock source, native source, flash addr,
@@ -121,6 +131,10 @@ FUNCTIONS = [
     ("705", "func_082597c8.S", "popup_is_enabled__082597c8.S", 0x082597C8, 124, "span"),
     ("705", "func_08259844.S", "popup_mode_is_conditional__08259844.S", 0x08259844, 88, "span"),
     ("705", "func_0824c944.S", "volume_swipe_prompts__0824c944.S", 0x0824C944, 92, "span"),
+    ("605", "func_08261ee0.S", "apple_mode_gate__08261ee0.S", 0x08261EE0, 88, "stub"),
+    ("605", "func_0825b864.S", "popup_is_enabled__0825b864.S", 0x0825B864, 116, "span"),
+    ("605", "func_0825b8d8.S", "popup_mode_is_conditional__0825b8d8.S", 0x0825B8D8, 88, "span"),
+    ("605", "func_0824e2cc.S", "volume_swipe_prompts__0824e2cc.S", 0x0824E2CC, 92, "span"),
 ]
 
 # NOTE on generations: the corpus files named unpacked_*_ultra_fota.bin.raw
@@ -136,11 +150,21 @@ IMAGES = {
     ("865", "ultra14"): CORPUS / "unpacked_V310.1.865.10_ultra_fota.bin.raw",
     ("705", "stock"): CORPUS / "unpacked_V310.1.705.59_fota.bin.raw",
     ("705", "ultra14"): CORPUS / "unpacked_V310.1.705.59_ultra_fota.bin.raw",
+    # S605 has no v1.4.x generation (ULTRA supports it only from
+    # v1.5.0 — catalogue §12), so there is no ultra14 image for it;
+    # the checks below skip that cross-check when it is absent.
+    ("605", "stock"): CORPUS / "unpacked_V310.1.605.27_fota.bin.raw",
 }
 ULTRA150_PKG = {
     "865": WORK / "public/firmware/ultra-v150/V310.1.865.10_ultra_fota.bin",
     "705": WORK / "public/firmware/ultra-v150/V310.1.705.59_ultra_fota.bin",
+    "605": WORK / "public/firmware/ultra-v150/V310.1.605.27_ultra_fota.bin",
 }
+
+# Raw-image base per model: the flash address raw offset 0 maps to
+# inside the CM4 region. 865/705 share the layout (RAW0); the 605
+# image's longer DSP0 (0xBE000) shifts its base.
+RAW0_BY_MODEL = {"865": RAW0, "705": RAW0, "605": 0x0810C000}
 
 
 def assemble_at_vma(src: Path, vma: int, model: str, workdir: Path) -> bytes:
@@ -171,8 +195,9 @@ def assemble_at_vma(src: Path, vma: int, model: str, workdir: Path) -> bytes:
     return out.read_bytes()
 
 
-def span(image: bytes, addr: int, n: int) -> bytes:
-    return image[addr - RAW0: addr - RAW0 + n]
+def span(image: bytes, addr: int, n: int, model: str = "865") -> bytes:
+    base = RAW0_BY_MODEL[model]
+    return image[addr - base: addr - base + n]
 
 
 def diff_summary(a: bytes, b: bytes) -> str:
@@ -253,7 +278,7 @@ def main() -> int:
     args = ap.parse_args()
 
     images = {k: p.read_bytes() for k, p in IMAGES.items()}
-    for model in ("865", "705"):
+    for model in ("865", "705", "605"):
         images[(model, "ultra")] = unpack_package(ULTRA150_PKG[model], model)
     results = []
     (DECOMP / "build").mkdir(parents=True, exist_ok=True)
@@ -274,33 +299,35 @@ def main() -> int:
             stock_bytes = assemble_at_vma(stock_src, addr, model, wd)
             results.append(check(
                 f"stock form  == stock image span",
-                stock_bytes, span(images[(model, "stock")], addr, span_len)))
+                stock_bytes, span(images[(model, "stock")], addr, span_len, model)))
             native_bytes = assemble_at_vma(native_src, addr, model, wd)
             if mode == "stub":
                 results.append(check(
                     f"native stub == ULTRA v1.5.0 bytes at site",
-                    native_bytes, span(images[(model, "ultra")], addr, len(native_bytes))))
-                results.append(check(
-                    f"native stub == ULTRA v1.4.x bytes at site",
-                    native_bytes, span(images[(model, "ultra14")], addr, len(native_bytes))))
+                    native_bytes, span(images[(model, "ultra")], addr, len(native_bytes), model)))
+                if (model, "ultra14") in images:
+                    results.append(check(
+                        f"native stub == ULTRA v1.4.x bytes at site",
+                        native_bytes, span(images[(model, "ultra14")], addr, len(native_bytes), model)))
                 results.append(check(
                     f"native stub == patch-layer replacement bytes",
                     native_bytes, bytes.fromhex("01207047")))
             else:
                 results.append(check(
                     f"native form == ULTRA v1.5.0 image span",
-                    native_bytes, span(images[(model, "ultra")], addr, span_len)))
-                results.append(check(
-                    f"native form == ULTRA v1.4.x image span",
-                    native_bytes, span(images[(model, "ultra14")], addr, span_len)))
-                if args.full:
+                    native_bytes, span(images[(model, "ultra")], addr, span_len, model)))
+                if (model, "ultra14") in images:
+                    results.append(check(
+                        f"native form == ULTRA v1.4.x image span",
+                        native_bytes, span(images[(model, "ultra14")], addr, span_len, model)))
+                if args.full and model in built:
                     results.append(check(
                         f"native form == oracle (ultra14) span",
-                        native_bytes, span(built[model], addr, span_len)))
+                        native_bytes, span(built[model], addr, span_len, model)))
                     if fromsrc[model] is not None:
                         results.append(check(
                             f"native form == from-source ultra150 span",
-                            native_bytes, span(fromsrc[model], addr, span_len)))
+                            native_bytes, span(fromsrc[model], addr, span_len, model)))
     print(f"\n{sum(results)}/{len(results)} checks PASS")
     return 0 if all(results) else 1
 

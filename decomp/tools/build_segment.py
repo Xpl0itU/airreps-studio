@@ -77,7 +77,12 @@ segment byte-for-byte.
 Models: 865 uses the full promoted corpus (the ledger's model);
 705 currently has only the four ULTRA stock-form functions promoted, so
 its build is the same machinery at 4-function coverage — the measured
-gap is the point. Per-model stock differences are never normalised:
+gap is the point. 605 (Task BJ) builds in the 705 mould: the same
+four feature functions as source (its census is landed, its
+promotion tranche has not run), its MagicPairing module in the
+cave placement form (targets.json carries the per-model slot size
+and the tree linker script for it), and a two-string name port.
+Per-model stock differences are never normalised:
 each model builds from its own image, spans and native forms.
 
 Outputs (all under build/segment/, gitignored): generated linker
@@ -111,14 +116,22 @@ sys.path.insert(0, str(HERE))
 import pipeline as P  # noqa: E402
 
 MODELS = {
-    "865": {"seg_len": 0x19D000,
+    "865": {"seg_len": 0x19D000, "app_raw": 0xA8000,
             "stock": "unpacked_V310.1.865.10_fota.bin.raw",
             "ultra": "unpacked_V310.1.865.10_ultra_fota.bin.raw",
             "ultra150": "unpacked_V310.1.865.10_ultra_v150_fota.bin.raw"},
-    "705": {"seg_len": 0x195000,
+    "705": {"seg_len": 0x195000, "app_raw": 0xA8000,
             "stock": "unpacked_V310.1.705.59_fota.bin.raw",
             "ultra": "unpacked_V310.1.705.59_ultra_fota.bin.raw",
             "ultra150": "unpacked_V310.1.705.59_ultra_v150_fota.bin.raw"},
+    # S605 (AirPods 4 V3 TB): same chip, longer DSP0 — the CM4
+    # segment starts at raw offset 0xBE000 and runs 0x199000 bytes.
+    # Only the stock image exists as a build baseline for it (no
+    # v1.4.x generation, and the shipped v1.5.0 segment is a
+    # verification reference for verify_ultra_native.py, never a
+    # build input), so only "stock" and "custom" are available.
+    "605": {"seg_len": 0x199000, "app_raw": 0xBE000,
+            "stock": "unpacked_V310.1.605.27_fota.bin.raw"},
 }
 APP_BASE = 0x081CA000
 APP_RAW = 0xA8000
@@ -148,10 +161,26 @@ NATIVE = {
         (0x0824C944, 92, "volume_swipe_prompts__0824c944.S",
          ".text.volume_swipe_prompts__0824c944", None),
     ],
+    "605": [
+        (0x08261EE0, 88, "apple_mode_gate__08261ee0.S",
+         ".text.apple_mode_gate__08261ee0", 4),
+        (0x0825B864, 116, "popup_is_enabled__0825b864.S",
+         ".text.popup_is_enabled__0825b864", None),
+        (0x0825B8D8, 88, "popup_mode_is_conditional__0825b8d8.S",
+         ".text.popup_mode_is_conditional__0825b8d8", None),
+        (0x0824E2CC, 92, "volume_swipe_prompts__0824e2cc.S",
+         ".text.volume_swipe_prompts__0824e2cc", None),
+    ],
 }
 # S705 stock-form promoted set (src/ultra/705/stock/): addr -> span.
 STOCK_705 = {0x0825FD84: 88, 0x082597C8: 124, 0x08259844: 88,
              0x0824C944: 92}
+# S605 stock-form promoted set (src/ultra/605/stock/): addr -> span.
+# Extents are code + literal pool from the census
+# (decomp/census-s605.json), proven by verify_ultra_native.py.
+STOCK_605 = {0x08261EE0: 88, 0x0825B864: 116, 0x0825B8D8: 88,
+             0x0824E2CC: 92}
+STOCK_BY_MODEL = {"705": STOCK_705, "605": STOCK_605}
 
 
 def run(cmd):
@@ -175,6 +204,44 @@ def build_mp_module(model, tcfg, link_order, module_len, mpwork):
     gcc = os.environ.get("MP_GCC") or (str(gcc15) if gcc15.exists()
                                        else "arm-none-eabi-gcc")
     mp_src = SRC / "magicpairing"
+    if tcfg.get("ld_script"):
+        # Cave-form placement (S605): the module occupies the stock
+        # AT+EAUDIO handler's cave and is linked with the tree's own
+        # linker script for that slot (src/magicpairing/airoha_605.ld)
+        # in a single invocation with --gc-sections, rooted at the
+        # hook/pointer site symbols from targets.json — the shape
+        # the shipped 605 module was recovered with (catalogue §12;
+        # the shipped-form oracle is the reference, never an input).
+        # The 865/705 slot build below is a different, separately
+        # characterised layout and is not touched by this path.
+        roots = []
+        for _site, sym, _is_bl in tcfg["branches"]:
+            if sym not in roots:
+                roots.append(sym)
+        for _site, sym in tcfg["pointers"]:
+            if sym not in roots:
+                roots.append(sym)
+        cflags = ["-mcpu=cortex-m4", "-mthumb", "-Os", "-Wall",
+                  "-Wextra", "-Werror", "-ffreestanding",
+                  "-fno-builtin", "-fno-common", "-fdata-sections",
+                  "-ffunction-sections", f"-D{tcfg['define']}",
+                  f"-I{mp_src}"]
+        elf = mpwork / "module.elf"
+        cmd = [gcc, *cflags, "-T", str(mp_src / tcfg["ld_script"]),
+               "-nostdlib", "-Wl,--gc-sections", "-Wl,--build-id=none"]
+        for sym in roots:
+            cmd.append(f"-Wl,-u,{sym}")
+        cmd += [str(mp_src / name) for name in
+                ("magicpairing.c", "siv_crypto.c", "trampoline.S")]
+        cmd += ["-o", str(elf)]
+        run(cmd)
+        raw = mpwork / "module.raw"
+        objcopy = str(Path(gcc).parent / "arm-none-eabi-objcopy")
+        run([objcopy, "-O", "binary", str(elf), str(raw)])
+        content = raw.read_bytes()
+        if len(content) > module_len:
+            raise SystemExit("MagicPairing module exceeds its slot")
+        return content + b"\xff" * (module_len - len(content)), elf
     cflags = ["-mcpu=cortex-m4", "-mthumb", "-Os", "-fno-builtin",
               "-ffreestanding", "-ffunction-sections",
               "-fdata-sections", "-Wall", f"-D{tcfg['define']}",
@@ -411,7 +478,7 @@ def promoted_865():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["865", "705"], required=True)
+    ap.add_argument("--model", choices=["865", "705", "605"], required=True)
     ap.add_argument("--baseline",
                     choices=["stock", "ultra", "ultra150", "custom"],
                     default="stock")
@@ -422,13 +489,19 @@ def main():
     args = ap.parse_args()
     cfg = MODELS[args.model]
     seg_len = cfg["seg_len"]
+    app_raw = cfg.get("app_raw", APP_RAW)
+    if args.baseline != "custom" and args.baseline not in cfg:
+        raise SystemExit(
+            f"baseline {args.baseline} is not available for "
+            f"S{args.model} (this model has no such image; see the "
+            "MODELS table)")
     # The custom baseline never opens a ULTRA image: its comparison
     # baseline IS the stock segment (stock-confinement verdict).
     if args.baseline == "custom":
         image = (CORPUS / cfg["stock"]).read_bytes()
     else:
         image = (CORPUS / cfg[args.baseline]).read_bytes()
-    baseline = image[APP_RAW:APP_RAW + seg_len]
+    baseline = image[app_raw:app_raw + seg_len]
     assert len(baseline) == seg_len
     # Gate 2 (ultra150) is assembled from the STOCK image (residue and
     # promoted forms are stock bytes; the ULTRA difference enters only
@@ -437,7 +510,7 @@ def main():
     # construction with the stock image as its only input.
     if args.baseline in ("ultra150", "custom"):
         stock_image = (CORPUS / cfg["stock"]).read_bytes()
-        residue_seg = stock_image[APP_RAW:APP_RAW + seg_len]
+        residue_seg = stock_image[app_raw:app_raw + seg_len]
     else:
         residue_seg = baseline
 
@@ -451,9 +524,11 @@ def main():
         promoted, skipped = promoted_865()
     else:
         promoted = [{"addr": a, "span": s,
-                     "file": f"ultra/705/stock/func_{a:08x}.S",
+                     "file": f"ultra/{args.model}/stock/"
+                             f"func_{a:08x}.S",
                      "section": f".text.func_{a:08x}"}
-                    for a, s in sorted(STOCK_705.items())]
+                    for a, s in sorted(
+                        STOCK_BY_MODEL[args.model].items())]
 
     # ULTRA-behaviour baselines and the custom build: swap the §2.5
     # code patches to native forms.
@@ -503,7 +578,7 @@ def main():
             (SRC / "magicpairing" / "targets.json").read_text())
         tcfg = targets["models"][args.model]
         module_base = tcfg["module_base"]
-        module_len = targets["module_len"]
+        module_len = tcfg.get("module_len", targets["module_len"])
         mod_start, mod_end = module_base, module_base + module_len
         kept2 = []
         for p in promoted:
@@ -549,15 +624,51 @@ def main():
                                   f"    .word {sym}"]})
         # BT-name rodata (tree source file; per-model flash address
         # from the catalogue §6: 865 0x0831788C, 705 0x0830F7A0).
-        name_addr = {"865": 0x0831788C, "705": 0x0830F7A0}[args.model]
-        if residue_seg[name_addr - APP_BASE:
-                       name_addr - APP_BASE + 12] != b"cc ultimate\0":
-            raise SystemExit("BT-name rodata pre-image is not the "
-                             "stock name")
-        carve.append({"addr": name_addr, "span": 12,
-                      "file": "ultra/bt_name.S",
-                      "section": ".rodata.bt_name", "cls": "source-data"})
+        if args.model in ("865", "705"):
+            name_addr = {"865": 0x0831788C, "705": 0x0830F7A0}[args.model]
+            if residue_seg[name_addr - APP_BASE:
+                           name_addr - APP_BASE + 12] != b"cc ultimate\0":
+                raise SystemExit("BT-name rodata pre-image is not the "
+                                 "stock name")
+            carve.append({"addr": name_addr, "span": 12,
+                          "file": "ultra/bt_name.S",
+                          "section": ".rodata.bt_name", "cls": "source-data"})
+        else:
+            # S605 name port (catalogue §12): TWO rodata defaults —
+            # mode 1 "AirPods \0" at 0x083136A4, mode 0 "cc ultimate\0"
+            # at 0x083136AD — plus the four NAME_RESET write-length
+            # immediates, all as sections of one tree source file
+            # (src/ultra/605/bt_name_605.S), each span pre-image
+            # checked against the stock segment before placement.
+            name_605 = [
+                (0x083136A4, 9, b"AirPods \0",
+                 ".rodata.bt_name_605_mode1"),
+                (0x083136AD, 12, b"cc ultimate\0",
+                 ".rodata.bt_name_605_mode0"),
+                (0x0825A872, 2, b"\x08\x22",
+                 ".text.name_reset_len_a872"),
+                (0x0825A87E, 2, b"\x08\x22",
+                 ".text.name_reset_len_a87e"),
+                (0x0825A8A8, 2, b"\x0b\x22",
+                 ".text.name_reset_len_a8a8"),
+                (0x0825A8B2, 2, b"\x0b\x22",
+                 ".text.name_reset_len_a8b2"),
+            ]
+            for naddr, nspan, pre, section in name_605:
+                if residue_seg[naddr - APP_BASE:
+                               naddr - APP_BASE + nspan] != pre:
+                    raise SystemExit(
+                        f"BT-name port pre-image at {naddr:#x} is "
+                        "not the stock bytes")
+                carve.append({"addr": naddr, "span": nspan,
+                              "file": "ultra/605/bt_name_605.S",
+                              "section": section, "cls": "source-data"})
         if args.did_apple_vendor:
+            if "did_vendor" not in tcfg:
+                raise SystemExit(
+                    f"no DID legacy-record byte is catalogued for "
+                    f"S{args.model}; --did-apple-vendor is not "
+                    "available for this model")
             daddr, dstock, _dnew = tcfg["did_vendor"]
             if residue_seg[daddr - APP_BASE] != dstock:
                 raise SystemExit("DID vendor pre-image is not the "

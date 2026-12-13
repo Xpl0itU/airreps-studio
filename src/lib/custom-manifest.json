@@ -14,7 +14,7 @@
   "iOS Charging Case Sounds surface (D3)",
   "Popup restored & defaults ON",
   "Directional up/down volume clicks",
-  "Default name fixed (AirPods Pro)",
+  "Default name fixed (AirPods Pro / AirPods)",
   "Our own synthesised 48 kHz chime set"
  ],
  "changes": [
@@ -22,7 +22,7 @@
    "title": "Built from source in this repo",
    "items": [
     "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
-    "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue \u2014 S705 has no census yet). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
+    "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue \u2014 S705 has no census yet; S605: the four feature functions are source, the rest is residue \u2014 its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
     "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data \u2014 see the chime/prompt section below."
    ]
   },
@@ -32,7 +32,7 @@
     "Apple-mode gate unlock: the 0xFC04 gate function returns enabled unconditionally, in its native source form.",
     "Popup fallbacks: when NVKEY 0xFB03 is absent, the popup checks default to ON (native source forms of both popup functions).",
     "Directional volume swipe: swipe up/down route to the directional click prompts (0x2E up, 0x32 down, 0x33/0x34 min/max) via the native source form of the swipe handler \u2014 and the prompt set below carries the up-click it speaks.",
-    "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" \u2014 CM4 rodata string (a source file in the tree) and the NVDM name records (3901 / F202 / F203), whose values are defined in decomp/src/data/nvdm-defaults.json.",
+    "Default Bluetooth name fixed from \"cc ultimate\" to the product name \u2014 \"AirPods Pro\" on S865/S705, \"AirPods\" on S605 \u2014 in the CM4 rodata default-name strings (source files in the tree; S605 carries two defaults, \"cc ultimate\" and a trailing-space \"AirPods \", and its port includes the four name-reset write-length immediates) and the NVDM name records (3901 / F202 / F203), whose values are defined in decomp/src/data/nvdm-defaults.json.",
     "These behaviours match the reference firmware's feature set; the implementations are ours, in source, and the stock-confinement gate proves nothing else in the CM4 changed."
    ]
   },
@@ -148,16 +148,16 @@
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 22984269,
-     "cycles": 50000000,
-     "stopReason": "budget",
-     "pc": "0x4000a72"
+     "instructions": 1439079,
+     "cycles": 2639877,
+     "stopReason": "wfi",
+     "pc": "0x82676d0"
     },
     "bootTraceStock": {
-     "instructions": 22984269,
-     "cycles": 50000000,
-     "stopReason": "budget",
-     "pc": "0x4000a72"
+     "instructions": 1439079,
+     "cycles": 2639877,
+     "stopReason": "wfi",
+     "pc": "0x82676d0"
     }
    }
   },
@@ -207,21 +207,80 @@
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 22981346,
-     "cycles": 50000001,
-     "stopReason": "budget",
-     "pc": "0x4000a6a"
+     "instructions": 1429064,
+     "cycles": 2624276,
+     "stopReason": "wfi",
+     "pc": "0x8263948"
     },
     "bootTraceStock": {
-     "instructions": 22981346,
-     "cycles": 50000001,
-     "stopReason": "budget",
-     "pc": "0x4000a6a"
+     "instructions": 1429064,
+     "cycles": 2624276,
+     "stopReason": "wfi",
+     "pc": "0x8263948"
+    }
+   }
+  },
+  {
+   "model": "S605",
+   "modelId": "airpods4-v3-tb",
+   "entryId": "s605-605.27-custom",
+   "stockVersion": "V310.1.605.27",
+   "versionTag": "V310.1.605.27.CUSTOM.v1",
+   "chip": "AB1571AM_Earbuds",
+   "file": "V310.1.605.27_custom_fota.bin",
+   "packageBytes": 1652992,
+   "packageSha256": "3c8cc31208017625e1172b2cd4556ea9c3843dc3702a2b7a81bcd41dbfc88349",
+   "headerSha256": "4d1268e66de4a98e735349521f9723a4d1d9363e3a70248d0a7983820d55b902",
+   "segments": {
+    "cm4": {
+     "addr": 1875968,
+     "length": 1675264,
+     "sha256": "fdb476c430eeea2283033b54f74214e421d8e648da1f87c125133a59d276dcb7"
+    },
+    "rofs": {
+     "addr": 4648960,
+     "length": 204800,
+     "sha256": "a6b041b8920936b242ddfd4e15d868f59e6fec5a103caceebcfbc72a50cc6687"
+    },
+    "dsp0Sha256": "32cb741d7707f8aa9418193008b1053e0010a557fb71fc84f0f0d58f42a0a1aa",
+    "nvdmSha256": "1f3a867f21589e1fbd477464d535f36e87218ba6decf3a4aea81a7663fa1338f"
+   },
+   "audit": {
+    "roundTripExact": true,
+    "headerSha256Valid": true,
+    "segmentSha256Recomputed": true,
+    "stockConfinementPass": true,
+    "changeSetRegions": 19,
+    "cm4DiffVsStockRanges": 141,
+    "cm4DiffVsStockBytes": 6992,
+    "cm4DiffRangesOutsideChangeSet": 0,
+    "nvdmRecordDiffVsStock": [
+     "AB15\u00003901\u0000",
+     "AB15\u0000F202\u0000",
+     "AB15\u0000F203\u0000",
+     "AB15\u0000FC06\u0000"
+    ],
+    "rofsFiles": 35,
+    "rofsOurFiles": 16,
+    "mpHarnessChecks": 79,
+    "mpHarnessPass": true,
+    "bootTraceMatchesStock": true,
+    "bootTrace": {
+     "instructions": 473,
+     "cycles": 927,
+     "stopReason": "fault",
+     "pc": "0x-10000"
+    },
+    "bootTraceStock": {
+     "instructions": 473,
+     "cycles": 927,
+     "stopReason": "fault",
+     "pc": "0x-10000"
     }
    }
   }
  ],
  "followUps": [
-  "S605 (AirPods 4 V3 TB): its MagicPairing target is verified and its delta is catalogued, but no whole-segment source build exists for it yet \u2014 it joins this listing when its segment build passes the same gates."
+  "S605 (AirPods 4 V3 TB) coverage: it builds in the S705 mould \u2014 the four feature functions as source, the rest byte-exact stock residue. Its census (11,631 functions) is landed; its promotion tranche is queued with S705's."
  ]
 }

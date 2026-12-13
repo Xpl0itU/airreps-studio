@@ -21,6 +21,10 @@ CI.
 |---|---|---|
 | S865 (Pro 3 V7 TB) | `public/firmware/custom/V310.1.865.10_custom_fota.bin` | `V310.1.865.10.CUSTOM.v2` |
 | S705 (Pro 2 V5.3 TB) | `public/firmware/custom/V310.1.705.59_custom_fota.bin` | `V310.1.705.59.CUSTOM.v2` |
+| S605 (AirPods 4 V3 TB) | `public/firmware/custom/V310.1.605.27_custom_fota.bin` | `V310.1.605.27.CUSTOM.v1` |
+
+The suffix counts each model's own custom-build generations:
+v2 for the founding models, v1 for S605's first build.
 
 The tag is carried in the FOTA header (TLV 0x0013) and in the
 NVDM FC06 record, so flashed buds report it as their firmware
@@ -50,9 +54,32 @@ Construction (per model), all of it from stock + source:
   (`decomp/tools/fota_pack.py`) — the custom build imports no
   ULTRA oracle code.
 
-S605 (AirPods 4 V3 TB) is a named follow-up: its MagicPairing
-target is verified and its delta catalogued, but no
-whole-segment source build exists for it yet.
+S605 (AirPods 4 V3 TB) joined in the S705 mould (Task BJ): the
+same four feature functions as source (gate 0x08261EE0, the two
+popup functions, the swipe handler — stock forms byte-verified
+against the census bounds, native forms against the shipped
+v1.5.0 spans), the MagicPairing module in its cave placement
+form (the AT+EAUDIO cave at 0x0822FBF8, a single ATCI pointer
+redirect, the tree's `airoha_605.ld` link), and a name port
+shaped by this model's own stock contents: two CM4 rodata
+defaults ("cc ultimate" and a trailing-space "AirPods ") both
+become "AirPods", the four NAME_RESET write-length immediates
+become 7, and the NVDM name records take "AirPods" (the model's
+stock NVDM holds "cc ultimate" in all three name records, 357
+records in total — the record policy is the other models', only
+the product name differs). The ROFS decision: the model's stock
+ROFS inventory and every file's contents are byte-identical to
+S865's stock ROFS, so the entry-level assembly (our chimes, the
+generated prompt tables, the Slide_Up insertion) carries over
+unchanged — the wholesale ROFS transplant in the reference
+build was its own port's shortcut, not a property of the model.
+One honest caveat on the boot gate: the integrated emulator's
+model of this model's reset path currently stops at instruction
+473 on an instruction it does not implement (at CM4+0x3B0) for
+the stock package and the custom package alike — the gate
+proves the two traces identical as far as the emulator models
+the model at all, and the harness battery is the functional
+proof for the changed code, as on the other models.
 
 ## The v1.6.0 reference set (scope update)
 

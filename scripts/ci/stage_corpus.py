@@ -101,6 +101,11 @@ ULTRA14_CM4_SHA = {
 }
 
 MODELS = ("865", "705")
+# The custom audience also stages S605: the independent custom
+# build covers it (stock package + stock raw only, like the other
+# models). The verify audience does not: the segment gates'
+# v1.4.x/v1.5.0 baselines have no S605 generation to stage.
+CUSTOM_MODELS = ("865", "705", "605")
 
 
 def fail(message):
@@ -222,8 +227,9 @@ def main():
         fail(f"FOTA key/IV unavailable: {exc}")
 
     staged = []
+    models = CUSTOM_MODELS if args.audience == "custom" else MODELS
     with tempfile.TemporaryDirectory(prefix="stage-corpus-") as td:
-        for model in MODELS:
+        for model in models:
             cfg = bu.MODELS[model]
             tag = cfg["stock_tag"].decode()
             stock_rel = f"public/firmware/{tag}_fota.bin"

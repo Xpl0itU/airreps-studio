@@ -58,13 +58,20 @@ def _record_key(group, item):
     return group.encode() + b"\0" + item.encode() + b"\0"
 
 
-def load_defaults(path=DEFAULTS_PATH):
+def load_defaults(path=DEFAULTS_PATH, model=None):
     doc = json.loads(Path(path).read_text())
     name = doc["bluetooth_name"]
     version = doc["firmware_version_record"]
+    # Per-model name value (nvdm-defaults.json "value_per_model"):
+    # S605 is the AirPods 4 model and takes "AirPods"; every other
+    # model takes the document's "value" ("AirPods Pro"). With no
+    # model given the document value is returned, exactly as before.
+    value = name["value"]
+    if model is not None:
+        value = name.get("value_per_model", {}).get(model, value)
     return {
         "stock_name": name["stock_value"].encode(),
-        "name": name["value"].encode(),
+        "name": value.encode(),
         "name_records": {_record_key(r["group"], r["item"])
                          for r in name["nvdm_records"]},
         "version_record": _record_key(version["group"],

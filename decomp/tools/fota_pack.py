@@ -49,6 +49,16 @@ MODELS = {
         "stock_tag": b"V310.1.705.59",
         "stock_pkg": "V310.1.705.59_fota.bin",
     },
+    # S605 (AirPods 4 V3 TB, same AB1571AM): bounds proven by the
+    # package's own TLV 0x0014 region SHA-256s in the census
+    # (decomp/tools/census_s605.py); the DSP0 mover is longer
+    # (0xBE000), which shifts every later bound.
+    "605": {
+        "bounds": (0x000000, 0x0BE000, 0x257000, 0x277000, 0x2A9000),
+        "stock_sha": "a7f2fe024271b0df3f1f760646da9ad94a3ea207690155368405ba96432dc0d8",
+        "stock_tag": b"V310.1.605.27",
+        "stock_pkg": "V310.1.605.27_fota.bin",
+    },
 }
 SEG_NAMES = ("DSP0", "CM4", "NVDM", "ROFS")
 

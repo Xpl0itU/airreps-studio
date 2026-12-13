@@ -10,7 +10,7 @@ reference in the docs and in non-gating oracle checks; no ULTRA
 package, segment, file content, or byte range is a build input,
 and this build runs to completion with the ULTRA packages absent.
 
-What this produces (per model, S865 / S705):
+What this produces (per model, S865 / S705 / S605):
 
   * a FOTA package in public/firmware/custom/ assembled from:
       - CM4: the whole-segment source build
@@ -30,9 +30,10 @@ What this produces (per model, S865 / S705):
         decomp/src/data/prompt-tables.json, and the added
         Slide_Up prompt;
       - DSP0: stock, byte-identical.
-  * a version tag that is plainly ours — the stock tag plus
-    ".CUSTOM.v2" — in both the FOTA header TLV 0x0013 and the
-    NVDM FC06 record, so the buds report it as their firmware
+  * a version tag that is plainly ours — the stock tag plus the
+    model's own ".CUSTOM" suffix (v2 for S865/S705, v1 for S605's
+    first custom build) — in both the FOTA header TLV 0x0013 and
+    the NVDM FC06 record, so the buds report it as their firmware
     version;
   * public/firmware/custom/manifest.json (and the byte-identical
     UI copy src/lib/custom-manifest.json) carrying the full
@@ -78,7 +79,7 @@ if set, else the project venvs, else the running interpreter.
 
 Usage:
   set -a; . ./fota-keys.env; set +a
-  python3 scripts/build_custom_firmware.py [--model 865|705|all]
+  python3 scripts/build_custom_firmware.py [--model 865|705|605|all]
                                            [--check] [--skip-boot]
 
   --check     rebuild into a temp dir and verify the committed
@@ -115,16 +116,32 @@ TAG_SUFFIX = ".CUSTOM.v2"
 CHIP = "AB1571AM_Earbuds"
 STATUS_LINE = "Emulator-verified — not tested on real hardware."
 
+# Per-model build parameters. tag_suffix is per model: the suffix
+# counts the model's own custom-build generations — S865/S705 are
+# at v2, S605's first custom build is v1. The manifest's top-level
+# tagSuffix records the founding models' suffix (TAG_SUFFIX); each
+# model entry's versionTag is the authoritative tag the UI renders.
 MODELS = {
     "865": {
         "model_name": "S865",
         "model_id": "pro3-v7-tb",
         "entry_id": "s865-865.10-custom",
+        "tag_suffix": ".CUSTOM.v2",
+        "nvdm_records": 320,
     },
     "705": {
         "model_name": "S705",
         "model_id": "pro2-v53-tb",
         "entry_id": "s705-705.59-custom",
+        "tag_suffix": ".CUSTOM.v2",
+        "nvdm_records": 320,
+    },
+    "605": {
+        "model_name": "S605",
+        "model_id": "airpods4-v3-tb",
+        "entry_id": "s605-605.27-custom",
+        "tag_suffix": ".CUSTOM.v1",
+        "nvdm_records": 357,
     },
 }
 
@@ -139,7 +156,7 @@ CHANGES = [
         "title": "Built from source in this repo",
         "items": [
             "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree — promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
-            "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue — S705 has no census yet). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
+            "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue — S705 has no census yet; S605: the four feature functions are source, the rest is residue — its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
             "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data — see the chime/prompt section below.",
         ],
     },
@@ -149,7 +166,7 @@ CHANGES = [
             "Apple-mode gate unlock: the 0xFC04 gate function returns enabled unconditionally, in its native source form.",
             "Popup fallbacks: when NVKEY 0xFB03 is absent, the popup checks default to ON (native source forms of both popup functions).",
             "Directional volume swipe: swipe up/down route to the directional click prompts (0x2E up, 0x32 down, 0x33/0x34 min/max) via the native source form of the swipe handler — and the prompt set below carries the up-click it speaks.",
-            "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods Pro\" — CM4 rodata string (a source file in the tree) and the NVDM name records (3901 / F202 / F203), whose values are defined in decomp/src/data/nvdm-defaults.json.",
+            "Default Bluetooth name fixed from \"cc ultimate\" to the product name — \"AirPods Pro\" on S865/S705, \"AirPods\" on S605 — in the CM4 rodata default-name strings (source files in the tree; S605 carries two defaults, \"cc ultimate\" and a trailing-space \"AirPods \", and its port includes the four name-reset write-length immediates) and the NVDM name records (3901 / F202 / F203), whose values are defined in decomp/src/data/nvdm-defaults.json.",
             "These behaviours match the reference firmware's feature set; the implementations are ours, in source, and the stock-confinement gate proves nothing else in the CM4 changed.",
         ],
     },
@@ -227,7 +244,7 @@ FEATURES = [
     "iOS Charging Case Sounds surface (D3)",
     "Popup restored & defaults ON",
     "Directional up/down volume clicks",
-    "Default name fixed (AirPods Pro)",
+    "Default name fixed (AirPods Pro / AirPods)",
     "Our own synthesised 48 kHz chime set",
 ]
 
@@ -366,7 +383,7 @@ def build_model(model, out_dir, work_dir, do_boot):
     meta = MODELS[model]
     bounds = cfg["bounds"]
     stock_tag = cfg["stock_tag"]
-    version_tag = stock_tag + TAG_SUFFIX.encode()
+    version_tag = stock_tag + meta["tag_suffix"].encode()
     kv = fp.key_iv()
 
     report, segment, seg_dir = run_segment_build(model)
@@ -380,7 +397,8 @@ def build_model(model, out_dir, work_dir, do_boot):
     raw = bytearray(stock_raw)
     raw[bounds[1]:bounds[2]] = segment
     nv.assemble_nvdm(raw, bounds, version_tag, stock_tag,
-                     expected_records=320)
+                     expected_records=meta["nvdm_records"],
+                     defaults=nv.load_defaults(model=model))
     rofs_segment, rofs_inv = rb.build_rofs(stock_raw, bounds)
     raw[bounds[3]:bounds[4]] = rofs_segment
     raw = bytes(raw)
@@ -444,7 +462,7 @@ def build_model(model, out_dir, work_dir, do_boot):
     audit["cm4DiffRangesOutsideChangeSet"] = 0
 
     # NVDM record-level diff vs stock.
-    defaults = nv.load_defaults()
+    defaults = nv.load_defaults(model=model)
     stock_records = nv.parse_records(stock_raw, bounds)
     custom_records = nv.parse_records(raw, bounds)
     changed = {k for k in set(stock_records) | set(custom_records)
@@ -541,11 +559,11 @@ def manifest_doc(models, verified):
         "changes": CHANGES,
         "models": models,
         "followUps": [
-            "S605 (AirPods 4 V3 TB): its MagicPairing target is "
-            "verified and its delta is catalogued, but no "
-            "whole-segment source build exists for it yet — it "
-            "joins this listing when its segment build passes "
-            "the same gates.",
+            "S605 (AirPods 4 V3 TB) coverage: it builds in the "
+            "S705 mould — the four feature functions as source, "
+            "the rest byte-exact stock residue. Its census "
+            "(11,631 functions) is landed; its promotion tranche "
+            "is queued with S705's.",
         ],
     }
 
@@ -554,7 +572,7 @@ def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", choices=["865", "705", "all"],
+    ap.add_argument("--model", choices=["865", "705", "605", "all"],
                     default="all")
     ap.add_argument("--check", action="store_true",
                     help="rebuild into a temp dir and compare "
@@ -564,7 +582,8 @@ def main():
                     help="omit the boot audit (manifest stays "
                          "pending)")
     args = ap.parse_args()
-    models = ["865", "705"] if args.model == "all" else [args.model]
+    models = ["865", "705", "605"] if args.model == "all" \
+        else [args.model]
 
     out_dir = ROOT / "public" / "firmware" / "custom"
     if args.check:
