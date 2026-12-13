@@ -134,7 +134,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     image: "./buds/airpods-pro-2.png",
     iconSvg: "./buds/airpods-pro.svg",
     yfyProject: "S505",
-    status: "beta",
+    status: "supported",
     capabilities: {
       popup: true,
       serial: true,
@@ -219,6 +219,54 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     },
   },
   {
+    id: "airpods3-v1e-tb",
+    name: "AirPods 3 V1E TB",
+    category: "standard",
+    chipset: "airoha-yfy",
+    chipLabel: "Airoha AB1562E · YFY",
+    chipIcon: "./chips/flycc.png",
+    image: "./buds/airpods-4.png",
+    iconSvg: "./buds/airpods.svg",
+    yfyProject: "S45",
+    status: "supported",
+    capabilities: {
+      popup: true,
+      serial: true,
+      eq10Band: true,
+      empMultipoint: true,
+      ancControls: false,
+      stemRemap: true,
+      fota: true,
+      findMe: true,
+      liveTranslationNote:
+        "Full FlyCC YFY settings, EMP multipoint, stem remapper, 10-band EQ, official FlyCC OTA, and AB1562E dual-bud Chime & Identity Pack FOTA.",
+    },
+  },
+  {
+    id: "airpods2-v3e-tb",
+    name: "AirPods 2 V3E TB",
+    category: "standard",
+    chipset: "airoha-yfy",
+    chipLabel: "Airoha AB1562E · YFY",
+    chipIcon: "./chips/flycc.png",
+    image: "./buds/airpods-4.png",
+    iconSvg: "./buds/airpods.svg",
+    yfyProject: "S235",
+    status: "supported",
+    capabilities: {
+      popup: true,
+      serial: true,
+      eq10Band: true,
+      empMultipoint: true,
+      ancControls: false,
+      stemRemap: true,
+      fota: true,
+      findMe: true,
+      liveTranslationNote:
+        "Full FlyCC YFY settings, EMP multipoint, tap remapper, 10-band EQ, official FlyCC OTA, and AB1562E dual-bud Chime & Identity Pack FOTA.",
+    },
+  },
+  {
     id: "max-v3-tb",
     name: "AirPods Max V3 / V2 TB",
     category: "max",
@@ -227,7 +275,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     chipIcon: "./chips/flycc.png",
     image: "./buds/airpods-max.svg",
     iconSvg: "./buds/airpods-max.svg",
-    status: "beta",
+    status: "supported",
     capabilities: {
       popup: false,
       serial: true,
@@ -267,15 +315,23 @@ export interface ActivePartitionMap {
 export interface CommunityFirmwareEntry {
   id: string;
   modelId: string;
+  /** Optional explicit FlyCC project override when one model card covers multiple projects (e.g. H25/H230/H20, S605/S62/S65). */
+  targetProject?: string;
   version: string;
   chip: string;
   channel: "official" | "community-mod";
   recommended?: boolean;
   notes: string;
+  /** FOTA header SHA-256 (for dual-LR entries, Left bud header SHA-256). */
   sha256?: string;
+  /** Right bud FOTA header SHA-256 for dual-LR AB1562/AB1563 builds. */
+  rightSha256?: string;
   /** Active on-bud flash partition SHA-256 fingerprints verified via RACE 0x0431. */
   activePartitions?: ActivePartitionMap;
   bundledUrl?: string;
+  /** Paired Left + Right FOTA binaries for dual-LR AB1562/AB1563 builds. */
+  bundledLeftUrl?: string;
+  bundledRightUrl?: string;
   officialUrl?: string;
   chimePreviews?: ChimePreview[];
   features: string[];
@@ -579,8 +635,69 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s605-605.27-ultra",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S605",
+    version: "V310.1.605.27.ULTRA.v1.5.0 (iCloud Connect + Popup + Chimes)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Built natively from official AirPods 4 V3 TB (S605) 605.27: adds real Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), unlocks iOS popup (default ON), upgrades 14 chimes to padded zero-cutoff 48 kHz AirPods tones, fixes the default Bluetooth name to \"AirPods\", and keeps stock S605 DSP/ANC 100% bit-identical.",
+    sha256: "be717533814403b6129b1bec3486d35f3594c1bde00ce4c9638afded317d6bae",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00199000,
+        sha256:
+          "dc58f7f478cad6b99ed997500fdad33b54059c13804adc6c1cca5c934447eadc",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "82edc4e29cdc5e13b5419d78c64dd20b17e2e1d3b62404ca112987db7ab5395e",
+      },
+    },
+    bundledUrl: "./firmware/V310.1.605.27_ultra_fota.bin?v=be717533",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "Disconnect", url: "./chimes/ultra/YFY_NT_Disconnected.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "ANC Off", url: "./chimes/ultra/YFY_NT_Noise_Anc_Off.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+      { label: "Find My", url: "./chimes/ultra/Doorbell.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "Apple iCloud Connect (MagicPairing)",
+      "AirPods 4 V3 TB (S605) native",
+      "Padded zero-cutoff 48 kHz chimes",
+      "Popup unlocked & defaults ON",
+      "Default name fixed (AirPods)",
+      "Stock S605 DSP & ANC untouched",
+    ],
+    releaseNotes: [
+      {
+        title: "Apple iCloud Connect (MagicPairing)",
+        items: [
+          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain.",
+        ],
+      },
+      {
+        title: "Sound & Identity",
+        items: [
+          "14 chimes upgraded to 48 kHz AirPods tones (-1.5 dB gentler, padded zero-cutoff tails).",
+          "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods\" across rodata and NVDM, with popup unlocked & default ON and NVDM 0xFC06 tagged V310.1.605.27.ULTRA.v1.5.0.",
+        ],
+      },
+    ],
+  },
+  {
     id: "s605-605.27-official",
     modelId: "airpods4-v3-tb",
+    targetProject: "S605",
     version: "V310.1.605.27.CC (Official Stock)",
     chip: "AB1571AM_Earbuds",
     channel: "official",
@@ -608,6 +725,229 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Untouched FlyCC S605 build",
       "One-click in-app load",
       "SHA-256 verified",
+    ],
+  },
+  {
+    id: "h25-25.13-ultra-chimes",
+    modelId: "max-v3-tb",
+    targetProject: "H25",
+    version: "V310.6.25.13.ULTRA (AirPods Max V3 Metal · Chimes + Name)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Chime & Identity Pack for AirPods Max V3 TB Metal (H25, dual AB1562AE): upgrades 10 YFY chimes to padded 48 kHz AirPods tones and fixes the default Bluetooth name from \"cc ultra max\" to \"AirPods Max\" with zero executable code edits.",
+    sha256: "9d1c7b85db68a4bf652ef0d965f895019086b963d154cfcf24f0e306faff9c14",
+    rightSha256: "ca4946db7157f4fd7caa2a2687f170e826440c73cd65513bcaf614c7da2f5b67",
+    bundledLeftUrl: "./firmware/H25_V310.6.25.13_ultra_chimes_L_fota.bin?v=9d1c7b85",
+    bundledRightUrl: "./firmware/H25_V310.6.25.13_ultra_chimes_R_fota.bin?v=ca4946db",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "AirPods Max V3 Metal (H25) dual L+R",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods Max)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "h230-230.5-ultra-chimes-fs",
+    modelId: "max-v3-tb",
+    targetProject: "H230",
+    version: "V152.6.230.5.ULTRA_FS (AirPods Max V3P · Chimes Pack)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Standalone ROFS chime pack for AirPods Max V3P USB-C (H230, single-unit AB1561M): upgrades 9 chimes (including gentle Digital Crown click) to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
+    sha256: "cfcd1040ce746259a00d83674996c25c77c586fc41d751f8137741f2c4c9bbc4",
+    bundledUrl: "./firmware/H230_V152.6.230.5_ultra_chimes_fs.bin?v=cfcd1040",
+    features: [
+      "AirPods Max V3P (H230) ROFS only",
+      "9 padded 64 kbps AirPods chimes",
+      "OS & calibration untouched",
+    ],
+  },
+  {
+    id: "h230-230.5-ultra-name",
+    modelId: "max-v3-tb",
+    targetProject: "H230",
+    version: "V152.6.230.5.ULTRA (AirPods Max V3P · Name Fix)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    notes:
+      "OS FOTA for AirPods Max V3P (H230): fixes default Bluetooth name from \"cc pro max\" to \"AirPods Max\" across NVKEYs 0xF202/0x3900/0x3901 and rodata with zero Xtensa instruction edits.",
+    sha256: "a49b69f92dd86a81de856bf2c8412a55ee0f25db4ed2ec117e1a2a88264481ad",
+    bundledUrl: "./firmware/H230_V152.6.230.5_ultra_name_fota.bin?v=a49b69f9",
+    features: [
+      "AirPods Max V3P (H230) OS FOTA",
+      "Default name fixed (AirPods Max)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "h20-20.126-ultra-chimes-fs",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.126.ULTRA_FS (AirPods Max V2 · Chimes Pack)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Standalone ROFS chime pack for AirPods Max V2 Lightning (H20, works on both .125 & .126 branches): upgrades 9 chimes to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
+    sha256: "4b9377e71a2bf60b0626cb7894c42ceea37e9f037747a13ec60ad6550db2b437",
+    bundledUrl: "./firmware/H20_V152.6.20.126_ultra_chimes_fs.bin?v=4b9377e7",
+    features: [
+      "AirPods Max V2 (H20 .125/.126) ROFS only",
+      "9 padded 64 kbps AirPods chimes",
+      "OS & calibration untouched",
+    ],
+  },
+  {
+    id: "h20-20.126-ultra-name",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.126.ULTRA (AirPods Max V2 .126 · Name Fix)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    notes:
+      "OS FOTA for AirPods Max V2 (H20 .126 branch): fixes default Bluetooth name from \"cc pro max\" to \"AirPods Max\" in NVKEYs 0xF202/0x3900/0x3901 with 0 bytes changed in executable firmware.",
+    sha256: "2bb31fce8f9349c966ff3e7dd00dd7e61fe495e70874ba2e4786bec9d3b8c02c",
+    bundledUrl: "./firmware/H20_V152.6.20.126_ultra_name_fota.bin?v=2bb31fce",
+    features: [
+      "AirPods Max V2 (H20 .126 branch)",
+      "Default name fixed (AirPods Max)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "h20-20.125-ultra-name",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.125.ULTRA (AirPods Max V2 .125 · Name Fix)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    notes:
+      "OS FOTA for AirPods Max V2 (H20 .125 branch): fixes default Bluetooth name from \"cc pro max\" to \"AirPods Max\" in NVKEYs 0xF202/0x3900/0x3901 with 0 bytes changed in executable firmware.",
+    sha256: "529481dac8974a922810dcb44e819242b7a10dfc1cc6d952e9e7336ef8132eac",
+    bundledUrl: "./firmware/H20_V152.6.20.125_ultra_name_fota.bin?v=529481da",
+    features: [
+      "AirPods Max V2 (H20 .125 branch)",
+      "Default name fixed (AirPods Max)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s505-505.190-ultra-chimes",
+    modelId: "pro2-v52-tb",
+    targetProject: "S505",
+    version: "V310.6.505.190.ULTRA (Pro 2 V5.2 TB · Chimes + Name)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Chime & Identity Pack built from official latest Pro 2 V5.2 TB (S505) 505.190: upgrades 10 chimes to padded 48 kHz AirPods Pro tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods Pro\" with zero executable code edits.",
+    sha256: "205bf934b0aed09ef3ac07e3d145397ca9a90b87a60740e95b62a9de29a6a129",
+    rightSha256: "b5bc1d37fe6c9e5092da1fa5b0d4e65d2be67f7cbc84166f999e9511866a375a",
+    bundledLeftUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_L_fota.bin?v=205bf934",
+    bundledRightUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_R_fota.bin?v=b5bc1d37",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "Pro 2 V5.2 TB (S505) dual L+R",
+      "10 padded 48 kHz AirPods Pro chimes",
+      "Default name fixed (AirPods Pro)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s62-62.15-ultra-chimes",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S62",
+    version: "V31.6.62.15.ULTRA (AirPods 4 V2 TB AB1563E · Chimes + Name)",
+    chip: "AB1563E",
+    channel: "community-mod",
+    notes:
+      "Chime & Identity Pack for AirPods 4 V2 TB (S62, AB1563E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc pro\" to \"AirPods\" with zero executable code edits.",
+    sha256: "6e6414540a321d7f5271ee722c524a71059f161021e7cb432413dfd5f8693ab1",
+    rightSha256: "863da50f72ed1c8f920c54bb65c912b9860ca253da4090d5036a9335611364b4",
+    bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_L_fota.bin?v=6e641454",
+    bundledRightUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_R_fota.bin?v=863da50f",
+    features: [
+      "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s65-65.6-ultra-chimes",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S65",
+    version: "V31.6.65.6.ULTRA (AirPods 4 V2 TB AB1562E · Chimes + Name)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    notes:
+      "Chime & Identity Pack for AirPods 4 V2 TB (S65, AB1562E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
+    sha256: "fe79de582a17e45aee63af5456398bb29ff8cb54d203c60e6c96394fee7bfe5c",
+    rightSha256: "8a5998726d31634fea4e40fec8dfd516b2e96be0edaf1747b021752385eb9611",
+    bundledLeftUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_L_fota.bin?v=fe79de58",
+    bundledRightUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_R_fota.bin?v=8a599872",
+    features: [
+      "AirPods 4 V2 TB (S65 / AB1562E) dual L+R",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s45-45.153-ultra-chimes",
+    modelId: "airpods3-v1e-tb",
+    targetProject: "S45",
+    version: "V31.6.45.153.ULTRA (AirPods 3 V1E TB · Chimes + Name)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Chime & Identity Pack for AirPods 3 V1E TB (S45, AB1562E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
+    sha256: "d594ac650665f182ae2606bc21c43bad4c0945cbece38802811fd2a5ce349e6f",
+    rightSha256: "a771a11b203704d811c4a73100998c0bf88822f726738a64aa75ee62642cccea",
+    bundledLeftUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_L_fota.bin?v=d594ac65",
+    bundledRightUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_R_fota.bin?v=a771a11b",
+    features: [
+      "AirPods 3 V1E TB (S45) dual L+R",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
+      "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s235-235.138-ultra-chimes",
+    modelId: "airpods2-v3e-tb",
+    targetProject: "S235",
+    version: "V31.6.235.138.ULTRA (AirPods 2 V3E TB · Chimes + Name)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    recommended: true,
+    notes:
+      "Chime & Identity Pack for Classic AirPods 2 V3E TB (S235, AB1562E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
+    sha256: "42a24e8ea230b0279784975be9e1c21b8def65a4f03b42d5cc2084646b8f1ec4",
+    rightSha256: "f0ea51cbf5b377b73dc130e88d9682bea1c7ea500a7c79c2fef2beefe7ad4731",
+    bundledLeftUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_L_fota.bin?v=42a24e8e",
+    bundledRightUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_R_fota.bin?v=f0ea51cb",
+    features: [
+      "Classic AirPods 2 V3E TB (S235) dual L+R",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
+      "Zero executable code changes",
     ],
   },
 ];

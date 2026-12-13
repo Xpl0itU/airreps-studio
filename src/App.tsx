@@ -31,16 +31,17 @@ import { FirmwareTab } from "./tabs/FirmwareTab";
 import { LabTab } from "./tabs/LabTab";
 import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
+import { LanguageToggle, useI18n, type MessageKey } from "./i18n";
 
 const TABS: Record<
   TabId,
-  { label: string; icon: IconType; needsDevice: boolean }
+  { labelKey: MessageKey; icon: IconType; needsDevice: boolean }
 > = {
-  controls: { label: "Controls", icon: SlidersHorizontal, needsDevice: true },
-  eq: { label: "Equalizer", icon: SlidersVertical, needsDevice: false },
-  identity: { label: "Identity", icon: Fingerprint, needsDevice: true },
-  firmware: { label: "Firmware", icon: HardDriveDownload, needsDevice: false },
-  lab: { label: "Advanced Lab", icon: FlaskConical, needsDevice: false },
+  controls: { labelKey: "tabs.controls", icon: SlidersHorizontal, needsDevice: true },
+  eq: { labelKey: "tabs.eq", icon: SlidersVertical, needsDevice: false },
+  identity: { labelKey: "tabs.identity", icon: Fingerprint, needsDevice: true },
+  firmware: { labelKey: "tabs.firmware", icon: HardDriveDownload, needsDevice: false },
+  lab: { labelKey: "tabs.lab", icon: FlaskConical, needsDevice: false },
 };
 
 /** Shared page gutter — wide enough that cards feel substantial on desktop. */
@@ -48,8 +49,9 @@ const SHELL = "mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10";
 
 function OfflineTools() {
   const { setTab, tab } = useSession();
+  const { t } = useI18n();
   return (
-    <nav aria-label="Studio tools" className="flex items-center gap-6">
+    <nav aria-label={t("header.studioTools")} className="flex items-center gap-6">
       {(["eq", "firmware"] as const).map((id) => (
         <button
           key={id}
@@ -63,7 +65,7 @@ function OfflineTools() {
             );
           }}
         >
-          {TABS[id].label}
+          {t(TABS[id].labelKey)}
         </button>
       ))}
     </nav>
@@ -72,9 +74,10 @@ function OfflineTools() {
 
 function Header() {
   const { session, setModelsOpen, setTab, fotaLock } = useSession();
+  const { t } = useI18n();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/75 backdrop-blur-xl">
-      <div className={cx(SHELL, "flex h-16 items-center gap-3")}>
+      <div className={cx(SHELL, "flex h-16 items-center gap-2.5 sm:gap-3")}>
         <button
           type="button"
           className="brand-hover flex min-w-0 cursor-pointer items-center gap-2.5"
@@ -83,7 +86,7 @@ function Header() {
             setTab("controls");
             window.scrollTo({ top: 0 });
           }}
-          aria-label="AirReps Studio home"
+          aria-label={t("header.homeAria")}
         >
           <BrandMark
             size={36}
@@ -109,15 +112,15 @@ function Header() {
             aria-live="polite"
           >
             {session.kind === "demo" ? (
-              "Demo mode"
+              t("header.demoMode")
             ) : (
               <>
-                <span className="dot dot-live" /> Connected ·{" "}
+                <span className="dot dot-live" /> {t("header.connected")} ·{" "}
                 {session.chipset === "huilian"
-                  ? "Huilian"
+                  ? t("chipset.huilian")
                   : session.chipset === "hr"
-                    ? "HR"
-                    : "TigerBuilder"}
+                    ? t("chipset.hr")
+                    : t("chipset.tigerbuilder")}
               </>
             )}
           </span>
@@ -128,9 +131,10 @@ function Header() {
           onClick={() => setModelsOpen(true)}
         >
           <Boxes size={15} />{" "}
-          <span className="hidden sm:inline">Compatible models</span>
-          <span className="sm:hidden">Models</span>
+          <span className="hidden sm:inline">{t("header.compatibleModels")}</span>
+          <span className="sm:hidden">{t("header.modelsShort")}</span>
         </button>
+        <LanguageToggle />
       </div>
     </header>
   );
@@ -138,6 +142,7 @@ function Header() {
 
 function TabBar() {
   const { tab, setTab, session, fotaLock } = useSession();
+  const { t } = useI18n();
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const onKey = (e: KeyboardEvent) => {
     if (fotaLock) return;
@@ -158,14 +163,14 @@ function TabBar() {
     <div className="flex items-center gap-3">
       <nav
         role="tablist"
-        aria-label="Sections"
+        aria-label={t("tabs.sectionsAria")}
         onKeyDown={onKey}
         className="no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-[16px] border border-line bg-surface/70 p-1 sm:flex-none"
       >
         {MAIN_TAB_IDS.map((id) => {
-          const t = TABS[id];
-          const Icon = t.icon;
-          const locked = t.needsDevice && !session;
+          const item = TABS[id];
+          const Icon = item.icon;
+          const locked = item.needsDevice && !session;
           const selected = tab === id;
           const frozen = fotaLock && id !== "firmware";
           return (
@@ -186,15 +191,11 @@ function TabBar() {
                 frozen && "cursor-not-allowed !opacity-40",
               )}
               disabled={frozen}
-              title={
-                frozen
-                  ? "Finish or cancel the firmware update first"
-                  : undefined
-              }
+              title={frozen ? t("tabs.fotaLockHint") : undefined}
               onClick={() => setTab(id)}
             >
               <Icon size={16} className="hidden sm:block" />
-              {t.label}
+              {t(item.labelKey)}
             </button>
           );
         })}
@@ -204,8 +205,8 @@ function TabBar() {
         type="button"
         disabled={fotaLock}
         aria-pressed={inLab}
-        aria-label="Advanced Lab"
-        title="Advanced Lab: firmware dumper, NVKEY inspector, packet console"
+        aria-label={t("tabs.lab")}
+        title={t("tabs.labTitle")}
         onClick={() => setTab(inLab ? "controls" : "lab")}
         className={cx(
           "btn btn-sm flex-none",
@@ -215,7 +216,7 @@ function TabBar() {
         )}
       >
         <FlaskConical size={14} />
-        <span className="hidden sm:inline">Advanced</span>
+        <span className="hidden sm:inline">{t("tabs.labShort")}</span>
       </button>
     </div>
   );
@@ -223,14 +224,16 @@ function TabBar() {
 
 function TabPanel() {
   const { tab, session } = useSession();
-  const t = TABS[tab];
+  const { t } = useI18n();
+  const item = TABS[tab];
+  const label = t(item.labelKey);
   let content;
-  if (t.needsDevice && !session) {
+  if (item.needsDevice && !session) {
     content = (
       <EmptyState
-        icon={t.icon}
-        title={`${t.label} needs your earbuds`}
-        body="Connect your earbuds above to unlock live controls. Equalizer and Firmware work without a connection."
+        icon={item.icon}
+        title={t("tabs.needsDeviceTitle", { tab: label })}
+        body={t("tabs.needsDeviceBody")}
       />
     );
   } else {
@@ -252,7 +255,7 @@ function TabPanel() {
       role="tabpanel"
       id={`panel-${tab}`}
       aria-labelledby={tab === "lab" ? undefined : `tab-${tab}`}
-      aria-label={tab === "lab" ? "Advanced Lab" : undefined}
+      aria-label={tab === "lab" ? t("tabs.lab") : undefined}
       key={tab}
     >
       {content}
@@ -269,33 +272,34 @@ const TOAST_ICON: Record<ToastTone, { icon: IconType; cls: string }> = {
 
 function Toasts() {
   const { toasts, dismissToast } = useSession();
+  const { t } = useI18n();
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6"
       aria-live="polite"
     >
-      {toasts.map((t) => {
-        const { icon: Icon, cls } = TOAST_ICON[t.tone];
+      {toasts.map((item) => {
+        const { icon: Icon, cls } = TOAST_ICON[item.tone];
         return (
           <div
-            key={t.id}
-            role={t.tone === "error" ? "alert" : "status"}
+            key={item.id}
+            role={item.tone === "error" ? "alert" : "status"}
             className="card rise pointer-events-auto flex w-full max-w-[380px] items-start gap-3 !rounded-2xl px-4 py-3 !shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
           >
             <Icon size={18} className={cx("mt-px flex-none", cls)} />
             <div className="min-w-0 flex-1">
-              <div className="text-[13.5px] font-medium">{t.title}</div>
-              {t.body && (
+              <div className="text-[13.5px] font-medium">{item.title}</div>
+              {item.body && (
                 <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">
-                  {t.body}
+                  {item.body}
                 </div>
               )}
             </div>
             <button
               type="button"
               className="icon-btn !size-6"
-              aria-label="Dismiss"
-              onClick={() => dismissToast(t.id)}
+              aria-label={t("common.dismiss")}
+              onClick={() => dismissToast(item.id)}
             >
               <X size={13} />
             </button>
@@ -308,6 +312,7 @@ function Toasts() {
 
 function Shell() {
   const { session, setTab, tab, fotaLock } = useSession();
+  const { t } = useI18n();
   const home = !session && tab === "controls";
   return (
     <>
@@ -341,10 +346,7 @@ function Shell() {
       >
         <div className="divider mb-5" />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span>
-            AirReps Studio · built by the AirReps community. Not affiliated with
-            Apple, Airoha, FlyCC, StarFun or BullSuper.
-          </span>
+          <span>{t("footer.disclaimer")}</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -357,7 +359,7 @@ function Shell() {
               }}
               className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <FlaskConical size={12} /> Advanced Lab
+              <FlaskConical size={12} /> {t("tabs.lab")}
             </button>
             <a
               href="https://github.com/airpodsreplicas/airreps-studio"
@@ -365,7 +367,7 @@ function Shell() {
               rel="noreferrer"
               className="text-ink-2 hover:text-ink"
             >
-              Source on GitHub
+              {t("footer.sourceOnGithub")}
             </a>
           </div>
         </div>

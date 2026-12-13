@@ -659,10 +659,12 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const expectedSuffix: Record<string, RegExp> = {
       "s865-865.10-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
       "s705-705.59-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
+      "s605-605.27-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
       "s865-865.10-arcade": /\.ARCADE$/,
       "s865-865.10-patched": /\.PATCH$/,
       "s865-865.10-official": /\.CC$/,
       "s705-705.59-official": /\.CC$/,
+      "s605-605.27-official": /\.CC$/,
     };
     for (const [id, suffix] of Object.entries(expectedSuffix)) {
       const entry = COMMUNITY_FIRMWARES.find((f) => f.id === id);
@@ -673,7 +675,9 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       expect(parsed.sha256Valid).toBe(true);
       expect(parsed.isAB1571Compatible).toBe(true);
       expect(parsed.headerSha256).toBe(entry!.sha256);
-      expect(parsed.targetProject).toBe(id.startsWith("s865") ? "S865" : "S705");
+      expect(parsed.targetProject).toBe(
+        id.startsWith("s865") ? "S865" : id.startsWith("s705") ? "S705" : "S605",
+      );
       expect(parsed.version).toMatch(suffix);
 
       // Verify active-partition fingerprints match verified FOTA TLV 0x0012 movers & TLV 0x0014 digests.
@@ -690,6 +694,42 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         length: parsed.movers[3].length,
         sha256: parsed.regionShas[3],
       });
+    }
+
+    // Verify all additional AB1561/AB1562/AB1563 single & dual-LR catalog binaries (AirPods Max, Pro 2 V5.2, Gen 4 V2, Gen 3 V1E, Gen 2 V3E).
+    for (const entry of COMMUNITY_FIRMWARES) {
+      if (entry.id in expectedSuffix) continue;
+      if (entry.bundledLeftUrl && entry.bundledRightUrl) {
+        const lRel = entry.bundledLeftUrl.split("?")[0].replace(/^\.\//, "");
+        const rRel = entry.bundledRightUrl.split("?")[0].replace(/^\.\//, "");
+        const lParsed = await parseFotaPackage(
+          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", lRel))),
+        );
+        const rParsed = await parseFotaPackage(
+          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", rRel))),
+        );
+        expect(lParsed.sha256Valid).toBe(true);
+        expect(rParsed.sha256Valid).toBe(true);
+        expect(lParsed.isAirohaFotaCompatible).toBe(true);
+        expect(rParsed.isAirohaFotaCompatible).toBe(true);
+        expect(lParsed.headerSha256).toBe(entry.sha256);
+        expect(rParsed.headerSha256).toBe(entry.rightSha256);
+        if (entry.targetProject) {
+          expect(lParsed.targetProject).toBe(entry.targetProject);
+          expect(rParsed.targetProject).toBe(entry.targetProject);
+        }
+      } else if (entry.bundledUrl) {
+        const rel = entry.bundledUrl.split("?")[0].replace(/^\.\//, "");
+        const parsed = await parseFotaPackage(
+          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", rel))),
+        );
+        expect(parsed.sha256Valid).toBe(true);
+        expect(parsed.isAirohaFotaCompatible).toBe(true);
+        expect(parsed.headerSha256).toBe(entry.sha256);
+        if (entry.targetProject) {
+          expect(parsed.targetProject).toBe(entry.targetProject);
+        }
+      }
     }
 
     // Every bundled entry must be uniquely identifiable by its (modelId, cm4, rofs) tuple.

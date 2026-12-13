@@ -38,6 +38,7 @@ import {
 } from "../lib/huilianFota";
 import { Button, Card, CheckItem, ProgressBar, Spinner } from "./ui";
 import { copyText, cx, formatBytes, hex16, hex32 } from "../util";
+import { useI18n, type MessageKey } from "../i18n";
 
 type FlashState =
   | { phase: "idle" }
@@ -45,12 +46,12 @@ type FlashState =
   | { phase: "done"; progress: HuilianOtaProgress; result: HuilianOtaResult }
   | { phase: "error"; message: string; progress: HuilianOtaProgress | null };
 
-const STEPS: Array<{ label: string; stages: HuilianOtaProgress["stage"][] }> = [
-  { label: "Preflight", stages: ["preflight", "enter-ota"] },
-  { label: "Prepare", stages: ["prepare", "metadata"] },
-  { label: "Transfer", stages: ["transfer"] },
-  { label: "Verify", stages: ["verify"] },
-  { label: "Reboot", stages: ["reboot", "complete"] },
+const STEPS: Array<{ labelKey: MessageKey; stages: HuilianOtaProgress["stage"][] }> = [
+  { labelKey: "huilianFota.stepPreflight", stages: ["preflight", "enter-ota"] },
+  { labelKey: "huilianFota.stepPrepare", stages: ["prepare", "metadata"] },
+  { labelKey: "huilianFota.stepTransfer", stages: ["transfer"] },
+  { labelKey: "huilianFota.stepVerify", stages: ["verify"] },
+  { labelKey: "huilianFota.stepReboot", stages: ["reboot", "complete"] },
 ];
 
 function stepIndex(stage: HuilianOtaProgress["stage"]): number {
@@ -60,6 +61,7 @@ function stepIndex(stage: HuilianOtaProgress["stage"]): number {
 export function HuilianFotaCard() {
   const { session, toast, setFotaLock, patchHlInfo, refreshBattery, pending } =
     useSession();
+  const { t } = useI18n();
   const huilian = session?.chipset === "huilian" ? session : null;
 
   const [file, setFile] = useState<File | null>(null);
@@ -242,13 +244,15 @@ export function HuilianFotaCard() {
     Boolean(huilian) && bothConnected && batteryOk && otaFlagOk && imageOk;
 
   const batteryDetail: ReactNode = !huilian ? (
-    "Connect Huilian earbuds first."
+    t("huilianFota.connectFirst")
   ) : checkingPreflight && !preflight ? (
-    "Reading live battery from earbuds…"
+    t("huilianFota.readingBattery")
   ) : isCharging ? (
     <>
-      Charging bit active (Left {batteryLeft ?? "?"}% · Right{" "}
-      {batteryRight ?? "?"}%). Take both buds out of the case.{" "}
+      {t("huilianFota.chargingActive", {
+        l: batteryLeft ?? "?",
+        r: batteryRight ?? "?",
+      })}{" "}
       {!busy && (
         <button
           type="button"
@@ -256,17 +260,24 @@ export function HuilianFotaCard() {
           disabled={checkingPreflight || pending.battery}
           onClick={() => void runPreflightCheck()}
         >
-          Re-check
+          {t("common.recheck")}
         </button>
       )}
     </>
   ) : batteryOk ? (
-    `Left ${batteryLeft}% · Right ${batteryRight}%`
+    `${t("common.left")} ${batteryLeft}% · ${t("common.right")} ${batteryRight}%`
   ) : (
     <>
       {batteryLeft === null || batteryRight === null
-        ? `Left ${batteryLeft === null ? "unknown" : `${batteryLeft}%`} · Right ${batteryRight === null ? "unknown" : `${batteryRight}%`}. Take both buds out of the case.`
-        : `Left ${batteryLeft}% · Right ${batteryRight}%. Charge both buds to at least ${HUILIAN_MIN_BATTERY_PERCENT}% before flashing.`}{" "}
+        ? t("huilianFota.batteryUnknown", {
+            l: batteryLeft === null ? t("common.unknown") : `${batteryLeft}%`,
+            r: batteryRight === null ? t("common.unknown") : `${batteryRight}%`,
+          })
+        : t("huilianFota.batteryLow", {
+            l: batteryLeft,
+            r: batteryRight,
+            min: HUILIAN_MIN_BATTERY_PERCENT,
+          })}{" "}
       {!busy && (
         <button
           type="button"
@@ -277,7 +288,7 @@ export function HuilianFotaCard() {
             await runPreflightCheck();
           }}
         >
-          {checkingPreflight ? "Reading…" : "Refresh battery"}
+          {checkingPreflight ? t("common.reading") : t("hero.refreshBattery")}
         </button>
       )}
     </>
@@ -348,11 +359,11 @@ export function HuilianFotaCard() {
   return (
     <Card
       icon={HardDriveDownload}
-      eyebrow="Huilian StarFun OTA · 55 AA protocol"
-      title="Huilian firmware flasher"
+      eyebrow={t("huilianFota.eyebrow")}
+      title={t("huilianFota.title")}
       actions={
         <span className="badge badge-warn">
-          <TriangleAlert size={11} /> Discretion Advised
+          <TriangleAlert size={11} /> {t("huilianFota.discretionBadge")}
         </span>
       }
     >
@@ -361,24 +372,13 @@ export function HuilianFotaCard() {
         <TriangleAlert size={18} className="mt-0.5 flex-none" />
         <div className="min-w-0 space-y-1">
           <div className="font-semibold text-[#f6d48f]">
-            Discretion Advised · Experimental Huilian Flashing
+            {t("huilianFota.bannerTitle")}
           </div>
           <p className="text-[12.5px] leading-relaxed opacity-90">
-            Huilian OTA flashing carries higher risk than TigerBuilder / Airoha
-            FOTA. StarFun flashes Huilian earbuds{" "}
-            <strong className="font-medium text-[#f6d48f]">
-              one bud at a time sequentially
-            </strong>
-            : after the first bud finishes and reboots, reconnect and flash the
-            second bud with the exact same{" "}
-            <code className="font-mono">.up</code> image (unless your firmware
-            supports dual-sync). Flashing the wrong{" "}
-            <code className="font-mono">.up</code> build, disconnecting
-            mid-index write, or letting a bud lose power can brick the earbuds.
+            {t("huilianFota.bannerBody")}
           </p>
           <p className="text-[12px] opacity-80">
-            Disconnect the earbuds from any other phone/device (multipoint off),
-            keep both buds out of the case, and keep this tab open until done.
+            {t("huilianFota.bannerTip")}
           </p>
         </div>
       </div>
@@ -386,14 +386,14 @@ export function HuilianFotaCard() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         {/* 1. Huilian .up Package */}
         <div>
-          <div className="eyebrow mb-3">1 · Huilian .up image</div>
+          <div className="eyebrow mb-3">{t("huilianFota.step1")}</div>
 
           {huilian && (
             <div className="mb-3 rounded-xl border border-line bg-well px-3.5 py-3 text-[12px]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="font-medium text-ink">
-                    Official StarFun OTA server
+                    {t("huilianFota.officialServer")}
                   </div>
                   <div className="mt-0.5 truncate font-mono text-[11px] text-ink-3">
                     model={huilian.info.productModel || huilian.info.chipModel} · fw=
@@ -409,10 +409,10 @@ export function HuilianFotaCard() {
                   onClick={() => void checkStarfunOta()}
                 >
                   {otaChecking
-                    ? "Checking…"
+                    ? t("common.checking")
                     : otaResult
-                      ? "Re-check"
-                      : "Check official update"}
+                      ? t("common.recheck")
+                      : t("huilianFota.checkOfficial")}
                 </Button>
               </div>
 
@@ -428,8 +428,8 @@ export function HuilianFotaCard() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-medium text-ink">
                       {otaResult.isUpdateAvailable && otaResult.file
-                        ? `Official update available`
-                        : `Already on latest StarFun build`}
+                        ? t("huilianFota.updateAvailable")
+                        : t("huilianFota.alreadyLatest")}
                     </span>
                     <span
                       className={cx(
@@ -456,12 +456,15 @@ export function HuilianFotaCard() {
                         onClick={() => void downloadOfficialStarfun(otaResult)}
                       >
                         {otaDownloading
-                          ? `Downloading${
-                              otaDownloading.total > 0
-                                ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
-                                : "…"
-                            }`
-                          : `Download & load ${otaResult.file.filename}`}
+                          ? t("huilianFota.downloading", {
+                              pct:
+                                otaDownloading.total > 0
+                                  ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
+                                  : "…",
+                            })
+                          : t("huilianFota.downloadLoad", {
+                              name: otaResult.file.filename,
+                            })}
                       </Button>
                     </div>
                   )}
@@ -500,14 +503,10 @@ export function HuilianFotaCard() {
                 <FileUp size={18} />
               </span>
               <div className="text-[14px] font-medium">
-                Drop a Huilian StarFun <code className="font-mono">.up</code>{" "}
-                firmware file
+                {t("huilianFota.dropTitle")}
               </div>
               <div className="mt-1 text-[12.5px] text-ink-3">
-                Verified locally: <code className="font-mono">CONFIG</code>{" "}
-                header, partition table (<code className="font-mono">FIRM</code>{" "}
-                &amp; <code className="font-mono">OTAP</code>), CRC-16/CCITT and
-                SHA-256. Nothing is uploaded.
+                {t("huilianFota.dropDesc")}
               </div>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 <Button
@@ -515,7 +514,7 @@ export function HuilianFotaCard() {
                   icon={FileUp}
                   onClick={() => inputRef.current?.click()}
                 >
-                  Choose .up file
+                  {t("huilianFota.chooseUp")}
                 </Button>
                 {huilian?.kind === "demo" && (
                   <Button
@@ -527,7 +526,7 @@ export function HuilianFotaCard() {
                       void loadFile(f);
                     }}
                   >
-                    Use small demo .up package
+                    {t("huilianFota.useDemoUp")}
                   </Button>
                 )}
               </div>
@@ -578,7 +577,7 @@ export function HuilianFotaCard() {
                 <button
                   type="button"
                   className="icon-btn"
-                  aria-label="Remove firmware file"
+                  aria-label={t("firmware.removePackage")}
                   onClick={clearFile}
                   disabled={busy}
                 >
@@ -588,8 +587,7 @@ export function HuilianFotaCard() {
 
               {parsing && (
                 <div className="mt-4 flex items-center gap-2 text-[13px] text-ink-3">
-                  <Spinner size={14} /> Parsing partitions &amp; computing
-                  CRC-16 / SHA-256…
+                  <Spinner size={14} /> {t("huilianFota.parsing")}
                 </div>
               )}
 
@@ -606,7 +604,7 @@ export function HuilianFotaCard() {
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-[13px] font-medium text-ok">
                         <CircleCheck size={15} />
-                        Valid Huilian .up image ({pkg.magic} header)
+                        {t("huilianFota.validImage", { magic: pkg.magic })}
                       </div>
                       <Button
                         size="sm"
@@ -615,11 +613,14 @@ export function HuilianFotaCard() {
                         title={pkg.sha256}
                         onClick={async () => {
                           if (await copyText(pkg.sha256)) {
-                            toast({ tone: "info", title: "SHA-256 copied" });
+                            toast({
+                              tone: "info",
+                              title: t("huilianFota.shaCopied"),
+                            });
                           }
                         }}
                       >
-                        Copy SHA-256
+                        {t("huilianFota.copySha256")}
                       </Button>
                     </div>
                     <div className="mt-1.5 grid gap-0.5 font-mono text-[11px] break-all text-ink-3">
@@ -629,24 +630,23 @@ export function HuilianFotaCard() {
                       </span>
                       <span>
                         <span className="text-ink-3/70">crc-16/ccitt </span>
-                        {hex16(pkg.crc16Ccitt)} ({formatBytes(pkg.transferRegionLength)}{" "}
-                        indexed region)
+                        {hex16(pkg.crc16Ccitt)} ({formatBytes(pkg.transferRegionLength)})
                       </span>
                     </div>
                   </div>
 
                   <dl className="kv mt-4">
-                    <dt>Image version</dt>
+                    <dt>{t("huilianFota.imageVersion")}</dt>
                     <dd>v{pkg.version}</dd>
-                    <dt>File size</dt>
+                    <dt>{t("huilianFota.fileSize")}</dt>
                     <dd>{formatBytes(pkg.fileSize)}</dd>
-                    <dt>OTA payload</dt>
+                    <dt>{t("huilianFota.otaPayload")}</dt>
                     <dd>
                       {formatBytes(pkg.dataRegionLength)} +{" "}
                       {pkg.indexLength} B index
                     </dd>
-                    <dt>Transfer chunks</dt>
-                    <dd>{pkg.chunkCount} frames (512 B + index last)</dd>
+                    <dt>{t("huilianFota.transferChunks")}</dt>
+                    <dd>{pkg.chunkCount}</dd>
                     <dt>Index / FIRM / OTAP</dt>
                     <dd className="!text-[11.5px]">
                       {hex32(pkg.indexPosition)} · {hex32(pkg.firmwarePosition)}{" "}
@@ -660,10 +660,18 @@ export function HuilianFotaCard() {
                         <thead>
                           <tr className="text-left text-ink-3">
                             <th className="pb-1.5 font-normal">#</th>
-                            <th className="pb-1.5 font-normal">Partition</th>
-                            <th className="pb-1.5 font-normal">Offset</th>
-                            <th className="pb-1.5 font-normal">Length</th>
-                            <th className="pb-1.5 font-normal">CRC</th>
+                            <th className="pb-1.5 font-normal">
+                              {t("huilianFota.colPartition")}
+                            </th>
+                            <th className="pb-1.5 font-normal">
+                              {t("huilianFota.colOffset")}
+                            </th>
+                            <th className="pb-1.5 font-normal">
+                              {t("huilianFota.colLength")}
+                            </th>
+                            <th className="pb-1.5 font-normal">
+                              {t("huilianFota.colCrc")}
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="text-ink-2">
@@ -689,7 +697,7 @@ export function HuilianFotaCard() {
         {/* 2. Pre-flight + 3. Flash */}
         <div>
           <div className="mb-1 flex items-center justify-between gap-2">
-            <div className="eyebrow">2 · Pre-flight</div>
+            <div className="eyebrow">{t("huilianFota.step2")}</div>
             {huilian && !busy && (
               <button
                 type="button"
@@ -701,7 +709,9 @@ export function HuilianFotaCard() {
                   size={12}
                   className={checkingPreflight ? "spin" : undefined}
                 />
-                {checkingPreflight ? "Checking…" : "Re-check earbuds"}
+                {checkingPreflight
+                  ? t("common.checking")
+                  : t("huilianFota.recheckEarbuds")}
               </button>
             )}
           </div>
@@ -716,12 +726,7 @@ export function HuilianFotaCard() {
           {preflight?.versionMismatch && (
             <div className="notice notice-warn mb-3 text-[12.5px]">
               <TriangleAlert size={15} className="mt-0.5 flex-none" />
-              <span>
-                Left and right buds report different firmware versions (C012 =
-                0x01). This is normal between Bud 1 and Bud 2 passes — finish
-                flashing the remaining bud with the same{" "}
-                <code className="font-mono">.up</code> file.
-              </span>
+              <span>{t("huilianFota.versionMismatch")}</span>
             </div>
           )}
 
@@ -729,49 +734,51 @@ export function HuilianFotaCard() {
             <CheckItem
               ok={bothConnected}
               waiting={!huilian || (checkingPreflight && !preflight)}
-              title="Both buds out of the case & connected"
+              title={t("huilianFota.checkBothTitle")}
               detail={
                 !huilian
-                  ? "Connect Huilian earbuds first."
+                  ? t("huilianFota.connectFirst")
                   : preflight?.singleBudOnly
-                    ? "Single-bud status reported (C012 = 0x02). Take both buds out."
+                    ? t("huilianFota.singleBudReported")
                     : bothConnected
-                      ? "Left and right buds detected."
-                      : "Only one bud is reporting — take both buds out of the case."
+                      ? t("huilianFota.bothDetected")
+                      : t("huilianFota.onlyOneBud")
               }
             />
             <CheckItem
               ok={batteryOk}
               waiting={!huilian || (checkingPreflight && !preflight)}
-              title={`Battery ≥ ${HUILIAN_MIN_BATTERY_PERCENT}% & not charging`}
+              title={t("huilianFota.checkBatteryTitle", {
+                min: HUILIAN_MIN_BATTERY_PERCENT,
+              })}
               detail={batteryDetail}
             />
             <CheckItem
               ok={otaFlagOk}
               waiting={!huilian || (checkingPreflight && !preflight)}
-              title="Earbuds report OTA supported (C013)"
+              title={t("huilianFota.checkOtaTitle")}
               detail={
                 !huilian
-                  ? "Connect first."
+                  ? t("firmware.connectFirst")
                   : preflight === null
-                    ? "Checking C013 capability flag…"
+                    ? t("common.checking")
                     : otaFlagOk
-                      ? `Supported (C013 = 0x${(preflight.otaSupportRaw ?? 1).toString(16).toUpperCase().padStart(2, "0")})`
+                      ? `${t("common.supported")} (C013 = 0x${(preflight.otaSupportRaw ?? 1).toString(16).toUpperCase().padStart(2, "0")})`
                       : preflight.otaSupported === false
-                        ? `Device reported OTA unsupported (C013 = 0x${(preflight.otaSupportRaw ?? 0).toString(16).toUpperCase().padStart(2, "0")}).`
-                        : "C013 did not reply — refusing to flash blind."
+                        ? `${t("common.notSupported")} (C013 = 0x${(preflight.otaSupportRaw ?? 0).toString(16).toUpperCase().padStart(2, "0")})`
+                        : "C013 —"
               }
             />
             <CheckItem
               ok={imageOk}
               waiting={!file}
-              title="Valid Huilian .up firmware parsed"
+              title={t("huilianFota.checkImageTitle")}
               detail={
                 pkg
-                  ? `v${pkg.version} · CRC-16 ${hex16(pkg.crc16Ccitt)} · ${pkg.chunkCount} chunks`
+                  ? `v${pkg.version} · CRC-16 ${hex16(pkg.crc16Ccitt)} · ${pkg.chunkCount}`
                   : parseError
-                    ? "Selected file failed validation."
-                    : "Choose a Huilian .up file."
+                    ? t("huilianFota.validationFailed")
+                    : t("huilianFota.chooseUpHint")
               }
             />
           </ul>
@@ -794,17 +801,13 @@ export function HuilianFotaCard() {
             />
             <span>
               <strong className="font-semibold text-[#f6d48f]">
-                Discretion advised:
+                {t("huilianFota.ackPrefix")}
               </strong>{" "}
-              I understand Huilian OTA flashing is experimental and riskier than
-              TigerBuilder FOTA, that a wrong or interrupted{" "}
-              <code className="font-mono">.up</code> flash can brick my earbuds,
-              and that I must keep both buds out of the case and reconnect if a
-              second bud pass is required.
+              {t("huilianFota.ackBody")}
             </span>
           </label>
 
-          <div className="eyebrow mt-6 mb-3">3 · Flash</div>
+          <div className="eyebrow mt-6 mb-3">{t("huilianFota.step3")}</div>
           {flash.phase === "idle" && (
             <Button
               variant="primary"
@@ -814,7 +817,7 @@ export function HuilianFotaCard() {
               disabled={!allOk || !ack}
               onClick={() => void startFlash()}
             >
-              Flash Huilian firmware (Discretion Advised)
+              {t("huilianFota.flashBtn")}
             </Button>
           )}
 
@@ -842,7 +845,7 @@ export function HuilianFotaCard() {
               <ol className="mt-3 grid grid-cols-5 gap-1">
                 {STEPS.map((s, i) => (
                   <li
-                    key={s.label}
+                    key={s.labelKey}
                     className="flex flex-col items-center gap-1.5 text-center"
                   >
                     <span
@@ -872,7 +875,7 @@ export function HuilianFotaCard() {
                             : "text-ink-3",
                       )}
                     >
-                      {s.label}
+                      {t(s.labelKey)}
                     </span>
                   </li>
                 ))}
@@ -890,7 +893,7 @@ export function HuilianFotaCard() {
                   )}
                   {progress.chunksTotal !== undefined && (
                     <span>
-                      {progress.chunksSent ?? 0}/{progress.chunksTotal} chunks
+                      {progress.chunksSent ?? 0}/{progress.chunksTotal}
                       {progress.bytesTotal !== undefined
                         ? ` · ${formatBytes(progress.bytesSent ?? 0)} / ${formatBytes(progress.bytesTotal)}`
                         : ""}
@@ -908,7 +911,7 @@ export function HuilianFotaCard() {
               className="mt-4 w-full"
               onClick={() => abortRef.current?.abort()}
             >
-              Abort transfer
+              {t("huilianFota.abortTransfer")}
             </Button>
           )}
 
@@ -922,9 +925,9 @@ export function HuilianFotaCard() {
                 <div className="notice notice-warn text-[12.5px]">
                   <TriangleAlert size={15} className="mt-0.5 flex-none" />
                   <span>
-                    Sequential bud pass finished ({flash.result.sideLabel}).
-                    Once it reboots, reconnect to update the other bud with the
-                    same <code className="font-mono">.up</code> image.
+                    {t("huilianFota.secondBudNotice", {
+                      side: flash.result.sideLabel,
+                    })}
                   </span>
                 </div>
               )}
@@ -935,7 +938,7 @@ export function HuilianFotaCard() {
                   void runPreflightCheck();
                 }}
               >
-                Flash another bud / image
+                {t("huilianFota.flashAnother")}
               </Button>
             </div>
           )}
@@ -953,7 +956,7 @@ export function HuilianFotaCard() {
                   void runPreflightCheck();
                 }}
               >
-                Start over
+                {t("common.startOver")}
               </Button>
             </div>
           )}

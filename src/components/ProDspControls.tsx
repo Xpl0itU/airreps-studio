@@ -28,9 +28,11 @@ import {
 } from "../lib/dspControls";
 import { Button, Card, RangeSlider } from "./ui";
 import { cx } from "../util";
+import { useI18n } from "../i18n";
 
 export function ProDspControls({ session }: { session: YfySession }) {
   const { toast } = useSession();
+  const { t } = useI18n();
 
   const [loaded, setLoaded] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -113,13 +115,13 @@ export function ProDspControls({ session }: { session: YfySession }) {
       setPtGainDb(res.passthruGainDb);
       toast({
         tone: "success",
-        title: "ANC / Transparency gain saved",
-        body: `ANC ${res.ancGainDb >= 0 ? "+" : ""}${res.ancGainDb.toFixed(1)} dB · Transparency ${res.passthruGainDb >= 0 ? "+" : ""}${res.passthruGainDb.toFixed(1)} dB`,
+        title: t("dsp.gainSaved"),
+        body: `ANC ${res.ancGainDb >= 0 ? "+" : ""}${res.ancGainDb.toFixed(1)} dB · ${t("controls.transparency")} ${res.passthruGainDb >= 0 ? "+" : ""}${res.passthruGainDb.toFixed(1)} dB`,
       });
     } catch (e) {
       toast({
         tone: "error",
-        title: "Couldn’t update gain",
+        title: t("dsp.gainFailed"),
         body: errorMessage(e),
       });
     } finally {
@@ -144,13 +146,16 @@ export function ProDspControls({ session }: { session: YfySession }) {
       setGameMs(res.gameMs);
       toast({
         tone: "success",
-        title: "A2DP latency updated on both buds",
-        body: `Normal ${res.normalMs} ms · Game Mode ${res.gameMs} ms (takes effect on next play/pause or Game Mode toggle).`,
+        title: t("dsp.latencySaved"),
+        body: t("dsp.latencySavedBody", {
+          normal: res.normalMs,
+          game: res.gameMs,
+        }),
       });
     } catch (e) {
       toast({
         tone: "error",
-        title: "Couldn’t update latency",
+        title: t("dsp.latencyFailed"),
         body: errorMessage(e),
       });
     } finally {
@@ -165,13 +170,16 @@ export function ProDspControls({ session }: { session: YfySession }) {
       setChimeLevel(res.level);
       toast({
         tone: "success",
-        title: "Chime volume updated",
-        body: `Global chime & prompt level set to ${res.level}/${CHIME_VOLUME_MAX_LEVEL} on both buds.`,
+        title: t("dsp.chimeSaved"),
+        body: t("dsp.chimeSavedBody", {
+          level: res.level,
+          max: CHIME_VOLUME_MAX_LEVEL,
+        }),
       });
     } catch (e) {
       toast({
         tone: "error",
-        title: "Couldn’t update chime volume",
+        title: t("dsp.chimeFailed"),
         body: errorMessage(e),
       });
     } finally {
@@ -194,16 +202,22 @@ export function ProDspControls({ session }: { session: YfySession }) {
         timeoutMs: 12000,
       });
       setFitResult(res);
+      const statusText = (st: "good" | "adjust" | "unknown") =>
+        st === "good"
+          ? t("dsp.goodSeal")
+          : st === "adjust"
+            ? t("dsp.adjustFit")
+            : t("dsp.notDetected");
       toast({
         tone:
           res.left === "good" && res.right === "good" ? "success" : "info",
-        title: "Ear Tip Fit Test complete",
-        body: `Left: ${res.left === "good" ? "Good seal" : res.left === "adjust" ? "Adjust tip" : "Unknown"} · Right: ${res.right === "good" ? "Good seal" : res.right === "adjust" ? "Adjust tip" : "Unknown"}`,
+        title: t("dsp.fitComplete"),
+        body: `${t("common.left")}: ${statusText(res.left)} · ${t("common.right")}: ${statusText(res.right)}`,
       });
     } catch (e) {
       toast({
         tone: "warning",
-        title: "Ear Tip Fit Test stopped",
+        title: t("dsp.fitStopped"),
         body: errorMessage(e),
       });
     } finally {
@@ -221,14 +235,14 @@ export function ProDspControls({ session }: { session: YfySession }) {
       if (!res.supported) {
         toast({
           tone: "info",
-          title: "Ambient telemetry unavailable",
-          body: "Switch into ANC or Transparency mode with both buds in-ear to read live ambient & wind sensors.",
+          title: t("dsp.envUnavailable"),
+          body: t("dsp.envUnavailableBody"),
         });
       }
     } catch (e) {
       toast({
         tone: "warning",
-        title: "Couldn’t read ambient sensors",
+        title: t("dsp.envFailed"),
         body: errorMessage(e),
       });
     } finally {
@@ -251,18 +265,18 @@ export function ProDspControls({ session }: { session: YfySession }) {
     >
       <CheckCircle2 size={11} /> {label}:{" "}
       {status === "good"
-        ? "Good seal"
+        ? t("dsp.goodSeal")
         : status === "adjust"
-          ? "Adjust fit"
-          : "Not detected"}
+          ? t("dsp.adjustFit")
+          : t("dsp.notDetected")}
     </span>
   );
 
   return (
     <Card
       icon={SlidersHorizontal}
-      eyebrow="Pro DSP · Live Tuning"
-      title="Transparency, Latency & Acoustic Tools"
+      eyebrow={t("dsp.eyebrow")}
+      title={t("dsp.title")}
       actions={
         <Button
           size="sm"
@@ -271,7 +285,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
           loading={loading}
           onClick={() => void loadAll()}
         >
-          Refresh
+          {t("common.refresh")}
         </Button>
       }
     >
@@ -281,24 +295,20 @@ export function ProDspControls({ session }: { session: YfySession }) {
           <div className="flex items-center justify-between gap-2">
             <div>
               <div className="text-[13.5px] font-semibold text-ink">
-                ANC &amp; Transparency Gain Trim
+                {t("dsp.gainTitle")}
               </div>
-              <div className="text-[12px] text-ink-3">
-                Additive runtime trim — factory per-unit calibration stays
-                untouched. Lower Transparency (−2 to −4 dB) to cut hiss, or
-                boost (+2 to +4 dB) for louder ambient pass-through.
-              </div>
+              <div className="text-[12px] text-ink-3">{t("dsp.gainDesc")}</div>
             </div>
           </div>
 
           <div className="space-y-3 pt-1">
             <div>
               <div className="mb-1 flex items-center justify-between text-[12.5px]">
-                <span className="text-ink-2">Transparency gain</span>
+                <span className="text-ink-2">{t("dsp.transGain")}</span>
                 <span className="font-mono text-ink">{fmtDb(ptGainDb)}</span>
               </div>
               <RangeSlider
-                label="Transparency gain in dB"
+                label={t("dsp.transGain")}
                 min={ANC_GAIN_BOUNDS.passthruMinDb}
                 max={ANC_GAIN_BOUNDS.passthruMaxDb}
                 step={0.5}
@@ -310,11 +320,11 @@ export function ProDspControls({ session }: { session: YfySession }) {
 
             <div>
               <div className="mb-1 flex items-center justify-between text-[12.5px]">
-                <span className="text-ink-2">ANC gain trim</span>
+                <span className="text-ink-2">{t("dsp.ancGain")}</span>
                 <span className="font-mono text-ink">{fmtDb(ancGainDb)}</span>
               </div>
               <RangeSlider
-                label="ANC gain trim in dB"
+                label={t("dsp.ancGain")}
                 min={ANC_GAIN_BOUNDS.ancMinDb}
                 max={ANC_GAIN_BOUNDS.ancMaxDb}
                 step={0.5}
@@ -332,7 +342,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
               loading={savingGain}
               onClick={() => void applyGain(ancGainDb, ptGainDb)}
             >
-              Apply &amp; Save
+              {t("dsp.applyAndSave")}
             </Button>
             <Button
               size="sm"
@@ -341,7 +351,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
               disabled={savingGain}
               onClick={() => void applyGain(0, 0)}
             >
-              Reset 0 dB
+              {t("dsp.reset0db")}
             </Button>
           </div>
         </div>
@@ -351,28 +361,25 @@ export function ProDspControls({ session }: { session: YfySession }) {
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
-                <Gauge size={14} className="text-teal" /> A2DP Audio Latency
-                Tuner
+                <Gauge size={14} className="text-teal" /> {t("dsp.latencyTitle")}
               </div>
               <div className="text-[12px] text-ink-3">
-                5 ms hardware steps (NVKEY <code className="font-mono">0xE440</code>
-                ). Lower Game Mode to <strong>80 ms</strong> (vs ~125 ms retail
-                AirPods Pro 3) — minimal range tradeoff.
+                {t("dsp.latencyDesc")}
               </div>
             </div>
           </div>
 
           {!latencySupported && loaded ? (
             <div className="text-[12.5px] text-ink-3">
-              This firmware didn&rsquo;t expose NVKEY 0xE440.
+              {t("dsp.latencyUnsupported")}
             </div>
           ) : (
             <>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { label: "Stock (140 / 100 ms)", n: 140, g: 100 },
-                  { label: "Low Latency (120 / 80 ms)", n: 120, g: 80 },
-                  { label: "Ultra Gaming (100 / 70 ms)", n: 100, g: 70 },
+                  { label: t("dsp.presetStock"), n: 140, g: 100 },
+                  { label: t("dsp.presetLowLatency"), n: 120, g: 80 },
+                  { label: t("dsp.presetUltraGaming"), n: 100, g: 70 },
                 ].map((preset) => (
                   <button
                     key={preset.label}
@@ -397,11 +404,11 @@ export function ProDspControls({ session }: { session: YfySession }) {
               <div className="space-y-3">
                 <div>
                   <div className="mb-1 flex items-center justify-between text-[12.5px]">
-                    <span className="text-ink-2">Normal mode latency</span>
+                    <span className="text-ink-2">{t("dsp.normalLatency")}</span>
                     <span className="font-mono text-ink">{normalMs} ms</span>
                   </div>
                   <RangeSlider
-                    label="Normal A2DP latency in ms"
+                    label={t("dsp.normalLatency")}
                     min={A2DP_LATENCY_BOUNDS.normalMinMs}
                     max={A2DP_LATENCY_BOUNDS.normalMaxMs}
                     step={5}
@@ -412,11 +419,11 @@ export function ProDspControls({ session }: { session: YfySession }) {
                 </div>
                 <div>
                   <div className="mb-1 flex items-center justify-between text-[12.5px]">
-                    <span className="text-ink-2">Game Mode latency</span>
+                    <span className="text-ink-2">{t("dsp.gameLatency")}</span>
                     <span className="font-mono text-ink">{gameMs} ms</span>
                   </div>
                   <RangeSlider
-                    label="Game Mode A2DP latency in ms"
+                    label={t("dsp.gameLatency")}
                     min={A2DP_LATENCY_BOUNDS.gameMinMs}
                     max={A2DP_LATENCY_BOUNDS.gameMaxMs}
                     step={5}
@@ -434,7 +441,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
                   loading={savingLatency}
                   onClick={() => void applyLatency(normalMs, gameMs)}
                 >
-                  Save Latency
+                  {t("dsp.saveLatency")}
                 </Button>
                 <Button
                   size="sm"
@@ -448,7 +455,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
                     )
                   }
                 >
-                  Stock 140/100 ms
+                  {t("dsp.stockLatencyBtn")}
                 </Button>
               </div>
             </>
@@ -458,28 +465,24 @@ export function ProDspControls({ session }: { session: YfySession }) {
         {/* 3 · Global Chime / Prompt Volume */}
         <div className="space-y-3 rounded-2xl border border-line bg-well p-4">
           <div className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
-            <Volume2 size={14} className="text-coral" /> Global Chime &amp;
-            Prompt Volume
+            <Volume2 size={14} className="text-coral" /> {t("dsp.chimeTitle")}
           </div>
-          <div className="text-[12px] text-ink-3">
-            Adjust loudness of all connect, ANC, and battery chimes live on both
-            buds (NVKEY <code className="font-mono">0xE084</code>, stock 13/15).
-          </div>
+          <div className="text-[12px] text-ink-3">{t("dsp.chimeDesc")}</div>
           {!chimeSupported && loaded ? (
             <div className="text-[12.5px] text-ink-3">
-              Not reported on this firmware.
+              {t("dsp.chimeUnsupported")}
             </div>
           ) : (
             <>
               <div>
                 <div className="mb-1 flex items-center justify-between text-[12.5px]">
-                  <span className="text-ink-2">Chime level</span>
+                  <span className="text-ink-2">{t("dsp.chimeLevel")}</span>
                   <span className="font-mono text-ink">
                     {chimeLevel} / {CHIME_VOLUME_MAX_LEVEL}
                   </span>
                 </div>
                 <RangeSlider
-                  label="Global chime volume"
+                  label={t("dsp.chimeLevel")}
                   min={0}
                   max={CHIME_VOLUME_MAX_LEVEL}
                   step={1}
@@ -495,7 +498,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
                   loading={savingChime}
                   onClick={() => void applyChimeVol(chimeLevel)}
                 >
-                  Save Chime Level
+                  {t("dsp.saveChimeLevel")}
                 </Button>
                 <Button
                   size="sm"
@@ -504,7 +507,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
                   disabled={savingChime}
                   onClick={() => void applyChimeVol(13)}
                 >
-                  Stock (13)
+                  {t("dsp.stock13")}
                 </Button>
               </div>
             </>
@@ -514,13 +517,9 @@ export function ProDspControls({ session }: { session: YfySession }) {
         {/* 4 · Ear Tip Fit Test & Live Ambient / Wind Sensors */}
         <div className="space-y-3 rounded-2xl border border-line bg-well p-4">
           <div className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
-            <Ear size={14} className="text-teal" /> Ear Tip Fit Test &amp;
-            Ambient Sensors
+            <Ear size={14} className="text-teal" /> {t("dsp.fitTitle")}
           </div>
-          <div className="text-[12px] text-ink-3">
-            Run Airoha&rsquo;s built-in acoustic seal check (keep both buds in
-            your ears) or sample live ambient noise &amp; wind detection.
-          </div>
+          <div className="text-[12px] text-ink-3">{t("dsp.fitDesc")}</div>
 
           <div className="flex flex-wrap gap-2 pt-1">
             <Button
@@ -530,7 +529,7 @@ export function ProDspControls({ session }: { session: YfySession }) {
               loading={fitRunning}
               onClick={() => void handleFitTest()}
             >
-              {fitRunning ? "Testing seal…" : "Run Ear Tip Fit Test"}
+              {fitRunning ? t("dsp.testingSeal") : t("dsp.runFitTest")}
             </Button>
             <Button
               size="sm"
@@ -539,23 +538,25 @@ export function ProDspControls({ session }: { session: YfySession }) {
               loading={envReading}
               onClick={() => void handleEnvRead()}
             >
-              Read Ambient / Wind
+              {t("dsp.readAmbientWind")}
             </Button>
           </div>
 
           {fitResult && (
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {fitBadge("Left", fitResult.left)}
-              {fitBadge("Right", fitResult.right)}
+              {fitBadge(t("common.left"), fitResult.left)}
+              {fitBadge(t("common.right"), fitResult.right)}
             </div>
           )}
 
           {envResult && envResult.supported && (
             <div className="flex flex-wrap gap-1.5 pt-1 text-[11.5px]">
-              <span className="badge">Env level {envResult.level}</span>
+              <span className="badge">
+                {t("dsp.envLevel", { level: envResult.level })}
+              </span>
               {envResult.ffDb !== undefined && (
                 <span className="badge font-mono">
-                  Ambient {envResult.ffDb.toFixed(1)} dB
+                  {t("dsp.ambientDb", { db: envResult.ffDb.toFixed(1) })}
                 </span>
               )}
               {envResult.windDetected !== undefined && (
@@ -565,7 +566,9 @@ export function ProDspControls({ session }: { session: YfySession }) {
                     envResult.windDetected ? "badge-warn" : "badge-ok",
                   )}
                 >
-                  {envResult.windDetected ? "Wind detected" : "Calm (no wind)"}
+                  {envResult.windDetected
+                    ? t("dsp.windDetected")
+                    : t("dsp.calmNoWind")}
                 </span>
               )}
             </div>

@@ -38,6 +38,7 @@ import {
 } from "./ui";
 import { BudGlyph } from "./Earbuds";
 import { cx } from "../util";
+import { useI18n } from "../i18n";
 
 const HEAD_ACCEPT_OPTIONS: SegOption<HrHeadGestureAction>[] = [
   { value: "nod", label: "Nod accepts" },
@@ -111,6 +112,7 @@ export function HrInfoStrip() {
  */
 export function HrExtras() {
   const { session, act, patchHrSettings, pending, toast } = useSession();
+  const { t } = useI18n();
   const isHr = session?.chipset === "hr";
   const hrSession = isHr ? session : null;
   const settings = hrSession?.settings ?? null;
@@ -259,7 +261,7 @@ export function HrExtras() {
           className="lg:col-span-7"
           icon={Waves}
           eyebrow="BullSuper AT · AT+CF= & AT+CG="
-          title="Noise Control Strength"
+          title={t("extras.hrNoiseStrengthTitle")}
         >
           <p className="text-[13.5px] leading-relaxed text-ink-2">
             Fine-tune cancellation depth and transparency pass-through level.
@@ -270,20 +272,20 @@ export function HrExtras() {
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-[13.5px] font-medium">
                   <Headphones size={15} className="text-ink-2" />
-                  ANC Strength
+                  {t("extras.hrAncStrength")}
                   {settings.ancMode === "anc" && (
-                    <span className="badge badge-ok">Active</span>
+                    <span className="badge badge-ok">{t("common.active")}</span>
                   )}
                 </span>
                 <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
                   {pending.hrAncStr && (
-                    <span className="text-[11px] text-ink-3">saving…</span>
+                    <span className="text-[11px] text-ink-3">{t("common.saving")}</span>
                   )}
                   {ancStrength}%
                 </span>
               </div>
               <RangeSlider
-                label="ANC strength"
+                label={t("extras.hrAncStrength")}
                 min={0}
                 max={100}
                 value={ancStrength}
@@ -300,14 +302,14 @@ export function HrExtras() {
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-[13.5px] font-medium">
                   <Ear size={15} className="text-ink-2" />
-                  Transparency Level
+                  {t("extras.hrTransLevel")}
                   {settings.ancMode === "transparency" && (
-                    <span className="badge badge-ok">Active</span>
+                    <span className="badge badge-ok">{t("common.active")}</span>
                   )}
                 </span>
                 <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
                   {pending.hrTransStr && (
-                    <span className="text-[11px] text-ink-3">saving…</span>
+                    <span className="text-[11px] text-ink-3">{t("common.saving")}</span>
                   )}
                   {transStrength}%
                 </span>
@@ -333,12 +335,12 @@ export function HrExtras() {
         className={info.supportsAnc ? "lg:col-span-5" : "lg:col-span-12"}
         icon={SlidersHorizontal}
         eyebrow="BullSuper AT · CH / CK / CL / CO"
-        title="Audio & Extra Features"
+        title={t("extras.hrAudioExtrasTitle")}
       >
         <div className="mb-4">
-          <div className="eyebrow mb-2">Built-in EQ preset · AT+CH=</div>
+          <div className="eyebrow mb-2">{t("eq.builtInEqPreset")} · AT+CH=</div>
           <Select
-            label="BullSuper EQ preset"
+            label={t("eq.builtInEqPreset")}
             value={settings.eqPreset}
             options={eqOptions}
             pending={pending.hrEq}
@@ -357,8 +359,8 @@ export function HrExtras() {
         <div className="divide-y divide-line border-t border-line">
           <ToggleRow
             icon={Gamepad2}
-            title="Game Mode"
-            desc="Low-latency audio for gaming (AT+CL=)."
+            title={t("controls.gameMode")}
+            desc={t("controls.gameModeDesc")}
             checked={settings.gameMode}
             pending={pending.hrGame}
             onChange={(v) =>
@@ -367,8 +369,8 @@ export function HrExtras() {
           />
           <ToggleRow
             icon={Mic}
-            title="Voice Wake"
-            desc="Wake your voice assistant hands-free (AT+CK=)."
+            title={t("controls.voiceWake")}
+            desc={t("controls.voiceWakeDesc")}
             checked={settings.voiceWake}
             pending={pending.hrVoice}
             onChange={(v) =>
@@ -377,8 +379,8 @@ export function HrExtras() {
           />
           <ToggleRow
             icon={Smartphone}
-            title="iOS Connect Popup"
-            desc="Show the connect card on nearby iPhones (AT+CO=). May reboot buds."
+            title={t("controls.popupTitle")}
+            desc={t("controls.popupShowDesc")}
             checked={settings.popupEnabled}
             pending={pending.hrPopup}
             onChange={(v) =>
@@ -386,7 +388,7 @@ export function HrExtras() {
                 "hrPopup",
                 { popupEnabled: v },
                 (hr) => hr.setPopup(v),
-                v ? "Popup turned on" : "Popup turned off",
+                v ? t("controls.popupTurnedOn") : t("controls.popupTurnedOff"),
               )
             }
           />
@@ -394,7 +396,7 @@ export function HrExtras() {
 
         <div className="mt-4 border-t border-line pt-4">
           <div className="eyebrow mb-2.5">
-            Answer calls with · AT+YES= & AT+NO=
+            {t("controls.answerCallsWith")} · AT+YES= & AT+NO=
           </div>
           <Segmented
             label="Head gesture that accepts a call"
@@ -420,7 +422,7 @@ export function HrExtras() {
         className="lg:col-span-12"
         icon={Hand}
         eyebrow="BullSuper AT · AT+CI= & AT+CJ="
-        title="Stem Controls & Press Sensitivity"
+        title={t("extras.hrStemPressTitle")}
       >
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
           {/* Stem action remapping + ANC cycle mask */}

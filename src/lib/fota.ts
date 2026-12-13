@@ -67,7 +67,7 @@ export function classifyAirohaChipFamily(
   const u = chip.toUpperCase();
   if (/AB157\d|AB158\d/.test(u)) return "AB157x";
   if (/AB156[58]|MT\d{4}/.test(u)) return "AB1568";
-  if (/AB1562/.test(u)) return "AB1562";
+  if (/AB156[123]/.test(u)) return "AB1562";
   if (/AB155\d/.test(u)) return "AB155x";
   return "unknown";
 }

@@ -21,6 +21,7 @@ import {
 } from "./Earbuds";
 import { CHIP_THEME, ChipBadge, ChipLogo } from "./Chipset";
 import { cx } from "../util";
+import { useI18n, type MessageKey } from "../i18n";
 
 const FIND_ME_MS = 8000;
 /** Left/right gap (points) worth pointing out, only while both buds are discharging. */
@@ -31,11 +32,11 @@ const BATTERY_FRESH_MS = 2 * 60_000;
 
 type BatterySource = BatterySnapshot["batterySource"];
 
-const SOURCE_LABEL: Record<BatterySource, string> = {
-  check: "device check",
-  event: "live update",
-  race: "per-bud query",
-  unavailable: "not reported",
+const SOURCE_LABEL_KEY: Record<BatterySource, MessageKey> = {
+  check: "hero.sourceCheck",
+  event: "hero.sourceEvent",
+  race: "hero.sourceRace",
+  unavailable: "hero.sourceUnavailable",
 };
 
 const SOURCE_HINT: Record<BatterySource, string> = {
@@ -69,6 +70,7 @@ export function DeviceHero() {
     setQcOpen,
     fotaLock,
   } = useSession();
+  const { t } = useI18n();
   const [chiming, setChiming] = useState(false);
   const stopTimer = useRef<number | null>(null);
   const sessionId = session?.id ?? null;
@@ -200,18 +202,18 @@ export function DeviceHero() {
     charging: boolean | null;
   }> = b.hasLR
     ? [
-        { label: "Left", value: b.left, kind: "L", charging: charging.left },
-        { label: "Right", value: b.right, kind: "R", charging: charging.right },
-        { label: "Case", value: b.case, kind: "case", charging: charging.case },
+        { label: t("common.left"), value: b.left, kind: "L", charging: charging.left },
+        { label: t("common.right"), value: b.right, kind: "R", charging: charging.right },
+        { label: t("common.case"), value: b.case, kind: "case", charging: charging.case },
       ]
     : [
         // Role readings can't say which side is which, so charging stays unknown.
-        { label: "Primary", value: b.primary, kind: "L", charging: null },
-        { label: "Partner", value: b.partner, kind: "R", charging: null },
+        { label: t("common.primary"), value: b.primary, kind: "L", charging: null },
+        { label: t("common.partner"), value: b.partner, kind: "R", charging: null },
         ...(b.case !== null
           ? [
               {
-                label: "Case",
+                label: t("common.case"),
                 value: b.case,
                 kind: "case" as const,
                 charging: charging.case,
@@ -298,11 +300,13 @@ export function DeviceHero() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               {view.isDemo ? (
-                <span className="badge badge-warn">Demo · simulated earbuds</span>
+                <span className="badge badge-warn">{t("hero.demoSimulated")}</span>
               ) : (
                 <>
-                  <span className="badge badge-ok"><span className="dot dot-live" /> Connected</span>
-                  <span className="badge">Bluetooth SPP</span>
+                  <span className="badge badge-ok">
+                    <span className="dot dot-live" /> {t("header.connected")}
+                  </span>
+                  <span className="badge">{t("hero.bluetoothSpp")}</span>
                 </>
               )}
               <ChipBadge
@@ -310,14 +314,14 @@ export function DeviceHero() {
                 icon={view.chipIcon}
                 label={
                   session.chipset === "huilian"
-                    ? "Huilian · StarFun"
+                    ? t("chipset.hlFull")
                     : session.chipset === "hr"
-                      ? "HR · BullSuper"
-                      : "TigerBuilder · YFY"
+                      ? t("chipset.hrFull")
+                      : t("chipset.tbFull")
                 }
               />
               {unpatched && (
-                <span className="badge badge-warn">865.10 unpatched</span>
+                <span className="badge badge-warn">{t("hero.unpatched86510")}</span>
               )}
             </div>
             <h1 className="mt-3 text-[26px] leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-[30px]">
@@ -325,14 +329,14 @@ export function DeviceHero() {
             </h1>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <span className="chip">
-                <b>FW</b>
-                {view.firmware ?? "unknown"}
+                <b>{t("hero.fw")}</b>
+                {view.firmware ?? t("common.unknown")}
               </span>
               <button
                 type="button"
                 className="chip hover:border-line-strong"
                 onClick={() => setModelsOpen(true)}
-                title="Show compatibility"
+                title={t("hero.showCompat")}
               >
                 <ChipLogo
                   family={view.family}
@@ -340,30 +344,30 @@ export function DeviceHero() {
                   size={14}
                   className="-ml-0.5"
                 />
-                <b>Chip</b>
+                <b>{t("hero.chip")}</b>
                 {view.chipLabel}
               </button>
               {view.sdk && (
                 <span className="chip">
-                  <b>SDK</b>
+                  <b>{t("hero.sdk")}</b>
                   {view.sdk}
                 </span>
               )}
               {view.modelNumber && session.chipset === "yfy" && (
                 <span className="chip">
-                  <b>Model</b>
+                  <b>{t("hero.model")}</b>
                   {view.modelNumber}
                 </span>
               )}
               {view.buildDate && (
                 <span className="chip">
-                  <b>Built</b>
+                  <b>{t("hero.built")}</b>
                   {view.buildDate}
                 </span>
               )}
               {view.mac && (
                 <span className="chip">
-                  <b>MAC</b>
+                  <b>{t("hero.mac")}</b>
                   {view.mac}
                 </span>
               )}
@@ -414,10 +418,15 @@ export function DeviceHero() {
                     )}
                   />
                   {pending.battery
-                    ? "Reading battery…"
+                    ? t("hero.readingBattery")
                     : source === "unavailable"
-                      ? "Battery not reported"
-                      : `Updated ${formatBatteryAge(updatedAt, now)} · ${stale ? "may be out of date" : SOURCE_LABEL[source]}`}
+                      ? t("hero.batteryNotReported")
+                      : t("hero.updated", {
+                          age: formatBatteryAge(updatedAt, now) ?? "",
+                          detail: stale
+                            ? t("hero.mayBeStale")
+                            : t(SOURCE_LABEL_KEY[source]),
+                        })}
                 </span>
               )}
               {low.length > 0 && (
@@ -426,7 +435,9 @@ export function DeviceHero() {
                   title={`At or below ${LOW_BATTERY_PERCENT}% and not charging.`}
                 >
                   <BatteryLow size={12} />
-                  Low · {low.map((r) => `${r.label} ${r.value}%`).join(" · ")}
+                  {t("hero.lowBattery", {
+                    items: low.map((r) => `${r.label} ${r.value}%`).join(" · "),
+                  })}
                 </span>
               )}
               {showGap && (
@@ -434,7 +445,7 @@ export function DeviceHero() {
                   className="badge badge-warn"
                   title={`Left ${b.left}% and right ${b.right}% differ by ${gap} points while both are discharging.`}
                 >
-                  L/R differ by {gap} pts
+                  {t("hero.lrGap", { gap })}
                 </span>
               )}
             </div>
@@ -461,9 +472,7 @@ export function DeviceHero() {
             {view.linked ? <Link2 size={12} /> : <Unlink size={12} />}
           </span>
           <span className="min-w-0">
-            {view.linked
-              ? "Both buds linked. Changes reach left and right."
-              : "Partner bud not linked. Settings reach the primary bud only; take both buds out."}
+            {view.linked ? t("hero.bothLinked") : t("hero.partnerNotLinked")}
           </span>
           <span className="hidden items-center gap-1 text-ink-3 xl:inline-flex">
             · <BadgeCheck size={13} className="text-ok" /> {view.verifiedLabel}
@@ -477,14 +486,10 @@ export function DeviceHero() {
               icon={BellRing}
               loading={pending.findme}
               disabled={fotaLock}
-              title={
-                fotaLock
-                  ? "Finish or cancel the firmware update first"
-                  : undefined
-              }
+              title={fotaLock ? t("tabs.fotaLockHint") : undefined}
               onClick={() => void toggleChime()}
             >
-              {chiming ? "Stop chime" : "Find My Buds"}
+              {chiming ? t("hero.stopChime") : t("hero.findMyBuds")}
             </Button>
           )}
           <Button
@@ -493,7 +498,7 @@ export function DeviceHero() {
             icon={Share2}
             onClick={() => setQcOpen(true)}
           >
-            Share QC Card
+            {t("hero.shareQcCard")}
           </Button>
           <Button
             size="sm"
@@ -502,12 +507,8 @@ export function DeviceHero() {
             loading={pending.battery}
             disabled={fotaLock}
             onClick={() => void handleRefreshBattery()}
-            aria-label="Refresh battery"
-            title={
-              fotaLock
-                ? "Finish or cancel the firmware update first"
-                : "Refresh battery"
-            }
+            aria-label={t("hero.refreshBattery")}
+            title={fotaLock ? t("tabs.fotaLockHint") : t("hero.refreshBattery")}
             className="!px-2.5"
           />
           <Button
@@ -515,14 +516,10 @@ export function DeviceHero() {
             variant="ghost"
             icon={Power}
             disabled={fotaLock}
-            title={
-              fotaLock
-                ? "Cancel the firmware update before disconnecting"
-                : undefined
-            }
+            title={fotaLock ? t("hero.disconnectFotaWarn") : undefined}
             onClick={() => void disconnect()}
           >
-            {view.isDemo ? "Exit demo" : "Disconnect"}
+            {view.isDemo ? t("hero.exitDemo") : t("hero.disconnect")}
           </Button>
         </div>
       </div>

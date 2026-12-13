@@ -93,6 +93,9 @@ export function resolveModel(
     }
     const urls = getFlyccFotaUrls(versionOrCompany);
     if (urls) {
+      if (urls.project === "S62" || urls.project === "S65") {
+        return SUPPORTED_MODELS.find((m) => m.id === "airpods4-v3-tb") ?? null;
+      }
       const matched = SUPPORTED_MODELS.find((m) => m.yfyProject === urls.project);
       if (matched) return matched;
     }
@@ -108,6 +111,12 @@ export function resolveModel(
     /AB1562/i.test(chipBlob)
   ) {
     return SUPPORTED_MODELS.find((m) => m.id === "pro2-v52-tb") ?? null;
+  }
+  if (/^A256[45]$/i.test(modelNum) && /AB1562/i.test(chipBlob)) {
+    return SUPPORTED_MODELS.find((m) => m.id === "airpods3-v1e-tb") ?? null;
+  }
+  if (/^A203[12]$/i.test(modelNum) && /AB1562/i.test(chipBlob)) {
+    return SUPPORTED_MODELS.find((m) => m.id === "airpods2-v3e-tb") ?? null;
   }
   return null;
 }

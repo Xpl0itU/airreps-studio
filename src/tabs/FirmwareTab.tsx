@@ -65,6 +65,7 @@ import { HuilianFotaCard } from "../components/HuilianFotaCard";
 import { HrFotaCard } from "../components/HrFotaCard";
 import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
+import { useI18n, type MessageKey } from "../i18n";
 import { copyText, cx, formatBytes, hex32 } from "../util";
 
 type FlashState =
@@ -75,15 +76,15 @@ type FlashState =
   | { phase: "done"; progress: FotaProgress }
   | { phase: "error"; message: string; progress: FotaProgress | null };
 
-const STEPS: Array<{ label: string; stages: FotaProgress["stage"][] }> = [
+const STEPS: Array<{ labelKey: MessageKey; stages: FotaProgress["stage"][] }> = [
   {
-    label: "Verify",
+    labelKey: "firmware.stepVerify",
     stages: ["preflight", "query-partition", "start-transaction"],
   },
-  { label: "Erase", stages: ["erase"] },
-  { label: "Write", stages: ["program"] },
-  { label: "Integrity", stages: ["integrity-check"] },
-  { label: "Commit", stages: ["ready-to-commit", "committing", "complete"] },
+  { labelKey: "firmware.stepErase", stages: ["erase"] },
+  { labelKey: "firmware.stepWrite", stages: ["program"] },
+  { labelKey: "firmware.stepIntegrity", stages: ["integrity-check"] },
+  { labelKey: "firmware.stepCommit", stages: ["ready-to-commit", "committing", "complete"] },
 ];
 
 function stepIndex(stage: FotaProgress["stage"]): number {
@@ -120,10 +121,11 @@ function ChimeAudition({
   previews: ChimePreview[];
   player: ChimePlayer;
 }) {
+  const { t } = useI18n();
   return (
     <div className="mt-3.5">
       <div className="eyebrow mb-2 flex items-center gap-1.5">
-        <Volume2 size={12} /> Audition chimes
+        <Volume2 size={12} /> {t("firmware.auditionChimes")}
       </div>
       <div className="flex flex-wrap gap-1.5">
         {previews.map((c) => {
@@ -159,9 +161,10 @@ function ChimeAudition({
 }
 
 function RecommendedBadge() {
+  const { t } = useI18n();
   return (
     <span className="badge badge-rec">
-      <Sparkles size={11} /> Recommended
+      <Sparkles size={11} /> {t("firmware.recommended")}
     </span>
   );
 }
@@ -204,6 +207,7 @@ async function fetchWithProgress(
 export function FirmwareTab() {
   const { session, toast, setFotaLock, refreshBattery, pending } =
     useSession();
+  const { t } = useI18n();
   const [file, setFile] = useState<File | null>(null);
   const [data, setData] = useState<Uint8Array | null>(null);
   const [dualSideData, setDualSideData] = useState<{
@@ -269,7 +273,7 @@ export function FirmwareTab() {
       sessionChipset: session?.chipset ?? null,
       connectedProject,
       entryChipset: model?.chipset,
-      entryProject: model?.yfyProject,
+      entryProject: entry.targetProject ?? model?.yfyProject,
     });
   };
   const visibleCatalog = COMMUNITY_FIRMWARES.filter((fw) => {
@@ -492,36 +496,105 @@ export function FirmwareTab() {
     await loadBytes(f, new Uint8Array(await f.arrayBuffer()), null);
   };
 
+  const hasBundledBinary = (entry: CommunityFirmwareEntry): boolean =>
+    Boolean(entry.bundledUrl || (entry.bundledLeftUrl && entry.bundledRightUrl));
+
   const loadFromCatalog = async (entry: CommunityFirmwareEntry) => {
-    if (busy || !entry.bundledUrl || fetching) return;
+    if (busy || !hasBundledBinary(entry) || fetching) return;
     setFetching({ id: entry.id, loaded: 0, total: 0 });
     try {
-      const bytes = await fetchWithProgress(entry.bundledUrl, (loaded, total) =>
-        setFetching({ id: entry.id, loaded, total }),
-      );
-      const name = entry.bundledUrl.split("?")[0].split("/").pop() || `${entry.version}.bin`;
-      const parsed = await loadBytes(
-        new File([bytes], name, { type: "application/octet-stream" }),
-        bytes,
-        entry,
-      );
-      if (parsed) {
-        const shaMatch =
-          !entry.sha256 ||
-          parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
-        toast(
-          parsed.sha256Valid && shaMatch
-            ? {
-                tone: "success",
-                title: `${entry.version} loaded & verified`,
-                body: "SHA-256 matches the AirReps catalog.",
-              }
-            : {
-                tone: "error",
-                title: "Verification failed",
-                body: "This download doesn’t match the catalog hash. Don’t flash it.",
-              },
+      if (entry.bundledLeftUrl && entry.bundledRightUrl) {
+        const leftBytes = await fetchWithProgress(
+          entry.bundledLeftUrl,
+          (loaded, total) => setFetching({ id: entry.id, loaded, total: total * 2 }),
         );
+        const rightBytes = await fetchWithProgress(
+          entry.bundledRightUrl,
+          (loaded, total) =>
+            setFetching({
+              id: entry.id,
+              loaded: leftBytes.length + loaded,
+              total: leftBytes.length + (total || leftBytes.length),
+            }),
+        );
+        const leftName =
+          entry.bundledLeftUrl.split("?")[0].split("/").pop() ||
+          `${entry.version}_L.bin`;
+        const rightName =
+          entry.bundledRightUrl.split("?")[0].split("/").pop() ||
+          `${entry.version}_R.bin`;
+        const rightParsed = await parseFotaPackage(rightBytes);
+        const rightShaMatch =
+          !entry.rightSha256 ||
+          rightParsed.headerSha256.toLowerCase() ===
+            entry.rightSha256.toLowerCase();
+        if (!rightParsed.sha256Valid || !rightShaMatch) {
+          throw new Error(
+            "Right-bud catalog binary failed SHA-256 verification. Don’t flash it.",
+          );
+        }
+        const parsed = await loadBytes(
+          new File([leftBytes], leftName, { type: "application/octet-stream" }),
+          leftBytes,
+          entry,
+        );
+        if (parsed) {
+          const leftShaMatch =
+            !entry.sha256 ||
+            parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
+          if (parsed.sha256Valid && leftShaMatch) {
+            setDualSideData({
+              left: leftBytes,
+              right: rightBytes,
+              leftName,
+              rightName,
+            });
+          }
+          toast(
+            parsed.sha256Valid && leftShaMatch
+              ? {
+                  tone: "success",
+                  title: `${entry.version} L + R loaded & verified`,
+                  body: "Both Left and Right SHA-256 hashes match the AirReps catalog.",
+                }
+              : {
+                  tone: "error",
+                  title: "Verification failed",
+                  body: "Left-bud download doesn’t match the catalog hash. Don’t flash it.",
+                },
+          );
+        }
+      } else if (entry.bundledUrl) {
+        const bytes = await fetchWithProgress(
+          entry.bundledUrl,
+          (loaded, total) => setFetching({ id: entry.id, loaded, total }),
+        );
+        const name =
+          entry.bundledUrl.split("?")[0].split("/").pop() ||
+          `${entry.version}.bin`;
+        const parsed = await loadBytes(
+          new File([bytes], name, { type: "application/octet-stream" }),
+          bytes,
+          entry,
+        );
+        if (parsed) {
+          const shaMatch =
+            !entry.sha256 ||
+            parsed.headerSha256.toLowerCase() === entry.sha256.toLowerCase();
+          toast(
+            parsed.sha256Valid && shaMatch
+              ? {
+                  tone: "success",
+                  title: `${entry.version} loaded & verified`,
+                  body: "SHA-256 matches the AirReps catalog.",
+                }
+              : {
+                  tone: "error",
+                  title: "Verification failed",
+                  body: "This download doesn’t match the catalog hash. Don’t flash it.",
+                },
+          );
+        }
       }
       window.setTimeout(
         () =>
@@ -863,7 +936,7 @@ export function FirmwareTab() {
     const mine = fetching?.id === entry.id;
     const loaded = catalogEntry?.id === entry.id && pkg !== null;
     const compatible = isEntryCompatible(entry);
-    const entryProj = modelOf(entry.modelId)?.yfyProject;
+    const entryProj = entry.targetProject ?? modelOf(entry.modelId)?.yfyProject;
     const pct =
       mine && fetching.total > 0
         ? Math.round((fetching.loaded / fetching.total) * 100)
@@ -874,7 +947,10 @@ export function FirmwareTab() {
           className={cx("badge badge-warn", className)}
           title={`This build targets ${entryProj ?? entry.modelId}, while your earbuds are ${connectedFilterLabel ?? "another chipset"}. Cross-model flashing is blocked for safety.`}
         >
-          <ShieldAlert size={12} /> For {modelName(entry.modelId).replace(/^AirPods /, "")}{entryProj ? ` (${entryProj})` : ""}
+          <ShieldAlert size={12} />{" "}
+          {t("firmware.forOtherModel", {
+            model: `${modelName(entry.modelId).replace(/^AirPods /, "")}${entryProj ? ` (${entryProj})` : ""}`,
+          })}
         </span>
       );
     }
@@ -896,10 +972,10 @@ export function FirmwareTab() {
         }
       >
         {mine
-          ? `Loading${pct !== null ? ` ${pct}%` : "…"}`
+          ? t("firmware.loadingPct", { pct: pct !== null ? ` ${pct}%` : "…" })
           : loaded
-            ? "Loaded & verified · go to Flash"
-            : "Load & Verify Directly"}
+            ? t("firmware.loadedGoToFlash")
+            : t("firmware.loadAndVerify")}
       </Button>
     );
   };
@@ -911,12 +987,10 @@ export function FirmwareTab() {
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
           <div>
             <div className="font-medium text-[#f6d48f]">
-              You’re on stock 865.10, so popup writes won’t stick.
+              {t("firmware.unpatchedTitle")}
             </div>
             <div className="mt-0.5 opacity-85">
-              Load the recommended 865.10.ULTRA build below to restore the
-              popup. It is checked against its SHA-256 and target chip before
-              anything is written.
+              {t("firmware.unpatchedBody")}
             </div>
           </div>
         </div>
@@ -932,8 +1006,8 @@ export function FirmwareTab() {
         {/* Installed */}
         <Card
           icon={Cpu}
-          eyebrow="Installed"
-          title="Current firmware"
+          eyebrow={t("firmware.installedEyebrow")}
+          title={t("firmware.currentFirmware")}
           className="self-start lg:sticky lg:top-[88px]"
         >
           {view ? (
@@ -1011,7 +1085,7 @@ export function FirmwareTab() {
                 <div className="mt-5 border-t border-line pt-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="eyebrow flex items-center gap-1.5">
-                      <CloudDownload size={12} /> Official FlyCC OTA
+                      <CloudDownload size={12} /> {t("firmware.officialFlyccOta")}
                     </div>
                     <Button
                       size="sm"
@@ -1022,20 +1096,18 @@ export function FirmwareTab() {
                       onClick={() => void runFlyccOtaCheck()}
                     >
                       {otaChecking
-                        ? "Checking…"
+                        ? t("common.checking")
                         : otaResult
-                          ? "Re-check"
-                          : "Check official update"}
+                          ? t("common.recheck")
+                          : t("firmware.checkOfficialUpdate")}
                     </Button>
                   </div>
 
                   {!otaResult && !otaError && (
                     <p className="mt-2 text-[12.5px] leading-relaxed text-ink-3">
-                      Checks FlyCC’s live server for official builds matching{" "}
-                      <span className="font-mono text-ink-2">
-                        {urls?.project ?? info.firmwareVersion}
-                      </span>{" "}
-                      (Pro 3, Pro 2 V5.3/V5.2, AirPods 4, AirPods Max).
+                      {t("firmware.officialCheckHint", {
+                        project: urls?.project ?? info.firmwareVersion,
+                      })}
                     </p>
                   )}
 
@@ -1051,8 +1123,8 @@ export function FirmwareTab() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-medium text-ink">
                           {otaResult.isUpdateAvailable
-                            ? `Official update available`
-                            : `Official server checked`}
+                            ? t("firmware.officialUpdateAvailable")
+                            : t("firmware.officialServerChecked")}
                         </div>
                         <span
                           className={cx(
@@ -1060,18 +1132,18 @@ export function FirmwareTab() {
                             otaResult.isUpdateAvailable ? "badge-teal" : "badge-ok",
                           )}
                         >
-                          {otaResult.latestVersion ?? "Up to date"}
+                          {otaResult.latestVersion ?? t("firmware.upToDate")}
                         </span>
                       </div>
                       <div className="mt-1 text-[12px] text-ink-3">
-                        Project{" "}
+                        {t("firmware.project")}{" "}
                         <span className="font-mono text-ink-2">{otaResult.project}</span>
                         {" · "}
                         {otaResult.mode === "dual-lr"
-                          ? "Dual L+R package"
+                          ? t("firmware.pkgDualLr")
                           : otaResult.mode === "single-rofs"
-                            ? "Single-unit headset package"
-                            : "Unified TWS package"}
+                            ? t("firmware.pkgSingleRofs")
+                            : t("firmware.pkgUnifiedTws")}
                         {otaResult.releaseNotes ? ` · ${otaResult.releaseNotes}` : ""}
                       </div>
                       {otaResult.files.length > 0 && (
@@ -1085,14 +1157,16 @@ export function FirmwareTab() {
                             onClick={() => void downloadOfficialFlycc(otaResult)}
                           >
                             {otaDownloading
-                              ? `Downloading ${otaDownloading.label}${
-                                  otaDownloading.total > 0
-                                    ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
-                                    : "…"
-                                }`
+                              ? t("firmware.downloading", {
+                                  label: otaDownloading.label,
+                                  pct:
+                                    otaDownloading.total > 0
+                                      ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
+                                      : "…",
+                                })
                               : otaResult.mode === "dual-lr"
-                                ? "Download & load official L + R .bin"
-                                : "Download & load official .bin"}
+                                ? t("firmware.downloadOfficialLr")
+                                : t("firmware.downloadOfficialSingle")}
                           </Button>
                         </div>
                       )}
@@ -1116,7 +1190,7 @@ export function FirmwareTab() {
                 <div className="mt-5 border-t border-line pt-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="eyebrow flex items-center gap-1.5">
-                      <ShieldCheck size={12} /> On-bud SHA-256
+                      <ShieldCheck size={12} /> {t("firmware.onBudSha256")}
                     </div>
                     <Button
                       size="sm"
@@ -1127,18 +1201,16 @@ export function FirmwareTab() {
                       onClick={() => void runVerifyInstalled()}
                     >
                       {verifying
-                        ? "Hashing flash…"
+                        ? t("firmware.hashingFlash")
                         : verifyResult
-                          ? "Re-verify"
-                          : "Verify SHA-256"}
+                          ? t("firmware.reverify")
+                          : t("firmware.verifySha256")}
                     </Button>
                   </div>
 
                   {!verifyResult && !verifyError && (
                     <p className="mt-2 text-[12.5px] leading-relaxed text-ink-3">
-                      Reads the active CM4 &amp; ROFS flash hashes directly from
-                      both buds (RACE <code className="font-mono">0x0431</code>)
-                      to confirm whether you’re on the latest community build.
+                      {t("firmware.verifyHint")}
                     </p>
                   )}
 
@@ -1187,14 +1259,14 @@ export function FirmwareTab() {
                           <div className="min-w-0 flex-1">
                             <div className="font-medium text-ink">
                               {verifyResult.status === "latest"
-                                ? "Up to date · latest community build"
+                                ? t("firmware.statusLatest")
                                 : verifyResult.status === "outdated-community"
-                                  ? "Update available · older build installed"
+                                  ? t("firmware.statusOutdated")
                                   : verifyResult.status === "stock"
-                                    ? "Verified official stock build"
+                                    ? t("firmware.statusStock")
                                     : verifyResult.status === "unrecognized"
-                                      ? "Custom or unrecognized build"
-                                      : "On-bud SHA-256 check unavailable"}
+                                      ? t("firmware.statusUnrecognized")
+                                      : t("firmware.statusUnsupported")}
                             </div>
                             <div className="mt-0.5 text-ink-2">
                               {verifyResult.detail}
@@ -1335,10 +1407,10 @@ export function FirmwareTab() {
           icon={Layers}
           eyebrow={
             connectedFilterLabel
-              ? `Catalog · matched to ${connectedFilterLabel}`
-              : "Catalog"
+              ? t("firmware.catalogMatchedEyebrow", { target: connectedFilterLabel })
+              : t("firmware.catalogEyebrow")
           }
-          title="Official & community builds"
+          title={t("firmware.catalogTitle")}
           actions={
             catalogModels.length > 1 ? (
               <div className="flex flex-wrap items-center gap-1.5">
@@ -1352,7 +1424,9 @@ export function FirmwareTab() {
                       : "border-line bg-well text-ink-3 hover:text-ink-2",
                   )}
                 >
-                  {connectedFilterLabel ? `For my buds (${connectedFilterLabel})` : "All models"}
+                  {connectedFilterLabel
+                    ? t("firmware.forMyBuds", { target: connectedFilterLabel })
+                    : t("firmware.allModels")}
                 </button>
                 {catalogModels.map((mid) => {
                   const m = modelOf(mid);
@@ -1394,7 +1468,7 @@ export function FirmwareTab() {
             {/* Featured Recommended build(s) */}
             {recommendedCatalog.length > 0 && (
               <div className="space-y-2.5">
-                <div className="eyebrow">Recommended</div>
+                <div className="eyebrow">{t("firmware.recommended")}</div>
                 {recommendedCatalog.map((fw) => {
                   const model = modelOf(fw.modelId);
                   const { code, subtitle } = splitVersion(fw.version);
@@ -1492,7 +1566,7 @@ export function FirmwareTab() {
                             />
                           )}
                           <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                            {fw.bundledUrl ? (
+                            {hasBundledBinary(fw) ? (
                               loadButton(fw, "sm")
                             ) : (
                               <Button
@@ -1548,7 +1622,7 @@ export function FirmwareTab() {
             {/* Official Stock / Revert builds */}
             {officialCatalog.length > 0 && (
               <div className="space-y-2">
-                <div className="eyebrow">Official Stock / Revert</div>
+                <div className="eyebrow">{t("firmware.officialStockRevert")}</div>
                 <div className="overflow-hidden rounded-xl border border-line bg-well">
                   {officialCatalog.map((fw, idx) => {
                     const model = modelOf(fw.modelId);
@@ -1602,7 +1676,7 @@ export function FirmwareTab() {
                               <Download size={13} />
                             </a>
                           )}
-                          {fw.bundledUrl && loadButton(fw, "sm")}
+                          {hasBundledBinary(fw) && loadButton(fw, "sm")}
                         </div>
                       </div>
                     );
@@ -1614,7 +1688,7 @@ export function FirmwareTab() {
             {/* Other Community Mods */}
             {otherModCatalog.length > 0 && (
               <div className="space-y-2">
-                <div className="eyebrow">Other Community Mods</div>
+                <div className="eyebrow">{t("firmware.otherCommunityMods")}</div>
                 <div className="overflow-hidden rounded-xl border border-line bg-well">
                   {otherModCatalog.map((fw, idx) => {
                     const model = modelOf(fw.modelId);
@@ -1663,7 +1737,7 @@ export function FirmwareTab() {
                                 {fw.sha256.slice(0, 6)}…
                               </Button>
                             )}
-                            {fw.bundledUrl && loadButton(fw, "sm")}
+                            {hasBundledBinary(fw) && loadButton(fw, "sm")}
                           </div>
                         </div>
                         {(fw.chimePreviews?.length || fw.features.length > 0) && (
@@ -1760,17 +1834,17 @@ export function FirmwareTab() {
           icon={HardDriveDownload}
           eyebrow={
             isMaxHeadset
-              ? "Single-unit FOTA (AirPods Max)"
+              ? t("firmware.eyebrowMax")
               : isDeviceAb1562
-                ? "Dual-bud AB1562 TWS FOTA"
-                : "Dual-bud TWS FOTA"
+                ? t("firmware.eyebrowAb1562")
+                : t("firmware.eyebrowTws")
           }
-          title="Update firmware"
+          title={t("firmware.updateFirmware")}
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             {/* 1. Package */}
             <div>
-              <div className="eyebrow mb-3">1 · Package</div>
+              <div className="eyebrow mb-3">{t("firmware.stepPackage")}</div>
               {!file ? (
                 <div className="grid gap-3">
                   <div
@@ -1791,11 +1865,10 @@ export function FirmwareTab() {
                       <FileUp size={18} />
                     </span>
                     <div className="text-[14px] font-medium">
-                      Pick a build from the catalog above, or drop a custom .bin
+                      {t("firmware.dropOrPickTitle")}
                     </div>
                     <div className="mt-1 text-[12.5px] text-ink-3">
-                      Checked locally: SHA-256, target chip and mover regions.
-                      Nothing is uploaded.
+                      {t("firmware.dropOrPickDesc")}
                     </div>
                     <div className="mt-3.5 flex flex-wrap justify-center gap-2">
                       <Button
@@ -1803,7 +1876,7 @@ export function FirmwareTab() {
                         icon={FileUp}
                         onClick={() => inputRef.current?.click()}
                       >
-                        Choose file
+                        {t("firmware.chooseFile")}
                       </Button>
                       {session?.kind === "demo" && yfy && (
                         <Button
@@ -2000,7 +2073,7 @@ export function FirmwareTab() {
 
             {/* 2. Pre-flight + 3. Flash */}
             <div>
-              <div className="eyebrow mb-1">2 · Pre-flight</div>
+              <div className="eyebrow mb-1">{t("firmware.stepPreflight")}</div>
               <ul className="divide-y divide-line">
                 <CheckItem
                   ok={Boolean(yfy) && (isMaxHeadset || linked)}
@@ -2086,14 +2159,10 @@ export function FirmwareTab() {
                   disabled={busy}
                   onChange={(e) => setAck(e.target.checked)}
                 />
-                <span>
-                  I understand that flashing firmware, and especially modded
-                  firmware, is at my own risk. I’ll keep the buds out of the
-                  case and this tab open until it finishes.
-                </span>
+                <span>{t("firmware.ackText")}</span>
               </label>
 
-              <div className="eyebrow mt-6 mb-3">3 · Flash</div>
+              <div className="eyebrow mt-6 mb-3">{t("firmware.stepFlash")}</div>
               {flash.phase === "idle" && (
                 <Button
                   variant="primary"
@@ -2104,8 +2173,8 @@ export function FirmwareTab() {
                   onClick={() => void startFlash()}
                 >
                   {isMaxHeadset
-                    ? "Flash & reboot headset"
-                    : "Flash & reboot both buds"}
+                    ? t("firmware.flashRebootHeadset")
+                    : t("firmware.flashRebootBoth")}
                 </Button>
               )}
 
@@ -2135,7 +2204,7 @@ export function FirmwareTab() {
                   <ol className="mt-3 grid grid-cols-5 gap-1">
                     {STEPS.map((s, i) => (
                       <li
-                        key={s.label}
+                        key={s.labelKey}
                         className="flex flex-col items-center gap-1.5 text-center"
                       >
                         <span
@@ -2167,7 +2236,7 @@ export function FirmwareTab() {
                                 : "text-ink-3",
                           )}
                         >
-                          {s.label}
+                          {t(s.labelKey)}
                         </span>
                       </li>
                     ))}
