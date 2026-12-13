@@ -1,11 +1,22 @@
 /**
  * DSP0 endpoint for the integrated emulator (docs/timing-model.md §8).
  *
- * Implements the EmulatorCore contract for the Tensilica HiFi Mini DSP
- * with its internals STUBBED at documented fidelity: there is no Xtensa
- * instruction execution in this phase (feasibility assessment in
- * docs/timing-model.md §5 — no open cycle-accurate HiFi core exists).
- * What IS modelled, because the CM4 firmware's behaviour depends on it:
+ * Implements the EmulatorCore contract for the Tensilica Xtensa DSP.
+ * Two layers:
+ *
+ *  - The IPC/timing contract (mailbox, doorbell release, service
+ *    latency, ANC deadline accounting), modelled as before — the CM4
+ *    firmware's observable behaviour depends on it, and the real CCNI
+ *    register map is still UNKNOWN from firmware evidence.
+ *  - Route E execution (emulator/xtensa.ts): when the SoC loads a
+ *    firmware image, attachXtensa() gives the endpoint a real Xtensa
+ *    interpreter core loaded with the DSP0 segment. The doorbell
+ *    release boots it at the image base (its stock reset path executes
+ *    on real code until the first tranche-8 system instruction, which
+ *    faults as a documented stub), and runDspFunction() executes the
+ *    ANC control path (anc_init, coefficient setters, OMIX switch,
+ *    CCNI pool init) on real code. With no image attached the endpoint
+ *    is the original contract-only model, unchanged.
  *
  *  - Clock: the DSP runs on the shared clock tree (416 MHz PUBLIC-DOC
  *    maximum; operating point UNKNOWN). A held-in-reset DSP consumes no
@@ -33,7 +44,8 @@
  * the integration surface and does not change.
  */
 import type { EmulatorCore, CoreStatus } from "./core";
-import { DSP_SYSRAM_PHYS } from "./machine";
+import { DSP_SYSRAM_PHYS, DSP_SYSRAM_SIZE } from "./machine";
+import { XtensaCore, XtensaSparseMemory, type XtensaMemory, type XtensaRunOptions, type XtensaRunResult } from "./xtensa";
 
 export const MB_BASE = DSP_SYSRAM_PHYS;
 export const MB_MSG0 = MB_BASE + 0x0;
@@ -58,6 +70,9 @@ export interface IpcEvent {
 export interface DspBusView {
   readWord(addr: number): number;
   writeWord(addr: number, value: number): void;
+  /** Optional sized access (the Xtensa core's shared-window backing). */
+  read?(addr: number, size: 1 | 2 | 4): number;
+  write?(addr: number, size: 1 | 2 | 4, value: number): void;
 }
 
 export class DspEndpoint implements EmulatorCore {
@@ -75,6 +90,15 @@ export class DspEndpoint implements EmulatorCore {
   onServiceComplete: ((ev: IpcEvent) => void) | null = null;
   /** Current SoC time base, pushed by the scheduler each quantum. */
   cm4CycleNow = 0;
+  /**
+   * The real Xtensa core (Route E, emulator/xtensa.ts), attached by
+   * attachXtensa() when the SoC loads a firmware image. Null when no
+   * image is loaded: the endpoint then behaves exactly as the original
+   * contract-only model.
+   */
+  xtensa: XtensaCore | null = null;
+  /** True once the doorbell release has booted the Xtensa core. */
+  xtensaBooted = false;
 
   constructor(bus: DspBusView, clockHz: number, serviceLatencyCycles = 200) {
     this.bus = bus;
@@ -89,12 +113,59 @@ export class DspEndpoint implements EmulatorCore {
     this.events = [];
     this.framesOnTime = 0;
     this.framesOverrun = 0;
+    this.xtensaBooted = false;
+    this.xtensa?.reset();
+  }
+
+  /**
+   * Attach the real Xtensa core with the DSP0 segment from the loaded
+   * FOTA image. The core's memory shares the SoC's DSP SYSRAM window
+   * through the bus (writes by either core are visible to the other at
+   * quantum boundaries); the segment is additionally mapped at its
+   * file-offset base and runtime views inside the core's own space.
+   * The core boots when the doorbell releases the DSP: its reset path
+   * executes from image offset 0 on real code (phase 1: it runs until
+   * the first tranche-8 system instruction — a WITLB in the stock
+   * reset path — which faults as a documented stub).
+   */
+  attachXtensa(segment: Uint8Array): void {
+    const bus = this.bus;
+    const windowMem: XtensaMemory = {
+      read: (addr, size) => (bus.read ? bus.read(addr, size) : bus.readWord(addr)),
+      write: (addr, size, value) => {
+        if (bus.write) bus.write(addr, size, value);
+        else bus.writeWord(addr, value);
+      },
+    };
+    const mem = new XtensaSparseMemory();
+    mem.addExternal(DSP_SYSRAM_PHYS, DSP_SYSRAM_SIZE, windowMem);
+    this.xtensa = new XtensaCore(this.clockHz, mem);
+    this.xtensa.loadSegment(segment);
+    this.xtensaBooted = false;
+  }
+
+  /**
+   * Execute a DSP firmware function on the real Xtensa core (the ANC
+   * control path: anc_init, the coefficient setters, the OMIX switch,
+   * the CCNI pool init). Runtime callees are stubbed only when the
+   * caller registered stubs on `xtensa` first. Throws when no image
+   * has been attached.
+   */
+  runDspFunction(entry: number, args: number[] = [], opts: XtensaRunOptions = {}): XtensaRunResult {
+    if (!this.xtensa) throw new Error("DspEndpoint.runDspFunction: no DSP image attached (call attachXtensa via Ab1571Soc.loadImage first)");
+    return this.xtensa.runFunction(entry, args, opts);
   }
 
   /** SoC reports a CM4-side write inside the DSP SYSRAM window. */
   notifyBusWrite(addr: number, _value: number): void {
     if (addr === MB_DOORBELL_TO_DSP && !this.released) {
       this.released = true;
+      if (this.xtensa && !this.xtensaBooted) {
+        // Doorbell release boots the real core at the image base.
+        this.xtensa.reset();
+        this.xtensa.pc = 0;
+        this.xtensaBooted = true;
+      }
     }
     if (addr === MB_DOORBELL_TO_DSP && this.bus.readWord(MB_DOORBELL_TO_DSP) !== 0 && this.pending === null) {
       const ev: IpcEvent = {
@@ -113,6 +184,12 @@ export class DspEndpoint implements EmulatorCore {
   step(budgetCycles: number): number {
     if (!this.released) return 0; // held in reset: clock gated, no cycles burn
     this.cycles += budgetCycles;
+    // The real Xtensa core executes on the same budget (its own clock
+    // domain) until it halts/faults; the mailbox contract below is
+    // independent of how far the reset path gets.
+    if (this.xtensa && this.xtensaBooted && !this.xtensa.halted) {
+      this.xtensa.step(budgetCycles);
+    }
     if (this.pending && this.cycles >= this.pending.readyAtDspCycle) {
       const { ev, readyAtDspCycle } = this.pending;
       this.pending = null;
@@ -133,6 +210,16 @@ export class DspEndpoint implements EmulatorCore {
   }
 
   status(): CoreStatus {
+    if (this.xtensa && this.xtensaBooted) {
+      const s = this.xtensa.status();
+      return {
+        pc: s.pc,
+        cycles: this.cycles,
+        instructions: s.instructions,
+        halted: s.halted,
+        faultInfo: s.faultInfo,
+      };
+    }
     return {
       pc: 0,
       cycles: this.cycles,

@@ -1,0 +1,12 @@
+{
+  "function": "0x0002b0d8",
+  "callinc": 2,
+  "termination": "sentinel",
+  "steps": 10,
+  "final_pc": "0x0badf00d",
+  "stub_hits": [{"target": "0x0806dbf8", "callinc": 2, "arg0_a10": "0x8428f304", "arg1_a11": "0xaabbccdd", "return_value": "0x12345678", "return_to": "0x0002b0ed"}],
+  "registers": {"a0": "0xa0a0a0a0", "a1": "0x84300000", "a2": "0x22222222", "a3": "0x33333333", "a4": "0x44444444", "a5": "0x55555555", "a6": "0x66666666", "a7": "0x77777777", "a8": "0x8badf00d", "a9": "0x842fffe0", "a10": "0x12345678", "a11": "0xaabbccdd", "a12": "0x0000004c", "a13": "0x13131313", "a14": "0x14141414", "a15": "0x15151515"},
+  "srs": {"SAR": "0x00000000", "LBEG": "0x00000000", "LEND": "0x00000000", "LCOUNT": "0x00000000", "PS": "0x00006000", "WindowBase": "0x00000000", "WindowStart": "0x00000000"},
+  "memory": [],
+  "trace": ["0x0002b0d8", "0x0002b0db", "0x0002b0dd", "0x0002b0e0", "0x0002b0e3", "0x0002b0e5", "0x0002b0e7", "0x0002b0ea", "0x0002b0ed", "0x0002b0ef"]
+}

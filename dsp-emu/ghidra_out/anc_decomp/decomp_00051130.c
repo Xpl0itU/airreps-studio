@@ -9,6 +9,12 @@
  * are never renamed. Cleanup is rename/comment-only, proven by
  * tools/rename_only_check.py; the Ghidra original header and
  * warnings follow below.
+ * Structure note (Task Q): the body keeps its Ghidra-export shape
+ * on purpose. No execution route exists for this image (Unicorn has
+ * no Xtensa arch, capstone 5.0.7 has no Xtensa backend — see
+ * decomp/COVERAGE.md), so no semantic-equivalence proof for a
+ * restructured body is possible; per the gate rule, cleanup here is
+ * rename/comment-only.
  */
 
 void anc_init(void)

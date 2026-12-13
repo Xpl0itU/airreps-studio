@@ -33,10 +33,15 @@ fails. The DSP scaffold self-test is `python3 -m dsp_emu.selftest`.
 ## Accuracy disclaimer — read before quoting any number
 
 The ANC lab is a **magnitude-response signal-chain model**. It does
-**not** execute the DSP0 firmware (the core in `dsp_emu/core.py` is an
-honest stub; the firmware map doc lists exactly what blocks execution:
-unproven load map, unmodelled CM4↔DSP CCNI/sysram IPC, undocumented
-audio peripheral MMIO, and the HiFi AE instruction subset). It does not
+**not** execute the DSP0 firmware. (DSP execution itself has since
+landed in the integrated emulator — the Route E Xtensa interpreter in
+`emulator/xtensa.ts`; see
+[docs/xtensa-execution.md](docs/xtensa-execution.md). The lab remains
+a model: it is not driven by the interpreter.) The Python core in
+`dsp_emu/core.py` is an honest stub; the firmware map doc lists what
+originally blocked execution (unproven load map, unmodelled CM4↔DSP
+CCNI/sysram IPC, undocumented audio peripheral MMIO, and the HiFi AE
+instruction subset — the census later proved the AE subset is empty). It does not
 model ANC phase/group delay, microphone/driver transfer functions, or
 ear coupling. **No lab variant is driven by extracted firmware
 coefficients**: the shipping ANC is adaptive (`anc_control.c` computes

@@ -26,6 +26,13 @@ honest stub, for the reasons documented in docs/dsp-firmware-map.md:
 When these are addressed, execution lands here; the ANC test lab
 (anc_lab) is designed to swap its magnitude-response model for this
 core's real output at that point.
+
+UPDATE (Route E, phase 1): execution has landed — in the integrated
+emulator's TypeScript Xtensa interpreter (emulator/xtensa.ts), not
+here. The census proved blocker 4 empty (zero AE instructions in the
+firmware), and blockers 1–2 were resolved by the firmware-map and
+CCNI boundary work. This Python stub is kept as the loader/state
+reference; see dsp-emu/docs/xtensa-execution.md.
 """
 
 

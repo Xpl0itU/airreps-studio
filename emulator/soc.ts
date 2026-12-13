@@ -74,6 +74,8 @@ export class Ab1571Soc {
     const busView: DspBusView = {
       readWord: (addr) => this.machine.read(addr, 4).value,
       writeWord: (addr, value) => { this.machine.write(addr, 4, value); },
+      read: (addr, size) => this.machine.read(addr, size).value,
+      write: (addr, size, value) => { this.machine.write(addr, size, value); },
     };
     this.dsp = new DspEndpoint(busView, clockTree.dspHz);
     this.dsp.onServiceComplete = () => this.machine.pendIrq(this.ipcIrq);
@@ -81,6 +83,13 @@ export class Ab1571Soc {
 
   loadImage(pkgBytes: Uint8Array, raw: Uint8Array): void {
     this.machine.loadImage(pkgBytes, raw);
+    // DSP0 is mover segment 0 of the raw image (offset 0, 0xA8000
+    // bytes): attach it to the DSP endpoint's Xtensa core. The CM4
+    // side is untouched — in the stock boot the DSP stays held in
+    // reset, so the CM4 trace is unchanged by the attachment.
+    if (raw.length >= 0xa8000) {
+      this.dsp.attachXtensa(raw.subarray(0, 0xa8000));
+    }
   }
 
   boot(): void {

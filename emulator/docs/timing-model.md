@@ -116,32 +116,66 @@ Stated plainly, so benchmark results are never over-trusted:
    wall-clock number cannot describe a long run. The emulator reports
    cycles; conversion is per-benchmark at a stated clock.
 
-## 5. DSP timing (Xtensa HiFi Mini) — feasibility assessment
+## 5. DSP timing (Xtensa) — Route E execution core (phase 1)
 
 - Clock: 416 MHz maximum (PUBLIC-DOC); operating point in this firmware
   UNKNOWN (programmed from the CM4 side; not yet traced). DSP RAM
   windows are in §2.
-- **There is no open cycle-accurate HiFi Mini model.** Cadence's XT-ISS
-  (instruction-set simulator, part of the licensed Xtensa Xplorer
-  toolchain — the firmware's own DSOs are stamped XtensaTools-14.08) is
-  the only cycle-faithful route and is commercial. QEMU's Xtensa target
-  is functional, not cycle-accurate, and HiFi's AE register-file
-  instructions (the ones doing ANC filtering) are a large proprietary
-  extension a hand-written core would have to replicate exactly before
-  its cycle counts meant anything.
-- **Recommended route:** (a) functional DSP execution later via the
-  existing `dsp-emu/` scaffold for *behaviour* (ANC algorithm I/O), with
-  timing expressed as event timestamps against the 416 MHz ceiling and
-  measured audio-block budgets, not per-instruction cycles; (b) if true
-  DSP cycle counts ever become a hard requirement, license XT-ISS —
-  do not fake them with a hand model. Per the maintainer's safety rule,
-  ANC gain work stays inside the documented caps regardless of what any
-  emulator says.
-- This task therefore delivers **no DSP execution core** — deliberately,
-  rather than a stub dressed as accuracy. The CM4↔DSP boundary in the
-  CM4 emulator is a timing-stamped mailbox stub: writes are recorded
-  with their cycle time; the DSP is modelled as consuming them
-  instantaneously (documented simplification).
+- **The census changed the feasibility picture.** The DSP census
+  (dsp-emu/census/CENSUS.md) proved the firmware contains **zero HiFi
+  AE instructions**: the execution surface is the base Xtensa ISA
+  (228 mnemonics), so a hand-written interpreter is practical after
+  all — no AE register file to replicate. Route E is that
+  interpreter: `emulator/xtensa.ts`, behind the `EmulatorCore`
+  interface, wired into `DspEndpoint` (dspCore.ts) and `Ab1571Soc`.
+- **What executes now (verified):** tranches 1–7 and 9–10 of
+  dsp-emu/census/tables/tranches.tsv — the windowed ABI
+  (ENTRY/CALLn/CALLXn/RETW with WindowBase rotation), control flow,
+  loads/stores + L32R, the density `.n` forms, integer ALU/shifts,
+  zero-overhead loops, multiply/divide + MAC16, the FP coprocessor,
+  boolean registers, and the SR subset the firmware uses (SAR, BR,
+  LBEG/LEND/LCOUNT, ACC/M regs, WindowBase/WindowStart, PS, CCOUNT).
+  The stock DSP reset path executes from image offset 0 for 966
+  instructions; the ANC control path executes end-to-end with runtime
+  callees stubbed at their literal-pool targets (anc_init, the four
+  coefficient setters, the OMIX switch, the CCNI pool init — see
+  emulator/xtensa.test.ts).
+- **What remains stubbed (fail-loud, never NOP):** tranche 8/11
+  residue — TLB maintenance (the stock reset path stops at a WITLB),
+  RER/WER external registers, exception returns, WAITI/SYSCALL,
+  FLIX, CUST0/CUST1 (the anc_get_device_by_mic_enum error tail reaches
+  one CUST0 and faults there, as modelled), the unidentified density
+  encodings (`dens?`: decoded at their architectural length 2 and
+  faulted on execution), and DIVN.S/MADDN.S (decoded from Capstone's
+  patterns; Ghidra's language defines no semantics for them, so they
+  fault rather than guess). Cache/sync instructions (MEMW, ISYNC,
+  DHI/IPF family) execute as no-ops, matching their Sleigh pcodeop
+  treatment. Window overflow/underflow exceptions are NOT modelled.
+- **Verification:** the decoder agrees with Ghidra's census decode on
+  85,182/85,183 main-image instructions (100% on size; the single
+  mismatch is a Ghidra naming quirk — its `mula.da.ll.ldinc`
+  constructor implements dd semantics, which is what this core
+  executes) and 99.0–99.7% per audio DSO (residual mismatches are
+  Ghidra force-decodes of ELF header/data bytes). All 2,587
+  main-image death sites decode without throwing. Differential
+  execution vs Ghidra P-code (dsp-emu/tools/pcode-diff/): the
+  coefficient setters w1/w4 agree on stub arguments, stub hit
+  counts/order, and return-value propagation in all 3 cases (the
+  harness needed a custom window-userop library — stock Ghidra
+  11.4.2's PcodeEmulator cannot execute Xtensa ENTRY at all; see
+  dsp-emu/tools/pcode-diff/README.md).
+- **Cycle model: MODELLED, not silicon.** Per-mnemonic-class costs in
+  the DSP's own clock domain (`XTENSA_CYCLE_MODEL` in xtensa.ts):
+  1 cycle for ALU/control, 2 for loads/stores/L32R, multiply and
+  MAC16, a flat 14 for the iterative divide/remainder, 2 for
+  ENTRY/RETW window rotation, 3 for FP arithmetic/conversion/
+  comparison. These are engineering estimates for a single-issue
+  in-order Xtensa with single-cycle SRAM — usable for relative
+  comparisons and deadline accounting against §7's budgets, NOT
+  measurements. XT-ISS remains the only cycle-faithful route and is
+  commercial; do not quote these numbers as hardware timing. Per the
+  maintainer's safety rule, ANC gain work stays inside the
+  documented caps regardless of what any emulator says.
 
 ## 6. AB1562 comparison (brief)
 
@@ -252,20 +286,25 @@ boundary. The emulator mirrors that structure (emulator/soc.ts):
   doorbell, mailbox service after a modelled latency (200 DSP cycles,
   MODELLED — the real CCNI register map and service time are UNKNOWN),
   completion doorbell + optional CM4 IRQ, and audio-frame deadline
-  accounting (on-time/overrun counts). Its internals execute no
-  Xtensa code (§5); the real Xtensa core drops in behind the same
-  interface, and the CM4 side needs no changes — and vice versa: the
-  DSP contract does not depend on CM4 internals either.
+  accounting (on-time/overrun counts). Since Route E (§5) it also
+  carries the real Xtensa core: `loadImage` attaches the DSP0
+  segment, the doorbell release boots the core at the image base,
+  and `runDspFunction` executes firmware functions on real code
+  against the shared DSP SYSRAM window. The CM4 side needed no
+  changes — and the stock CM4 boot trace is bit-identical with the
+  DSP core attached (test-covered in emulator/xtensa.test.ts),
+  because the stock boot never releases the DSP.
 - **CLI.** `emulator/run.sh --soc` boots the integrated SoC (one
   image in, both cores up) and reports both cores' state, modelled
   time on the master base, and the IPC event log.
 
-Integration status this phase: CM4 fully executing (boot to main()
-and into the runtime, §4 caveats); DSP endpoint contract live and
-test-covered (mailbox round-trip, deadline accounting); DSP internal
-execution stubbed per §5. In the stock boot run the DSP stays
-held-in-reset because the firmware's real release sequence writes
-the physical CCNI registers — which are UNKNOWN and therefore not
-yet the modelled doorbell; identifying them from the CM4 init code
-is the next evidence step, and until then the endpoint is exercised
-through the SoC test plumbing rather than by the stock boot.
+Integration status: CM4 fully executing (boot to main() and into the
+runtime, §4 caveats); DSP endpoint contract live and test-covered
+(mailbox round-trip, deadline accounting); DSP internal execution
+live per §5 (reset path + ANC control path on real code; the
+per-frame filtering callback behind the runtime vtable is still not
+statically enumerable, and the real CCNI release registers remain
+UNKNOWN, so in the stock boot run the DSP stays held-in-reset —
+identifying the release registers from the CM4 init code is the next
+evidence step, and until then the DSP core is exercised through the
+SoC test plumbing and runDspFunction rather than by the stock boot.
