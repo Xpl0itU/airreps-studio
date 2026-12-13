@@ -76,6 +76,23 @@ describe("xtensa decoder (synthetic + census patterns)", () => {
     expect(res.faultInfo).toContain("unidentified density");
   });
 
+  it("decodes the Airoha TIE density r=4 pattern as l16ui.n and loads a halfword", () => {
+    const core = new XtensaCore();
+    // entry a1,32 ; l16ui.n (0x422d: a2 = *(u16*)a2) ; retw.n
+    core.memory.loadBytes(0x1000, new Uint8Array([0x36, 0x41, 0x00, 0x2d, 0x42, 0x1d, 0xf0]));
+    const ins = core.decodeAt(0x1003);
+    expect(ins.mnemonic).toBe("l16ui.n");
+    expect(ins.size).toBe(2);
+    expect(ins.s).toBe(2);
+    expect(ins.t).toBe(2);
+    const target = 0x2000;
+    core.memory.loadBytes(target, new Uint8Array([0x34, 0x82])); // u16 0x8234
+    const res = core.runFunction(0x1000, [target]);
+    expect(res.status).toBe("returned");
+    // zero-extended: bit 15 set in the halfword must NOT sign-extend
+    expect(res.returnValue).toBe(0x8234);
+  });
+
   it("decodes zero padding as ill and faults", () => {
     const core = new XtensaCore();
     core.memory.loadBytes(0x1000, new Uint8Array([0, 0, 0]));
@@ -359,12 +376,16 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     expect(r1.faultInfo).toContain("0x427ae38");
     expect(r1.instructions).toBeGreaterThan(1_000);
     // stream_init runs ~1.4k instructions (vtable slot call, string/
-    // format framework layer) before the unidentified density encoding
-    // at 0x0468CE78 inside a framework string function. Same pin.
+    // format framework layer). The density encoding at 0x0468CE78 that
+    // used to stop it is the Airoha TIE group sub-opcode r=4,
+    // identified as a narrow halfword load (`l16ui.n`) and implemented
+    // (Task AA); the string function now runs past its ctype loop and
+    // stops deeper in its conversion tail at the still-unidentified
+    // r=2 sub-opcode (word 0x22BD) at 0x0468CF0D. Same pin discipline.
     const r2 = core.callLive(0x08067368, [], { maxInstructions: 2_000_000 });
     expect(r2.status).toBe("fault");
     expect(r2.faultInfo).toContain("dens?");
-    expect(r2.faultInfo).toContain("0x468ce78");
+    expect(r2.faultInfo).toContain("0x468cf0d");
     expect(r2.instructions).toBeGreaterThan(500);
   }, 60_000);
 });

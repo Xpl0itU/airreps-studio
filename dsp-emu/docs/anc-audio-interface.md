@@ -79,26 +79,33 @@ registration structure was found in the image. Current state:
   work-buffer guard `*(0x0456C6C0+0x31C)` stays 0 and ANC struct A
   stays zeroed. Streams are created on demand (stream-open), not at
   reset.
-* **Execution status (tranche 8):** `XtensaCore.callLive` invokes
-  entry points on the booted core. `anc_init` (XIP `0x08065130`)
-  executes ~2.9k instructions of real code and stops at an
-  **undecoded instruction at RAM `0x0427AE38`** (bytes `90 13 EB`,
-  reached by a jump from the OS-glue function at `0x0427AEC4`).
-  `stream_init` (XIP `0x08067368`) executes ~1.4k instructions —
-  through the table slot call and the framework string/format layer
-  (`0x0468D184`, `0x0468F540`, `0x0468F4D8`) — and stops at an
-  **unidentified density encoding at RAM `0x0468CE78`** (word
-  `0x466D`, inside a framework string function at `0x0468CE50` whose
-  surrounding code is a `+`/`-`-sign character parser). The same
-  unidentified encoding family (density op0 `0xD`, field r ∈
-  {4,5,6,8,9}, ~2,395 occurrences corpus-wide per the census) also
-  sits inside the process entry's first callee `0x04684B30` (word
-  `0x422D` at `0x04684B46`). It is in neither the stock Xtensa
-  density table, Ghidra's Sleigh, Capstone, nor the open decoders
-  checked; its semantics is **not guessed** — the core keeps failing
-  loud on it (mnemonic `dens?`). Closing it needs the vendor (TIE)
-  instruction documentation for this core configuration or a
-  hardware differential.
+* **Execution status (tranche 8, updated by Task AA):**
+  `XtensaCore.callLive` invokes entry points on the booted core.
+  `anc_init` (XIP `0x08065130`) executes ~2.9k instructions of real
+  code and stops at an **undecoded instruction at RAM
+  `0x0427AE38`** (bytes `90 13 EB`, reached by a jump from the
+  OS-glue function at `0x0427AEC4`). `stream_init` (XIP
+  `0x08067368`) executes through the table slot call and the
+  framework string/format layer (`0x0468D184`, `0x0468F540`,
+  `0x0468F4D8`) and **past** the density site at RAM `0x0468CE78`
+  (word `0x466D`, inside the framework string function at
+  `0x0468CE50`): that encoding is the Airoha TIE density group's
+  sub-opcode r=4, **identified as a narrow halfword load
+  (`l16ui.n`: `a_t = *(u16 *)(a_s)`, zero-extended, no offset) and
+  implemented** — proof and the remaining sub-opcode hypotheses
+  are in xtensa-execution.md. stream_init now stops deeper in the
+  same string function's conversion tail at the still-unidentified
+  r=2 sub-opcode (word `0x22BD`) at RAM `0x0468CF0D`. The process
+  entry's first callee `0x04684B30` (word `0x422D` at
+  `0x04684B46`, the same r=4 sub-opcode) now executes end-to-end —
+  dynamically confirmed on the booted core with sentinel
+  halfwords — and the process entry itself, driven with a
+  deterministically constructed ctx (labelled as such), runs
+  through its getters and copy-helper call and stops at the word
+  `0x601514` at XIP `0x0806764A` (MAC16-space encoding with no
+  constructor in this core or in Ghidra's Sleigh). The remaining
+  density sub-opcodes are **not guessed** — the core keeps failing
+  loud on them (mnemonic `dens?`).
 * **Who calls it / how often [still INFERRED]:** by framework
   construction the process entry is called once per audio frame by
   the DSP stream task; call cadence = frame cadence (§6), not yet
@@ -106,12 +113,15 @@ registration structure was found in the image. Current state:
 
 **Emulator consequence:** the process entry's address — previously
 the one missing fact — is now known, and its ctx layout is partially
-decoded (above). Real frames cannot be run through it until (a) the
-unidentified density encoding is resolved and (b) a stream-open
-sequence (or a deterministically constructed ctx, labelled as such)
-supplies the framework state the getters read. The audio bridge
-(`emulator/audioBridge.ts`) therefore still fails honestly for the
-firmware processor instead of substituting the lab model.
+decoded (above). A deterministically constructed ctx (labelled as
+such) has now been driven through the entry's getters and
+copy-helper call (Task AA); real frames still cannot be run through
+it until (a) the kernel-setup word at `0x0806764A` is identified so
+the entry's MAC kernel can execute, and (b) a real stream-open
+sequence supplies the framework state the getters read (the
+constructed ctx only proves the entry's prologue path). The audio
+bridge (`emulator/audioBridge.ts`) therefore still fails honestly
+for the firmware processor instead of substituting the lab model.
 
 ## 2. Input buffers (FF mic / FB mic)
 
@@ -385,12 +395,20 @@ not from this image.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
-7. **Unidentified density encoding** (tranche 8) → vendor (TIE)
-   instruction documentation for this core configuration, or a
-   hardware differential. Blocks: stream_init completion
-   (`0x0468CE78`), the process entry's first callee (`0x04684B30`),
-   and ~2,395 census decode sites. Semantics deliberately not
-   guessed; the core fails loud on it.
+7. **Unidentified density encodings** (tranche 8; partially
+   closed by Task AA) → sub-opcode r=4 of the Airoha TIE density
+   group is identified as `l16ui.n` and implemented (proof in
+   xtensa-execution.md); the sites that blocked stream_init
+   (`0x0468CE78`) and the process entry's first callee
+   (`0x04684B30`) are closed. Still open: r=2 (now the
+   stream_init blocker at `0x0468CF0D`), r=6 (store hypothesis),
+   r=8 (possibly sign-extending load), r=9 (register-op class;
+   load/store readings excluded by a read-modify-write site), and
+   the process entry's kernel-setup word `0x601514` at
+   `0x0806764A`. Settling each needs the vendor (TIE)
+   documentation for this core configuration, a hardware
+   differential, or a fully-symbolised in-flow site. Semantics
+   deliberately not guessed; the core fails loud on them.
 8. **Undecoded instruction at `0x0427AE38`** (tranche 8) → decode the
    OS-glue region around `0x0427AEC4` with the correct entry points
    (the jump target may be a mid-function entry our linear decode

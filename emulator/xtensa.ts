@@ -15,9 +15,12 @@
  *  - An instruction that decodes but is not implemented here FAULTS
  *    (XtensaFault, kind "unimplemented") — it never silently NOPs.
  *    This covers the remaining tranche-8/11 residue: SYSCALL/SIMCALL,
- *    FLIX, CUST0/CUST1, and the unidentified density encodings
- *    (decoded as `dens?`, length 2 — the length is architectural —
- *    and faulted on execution).
+ *    FLIX, CUST0/CUST1, and the still-unidentified density encodings
+ *    of the Airoha TIE group in the op0=0xD space (decoded as `dens?`,
+ *    length 2 — the length is architectural — and faulted on
+ *    execution). One sub-opcode of that group (r=4) is identified and
+ *    implemented as `l16ui.n`; see the decode site and
+ *    dsp-emu/docs/xtensa-execution.md.
  *  - Phase 2 (fuller boot) implements, with the grading stated at each
  *    site: the region TLB the reset code programs (8 x 512 MiB
  *    regions, identity except the 0x80000000 cached alias onto
@@ -219,7 +222,7 @@ export function loadXtensaElf(mem: XtensaSparseMemory, elf: Uint8Array, bias: nu
  */
 export const XTENSA_CYCLE_MODEL: Record<string, number> = {
   // loads / stores / literal loads: 2
-  l32r: 2, l8ui: 2, l16ui: 2, l16si: 2, l32i: 2, "l32i.n": 2, l32ai: 2, l32e: 2,
+  l32r: 2, l8ui: 2, l16ui: 2, "l16ui.n": 2, l16si: 2, l32i: 2, "l32i.n": 2, l32ai: 2, l32e: 2,
   s8i: 2, s16i: 2, s32i: 2, "s32i.n": 2, s32e: 2, s32c1i: 2, s32ri: 2,
   lsi: 2, lsiu: 2, ssi: 2, ssiu: 2, lsx: 2, lsxu: 2, ssx: 2, ssxu: 2,
   ldinc: 2, lddec: 2,
@@ -673,6 +676,20 @@ export class XtensaCore implements EmulatorCore {
         }
         case 0xd: {
           if (nr === 0) { ins.mnemonic = "mov.n"; break; }
+          // Airoha TIE density group, sub-opcode r=4: narrow halfword
+          // load, zero-extended, no offset — a_t = *(u16 *)(a_s).
+          // Identified by cross-site constraint analysis (Task AA):
+          // the ctx-accessor family at RAM 0x04684B30 is the structural
+          // twin of the l32i.n/l8ui variants beside it (offsets 118/114
+          // exclude a word load by alignment), and the strtol-class
+          // loop at RAM 0x0468CE50 requires a 16-bit load from the
+          // exact addx2-computed table address (mask 0x144 has bit 8,
+          // so a byte load is excluded too). Operand roles are pinned
+          // by s!=t sites (file 0x468C, file 0x4558): s = base, t =
+          // destination. Remaining sub-opcodes of this group stay
+          // `dens?` and keep faulting — see
+          // dsp-emu/docs/xtensa-execution.md.
+          if (nr === 4) { ins.mnemonic = "l16ui.n"; break; }
           if (nr === 15 && nt === 2) { ins.mnemonic = "break.n"; ins.imm = ns; break; }
           if (nr === 15 && ns === 0) {
             if (nt === 0) ins.mnemonic = "ret.n";
@@ -1358,7 +1375,7 @@ export class XtensaCore implements EmulatorCore {
       // -- loads / stores
       case "l32r": sA(ins.t, this.load(ins.literalAddress, 4)); return;
       case "l8ui": sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 1)); return;
-      case "l16ui": sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 2)); return;
+      case "l16ui": case "l16ui.n": sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 2)); return;
       case "l16si": sA(ins.t, sext(this.load((A(ins.s) + ins.imm) >>> 0, 2), 16)); return;
       case "l32i": case "l32i.n": case "l32ai": case "l32e":
         sA(ins.t, this.load((A(ins.s) + ins.imm) >>> 0, 4)); return;
