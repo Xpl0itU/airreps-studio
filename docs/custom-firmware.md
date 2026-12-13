@@ -73,13 +73,28 @@ S865's stock ROFS, so the entry-level assembly (our chimes, the
 generated prompt tables, the Slide_Up insertion) carries over
 unchanged — the wholesale ROFS transplant in the reference
 build was its own port's shortcut, not a property of the model.
-One honest caveat on the boot gate: the integrated emulator's
-model of this model's reset path currently stops at instruction
-473 on an instruction it does not implement (at CM4+0x3B0) for
-the stock package and the custom package alike — the gate
-proves the two traces identical as far as the emulator models
-the model at all, and the harness battery is the functional
-proof for the changed code, as on the other models.
+The boot gate for this model initially proved less than its
+wording suggested, and the record is corrected here: the
+emulator's flash model hardcoded its raw-image base from the
+S865/S705 layout (whose 0xA8000-long DSP0 segment puts the CM4
+segment at raw offset 0xA8000), but this model's DSP0 segment
+is 0xBE000 long, so both S605 boots fetched DSP0-segment bytes
+at the CM4 entry, slid through them as code, and stopped at
+instruction 473 — identical traces, but over DSP0 data, never
+over the boot path. Task BL derived the base from each
+package's own mover table; the S605 boot now runs the genuine
+reset path to the same erased-boot-region end state as the
+other models' gate configuration (the registry search fault
+and handler WFI park at instruction 1,447,659), with stock
+and custom traces identical over the full path, and a full
+rebuild refreshed the manifest's boot record (the three
+package hashes unchanged). The one remaining asymmetry: no
+S605 boot-region capture exists, so — as with the other
+models' build gates — the erased configuration is what runs;
+the mapped configuration, pinned for S865 in the emulator's
+boot-acceptance tests, awaits a capture from a real S605
+device. The harness battery is the functional proof for the
+changed code, as on the other models.
 
 ## The v1.6.0 reference set (scope update)
 

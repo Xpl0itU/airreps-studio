@@ -441,6 +441,9 @@ const PKG_865 = resolve(process.cwd(), "public", "firmware", "V310.1.865.10_fota
 const RAW_865 = resolve(CORPUS, "unpacked_V310.1.865.10_fota.bin.raw");
 const SEG_V150 = resolve(process.cwd(), "..", "mp-build", "cm4_865_v150.bin");
 const haveCorpus = existsSync(RAW_865) && existsSync(PKG_865);
+const PKG_605 = resolve(CORPUS, "V310.1.605.27_fota.bin");
+const RAW_605 = resolve(CORPUS, "unpacked_V310.1.605.27_fota.bin.raw");
+const haveCorpus605 = existsSync(RAW_605) && existsSync(PKG_605);
 
 describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
   it("CRC-8 leaf verifies against the independent reference", () => {
@@ -655,6 +658,80 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(arm!.regs[14]).toBe(0x04000145);
     expect(m.breakCount(0x08267e20)).toBe(0);
   }, 60_000);
+});
+
+describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
+  it("flash placement: the CM4 segment lands at its mover destination, not at the S865 raw offset (Task BL)", () => {
+    // The machine's flash model originally hardcoded the raw-image
+    // base from the S865/S705 layout (CM4 segment at raw 0xA8000).
+    // S605's DSP0 segment is 0xBE000 long, so its CM4 segment sits
+    // at raw 0xBE000 — with the constant base, the entry fetch at
+    // 0x081CA000 served DSP0-segment bytes and the boot slid
+    // through them as Thumb for 473 instructions, stopping on the
+    // halfword pair 0xFFE5/0xF03D at DSP0+0xA83B0 (an unallocated
+    // ARMv7-M encoding the decoder correctly faulted on — the
+    // bytes were never CM4 code). loadImage now derives the base
+    // from the package's mover table (CM4 dst − CM4 raw offset).
+    const pkg = new Uint8Array(readFileSync(PKG_605));
+    const raw = new Uint8Array(readFileSync(RAW_605));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    // Reset_Handler's first instruction (LDR.W SP, [PC, #208]).
+    expect(m.read(0x081ca000, 4).value).toBe(0xd0d0f8df);
+    // CM4+0x3B0 — the address the pre-fix boot stopped at — is a
+    // BEQ inside the float-compare runtime helper, byte-identical
+    // to the S865 image's.
+    expect(m.read(0x081ca3b0, 2).value).toBe(0xd005);
+  });
+
+  it("boot reaches main() with no faults", () => {
+    const pkg = new Uint8Array(readFileSync(PKG_605));
+    const raw = new Uint8Array(readFileSync(RAW_605));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    const MAIN = 0x0825fe90; // S605 census (Task BH)
+    let steps = 0;
+    while (m.core.pc !== MAIN && steps < 5_000_000) {
+      m.core.step();
+      steps++;
+      if (m.core.halted) break;
+    }
+    expect(m.core.pc).toBe(MAIN);
+    expect(m.faultEvents.length).toBe(0);
+  });
+
+  it("furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler parks in WFI — the S865 erased configuration's end state", () => {
+    // With no boot region mapped (no S605 capture exists; the
+    // registry page reads back erased), the boot crosses reset,
+    // scatter, pre-main and BT-stack bring-up and reaches the
+    // resource-registry code the S865 path reaches: build_index
+    // over the all-0xFF table leaves count=85 and a valid index
+    // pointer, and the ungated search(3) runs over the erased
+    // index. Its probe load at 0x081E5ABA (the search function at
+    // 0x081E5AA0, +0x1A — the same offset as S865's probe at
+    // 0x081E5A82) reads 0x1C20B460: a MemManage fault. The handler
+    // parks in its WFI at 0x08265AA6. This is the S865 erased
+    // configuration's terminal mechanism exactly (cm4.test.ts
+    // above: probe 0x1C20B608, ipsr 5, WFI park) — parity with
+    // the S865 path, which is where this task stops; the mapped
+    // configuration awaits an S605 boot-region capture.
+    const pkg = new Uint8Array(readFileSync(PKG_605));
+    const raw = new Uint8Array(readFileSync(RAW_605));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
+    expect(m.core.lockup).toBeFalsy();
+    expect(m.core.instructions).toBe(1_447_659);
+    expect(m.core.cycles).toBe(2_653_399);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.faultEvents[0].info).toContain("0x1c20b460");
+    expect(m.faultEvents[0].pc).toBe(0x081e5aba);
+    expect(m.core.halted).toBe("wfi");
+    expect(m.core.ipsr).toBe(5);
+    expect(m.core.pc).toBe(0x08265aa8);
+  }, 300_000);
 });
 
 describe.skipIf(!haveCorpus || !existsSync(SEG_V150))("MagicPairing SIV (v1.5.0 image)", () => {

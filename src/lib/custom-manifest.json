@@ -266,16 +266,16 @@
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 473,
-     "cycles": 927,
-     "stopReason": "fault",
-     "pc": "0x-10000"
+     "instructions": 1447659,
+     "cycles": 2653399,
+     "stopReason": "wfi",
+     "pc": "0x8265aa8"
     },
     "bootTraceStock": {
-     "instructions": 473,
-     "cycles": 927,
-     "stopReason": "fault",
-     "pc": "0x-10000"
+     "instructions": 1447659,
+     "cycles": 2653399,
+     "stopReason": "wfi",
+     "pc": "0x8265aa8"
     }
    }
   }

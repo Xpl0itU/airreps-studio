@@ -868,6 +868,82 @@ aws_mce_partner_state_update 0 — host-init still does not
 complete, so no connection lifecycle exists yet; the wall
 in front of it is now the NVDM assert, not the storage
 probe.
+**Addendum (Task BL, 2026-12-13) — the S605 boot stop at
+instruction 473 was an image-placement defect in the
+machine, not an unimplemented instruction; fixed. No
+decoder change.** The S605 custom build's boot gate (Task
+BJ) stopped both S605 packages at instruction 473 on the
+word 0xFFE5F03D at 0x081CA3B0, recorded as an instruction
+the core does not implement. The ring-buffer trace settles
+what those 473 instructions were: a data slide. From the
+entry, the core executed the DSP0 image's string area as
+16-bit Thumb — the halfwords spell "LC_PROCESS:0x%x",
+"XtensaTools-14.08 clang version 10.0.1", ".shstrtab" and
+section names, followed by zero padding — until hw0 0xFFE5
+stopped it. Root cause: the machine's flash model hardcoded
+IMAGE_XIP_BASE = 0x08122000, the base that lands the CM4
+segment at its mover destination *for the S865/S705
+layout*, whose DSP0 segment is 0xA8000 long and puts CM4 at
+raw offset 0xA8000. S605's DSP0 segment is 0xBE000 long
+(the package's mover table; the Task BH census), so its
+CM4 segment sits at raw 0xBE000 and the entry fetch landed
+0x16000 bytes early, inside the DSP0 segment. The word
+itself is exonerated twice over: hw0 0xFFE5 is an
+unallocated encoding in ARMv7-M (coprocessor space,
+hw0[15:11] = 11111; the Cortex-M4 FPU's encodings live at
+0xEE/0xEF, and the A-profile NEON reading objdump offers,
+`vshr.u32`, does not exist on this core), so the decoder's
+UsageFault was architecturally correct for the bytes it
+was fed — and those bytes are DSP0 data, never CM4 code on
+any hardware. In the real S605 CM4 image, 0x081CA3B0 holds
+0xD005 (a BEQ inside the float-compare runtime helper),
+byte-identical to the S865 image's word there.
+
+The fix is in the loader contract, not the decoder:
+`loadImage` derives the flash base from the loaded
+package's own mover table — base = FLASH_XIP_BASE + CM4
+dst − CM4 unpacked offset (segments[1], which
+loadAb157xImage guarantees is the CM4 application). On
+S865/S705 the derivation yields 0x08122000, the old
+constant exactly: their address mapping is numerically
+unchanged and every pinned boot stands (the cm4,
+bootregion and peripherals suites pass untouched). On
+S605 it yields 0x0810C000. `bootRawFlat` — the bench path,
+defined on an S865-layout image — restores the constant
+explicitly.
+
+*New S605 furthest point (erased boot-region
+configuration; no S605 capture exists).* The boot now runs
+the genuine reset path — LDR.W SP at the entry, cache_setup
+at 0x08264670 (the census address), the scatter copies,
+pre-main, main at 0x0825FE90 — through BT-stack bring-up
+(144 MMIO registers touched) to the resource-registry code,
+where it ends exactly as the S865 erased configuration
+ends, by the mechanism Task AU established there
+(build_index over the erased table leaves count=85 and a
+valid index pointer in the descriptor, and the consumer
+does not gate on the built flag): the ungated search(3)
+(function 0x081E5AA0) faults on its probe load at
+0x081E5ABA — +0x1A into the function, the same offset as
+S865's probe at 0x081E5A82 — reading 0x1C20B460, and the
+MemManage handler
+parks in its WFI at 0x08265AA6: halted at instruction
+**1,447,659** (cycle 2,653,399), ipsr 5, one fault event.
+Parity with the S865 path is the reached goal; the mapped
+configuration awaits an S605 boot-region capture, the same
+settling evidence S865 received from a real device. The BJ
+gate re-ran on the fixed model: `--model 605 --check`
+passes (the rebuild is byte-identical to the committed
+package and the boot gate inside it compares custom vs
+stock over the full path), and a full rebuild refreshed
+the manifest — the only changed fields are the S605
+bootTrace/bootTraceStock (473 / fault / 0x-10000 →
+1,447,659 / wfi / 0x08265AA8, stock == custom); all three
+package hashes are unchanged and auditStatus stays
+verified. What the old gate had actually proven was
+narrower than its wording: the two packages' DSP0 segments
+are byte-identical (already a package-audit fact), since
+the slide never left DSP0 bytes.
 
 ## Tests
 
@@ -922,3 +998,12 @@ exactly one assert entry (the Task BK NVDM read wall), the single
 fault event at address 0xFFFFFFF1 (the assert handler's
 deliberate crash store), and the furthest-point pin (halted
 in WFI at 2,849,804 instructions, pc 0x082676D0, ipsr 6).
+cm4.test.ts also pins the Task BL S605 placement and boot:
+the loaded S605 image serves the Reset_Handler's first word
+at 0x081CA000 and the real 0xD005 halfword at CM4+0x3B0
+(not the DSP0 bytes the pre-fix base served there), the
+boot reaches main (0x0825FE90) with no faults, and the
+erased-configuration furthest point is pinned (1,447,659
+instructions, cycle 2,653,399, the search probe fault on
+0x1C20B460 at 0x081E5ABA, halted in WFI at pc 0x08265AA8,
+ipsr 5).

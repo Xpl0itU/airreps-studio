@@ -16,7 +16,7 @@ import { Cm4Peripherals } from "./peripherals";
 
 // Region geometry (docs/timing-model.md §2)
 export const FLASH_XIP_BASE = 0x08000000;
-export const IMAGE_XIP_BASE = 0x08122000; // raw image offset 0 maps here
+export const IMAGE_XIP_BASE = 0x08122000; // S865/S705 layout: raw image offset 0 maps here (see imageXipBase)
 export const FLASH_SIZE = 0x800000;
 export const SYSRAM_BASE = 0x04000000;
 export const SYSRAM_SIZE = 0x30000; // 192 KiB
@@ -112,6 +112,21 @@ export class Ab1571Machine implements Bus {
   image: Ab157xImage | null = null;
   pkg: EmuFotaPackage | null = null;
   rawImage: Uint8Array | null = null;
+  /**
+   * XIP address the loaded raw image's offset 0 maps to. Derived in
+   * loadImage() from the package's own mover table — the CM4 segment
+   * must land at its mover destination (0x081CA000 on every corpus
+   * model): base = CM4 dst − CM4 unpacked offset. On the S865/S705
+   * layout (CM4 at raw 0xA8000) this reproduces IMAGE_XIP_BASE
+   * exactly; on S605 (DSP0 segment 0xBE000 long, so CM4 sits at raw
+   * 0xBE000) it is 0x0810C000. Before this derivation the constant
+   * alone was used, so an S605 boot fetched DSP0-segment bytes at
+   * the CM4 entry and slid through them as Thumb until an undefined
+   * halfword stopped it at instruction 473 (Task BL; see
+   * docs/fault-model.md). bootRawFlat() restores the constant: the
+   * flat bench path is defined on the S865-layout image it uses.
+   */
+  private imageXipBase = IMAGE_XIP_BASE;
   private flashOverlay = new Map<number, Uint8Array>(); // page index -> 4 KiB
   // Flash phys [0, 0x14000): the registry page + first-stage
   // bootloader. No FOTA package contains it (every mover destination
@@ -258,6 +273,9 @@ export class Ab1571Machine implements Bus {
     this.image = img;
     this.pkg = img.pkg;
     this.rawImage = raw;
+    // loadAb157xImage guarantees segments[1] is the CM4 application.
+    const cm4Seg = img.segments[1];
+    this.imageXipBase = (FLASH_XIP_BASE + cm4Seg.dstAddress - cm4Seg.unpackedOffset) >>> 0;
     this.flashOverlay.clear();
     return img;
   }
@@ -278,6 +296,7 @@ export class Ab1571Machine implements Bus {
    */
   bootRawFlat(raw: Uint8Array): void {
     this.rawImage = raw;
+    this.imageXipBase = IMAGE_XIP_BASE; // flat path: the S865-layout assumption it is defined on
     this.flashOverlay.clear();
     this.core.resetAt(CM4_ENTRY, CM4_INITIAL_SP);
     this.core.vtor = 0;
@@ -312,7 +331,7 @@ export class Ab1571Machine implements Bus {
     if (this.bootRegionImage && addr >= 0x08000000 && addr < 0x08014000) {
       return this.bootRegionImage[addr - 0x08000000];
     }
-    const off = (addr - IMAGE_XIP_BASE) >>> 0;
+    const off = (addr - this.imageXipBase) >>> 0;
     // Fast path (Task BE): with no overlay pages the Map lookup can
     // only miss, so go straight to the raw image. Same result.
     if (this.flashOverlay.size !== 0) {
@@ -342,7 +361,7 @@ export class Ab1571Machine implements Bus {
         return v >>> 0;
       }
       const raw = this.rawImage;
-      const off = (addr - IMAGE_XIP_BASE) >>> 0;
+      const off = (addr - this.imageXipBase) >>> 0;
       if (raw && off + size <= raw.length) {
         let v = 0;
         for (let i = 0; i < size; i++) v |= raw[off + i] << (8 * i);
@@ -354,12 +373,12 @@ export class Ab1571Machine implements Bus {
     return v >>> 0;
   }
   private flashWriteByte(addr: number, v: number): void {
-    const off = (addr - IMAGE_XIP_BASE) >>> 0;
+    const off = (addr - this.imageXipBase) >>> 0;
     const page = Math.floor(off / 4096);
     let ov = this.flashOverlay.get(page);
     if (!ov) {
       ov = new Uint8Array(4096);
-      for (let i = 0; i < 4096; i++) ov[i] = this.flashByte((IMAGE_XIP_BASE + page * 4096 + i) >>> 0);
+      for (let i = 0; i < 4096; i++) ov[i] = this.flashByte((this.imageXipBase + page * 4096 + i) >>> 0);
       this.flashOverlay.set(page, ov);
     }
     ov[off % 4096] = v & 0xff;
