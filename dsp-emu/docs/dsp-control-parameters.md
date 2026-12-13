@@ -581,15 +581,60 @@ the optimization loop can drive tuning into the Xtensa core:
 5. **Do not model** the w1–w4 HAL descriptors (§3.4) or the OMIX
    config codes (§3.3) as loop inputs; they are not on this path.
 
-### 9.5 What remains un-isolated from static analysis
+### 9.5 The DSP-side consumers (Task AV — PEQ settled, ANC gain dispatch settled, gain leaf narrowed)
 
-* The DSP-side handlers themselves: what the Xtensa code does on
-  receipt of `0x0052` (in particular whether it dereferences the
-  descriptor's coefficient pointer directly) and of
-  `0x0D33`/`0x063F` (which gain registers the six s16 values
-  update, and their fixed-point scaling). Settling this needs the
-  DSP CCNI dispatch decompiled (callback machinery at DSP file
-  `0x322F4`) — a DSP-track task, now with exact ids to look for.
+The DSP CCNI dispatch is a **registration table**, not a
+switch: the registrar at DSP file `0x322F4` (the function
+previously characterised as the callback-pool init — it lazily
+allocates the 0x600-byte pool at ctx+0x24 on first use) is
+called ~100 times by the registration builder at file
+`0x31408` with (msgid, handler, class) triples, class ∈ {0,1,2}.
+The ctx is the static struct at DSP RAM `0x04557E90`.
+
+* **PEQ `0x0052` — SETTLED.** Registered handler: file
+  `0x30068`, class 2. The handler independently confirms the
+  §9.4 descriptor format from the DSP side: it reads the
+  payload's +4 u16 (the `0xE401` header word), +6 u8, +7 u8
+  (phase), +12 u8 (enable) and +13 u8. It does **not**
+  dereference the descriptor's coefficient pointer (offset +0)
+  itself. On phase == 1 it first calls a RAM framework function
+  (0x04684394) with two pointers taken from a global struct
+  (0x04557C9C +72/+76) — by its arguments, the staged-block
+  activation step (the coefficient block itself reaches the DSP
+  through the shared staging documented in §9.4). It then calls
+  the apply function at file `0x401A4` with the unpacked fields
+  (desc+6, desc+12, desc+13, a code derived from the phase byte
+  ∈ {0,1,3,8}, and the `0xE401` word), which writes the PEQ
+  control struct at DSP RAM `0x045427D4`: four 12-byte records
+  at +0/+12/+24/+36 (fields +0 = desc+6, +5 = desc+13), and on
+  the enable path latches the `0xE401` header word at +8. So
+  coefficients take effect through the phase-1 activation call
+  plus this control-state update, on receipt — live, as §9.4
+  inferred from the CM4 side. (The activation call's body is
+  RAM-resident framework code, characterised by its arguments
+  only.)
+* **ANC gain `0x0D33` — dispatch SETTLED, leaf narrowed.**
+  Registered handler: file `0x4918C`, class 2 (neighbour
+  `0x0D31` → file `0x4CFBC`, class 1). The handler extracts
+  bits[15:12] of the message word (EXTUI pos 12, size 4) and
+  jumps through a 16-entry table at file `0x9EF00` (11 live
+  leaves at files `0x491C8`–`0x493AC`, five slots to the
+  default/error body at `0x4959F`). The first leaf (file
+  `0x491C8`) bit-routes further — to the function at file
+  `0x48034` on one bit, else to the ANC control-state body at
+  file `0x49480`, which operates on the ANC control struct at
+  DSP RAM `0x04561BD0` (fields +44/+48, +88, +108, +112, +124).
+  Which leaf copies the six s16 gain values for param `0x063F`,
+  and whether any fixed-point rescaling happens there, is NOT
+  pinned: it depends on the DSP-side message-word layout at
+  callback time (which delivered field lands in a2/a3), which
+  the static trace does not determine. No rescaling was
+  observed in any dispatch layer read — the values route
+  unchanged as far as traced. Settling observation: trace one
+  delivered `0x0D33`/`0x063F` message through the DSP CCNI
+  receive path, or execute the handler chain on the booted
+  core with a constructed callback frame once that frame's
+  layout is pinned.
 * The queued event `0x6B` consumer (fn `0x0825576C`'s queue) was
   identified but not traced to its handler; the direct path
   (event 8) proves the same endpoint, so this does not gate the

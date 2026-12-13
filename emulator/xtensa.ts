@@ -1050,6 +1050,17 @@ export class XtensaCore implements EmulatorCore {
           break;
         }
         if (op1 === 11) {
+          // Vendor TIE in the one unallocated slot of the FP-compare row:
+          // op2 = 0xE with bits[15:12] = 1 is the Airoha DSP's
+          // return-address rotation insert (see exec case "movra" and
+          // dsp-emu/docs/xtensa-execution.md). Every in-image site pairs
+          // it with EXTUI a_s, a_x, 30, 2 and an a0-style value in a_t.
+          // Variants with bits[15:12] != 1 are unobserved and stay
+          // unidentified (fail-loud).
+          if (op2 === 14 && ins.r === 1) {
+            ins.mnemonic = "movra";
+            break;
+          }
           const byOp2: Record<number, string> = {
             1: "un.s", 2: "oeq.s", 3: "ueq.s", 4: "olt.s", 5: "ult.s", 6: "ole.s", 7: "ule.s",
             8: "moveqz.s", 9: "movnez.s", 10: "movltz.s", 11: "movgez.s", 12: "movf.s", 13: "movt.s",
@@ -1623,6 +1634,16 @@ export class XtensaCore implements EmulatorCore {
       case "movgez.s": if (s32(A(ins.t)) >= 0) this.setFBits(ins.r, this.fr[ins.s]); return;
       case "movf.s": if (!this.B(ins.t)) this.setFBits(ins.r, this.fr[ins.s]); return;
       case "movt.s": if (this.B(ins.t)) this.setFBits(ins.r, this.fr[ins.s]); return;
+      // Vendor TIE "movra" (our name; the vendor mnemonic is unknown):
+      // a_t = (a_t & 0x3FFFFFFF) | ((a_s & 3) << 30) — insert the 2-bit
+      // window-rotation (CALLINC) field from a_s into bits[31:30] of the
+      // return-address-like value in a_t, in place; a_s is read-only.
+      // This is the MAKE_RA_FOR_CALL idiom: every firmware site first
+      // extracts bits[31:30] of a saved RA with EXTUI (pos 30, size 2)
+      // into a_s, and the value consumed afterwards is always a_t.
+      // Proven from four independent RTOS call-site data flows; see
+      // dsp-emu/docs/xtensa-execution.md (Unknown 2).
+      case "movra": sA(ins.t, (A(ins.t) & 0x3fffffff) | ((A(ins.s) & 3) << 30)); return;
       case "un.s": this.setB(ins.r, Number.isNaN(this.F(ins.s)) || Number.isNaN(this.F(ins.t))); return;
       case "oeq.s": this.setB(ins.r, !Number.isNaN(this.F(ins.s)) && !Number.isNaN(this.F(ins.t)) && this.F(ins.s) === this.F(ins.t)); return;
       case "ueq.s": this.setB(ins.r, Number.isNaN(this.F(ins.s)) || Number.isNaN(this.F(ins.t)) || this.F(ins.s) === this.F(ins.t)); return;

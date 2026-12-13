@@ -117,22 +117,21 @@ frame on the booted core without resetting it — debugger-style; the
 interrupted context is abandoned, not resumed (documented in the
 method). On the booted core:
 
-- `anc_init` (0x08065130) executes **2,883 instructions** of real
-  code — through the ANC config path (0x0803F4xx) and framework
-  registration calls — then a jump from the OS-glue function at
-  0x0427AEC4 lands on an **undecoded instruction at 0x0427AE38**
-  (bytes `90 13 EB`). Furthest point, pinned by test. Task AC
-  localisation: the address is file 0x15F38 of the DSP0 image,
-  inside a legible RTOS list-manipulation function (the linear
-  decode from file 0x15F00 stays in sync through it) — in-image
-  code, not mis-mapped data and not a runtime-loaded DSO. The
-  encoding 0xEB1390 sits in RRR space at op1=0xB/op2=0xE (the FP
-  compare row's unallocated slot); a sibling family 0xEB13x0 with
-  varying t exists at ≥6 sites, so it is a real, used encoding —
-  most likely another vendor TIE register operation. Semantics
-  undetermined; it stays faulting. Settling observation: a dynamic
-  differential on the containing list function with a constructed
-  list, or the same encoding in a symbolised function.
+- `anc_init` (0x08065130) executes **3,718 instructions** of real
+  code — through the ANC config path (0x0803F4xx), framework
+  registration calls, the CCNI callback-pool path and the in-image
+  RTOS list code — and now stops **inside anc_init itself**, at
+  XIP 0x080651AD (`s32i.n a10, [a7, 0]` with a7 = 0x1BB): a
+  registration loop stores a valid pointer (a10 = 0x04548190)
+  through a base-plus-offset whose base is a small sentinel value
+  rather than the framework object pointer a real bring-up
+  supplies. That is the same missing-framework-state class as the
+  stream_init blocker below, not an unidentified instruction.
+  Furthest point, pinned by test. The previous blocker at this
+  point — the word 0xEB1390 at file 0x15F38 (RAM 0x0427AE38),
+  RRR space op1=0xB/op2=0xE — is **settled and implemented**
+  (Task AV): it is the vendor TIE return-address rotation insert,
+  mnemonic `movra` in this core; see the dedicated section below.
 - `stream_init` (0x08067368) executes **1,645 instructions**
   (Task AC): the table slot call (0x08067954), then repeated
   strtol parses through the string framework — the r=4 and r=2
@@ -152,17 +151,96 @@ method). On the booted core:
   callee (0x04684B30), the three port getters and the copy-helper
   call — and stops at the word **0x601514 at 0x0806764A** — MAC16
   op0=4 space (op2=6, op1=0), for which neither this core nor
-  Ghidra's Sleigh has a constructor. Task AC narrowing: it is NOT
-  a FLIX/bundle head (FLIX requires op0=0xE) and NOT a stock
-  MAC16 form (the op2=6/op1=0 slot is the nonexistent "UMUL.DA"
-  position, and the word violates mul.da's field constraints);
-  the identical kernel byte-pattern (0x601514 … 0x34FC24 …
-  0x624504 … 0x601514) exists in the S605 DSP0 at file
-  0x5671A–0x5672B, so the kernel dialect is a shared framework
-  DSP feature across builds — an Airoha/HiFi TIE MAC variant
-  whose field layout differs from stock. Identifying it is the
-  process entry's next unblock; until then no real audio frame
-  can run and none is claimed.
+  Ghidra's Sleigh has a constructor. Task AV narrowing (the
+  family is **not settled**; it stays faulting): the complete
+  stock MAC16 map is now pinned from three independent sources
+  (Ghidra's Sleigh sources, the upstream LLVM Xtensa DSP
+  TableGen, and the ISA summary tables) and the (op2=6,
+  op1∈{0,2}) slots — plus the sibling (op2=4, op1=0) — are
+  unallocated in all of them, so this is a vendor TIE family in
+  the MAC16 encoding space, not a field-split error. It is NOT
+  a FLIX/bundle head (FLIX requires op0=0xE) and NOT an AE/HiFi
+  form (the census finds zero AE instructions in the image; the
+  DSOs were built with XtensaTools-14.08 clang 10.0.1, so the
+  dialect is the Airoha core configuration's TIE package). A
+  flow-disciplined census (recursive descent over the main
+  image, seeded from the Ghidra function starts — linear sweeps
+  over-count because literal pools inside function extents
+  decode as this family) finds ~47 in-flow sites of (op2=6,
+  op1=0). In every in-sync site the s field is a pointer
+  register, and the op appears as a pre-loop prime and again at
+  the loop bottom of MAC kernels — an LDINC-role operation
+  (load an M register from [a_s], advance a_s), with the ANC
+  kernel's −4 pre-bias on the pointer matching LDINC's
+  load-from-[as+4] shape; both clean kernels (the ANC process
+  kernel and the dot-product kernel at file 0x1CCA0) use it as
+  an in-loop pair — an op1=2 word (t=0) followed by an op1=0
+  word (t=1) on the same pointer, consistent with two
+  M-register loads per iteration. What is NOT pinned: the r
+  field's role (each candidate M-selector reading — r&3,
+  bits[15:14], bits[13:12] — fits some clean sites and clashes
+  with others, and both kernels' `mul.ad.ll` consumes M2 while
+  the loads appear to target M0/M1 under several readings), the
+  exact increment, and one further unidentified word in the ANC
+  kernel body (0xFE860F, op0=0xF) whose effect on the body's
+  store addressing is not understood — under every candidate
+  reading the body's `s32i.n` would store through a register
+  holding the constant 1, so the kernel model is provably
+  incomplete and no candidate semantics is validated.
+  Settling observations: (a) a differential execution of the
+  file-0x1CCA0 dot-product kernel on a reference implementation
+  of the core (hardware or the Cadence ISS for this
+  configuration) with known coefficient/input buffers — the
+  correct candidate makes the accumulator equal the true dot
+  product and leaves the pointer advanced by exactly the
+  consumed byte count; (b) the core configuration's TIE
+  definition from the XtensaTools-14.08 package the DSOs were
+  built with. The identical kernel byte-pattern exists in the
+  S605 DSP0 at file 0x5671A, so the dialect is shared across
+  builds. Until one of those lands, no real audio frame can
+  run and none is claimed.
+
+**The vendor TIE return-address rotation insert — IDENTIFIED
+and implemented (Task AV):** the encoding family at RRR
+op1=0xB/op2=0xE with bits[15:12] = 1 (words 0xEB1ss t0; the
+anc_init blocker's word was 0xEB1390) occupies the one
+unallocated slot of the stock FP conditional-move/compare row
+(stock moves use op2 8–D, compares op2 0–7, per Ghidra's
+Sleigh sources). Semantics, proven from four independent
+in-image call-site data flows in RTOS kernel code:
+
+```
+a_t := (a_t & 0x3FFFFFFF) | ((a_s & 3) << 30)
+```
+
+— insert the 2-bit window-rotation (CALLINC) field from a_s
+into bits[31:30] of the return-address-like value in a_t, in
+place; a_s is read-only. This is the canonical
+`MAKE_RA_FOR_CALL` operation. The evidence: (1) every site is
+preceded within a few instructions by an EXTUI extracting
+exactly bits[31:30] (pos 30, size 2) into the s operand;
+(2) the t operand is provably an a0-style return-address value
+at multiple sites (e.g. `mov.n a15, a0` immediately before the
+op, after which a15 flows through the call8 window to the
+callee); (3) after the op, the **t** value is always the one
+stored or consumed and the s value is dead (e.g. the RTOS list
+function at file 0x15F00 loads a9 from `[a1+20]`, applies the
+op with (s=3, t=9), and stores a9 back to `[a1+20]`); (4) all
+sites are in RTOS kernel functions (RSIL critical sections,
+scheduler/list code) — the exact domain of the idiom. The
+rotate/shift and write-to-s readings are excluded by (2)+(3):
+a rotate would destroy the address, and the stored register
+is always t. In-flow sites (S865 main image): words 0xEB1270,
+0xEB12F0, 0xEB1320, 0xEB1340, 0xEB1350, 0xEB1360, 0xEB1390,
+0xEB1540, 0xEB1560, 0xEB1670, with s ∈ {2,3,5,6} and
+t ∈ {2,4,5,6,7,9,15}. The vendor mnemonic is unknown; this
+core calls it `movra`. Implementation matches only the exact
+constant fields (op2=0xE, op1=0xB, bits[15:12]=1, op0=0) —
+any other variant keeps faulting, per the fail-loud rule.
+Synthetic tests pin the insert, the source masking, and the
+unobserved-variant fault; the differential proof is anc_init
+itself, which now executes through the RTOS list function
+(3,718 instructions, above).
 
 **The Airoha TIE density group — sub-opcode r=4 IDENTIFIED
 (Task AA):** the op0=0xD space outside the stock assignments

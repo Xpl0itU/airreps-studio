@@ -204,8 +204,13 @@ export async function dumpFlashRegion(
       3000,
     );
 
-    // Response payload: [status(1), storageType(1), pageCount(1), addr(4), data(256)]
-    if (resp.payload.length < 7 + 256 || resp.payload[0] !== 0) {
+    // Response payload: [status(1), storageType(1), pageCount(1), addr(4),
+    // reserved(1), data(256)] — an 8-byte header. Real hardware sends one
+    // extra byte (0x00 in every page of the reference capture) between the
+    // address field and the page data; parsing a 7-byte header shifts every
+    // dumped page by one byte and drops its true last byte. Proven by the
+    // S865 boot-region capture — see docs/boot-region-dossier.md §2.5.
+    if (resp.payload.length < 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
       const statusStr =
         status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";
@@ -217,7 +222,7 @@ export async function dumpFlashRegion(
         `Flash read failed at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
       );
     }
-    out.set(resp.payload.subarray(7, 7 + 256), i * 256);
+    out.set(resp.payload.subarray(8, 8 + 256), i * 256);
 
     if (i % 8 === 0 || i + 1 === pageCount) {
       const done = i + 1;

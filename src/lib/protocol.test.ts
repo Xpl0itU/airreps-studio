@@ -988,11 +988,30 @@ describe("Browser read-only firmware dumper", () => {
   it("dumps ROFS header region from DemoTransport", async () => {
     const transport = new DemoTransport("865.8");
     const race = new RaceClient(transport);
+    // Pin the wire layout, not just the round-trip: DemoTransport must
+    // emit the hardware-true 8-byte 0x0403 response header (extra 0x00
+    // byte at payload offset 7, page data at offset 8 — see
+    // docs/boot-region-dossier.md §2.5). Asserting only the dumped
+    // bytes would let a one-sided regression cancel out again.
+    const frames: { cmd: number; type: number; payload: Uint8Array }[] = [];
+    race.onFrame((f) => frames.push(f));
     const bytes = await dumpFlashRegion(race, 0x0046f000, 512, {
       onProgress: () => {},
     });
     expect(bytes.length).toBe(512);
     expect(new TextDecoder().decode(bytes.subarray(0, 4))).toBe("ROFS");
+    const responses = frames.filter(
+      (f) =>
+        f.cmd === RACE_CMD.STORAGE_PAGE_READ && f.type === RACE_TYPE_RESPONSE,
+    );
+    expect(responses.length).toBe(2);
+    for (const f of responses) {
+      expect(f.payload.length).toBe(8 + 256);
+      expect(f.payload[7]).toBe(0x00);
+    }
+    expect(
+      new TextDecoder().decode(responses[0].payload.subarray(8, 12)),
+    ).toBe("ROFS");
     await race.close();
   });
 

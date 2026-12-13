@@ -154,6 +154,40 @@ describe("xtensa decoder (synthetic + census patterns)", () => {
     expect(res.returnValue).toBe(0x8234);
   });
 
+  it("decodes the vendor TIE movra (op1=0xB/op2=0xE, r=1) and inserts the rotation field", () => {
+    const core = new XtensaCore();
+    // entry a1,32 ; mov.n a9, a4 ; movra (0xEB1390: the anc_init
+    // blocker's exact word, s=3, t=9) ; mov.n a2, a9 ; retw.n
+    core.memory.loadBytes(0x1000, new Uint8Array([0x36, 0x41, 0x00, 0x9d, 0x04, 0x90, 0x13, 0xeb, 0x2d, 0x09, 0x1d, 0xf0]));
+    const ins = core.decodeAt(0x1005);
+    expect(ins.mnemonic).toBe("movra");
+    expect(ins.size).toBe(3);
+    expect(ins.s).toBe(3);
+    expect(ins.t).toBe(9);
+    // args fill a2..: a3 = rotation source, a4 = return-address value
+    // (staged into a9 by the mov.n). The op inserts (a3 & 3) into
+    // bits[31:30] of a9 and preserves the low 30 bits exactly; a9's
+    // old top bits are replaced, not merged.
+    const res = core.runFunction(0x1000, [0, 1, 0x0427ae39]);
+    expect(res.status).toBe("returned");
+    expect(res.returnValue).toBe(0x4427ae39);
+    // Masking: only the low two bits of the source are used, and the
+    // source register's own top bits do not leak in.
+    const res2 = core.runFunction(0x1000, [0, 0xfffffffe, 0xdeadbeef]);
+    expect(res2.status).toBe("returned");
+    expect(res2.returnValue).toBe(0x9eadbeef);
+  });
+
+  it("keeps the unobserved movra variant (r != 1) unidentified and faulting", () => {
+    const core = new XtensaCore();
+    // Same slot with bits[15:12] = 2 (word 0xEB2390): never observed in
+    // the image; fail-loud discipline keeps it unidentified.
+    core.memory.loadBytes(0x1000, new Uint8Array([0x90, 0x23, 0xeb]));
+    expect(core.decodeAt(0x1000).mnemonic).toBe("unknown");
+    const res = core.runFunction(0x1000, [], { callMode: "call0" });
+    expect(res.status).toBe("fault");
+  });
+
   it("decodes zero padding as ill and faults", () => {
     const core = new XtensaCore();
     core.memory.loadBytes(0x1000, new Uint8Array([0, 0, 0]));
@@ -436,17 +470,23 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
   it("callLive anc_init / stream_init on the booted core reach real framework code and stop at the localised blockers", () => {
     const { core } = segCore();
     core.boot(3_000_000);
-    // anc_init runs ~2.9k instructions of real code (ANC config path,
-    // framework registration) before a jump from the OS-glue function
-    // lands on an unidentified instruction at RAM 0x0427AE38 (file
-    // 0x15F38, word 0xEB1390: RRR space, op1=0xB/op2=0xE — the FP
-    // compare row at an unallocated slot; in-image RTOS list code,
-    // not mis-mapped data and not a runtime DSO). Pinned as the
-    // current furthest point; see dsp-emu/docs/xtensa-execution.md.
+    // anc_init runs ~3.7k instructions of real code (ANC config path,
+    // framework registration, the CCNI callback-pool init and the
+    // in-image RTOS list code) — the word 0xEB1390 at file 0x15F38 that
+    // stopped it here is the vendor TIE "movra" (op1=0xB/op2=0xE,
+    // bits[15:12]=1), settled and implemented in Task AV (see the
+    // synthetic movra tests above and dsp-emu/docs/xtensa-execution.md).
+    // It now stops inside anc_init itself, at XIP 0x080651AD
+    // (s32i.n a10, [a7, 0] with a7 = 0x1BB): a registration loop stores
+    // a valid pointer through a base-plus-offset whose base is a small
+    // sentinel value rather than the framework object pointer a real
+    // bring-up supplies — the same missing-framework-state class as
+    // the stream_init blocker below, not an unidentified instruction.
+    // Pinned as the current furthest point.
     const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
     expect(r1.status).toBe("fault");
-    expect(r1.faultInfo).toContain("0x427ae38");
-    expect(r1.instructions).toBeGreaterThan(1_000);
+    expect(r1.faultInfo).toContain("0x1bb");
+    expect(r1.instructions).toBeGreaterThan(3_002_950);
     // stream_init runs ~1.6k instructions: the registration-table
     // call, then repeated strtol parses through the string framework
     // (the r=4/r=2 density loads and the strchr LOOP idiom all

@@ -282,10 +282,13 @@ export class VirtualTbDevice implements ByteTransport {
     if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {
       const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
       const addr = dv.getUint32(2, true);
-      const out = new Uint8Array(7 + 256);
+      // Hardware-true response layout: 8-byte header — real buds send one
+      // extra 0x00 byte between the address field and the page data
+      // (docs/boot-region-dossier.md §2.5). out[7] is that byte (0x00).
+      const out = new Uint8Array(8 + 256);
       const odv = new DataView(out.buffer);
       out[0] = 0; out[1] = payload[0]; out[2] = 1; odv.setUint32(3, addr, true);
-      out.set(this.readFlash(0, addr, 256), 7);
+      out.set(this.readFlash(0, addr, 256), 8);
       this.respond(cmd, out); return;
     }
     if (cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && payload.length >= 2 + 261) {

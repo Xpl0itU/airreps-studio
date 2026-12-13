@@ -102,9 +102,15 @@ registration structure was found in the image. Current state:
   and copy-helper call and stops at the word `0x601514` at XIP
   `0x0806764A` — a MAC-dialect TIE encoding shared with the S605
   build, with no constructor in this core or in Ghidra's Sleigh.
+  Task AV narrowed that dialect (vendor TIE in the MAC16 space;
+  the s field is a streaming pointer and the op plays an
+  LDINC-role in MAC kernels, but the M-register target and
+  increment are unpinned and the kernel body contains a further
+  unidentified word, 0xFE860F — see xtensa-execution.md) and
+  settled the `0x0427AE38` word (the `movra` TIE, implemented).
   The still-unidentified encodings (r=5/r=8/r=9, the `0x601514`
-  dialect, the `0x0427AE38` word) are **not guessed** — the core
-  keeps failing loud on them (mnemonic `dens?` / faulting stub).
+  dialect) are **not guessed** — the core keeps failing loud on
+  them (mnemonic `dens?` / faulting stub).
 * **Who calls it / how often [still INFERRED]:** by framework
   construction the process entry is called once per audio frame by
   the DSP stream task; call cadence = frame cadence (§6), not yet
@@ -414,18 +420,29 @@ not from this image.
    (register-op class; load/store readings excluded), and the
    process entry's kernel word `0x601514` at `0x0806764A` — now
    narrowed to a shared cross-build MAC-dialect TIE encoding
-   (not FLIX, not stock MAC16; the identical kernel pattern
-   exists in the S605 DSP0). Settling each needs the vendor
+   (not FLIX, not stock MAC16, not AE; the identical kernel
+   pattern exists in the S605 DSP0). Task AV's flow-disciplined
+   census and kernel analysis add: the s field is a streaming
+   pointer in every in-sync site and the op plays an LDINC-role
+   (pre-loop prime + in-loop op1=2/op1=0 pair on one pointer),
+   but the M-register target and increment are unpinned and the
+   ANC kernel body holds a further unidentified word
+   (0xFE860F) that leaves the body's store addressing
+   unexplained under every candidate reading — so no candidate
+   semantics is validated. Settling each needs the vendor
    (TIE) documentation for this core configuration, a hardware
    differential, or a fully-symbolised in-flow site. Semantics
    deliberately not guessed; the core fails loud on them.
 8. **Undecoded instruction at `0x0427AE38`** (tranche 8; localised
-   by Task AC) → the address is file `0x15F38` of the DSP0 image,
-   inside a legible RTOS list-manipulation function — in-image
-   code, not mis-mapped data and not a runtime DSO. The encoding
-   `0xEB1390` is RRR space at op1=0xB/op2=0xE (unallocated in
-   stock references), with a sibling family `0xEB13x0` at ≥6
-   sites. Closing step: a dynamic differential on the containing
-   list function with a constructed list, or the same encoding
-   in a symbolised function. Blocks: anc_init completion on the
-   live core.
+   by Task AC) → **CLOSED (Task AV).** The encoding `0xEB1390`
+   (RRR space, op1=0xB/op2=0xE, bits[15:12]=1) is the vendor TIE
+   return-address rotation insert (`movra` in the core):
+   `a_t := (a_t & 0x3FFFFFFF) | ((a_s & 3) << 30)`, proven from
+   four independent RTOS call-site data flows and implemented
+   with synthetic tests (xtensa-execution.md). anc_init now runs
+   3,718 instructions through the list function and stops
+   instead inside anc_init itself (XIP 0x080651AD, a store
+   through a sentinel-valued base) — the remaining anc_init
+   blocker is framework allocation state a real bring-up
+   supplies, the same class as item 4's stream-open state, not
+   an instruction.

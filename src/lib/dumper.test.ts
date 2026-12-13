@@ -12,6 +12,14 @@
  *     seeded into the virtual device's flash through the device's own
  *     erase/program protocol path (so the check runs against the same
  *     flash model a real dump exercises).
+ *   - The WIRE layout of every 0x0403 response is pinned byte-for-byte:
+ *     real hardware returns an 8-byte header — [status, storageType,
+ *     pageCount, addr(4 LE), 0x00, data(256)] — not the 7-byte header
+ *     this library and the virtual device originally modelled together
+ *     (the shared mistake hid the defect from the round-trip; see
+ *     docs/boot-region-dossier.md §2.5). The raw response frames are
+ *     asserted header-included, so a regression on EITHER side (parser
+ *     or device model) fails loudly instead of cancelling out.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -29,21 +37,26 @@ import {
   BOOT_REGION_LENGTH,
   BOOT_REGION_START_ADDR,
   dumpBootRegion,
+  dumpFlashRegion,
   type DumpProgress,
 } from "./dumper";
 import { VirtualTbDevice } from "../../emulator/virtualDevice";
 
-/** ByteTransport wrapper that records every host→device chunk verbatim. */
+/** ByteTransport wrapper that records every chunk verbatim, both ways. */
 class TapTransport implements ByteTransport {
   readonly kind = "demo" as const;
   readonly name = "tap";
   readonly tx: Uint8Array[] = [];
+  readonly rx: Uint8Array[] = [];
   constructor(private readonly inner: VirtualTbDevice) {}
   get connected() {
     return this.inner.connected;
   }
   onData(cb: (c: Uint8Array) => void) {
-    return this.inner.onData(cb);
+    return this.inner.onData((c) => {
+      this.rx.push(c.slice());
+      cb(c);
+    });
   }
   onDisconnect(cb: () => void) {
     return this.inner.onDisconnect(cb);
@@ -161,6 +174,44 @@ describe("dumpBootRegion — the Lab tab boot-region button's handler", () => {
       expect(Math.min(...addrs)).toBeGreaterThanOrEqual(0);
       expect(Math.max(...addrs) + 256).toBe(BOOT_REGION_LENGTH);
 
+      // (2b) The wire layout of every response, header included — this is
+      // the pin the old round-trip could not provide. Real hardware's
+      // 0x0403 response payload is 264 bytes: [status(1), storageType(1),
+      // pageCount(1), addr(4 LE), 0x00, data(256)]. A device model that
+      // regresses to the old 7-byte header fails here even if the parser
+      // were changed back to match it.
+      const rxParser = new RaceStreamParser();
+      const rxFrames = tap.rx.flatMap((chunk) => rxParser.feed(chunk));
+      const responses = rxFrames.filter(
+        (f) =>
+          f.cmd === RACE_CMD.STORAGE_PAGE_READ &&
+          f.type === RACE_TYPE_RESPONSE,
+      );
+      expect(responses.length).toBe(BOOT_REGION_LENGTH / 256);
+      for (let i = 0; i < responses.length; i++) {
+        const f = responses[i];
+        const addr = i * 256;
+        // RACE frame envelope: head, response type, length = 2 + payload.
+        expect(f.raw[0]).toBe(0x05);
+        expect(f.raw[1]).toBe(RACE_TYPE_RESPONSE);
+        expect(f.raw[2] | (f.raw[3] << 8)).toBe(2 + 264);
+        expect(f.raw.length).toBe(6 + 264);
+        // Header, byte by byte.
+        expect(f.payload.length).toBe(264);
+        expect(f.payload[0]).toBe(0); // status OK
+        expect(f.payload[1]).toBe(0); // storage type echo
+        expect(f.payload[2]).toBe(1); // one page
+        expect(
+          new DataView(
+            f.payload.buffer,
+            f.payload.byteOffset,
+          ).getUint32(3, true),
+        ).toBe(addr);
+        expect(f.payload[7]).toBe(0x00); // the extra header byte hardware sends
+        // Data starts at payload offset 8 — not 7.
+        expect(f.payload.subarray(8)).toEqual(expected.subarray(addr, addr + 256));
+      }
+
       // Progress reported the full region as the total.
       expect(progress[progress.length - 1].bytesTotal).toBe(BOOT_REGION_LENGTH);
       expect(progress[progress.length - 1].percent).toBe(100);
@@ -181,4 +232,76 @@ describe("dumpBootRegion — the Lab tab boot-region button's handler", () => {
     },
     60_000,
   );
+});
+
+/**
+ * Minimal transport that answers STORAGE_PAGE_READ with hand-built frames
+ * in a chosen header layout, serving `patternByte` flash content. It
+ * shares no code with either device model, so it pins the PARSER side of
+ * the wire format on its own.
+ */
+class StubReadTransport implements ByteTransport {
+  readonly kind = "demo" as const;
+  readonly name = "stub-read";
+  private readonly parser = new RaceStreamParser();
+  private readonly dataCbs = new Set<(c: Uint8Array) => void>();
+  private readonly discCbs = new Set<() => void>();
+  constructor(private readonly headerLength: number) {}
+  get connected() {
+    return true;
+  }
+  onData(cb: (c: Uint8Array) => void) {
+    this.dataCbs.add(cb);
+    return () => this.dataCbs.delete(cb);
+  }
+  onDisconnect(cb: () => void) {
+    this.discCbs.add(cb);
+    return () => this.discCbs.delete(cb);
+  }
+  async write(data: Uint8Array): Promise<void> {
+    for (const f of this.parser.feed(data)) {
+      if (f.cmd !== RACE_CMD.STORAGE_PAGE_READ) continue;
+      const addr = new DataView(
+        f.payload.buffer,
+        f.payload.byteOffset,
+      ).getUint32(2, true);
+      const payload = new Uint8Array(this.headerLength + 256);
+      const dv = new DataView(payload.buffer);
+      payload[0] = 0; // status OK
+      payload[1] = f.payload[0]; // storage type echo
+      payload[2] = 1; // one page
+      dv.setUint32(3, addr, true);
+      // payload[7] stays 0x00 when present: the extra header byte.
+      for (let i = 0; i < 256; i++) {
+        payload[this.headerLength + i] = patternByte(addr + i);
+      }
+      const frame = buildRaceFrame(
+        RACE_CMD.STORAGE_PAGE_READ,
+        payload,
+        RACE_TYPE_RESPONSE,
+      );
+      queueMicrotask(() => {
+        for (const cb of this.dataCbs) cb(frame);
+      });
+    }
+  }
+  async close(): Promise<void> {}
+}
+
+describe("dumpFlashRegion — 0x0403 response wire layout", () => {
+  it("parses the hardware-true 8-byte header: data begins at payload offset 8", async () => {
+    const race = new RaceClient(new StubReadTransport(8));
+    const out = await dumpFlashRegion(race, 0, 512, { onProgress: () => {} });
+    expect(out.length).toBe(512);
+    for (let a = 0; a < 512; a++) expect(out[a]).toBe(patternByte(a));
+    await race.close();
+  });
+
+  it("rejects the old 7-byte header loudly instead of returning shifted pages", async () => {
+    const race = new RaceClient(new StubReadTransport(7));
+    await expect(
+      dumpFlashRegion(race, 0, 256, { onProgress: () => {} }),
+    ).rejects.toThrow(/Flash read failed/);
+    await race.close();
+  });
 });

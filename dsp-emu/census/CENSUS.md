@@ -166,6 +166,24 @@ coefficient/program tables living in the text segment). Of all DSO
   "decodes" in a shifted alignment. No undecided run anywhere
   contains an ENTRY-headed function that both decoders missed
   *and* that pattern-scans can see.
+- **Task AV addendum (post-census identifications):** two RRR-space
+  families that sat in the decoders' undecoded population are now
+  characterised. (a) The family at op1=0xB/op2=0xE with
+  bits[15:12]=1 (words 0xEB1ss t0; 11 in-flow sites in the S865
+  main image by flow-disciplined recount) is **identified and
+  implemented** as the vendor TIE return-address rotation insert
+  (`movra`: `a_t := (a_t & 0x3FFFFFFF) | ((a_s & 3) << 30)`) —
+  it leaves the unknown population; proof in
+  `docs/xtensa-execution.md`. (b) The MAC16-space family
+  (op2=6, op1∈{0,2}, plus sibling op2=4/op1=0; ~47 in-flow
+  (op2=6, op1=0) sites in the S865 main image by the same
+  recount) is **characterised but not settled**: unallocated in
+  the complete stock MAC16 map (Ghidra Sleigh + LLVM TableGen +
+  ISA tables), an LDINC-role streaming-pointer op in MAC
+  kernels, M-register target/increment unpinned. It stays
+  faulting in the core. Neither family is AE (both are 24-bit
+  RRR forms in base/MAC16 space, and the AE verdict above is
+  unaffected).
 - **`ill` is a non-signal:** 843 merged `ill` decodes, of which
   ≥833 are the byte pattern `000000` — zero padding swept by
   Capstone (Ghidra decodes a few dozen genuine ILL slots, mostly

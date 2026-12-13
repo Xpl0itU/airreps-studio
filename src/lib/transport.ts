@@ -1395,14 +1395,19 @@ export class DemoTransport implements ByteTransport {
       );
       const storage = payload[0];
       const addr = dv.getUint32(2, true);
-      const out = new Uint8Array(7 + 256).fill(0xff);
+      // Hardware-true response layout: 8-byte header — real buds send one
+      // extra 0x00 byte between the address field and the page data
+      // (docs/boot-region-dossier.md §2.5). out[7] is that byte (0x00,
+      // not the 0xFF erased-flash fill used for the page body).
+      const out = new Uint8Array(8 + 256).fill(0xff);
       const odv = new DataView(out.buffer);
       out[0] = 0; // status OK
       out[1] = storage;
       out[2] = 1;
       odv.setUint32(3, addr, true);
+      out[7] = 0;
       if (addr === 0x0046f000) {
-        out.set(enc.encode("ROFS"), 7);
+        out.set(enc.encode("ROFS"), 8);
       }
       this.emit(buildRaceFrame(cmd, out, RACE_TYPE_RESPONSE));
       return;

@@ -632,6 +632,17 @@ Fixing `src/lib/dumper.ts` (and the virtual device's response
 model, which mirrors the wrong header) is the one
 Studio-side follow-up this task leaves behind; it was out of
 this task's scope and is flagged for the maintainer.
+**Follow-up landed (Task AY):** `dumpFlashRegion` now parses
+the 8-byte header (data at payload offset 8, frames shorter
+than 264 payload bytes rejected), and both device models —
+the virtual device and the DemoTransport — emit the
+hardware-true layout. The wire format is pinned in
+`src/lib/dumper.test.ts` (raw response frames asserted
+header-included, plus a synthetic-transport parser pin and a
+loud-rejection test for the old 7-byte layout) and in
+`src/lib/protocol.test.ts` for the DemoTransport. A
+re-capture with the fixed dumper now reads all 320 missing
+bytes directly and self-verifies as described above.
 
 **Census outcome.** The code extent [0x3000, 0xC4F0) holds
 the Airoha IoT SDK first-stage bootloader (its own strings:
