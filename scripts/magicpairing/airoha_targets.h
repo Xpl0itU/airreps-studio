@@ -35,6 +35,9 @@
   #define ADDR_AACP_FREE_EXIT       0x082573CCu
   #define ADDR_AACP_UNK_RESUME      0x0825752Au
   #define ADDR_AACP_UNK_FMT         0x060B6DCAu
+  #define ADDR_AACP_POST_REG        0x08258C44u
+  #define ADDR_AACP_UNK_CTRL_RESUME 0x082575B6u
+  #define ADDR_AACP_UNK_CTRL_FMT    0x060B6D75u
   #define ADDR_AWS_RX_RESUME        0x08258520u
 #elif defined(TARGET_605) || defined(TARGET_S605)
   #define L2CAP_EDR_USER_LIST_ADDR  0x1424100Au
@@ -60,6 +63,9 @@
   #define ADDR_AACP_FREE_EXIT       0x08259434u
   #define ADDR_AACP_UNK_RESUME      0x08259594u
   #define ADDR_AACP_UNK_FMT         0x060B8E18u
+  #define ADDR_AACP_POST_REG        0x0825AC70u
+  #define ADDR_AACP_UNK_CTRL_RESUME 0x0825961Eu
+  #define ADDR_AACP_UNK_CTRL_FMT    0x060B8DC3u
   #define ADDR_AWS_RX_RESUME        0x0825A564u
 #else /* TARGET_865 */
   #define L2CAP_EDR_USER_LIST_ADDR  0x1424150Eu
@@ -85,6 +91,9 @@
   #define ADDR_AACP_FREE_EXIT       0x0825A90Cu
   #define ADDR_AACP_UNK_RESUME      0x0825AA76u
   #define ADDR_AACP_UNK_FMT         0x060B72E4u
+  #define ADDR_AACP_POST_REG        0x0825C210u
+  #define ADDR_AACP_UNK_CTRL_RESUME 0x0825AB0Au
+  #define ADDR_AACP_UNK_CTRL_FMT    0x060B71EDu
   #define ADDR_AWS_RX_RESUME        0x0825BAE4u
 #endif
 
@@ -136,6 +145,7 @@ static inline uint8_t *bt_acl_remote_addr(bt_acl_t *conn) {
 #define fw_l2cap_send_fixed  FN_THUMB(int32_t,  ADDR_L2CAP_SEND_FIXED,  bt_acl_t *, uint16_t, uint8_t *, uint16_t, uint8_t)
 #define fw_l2cap_write_u32le FN_THUMB(void,     ADDR_L2CAP_WRITE_U32LE, uint8_t *, uint32_t)
 #define fw_newton_send_aacp  FN_THUMB(void,     ADDR_NEWTON_SEND_AACP,  uint8_t, const uint8_t *, uint16_t)
+#define fw_aacp_post_reg     FN_THUMB(void,     ADDR_AACP_POST_REG,     uint8_t)
 #define fw_newton_sub_init   FN_THUMB(void,     ADDR_NEWTON_SUB_INIT,   void)
 #define fw_orig_get_link_key FN_THUMB(void,     ADDR_ORIG_GET_LINK_KEY, bt_gap_link_key_ind_t *)
 #define fw_aws_sync_send     FN_THUMB(void,     ADDR_AWS_SYNC_SEND,     uint8_t, const void *, uint16_t)
