@@ -24,15 +24,19 @@ export const RACE_CMD = {
   GET_SDK_VERSION: 0x0301,
   STORAGE_PAGE_PROGRAM: 0x0402,
   STORAGE_PAGE_READ: 0x0403,
+  STORAGE_PARTITION_ERASE: 0x0404,
+  STORAGE_LOCK_UNLOCK: 0x0430,
+  STORAGE_PARTITION_SHA256: 0x0431,
   STORAGE_DUAL_ERASE: 0x0432,
   STORAGE_ERASE_STATUS: 0x0433,
-  STORAGE_PARTITION_SHA256: 0x0431,
+  FLASH_SET_PROTECT_BIT: 0x0702,
   HOSTAUDIO_MMI_SET_ENUM: 0x0900,
   HOSTAUDIO_MMI_GET_ENUM: 0x0901,
   NVKEY_READ: 0x0a00,
   NVKEY_WRITE: 0x0a01,
   NVKEY_RECLAIM: 0x0a03,
   GET_BATTERY: 0x0c02,
+  GET_AUDIO_CHANNEL: 0x0cd4,
   TWS_GET_BATTERY: 0x0cd6,
   RELAY_GET_AVA_DST: 0x0d00,
   RELAY_PASS_TO_DST: 0x0d01,
@@ -41,6 +45,7 @@ export const RACE_CMD = {
   FOTA_INTEGRITY_CHECK: 0x1c01,
   FOTA_COMMIT: 0x1c02,
   FOTA_STOP: 0x1c03,
+  FOTA_DETACH_RESET: 0x1c05,
   FOTA_WRITE_STATE: 0x1c06,
   FOTA_GET_VERSION: 0x1c07,
   FOTA_START: 0x1c08,
@@ -471,6 +476,120 @@ export class RaceClient {
     } catch {
       return null;
     }
+  }
+
+  /**
+   * Read the Airoha silicon chip name (e.g. `AB1562AE`, `AB1568`, `AB1571AM`) from NVKEY `0x1002`
+   * (`CommonStageReadChipName.java` in Airoha SDK / BullSuper), falling back to `GET_BUILD_INFO`.
+   */
+  async readChipName(timeoutMs = 1500): Promise<string | null> {
+    try {
+      const raw = await this.readNvkey(0x1002, timeoutMs);
+      if (raw && raw.length > 0) {
+        const s = parseNullStrings(raw, false)[0];
+        if (s) return s;
+      }
+    } catch {
+      // Fallback below
+    }
+    const build = await this.getBuildInfo();
+    const match = build.find((s) => /\b(AB15\w+|MT\d+\w*)\b/i.test(s));
+    return match ?? null;
+  }
+
+  /**
+   * Determine whether the currently connected Agent earbud is the Left or Right bud.
+   * Tries `0x0CD4` (`FotaStage_20_CheckAgentChannel`: `payload[1] === 1` -> right, `0` -> left),
+   * then falls back to NVKEY `0xF2B5` (`FotaStage_00_GetAudioChannel` on AB1562: byte 1 == 2 -> right, 1 -> left).
+   */
+  async getAudioChannel(timeoutMs = 1500): Promise<"left" | "right" | null> {
+    try {
+      const resp = await this.request(
+        buildRaceFrame(RACE_CMD.GET_AUDIO_CHANNEL),
+        (f) =>
+          f.cmd === RACE_CMD.GET_AUDIO_CHANNEL &&
+          f.type !== RACE_TYPE_REQUEST,
+        timeoutMs,
+      );
+      if (resp.payload.length >= 2 && resp.payload[0] === 0) {
+        return resp.payload[1] === 1 ? "right" : "left";
+      }
+    } catch {
+      // Try AB1562 NVKEY 0xF2B5 below
+    }
+    try {
+      const nv = await this.readNvkey(0xf2b5, timeoutMs);
+      if (nv && nv.length >= 2) {
+        // AB1562FotaControl: packet[9] (nvkey byte[1]) == 2 -> Right, 1 -> Left
+        if (nv[1] === 2) return "right";
+        if (nv[1] === 1) return "left";
+      }
+    } catch {
+      // Unknown
+    }
+    return null;
+  }
+
+  /**
+   * Send any RACE frame to the AWS Partner bud via `0x0D01` relay and unwrap the inner reply frame
+   * (supports both `0x5B` response and `0x5D` indication inner replies used by AB1562 FOTA).
+   */
+  async relayRaceFrame(
+    inner: Uint8Array,
+    peer: PeerDestination,
+    expectedInnerCmd: number,
+    expectedInnerType?: number,
+    timeoutMs = 5000,
+    matchInner?: (innerFrame: RaceFrame) => boolean,
+  ): Promise<RaceFrame> {
+    const wrapped = buildRelayFrame(inner, peer);
+    const resp = await this.request(
+      wrapped,
+      (f) => {
+        if (f.cmd !== RACE_CMD.RELAY_PASS_TO_DST) return false;
+        const p = f.payload;
+        if (f.type === RACE_TYPE_RESPONSE) return p.length === 1 && p[0] !== 0;
+        if (f.type !== RACE_TYPE_INDICATION || p.length < 8) return false;
+        if (p[0] !== peer.type || p[1] !== peer.id) return false;
+        if (p[2] !== RACE_HEAD && p[2] !== RACE_HEAD_FOTA) return false;
+        const innerType = p[3];
+        if (expectedInnerType !== undefined && innerType !== expectedInnerType) {
+          return false;
+        }
+        if (expectedInnerType === undefined && innerType === RACE_TYPE_REQUEST) {
+          return false;
+        }
+        const innerLen = p[4] | (p[5] << 8);
+        if (innerLen < 2 || p.length < 6 + innerLen) return false;
+        const innerCmd = p[6] | (p[7] << 8);
+        if (innerCmd !== expectedInnerCmd) return false;
+        if (matchInner) {
+          const innerRaw = p.slice(2, 6 + innerLen);
+          const candidate: RaceFrame = {
+            type: innerType,
+            cmd: innerCmd,
+            payload: innerRaw.slice(6),
+            raw: innerRaw,
+          };
+          return matchInner(candidate);
+        }
+        return true;
+      },
+      timeoutMs,
+    );
+    if (resp.type === RACE_TYPE_RESPONSE) {
+      throw new Error(
+        `Partner relay rejected (status 0x${(resp.payload[0] ?? 0xff).toString(16)}).`,
+      );
+    }
+    const innerLen = resp.payload[4] | (resp.payload[5] << 8);
+    const innerRaw = resp.payload.slice(2, 6 + innerLen);
+    return {
+      type: innerRaw[1],
+      cmd: innerRaw[4] | (innerRaw[5] << 8),
+      payload: innerRaw.slice(6),
+      raw: innerRaw,
+    };
   }
 
   async close(): Promise<void> {
