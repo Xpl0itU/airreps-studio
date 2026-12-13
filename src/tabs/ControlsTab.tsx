@@ -42,11 +42,6 @@ import {
 } from "../session";
 import type { HrAncMode, HrClient, HrSettings } from "../lib/hr";
 import {
-  ANC_SCENE_7X_LABELS,
-  ANC_SCENE_LABELS,
-  HOLD_DURATION_LABELS,
-  PRESS_SPEED_LABELS,
-  WIND_SENSITIVITY_LABELS,
   YFY_SETTING_ID,
   type AncMode,
   type EmpSwitchMode,
@@ -64,6 +59,7 @@ import {
 } from "../lib/huilian";
 import { HuilianHearingCard, HuilianInfoStrip } from "../components/HuilianExtras";
 import { YfyExtras } from "../components/YfyExtras";
+import { ProDspControls } from "../components/ProDspControls";
 import { HrExtras, HrInfoStrip } from "../components/HrExtras";
 import {
   Button,
@@ -82,106 +78,20 @@ import { ModelIcon } from "../components/Chipset";
 import { IPhonePopup } from "../components/IPhonePopup";
 import { describeSession } from "../deviceView";
 import { cx } from "../util";
+import { useI18n, type MessageKey } from "../i18n";
 
 /* ------------------------------------------------------------------ */
 /* Option tables                                                       */
 /* ------------------------------------------------------------------ */
 
-const ANC_OPTIONS: SegOption<AncMode>[] = [
-  { value: "off", label: "Off", icon: CircleOff },
-  { value: "anc", label: "ANC", icon: Headphones },
-  { value: "transparency", label: "Transparency", icon: Ear },
-  { value: "adaptive", label: "Adaptive", icon: Sparkles },
-];
-
-const levels = (labels: readonly string[]): SegOption<number>[] =>
-  labels.map((label, value) => ({ value, label }));
-const PRESS_SPEED_OPTIONS = levels(PRESS_SPEED_LABELS);
-const HOLD_OPTIONS = levels(HOLD_DURATION_LABELS);
-const WIND_SENS_OPTIONS = levels(WIND_SENSITIVITY_LABELS);
-const ANC_SCENE_OPTIONS: SegOption<number>[] = [1, 2, 3].map((value) => ({
-  value,
-  label: ANC_SCENE_LABELS[value],
-}));
-const ANC_SCENE_7X_OPTIONS: SegOption<number>[] = [1, 2, 3].map((value) => ({
-  value,
-  label: ANC_SCENE_7X_LABELS[value],
-}));
-const GESTURE_ACCEPT_OPTIONS: SegOption<"nod" | "shake">[] = [
-  { value: "nod", label: "Nod accepts" },
-  { value: "shake", label: "Shake accepts" },
-];
-
-const HT_OPTIONS: SegOption<HeadTrackingMode>[] = [
-  { value: "off", label: "Off" },
-  { value: "head-tracked", label: "Head Tracked" },
-  { value: "fixed", label: "Fixed" },
-];
-
-const EMP_OPTIONS: SegOption<EmpSwitchMode>[] = [
-  {
-    value: "smart",
-    label: "Smart EMP",
-    hint: "Tries to follow whichever connected device starts playing",
-  },
-  {
-    value: "normal",
-    label: "Normal EMP",
-    hint: "Waits for the active device to pause before switching",
-  },
-];
-
 /** What the EMP diagram shows: on/off from setting 36, or "unknown" when it reads 0xFF. */
 type EmpLinkState = "on" | "off" | "unknown";
 
-const EMP_CAPTION: Record<EmpLinkState, string> = {
-  on: "Multipoint on · up to two devices",
-  off: "Multipoint off · one device at a time",
-  unknown: "Second-device support not reported",
+const EMP_CAPTION_KEY: Record<EmpLinkState, MessageKey> = {
+  on: "controls.empCaptionOn",
+  off: "controls.empCaptionOff",
+  unknown: "controls.empCaptionUnknown",
 };
-
-/** Verified from FlyCC `arrays.xml`. */
-const YFY_DOUBLE_TAP: SelectOption<number>[] = [
-  { value: 0, label: "Voice Control" },
-  { value: 1, label: "Play / Pause" },
-  { value: 2, label: "Next Track" },
-  { value: 3, label: "Previous Track" },
-  { value: 4, label: "Off" },
-];
-const YFY_LONG_PRESS: SelectOption<number>[] = [
-  { value: 0, label: "Voice Control" },
-  { value: 1, label: "ANC ↔ Transparency" },
-  { value: 2, label: "ANC → Off → Transparency" },
-  { value: 3, label: "Off → Transparency → Adaptive" },
-  { value: 11, label: "Cycle all 4 modes" },
-];
-const YFY_TRIPLE_TAP: SelectOption<number>[] = [
-  { value: 0, label: "Off" },
-  { value: 1, label: "ANC ↔ Transparency" },
-  { value: 2, label: "ANC → Off → Transparency" },
-];
-const YFY_FIVE_TAP: SelectOption<number>[] = [
-  { value: 0, label: "Off" },
-  { value: 1, label: "Toggle Game Mode" },
-];
-
-const HL_NOISE_OPTIONS: SegOption<HuilianNoiseMode>[] = [
-  {
-    value: "wind",
-    label: "Wind",
-    icon: Wind,
-    hint: "Wind-noise mode (no active cancellation)",
-  },
-  { value: "anc", label: "ANC", icon: Headphones },
-  { value: "transparency", label: "Transparency", icon: Ear },
-  { value: "adaptive", label: "Adaptive", icon: Sparkles },
-];
-
-const HL_SPATIAL_OPTIONS: SegOption<HuilianSpatialMode>[] = [
-  { value: "off", label: "Off" },
-  { value: "fixed", label: "Fixed" },
-  { value: "head-tracked", label: "Head Tracked" },
-];
 
 const HL_DOUBLE_TAP: SelectOption<string>[] = HUILIAN_DOUBLE_TAP_OPTIONS.map(
   (o) => ({ value: o.code, label: o.label }),
@@ -206,15 +116,16 @@ function PopupCard({
   image: string;
   warning?: ReactNode;
 }) {
+  const { t } = useI18n();
   return (
     <Card
       className="lg:col-span-12"
       icon={Smartphone}
       eyebrow={eyebrow}
-      title="iOS Connect Popup"
+      title={t("controls.popupTitle")}
       actions={
         <Switch
-          label="iOS Connect Popup"
+          label={t("controls.popupTitle")}
           checked={enabled}
           pending={pending}
           onChange={onToggle}
@@ -224,38 +135,40 @@ function PopupCard({
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,640px)_minmax(232px,1fr)] lg:gap-10 lg:px-2">
         <div className="grid grid-cols-1 gap-4">
           <div>
-            <div className="eyebrow mb-2">What nearby iPhones see</div>
+            <div className="eyebrow mb-2">{t("controls.popupNearbyLabel")}</div>
             <div
               className={cx(
                 "text-[24px] leading-tight font-semibold tracking-[-0.025em]",
                 enabled ? "text-ink" : "text-ink-2",
               )}
             >
-              {enabled ? "Popup is on." : "Popup is off."}
+              {enabled
+                ? t("controls.popupOnHeadline")
+                : t("controls.popupOffHeadline")}
             </div>
             <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
               {enabled
-                ? "Open the case near an iPhone and the “AirPods Pro” connect card slides up, just like genuine AirPods."
-                : "The earbuds stay quiet. No connect card appears on nearby iPhones when you open the case."}
+                ? t("controls.popupOnDesc")
+                : t("controls.popupOffDesc")}
             </p>
           </div>
           <div
             role="radiogroup"
-            aria-label="iOS popup"
+            aria-label={t("controls.popupTitle")}
             className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
           >
             {(
               [
                 {
                   v: true,
-                  title: "Show popup",
-                  desc: "Connect card appears",
+                  title: t("controls.popupShow"),
+                  desc: t("controls.popupShowDesc"),
                   icon: Smartphone,
                 },
                 {
                   v: false,
-                  title: "Hide popup",
-                  desc: "Nothing appears on iPhone",
+                  title: t("controls.popupHide"),
+                  desc: t("controls.popupHideDesc"),
                   icon: EyeOff,
                 },
               ] as const
@@ -315,12 +228,12 @@ function PopupCard({
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-ink-2">
             {[
-              "Stored inside the earbuds",
-              "Survives reboots & re-pairing",
-              "Confirmed after every change",
-            ].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <CircleCheck size={14} className="flex-none text-ok" /> {t}
+              t("controls.popupBullet1"),
+              t("controls.popupBullet2"),
+              t("controls.popupBullet3"),
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-1.5">
+                <CircleCheck size={14} className="flex-none text-ok" /> {item}
               </li>
             ))}
           </ul>
@@ -392,29 +305,31 @@ function StemRemapper<T extends string | number>({
   rows: RemapRow<T>[];
   image: string;
 }) {
+  const { t } = useI18n();
   return (
     <Card
       className="lg:col-span-12"
       icon={Hand}
       eyebrow={eyebrow}
-      title="Stem Controls & Remapper"
+      title={t("controls.stemRemapperTitle")}
     >
       <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
         <div className="hidden flex-col items-center justify-center gap-3 lg:flex">
           <ProductRender src={image} alt="" size={170} />
           <p className="text-center text-[12.5px] leading-relaxed text-ink-3">
-            Pick what each stem does. Changes save to the earbuds instantly and
-            stick after reboots.
+            {t("controls.stemRemapperDesc")}
           </p>
         </div>
         <div className="min-w-0">
           <div className="hidden grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-line pb-3 sm:grid">
-            <div className="eyebrow">Gesture</div>
+            <div className="eyebrow">{t("controls.gesture")}</div>
             <div className="eyebrow flex items-center gap-2">
-              <BudGlyph side="L" size={16} className="text-ink-2" /> Left bud
+              <BudGlyph side="L" size={16} className="text-ink-2" />{" "}
+              {t("controls.leftBud")}
             </div>
             <div className="eyebrow flex items-center gap-2">
-              <BudGlyph side="R" size={16} className="text-ink-2" /> Right bud
+              <BudGlyph side="R" size={16} className="text-ink-2" />{" "}
+              {t("controls.rightBud")}
             </div>
           </div>
           <div className="divide-y divide-line">
@@ -437,9 +352,11 @@ function StemRemapper<T extends string | number>({
                   </div>
                 </div>
                 <label className="grid gap-1">
-                  <span className="text-[11px] text-ink-3 sm:hidden">Left</span>
+                  <span className="text-[11px] text-ink-3 sm:hidden">
+                    {t("common.left")}
+                  </span>
                   <Select
-                    label={`${r.title}, left bud`}
+                    label={`${r.title}, ${t("controls.leftBud")}`}
                     value={r.left}
                     options={r.options}
                     pending={r.pendingLeft}
@@ -448,10 +365,10 @@ function StemRemapper<T extends string | number>({
                 </label>
                 <label className="grid gap-1">
                   <span className="text-[11px] text-ink-3 sm:hidden">
-                    Right
+                    {t("common.right")}
                   </span>
                   <Select
-                    label={`${r.title}, right bud`}
+                    label={`${r.title}, ${t("controls.rightBud")}`}
                     value={r.right}
                     options={r.options}
                     pending={r.pendingRight}
@@ -486,6 +403,7 @@ function useYfyWriter() {
 
 function YfyControls({ session }: { session: YfySession }) {
   const { setTab, toast } = useSession();
+  const { t } = useI18n();
   const { write, pending } = useYfyWriter();
   const [popupRejected, setPopupRejected] = useState(false);
   const [switchSetup, setSwitchSetup] = useState<
@@ -496,6 +414,76 @@ function YfyControls({ session }: { session: YfySession }) {
   const pressTimers = useRef<Record<string, number>>({});
   const settings = session.settings;
   const view = describeSession(session);
+
+  const ancOptions: SegOption<AncMode>[] = [
+    { value: "off", label: t("controls.ancOff"), icon: CircleOff },
+    { value: "anc", label: t("controls.ancOn"), icon: Headphones },
+    { value: "transparency", label: t("controls.transparency"), icon: Ear },
+    { value: "adaptive", label: t("controls.adaptive"), icon: Sparkles },
+  ];
+  const pressSpeedOptions: SegOption<number>[] = [
+    { value: 0, label: t("controls.speedDefault") },
+    { value: 1, label: t("controls.speedSlow") },
+    { value: 2, label: t("controls.speedSlowest") },
+  ];
+  const holdOptions: SegOption<number>[] = [
+    { value: 0, label: t("controls.holdDefault") },
+    { value: 1, label: t("controls.holdShorter") },
+    { value: 2, label: t("controls.holdShortest") },
+  ];
+  const windSensOptions: SegOption<number>[] = [
+    { value: 0, label: t("controls.windSensLow") },
+    { value: 1, label: t("controls.windSensMedium") },
+    { value: 2, label: t("controls.windSensHigh") },
+  ];
+  const ancSceneOptions: SegOption<number>[] = session.yfy.capabilities
+    ?.isAb157xAncScene
+    ? [
+        { value: 1, label: t("controls.ancSceneDefault") },
+        { value: 2, label: t("controls.ancSceneIndoor") },
+        { value: 3, label: t("controls.ancSceneOutdoor") },
+      ]
+    : [
+        { value: 1, label: t("controls.ancSceneDeep") },
+        { value: 2, label: t("controls.ancSceneBalanced") },
+        { value: 3, label: t("controls.ancSceneMild") },
+      ];
+  const gestureAcceptOptions: SegOption<"nod" | "shake">[] = [
+    { value: "nod", label: t("controls.nodAccepts") },
+    { value: "shake", label: t("controls.shakeAccepts") },
+  ];
+  const htOptions: SegOption<HeadTrackingMode>[] = [
+    { value: "off", label: t("common.off") },
+    { value: "head-tracked", label: t("controls.htHeadTracked") },
+    { value: "fixed", label: t("controls.htFixed") },
+  ];
+  const empOptions: SegOption<EmpSwitchMode>[] = [
+    { value: "smart", label: t("controls.smartEmp"), hint: t("controls.smartEmpHint") },
+    { value: "normal", label: t("controls.normalEmp"), hint: t("controls.normalEmpHint") },
+  ];
+  const yfyDoubleTap: SelectOption<number>[] = [
+    { value: 0, label: t("controls.actVoiceControl") },
+    { value: 1, label: t("controls.actPlayPause") },
+    { value: 2, label: t("controls.actNextTrack") },
+    { value: 3, label: t("controls.actPrevTrack") },
+    { value: 4, label: t("common.off") },
+  ];
+  const yfyLongPress: SelectOption<number>[] = [
+    { value: 0, label: t("controls.actVoiceControl") },
+    { value: 1, label: t("controls.actAncTrans") },
+    { value: 2, label: t("controls.actAncOffTrans") },
+    { value: 3, label: t("controls.actOffTransAdaptive") },
+    { value: 11, label: t("controls.actCycleAll4") },
+  ];
+  const yfyTripleTap: SelectOption<number>[] = [
+    { value: 0, label: t("common.off") },
+    { value: 1, label: t("controls.actAncTrans") },
+    { value: 2, label: t("controls.actAncOffTrans") },
+  ];
+  const yfyFiveTap: SelectOption<number>[] = [
+    { value: 0, label: t("common.off") },
+    { value: 1, label: t("controls.actToggleGameMode") },
+  ];
 
   useEffect(() => {
     setPopupRejected(false);
@@ -513,7 +501,7 @@ function YfyControls({ session }: { session: YfySession }) {
     const timers = pressTimers.current;
     const pendingWrites = pressPending.current;
     return () => {
-      Object.values(timers).forEach((t) => window.clearTimeout(t));
+      Object.values(timers).forEach((tId) => window.clearTimeout(tId));
       Object.values(pendingWrites).forEach((run) => run());
     };
   }, []);
@@ -527,14 +515,16 @@ function YfyControls({ session }: { session: YfySession }) {
         setPopupRejected(true);
         toast({
           tone: "warning",
-          title: "The earbuds ignored the popup write",
-          body: "Firmware 865.10 doesn’t store the popup flag. Flash a patched build from the Firmware tab.",
+          title: t("controls.popupIgnoredToast"),
+          body: t("controls.popupIgnoredToastBody"),
         });
       } else {
         setPopupRejected(false);
         toast({
           tone: "success",
-          title: enabled ? "Popup turned on" : "Popup turned off",
+          title: enabled
+            ? t("controls.popupTurnedOn")
+            : t("controls.popupTurnedOff"),
         });
       }
       return r.settings;
@@ -562,10 +552,6 @@ function YfyControls({ session }: { session: YfySession }) {
     pressTimers.current[key] = window.setTimeout(run, 450);
   };
 
-  const ancSceneOptions = session.yfy.capabilities?.isAb157xAncScene
-    ? ANC_SCENE_7X_OPTIONS
-    : ANC_SCENE_OPTIONS;
-
   // Setting 36 reads 0xFF on builds like 865.10: the firmware doesn't say whether
   // multipoint exists or is on, so show "unknown" rather than a guessed state.
   const empKnown =
@@ -582,8 +568,8 @@ function YfyControls({ session }: { session: YfySession }) {
   const needsSwitchSetup =
     settings.empModeSupported && (smartPending || multipointOff);
   const switchSetupSteps = [
-    multipointOff && "turns multipoint on",
-    smartPending && "selects Smart EMP",
+    multipointOff && t("controls.switchingStepMultipoint"),
+    smartPending && t("controls.switchingStepSmartEmp"),
   ].filter(Boolean);
   const switchBusy = Boolean(
     pending.switchSetup || pending.emp || pending.empMode,
@@ -603,9 +589,9 @@ function YfyControls({ session }: { session: YfySession }) {
     {
       key: "dt",
       badge: "2×",
-      title: "Double-tap",
-      desc: "Tap the stem twice",
-      options: YFY_DOUBLE_TAP,
+      title: t("controls.doubleTap"),
+      desc: t("controls.doubleTapDesc"),
+      options: yfyDoubleTap,
       left: settings.doubleTapL,
       right: settings.doubleTapR,
       onLeft: num("dtL", 4),
@@ -615,10 +601,10 @@ function YfyControls({ session }: { session: YfySession }) {
     },
     {
       key: "lp",
-      badge: "Hold",
-      title: "Press & hold",
-      desc: "Squeeze and hold the stem",
-      options: YFY_LONG_PRESS,
+      badge: t("controls.badgeHold"),
+      title: t("controls.pressHold"),
+      desc: t("controls.pressHoldDesc"),
+      options: yfyLongPress,
       left: settings.pressL,
       right: settings.pressR,
       onLeft: num("lpL", 6),
@@ -629,9 +615,9 @@ function YfyControls({ session }: { session: YfySession }) {
     {
       key: "tt",
       badge: "3×",
-      title: "Triple-tap",
-      desc: "Three quick taps",
-      options: YFY_TRIPLE_TAP,
+      title: t("controls.tripleTap"),
+      desc: t("controls.tripleTapDesc"),
+      options: yfyTripleTap,
       left: settings.tripleTapL,
       right: settings.tripleTapR,
       onLeft: num("ttL", 12),
@@ -644,9 +630,9 @@ function YfyControls({ session }: { session: YfySession }) {
           {
             key: "ft",
             badge: "5×",
-            title: "Five taps",
-            desc: "Quick shortcut",
-            options: YFY_FIVE_TAP,
+            title: t("controls.fiveTaps"),
+            desc: t("controls.fiveTapsDesc"),
+            options: yfyFiveTap,
             left: settings.fiveTapL,
             right: settings.fiveTapR,
             onLeft: num("ftL", 14),
@@ -664,7 +650,7 @@ function YfyControls({ session }: { session: YfySession }) {
         enabled={settings.popupEnabled}
         pending={pending.popup}
         onToggle={(v) => void setPopup(v)}
-        eyebrow="Stored in firmware · setting 3"
+        eyebrow={t("controls.popupEyebrowYfy")}
         image={view.image}
         warning={
           (unpatched || popupRejected) && (
@@ -673,20 +659,18 @@ function YfyControls({ session }: { session: YfySession }) {
               <div className="flex-1">
                 <div className="font-medium text-[#f6d48f]">
                   {popupRejected
-                    ? "The earbuds ignored that write."
-                    : "Firmware 865.10 ignores popup writes."}
+                    ? t("controls.popupRejectedTitle")
+                    : t("controls.popupUnpatchedTitle")}
                 </div>
                 <div className="mt-0.5 opacity-85">
-                  The stock V310.1.865.10 build accepts the command but never
-                  stores the flag. Flash a community-patched 865.10 build, or
-                  roll back to 865.8, to make it stick.
+                  {t("controls.popupUnpatchedBody")}
                 </div>
                 <button
                   type="button"
                   onClick={() => setTab("firmware")}
                   className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-warn hover:underline"
                 >
-                  Open Firmware updater <ArrowRight size={14} />
+                  {t("controls.openFirmwareUpdater")} <ArrowRight size={14} />
                 </button>
               </div>
             </div>
@@ -699,12 +683,12 @@ function YfyControls({ session }: { session: YfySession }) {
         className="lg:col-span-7"
         icon={Waves}
         eyebrow="Setting 9"
-        title="Noise Control"
+        title={t("controls.noiseControl")}
       >
         <Segmented
           tall
-          label="Noise control mode"
-          options={ANC_OPTIONS}
+          label={t("controls.noiseControlMode")}
+          options={ancOptions}
           value={settings.ancMode}
           pending={pending.anc}
           onChange={(m) =>
@@ -712,13 +696,13 @@ function YfyControls({ session }: { session: YfySession }) {
               const next = await y.setAncMode(m);
               if (next.ancMode !== m) {
                 const label =
-                  ANC_OPTIONS.find((o) => o.value === m)?.label ?? m;
+                  ancOptions.find((o) => o.value === m)?.label ?? m;
                 toast({
                   tone: "warning",
-                  title: `Earbuds didn’t switch to ${label}`,
+                  title: t("controls.ancNotSwitched", { label }),
                   body: next.inEarDetection
-                    ? "Put at least one earbud in your ear (or turn off In-Ear Detection below) to switch Noise Control."
-                    : "The earbuds kept their current noise control mode.",
+                    ? t("controls.ancNotSwitchedInEar")
+                    : t("controls.ancNotSwitchedKept"),
                 });
               }
               return next;
@@ -730,8 +714,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.adaptiveAncSupported && (
               <ToggleRow
                 icon={Sparkles}
-                title="Adaptive ANC"
-                desc="Adjusts cancellation to your surroundings."
+                title={t("controls.adaptiveAnc")}
+                desc={t("controls.adaptiveAncDesc")}
                 checked={settings.adaptiveAnc}
                 pending={pending.adaptiveAnc}
                 onChange={bool("adaptiveAnc", YFY_SETTING_ID.ADAPTIVE_ANC)}
@@ -740,8 +724,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.vividTransparencySupported && (
               <ToggleRow
                 icon={Ear}
-                title="Vivid Transparency"
-                desc="Brighter, more natural pass-through."
+                title={t("controls.vividTransparency")}
+                desc={t("controls.vividTransparencyDesc")}
                 checked={settings.vividTransparency}
                 pending={pending.vivid}
                 onChange={bool("vivid", YFY_SETTING_ID.VIVID_TRANSPARENCY)}
@@ -752,8 +736,8 @@ function YfyControls({ session }: { session: YfySession }) {
               settings.windNoiseSupported && (
                 <ToggleRow
                   icon={Wind}
-                  title="Wind Noise Reduction"
-                  desc="Cuts wind rumble on the outer mics."
+                  title={t("controls.windNoise")}
+                  desc={t("controls.windNoiseDesc")}
                   checked={settings.windNoiseReduction}
                   pending={pending.wind}
                   onChange={bool("wind", YFY_SETTING_ID.WIND_NOISE)}
@@ -766,8 +750,8 @@ function YfyControls({ session }: { session: YfySession }) {
               settings.windNoiseSupported && (
               <ToggleRow
                 icon={Wind}
-                title="Wind Noise Reduction"
-                desc="Cuts wind rumble on the outer mics."
+                title={t("controls.windNoise")}
+                desc={t("controls.windNoiseDesc")}
                 checked={settings.windNoiseReduction}
                 pending={pending.wind}
                 onChange={bool("wind", YFY_SETTING_ID.WIND_NOISE)}
@@ -776,8 +760,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.conversationAwarenessSupported && (
               <ToggleRow
                 icon={MessageCircle}
-                title="Conversation Awareness"
-                desc="Lowers media when you start talking."
+                title={t("controls.conversationAwareness")}
+                desc={t("controls.conversationAwarenessDesc")}
                 checked={settings.conversationAwareness}
                 pending={pending.conv}
                 onChange={(v) =>
@@ -786,8 +770,8 @@ function YfyControls({ session }: { session: YfySession }) {
                     if (next.conversationAwareness !== v) {
                       toast({
                         tone: "warning",
-                        title: "Earbuds didn’t apply Conversation Awareness",
-                        body: "This firmware kept Conversation Awareness unchanged.",
+                        title: t("controls.conversationAwarenessFailed"),
+                        body: t("controls.conversationAwarenessKept"),
                       });
                     }
                     return next;
@@ -801,10 +785,10 @@ function YfyControls({ session }: { session: YfySession }) {
           <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
             {settings.windSensitivitySupported && (
               <div>
-                <div className="eyebrow mb-2.5">Wind sensitivity · setting 22</div>
+                <div className="eyebrow mb-2.5">{t("controls.windSensitivity")}</div>
                 <Segmented
-                  label="Wind noise sensitivity"
-                  options={WIND_SENS_OPTIONS}
+                  label={t("controls.windSensitivity")}
+                  options={windSensOptions}
                   value={settings.windSensitivity}
                   pending={pending.windSens}
                   disabled={!settings.windNoiseReduction}
@@ -814,9 +798,9 @@ function YfyControls({ session }: { session: YfySession }) {
             )}
             {!settings.adaptiveAnc && (
               <div>
-                <div className="eyebrow mb-2.5">ANC scene · setting 8</div>
+                <div className="eyebrow mb-2.5">{t("controls.ancScene")}</div>
                 <Segmented
-                  label="ANC scene"
+                  label={t("controls.ancScene")}
                   options={ancSceneOptions}
                   value={settings.ancFilter}
                   pending={pending.ancFilter}
@@ -826,8 +810,8 @@ function YfyControls({ session }: { session: YfySession }) {
                       if (next.ancFilter !== v) {
                         toast({
                           tone: "warning",
-                          title: "Earbuds didn’t change ANC scene",
-                          body: "Switch to ANC mode with buds worn, or this firmware locks the scene.",
+                          title: t("controls.ancSceneNotChanged"),
+                          body: t("controls.ancSceneNotChangedBody"),
                         });
                       }
                       return next;
@@ -835,7 +819,7 @@ function YfyControls({ session }: { session: YfySession }) {
                   }
                 />
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  Matches FlyCC’s ANC profile tuning for different environments.
+                  {t("controls.ancSceneHint")}
                 </p>
               </div>
             )}
@@ -848,30 +832,23 @@ function YfyControls({ session }: { session: YfySession }) {
         className="lg:col-span-5"
         icon={MonitorSmartphone}
         eyebrow="EMP · settings 21 & 36"
-        title="Multipoint"
+        title={t("controls.multipoint")}
         actions={
           empKnown ? (
             <Switch
-              label="Multipoint"
+              label={t("controls.multipoint")}
               checked={settings.empEnabled === true}
               pending={pending.emp}
               disabled={Boolean(pending.switchSetup)}
               onChange={(v) => void write("emp", (y) => y.setEmpMultipoint(v))}
             />
           ) : (
-            <span
-              className="badge"
-              title="Setting 36 reads 0xFF: the firmware doesn’t report multipoint availability or state."
-            >
-              Not reported
-            </span>
+            <span className="badge">{t("common.notReported")}</span>
           )
         }
       >
         <p className="text-[13.5px] leading-relaxed text-ink-2">
-          Lets the earbuds hold two connections at once, say your phone and
-          laptop. How audio hands over depends on the firmware and your devices;
-          it isn’t Apple’s automatic switching.
+          {t("controls.multipointDesc")}
         </p>
         <div className="mt-5 mb-2 flex items-center justify-center gap-2.5 text-ink-2">
           <span className="grid size-11 place-items-center rounded-xl border border-line bg-well">
@@ -905,7 +882,7 @@ function YfyControls({ session }: { session: YfySession }) {
           </span>
         </div>
         <div className="mb-5 text-center text-[12px] text-ink-3">
-          {EMP_CAPTION[empState]}
+          {t(EMP_CAPTION_KEY[empState])}
         </div>
         {needsSwitchSetup && (
           <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2.5 rounded-xl border border-teal/25 bg-teal/[0.06] px-3.5 py-3">
@@ -914,11 +891,12 @@ function YfyControls({ session }: { session: YfySession }) {
             </span>
             <div className="min-w-0 flex-1 basis-40">
               <div className="text-[13.5px] font-medium text-ink">
-                Switching setup
+                {t("controls.switchingSetup")}
               </div>
               <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">
-                One click {switchSetupSteps.join(" and ")}. Settings this
-                firmware doesn’t expose are skipped.
+                {t("controls.switchingSetupDesc", {
+                  steps: switchSetupSteps.join(" + "),
+                })}
               </div>
             </div>
             <Button
@@ -928,7 +906,7 @@ function YfyControls({ session }: { session: YfySession }) {
               disabled={switchBusy}
               onClick={() => void setUpSwitching()}
             >
-              Set up switching
+              {t("controls.setUpSwitching")}
             </Button>
           </div>
         )}
@@ -943,28 +921,23 @@ function YfyControls({ session }: { session: YfySession }) {
             <Check size={15} className="mt-[3px] flex-none" />
             <span>
               {switchSetup === "confirmed"
-                ? "Set. The earbuds report multipoint on and Smart EMP selected."
-                : "Smart EMP selected. This firmware doesn’t report multipoint, so two connections can’t be confirmed from here."}
+                ? t("controls.switchingConfirmed")
+                : t("controls.switchingUnconfirmed")}
             </span>
           </div>
         )}
         {!empKnown && !showSwitchSetupResult && (
           <div className="notice notice-info mb-5">
             <CircleHelp size={16} className="mt-0.5 flex-none" />
-            <span>
-              This firmware answers 0xFF for setting 36, so it doesn’t say whether
-              multipoint is available or on, and there’s nothing to toggle.
-              Smart EMP alone can’t confirm two connections; your devices’
-              Bluetooth settings show what’s connected.
-            </span>
+            <span>{t("controls.empUnknownNotice")}</span>
           </div>
         )}
         {settings.empModeSupported ? (
           <>
-            <div className="eyebrow mb-2.5">Switching mode</div>
+            <div className="eyebrow mb-2.5">{t("controls.switchingMode")}</div>
             <Segmented
-              label="Switching mode"
-              options={EMP_OPTIONS}
+              label={t("controls.switchingMode")}
+              options={empOptions}
               value={settings.empMode}
               pending={pending.empMode}
               disabled={empState === "off" || Boolean(pending.switchSetup)}
@@ -972,24 +945,24 @@ function YfyControls({ session }: { session: YfySession }) {
             />
             <p className="mt-2.5 text-[12.5px] leading-snug text-ink-3">
               {settings.empMode === "smart"
-                ? "Smart EMP: the earbuds try to follow whichever connected device starts playing."
-                : "Normal EMP: the earbuds stay with the current device until it pauses."}
+                ? t("controls.smartEmpHint")
+                : t("controls.normalEmpHint")}
               {empState === "unknown"
-                ? " Only applies if this firmware has multipoint."
+                ? t("controls.empUnknownSuffix")
                 : settings.empMode === "smart"
-                  ? " The mode on its own can’t confirm that two devices are connected."
+                  ? t("controls.empSmartSuffix")
                   : ""}
             </p>
           </>
         ) : (
           <p className="text-[12.5px] leading-snug text-ink-3">
-            This firmware doesn’t expose a switching mode (setting 21).
+            {t("controls.empNoMode")}
           </p>
         )}
       </Card>
 
       <StemRemapper
-        eyebrow="FlyCC gestures · settings 4–7 & 12–15"
+        eyebrow="FlyCC · settings 4–7 & 12–15"
         rows={remapRows}
         image={view.image}
       />
@@ -1003,14 +976,16 @@ function YfyControls({ session }: { session: YfySession }) {
         }
         icon={Rotate3d}
         eyebrow="Settings 20, 30, 34 & gyro"
-        title="Spatial & Features"
+        title={t("controls.spatialAndFeatures")}
       >
         {settings.headTrackingSupported && (
           <>
-            <div className="eyebrow mb-2.5">Spatial Audio · Head Tracking</div>
+            <div className="eyebrow mb-2.5">
+              {t("controls.spatialHeadTracking")}
+            </div>
             <Segmented
-              label="Head tracking"
-              options={HT_OPTIONS}
+              label={t("controls.spatialHeadTracking")}
+              options={htOptions}
               value={settings.headTracking}
               pending={pending.ht}
               onChange={(m) => void write("ht", (y) => y.setHeadTracking(m))}
@@ -1027,8 +1002,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.headGesturesSupported && (
               <ToggleRow
                 icon={Hand}
-                title="Head Gestures"
-                desc="Nod to accept, shake to decline."
+                title={t("controls.headGestures")}
+                desc={t("controls.headGesturesDesc")}
                 checked={settings.headGestures}
                 pending={pending.gestures}
                 onChange={(v) =>
@@ -1041,8 +1016,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.gameModeSupported && (
               <ToggleRow
                 icon={Gamepad2}
-                title="Game Mode"
-                desc="Low-latency audio."
+                title={t("controls.gameMode")}
+                desc={t("controls.gameModeDesc")}
                 checked={settings.gameMode}
                 pending={pending.game}
                 onChange={bool("game", YFY_SETTING_ID.GAME_MODE)}
@@ -1051,8 +1026,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.inEarDetectionSupported && (
               <ToggleRow
                 icon={Ear}
-                title="In-Ear Detection"
-                desc="Pause when you take a bud out."
+                title={t("controls.inEarDetection")}
+                desc={t("controls.inEarDetectionDesc")}
                 checked={settings.inEarDetection}
                 pending={pending.inEar}
                 onChange={bool("inEar", YFY_SETTING_ID.IN_EAR_DETECTION)}
@@ -1063,8 +1038,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.heySiriSupported && (
               <ToggleRow
                 icon={Mic}
-                title="Hey Siri"
-                desc="Voice wake on the earbuds."
+                title={t("controls.heySiri")}
+                desc={t("controls.heySiriDesc")}
                 checked={settings.heySiri}
                 pending={pending.siri}
                 onChange={bool("siri", YFY_SETTING_ID.HEY_SIRI)}
@@ -1073,8 +1048,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.caseChimeSupported && (
               <ToggleRow
                 icon={Bell}
-                title="Case Chime"
-                desc="Sound when the case opens or charges."
+                title={t("controls.caseChime")}
+                desc={t("controls.caseChimeDesc")}
                 checked={settings.caseChime}
                 pending={pending.chime}
                 onChange={bool("chime", YFY_SETTING_ID.CASE_CHIME)}
@@ -1083,8 +1058,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.leftRightAdaptSupported && (
               <ToggleRow
                 icon={ArrowLeftRight}
-                title="Auto-Switch L/R"
-                desc="Either bud can act as primary."
+                title={t("controls.autoSwitchLr")}
+                desc={t("controls.autoSwitchLrDesc")}
                 checked={settings.leftRightAdapt}
                 pending={pending.lr}
                 onChange={(v) =>
@@ -1095,8 +1070,8 @@ function YfyControls({ session }: { session: YfySession }) {
             {settings.touchWhileWornSupported && (
               <ToggleRow
                 icon={TouchpadOff}
-                title="Touch Only When Worn"
-                desc="Ignore stem presses while the bud is out of your ear."
+                title={t("controls.touchOnlyWhenWorn")}
+                desc={t("controls.touchOnlyWhenWornDesc")}
                 checked={settings.touchWhileWorn}
                 pending={pending.touchWorn}
                 onChange={(v) => void write("touchWorn", (y) => y.setTouchWhileWorn(v))}
@@ -1108,10 +1083,12 @@ function YfyControls({ session }: { session: YfySession }) {
           <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
             {settings.headGesturesSupported && (
               <div>
-                <div className="eyebrow mb-2.5">Answer calls with</div>
+                <div className="eyebrow mb-2.5">
+                  {t("controls.answerCallsWith")}
+                </div>
                 <Segmented
-                  label="Head gesture that accepts a call"
-                  options={GESTURE_ACCEPT_OPTIONS}
+                  label={t("controls.answerCallsWith")}
+                  options={gestureAcceptOptions}
                   value={settings.headGestureAcceptShake ? "shake" : "nod"}
                   pending={pending.gestureAccept}
                   disabled={!settings.headGestures}
@@ -1122,13 +1099,15 @@ function YfyControls({ session }: { session: YfySession }) {
                   }
                 />
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  The other motion declines.
+                  {t("controls.otherMotionDeclines")}
                 </p>
               </div>
             )}
             {settings.headTrackingSupported && (
               <div>
-                <div className="eyebrow mb-2.5">Head-tracking gyros</div>
+                <div className="eyebrow mb-2.5">
+                  {t("controls.headTrackingGyros")}
+                </div>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     size="sm"
@@ -1136,11 +1115,17 @@ function YfyControls({ session }: { session: YfySession }) {
                     loading={pending.gyroCal}
                     onClick={() =>
                       void write("gyroCal", (y) => y.calibrateGyro()).then(
-                        (r) => r && toast({ tone: "success", title: "Gyro calibrated", body: "Spatial audio re-centred." }),
+                        (r) =>
+                          r &&
+                          toast({
+                            tone: "success",
+                            title: t("controls.gyroCalibrated"),
+                            body: t("controls.gyroCalibratedBody"),
+                          }),
                       )
                     }
                   >
-                    Calibrate
+                    {t("controls.calibrate")}
                   </Button>
                   <Button
                     size="sm"
@@ -1148,15 +1133,21 @@ function YfyControls({ session }: { session: YfySession }) {
                     loading={pending.gyroSync}
                     onClick={() =>
                       void write("gyroSync", (y) => y.syncGyro()).then(
-                        (r) => r && toast({ tone: "success", title: "Gyros synced", body: "Both buds share the same centre." }),
+                        (r) =>
+                          r &&
+                          toast({
+                            tone: "success",
+                            title: t("controls.gyrosSynced"),
+                            body: t("controls.gyrosSyncedBody"),
+                          }),
                       )
                     }
                   >
-                    Sync both buds
+                    {t("controls.syncBothBuds")}
                   </Button>
                 </div>
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  Lay both buds flat and still, then calibrate. Fixes drifting spatial audio.
+                  {t("controls.gyroHint")}
                 </p>
               </div>
             )}
@@ -1170,19 +1161,18 @@ function YfyControls({ session }: { session: YfySession }) {
           className="lg:col-span-5"
           icon={AudioLines}
           eyebrow="Settings 17, 18 & 19"
-          title="Press Sensitivity & Timing"
+          title={t("controls.pressSensTiming")}
         >
           {settings.pressSensitivitySupported && (
             <>
               <p className="text-[13.5px] leading-relaxed text-ink-2">
-                How firmly the stems respond to a squeeze. Saves a moment after you
-                stop dragging.
+                {t("controls.pressSensDesc")}
               </p>
               <div className="mt-5 grid gap-6">
                 {(
                   [
-                    ["L", "Left stem", pressL],
-                    ["R", "Right stem", pressR],
+                    ["L", t("controls.leftStem"), pressL],
+                    ["R", t("controls.rightStem"), pressR],
                   ] as const
                 ).map(([side, label, val]) => (
                   <div key={side}>
@@ -1195,21 +1185,23 @@ function YfyControls({ session }: { session: YfySession }) {
                       </span>
                       <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
                         {pending[`press${side}`] && (
-                          <span className="text-[11px] text-ink-3">saving…</span>
+                          <span className="text-[11px] text-ink-3">
+                            {t("common.saving")}
+                          </span>
                         )}
                         {val}%
                       </span>
                     </div>
                     <RangeSlider
-                      label={`${label} press sensitivity`}
+                      label={label}
                       min={1}
                       max={100}
                       value={val}
                       onChange={(v) => schedulePress(side, v)}
                     />
                     <div className="mt-1 flex justify-between text-[11px] text-ink-3">
-                      <span>Light</span>
-                      <span>Firm</span>
+                      <span>{t("controls.light")}</span>
+                      <span>{t("controls.firm")}</span>
                     </div>
                   </div>
                 ))}
@@ -1225,11 +1217,11 @@ function YfyControls({ session }: { session: YfySession }) {
             >
               <div>
                 <div className="eyebrow mb-2.5 flex items-center gap-1.5">
-                  <Timer size={12} /> Press speed · setting 19
+                  <Timer size={12} /> {t("controls.pressSpeed")}
                 </div>
                 <Segmented
-                  label="Press speed"
-                  options={PRESS_SPEED_OPTIONS}
+                  label={t("controls.pressSpeed")}
+                  options={pressSpeedOptions}
                   value={settings.pressSpeed}
                   pending={pending.pressTiming}
                   onChange={(v) =>
@@ -1237,14 +1229,16 @@ function YfyControls({ session }: { session: YfySession }) {
                   }
                 />
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                  How quickly double and triple presses must follow each other.
+                  {t("controls.pressSpeedHint")}
                 </p>
               </div>
               <div>
-                <div className="eyebrow mb-2.5">Press-and-hold duration</div>
+                <div className="eyebrow mb-2.5">
+                  {t("controls.pressHoldDuration")}
+                </div>
                 <Segmented
-                  label="Press and hold duration"
-                  options={HOLD_OPTIONS}
+                  label={t("controls.pressHoldDuration")}
+                  options={holdOptions}
                   value={settings.holdDuration}
                   pending={pending.pressTiming}
                   onChange={(v) =>
@@ -1258,6 +1252,7 @@ function YfyControls({ session }: { session: YfySession }) {
       )}
 
       <YfyExtras session={session} />
+      <ProDspControls session={session} />
     </div>
   );
 }
@@ -1290,10 +1285,28 @@ function useHlWriter() {
 
 function HuilianControls({ session }: { session: HuilianSession }) {
   const { write, pending } = useHlWriter();
+  const { t } = useI18n();
   const { settings, info } = session;
   const view = describeSession(session);
 
-  const noiseOptions = HL_NOISE_OPTIONS.filter(
+  const hlNoiseOptions: SegOption<HuilianNoiseMode>[] = [
+    {
+      value: "wind",
+      label: t("controls.wind"),
+      icon: Wind,
+      hint: t("controls.windHint"),
+    },
+    { value: "anc", label: t("controls.ancOn"), icon: Headphones },
+    { value: "transparency", label: t("controls.transparency"), icon: Ear },
+    { value: "adaptive", label: t("controls.adaptive"), icon: Sparkles },
+  ];
+  const hlSpatialOptions: SegOption<HuilianSpatialMode>[] = [
+    { value: "off", label: t("common.off") },
+    { value: "fixed", label: t("controls.htFixed") },
+    { value: "head-tracked", label: t("controls.htHeadTracked") },
+  ];
+
+  const noiseOptions = hlNoiseOptions.filter(
     (o) => o.value !== "adaptive" || info.supportsAdaptive,
   );
   const hlLongPressOptions: SelectOption<string>[] = getHuilianLongPressOptions(
@@ -1305,8 +1318,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
     {
       key: "dt",
       badge: "2×",
-      title: "Double-tap",
-      desc: "Tap the stem twice",
+      title: t("controls.doubleTap"),
+      desc: t("controls.doubleTapDesc"),
       options: HL_DOUBLE_TAP,
       left: settings.doubleTapLeft,
       right: settings.doubleTapRight,
@@ -1323,9 +1336,9 @@ function HuilianControls({ session }: { session: HuilianSession }) {
     },
     {
       key: "lp",
-      badge: "Hold",
-      title: "Press & hold",
-      desc: "Squeeze and hold the stem",
+      badge: t("controls.badgeHold"),
+      title: t("controls.pressHold"),
+      desc: t("controls.pressHoldDesc"),
       options: hlLongPressOptions,
       left: settings.longPressLeft,
       right: settings.longPressRight,
@@ -1353,10 +1366,10 @@ function HuilianControls({ session }: { session: HuilianSession }) {
             "hlPopup",
             { popupEnabled: v },
             (hl) => hl.setPopup(v),
-            v ? "Popup turned on" : "Popup turned off",
+            v ? t("controls.popupTurnedOn") : t("controls.popupTurnedOff"),
           )
         }
-        eyebrow="StarFun 0xC0 · command 0x60"
+        eyebrow={t("controls.popupEyebrowHl")}
         image={view.image}
       />
 
@@ -1365,11 +1378,11 @@ function HuilianControls({ session }: { session: HuilianSession }) {
           className="lg:col-span-7"
           icon={Waves}
           eyebrow="StarFun · command 0x69"
-          title="Noise Control"
+          title={t("controls.noiseControl")}
         >
           <Segmented
             tall
-            label="Noise control mode"
+            label={t("controls.noiseControlMode")}
             options={noiseOptions}
             value={settings.noiseMode}
             pending={pending.hlNoise}
@@ -1382,8 +1395,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
           <div className="mt-3 divide-y divide-line">
             <ToggleRow
               icon={MessageCircle}
-              title="Conversation Awareness"
-              desc="Lowers media and boosts voices when you start talking."
+              title={t("controls.conversationAwareness")}
+              desc={t("controls.conversationAwarenessHlDesc")}
               checked={settings.conversationAwareness}
               pending={pending.hlConv}
               onChange={(v) =>
@@ -1394,8 +1407,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
             />
             <ToggleRow
               icon={Volume2}
-              title="Personalized Volume"
-              desc="Fine-tunes media volume to your environment."
+              title={t("controls.personalizedVolume")}
+              desc={t("controls.personalizedVolumeDesc")}
               checked={settings.personalizedVolume}
               pending={pending.hlPvol}
               onChange={(v) =>
@@ -1406,8 +1419,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
             />
             <ToggleRow
               icon={Volume1}
-              title="Loud Sound Reduction"
-              desc="Softens sudden loud noise around you."
+              title={t("controls.loudSoundReduction")}
+              desc={t("controls.loudSoundReductionDesc")}
               checked={settings.loudSoundReduction}
               pending={pending.hlLoud}
               onChange={(v) =>
@@ -1424,14 +1437,14 @@ function HuilianControls({ session }: { session: HuilianSession }) {
         className={info.supportsAnc ? "lg:col-span-5" : "lg:col-span-12"}
         icon={Rotate3d}
         eyebrow="StarFun · commands 0x62–0x68"
-        title="Spatial & Features"
+        title={t("controls.spatialAndFeatures")}
       >
         {info.supportsSpatial && (
           <>
-            <div className="eyebrow mb-2.5">Spatial Audio</div>
+            <div className="eyebrow mb-2.5">{t("controls.spatialAudio")}</div>
             <Segmented
-              label="Spatial audio"
-              options={HL_SPATIAL_OPTIONS}
+              label={t("controls.spatialAudio")}
+              options={hlSpatialOptions}
               value={settings.spatialMode}
               pending={pending.hlSpatial}
               onChange={(m) =>
@@ -1447,8 +1460,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
         >
           <ToggleRow
             icon={Ear}
-            title="In-Ear Detection"
-            desc="Pause when you take a bud out."
+            title={t("controls.inEarDetection")}
+            desc={t("controls.inEarDetectionDesc")}
             checked={settings.inEarDetection}
             pending={pending.hlInEar}
             onChange={(v) =>
@@ -1459,8 +1472,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
           />
           <ToggleRow
             icon={Mic}
-            title="Voice Wake"
-            desc="“Hey Siri” wake word on the earbuds."
+            title={t("controls.voiceWake")}
+            desc={t("controls.voiceWakeDesc")}
             checked={settings.voiceWake}
             pending={pending.hlVoice}
             onChange={(v) =>
@@ -1471,8 +1484,8 @@ function HuilianControls({ session }: { session: HuilianSession }) {
           />
           <ToggleRow
             icon={Gamepad2}
-            title="Game Mode"
-            desc="Low-latency audio."
+            title={t("controls.gameMode")}
+            desc={t("controls.gameModeDesc")}
             checked={settings.gameMode}
             pending={pending.hlGame}
             onChange={(v) =>
@@ -1483,18 +1496,14 @@ function HuilianControls({ session }: { session: HuilianSession }) {
       </Card>
 
       <StemRemapper
-        eyebrow="StarFun gestures · commands 0x6A–0x6D"
+        eyebrow="StarFun · commands 0x6A–0x6D"
         rows={remapRows}
         image={view.image}
       />
 
       <div className="notice notice-info lg:col-span-12">
         <ShieldCheck size={16} className="mt-0.5 flex-none" />
-        <span>
-          Huilian writes are sent only after the StarFun LFSR handshake verifies
-          the earbuds. Each change is acknowledged by the earbuds before it
-          shows here.
-        </span>
+        <span>{t("controls.huilianHandshakeNote")}</span>
       </div>
       <HuilianHearingCard className="lg:col-span-12" />
     </div>
@@ -1505,16 +1514,17 @@ function HuilianControls({ session }: { session: HuilianSession }) {
 /* HR (BullSuper AT)                                                   */
 /* ------------------------------------------------------------------ */
 
-const HR_ANC_OPTIONS: SegOption<HrAncMode>[] = [
-  { value: "off", label: "Off", icon: CircleOff },
-  { value: "anc", label: "ANC", icon: Headphones },
-  { value: "transparency", label: "Transparency", icon: Ear },
-  { value: "adaptive", label: "Adaptive", icon: Sparkles },
-];
-
 function HrControls({ session }: { session: HrSession }) {
   const { act, patchHrSettings, pending } = useSession();
+  const { t } = useI18n();
   const { settings, info } = session;
+
+  const hrAncOptions: SegOption<HrAncMode>[] = [
+    { value: "off", label: t("controls.ancOff"), icon: CircleOff },
+    { value: "anc", label: t("controls.ancOn"), icon: Headphones },
+    { value: "transparency", label: t("controls.transparency"), icon: Ear },
+    { value: "adaptive", label: t("controls.adaptive"), icon: Sparkles },
+  ];
 
   const write = async (
     key: string,
@@ -1527,7 +1537,7 @@ function HrControls({ session }: { session: HrSession }) {
         await fn(asHr(s).hr);
         return true;
       },
-      { errorTitle: "HR setting update failed" },
+      { errorTitle: t("controls.hrUpdateFailed") },
     );
     if (ok) patchHrSettings(patch);
   };
@@ -1540,12 +1550,12 @@ function HrControls({ session }: { session: HrSession }) {
           className="lg:col-span-7"
           icon={Waves}
           eyebrow="BullSuper AT · AT+CE="
-          title="Noise Control"
+          title={t("controls.noiseControl")}
         >
           <Segmented
             tall
-            label="HR noise control mode"
-            options={HR_ANC_OPTIONS}
+            label={t("controls.noiseControlMode")}
+            options={hrAncOptions}
             value={settings.ancMode}
             pending={pending.hrAnc}
             onChange={(m) =>
@@ -1559,13 +1569,13 @@ function HrControls({ session }: { session: HrSession }) {
         className={info.supportsAnc ? "lg:col-span-5" : "lg:col-span-12"}
         icon={Headphones}
         eyebrow="BullSuper AT"
-        title="Sensors & Features"
+        title={t("controls.sensorsAndFeatures")}
       >
         <div className="divide-y divide-line">
           <ToggleRow
             icon={Ear}
-            title="In-Ear Detection"
-            desc="Pause playback when you remove a bud."
+            title={t("controls.inEarDetection")}
+            desc={t("controls.inEarDetectionDesc")}
             checked={settings.inEarDetection}
             pending={pending.hrInEar}
             onChange={(v) =>
@@ -1577,8 +1587,8 @@ function HrControls({ session }: { session: HrSession }) {
           {info.supportsConversationAwareness && (
             <ToggleRow
               icon={MessageCircle}
-              title="Conversation Awareness"
-              desc="Lower media when you speak."
+              title={t("controls.conversationAwareness")}
+              desc={t("controls.conversationAwarenessHrDesc")}
               checked={settings.conversationAwareness}
               pending={pending.hrVad}
               onChange={(v) =>
@@ -1591,8 +1601,8 @@ function HrControls({ session }: { session: HrSession }) {
           {info.supportsHeadGestures && (
             <ToggleRow
               icon={Hand}
-              title="Head Gestures"
-              desc="Nod or shake your head to answer calls."
+              title={t("controls.headGestures")}
+              desc={t("controls.headGesturesHrDesc")}
               checked={settings.headGestures}
               pending={pending.hrHead}
               onChange={(v) =>

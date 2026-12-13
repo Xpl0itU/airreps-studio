@@ -9,6 +9,7 @@ import {
   ArrowLeftRight,
   Bluetooth,
   CircleCheck,
+  CloudDownload,
   Copy,
   ExternalLink,
   FileUp,
@@ -23,6 +24,11 @@ import {
   X,
 } from "lucide-react";
 import { errorMessage, useSession } from "../session";
+import {
+  checkBullsuperOfficialOta,
+  downloadOtaBinary,
+  type BullsuperOtaCheckResult,
+} from "../lib/otaClient";
 import {
   detectFotaSideHint,
   parseFotaPackage,
@@ -53,6 +59,7 @@ import {
 import { LocalBridgeTransport, probeLocalBridge } from "../lib/bridge";
 import { Button, Card, CheckItem, ProgressBar } from "./ui";
 import { copyText, cx, formatBytes } from "../util";
+import { useI18n, type MessageKey } from "../i18n";
 
 const MIN_BATTERY = 20;
 
@@ -72,15 +79,18 @@ type FlashState =
   | { phase: "done"; progress: FotaProgress }
   | { phase: "error"; message: string; progress: FotaProgress | null };
 
-const STEPS: Array<{ label: string; stages: FotaProgress["stage"][] }> = [
+const STEPS: Array<{ labelKey: MessageKey; stages: FotaProgress["stage"][] }> = [
   {
-    label: "Verify",
+    labelKey: "hrFota.stepVerify",
     stages: ["preflight", "query-partition", "start-transaction"],
   },
-  { label: "Erase", stages: ["erase"] },
-  { label: "Write", stages: ["program"] },
-  { label: "Integrity", stages: ["integrity-check"] },
-  { label: "Commit", stages: ["ready-to-commit", "committing", "complete"] },
+  { labelKey: "hrFota.stepErase", stages: ["erase"] },
+  { labelKey: "hrFota.stepWrite", stages: ["program"] },
+  { labelKey: "hrFota.stepIntegrity", stages: ["integrity-check"] },
+  {
+    labelKey: "hrFota.stepCommit",
+    stages: ["ready-to-commit", "committing", "complete"],
+  },
 ];
 
 function stepIndex(stage: FotaProgress["stage"]): number {
@@ -90,6 +100,7 @@ function stepIndex(stage: FotaProgress["stage"]): number {
 export function HrFotaCard() {
   const { session, toast, setFotaLock, patchHrInfo, patchHrSettings, isMacOs } =
     useSession();
+  const { t } = useI18n();
   const hr = session?.chipset === "hr" ? session : null;
   const isDemo = hr?.kind === "demo";
 
@@ -113,6 +124,16 @@ export function HrFotaCard() {
     loadHrOtaRecovery(),
   );
   const [restoring, setRestoring] = useState(false);
+  const [otaChecking, setOtaChecking] = useState(false);
+  const [otaResult, setOtaResult] = useState<BullsuperOtaCheckResult | null>(
+    null,
+  );
+  const [otaError, setOtaError] = useState<string | null>(null);
+  const [otaDownloading, setOtaDownloading] = useState<{
+    label: string;
+    loaded: number;
+    total: number;
+  } | null>(null);
 
   const raceClientRef = useRef<RaceClient | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -151,6 +172,87 @@ export function HrFotaCard() {
   const serialSupport = checkWebSerialSupport();
   const bleSupport = checkWebBluetoothSupport();
   const otaLookup = getBullSuperOtaLookup(hr.info.otaVersion);
+
+  const checkBullsuperOta = async () => {
+    if (!hr.info.otaVersion || busy || otaChecking) return;
+    setOtaChecking(true);
+    setOtaError(null);
+    try {
+      const res = await checkBullsuperOfficialOta(hr.info.otaVersion);
+      setOtaResult(res);
+    } catch (e) {
+      setOtaError(errorMessage(e));
+    } finally {
+      setOtaChecking(false);
+    }
+  };
+
+  const downloadOfficialBullsuper = async (res: BullsuperOtaCheckResult) => {
+    if (busy || otaDownloading || res.files.length === 0) return;
+    setParseError(null);
+    setFlash({ phase: "idle" });
+    setAck(false);
+    try {
+      const leftFile = res.files.find((f) => f.role === "left");
+      const rightFile = res.files.find((f) => f.role === "right");
+      if (leftFile && rightFile) {
+        setOtaDownloading({ label: "Left bud (.bin)", loaded: 0, total: 0 });
+        const lBytes = await downloadOtaBinary(leftFile.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: "Left bud (.bin)", loaded, total }),
+        );
+        setOtaDownloading({ label: "Right bud (.bin)", loaded: 0, total: 0 });
+        const rBytes = await downloadOtaBinary(rightFile.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: "Right bud (.bin)", loaded, total }),
+        );
+        const [lLoaded, rLoaded] = await Promise.all([
+          parseFile(
+            new File([lBytes], leftFile.filename, {
+              type: "application/octet-stream",
+            }),
+          ),
+          parseFile(
+            new File([rBytes], rightFile.filename, {
+              type: "application/octet-stream",
+            }),
+          ),
+        ]);
+        setMode("dual");
+        setLeftBin(lLoaded);
+        setRightBin(rLoaded);
+        toast({
+          tone: "success",
+          title: "Official BullSuper L + R loaded",
+          body: `Left v${res.leftVersion ?? "?"} · Right v${res.rightVersion ?? "?"} passed SHA-256 verification.`,
+        });
+      } else {
+        const primary = res.files[0];
+        setOtaDownloading({ label: primary.filename, loaded: 0, total: 0 });
+        const bytes = await downloadOtaBinary(primary.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: primary.filename, loaded, total }),
+        );
+        const loaded = await parseFile(
+          new File([bytes], primary.filename, {
+            type: "application/octet-stream",
+          }),
+        );
+        setMode("unified");
+        setUnifiedBin(loaded);
+        toast({
+          tone: "success",
+          title: "Official BullSuper package loaded",
+          body: `${primary.filename} passed SHA-256 verification.`,
+        });
+      }
+    } catch (e) {
+      toast({
+        tone: "error",
+        title: "BullSuper download failed",
+        body: errorMessage(e),
+      });
+    } finally {
+      setOtaDownloading(null);
+    }
+  };
 
   const parseFile = async (f: File): Promise<LoadedBin> => {
     const bytes = new Uint8Array(await f.arrayBuffer());
@@ -552,7 +654,7 @@ export function HrFotaCard() {
               setFlash({ phase: "idle" });
             }}
           >
-            Clear
+            {t("common.clear")}
           </button>
         ) : (
           <Button
@@ -562,15 +664,16 @@ export function HrFotaCard() {
             disabled={busy || parsing}
             onClick={() => inputRef.current?.click()}
           >
-            Choose .bin
+            {t("hrFota.chooseBin")}
           </Button>
         )}
       </div>
 
       {!loaded ? (
         <p className="mt-1.5 text-[12px] text-ink-3">
-          Drop an HR Airoha <code className="font-mono">.bin</code> here
-          {slot !== "unified" && " (or drop both L & R together)"}.
+          {slot !== "unified"
+            ? t("hrFota.dropBinDual")
+            : t("hrFota.dropBinSingle")}
         </p>
       ) : (
         <div className="mt-2 space-y-1 text-[12px]">
@@ -591,11 +694,11 @@ export function HrFotaCard() {
             )}
             {loaded.pkg.sha256Valid ? (
               <span className="badge badge-ok">
-                <ShieldCheck size={11} /> SHA-256 valid
+                <ShieldCheck size={11} /> {t("hrFota.shaValid")}
               </span>
             ) : (
               <span className="badge badge-bad">
-                <ShieldAlert size={11} /> Bad SHA-256
+                <ShieldAlert size={11} /> {t("hrFota.shaBad")}
               </span>
             )}
           </div>
@@ -610,8 +713,8 @@ export function HrFotaCard() {
   return (
     <Card
       icon={HardDriveDownload}
-      eyebrow="HR · BullSuper Dual-Bud FOTA"
-      title="Update HR firmware"
+      eyebrow={t("hrFota.eyebrow")}
+      title={t("hrFota.title")}
       actions={
         isDemo ? (
           <Button
@@ -621,7 +724,7 @@ export function HrFotaCard() {
             disabled={busy || parsing}
             onClick={() => void loadDemoPackages()}
           >
-            Load demo L+R bins
+            {t("hrFota.loadDemoBins")}
           </Button>
         ) : undefined
       }
@@ -633,16 +736,17 @@ export function HrFotaCard() {
             <RotateCcw size={15} className="mt-0.5 flex-none" />
             <div>
               <div className="font-medium text-ink">
-                Pre-update HR backup saved
+                {t("hrFota.backupSavedTitle")}
               </div>
               <div className="text-ink-2">
-                Name <code className="font-mono">{recovery.btName || "—"}</code>
+                <code className="font-mono">{recovery.btName || "—"}</code>
                 {recovery.serial && (
                   <>
                     {" · "}SN <code className="font-mono">{recovery.serial}</code>
                   </>
                 )}
-                . Restore if your firmware update reset them.
+                {" · "}
+                {t("hrFota.backupSavedHint")}
               </div>
             </div>
           </div>
@@ -653,7 +757,7 @@ export function HrFotaCard() {
               loading={restoring}
               onClick={() => void handleRestoreRecovery()}
             >
-              Restore
+              {t("common.restore")}
             </Button>
             <Button
               size="sm"
@@ -663,7 +767,7 @@ export function HrFotaCard() {
                 setRecovery(null);
               }}
             >
-              Dismiss
+              {t("common.dismiss")}
             </Button>
           </div>
         </div>
@@ -673,7 +777,7 @@ export function HrFotaCard() {
         {/* 1 · Packages */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="eyebrow">1 · HR Firmware Package(s)</div>
+            <div className="eyebrow">{t("hrFota.step1")}</div>
             <div className="inline-flex rounded-lg border border-line bg-well p-0.5 text-[12px]">
               <button
                 type="button"
@@ -686,7 +790,7 @@ export function HrFotaCard() {
                 )}
                 onClick={() => setMode("dual")}
               >
-                Dual L + R .bin
+                {t("hrFota.modeDual")}
               </button>
               <button
                 type="button"
@@ -699,7 +803,7 @@ export function HrFotaCard() {
                 )}
                 onClick={() => setMode("unified")}
               >
-                Single .bin
+                {t("hrFota.modeSingle")}
               </button>
             </div>
           </div>
@@ -708,14 +812,14 @@ export function HrFotaCard() {
             <div className="space-y-2.5">
               {renderBinSlot(
                 "left",
-                "Left earbud (.bin)",
+                t("hrFota.leftBin"),
                 leftBin,
                 leftCompat,
                 leftInputRef,
               )}
               {renderBinSlot(
                 "right",
-                "Right earbud (.bin)",
+                t("hrFota.rightBin"),
                 rightBin,
                 rightCompat,
                 rightInputRef,
@@ -724,13 +828,11 @@ export function HrFotaCard() {
                 <div className="flex items-center justify-between gap-2">
                   {sideSwapWarning ? (
                     <span className="flex items-center gap-1.5 text-[12px] text-warn">
-                      <TriangleAlert size={13} /> Filenames look swapped (L vs
-                      R).
+                      <TriangleAlert size={13} /> {t("hrFota.swappedWarn")}
                     </span>
                   ) : (
                     <span className="text-[11.5px] text-ink-3">
-                      Studio auto-maps Left/Right to Agent &amp; Partner over
-                      RACE.
+                      {t("hrFota.autoMapHint")}
                     </span>
                   )}
                   <Button
@@ -744,7 +846,7 @@ export function HrFotaCard() {
                       setRightBin(prevL);
                     }}
                   >
-                    Swap L ↔ R
+                    {t("hrFota.swapLr")}
                   </Button>
                 </div>
               )}
@@ -752,7 +854,7 @@ export function HrFotaCard() {
           ) : (
             renderBinSlot(
               "unified",
-              "Unified HR firmware (.bin)",
+              t("hrFota.unifiedBin"),
               unifiedBin,
               unifiedCompat,
               unifiedInputRef,
@@ -766,36 +868,119 @@ export function HrFotaCard() {
             </div>
           )}
 
-          {/* BullSuper official server lookup helper */}
+          {/* BullSuper official server lookup & 1-click download */}
           {otaLookup && (
             <div className="rounded-xl border border-line bg-well px-3.5 py-3 text-[12px] text-ink-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-medium text-ink">
-                  Official BullSuper OTA lookup
-                </span>
+                <div className="min-w-0">
+                  <span className="font-medium text-ink">
+                    {t("hrFota.officialServer")}
+                  </span>
+                  <div className="mt-0.5 truncate font-mono text-[11px] text-ink-3">
+                    deviceType={otaLookup.deviceType}
+                  </div>
+                </div>
                 <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1 text-[11.5px] text-ink-3 hover:text-ink"
-                    onClick={() => {
-                      void copyText(otaLookup.url);
-                      toast({ tone: "success", title: "BullSuper OTA URL copied" });
-                    }}
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={otaResult ? RefreshCw : CloudDownload}
+                    loading={otaChecking}
+                    disabled={busy || otaChecking || Boolean(otaDownloading)}
+                    onClick={() => void checkBullsuperOta()}
                   >
-                    <Copy size={11} /> Copy URL
-                  </button>
-                  <a
-                    href={otaLookup.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[11.5px] text-teal hover:underline"
-                  >
-                    Open <ExternalLink size={11} />
-                  </a>
+                    {otaChecking
+                      ? t("common.checking")
+                      : otaResult
+                        ? t("common.recheck")
+                        : t("firmware.checkOfficialUpdate")}
+                  </Button>
                 </div>
               </div>
-              <div className="mt-1 truncate font-mono text-[11px] text-ink-3">
-                deviceType={otaLookup.deviceType}
+
+              {otaError && (
+                <div className="notice notice-bad mt-2.5 text-[12px]">
+                  <TriangleAlert size={14} className="mt-0.5 flex-none" />
+                  <span>{otaError}</span>
+                </div>
+              )}
+
+              {otaResult && (
+                <div className="mt-2.5 border-t border-line pt-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-ink">
+                      {otaResult.files.length > 0
+                        ? t("hrFota.officialFound")
+                        : t("hrFota.noOfficial")}
+                    </span>
+                    {(otaResult.leftVersion !== null ||
+                      otaResult.rightVersion !== null) && (
+                      <span className="badge badge-teal font-mono">
+                        L {otaResult.leftVersion ?? "—"} · R{" "}
+                        {otaResult.rightVersion ?? "—"}
+                      </span>
+                    )}
+                  </div>
+                  {otaResult.remark && (
+                    <p className="mt-1 text-ink-3">{otaResult.remark}</p>
+                  )}
+                  {otaResult.files.length > 0 && (
+                    <div className="mt-2">
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        icon={CloudDownload}
+                        loading={Boolean(otaDownloading)}
+                        disabled={busy || Boolean(otaDownloading)}
+                        onClick={() => void downloadOfficialBullsuper(otaResult)}
+                      >
+                        {otaDownloading
+                          ? t("firmware.downloading", {
+                              label: otaDownloading.label,
+                              pct:
+                                otaDownloading.total > 0
+                                  ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
+                                  : "…",
+                            })
+                          : otaResult.files.length >= 2
+                            ? t("hrFota.downloadOfficialLr")
+                            : t("hrFota.downloadOfficialSingle")}
+                      </Button>
+                    </div>
+                  )}
+                  {otaDownloading && (
+                    <ProgressBar
+                      className="mt-2 !h-1.5"
+                      percent={
+                        otaDownloading.total > 0
+                          ? (otaDownloading.loaded / otaDownloading.total) * 100
+                          : 12
+                      }
+                      animated
+                    />
+                  )}
+                </div>
+              )}
+
+              <div className="mt-2 flex items-center gap-3 border-t border-line/60 pt-2 text-[11px] text-ink-3">
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 hover:text-ink"
+                  onClick={() => {
+                    void copyText(otaLookup.url);
+                    toast({ tone: "success", title: t("common.copied") });
+                  }}
+                >
+                  <Copy size={11} /> {t("hrFota.copyDirectUrl")}
+                </button>
+                <a
+                  href={otaLookup.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-teal hover:underline"
+                >
+                  {t("hrFota.openRawJson")} <ExternalLink size={11} />
+                </a>
               </div>
             </div>
           )}
@@ -803,15 +988,10 @@ export function HrFotaCard() {
 
         {/* 2 · Airoha RACE Channel + Pre-flight + 3 · Flash */}
         <div>
-          <div className="eyebrow mb-2">2 · Airoha RACE OTA Channel</div>
+          <div className="eyebrow mb-2">{t("hrFota.step2")}</div>
           {!raceReady ? (
             <div className="mb-4 rounded-xl border border-line bg-well p-3.5 text-[12.5px] text-ink-2">
-              <p className="leading-relaxed">
-                BullSuper sends controls over SPP <code className="font-mono">0x1101</code>{" "}
-                and flashes firmware over the earbuds&rsquo; Airoha RACE channel (
-                <code className="font-mono">0099-aabbccddeeff</code>). Open it
-                below with both buds out of the case.
-              </p>
+              <p className="leading-relaxed">{t("hrFota.raceDesc")}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {isDemo ? (
                   <Button
@@ -821,7 +1001,7 @@ export function HrFotaCard() {
                     loading={raceConnecting === "demo"}
                     onClick={() => void openRaceChannel("demo")}
                   >
-                    Open demo RACE channel
+                    {t("hrFota.openDemoRace")}
                   </Button>
                 ) : (
                   <>
@@ -833,7 +1013,7 @@ export function HrFotaCard() {
                       loading={raceConnecting === "spp"}
                       onClick={() => void openRaceChannel("spp")}
                     >
-                      Open RACE OTA (SPP)
+                      {t("hrFota.openRaceSpp")}
                     </Button>
                     {bleSupport.supported && (
                       <Button
@@ -844,7 +1024,7 @@ export function HrFotaCard() {
                         loading={raceConnecting === "ble"}
                         onClick={() => void openRaceChannel("ble")}
                       >
-                        RACE via BLE
+                        {t("hrFota.raceViaBle")}
                       </Button>
                     )}
                     {isMacOs && (
@@ -856,7 +1036,7 @@ export function HrFotaCard() {
                         loading={raceConnecting === "bridge"}
                         onClick={() => void openRaceChannel("bridge")}
                       >
-                        macOS Bridge
+                        {t("hrFota.macBridge")}
                       </Button>
                     )}
                   </>
@@ -875,15 +1055,21 @@ export function HrFotaCard() {
             <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-ok/30 bg-ok/[0.04] px-3.5 py-2.5 text-[12.5px]">
               <div className="min-w-0">
                 <div className="font-medium text-ink">
-                  RACE channel live ·{" "}
+                  {t("hrFota.raceLive")} ·{" "}
                   <span className="font-mono">
                     {raceProbe?.chipName ?? hr.info.chipModel}
                   </span>{" "}
                   ({raceProbe?.protocol.toUpperCase()})
                 </div>
                 <div className="text-[11.5px] text-ink-3">
-                  Agent: {raceProbe?.agentSide ?? "unknown"} · Partner relay:{" "}
-                  {raceProbe?.peer ? "linked" : "not detected"}
+                  {t("common.primary")}:{" "}
+                  {raceProbe?.agentSide === "left"
+                    ? t("common.left")
+                    : raceProbe?.agentSide === "right"
+                      ? t("common.right")
+                      : t("common.unknown")}{" "}
+                  · {t("common.partner")}:{" "}
+                  {raceProbe?.peer ? t("header.connected") : t("dsp.notDetected")}
                 </div>
               </div>
               <div className="flex flex-none items-center gap-1">
@@ -894,7 +1080,7 @@ export function HrFotaCard() {
                   disabled={busy}
                   onClick={() => void reprobeRace()}
                 >
-                  Re-check
+                  {t("common.recheck")}
                 </Button>
                 <Button
                   size="sm"
@@ -902,7 +1088,7 @@ export function HrFotaCard() {
                   disabled={busy}
                   onClick={() => void closeRaceChannel()}
                 >
-                  Close
+                  {t("common.close")}
                 </Button>
               </div>
             </div>
@@ -912,53 +1098,58 @@ export function HrFotaCard() {
             <CheckItem
               ok={raceReady && peerLinked}
               waiting={!raceReady}
-              title="Both buds linked on RACE OTA channel"
+              title={t("hrFota.checkRaceLinked")}
               detail={
                 !raceReady
-                  ? "Open the RACE OTA channel above."
+                  ? t("hrFota.openRaceAbove")
                   : peerLinked
-                    ? `Protocol ${raceProbe?.protocol.toUpperCase()} · AWS partner linked.`
-                    : "Partner bud isn’t answering — take both buds out of the case and click Re-check."
+                    ? `${raceProbe?.protocol.toUpperCase()} · ${t("firmware.partnerRelayUp")}`
+                    : t("hrFota.partnerNotAnswering")
               }
             />
             {mode === "dual" && (
               <CheckItem
                 ok={raceReady && Boolean(raceProbe?.agentSide)}
                 waiting={!raceReady}
-                title="Left / Right bud sides identified"
+                title={t("hrFota.checkSides")}
                 detail={
                   !raceReady
-                    ? "Detected automatically when RACE opens."
+                    ? t("hrFota.sidesAuto")
                     : raceProbe?.agentSide
-                      ? `Agent is ${raceProbe.agentSide === "right" ? "Right" : "Left"} bud — L/R bins will route to the matching buds.`
-                      : "Couldn’t confirm Agent side — dual L+R flashing is blocked for safety."
+                      ? t("hrFota.sidesConfirmed", {
+                          side:
+                            raceProbe.agentSide === "right"
+                              ? t("common.right")
+                              : t("common.left"),
+                        })
+                      : t("hrFota.sidesBlocked")
                 }
               />
             )}
             <CheckItem
               ok={batteryOk}
-              title={`Battery ≥ ${MIN_BATTERY}% on both buds`}
+              title={t("hrFota.checkBattery", { min: MIN_BATTERY })}
               detail={
                 battL !== null || battR !== null
                   ? `L ${battL ?? "?"}% · R ${battR ?? "?"}%`
-                  : "Battery not reported yet."
+                  : t("hrFota.batteryNotReported")
               }
             />
             <CheckItem
               ok={packagesLoaded && packagesOk}
               waiting={!packagesLoaded}
-              title="HR package(s) verified & silicon compatible"
+              title={t("hrFota.checkPkgs")}
               detail={
                 !packagesLoaded
                   ? mode === "dual"
-                    ? "Choose both Left and Right .bin files."
-                    : "Choose an HR .bin file."
+                    ? t("hrFota.chooseBothBins")
+                    : t("hrFota.chooseSingleBin")
                   : packagesOk
-                    ? "SHA-256 verified · TigerBuilder cross-flash guard passed."
+                    ? t("hrFota.pkgsPassed")
                     : (leftCompat?.reason ??
                       rightCompat?.reason ??
                       unifiedCompat?.reason ??
-                      "Incompatible package.")
+                      t("firmware.projectMismatch"))
               }
             />
           </ul>
@@ -971,14 +1162,10 @@ export function HrFotaCard() {
               disabled={busy}
               onChange={(e) => setAck(e.target.checked)}
             />
-            <span>
-              I understand that flashing HR firmware is at my own risk. Studio
-              will back up my name, serials &amp; icon/EQ first, and I’ll keep
-              both buds out of the case until reboot finishes.
-            </span>
+            <span>{t("hrFota.ackBody")}</span>
           </label>
 
-          <div className="eyebrow mt-6 mb-3">3 · Flash</div>
+          <div className="eyebrow mt-6 mb-3">{t("hrFota.step3")}</div>
           {flash.phase === "idle" && (
             <Button
               variant="primary"
@@ -988,7 +1175,7 @@ export function HrFotaCard() {
               disabled={!allOk || !ack}
               onClick={() => void startFlash()}
             >
-              Flash &amp; reboot both HR buds
+              {t("hrFota.flashBtn")}
             </Button>
           )}
 
@@ -1018,7 +1205,7 @@ export function HrFotaCard() {
               <ol className="mt-3 grid grid-cols-5 gap-1">
                 {STEPS.map((s, i) => (
                   <li
-                    key={s.label}
+                    key={s.labelKey}
                     className="flex flex-col items-center gap-1.5 text-center"
                   >
                     <span
@@ -1050,7 +1237,7 @@ export function HrFotaCard() {
                             : "text-ink-3",
                       )}
                     >
-                      {s.label}
+                      {t(s.labelKey)}
                     </span>
                   </li>
                 ))}
@@ -1065,7 +1252,7 @@ export function HrFotaCard() {
               className="mt-4 w-full"
               onClick={() => abortRef.current?.abort()}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
           )}
 
@@ -1086,7 +1273,7 @@ export function HrFotaCard() {
                 variant="secondary"
                 onClick={() => setFlash({ phase: "idle" })}
               >
-                Start over
+                {t("common.startOver")}
               </Button>
             </div>
           )}

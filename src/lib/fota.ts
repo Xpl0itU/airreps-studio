@@ -67,7 +67,7 @@ export function classifyAirohaChipFamily(
   const u = chip.toUpperCase();
   if (/AB157\d|AB158\d/.test(u)) return "AB157x";
   if (/AB156[58]|MT\d{4}/.test(u)) return "AB1568";
-  if (/AB1562/.test(u)) return "AB1562";
+  if (/AB156[123]/.test(u)) return "AB1562";
   if (/AB155\d/.test(u)) return "AB155x";
   return "unknown";
 }
@@ -90,12 +90,30 @@ export function detectFotaSideHint(
 }
 
 /**
- * Extract the YFY project code (e.g. `S865` for Pro 3 V7 TB, `S705` for Pro 2 V5.3 TB)
- * from a firmware version string like `V310.1.705.59` or `V310.1.865.10.ULTRA`.
+ * Extract the YFY project code (e.g. `S865` for Pro 3 V7 TB, `S705` for Pro 2 V5.3 TB,
+ * `S505` for Pro 2 V5.2 TB, `H20`/`H230` for AirPods Max) from a firmware version string,
+ * company tag (`S505_cc ultra`), or official filename (`S505_cc ultra_AB1562AE_V310.6.505.153_left_FotaPackage.bin`).
  */
 export function extractProjectCode(version: string | null | undefined): string | null {
   if (!version) return null;
-  const parts = version.trim().split(".");
+  const trimmed = version.trim();
+  const explicitPrefix = /^(S\d{2,4}|F01|H\d{2,3})(?:[_\s-]|$)/i.exec(trimmed);
+  if (explicitPrefix) return explicitPrefix[1].toUpperCase();
+  const dotted = /V?(\d+)\.(\d+)\.(\d+)\.(\d+)/i.exec(trimmed);
+  if (dotted) {
+    const [, major, , projNum] = dotted;
+    if (projNum === "1") return "F01";
+    if (
+      major === "152" ||
+      projNum === "20" ||
+      projNum === "230" ||
+      (projNum === "25" && (major === "31" || major === "310"))
+    ) {
+      return `H${projNum}`;
+    }
+    return `S${projNum}`;
+  }
+  const parts = trimmed.split(".");
   if (parts.length < 4 || !/^\d+$/.test(parts[2])) return null;
   return parts[2] === "1" ? "F01" : `S${parts[2]}`;
 }
@@ -111,13 +129,19 @@ export interface FotaProjectMatch {
  * Hard safety check preventing cross-model flashing (e.g. flashing Pro 3 V7 TB `S865`
  * firmware onto AirPods Pro 2 V5.3 TB `S705`, which share AB1571AM silicon but differ in
  * acoustics, sensors, and board layout).
+ *
+ * `fallbackPkgHint` (e.g. the loaded filename or official OTA project code) is only used
+ * when older AB1562 packages omit a real version in TLV `0x0013` (storing the placeholder
+ * `"version_string"` instead).
  */
 export function checkFotaProjectMatch(
   deviceVersion: string | null | undefined,
   pkgVersion: string | null | undefined,
+  fallbackPkgHint?: string | null,
 ): FotaProjectMatch {
   const deviceProject = extractProjectCode(deviceVersion);
-  const pkgProject = extractProjectCode(pkgVersion);
+  const pkgProject =
+    extractProjectCode(pkgVersion) ?? extractProjectCode(fallbackPkgHint);
   if (!deviceProject) {
     return { ok: true, deviceProject: null, pkgProject };
   }
@@ -344,7 +368,8 @@ export function parseFlyccFotaManifest(xml: string): Record<string, string> {
 }
 
 /**
- * Derive the official FlyCC FOTA server URLs for a given YFY firmware version (e.g. `V310.1.865.8`).
+ * Derive the official FlyCC FOTA server URLs for a given YFY firmware version
+ * (e.g. `V310.1.865.8` → `S865/AB1571AM`, `31.6.505.109` → `S505/AB1562AE`).
  */
 export function getFlyccFotaUrls(currentVersion: string): {
   project: string;
@@ -352,19 +377,31 @@ export function getFlyccFotaUrls(currentVersion: string): {
   manifestUrl: string;
   buildBinUrl: (folderName: string) => string;
 } | null {
-  const parts = currentVersion.trim().split(".");
-  if (parts.length < 4) return null;
-  const project = parts[2] === "1" ? "F01" : `S${parts[2]}`;
+  const project = extractProjectCode(currentVersion);
+  if (!project) return null;
+  const dotted = /V?(\d+)\.(\d+)\.(\d+)\.(\d+)/i.exec(currentVersion.trim());
+  const minor = dotted?.[2] ?? "";
+  const knownChipByProject: Record<string, { chip: string; baseDir: string }> = {
+    S865: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
+    S705: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
+    S605: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
+    F01: { chip: "AB1571", baseDir: "tws_fota_bin/AB157x/" },
+    S505: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
+    S62: { chip: "AB1563E", baseDir: "tws_fota_bin/" },
+    S65: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
+    H25: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
+    S305: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
+    S45: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
+    S235: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
+    H230: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+    H20: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+  };
+  const known = knownChipByProject[project];
   const chip =
-    project === "S865" || project === "S705" || project === "S605"
-      ? "AB1571AM"
-      : project === "F01"
-        ? "AB1571"
-        : parts[1].startsWith("77")
-          ? "AB1577S"
-          : "AB1571AM";
+    known?.chip ?? (minor.startsWith("77") ? "AB1577S" : "AB1571AM");
+  const baseDir = known?.baseDir ?? "tws_fota_bin/AB157x/";
 
-  const base = `${FLYCC_AB157X_BASE_URL}${project}/${chip}/`;
+  const base = `http://twsfota.198509.xyz/${baseDir}${project}/${chip}/`;
   return {
     project,
     chip,

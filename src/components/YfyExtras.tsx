@@ -22,6 +22,7 @@ import {
   type YfySettings,
 } from "../lib/yfy";
 import { cx } from "../util";
+import { useI18n } from "../i18n";
 import { BudGlyph } from "./Earbuds";
 import {
   Button,
@@ -73,6 +74,7 @@ export function YfyExtras({
   showLeftRightAdapt = false,
 }: YfyExtrasProps) {
   const { session: ctxSession, act, setSettings, pending, toast } = useSession();
+  const { t } = useI18n();
   const activeSession =
     sessionProp ?? (ctxSession?.chipset === "yfy" ? ctxSession : null);
 
@@ -188,12 +190,12 @@ export function YfyExtras({
           eyebrow={`FlyCC · ${primaryEyebrowParts.join(" & ")}`}
           title={
             showCall && showInEarSens
-              ? "Call Control & In-Ear Sensitivity"
+              ? t("extras.callAndInEarTitle")
               : showInEarSens
-                ? "In-Ear Detection Sensitivity"
+                ? t("extras.inEarSensTitle")
                 : showCall
-                  ? "Call Control"
-                  : "Ear Adaptation"
+                  ? t("extras.callControlTitle")
+                  : t("extras.earAdaptTitle")
           }
         >
           <div
@@ -207,7 +209,7 @@ export function YfyExtras({
                 {showCall && (
                   <div>
                     <div className="eyebrow mb-2.5 flex items-center gap-1.5">
-                      <PhoneOff size={12} /> End call gesture · setting 26
+                      <PhoneOff size={12} /> {t("extras.endCallGesture")}
                     </div>
                     <Segmented
                       label="End call gesture"
@@ -248,7 +250,7 @@ export function YfyExtras({
                 )}
               >
                 <div className="eyebrow mb-1.5 flex items-center gap-1.5">
-                  <Ear size={12} /> In-ear sensor sensitivity · settings 31 & 32
+                  <Ear size={12} /> {t("extras.inEarSensorSens")}
                 </div>
                 <p className="text-[13px] leading-relaxed text-ink-2">
                   Adjusts the proximity sensor threshold for wear detection. Default is{" "}
@@ -316,7 +318,7 @@ export function YfyExtras({
           className={cx(hasPrimary ? "lg:col-span-5" : "lg:col-span-12", className)}
           icon={Headphones}
           eyebrow={`AirPods Max · settings ${maxEyebrowParts.join(", ")}`}
-          title="AirPods Max Controls"
+          title={t("extras.maxControlsTitle")}
         >
           <div className="grid gap-5">
             {showCrown && (

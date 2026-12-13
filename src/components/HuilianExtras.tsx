@@ -28,6 +28,7 @@ import {
 } from "../lib/huilian";
 import { createDefaultBands } from "../lib/peq";
 import { cx, readStore } from "../util";
+import { useI18n } from "../i18n";
 import {
   Button,
   Card,
@@ -66,18 +67,6 @@ function useHlRead<T>(
   }, [hl, key]);
   return [value, setValue] as const;
 }
-
-const TUNE_FAMILIES = [
-  { key: "Balanced", label: "Balanced" },
-  { key: "Volume", label: "Vocal Range" },
-  { key: "Brightness", label: "Brightness" },
-] as const;
-
-const TUNE_STRENGTHS = [
-  { key: "Soft", label: "Soft" },
-  { key: "Mid", label: "Mid" },
-  { key: "Strong", label: "Strong" },
-] as const;
 
 function tuneName(t: number[]): string {
   for (const [name, curve] of Object.entries(HUILIAN_HEARING_TUNES)) {
@@ -155,6 +144,7 @@ export function HuilianLiveEventBridge() {
 /** StarFun Hearing Assistance / Custom Transparency (`C0 16`, `C0 72`, `C0 82`, `C0 0A`). */
 export function HuilianHearingCard({ className }: { className?: string }) {
   const { session, act, patchHlSettings, pending } = useSession();
+  const { t } = useI18n();
   const hl = session?.chipset === "huilian" ? session.hl : null;
   const noiseMode =
     session?.chipset === "huilian" ? session.settings.noiseMode : null;
@@ -223,13 +213,13 @@ export function HuilianHearingCard({ className }: { className?: string }) {
       className={className}
       icon={HeartPulse}
       eyebrow="StarFun · commands 0x16, 0x72, 0x82"
-      title="Hearing Assistance"
+      title={t("extras.hearingTitle")}
       actions={
         h && (
           <div className="flex items-center gap-2 text-[12px] text-ink-3">
-            <span>Split L/R</span>
+            <span>{t("extras.hearingSplitLr")}</span>
             <Switch
-              label="Independent left and right ear controls"
+              label={t("extras.hearingSplitLr")}
               checked={splitEars}
               disabled={!h.enable}
               onChange={setSplitEars}
@@ -240,18 +230,17 @@ export function HuilianHearingCard({ className }: { className?: string }) {
     >
       {h === undefined ? (
         <div className="flex items-center gap-2 text-[13px] text-ink-3">
-          <Spinner size={14} /> Reading hearing settings…
+          <Spinner size={14} /> {t("extras.hearingReading")}
         </div>
       ) : (
         <>
           <p className="text-[13.5px] leading-relaxed text-ink-2">
-            Custom transparency: amplify voices and quiet sounds around you, tuned per
-            ear. Works in Transparency mode.
+            {t("extras.hearingDesc")}
           </p>
           {bothIn === false && (
             <div className="notice notice-warn mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
               <span className="flex items-center gap-2">
-                <Ear size={14} /> Put both buds in your ears to hear changes as you make them.
+                <Ear size={14} /> {t("extras.hearingPutBothIn")}
               </span>
               <Button
                 size="sm"
@@ -260,7 +249,7 @@ export function HuilianHearingCard({ className }: { className?: string }) {
                 loading={pending.hlInEarCheck}
                 onClick={recheckInEar}
               >
-                Re-check
+                {t("common.recheck")}
               </Button>
             </div>
           )}
@@ -268,7 +257,6 @@ export function HuilianHearingCard({ className }: { className?: string }) {
             <div className="notice notice-info mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
               <span>
                 Currently in <span className="font-medium text-ink">{noiseMode}</span> mode.
-                Custom transparency is audible in Transparency mode.
               </span>
               <Button
                 size="sm"
@@ -276,15 +264,15 @@ export function HuilianHearingCard({ className }: { className?: string }) {
                 loading={pending.hlNoise}
                 onClick={switchToTransparency}
               >
-                Switch to Transparency
+                {t("extras.hearingSwitchTrans")}
               </Button>
             </div>
           )}
           <div className="mt-2 divide-y divide-line">
             <ToggleRow
               icon={HeartPulse}
-              title="Custom Transparency"
-              desc="Turn on hearing assistance."
+              title={t("extras.hearingCustomTrans")}
+              desc={t("extras.hearingCustomTransDesc")}
               checked={h.enable}
               pending={pending.hlHearing}
               onChange={(v) => push({ ...h, enable: v })}
@@ -292,8 +280,8 @@ export function HuilianHearingCard({ className }: { className?: string }) {
             {!splitEars && (
               <ToggleRow
                 icon={MessageCircle}
-                title="Conversation Boost"
-                desc="Focus on the person talking in front of you."
+                title={t("extras.hearingConvBoost")}
+                desc={t("extras.hearingConvBoostDesc")}
                 checked={h.aConvBoost}
                 disabled={!h.enable}
                 onChange={(v) => push({ ...h, aConvBoost: v, bConvBoost: v })}
@@ -310,17 +298,18 @@ export function HuilianHearingCard({ className }: { className?: string }) {
             <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
               <div>
                 <div className="eyebrow mb-2 flex items-center justify-between">
-                  <span>Tuning profile</span>
+                  <span>{t("extras.hearingTuningProfile")}</span>
                   {activeTune?.isCustom && (
-                    <span className="badge text-[10px]">Custom from earbuds</span>
+                    <span className="badge text-[10px]">Custom</span>
                   )}
                 </div>
                 <Segmented
-                  label="Hearing tuning profile"
-                  options={TUNE_FAMILIES.map((f) => ({
-                    value: f.key,
-                    label: f.label,
-                  }))}
+                  label={t("extras.hearingTuningProfile")}
+                  options={[
+                    { value: "Balanced" as const, label: t("extras.hearingBalanced") },
+                    { value: "Volume" as const, label: t("extras.hearingVocalRange") },
+                    { value: "Brightness" as const, label: t("extras.hearingBrightness") },
+                  ]}
                   value={activeTune?.family ?? "Balanced"}
                   disabled={!h.enable}
                   onChange={(fam) => {
@@ -331,13 +320,14 @@ export function HuilianHearingCard({ className }: { className?: string }) {
                 />
               </div>
               <div>
-                <div className="eyebrow mb-2">Strength</div>
+                <div className="eyebrow mb-2">{t("extras.hearingStrength")}</div>
                 <Segmented
-                  label="Hearing tuning strength"
-                  options={TUNE_STRENGTHS.map((s) => ({
-                    value: s.key,
-                    label: s.label,
-                  }))}
+                  label={t("extras.hearingStrength")}
+                  options={[
+                    { value: "Soft" as const, label: t("extras.hearingSoft") },
+                    { value: "Mid" as const, label: t("extras.hearingMid") },
+                    { value: "Strong" as const, label: t("extras.hearingStrong") },
+                  ]}
                   value={activeTune?.strength ?? "Mid"}
                   disabled={!h.enable}
                   onChange={(str) => {
@@ -352,10 +342,10 @@ export function HuilianHearingCard({ className }: { className?: string }) {
             {!splitEars ? (
               (
                 [
-                  ["Amplification", "Softer", "Louder", -1, 1, sliders.amplify, (v: number) => setGains(v, sliders.balance)],
-                  ["Balance", "Left", "Right", -1, 1, sliders.balance, (v: number) => setGains(sliders.amplify, v)],
-                  ["Tone", "Darker", "Brighter", -1, 1, h.aTone, (v: number) => push({ ...h, aTone: v, bTone: v }, 350)],
-                  ["Ambient noise reduction", "Off", "Max", 0, 1, h.aAmbientNr, (v: number) => push({ ...h, aAmbientNr: v, bAmbientNr: v }, 350)],
+                  [t("extras.hearingAmplification"), t("extras.hearingSofter"), t("extras.hearingLouder"), -1, 1, sliders.amplify, (v: number) => setGains(v, sliders.balance)],
+                  [t("extras.hearingBalance"), t("common.left"), t("common.right"), -1, 1, sliders.balance, (v: number) => setGains(sliders.amplify, v)],
+                  [t("extras.hearingTone"), t("extras.hearingDarker"), t("extras.hearingBrighter"), -1, 1, h.aTone, (v: number) => push({ ...h, aTone: v, bTone: v }, 350)],
+                  [t("extras.hearingAmbientNr"), t("common.off"), t("extras.hearingMax"), 0, 1, h.aAmbientNr, (v: number) => push({ ...h, aAmbientNr: v, bAmbientNr: v }, 350)],
                 ] as const
               ).map(([label, lo, hi, min, max, val, on]) => (
                 <div key={label}>

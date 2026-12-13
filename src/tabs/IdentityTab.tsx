@@ -9,20 +9,25 @@ import { ProductRender } from "../components/Earbuds";
 import { ChipBadge, ChipLogo } from "../components/Chipset";
 import { describeSession } from "../deviceView";
 import { copyText, cx, hex16 } from "../util";
+import { useI18n, type I18nContextValue } from "../i18n";
 
 const NAME_MAX = 32;
 const PRINTABLE = /^[\x20-\x7e]*$/;
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\x00-\x1f\x7f]/;
 
-function serialValidationError(raw: string, maxLen: number): string | null {
+function serialValidationError(
+  raw: string,
+  maxLen: number,
+  t: I18nContextValue["t"],
+): string | null {
   const trimmed = raw.trim();
   if (!trimmed.length) return null;
   if (!PRINTABLE.test(trimmed)) {
-    return "Use printable ASCII characters only (no accented letters or emoji).";
+    return t("identity.serialAsciiErr");
   }
   if (trimmed.length > maxLen) {
-    return `Too long: maximum ${maxLen} characters.`;
+    return t("identity.serialTooLong", { max: maxLen });
   }
   return null;
 }
@@ -36,14 +41,16 @@ function decode(bytes: Uint8Array | null | undefined): string {
 
 function CopyButton({ label, value }: { label: string; value: string }) {
   const { toast } = useSession();
+  const { t } = useI18n();
   return (
     <button
       type="button"
       className="icon-btn"
-      aria-label={`Copy ${label}`}
-      title={`Copy ${label}`}
+      aria-label={`${t("common.copy")} ${label}`}
+      title={`${t("common.copy")} ${label}`}
       onClick={async () => {
-        if (await copyText(value)) toast({ tone: "info", title: `${label} copied` });
+        if (await copyText(value))
+          toast({ tone: "info", title: t("identity.copiedToast", { label }) });
       }}
     >
       <Copy size={14} />
@@ -69,17 +76,18 @@ function ReadOnlyRow({ label, value, tag }: { label: string; value: string | nul
 /** Chipset-agnostic “passport” with the Share QC Card entry point. */
 function PassportCard({ session }: { session: Session }) {
   const { setQcOpen } = useSession();
+  const { t } = useI18n();
   const v = describeSession(session);
   const b = v.battery;
   const pct = (n: number | null) => (n === null ? "—" : `${n}%`);
   return (
     <Card
       icon={IdCard}
-      eyebrow="Device passport"
+      eyebrow={t("identity.passportEyebrow")}
       title={v.modelName}
       actions={
         <Button size="sm" variant="teal" icon={Share2} onClick={() => setQcOpen(true)}>
-          Share QC Card
+          {t("hero.shareQcCard")}
         </Button>
       }
     >
@@ -89,47 +97,53 @@ function PassportCard({ session }: { session: Session }) {
           <ChipLogo family={v.family} src={v.chipIcon} size={28} className="absolute right-0.5 bottom-2.5 ring-[3px] ring-surface" />
         </div>
         <dl className="kv min-w-0 flex-1">
-          <dt>Chipset</dt>
+          <dt>{t("identity.chipset")}</dt>
           <dd className="flex flex-wrap items-center gap-2">
             <ChipBadge
               family={v.family}
               icon={v.chipIcon}
-              label={v.chipset === "huilian" ? "Huilian" : v.chipset === "hr" ? "HR" : "TigerBuilder"}
+              label={
+                v.chipset === "huilian"
+                  ? t("chipset.huilian")
+                  : v.chipset === "hr"
+                    ? t("chipset.hr")
+                    : t("chipset.tigerbuilder")
+              }
               className="!font-sans"
             />
             <span>{v.chipLabel}</span>
           </dd>
-          <dt>Firmware</dt>
+          <dt>{t("identity.firmware")}</dt>
           <dd>{v.firmware ?? "—"}</dd>
           {v.sdk && (
             <>
-              <dt>SDK</dt>
+              <dt>{t("identity.sdk")}</dt>
               <dd>{v.sdk}</dd>
             </>
           )}
           {v.buildDate && (
             <>
-              <dt>Built</dt>
+              <dt>{t("identity.built")}</dt>
               <dd>{v.buildDate}</dd>
             </>
           )}
           {v.mac && (
             <>
-              <dt>BT address</dt>
+              <dt>{t("identity.btAddress")}</dt>
               <dd>{v.mac}</dd>
             </>
           )}
-          <dt>Battery</dt>
+          <dt>{t("identity.battery")}</dt>
           <dd>
             {b.hasLR
-              ? `L ${pct(b.left)} · R ${pct(b.right)} · Case ${pct(b.case)}`
-              : `Primary ${pct(b.primary)} · Partner ${pct(b.partner)}${b.case !== null ? ` · Case ${pct(b.case)}` : ""}`}
+              ? `${t("common.left")} ${pct(b.left)} · ${t("common.right")} ${pct(b.right)} · ${t("common.case")} ${pct(b.case)}`
+              : `${t("common.primary")} ${pct(b.primary)} · ${t("common.partner")} ${pct(b.partner)}${b.case !== null ? ` · ${t("common.case")} ${pct(b.case)}` : ""}`}
           </dd>
         </dl>
       </div>
       <div className="mt-4 flex items-center gap-2 text-[12.5px] text-ink-3">
         <CircleCheck size={14} className="text-ok" /> {v.verifiedLabel}
-        {v.isDemo && <span className="badge badge-warn ml-1">Demo data</span>}
+        {v.isDemo && <span className="badge badge-warn ml-1">{t("identity.demoData")}</span>}
       </div>
     </Card>
   );
@@ -163,6 +177,7 @@ function NameCard({
   /** Reset local saved feedback when switching sessions. */
   resetKey?: string | number;
 }) {
+  const { t } = useI18n();
   const [name, setName] = useState(current ?? "");
   const [savedName, setSavedName] = useState<string | null>(null);
   useEffect(() => {
@@ -186,30 +201,31 @@ function NameCard({
   };
 
   return (
-    <Card icon={Tag} eyebrow={eyebrow} title="Bluetooth Name">
+    <Card icon={Tag} eyebrow={eyebrow} title={t("identity.btNameTitle")}>
       <div className="well mb-5 px-4 py-4">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="eyebrow">Stored name</span>
+          <span className="eyebrow">{t("identity.storedName")}</span>
           {mismatch && (
-            <span className="badge badge-warn" title="Not every name copy on the earbuds matches this one.">
-              Out of sync
+            <span className="badge badge-warn" title={t("identity.outOfSyncTitle")}>
+              {t("identity.outOfSync")}
             </span>
           )}
         </div>
         <div className="truncate text-[20px] font-medium tracking-[-0.01em]">
-          {current ?? <span className="text-ink-3">Not set (firmware default)</span>}
+          {current ?? <span className="text-ink-3">{t("identity.notSet")}</span>}
         </div>
         {mismatch && altName && altName !== current && (
           <div className="mt-1.5 truncate text-[12.5px] text-ink-3">
-            Another copy reads <span className="font-mono text-ink-2">{altName}</span>
+            {t("identity.anotherCopyReads")}{" "}
+            <span className="font-mono text-ink-2">{altName}</span>
           </div>
         )}
       </div>
       <label htmlFor="name-input" className="mb-2 flex items-center justify-between text-[13px]">
-        <span className="font-medium text-ink-2">New name</span>
+        <span className="font-medium text-ink-2">{t("identity.newName")}</span>
         <span className={cx("font-mono text-[12px] tabular-nums", used > NAME_MAX ? "text-bad" : "text-ink-3")}>
           {used}/{NAME_MAX}
-          {limitUnit === "bytes" && " bytes"}
+          {limitUnit === "bytes" && ` ${t("identity.bytesUnit")}`}
         </span>
       </label>
       <div className="flex gap-2">
@@ -230,16 +246,22 @@ function NameCard({
           }}
         />
         <Button variant="primary" loading={pending} disabled={blocked} onClick={() => void save()}>
-          {reapply ? "Reapply" : "Rename"}
+          {reapply ? t("identity.reapply") : t("identity.rename")}
         </Button>
       </div>
       {hasControlChars ? (
         <p className="mt-2 text-[12.5px] text-bad">
-          Bluetooth name cannot contain line breaks or control characters.
+          {t("identity.nameControlErr")}
         </p>
       ) : used > NAME_MAX ? (
         <p className="mt-2 text-[12.5px] text-bad">
-          Name exceeds the {NAME_MAX}-{limitUnit === "bytes" ? "byte" : "character"} limit.
+          {t("identity.nameTooLong", {
+            max: NAME_MAX,
+            unit:
+              limitUnit === "bytes"
+                ? t("identity.unitByte")
+                : t("identity.unitChar"),
+          })}
         </p>
       ) : savedName !== null && !mismatch ? (
         <div className="notice notice-ok mt-4">
@@ -247,28 +269,31 @@ function NameCard({
           <span>
             {verified ? (
               <>
-                Verified on read-back: <span className="font-medium">{savedName}</span>.{" "}
+                {t("identity.verifiedReadBack")}{" "}
+                <span className="font-medium">{savedName}</span>.{" "}
               </>
             ) : (
-              "Saved. "
+              t("identity.savedPrefix")
             )}
-            Forget and re-pair on your devices so they pick up the new name.
+            {t("identity.forgetRepairHint")}
           </span>
         </div>
       ) : mismatch ? (
         <div className="notice notice-warn mt-4">
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
           <span>
-            The earbuds’ name copies don’t all match, so iPhones and Macs may still show an older name.{" "}
-            {reapply ? "Reapply to write this name to every copy." : "Saving a name writes every copy."}
+            {t("identity.nameMismatchNotice")}{" "}
+            {reapply
+              ? t("identity.reapplyHint")
+              : t("identity.saveAllCopiesHint")}
           </span>
         </div>
       ) : (
         <p className="mt-2 text-[12.5px] text-ink-3">
-          The name your phone and computer show in Bluetooth settings.{" "}
+          {t("identity.nameHelp")}{" "}
           {limitUnit === "bytes"
-            ? `1–${NAME_MAX} bytes; accented letters and emoji take 2–4 bytes each.`
-            : `1–${NAME_MAX} characters.`}
+            ? t("identity.nameHelpBytes", { max: NAME_MAX })
+            : t("identity.nameHelpChars", { max: NAME_MAX })}
         </p>
       )}
     </Card>
@@ -281,6 +306,7 @@ function NameCard({
 
 function YfyIdentity({ session }: { session: YfySession }) {
   const { act, patchInfo, pending } = useSession();
+  const { t } = useI18n();
   const [serial, setSerial] = useState("");
   const [serialResult, setSerialResult] = useState<{ serial: string; synced: boolean } | null>(null);
   const [currentName, setCurrentName] = useState<string | null>(session.info.bluetoothName);
@@ -311,7 +337,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
     if (!drift) return;
     if (drift.name && !(await saveName(drift.name))) return;
     if (drift.serial) {
-      const res = await act("serial", (s) => asYfy(s).yfy.setSerial(drift.serial!), { errorTitle: "Serial restore failed" });
+      const res = await act("serial", (s) => asYfy(s).yfy.setSerial(drift.serial!), { errorTitle: t("identity.serialRestoreFailed") });
       if (!res) return;
       setSerial(res.serial);
       setSerialResult({ serial: res.serial, synced: res.syncedBothBuds });
@@ -321,12 +347,12 @@ function YfyIdentity({ session }: { session: YfySession }) {
     setRestoreOffer(null);
   };
   const trimmed = serial.trim();
-  const serialError = serialValidationError(serial, SERIAL_MAX_LEN);
+  const serialError = serialValidationError(serial, SERIAL_MAX_LEN, t);
   const serialInvalid = trimmed.length === 0 || serialError !== null;
   const serialUnchanged = trimmed === (info.serial ?? "");
 
   const writeSerial = async () => {
-    const res = await act("serial", (s) => asYfy(s).yfy.setSerial(trimmed), { errorTitle: "Serial write failed" });
+    const res = await act("serial", (s) => asYfy(s).yfy.setSerial(trimmed), { errorTitle: t("identity.serialWriteFailed") });
     if (res) {
       setSerialResult({ serial: res.serial, synced: res.syncedBothBuds });
       patchInfo({ serial: res.serial });
@@ -339,10 +365,10 @@ function YfyIdentity({ session }: { session: YfySession }) {
       async (s) => {
         // The backend throws when read-back fails; a plain `false` means the write itself was refused.
         const res: unknown = await asYfy(s).yfy.setBluetoothName(name);
-        if (res === false) throw new Error("The earbuds didn’t accept the new name.");
+        if (res === false) throw new Error(t("identity.renameRefused"));
         return true;
       },
-      { errorTitle: "Rename failed" }
+      { errorTitle: t("identity.renameFailed") }
     );
     if (ok) {
       setCurrentName(name);
@@ -359,16 +385,23 @@ function YfyIdentity({ session }: { session: YfySession }) {
           <History size={17} className="mt-0.5 flex-none" />
           <div className="flex flex-1 flex-wrap items-center justify-between gap-3">
             <span>
-              The last firmware update reset your buds' identity
+              {t("identity.driftNotice")}
               {drift.name && (
                 <>
-                  {" "}— they were called <span className="font-medium text-ink">{drift.name}</span>
-                  {currentName ? <> and now show up as <span className="font-mono">{currentName}</span></> : null}
+                  {" "}{t("identity.driftCalled")}{" "}
+                  <span className="font-medium text-ink">{drift.name}</span>
+                  {currentName ? (
+                    <>
+                      {" "}{t("identity.driftNow")}{" "}
+                      <span className="font-mono">{currentName}</span>
+                    </>
+                  ) : null}
                 </>
               )}
               {drift.serial && (
                 <>
-                  {drift.name ? "; serial was " : " — serial was "}
+                  {drift.name ? "; " : " — "}
+                  {t("identity.driftSerialWas")}{" "}
                   <span className="font-mono">{drift.serial}</span>
                 </>
               )}
@@ -376,26 +409,26 @@ function YfyIdentity({ session }: { session: YfySession }) {
             </span>
             <div className="flex gap-2">
               <Button size="sm" variant="ghost" onClick={() => { clearIdentity(); setRestoreOffer(null); }}>
-                Keep new
+                {t("identity.keepNew")}
               </Button>
               <Button size="sm" variant="primary" onClick={() => void restoreIdentity()} loading={Boolean(pending.btname || pending.serial)}>
-                Restore
+                {t("common.restore")}
               </Button>
             </div>
           </div>
         </div>
       )}
-      <Card icon={Fingerprint} eyebrow={`NVKEY ${hex16(YFY_NVKEY.SERIAL_MAIN)}`} title="Serial Number">
+      <Card icon={Fingerprint} eyebrow={`NVKEY ${hex16(YFY_NVKEY.SERIAL_MAIN)}`} title={t("identity.serialNumber")}>
         <div className="well mb-5 flex items-center gap-3 px-4 py-4">
           <div className="min-w-0 flex-1">
-            <div className="eyebrow mb-2">Current serial</div>
+            <div className="eyebrow mb-2">{t("identity.currentSerial")}</div>
             <div className="font-mono text-[24px] leading-none tracking-[0.04em] break-all">{info.serial ?? "—"}</div>
           </div>
-          {info.serial && <CopyButton label="Serial" value={info.serial} />}
+          {info.serial && <CopyButton label={t("identity.serialNumber")} value={info.serial} />}
         </div>
 
         <label htmlFor="serial-input" className="mb-2 flex items-center justify-between text-[13px]">
-          <span className="font-medium text-ink-2">New serial</span>
+          <span className="font-medium text-ink-2">{t("identity.newSerial")}</span>
           <span
             className={cx("font-mono text-[12px] tabular-nums", trimmed.length > SERIAL_MAX_LEN ? "text-bad" : "text-ink-3")}
           >
@@ -425,15 +458,14 @@ function YfyIdentity({ session }: { session: YfySession }) {
             disabled={serialInvalid || serialUnchanged}
             onClick={() => void writeSerial()}
           >
-            Write
+            {t("common.write")}
           </Button>
         </div>
         {serialError ? (
           <p className="mt-2 text-[12.5px] text-bad">{serialError}</p>
         ) : (
           <p className="mt-2 text-[12.5px] text-ink-3">
-            Printable ASCII, up to {SERIAL_MAX_LEN} characters. Written to both buds over the partner relay, then
-            read back to confirm.
+            {t("identity.serialHelpYfy", { max: SERIAL_MAX_LEN })}
           </p>
         )}
 
@@ -442,28 +474,29 @@ function YfyIdentity({ session }: { session: YfySession }) {
             <CircleCheck size={17} className="mt-0.5 flex-none" />
             <div>
               <div className="font-medium">
-                Verified on read-back: <span className="font-mono">{serialResult.serial}</span>
+                {t("identity.verifiedReadBack")}{" "}
+                <span className="font-mono">{serialResult.serial}</span>
               </div>
               <div className="mt-0.5 opacity-85">
                 {serialResult.synced
-                  ? "Synced to the partner bud too. "
-                  : "Partner bud didn’t confirm. Take both buds out and write again. "}
-                On iPhone, forget the earbuds and re-pair (or reconnect) to see the new serial.
+                  ? t("identity.serialSynced")
+                  : t("identity.serialNotSynced")}
+                {t("identity.serialIosHint")}
               </div>
             </div>
           </div>
         )}
 
         <div className="mt-5 divide-y divide-line border-t border-line">
-          <ReadOnlyRow label="Left bud hardware serial" value={info.serialLeft} tag={hex16(YFY_NVKEY.SERIAL_LEFT)} />
-          <ReadOnlyRow label="Right bud hardware serial" value={info.serialRight} tag={hex16(YFY_NVKEY.SERIAL_RIGHT)} />
-          <ReadOnlyRow label="Model number" value={info.modelNumber} tag={hex16(YFY_NVKEY.MODEL_NUMBER)} />
+          <ReadOnlyRow label={t("identity.serialLeftHw")} value={info.serialLeft} tag={hex16(YFY_NVKEY.SERIAL_LEFT)} />
+          <ReadOnlyRow label={t("identity.serialRightHw")} value={info.serialRight} tag={hex16(YFY_NVKEY.SERIAL_RIGHT)} />
+          <ReadOnlyRow label={t("identity.modelNumber")} value={info.modelNumber} tag={hex16(YFY_NVKEY.MODEL_NUMBER)} />
         </div>
 
         <div className="notice notice-warn mt-5">
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
           <span>
-            Write down the original serial before you change it, so you can always restore it:{" "}
+            {t("identity.serialBackupWarn")}{" "}
             <span className="font-mono">{info.serial ?? "—"}</span>
           </span>
         </div>
@@ -493,6 +526,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
 
 function HuilianIdentity({ session }: { session: HuilianSession }) {
   const { act, patchHlInfo, pending } = useSession();
+  const { t } = useI18n();
   const { info } = session;
 
   const saveName = async (name: string) => {
@@ -502,7 +536,7 @@ function HuilianIdentity({ session }: { session: HuilianSession }) {
         await asHl(s).hl.setBluetoothName(name);
         return true;
       },
-      { errorTitle: "Rename failed" }
+      { errorTitle: t("identity.renameFailed") }
     );
     if (ok) {
       patchHlInfo({ bluetoothName: name });
@@ -512,31 +546,31 @@ function HuilianIdentity({ session }: { session: HuilianSession }) {
   };
 
   const caps: Array<[string, boolean]> = [
-    ["ANC", info.supportsAnc],
-    ["Adaptive", info.supportsAdaptive],
-    ["Spatial Audio", info.supportsSpatial],
-    ["Custom EQ", info.supportsEq],
+    [t("controls.ancOn"), info.supportsAnc],
+    [t("controls.adaptive"), info.supportsAdaptive],
+    [t("controls.spatialAudio"), info.supportsSpatial],
+    [t("tabs.eq"), info.supportsEq],
   ];
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <Card icon={Fingerprint} eyebrow="StarFun · command 0x51" title="Serial Number">
+      <Card icon={Fingerprint} eyebrow="StarFun · command 0x51" title={t("identity.serialNumber")}>
         <div className="well mb-5 flex items-center gap-3 px-4 py-4">
           <div className="min-w-0 flex-1">
-            <div className="eyebrow mb-2">Current serial</div>
+            <div className="eyebrow mb-2">{t("identity.currentSerial")}</div>
             <div className="font-mono text-[24px] leading-none tracking-[0.04em] break-all">{info.serial || "—"}</div>
           </div>
-          {info.serial && <CopyButton label="Serial" value={info.serial} />}
+          {info.serial && <CopyButton label={t("identity.serialNumber")} value={info.serial} />}
         </div>
         <p className="text-[12.5px] leading-relaxed text-ink-3">
-          Huilian firmware reports the serial read-only over StarFun. It’s shown here and on your QC card.
+          {t("identity.hlSerialReadOnly")}
         </p>
         <div className="mt-4 divide-y divide-line border-t border-line">
-          <ReadOnlyRow label="Chip" value={info.chipModel || null} tag="0x03" />
-          <ReadOnlyRow label="Product model" value={info.productModel || null} tag="0x04" />
-          <ReadOnlyRow label="Firmware" value={info.firmwareVersion || null} tag="0x05" />
-          <ReadOnlyRow label="Bluetooth address" value={info.btAddress || null} tag="0x06" />
-          <ReadOnlyRow label="Product type" value={info.productType ? `0x${info.productType}` : null} tag="0x08" />
+          <ReadOnlyRow label={t("identity.chip")} value={info.chipModel || null} tag="0x03" />
+          <ReadOnlyRow label={t("identity.productModel")} value={info.productModel || null} tag="0x04" />
+          <ReadOnlyRow label={t("identity.firmware")} value={info.firmwareVersion || null} tag="0x05" />
+          <ReadOnlyRow label={t("identity.btAddress")} value={info.btAddress || null} tag="0x06" />
+          <ReadOnlyRow label={t("identity.productType")} value={info.productType ? `0x${info.productType}` : null} tag="0x08" />
         </div>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {caps.map(([label, on]) => (
@@ -569,6 +603,7 @@ function HuilianIdentity({ session }: { session: HuilianSession }) {
 
 function HrIdentity({ session }: { session: HrSession }) {
   const { act, patchHrInfo, pending, toast } = useSession();
+  const { t } = useI18n();
   const { info } = session;
   const [sn, setSn] = useState(info.serial);
   const [snL, setSnL] = useState(info.serialLeft);
@@ -588,11 +623,11 @@ function HrIdentity({ session }: { session: HrSession }) {
     setSnR(info.serialRight);
   }, [session.id, info.serial, info.serialLeft, info.serialRight]);
 
-  const snErr = serialValidationError(sn, HR_SERIAL_MAX_LEN);
-  const snLErr = serialValidationError(snL, HR_SERIAL_MAX_LEN);
-  const snRErr = serialValidationError(snR, HR_SERIAL_MAX_LEN);
+  const snErr = serialValidationError(sn, HR_SERIAL_MAX_LEN, t);
+  const snLErr = serialValidationError(snL, HR_SERIAL_MAX_LEN, t);
+  const snRErr = serialValidationError(snR, HR_SERIAL_MAX_LEN, t);
   const valid = (v: string) =>
-    v.trim().length > 0 && serialValidationError(v, HR_SERIAL_MAX_LEN) === null;
+    v.trim().length > 0 && serialValidationError(v, HR_SERIAL_MAX_LEN, t) === null;
 
   const finishSerialWrite = (
     label: string,
@@ -602,12 +637,16 @@ function HrIdentity({ session }: { session: HrSession }) {
     if (readback === requested) {
       setSavedNotice({
         tone: "ok",
-        text: `${label} verified on read-back: ${readback}. Re-pair on iOS to refresh the displayed serial.`,
+        text: t("identity.hrSerialVerified", { label, val: readback }),
       });
     } else {
       setSavedNotice({
         tone: "warn",
-        text: `${label} read back as ${readback} instead of ${requested}. Check that both buds are out of the case and try again.`,
+        text: t("identity.hrSerialMismatch", {
+          label,
+          actual: readback,
+          expected: requested,
+        }),
       });
     }
   };
@@ -615,31 +654,31 @@ function HrIdentity({ session }: { session: HrSession }) {
   const writeCaseSn = async () => {
     const requested = sn.trim();
     const res = await act("hrSn", (s) => asHr(s).hr.setSerial(requested), {
-      errorTitle: "Case serial write failed",
+      errorTitle: t("identity.serialWriteFailed"),
     });
     if (res) {
       patchHrInfo({ serial: res });
-      finishSerialWrite("Case serial", requested, res);
+      finishSerialWrite(t("identity.caseSerialLabel"), requested, res);
     }
   };
   const writeLeftSn = async () => {
     const requested = snL.trim();
     const res = await act("hrSnL", (s) => asHr(s).hr.setSerialLeft(requested), {
-      errorTitle: "Left serial write failed",
+      errorTitle: t("identity.serialWriteFailed"),
     });
     if (res) {
       patchHrInfo({ serialLeft: res });
-      finishSerialWrite("Left bud serial", requested, res);
+      finishSerialWrite(t("identity.leftBudSerialLabel"), requested, res);
     }
   };
   const writeRightSn = async () => {
     const requested = snR.trim();
     const res = await act("hrSnR", (s) => asHr(s).hr.setSerialRight(requested), {
-      errorTitle: "Right serial write failed",
+      errorTitle: t("identity.serialWriteFailed"),
     });
     if (res) {
       patchHrInfo({ serialRight: res });
-      finishSerialWrite("Right bud serial", requested, res);
+      finishSerialWrite(t("identity.rightBudSerialLabel"), requested, res);
     }
   };
 
@@ -647,15 +686,15 @@ function HrIdentity({ session }: { session: HrSession }) {
     const confirmed = await act(
       "hrName",
       (s) => asHr(s).hr.setBluetoothName(name),
-      { errorTitle: "Rename failed" },
+      { errorTitle: t("identity.renameFailed") },
     );
     if (!confirmed) return false;
     patchHrInfo({ bluetoothName: confirmed });
     if (confirmed !== name) {
       toast({
         tone: "warning",
-        title: "Earbuds read back a different name",
-        body: `Stored name is “${confirmed}”.`,
+        title: t("identity.hrReadbackDiffTitle"),
+        body: t("identity.hrReadbackDiffBody", { name: confirmed }),
       });
       return false;
     }
@@ -663,29 +702,29 @@ function HrIdentity({ session }: { session: HrSession }) {
   };
 
   const devInfoRows: Array<{ label: string; value: string | null; tag: string }> = [
-    { label: "Product model", value: info.productModel, tag: "PRO=" },
-    { label: "Manufacturer", value: info.manufacturer, tag: "MANU=" },
-    { label: "Earbud hardware", value: info.hardwareVersion, tag: "HD=" },
-    { label: "Case hardware", value: info.caseHardwareVersion, tag: "CHGHD=" },
-    { label: "Case firmware", value: info.caseSoftwareVersion, tag: "CHGSF=" },
-    { label: "OTA version", value: info.otaVersion, tag: "VER=" },
+    { label: t("identity.productModel"), value: info.productModel, tag: "PRO=" },
+    { label: t("identity.manufacturer"), value: info.manufacturer, tag: "MANU=" },
+    { label: t("identity.earbudHw"), value: info.hardwareVersion, tag: "HD=" },
+    { label: t("identity.caseHw"), value: info.caseHardwareVersion, tag: "CHGHD=" },
+    { label: t("identity.caseFw"), value: info.caseSoftwareVersion, tag: "CHGSF=" },
+    { label: t("identity.otaVersion"), value: info.otaVersion, tag: "VER=" },
   ].filter((r) => Boolean(r.value));
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <Card icon={Fingerprint} eyebrow="BullSuper AT · SN / SNL / SNR" title="Serial Numbers">
+      <Card icon={Fingerprint} eyebrow="BullSuper AT · SN / SNL / SNR" title={t("identity.serialNumbers")}>
         <div className="well mb-5 flex items-center gap-3 px-4 py-4">
           <div className="min-w-0 flex-1">
-            <div className="eyebrow mb-2">Current case serial</div>
+            <div className="eyebrow mb-2">{t("identity.currentCaseSerial")}</div>
             <div className="font-mono text-[24px] leading-none tracking-[0.04em] break-all">{info.serial || "—"}</div>
           </div>
-          {info.serial && <CopyButton label="Case serial" value={info.serial} />}
+          {info.serial && <CopyButton label={t("identity.caseSerialLabel")} value={info.serial} />}
         </div>
 
         <div className="grid gap-4">
           <div>
             <label htmlFor="hr-sn" className="mb-1.5 flex items-center justify-between text-[13px]">
-              <span className="font-medium text-ink-2">Case serial (AT+SN=)</span>
+              <span className="font-medium text-ink-2">{t("identity.caseSerialLabel")}</span>
               <span
                 className={cx(
                   "font-mono text-[12px] tabular-nums",
@@ -713,7 +752,7 @@ function HrIdentity({ session }: { session: HrSession }) {
                 }}
               />
               <Button variant="primary" loading={pending.hrSn} disabled={!valid(sn) || sn.trim() === info.serial} onClick={() => void writeCaseSn()}>
-                Write
+                {t("common.write")}
               </Button>
             </div>
             {snErr && <p className="mt-1.5 text-[12px] text-bad">{snErr}</p>}
@@ -722,8 +761,8 @@ function HrIdentity({ session }: { session: HrSession }) {
           <div>
             <label htmlFor="hr-snl" className="mb-1.5 flex items-center justify-between text-[13px]">
               <span className="flex items-center gap-1.5 font-medium text-ink-2">
-                Left bud serial (AT+SNL=)
-                {info.serialLeft && <CopyButton label="Left serial" value={info.serialLeft} />}
+                {t("identity.leftBudSerialLabel")}
+                {info.serialLeft && <CopyButton label={t("identity.leftBudSerialLabel")} value={info.serialLeft} />}
               </span>
               <span
                 className={cx(
@@ -752,7 +791,7 @@ function HrIdentity({ session }: { session: HrSession }) {
                 }}
               />
               <Button variant="secondary" loading={pending.hrSnL} disabled={!valid(snL) || snL.trim() === info.serialLeft} onClick={() => void writeLeftSn()}>
-                Write
+                {t("common.write")}
               </Button>
             </div>
             {snLErr && <p className="mt-1.5 text-[12px] text-bad">{snLErr}</p>}
@@ -761,8 +800,8 @@ function HrIdentity({ session }: { session: HrSession }) {
           <div>
             <label htmlFor="hr-snr" className="mb-1.5 flex items-center justify-between text-[13px]">
               <span className="flex items-center gap-1.5 font-medium text-ink-2">
-                Right bud serial (AT+SNR=)
-                {info.serialRight && <CopyButton label="Right serial" value={info.serialRight} />}
+                {t("identity.rightBudSerialLabel")}
+                {info.serialRight && <CopyButton label={t("identity.rightBudSerialLabel")} value={info.serialRight} />}
               </span>
               <span
                 className={cx(
@@ -791,7 +830,7 @@ function HrIdentity({ session }: { session: HrSession }) {
                 }}
               />
               <Button variant="secondary" loading={pending.hrSnR} disabled={!valid(snR) || snR.trim() === info.serialRight} onClick={() => void writeRightSn()}>
-                Write
+                {t("common.write")}
               </Button>
             </div>
             {snRErr && <p className="mt-1.5 text-[12px] text-bad">{snRErr}</p>}
@@ -799,7 +838,7 @@ function HrIdentity({ session }: { session: HrSession }) {
         </div>
 
         <p className="mt-3 text-[12.5px] text-ink-3">
-          Printable ASCII, up to {HR_SERIAL_MAX_LEN} characters. Each serial is read back after writing to confirm.
+          {t("identity.serialHelpHr", { max: HR_SERIAL_MAX_LEN })}
         </p>
 
         {savedNotice && (
@@ -824,7 +863,7 @@ function HrIdentity({ session }: { session: HrSession }) {
         <div className="notice notice-warn mt-5">
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
           <span>
-            Write down your original case serial before changing it:{" "}
+            {t("identity.caseSerialBackupWarn")}{" "}
             <span className="font-mono">{info.serial || "—"}</span>
           </span>
         </div>

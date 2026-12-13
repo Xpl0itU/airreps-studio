@@ -2,14 +2,18 @@ import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import {
   RACE_CMD,
+  RACE_TYPE_INDICATION,
   RACE_TYPE_RESPONSE,
   RaceClient,
   RaceStreamParser,
   buildRaceFrame,
   fromHex,
+  parseFotaAeInfo1562Payload,
+  parseFotaVersion1562Payload,
   parseNullStrings,
   toHex,
 } from "./race";
+import { resolveModel } from "../util";
 import {
   AIROHA_GATT_RX_UUID,
   AIROHA_GATT_SERVICE_UUID,
@@ -655,10 +659,12 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const expectedSuffix: Record<string, RegExp> = {
       "s865-865.10-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
       "s705-705.59-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
+      "s605-605.27-ultra": /\.ULTRA(\.v\d+\.\d+\.\d+)?$/,
       "s865-865.10-arcade": /\.ARCADE$/,
       "s865-865.10-patched": /\.PATCH$/,
       "s865-865.10-official": /\.CC$/,
       "s705-705.59-official": /\.CC$/,
+      "s605-605.27-official": /\.CC$/,
     };
     for (const [id, suffix] of Object.entries(expectedSuffix)) {
       const entry = COMMUNITY_FIRMWARES.find((f) => f.id === id);
@@ -669,7 +675,9 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       expect(parsed.sha256Valid).toBe(true);
       expect(parsed.isAB1571Compatible).toBe(true);
       expect(parsed.headerSha256).toBe(entry!.sha256);
-      expect(parsed.targetProject).toBe(id.startsWith("s865") ? "S865" : "S705");
+      expect(parsed.targetProject).toBe(
+        id.startsWith("s865") ? "S865" : id.startsWith("s705") ? "S705" : "S605",
+      );
       expect(parsed.version).toMatch(suffix);
 
       // Verify active-partition fingerprints match verified FOTA TLV 0x0012 movers & TLV 0x0014 digests.
@@ -686,6 +694,42 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         length: parsed.movers[3].length,
         sha256: parsed.regionShas[3],
       });
+    }
+
+    // Verify all additional AB1561/AB1562/AB1563 single & dual-LR catalog binaries (AirPods Max, Pro 2 V5.2, Gen 4 V2, Gen 3 V1E, Gen 2 V3E).
+    for (const entry of COMMUNITY_FIRMWARES) {
+      if (entry.id in expectedSuffix) continue;
+      if (entry.bundledLeftUrl && entry.bundledRightUrl) {
+        const lRel = entry.bundledLeftUrl.split("?")[0].replace(/^\.\//, "");
+        const rRel = entry.bundledRightUrl.split("?")[0].replace(/^\.\//, "");
+        const lParsed = await parseFotaPackage(
+          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", lRel))),
+        );
+        const rParsed = await parseFotaPackage(
+          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", rRel))),
+        );
+        expect(lParsed.sha256Valid).toBe(true);
+        expect(rParsed.sha256Valid).toBe(true);
+        expect(lParsed.isAirohaFotaCompatible).toBe(true);
+        expect(rParsed.isAirohaFotaCompatible).toBe(true);
+        expect(lParsed.headerSha256).toBe(entry.sha256);
+        expect(rParsed.headerSha256).toBe(entry.rightSha256);
+        if (entry.targetProject) {
+          expect(lParsed.targetProject).toBe(entry.targetProject);
+          expect(rParsed.targetProject).toBe(entry.targetProject);
+        }
+      } else if (entry.bundledUrl) {
+        const rel = entry.bundledUrl.split("?")[0].replace(/^\.\//, "");
+        const parsed = await parseFotaPackage(
+          new Uint8Array(fs.readFileSync(path.resolve(process.cwd(), "public", rel))),
+        );
+        expect(parsed.sha256Valid).toBe(true);
+        expect(parsed.isAirohaFotaCompatible).toBe(true);
+        expect(parsed.headerSha256).toBe(entry.sha256);
+        if (entry.targetProject) {
+          expect(parsed.targetProject).toBe(entry.targetProject);
+        }
+      }
     }
 
     // Every bundled entry must be uniquely identifiable by its (modelId, cm4, rofs) tuple.
@@ -862,14 +906,14 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(toRes.status).toBe("unsupported");
     await toRace.close();
 
-    // Uncataloged YFY project (e.g. S605).
+    // Uncataloged YFY project (e.g. S999).
     const otherTransport = new DemoTransport("865.10");
     const otherRace = new RaceClient(otherTransport);
     const otherRes = await verifyInstalledFirmware(otherRace, {
-      firmwareVersion: "V310.1.605.12",
+      firmwareVersion: "V310.1.999.12",
     });
     expect(otherRes.status).toBe("unsupported");
-    expect(otherRes.detail).toContain("S605");
+    expect(otherRes.detail).toContain("S999");
     await otherRace.close();
   });
 });
@@ -1222,13 +1266,15 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
     }
   });
 
-  it("formats macOS IOBluetooth RFCOMM caveats for SPP vs Airoha RACE open errors", () => {
+  it("formats macOS IOBluetooth RFCOMM caveats with macOS Bridge & BLE (Beta) guidance", () => {
     const sppMsg = formatWebSerialOpenError(
       "Failed to open serial port.",
       "00001101-0000-1000-8000-00805f9b34fb",
     );
     expect(sppMsg).toContain("SL_SPP");
     expect(sppMsg).toContain("channel 3 as channel 1");
+    expect(sppMsg).toContain("Connect via macOS Bridge");
+    expect(sppMsg).toContain("Connect via BLE (Beta)");
 
     const raceMsg = formatWebSerialOpenError(
       "Failed to open serial port.",
@@ -1236,6 +1282,156 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
     );
     expect(raceMsg).toContain("AB1562AE");
     expect(raceMsg).toContain("Headset_HS");
+    expect(raceMsg).toContain("Connect via macOS Bridge");
+    expect(raceMsg).toContain("Connect via BLE (Beta)");
+  });
+
+  it("parses AB1562 FOTA version (0x1C07) and AE company/module info (0x1C09) payloads", () => {
+    const enc = new TextEncoder();
+    const verBytes = enc.encode("31.6.505.109");
+    const verPayload = new Uint8Array(4 + verBytes.length);
+    verPayload.set([0x00, 0x01, 0xff, verBytes.length], 0);
+    verPayload.set(verBytes, 4);
+    expect(parseFotaVersion1562Payload(verPayload)).toBe("31.6.505.109");
+    expect(parseFotaVersion1562Payload(new Uint8Array([0x01, 0x01, 0xff, 3, 65, 66, 67]))).toBeNull();
+
+    const infoBuf = new Uint8Array(49);
+    infoBuf.set([23, 5, 15], 6); // 2023/05/15
+    infoBuf.set(enc.encode("S505_cc ultra"), 9);
+    infoBuf.set(enc.encode("AB1562AE_ENC+_L"), 29);
+    const aePayload = new Uint8Array(4 + infoBuf.length);
+    aePayload.set([0x00, 0x01, 0xff, infoBuf.length], 0);
+    aePayload.set(infoBuf, 4);
+    expect(parseFotaAeInfo1562Payload(aePayload)).toEqual({
+      companyName: "S505_cc ultra",
+      moduleName: "AB1562AE_ENC+_L",
+    });
+
+    // Short module-only payload
+    const shortMod = enc.encode("AB1562AE");
+    const shortPayload = new Uint8Array(4 + shortMod.length);
+    shortPayload.set([0x00, 0x01, 0xff, shortMod.length], 0);
+    shortPayload.set(shortMod, 4);
+    expect(parseFotaAeInfo1562Payload(shortPayload)).toEqual({
+      companyName: null,
+      moduleName: "AB1562AE",
+    });
+  });
+
+  it("reads AB1562 firmware version & AE info via 0x1C07/0x1C09 when NVKEY 0xFC06 is empty", async () => {
+    const enc = new TextEncoder();
+    const listeners = new Set<(chunk: Uint8Array) => void>();
+    const transport = {
+      kind: "demo" as const,
+      name: "Mock AB1562",
+      connected: true,
+      onData(cb: (chunk: Uint8Array) => void) {
+        listeners.add(cb);
+        return () => listeners.delete(cb);
+      },
+      onDisconnect() {
+        return () => {};
+      },
+      async write(data: Uint8Array) {
+        const cmd = data[4] | (data[5] << 8);
+        const payload = data.slice(6);
+        const emit = (frame: Uint8Array) => {
+          queueMicrotask(() => {
+            for (const cb of listeners) cb(frame);
+          });
+        };
+        if (cmd === RACE_CMD.YFY_VENDOR && payload[0] === 0x09) {
+          emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, new Uint8Array([0x09, 0x00, 0x00, 90, 88, 0, 0, 0]), RACE_TYPE_RESPONSE));
+        } else if (cmd === RACE_CMD.YFY_VENDOR && payload[0] === 0x0a) {
+          const settings = new Uint8Array(38);
+          settings[0] = 0x0a;
+          settings[1] = 0; // popup on
+          emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, settings, RACE_TYPE_RESPONSE));
+        } else if (cmd === RACE_CMD.NVKEY_READ) {
+          const key = payload[0] | (payload[1] << 8);
+          if (key === 0xfb02) {
+            const val = enc.encode("A2698");
+            const out = new Uint8Array(2 + val.length);
+            out[0] = val.length;
+            out.set(val, 2);
+            emit(buildRaceFrame(RACE_CMD.NVKEY_READ, out, RACE_TYPE_RESPONSE));
+          } else {
+            // Empty NVKEY (including 0xFC06 on AB1562_SDK_V1.3.0)
+            emit(buildRaceFrame(RACE_CMD.NVKEY_READ, new Uint8Array([0, 0]), RACE_TYPE_RESPONSE));
+          }
+        } else if (cmd === RACE_CMD.GET_SDK_VERSION) {
+          emit(buildRaceFrame(RACE_CMD.GET_SDK_VERSION, new Uint8Array([0]), RACE_TYPE_RESPONSE));
+        } else if (cmd === RACE_CMD.GET_BUILD_INFO) {
+          emit(buildRaceFrame(RACE_CMD.GET_BUILD_INFO, enc.encode("AB1562_SDK_V1.3.0\x002023/05/15 17:51:24\x00"), RACE_TYPE_RESPONSE));
+        } else if (cmd === RACE_CMD.FOTA_GET_VERSION) {
+          // 0x5B ACK first, then 0x5D indication (matches real AB1562 firmware)
+          emit(buildRaceFrame(RACE_CMD.FOTA_GET_VERSION, new Uint8Array([0x00]), RACE_TYPE_RESPONSE));
+          const v = enc.encode("31.6.505.109");
+          const ind = new Uint8Array(4 + v.length);
+          ind.set([0x00, 0x01, 0xff, v.length], 0);
+          ind.set(v, 4);
+          emit(buildRaceFrame(RACE_CMD.FOTA_GET_VERSION, ind, RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.FOTA_GET_AE_INFO) {
+          emit(buildRaceFrame(RACE_CMD.FOTA_GET_AE_INFO, new Uint8Array([0x00]), RACE_TYPE_RESPONSE));
+          const infoBuf = new Uint8Array(49);
+          infoBuf.set(enc.encode("S505_cc ultra"), 9);
+          infoBuf.set(enc.encode("AB1562AE_ENC+_L"), 29);
+          const ind = new Uint8Array(4 + infoBuf.length);
+          ind.set([0x00, 0x01, 0xff, infoBuf.length], 0);
+          ind.set(infoBuf, 4);
+          emit(buildRaceFrame(RACE_CMD.FOTA_GET_AE_INFO, ind, RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.RELAY_GET_AVA_DST) {
+          emit(buildRaceFrame(RACE_CMD.RELAY_GET_AVA_DST, new Uint8Array([0x05, 0x01]), RACE_TYPE_RESPONSE));
+        }
+      },
+      async close() {},
+    };
+
+    const race = new RaceClient(transport);
+    const yfy = new YfyDevice(race);
+    const { info } = await yfy.handshakeAndRead();
+    expect(info.firmwareVersion).toBe("31.6.505.109");
+    expect(info.fotaCompany).toBe("S505_cc ultra");
+    expect(info.fotaModule).toBe("AB1562AE_ENC+_L");
+    expect(info.modelNumber).toBe("A2698");
+    await race.close();
+  });
+
+  it("resolves Pro 2 V5.2 TB (S505 / A2698 + AB1562) and matches official AB1562 FOTA filenames", () => {
+    expect(resolveModel("31.6.505.109")?.id).toBe("pro2-v52-tb");
+    expect(
+      resolveModel(null, {
+        modelNumber: "A2698",
+        buildInfo: ["AB1562_SDK_V1.3.0", "2023/05/15 17:51:24"],
+      })?.id,
+    ).toBe("pro2-v52-tb");
+
+    const s505Urls = getFlyccFotaUrls("31.6.505.109");
+    expect(s505Urls?.project).toBe("S505");
+    expect(s505Urls?.chip).toBe("AB1562AE");
+    expect(s505Urls?.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/tws_fota_bin/S505/AB1562AE/fota",
+    );
+
+    // Official AB1562 FOTA binaries store literal "version_string" in TLV 0x0013
+    expect(
+      checkFotaProjectMatch(
+        "31.6.505.109",
+        "version_string",
+        "S505_cc ultra_AB1562AE_V310.6.505.153_left_FotaPackage.bin",
+      ).ok,
+    ).toBe(true);
+    // Cross-model flashing remains strictly blocked
+    expect(
+      checkFotaProjectMatch(
+        "31.6.505.109",
+        "version_string",
+        "V310.1.705.59_fota.bin",
+      ).ok,
+    ).toBe(false);
+    expect(checkFotaProjectMatch("31.6.505.109", "version_string").ok).toBe(
+      false,
+    );
   });
 });
 

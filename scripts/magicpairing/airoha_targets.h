@@ -8,6 +8,7 @@
  * Verified Airoha AB1571AM CM4 Flash Symbols for:
  *   - TARGET_865: AirPods Pro 3 V7 TB (V310.1.865.10)
  *   - TARGET_705: AirPods Pro 2 V5.3 TB (V310.1.705.59)
+ *   - TARGET_605 / TARGET_S605: AirPods 4 V3 TB (V310.1.605.27)
  * ============================================================================ */
 
 #if defined(TARGET_705)
@@ -44,6 +45,31 @@
    * 0x0094 (Airoha Technology Corp.), ProductId 0x0004 — its value
    * element `09 00 94` sits at 0x08321287, so the byte to change is: */
   #define DID_LEGACY_VENDOR_BYTE_ADDR 0x08321289u /* 0x94 -> 0x4C */
+#elif defined(TARGET_605) || defined(TARGET_S605)
+  #define L2CAP_EDR_USER_LIST_ADDR  0x1424100Au
+  #define BLE_ADV_PAYLOAD_BUF_ADDR  0x14207F13u
+  #define STOCK_ENC_KEY_FLASH_ADDR  0x08313DE2u
+
+  #define ADDR_AES_ENCRYPT          0x081FD0BCu
+  #define ADDR_GEN_RANDOM           0x081FCFFCu
+  #define ADDR_NVKEY_READ           0x081E6418u
+  #define ADDR_NVKEY_WRITE          0x081E6444u
+  #define ADDR_MALLOC               0x083055A8u
+  #define ADDR_GET_LOCAL_BDADDR     0x08275D50u
+  #define ADDR_FIND_ACL_HANDLE      0x0827364Cu
+  #define ADDR_BT_ALLOC_PKT         0x0827FEC8u
+  #define ADDR_L2CAP_SEND_FIXED     0x08278D8Cu
+  #define ADDR_L2CAP_WRITE_U32LE    0x0827FF14u
+  #define ADDR_NEWTON_SEND_AACP     0x08258A70u
+  #define ADDR_NEWTON_SUB_INIT      0x0825C87Cu
+  #define ADDR_ORIG_GET_LINK_KEY    0x0821F16Cu
+  #define ADDR_AWS_SYNC_SEND        0x08258EC4u
+  #define ADDR_BLE_SET_RAND_ADDR    0x082720B4u
+
+  #define ADDR_AACP_FREE_EXIT       0x08259434u
+  #define ADDR_AACP_UNK_RESUME      0x08259594u
+  #define ADDR_AACP_UNK_FMT         0x060B8E18u
+  #define ADDR_AWS_RX_RESUME        0x0825A564u
 #else /* TARGET_865 */
   #define L2CAP_EDR_USER_LIST_ADDR  0x1424150Eu
   #define BLE_ADV_PAYLOAD_BUF_ADDR  0x14208183u

@@ -47,7 +47,7 @@ import {
   type HrDeviceInfo,
   type HrSettings,
 } from "./lib/hr";
-import { PeqController } from "./lib/peq";
+import { PeqController, detectPeqChipFamily } from "./lib/peq";
 import {
   createEmulatorTransport,
   readEmulatorEnabled,
@@ -555,7 +555,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             transportName: name,
             race,
             yfy,
-            peq: new PeqController(race),
+            peq: new PeqController(
+              race,
+              detectPeqChipFamily(
+                [info.sdkVersion ?? "", ...info.buildInfo].join(" "),
+              ),
+            ),
             info,
             settings,
           };

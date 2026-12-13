@@ -17,35 +17,41 @@ import {
 } from "lucide-react";
 import { LOCAL_BRIDGE_INSTALL_CMD } from "../lib/bridge";
 import { useSession } from "../session";
+import { useI18n, type MessageKey } from "../i18n";
 import { Button, ToggleRow } from "./ui";
 import "./ConnectPanel.css";
 
-const PILLARS = [
+const PILLARS: ReadonlyArray<{
+  icon: typeof HardDriveDownload;
+  tone: string;
+  titleKey: MessageKey;
+  bodyKey: MessageKey;
+}> = [
   {
     icon: HardDriveDownload,
     tone: "coral",
-    title: "Firmware & iOS Popup",
-    body: "Flash community builds like Ultra, restore the native iOS popup, and keep both buds in sync.",
+    titleKey: "connect.pillar1Title",
+    bodyKey: "connect.pillar1Body",
   },
   {
     icon: SlidersVertical,
     tone: "teal",
-    title: "10-Band Parametric EQ",
-    body: "Sculpt sound live with a real-time curve, curated presets, shareable codes, and Huilian profiles.",
+    titleKey: "connect.pillar2Title",
+    bodyKey: "connect.pillar2Body",
   },
   {
     icon: Headphones,
     tone: "hl",
-    title: "ANC, Spatial & Gestures",
-    body: "Tune noise control, wind filters, hearing assistance, head tracking, press timing, and call nods.",
+    titleKey: "connect.pillar3Title",
+    bodyKey: "connect.pillar3Body",
   },
   {
     icon: Fingerprint,
     tone: "tb",
-    title: "Identity & Live Battery",
-    body: "Verify chipset and firmware, repair Bluetooth names on both buds, track charge, and export QC cards.",
+    titleKey: "connect.pillar4Title",
+    bodyKey: "connect.pillar4Body",
   },
-] as const;
+];
 
 // Subtle contour wave echoing the dual teal/coral rim lighting on the hardware.
 function StudioBackdrop() {
@@ -94,6 +100,7 @@ export function ConnectPanel() {
     emulatorOn,
     setEmulatorOn,
   } = useSession();
+  const { t } = useI18n();
   const [copiedBridge, setCopiedBridge] = useState(false);
   const busy = connecting !== null;
   // With the emulator on, Connect needs no Web Serial support at all.
@@ -123,29 +130,31 @@ export function ConnectPanel() {
     <section className="studio-start" aria-labelledby="studio-headline">
       <div className="studio-stage">
         <div className="studio-copy">
-          <div className="studio-chip-pill" aria-label="Supported chipsets">
+          <div
+            className="studio-chip-pill"
+            aria-label={t("connect.supportedChipsetsAria")}
+          >
             <Cpu size={13} strokeWidth={1.8} className="studio-chip-icon" aria-hidden="true" />
-            <span className="studio-chip-label">Supports</span>
+            <span className="studio-chip-label">{t("connect.supports")}</span>
             <span className="studio-chip-sep" aria-hidden="true" />
             <span className="studio-chip-names">
-              <span>TigerBuilder</span>
+              <span>{t("chipset.tigerbuilder")}</span>
               <span className="studio-chip-mid" aria-hidden="true">/</span>
-              <span>Huilian</span>
+              <span>{t("chipset.huilian")}</span>
               <span className="studio-chip-mid" aria-hidden="true">/</span>
-              <span>HR</span>
+              <span>{t("chipset.hr")}</span>
             </span>
           </div>
 
           <h1 id="studio-headline">
-            Your AirReps,
+            {t("connect.headlineTop")}
             <br />
-            <span className="studio-headline-accent">fully unlocked.</span>
+            <span className="studio-headline-accent">
+              {t("connect.headlineAccent")}
+            </span>
           </h1>
 
-          <p>
-            Flash custom firmware, dial in 10-band parametric EQ, tune ANC and
-            gestures, and restore the iOS popup — straight from your browser.
-          </p>
+          <p>{t("connect.subtitle")}</p>
 
           <div className="studio-actions">
             <Button
@@ -157,10 +166,10 @@ export function ConnectPanel() {
               onClick={() => void connect("webserial")}
             >
               {busy
-                ? "Connecting…"
+                ? t("common.connecting")
                 : emulatorOn
                   ? "Connect virtual earbuds"
-                  : "Connect earbuds"}
+                  : t("connect.connectEarbuds")}
             </Button>
             <Button
               icon={HardDriveDownload}
@@ -169,7 +178,7 @@ export function ConnectPanel() {
               disabled={busy}
               onClick={openFirmware}
             >
-              Browse firmware
+              {t("connect.browseFirmware")}
             </Button>
           </div>
 
@@ -203,13 +212,12 @@ export function ConnectPanel() {
             ) : support.supported ? (
               <span>
                 <span className="studio-ready" />
-                Ready in this browser · Zero installs, connects directly over
-                Bluetooth
+                {t("connect.readyInBrowser")}
               </span>
             ) : (
               <span role="status">
                 {window.isSecureContext
-                  ? "Open Studio in Chrome or Edge on a computer to connect earbuds. Equalizer and Firmware work in any browser."
+                  ? t("connect.unsupportedBrowser")
                   : support.reason}
               </span>
             )}
@@ -219,7 +227,7 @@ export function ConnectPanel() {
             <div className="notice notice-bad mt-4" role="alert">
               <TriangleAlert size={17} className="mt-0.5 flex-none" />
               <div className="min-w-0 flex-1">
-                <div className="font-medium">Couldn’t connect</div>
+                <div className="font-medium">{t("connect.couldntConnect")}</div>
                 <div className="mt-0.5 text-[13px] break-words whitespace-pre-line">
                   {connectError}
                 </div>
@@ -236,8 +244,8 @@ export function ConnectPanel() {
                           onClick={() => void connect("webbluetooth")}
                         >
                           {connecting === "ble"
-                            ? "Connecting via BLE…"
-                            : "Try Connect via BLE (Beta)"}
+                            ? t("connect.connectingBle")
+                            : t("connect.tryBle")}
                         </Button>
                       )}
                       {isMacOs && (
@@ -250,15 +258,13 @@ export function ConnectPanel() {
                           onClick={() => void connect("bridge")}
                         >
                           {connecting === "bridge"
-                            ? "Connecting via Bridge…"
-                            : "Connect via macOS Bridge"}
+                            ? t("connect.connectingBridge")
+                            : t("connect.connectBridge")}
                         </Button>
                       )}
                     </div>
                     <p className="mt-1.5 text-[12px] text-ink-3">
-                      {isMacOs
-                        ? "On macOS, try BLE (Beta) first (for Airoha AB1562AE & Huilian 0xFFF0), or use the lightweight macOS Bridge for Pro 2 V5.2 TB (#1) and V5.4 Huilian (#6)."
-                        : "BLE (Beta) fallback for Airoha AB1562AE and Huilian 0xFFF0 earbuds. Open the case in pairing mode so Chrome’s BLE picker can see them."}
+                      {isMacOs ? t("connect.macHint") : t("connect.bleHint")}
                     </p>
                   </div>
                 )}
@@ -270,12 +276,9 @@ export function ConnectPanel() {
             <div className="notice mt-4" role="status">
               <Terminal size={17} className="mt-0.5 flex-none" />
               <div className="min-w-0 flex-1">
-                <div className="font-medium">Start the AirReps macOS Bridge</div>
+                <div className="font-medium">{t("connect.bridgeTitle")}</div>
                 <p className="mt-0.5 text-[12.5px] text-ink-2">
-                  macOS blocks browsers from overriding Huilian’s RFCOMM channel
-                  (#6) or attaching to already-connected AB1562AE BLE earbuds
-                  (#1). Run this one-liner in Terminal (runs locally on{" "}
-                  <code>127.0.0.1</code> only), then click Connect:
+                  {t("connect.bridgeDesc")}
                 </p>
                 <div className="mt-2 rounded-lg border border-white/10 bg-black/35 px-2.5 py-2 font-mono text-[11.5px] break-all text-ink-1 select-all">
                   {LOCAL_BRIDGE_INSTALL_CMD}
@@ -287,7 +290,9 @@ export function ConnectPanel() {
                     icon={copiedBridge ? Check : Copy}
                     onClick={() => void copyBridgeCmd()}
                   >
-                    {copiedBridge ? "Copied command" : "Copy command"}
+                    {copiedBridge
+                      ? t("connect.copiedCmd")
+                      : t("connect.copyCmd")}
                   </Button>
                   <Button
                     size="sm"
@@ -297,8 +302,8 @@ export function ConnectPanel() {
                     onClick={() => void connect("bridge")}
                   >
                     {connecting === "bridge"
-                      ? "Connecting…"
-                      : "Retry macOS Bridge"}
+                      ? t("common.connecting")
+                      : t("connect.retryBridge")}
                   </Button>
                 </div>
               </div>
@@ -306,10 +311,16 @@ export function ConnectPanel() {
           )}
 
           {bridgeDevices.length > 1 && (
-            <div className="notice mt-4" role="region" aria-label="Select earbuds from macOS Bridge">
+            <div
+              className="notice mt-4"
+              role="region"
+              aria-label={t("connect.chooseBridgeAria")}
+            >
               <Bluetooth size={17} className="mt-0.5 flex-none" />
               <div className="min-w-0 flex-1">
-                <div className="font-medium">Choose earbuds from macOS Bridge</div>
+                <div className="font-medium">
+                  {t("connect.chooseBridgeTitle")}
+                </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {bridgeDevices.map((dev) => (
                     <Button
@@ -346,41 +357,38 @@ export function ConnectPanel() {
         </div>
       </div>
 
-      <section className="studio-pillars" aria-label="Key capabilities">
-        {PILLARS.map(({ icon: Icon, tone, title, body }) => (
-          <article key={title} className="studio-pillar">
+      <section
+        className="studio-pillars"
+        aria-label={t("connect.pillarsAria")}
+      >
+        {PILLARS.map(({ icon: Icon, tone, titleKey, bodyKey }) => (
+          <article key={titleKey} className="studio-pillar">
             <span className={`studio-pillar-icon studio-tone-${tone}`}>
               <Icon size={18} strokeWidth={1.75} />
             </span>
-            <h2>{title}</h2>
-            <p>{body}</p>
+            <h2>{t(titleKey)}</h2>
+            <p>{t(bodyKey)}</p>
           </article>
         ))}
       </section>
 
       <section className="studio-setup" aria-labelledby="setup-heading">
         <div className="studio-setup-head">
-          <h2 id="setup-heading">Before you connect</h2>
+          <h2 id="setup-heading">{t("connect.beforeYouConnect")}</h2>
           <details>
             <summary>
-              <CircleHelp size={15} /> Can’t find your earbuds?{" "}
+              <CircleHelp size={15} /> {t("connect.cantFindBuds")}{" "}
               <ChevronDown size={14} />
             </summary>
             <div className="studio-help-body">
-              <p>
-                Choose your paired earbuds in the browser prompt. Studio
-                automatically detects TigerBuilder, Huilian and HR. If you have
-                a TigerBuilder pair, you can narrow down the device list — or
-                try BLE GATT (Beta) on macOS if an older AB1562AE unit fails to
-                open RFCOMM channel 1.
-              </p>
+              <p>{t("connect.helpBody")}</p>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={serialDisabled}
                   onClick={() => void connect("webserial", { target: "airoha" })}
                 >
-                  Filter TigerBuilder only
+                  {t("connect.filterTbOnly")}
                 </button>
                 {bleSupport.supported && (
                   <button
@@ -389,8 +397,8 @@ export function ConnectPanel() {
                     onClick={() => void connect("webbluetooth")}
                   >
                     {connecting === "ble"
-                      ? "Connecting via BLE…"
-                      : "Connect via BLE (Beta)"}
+                      ? t("connect.connectingBle")
+                      : t("connect.connectBle")}
                   </button>
                 )}
                 {isMacOs && (
@@ -400,16 +408,14 @@ export function ConnectPanel() {
                     onClick={() => void connect("bridge")}
                   >
                     {connecting === "bridge"
-                      ? "Connecting via Bridge…"
-                      : "Connect via macOS Bridge"}
+                      ? t("connect.connectingBridge")
+                      : t("connect.connectBridge")}
                   </button>
                 )}
               </div>
               {bleSupport.supported && (
                 <p className="mt-2 text-[12px] text-ink-3">
-                  BLE tip (macOS): disconnect your buds in Bluetooth settings
-                  (or open the lid in pairing mode) so they show up in Chrome’s
-                  BLE picker.
+                  {t("connect.bleTipMac")}
                 </p>
               )}
             </div>
@@ -419,22 +425,22 @@ export function ConnectPanel() {
           <li>
             <Laptop />
             <div>
-              <h3>Pair with your computer</h3>
-              <p>Connect your earbuds in Bluetooth settings first.</p>
+              <h3>{t("connect.step1Title")}</h3>
+              <p>{t("connect.step1Body")}</p>
             </div>
           </li>
           <li>
             <Headphones />
             <div>
-              <h3>Take both earbuds out</h3>
-              <p>Keep both buds awake and linked together.</p>
+              <h3>{t("connect.step2Title")}</h3>
+              <p>{t("connect.step2Body")}</p>
             </div>
           </li>
           <li>
             <Smartphone />
             <div>
-              <h3>Close the companion app</h3>
-              <p>Quit FlyCC, StarFun or BullSuper on your phone.</p>
+              <h3>{t("connect.step3Title")}</h3>
+              <p>{t("connect.step3Body")}</p>
             </div>
           </li>
         </ol>

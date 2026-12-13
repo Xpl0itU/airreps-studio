@@ -5,48 +5,49 @@ import { Drawer } from "./ui";
 import { CHIP_THEME, ChipBadge, ChipLogo, ModelIcon } from "./Chipset";
 import { describeSession } from "../deviceView";
 import { cx } from "../util";
+import { useI18n, type MessageKey } from "../i18n";
 
-const CAPS: Array<{ key: keyof Omit<AirRepsModelSpec["capabilities"], "liveTranslationNote">; label: string }> = [
-  { key: "popup", label: "iOS popup" },
-  { key: "serial", label: "Serial" },
-  { key: "eq10Band", label: "10-band EQ" },
-  { key: "empMultipoint", label: "Multipoint" },
-  { key: "ancControls", label: "Noise control" },
-  { key: "stemRemap", label: "Stem remap" },
-  { key: "fota", label: "Firmware (FOTA)" },
-  { key: "findMe", label: "Find My Buds" },
+const CAPS: Array<{ key: keyof Omit<AirRepsModelSpec["capabilities"], "liveTranslationNote">; labelKey: MessageKey }> = [
+  { key: "popup", labelKey: "models.capPopup" },
+  { key: "serial", labelKey: "models.capSerial" },
+  { key: "eq10Band", labelKey: "models.capEq" },
+  { key: "empMultipoint", labelKey: "models.capMultipoint" },
+  { key: "ancControls", labelKey: "models.capAnc" },
+  { key: "stemRemap", labelKey: "models.capStem" },
+  { key: "fota", labelKey: "models.capFota" },
+  { key: "findMe", labelKey: "models.capFindMe" },
 ];
 
-const STATUS: Record<AirRepsModelSpec["status"], { label: string; cls: string }> = {
-  supported: { label: "Supported", cls: "badge-ok" },
-  beta: { label: "Beta", cls: "" },
-  planned: { label: "Coming soon", cls: "" },
+const STATUS: Record<AirRepsModelSpec["status"], { labelKey: MessageKey; cls: string }> = {
+  supported: { labelKey: "models.statusSupported", cls: "badge-ok" },
+  beta: { labelKey: "models.statusBeta", cls: "" },
+  planned: { labelKey: "models.statusPlanned", cls: "" },
 };
 
-const GROUPS: Array<{ family: ChipsetFamily; blurb: string }> = [
-  { family: "airoha-yfy", blurb: "YFY firmware over Airoha RACE · must answer the 0x2100 settings channel" },
-  { family: "huilian", blurb: "StarFun 0xC0 protocol over SPP 0x1101 · must pass the LFSR handshake" },
-  { family: "airoha-hr", blurb: "BullSuper AT protocol over SPP 0x1101 · serial numbers, ANC & sensors" },
+const GROUPS: Array<{ family: ChipsetFamily; blurbKey: MessageKey; nameKey: MessageKey }> = [
+  { family: "airoha-yfy", blurbKey: "models.groupTbBlurb", nameKey: "chipset.tigerbuilder" },
+  { family: "huilian", blurbKey: "models.groupHlBlurb", nameKey: "chipset.huilian" },
+  { family: "airoha-hr", blurbKey: "models.groupHrBlurb", nameKey: "chipset.hr" },
 ];
 
 export function ModelsDrawer() {
   const { modelsOpen, setModelsOpen, session } = useSession();
+  const { t } = useI18n();
   const current = session ? describeSession(session).model : null;
 
   return (
-    <Drawer open={modelsOpen} onClose={() => setModelsOpen(false)} title="Compatible models">
+    <Drawer open={modelsOpen} onClose={() => setModelsOpen(false)} title={t("models.title")}>
       <p className="mb-5 text-[13.5px] leading-relaxed text-ink-2">
-        AirReps Studio auto-detects the chipset when you connect. Earbuds that don’t pass their
-        chipset’s handshake are never written to.
+        {t("models.intro")}
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         {GROUPS.map((g) => (
-          <ChipBadge key={g.family} family={g.family} />
+          <ChipBadge key={g.family} family={g.family} label={t(g.nameKey)} />
         ))}
       </div>
       <div className="grid grid-cols-1 gap-7">
         {GROUPS.map((g) => {
-          const t = CHIP_THEME[g.family];
+          const theme = CHIP_THEME[g.family];
           const models = SUPPORTED_MODELS.filter((m) => m.chipset === g.family);
           if (models.length === 0) return null;
           return (
@@ -54,10 +55,10 @@ export function ModelsDrawer() {
               <header className="mb-3 flex items-center gap-2.5">
                 <ChipLogo family={g.family} size={26} />
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-semibold" style={{ color: t.text }}>
-                    {t.name}
+                  <h3 className="text-[14px] font-semibold" style={{ color: theme.text }}>
+                    {t(g.nameKey)}
                   </h3>
-                  <p className="text-[11.5px] leading-snug text-ink-3">{g.blurb}</p>
+                  <p className="text-[11.5px] leading-snug text-ink-3">{t(g.blurbKey)}</p>
                 </div>
               </header>
               <div className="grid grid-cols-1 gap-2.5">
@@ -68,15 +69,15 @@ export function ModelsDrawer() {
                     <article
                       key={m.id}
                       className={cx("well p-4", m.status === "planned" && "opacity-75")}
-                      style={isCurrent ? { borderColor: `rgb(${t.rgb} / 0.55)`, boxShadow: `0 0 0 3px rgb(${t.rgb} / 0.08)` } : undefined}
+                      style={isCurrent ? { borderColor: `rgb(${theme.rgb} / 0.55)`, boxShadow: `0 0 0 3px rgb(${theme.rgb} / 0.08)` } : undefined}
                     >
                       <div className="flex items-start gap-3.5">
                         <ModelIcon glyph={m.iconSvg} family={m.chipset} size={48} logo dim={m.status === "planned"} />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="text-[14.5px] font-semibold">{m.name}</h4>
-                            <span className={cx("badge", st.cls)}>{st.label}</span>
-                            {isCurrent && <span className={cx("badge", t.badge)}>Connected</span>}
+                            <span className={cx("badge", st.cls)}>{t(st.labelKey)}</span>
+                            {isCurrent && <span className={cx("badge", theme.badge)}>{t("header.connected")}</span>}
                           </div>
                           <div className="mt-1 font-mono text-[12px] text-ink-3">
                             {m.chipLabel}
@@ -100,7 +101,7 @@ export function ModelsDrawer() {
                               ) : (
                                 <Minus size={13} />
                               )}
-                              {c.label}
+                              {t(c.labelKey)}
                             </li>
                           );
                         })}
@@ -117,17 +118,7 @@ export function ModelsDrawer() {
         })}
       </div>
       <p className="mt-5 text-[12.5px] leading-relaxed text-ink-3">
-        Have a different model? Model support is plain data in <code className="font-mono">models.ts</code>.
-        Open a pull request on the{" "}
-        <a
-          className="text-teal underline-offset-2 hover:underline"
-          href="https://github.com/airpodsreplicas/airreps-studio"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub repo
-        </a>{" "}
-        with your firmware version and a packet log from the Lab tab.
+        {t("models.footerNote")}
       </p>
     </Drawer>
   );

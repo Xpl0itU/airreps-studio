@@ -40,12 +40,28 @@ export interface DeviceView {
   isEmulator: boolean;
 }
 
-export function resolveHuilianModel(info: Pick<HuilianDeviceInfo, "productModel" | "productType">): AirRepsModelSpec | null {
-  const p = info.productModel.toLowerCase();
+export function resolveHuilianModel(
+  info: Pick<HuilianDeviceInfo, "productModel" | "productType"> & {
+    chipModel?: string;
+  },
+): AirRepsModelSpec | null {
+  const p = (info.productModel ?? "").toLowerCase();
+  const c = (info.chipModel ?? "").toLowerCase();
   const byId = (id: string) => SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
-  if (/pro\s*3/.test(p)) return byId("pro3-v7-huilian");
-  if (/pro/.test(p) || info.productType === "03") return byId("pro2-v54-huilian");
-  if (/airpods\s*4|gen\s*5|\b4\b/.test(p)) return byId("airpods4-v2-huilian");
+  // AirPods Pro 3 V7/V6 Huilian uses the H3Pro / 377H3 chip, even when firmware still reports
+  // generic productType "03" ("AirPods Pro") or productModel "AirPods Pro" without "3".
+  if (
+    /pro\s*3|\bv7\b|\bv6\b|a306[345]/i.test(p) ||
+    /\bh3\s*pro\b|377\s*h3|\bh3\b/i.test(c)
+  ) {
+    return byId("pro3-v7-huilian");
+  }
+  if (/airpods\s*4|gen\s*5|\b4\b|a305\d/i.test(p)) {
+    return byId("airpods4-v2-huilian");
+  }
+  if (/pro/.test(p) || info.productType === "03") {
+    return byId("pro2-v54-huilian");
+  }
   return byId("pro3-v7-huilian");
 }
 
@@ -119,6 +135,11 @@ export function describeSession(s: Session): DeviceView {
   const i = s.info;
   const model = resolveModel(i.firmwareVersion, {
     isAirPodsMax: s.settings.isAirPodsMax,
+    modelNumber: i.modelNumber,
+    sdkVersion: i.sdkVersion,
+    buildInfo: i.buildInfo,
+    fotaCompany: i.fotaCompany,
+    fotaModule: i.fotaModule,
   });
   const build = i.buildInfo.find((x) => /\d{4}\/\d{2}\/\d{2}/.test(x)) ?? null;
   return {

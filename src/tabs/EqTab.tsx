@@ -24,6 +24,7 @@ import { EqGraph, MiniCurve, VerticalFader } from "../components/EqGraph";
 import { SoundCheckCard } from "../components/SoundCheckCard";
 import { clamp, copyText, cx, formatDb, formatHz, readStore, writeStore } from "../util";
 import { errorMessage } from "../session";
+import { useI18n, type MessageKey } from "../i18n";
 
 const STORE_KEY = "airreps.eq.v1";
 
@@ -45,18 +46,32 @@ function loadStored(): Stored {
   return { name: CURATED_PRESETS[1].name, bands: createDefaultBands(CURATED_PRESETS[1].gains) };
 }
 
-const TYPE_OPTIONS: SegOption<BandFilterType>[] = [
-  { value: "lowshelf", label: "Low shelf" },
-  { value: "peaking", label: "Peak" },
-  { value: "highshelf", label: "High shelf" },
-];
-
 const PRESET_NAMES = new Set(CURATED_PRESETS.map((p) => p.name));
 
-const SLOT_OPTIONS: SegOption<number>[] = [1, 2, 3, 4].map((n) => ({ value: n, label: `Slot ${n}` }));
+const PRESET_LABEL_KEYS: Record<string, { name: MessageKey; desc: MessageKey }> = {
+  flat: { name: "eq.preset.flat", desc: "eq.preset.flatDesc" },
+  "airpods-target": { name: "eq.preset.airpods-target", desc: "eq.preset.airpods-targetDesc" },
+  "bass-boost": { name: "eq.preset.bass-boost", desc: "eq.preset.bass-boostDesc" },
+  vocal: { name: "eq.preset.vocal", desc: "eq.preset.vocalDesc" },
+  "v-shape": { name: "eq.preset.v-shape", desc: "eq.preset.v-shapeDesc" },
+  "treble-smooth": { name: "eq.preset.treble-smooth", desc: "eq.preset.treble-smoothDesc" },
+};
 
 export function EqTab() {
   const { session, act, setSettings, patchHlSettings, pending, toast } = useSession();
+  const { t } = useI18n();
+  const typeOptions: SegOption<BandFilterType>[] = useMemo(
+    () => [
+      { value: "lowshelf", label: t("eq.lowShelf") },
+      { value: "peaking", label: t("eq.peakFilter") },
+      { value: "highshelf", label: t("eq.highShelf") },
+    ],
+    [t],
+  );
+  const slotOptions: SegOption<number>[] = useMemo(
+    () => [1, 2, 3, 4].map((n) => ({ value: n, label: t("eq.slot", { n }) })),
+    [t],
+  );
   const [{ name, bands }, setState] = useState<Stored>(loadStored);
   const [selected, setSelected] = useState(0);
   const [live, setLive] = useState(false);
@@ -100,14 +115,14 @@ export function EqTab() {
           return asYfy(s).peq.applyRealtime(bands);
         },
         {
-        errorTitle: "Live EQ failed",
-          success: quiet ? undefined : (r) => (r ? "EQ applied live" : null),
+          errorTitle: t("eq.liveFailed"),
+          success: quiet ? undefined : (r) => (r ? t("eq.appliedLive") : null),
         }
       );
       if (ok) setLastApplied(sig);
-      else if (ok === false) toast({ tone: "warning", title: "Earbuds rejected the EQ curve" });
+      else if (ok === false) toast({ tone: "warning", title: t("eq.rejectedCurve") });
     },
-    [act, bands, signature, toast]
+    [act, bands, signature, toast, t]
   );
 
   // Auto-apply while "Live" is on.
@@ -144,11 +159,11 @@ export function EqTab() {
       {/* Curve */}
       <Card
         icon={SlidersVertical}
-        eyebrow={huilian ? "10-band custom EQ · StarFun 0xC0 A3" : "10-band parametric EQ · RACE 0x0E03"}
+        eyebrow={huilian ? t("eq.eyebrowHl") : t("eq.eyebrowYfy")}
         title={
           <span className="flex items-center gap-2">
             <input
-              aria-label="Preset name"
+              aria-label={t("eq.presetNameAria")}
               value={name}
               maxLength={24}
               onChange={(e) => setState((s) => ({ ...s, name: e.target.value }))}
@@ -158,12 +173,12 @@ export function EqTab() {
         }
         actions={
           <div className="hidden items-center gap-2 sm:flex">
-            <span className={cx("badge", peak > 6 ? "badge-warn" : "")} title="Headroom is applied automatically">
-              Peak {formatDb(peak)} dB
+            <span className={cx("badge", peak > 6 ? "badge-warn" : "")} title={t("eq.peakTitle")}>
+              {t("eq.peak", { val: formatDb(peak) })}
             </span>
             {connected && (
               <span className={cx("badge", inSync ? "badge-ok" : "")}>
-                {inSync ? "On earbuds" : "Not applied"}
+                {inSync ? t("eq.onEarbuds") : t("eq.notApplied")}
               </span>
             )}
           </div>
@@ -172,10 +187,7 @@ export function EqTab() {
         <div className="well -mx-1 px-1 pt-2 sm:mx-0 sm:px-2">
           <EqGraph bands={bands} selected={selected} onSelect={setSelected} onBandChange={patchBand} />
         </div>
-        <p className="mt-2 text-[12px] text-ink-3">
-          Drag a node to move frequency and gain (hold Shift to lock frequency). Double-click a fader
-          to zero it.
-        </p>
+        <p className="mt-2 text-[12px] text-ink-3">{t("eq.dragHint")}</p>
 
         {/* Faders */}
         <div className="scroll-thin -mx-2 mt-4 overflow-x-auto px-2 pb-1">
@@ -208,7 +220,7 @@ export function EqTab() {
                   type="button"
                   role="switch"
                   aria-checked={b.enabled}
-                  aria-label={`Band ${i + 1} enabled`}
+                  aria-label={`Band ${i + 1}`}
                   onClick={() => patchBand(i, { enabled: !b.enabled })}
                   className={cx(
                     "h-[18px] w-[30px] rounded-full border text-[9px] font-semibold tracking-wide transition-colors",
@@ -217,7 +229,7 @@ export function EqTab() {
                       : "border-line-strong text-ink-3"
                   )}
                 >
-                  {b.enabled ? "ON" : "OFF"}
+                  {b.enabled ? t("common.on") : t("common.off")}
                 </button>
               </div>
             ))}
@@ -232,7 +244,7 @@ export function EqTab() {
                 {selected + 1}
               </span>
               <label className="flex items-center gap-2 text-[12.5px] text-ink-3">
-                Freq
+                {t("eq.freq")}
                 <input
                   type="number"
                   className="input !h-8 !w-[88px] font-mono !text-[13px]"
@@ -250,7 +262,7 @@ export function EqTab() {
             <div className="flex items-center gap-3">
               <span className="w-6 text-[12.5px] text-ink-3">Q</span>
               <RangeSlider
-                label="Q factor"
+                label="Q"
                 min={0.3}
                 max={10}
                 step={0.01}
@@ -260,10 +272,10 @@ export function EqTab() {
               <span className="w-10 text-right font-mono text-[12.5px] tabular-nums">{band.q.toFixed(2)}</span>
             </div>
             <Segmented
-              label="Filter type"
-              options={TYPE_OPTIONS}
+              label={t("eq.filterType")}
+              options={typeOptions}
               value={band.type}
-              onChange={(t) => patchBand(selected, { type: t })}
+              onChange={(tp) => patchBand(selected, { type: tp })}
             />
             <Button
               size="sm"
@@ -274,7 +286,7 @@ export function EqTab() {
                 patchBand(selected, { ...def });
               }}
             >
-              Reset band
+              {t("eq.resetBand")}
             </Button>
           </div>
         )}
@@ -283,14 +295,17 @@ export function EqTab() {
       {/* Presets */}
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <div className="eyebrow">Curated presets</div>
+          <div className="eyebrow">{t("eq.curatedPresets")}</div>
           <Button size="sm" variant="ghost" icon={RotateCcw} onClick={() => loadPreset("flat")}>
-            Reset all
+            {t("eq.resetAll")}
           </Button>
         </div>
         <div className="scroll-thin -mx-1 flex gap-2.5 overflow-x-auto px-1 pb-2">
           {CURATED_PRESETS.map((p) => {
             const active = name === p.name;
+            const keys = PRESET_LABEL_KEYS[p.id];
+            const label = keys ? t(keys.name) : p.name;
+            const desc = keys ? t(keys.desc) : p.description;
             return (
               <button
                 key={p.id}
@@ -300,11 +315,11 @@ export function EqTab() {
                   "card flex w-[176px] flex-none flex-col items-start gap-2 !rounded-2xl px-3.5 py-3 text-left transition-colors",
                   active ? "!border-coral/50" : "hover:!border-line-strong"
                 )}
-                title={p.description}
+                title={desc}
               >
                 <MiniCurve bands={presetBands[p.id]} width={148} height={32} />
-                <span className="text-[13px] font-medium">{p.name}</span>
-                <span className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{p.description}</span>
+                <span className="text-[13px] font-medium">{label}</span>
+                <span className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{desc}</span>
               </button>
             );
           })}
@@ -316,24 +331,24 @@ export function EqTab() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Earbuds */}
-        <Card icon={Zap} eyebrow="Send to earbuds" title="Apply & Save">
+        <Card icon={Zap} eyebrow={t("eq.sendEyebrow")} title={t("eq.applyAndSave")}>
           {!connected && (
             <div className="notice notice-info mb-4">
               <span>
                 {session?.chipset === "hr"
-                  ? "Custom 10-band EQ is available on TigerBuilder and Huilian earbuds."
-                  : "Design freely without earbuds. Connect your earbuds to preview and save it."}
+                  ? t("eq.hrNotice")
+                  : t("eq.offlineNotice")}
               </span>
             </div>
           )}
           <div className="flex items-center gap-3.5 py-1">
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] font-medium">Auto-preview as you drag</div>
+              <div className="text-[14px] font-medium">{t("eq.autoPreview")}</div>
               <div className="text-[12.5px] text-ink-3">
-                Hear slider changes right away while music plays (temporary until you save).
+                {t("eq.autoPreviewDesc")}
               </div>
             </div>
-            <Switch label="Auto-preview as you drag" checked={live} disabled={!connected} onChange={setLive} />
+            <Switch label={t("eq.autoPreview")} checked={live} disabled={!connected} onChange={setLive} />
           </div>
           <Button
             variant="primary"
@@ -343,16 +358,16 @@ export function EqTab() {
             loading={pending.peqApply && !live}
             onClick={() => void applyLive(false)}
           >
-            Preview on Earbuds (Temporary)
+            {t("eq.previewTemp")}
           </Button>
 
           {huilian ? (
             <>
               <div className="divider my-5" />
               <HuilianEqPresetPicker />
-              <div className="eyebrow mb-2.5">Built-in sound preset</div>
+              <div className="eyebrow mb-2.5">{t("eq.builtInSoundPreset")}</div>
               <Segmented
-                label="Built-in sound preset"
+                label={t("eq.builtInSoundPreset")}
                 options={HUILIAN_AUDIO_PRESETS.map((p) => ({ value: p.code, label: p.label }))}
                 value={hlPreset}
                 pending={pending.hlPreset}
@@ -364,24 +379,24 @@ export function EqTab() {
                       await s.hl.setAudioPreset(code);
                       return true;
                     },
-                    { errorTitle: "Preset switch failed" }
+                    { errorTitle: t("eq.presetSwitchFailed") }
                   ).then((ok) => ok && patchHlSettings({ audioPreset: code }))
                 }
               />
               <p className="mt-2 text-[12px] text-ink-3">
-                Switches the earbuds’ built-in sound profile. A live preview curve stays on top until you put the buds back in the case.
+                {t("eq.hlSoundPresetDesc")}
               </p>
             </>
           ) : (
           <>
           <div className="divider my-5" />
 
-          <div className="eyebrow mb-2.5">Save permanently (stays after putting buds in case)</div>
+          <div className="eyebrow mb-2.5">{t("eq.savePermanently")}</div>
           <div className="flex flex-wrap gap-2">
             <Segmented
-              label="Saved custom EQ slot"
+              label={t("eq.savePermanently")}
               className="min-w-[260px] flex-1"
-              options={SLOT_OPTIONS}
+              options={slotOptions}
               value={slot}
               onChange={setSlot}
             />
@@ -391,37 +406,37 @@ export function EqTab() {
               loading={pending.peqSave}
               onClick={() =>
                 void act("peqSave", (s) => asYfy(s).peq.saveCustomSlot(slot, bands), {
-                  errorTitle: "Save failed",
-                  success: (ok) => (ok ? `Saved permanently to Slot ${slot} on both buds` : null),
+                  errorTitle: t("eq.saveFailed"),
+                  success: (ok) => (ok ? t("eq.savedSlot", { slot }) : null),
                 }).then((ok) => {
-                  if (ok === false) toast({ tone: "warning", title: "Earbuds rejected the slot write" });
+                  if (ok === false) toast({ tone: "warning", title: t("eq.rejectedSlot") });
                 })
               }
             >
-              Save to Buds
+              {t("eq.saveToBuds")}
             </Button>
           </div>
 
           {connected && hwCount > 0 && (
             <>
               <div className="divider my-5" />
-              <div className="eyebrow mb-2.5">Built-in EQ preset</div>
+              <div className="eyebrow mb-2.5">{t("eq.builtInEqPreset")}</div>
               <Segmented
-                label="Built-in EQ preset"
+                label={t("eq.builtInEqPreset")}
                 options={Array.from({ length: hwCount }, (_, i) => ({
                   value: i,
-                  label: i === 0 ? "Default" : `Preset ${i}`,
+                  label: i === 0 ? t("eq.default") : t("eq.presetN", { n: i }),
                 }))}
                 value={hwIndex}
                 pending={pending.hwEq}
                 onChange={(i) =>
-                  void act("hwEq", (s) => asYfy(s).yfy.setEqPreset(i), { errorTitle: "Preset switch failed" }).then(
+                  void act("hwEq", (s) => asYfy(s).yfy.setEqPreset(i), { errorTitle: t("eq.presetSwitchFailed") }).then(
                     (next) => next && setSettings(next)
                   )
                 }
               />
               <p className="mt-2 text-[12px] text-ink-3">
-                Switches between the earbuds’ built-in factory sound profiles (Default = stock tuning). Any temporary preview above overrides it until the buds go back in the case.
+                {t("eq.builtInEqDesc")}
               </p>
             </>
           )}
@@ -430,10 +445,9 @@ export function EqTab() {
         </Card>
 
         {/* Share */}
-        <Card icon={Share2} eyebrow="AirReps Discord" title="Share Code">
+        <Card icon={Share2} eyebrow={t("eq.shareEyebrow")} title={t("eq.shareTitle")}>
           <p className="text-[13.5px] leading-relaxed text-ink-2">
-            Post your curve in the AirReps Discord as a single line. Anyone can paste it here to
-            load the exact same 10 bands.
+            {t("eq.shareDesc")}
           </p>
           <div className="well mt-4 flex items-center gap-2 py-2 pr-2 pl-3.5">
             <code className="min-w-0 flex-1 truncate font-mono text-[12px] text-ink-2" title={shareCode}>
@@ -445,21 +459,20 @@ export function EqTab() {
               icon={Copy}
               onClick={async () => {
                 const ok = await copyText(shareCode);
-                toast(ok ? { tone: "success", title: "Share code copied" } : { tone: "error", title: "Clipboard blocked" });
+                toast(ok ? { tone: "success", title: t("eq.shareCodeCopied") } : { tone: "error", title: t("common.clipboardBlocked") });
               }}
             >
-              Copy
+              {t("common.copy")}
             </Button>
           </div>
           <div className="mt-4 flex items-center gap-3">
             <MiniCurve bands={bands} width={120} height={36} />
             <div className="min-w-0 flex-1 text-[12.5px] text-ink-3">
-              Shares as <span className="text-ink-2">“{name.replace(/ \(edited\)$/, "")}”</span>, all 10 bands with
-              frequency, gain, Q and on/off.
+              {t("eq.sharesAs", { name: name.replace(/ \(edited\)$/, "") })}
             </div>
           </div>
           <Button icon={ClipboardPaste} className="mt-5 w-full" onClick={() => setImportOpen(true)}>
-            Import a share code
+            {t("eq.importCode")}
           </Button>
         </Card>
       </div>
@@ -472,7 +485,7 @@ export function EqTab() {
           setState({ name: n, bands: full });
           setSelected(0);
           setImportOpen(false);
-          toast({ tone: "success", title: `Loaded “${n}”` });
+          toast({ tone: "success", title: t("eq.loadedToast", { name: n }) });
         }}
       />
     </div>
@@ -488,6 +501,7 @@ function ImportModal({
   onClose: () => void;
   onImport: (name: string, bands: EqBand[]) => void;
 }) {
+  const { t } = useI18n();
   const [text, setText] = useState("");
   const decoded = useMemo(() => {
     if (!text.trim()) return null;
@@ -506,25 +520,25 @@ function ImportModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Import EQ share code"
+      title={t("eq.importModalTitle")}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button
             variant="primary"
             disabled={!decoded?.ok}
             onClick={() => decoded?.ok && onImport(decoded.name, decoded.bands)}
           >
-            Load curve
+            {t("eq.loadCurve")}
           </Button>
         </>
       }
     >
       <div className="flex items-center justify-between gap-2">
         <label htmlFor="eq-import" className="text-[13px] font-medium text-ink-2">
-          Paste a code starting with <code className="font-mono">AIRREPS-EQ1:</code>
+          {t("eq.pastePrompt")} <code className="font-mono">AIRREPS-EQ1:</code>
         </label>
         <Button
           size="sm"
@@ -538,7 +552,7 @@ function ImportModal({
             }
           }}
         >
-          Paste
+          {t("common.paste")}
         </Button>
       </div>
       <textarea

@@ -21,19 +21,28 @@ import { fromHex, toHex, RACE_TYPE_INDICATION, RACE_TYPE_REQUEST, RACE_TYPE_RESP
 import { DUMP_PRESETS, dumpFlashRegion, type DumpPreset, type DumpProgress } from "../lib/dumper";
 import { Button, Card, ProgressBar, Segmented, Switch } from "../components/ui";
 import { copyText, cx, formatBytes, hex16, hex32, parseNvkeyId, raceCmdName } from "../util";
+import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 
-const QUICK_KEYS: Array<{ key: number; label: string }> = [
-  { key: 0xfb01, label: "Serial" },
-  { key: 0xfc06, label: "FW version" },
-  { key: 0xfc08, label: "FC08" },
-  { key: 0xfc0c, label: "FC0C" },
-  { key: 0xf204, label: "EMP enable" },
-  { key: 0xf203, label: "BT name" },
-  { key: 0xfb02, label: "Model" },
+const QUICK_KEYS: Array<{ key: number; labelKey?: MessageKey; literal?: string }> = [
+  { key: 0xfb01, labelKey: "lab.qkSerial" },
+  { key: 0xfc06, labelKey: "lab.qkFwVersion" },
+  { key: 0xfc08, literal: "FC08" },
+  { key: 0xfc0c, literal: "FC0C" },
+  { key: 0xf204, labelKey: "lab.qkEmpEnable" },
+  { key: 0xf203, labelKey: "lab.qkBtName" },
+  { key: 0xfb02, labelKey: "lab.qkModel" },
 ];
 
+const DUMP_PRESET_KEYS: Record<string, { label: MessageKey; desc: MessageKey }> = {
+  "rofs-chimes": { label: "lab.dumpPreset.rofs-chimes", desc: "lab.dumpPreset.rofs-chimesDesc" },
+  "nvdm-config": { label: "lab.dumpPreset.nvdm-config", desc: "lab.dumpPreset.nvdm-configDesc" },
+  bootloader: { label: "lab.dumpPreset.bootloader", desc: "lab.dumpPreset.bootloaderDesc" },
+  "full-8mb": { label: "lab.dumpPreset.full-8mb", desc: "lab.dumpPreset.full-8mbDesc" },
+};
+
 function HexDump({ bytes }: { bytes: Uint8Array }) {
-  if (bytes.length === 0) return <div className="px-3 py-3 font-mono text-[12px] text-ink-3">(empty: 0 bytes)</div>;
+  const { t } = useI18n();
+  if (bytes.length === 0) return <div className="px-3 py-3 font-mono text-[12px] text-ink-3">{t("lab.emptyBytes")}</div>;
   const rows: Uint8Array[] = [];
   for (let i = 0; i < bytes.length; i += 16) rows.push(bytes.slice(i, i + 16));
   return (
@@ -55,6 +64,7 @@ function HexDump({ bytes }: { bytes: Uint8Array }) {
 
 function NvkeyInspector() {
   const { session, act, pending, toast } = useSession();
+  const { t } = useI18n();
   const yfyReady = session?.chipset === "yfy";
   const [keyText, setKeyText] = useState("0xFC06");
   const [read, setRead] = useState<{ key: number; bytes: Uint8Array } | null>(null);
@@ -102,10 +112,14 @@ function NvkeyInspector() {
       errorTitle: `Write ${hex16(key)} failed`,
     });
     if (ok === true) {
-      toast({ tone: "success", title: `Wrote ${editBytes.bytes.length} bytes to ${hex16(key)}`, body: relay ? "Relayed to partner bud." : "Primary bud only." });
+      toast({
+        tone: "success",
+        title: t("lab.wroteBytes", { n: editBytes.bytes.length, key: hex16(key) }),
+        body: relay ? t("lab.relayedPartner") : t("lab.primaryOnly"),
+      });
       void doRead(key);
     } else if (ok === false) {
-      toast({ tone: "error", title: `Earbuds rejected the write to ${hex16(key)}` });
+      toast({ tone: "error", title: t("lab.nvkeyRejected", { key: hex16(key) }) });
     }
   };
 
@@ -119,12 +133,13 @@ function NvkeyInspector() {
   const ext = session?.chipset === "yfy" ? session.settings.extendedFlagsRaw : 0;
 
   return (
-    <Card icon={Binary} eyebrow="RACE 0x0A00 / 0x0A01" title="NVKEY Inspector">
+    <Card icon={Binary} eyebrow="RACE 0x0A00 / 0x0A01" title={t("lab.nvkeyTitle")}>
       {session && session.chipset !== "yfy" && (
         <div className="notice notice-info mb-4">
           <span>
-            NVKEYs are an Airoha RACE feature.{" "}
-            {session.chipset === "huilian" ? "Huilian" : "HR (BullSuper)"} earbuds don’t expose them.
+            {t("lab.nvkeyAirohaOnly", {
+              chip: session.chipset === "huilian" ? t("chipset.huilian") : t("chipset.hr"),
+            })}
           </span>
         </div>
       )}
@@ -137,7 +152,7 @@ function NvkeyInspector() {
             onClick={() => void doRead(q.key)}
             disabled={!yfyReady}
           >
-            {hex16(q.key)} <b>{q.label}</b>
+            {hex16(q.key)} <b>{q.labelKey ? t(q.labelKey) : q.literal}</b>
           </button>
         ))}
       </div>
@@ -153,7 +168,7 @@ function NvkeyInspector() {
           onKeyDown={(e) => e.key === "Enter" && void doRead()}
         />
         <Button onClick={() => void doRead()} loading={pending.nvRead} disabled={!yfyReady || key === null}>
-          Read
+          {t("common.read")}
         </Button>
       </div>
 
@@ -161,14 +176,14 @@ function NvkeyInspector() {
         <div className="well mt-4">
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="font-mono text-[12px] text-ink-2">
-              {hex16(read.key)} · {read.bytes.length} bytes
+              {hex16(read.key)} · {t("lab.bytesCount", { n: read.bytes.length })}
             </span>
             <button
               type="button"
               className="icon-btn !size-7"
-              aria-label="Copy hex"
+              aria-label={t("common.copy")}
               onClick={async () => {
-                if (await copyText(toHex(read.bytes))) toast({ tone: "info", title: "Hex copied" });
+                if (await copyText(toHex(read.bytes))) toast({ tone: "info", title: t("lab.hexCopied") });
               }}
             >
               <Copy size={13} />
@@ -181,9 +196,9 @@ function NvkeyInspector() {
       <div className="divider my-5" />
 
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-3">
-        <div className="eyebrow">Write value</div>
+        <div className="eyebrow">{t("lab.writeValue")}</div>
         <Segmented
-          label="Value format"
+          label={t("lab.writeValue")}
           className="w-[160px]"
           options={[
             { value: "hex", label: "Hex" },
@@ -198,7 +213,7 @@ function NvkeyInspector() {
         rows={3}
         spellCheck={false}
         value={edit}
-        aria-label="Value to write"
+        aria-label={t("lab.writeValue")}
         aria-invalid={hexInvalid || undefined}
         placeholder={mode === "hex" ? "01 00 ff" : "text"}
         onChange={(e) => {
@@ -207,13 +222,19 @@ function NvkeyInspector() {
         }}
       />
       <div className="mt-1.5 flex justify-between text-[12px] text-ink-3">
-        <span>{hexInvalid ? <span className="text-bad">Hex must be pairs of 0–9 / a–f</span> : `${editBytes.ok ? editBytes.bytes.length : 0} bytes`}</span>
+        <span>
+          {hexInvalid ? (
+            <span className="text-bad">{t("lab.hexInvalid")}</span>
+          ) : (
+            t("lab.bytesCount", { n: editBytes.ok ? editBytes.bytes.length : 0 })
+          )}
+        </span>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <label className="flex flex-1 items-center gap-3 text-[13px] text-ink-2">
-          <Switch label="Relay to partner bud" checked={relay} onChange={setRelay} />
-          Relay to partner bud
+          <Switch label={t("lab.relayPartner")} checked={relay} onChange={setRelay} />
+          {t("lab.relayPartner")}
         </label>
         <Button
           variant={armed ? "danger" : "secondary"}
@@ -222,20 +243,19 @@ function NvkeyInspector() {
           disabled={!yfyReady || key === null || hexInvalid || !editBytes.ok}
           onClick={() => void doWrite()}
         >
-          {armed ? `Click again to write ${hex16(key ?? 0)}` : "Write"}
+          {armed ? t("lab.clickAgainWrite", { key: hex16(key ?? 0) }) : t("common.write")}
         </Button>
       </div>
 
       <div className="notice notice-warn mt-5">
         <FlaskConical size={16} className="mt-0.5 flex-none" />
         <div>
-          <div className="font-medium text-[#f6d48f]">Live Translation flag testing (865.10)</div>
+          <div className="font-medium text-[#f6d48f]">{t("lab.liveTransTitle")}</div>
           <div className="mt-0.5 opacity-85">
-            865.10 adds an extended flags byte (setting {YFY_SETTING_ID.EXTENDED_FLAGS}, now{" "}
-            <span className="font-mono">0x{ext.toString(16).padStart(2, "0")}</span>) and new NVKEYs
-            around <span className="font-mono">0xFC08</span>/<span className="font-mono">0xFC0C</span>.
-            What they control isn’t confirmed yet. Read and save the original bytes before you
-            write, and share findings with a packet log.
+            {t("lab.liveTransBody", {
+              settingId: YFY_SETTING_ID.EXTENDED_FLAGS,
+              hex: `0x${ext.toString(16).padStart(2, "0")}`,
+            })}
           </div>
         </div>
       </div>
@@ -266,6 +286,7 @@ function logLine(e: LogEntry): string {
 
 function PacketConsole() {
   const { logs, clearLogs, toast } = useSession();
+  const { t } = useI18n();
   const [filter, setFilter] = useState<"all" | "tx" | "rx">("all");
   const [paused, setPaused] = useState(false);
   const [frozen, setFrozen] = useState<LogEntry[] | null>(null);
@@ -283,15 +304,15 @@ function PacketConsole() {
   return (
     <Card
       icon={Terminal}
-      eyebrow={`${logs.length} frames · newest last`}
-      title="Packet Console"
+      eyebrow={t("lab.consoleEyebrow", { count: logs.length })}
+      title={t("lab.consoleTitle")}
       actions={
         <>
           <button
             type="button"
             className="icon-btn"
-            aria-label={paused ? "Resume" : "Pause"}
-            title={paused ? "Resume" : "Pause"}
+            aria-label={paused ? t("lab.resume") : t("lab.pause")}
+            title={paused ? t("lab.resume") : t("lab.pause")}
             onClick={() => {
               setFrozen(paused ? null : logs);
               setPaused(!paused);
@@ -302,11 +323,12 @@ function PacketConsole() {
           <button
             type="button"
             className="icon-btn"
-            aria-label="Copy log"
-            title="Copy log"
+            aria-label={t("lab.copyLog")}
+            title={t("lab.copyLog")}
             disabled={shown.length === 0}
             onClick={async () => {
-              if (await copyText(shown.map(logLine).join("\n"))) toast({ tone: "info", title: `Copied ${shown.length} frames` });
+              if (await copyText(shown.map(logLine).join("\n")))
+                toast({ tone: "info", title: t("lab.copiedFrames", { n: shown.length }) });
             }}
           >
             <Copy size={15} />
@@ -314,8 +336,8 @@ function PacketConsole() {
           <button
             type="button"
             className="icon-btn"
-            aria-label="Clear log"
-            title="Clear log"
+            aria-label={t("lab.clearLog")}
+            title={t("lab.clearLog")}
             onClick={() => {
               clearLogs();
               setFrozen(paused ? [] : null);
@@ -327,10 +349,10 @@ function PacketConsole() {
       }
     >
       <Segmented
-        label="Direction filter"
+        label={t("lab.consoleTitle")}
         className="mb-3 w-[210px]"
         options={[
-          { value: "all", label: "All" },
+          { value: "all", label: t("common.all") },
           { value: "tx", label: "TX" },
           { value: "rx", label: "RX" },
         ]}
@@ -349,7 +371,7 @@ function PacketConsole() {
       >
         {shown.length === 0 ? (
           <div className="grid h-full place-items-center px-6 text-center font-sans text-[13px] text-ink-3">
-            Frames appear here as the app talks to the earbuds.
+            {t("lab.consoleEmpty")}
           </div>
         ) : (
           shown.map((e, i) => (
@@ -369,16 +391,16 @@ function PacketConsole() {
           ))
         )}
       </div>
-      {paused && <div className="mt-2 text-[12px] text-warn">Paused. New frames are still captured.</div>}
+      {paused && <div className="mt-2 text-[12px] text-warn">{t("lab.consolePaused")}</div>}
     </Card>
   );
 }
 
-function formatEta(sec: number | null): string {
-  if (sec === null) return "estimating…";
-  if (sec < 60) return `${sec}s left`;
+function formatEta(sec: number | null, t: I18nContextValue["t"]): string {
+  if (sec === null) return t("lab.etaEstimating");
+  if (sec < 60) return t("lab.etaSec", { sec });
   const m = Math.floor(sec / 60);
-  return `${m}m ${String(sec % 60).padStart(2, "0")}s left`;
+  return t("lab.etaMinSec", { min: m, sec: String(sec % 60).padStart(2, "0") });
 }
 
 function triggerDownload(bytes: Uint8Array, name: string) {
@@ -403,6 +425,7 @@ type DumpState =
 /** Read-only SPI flash dumper over RACE 0x0403 (never writes). */
 function FirmwareDumper() {
   const { session, toast } = useSession();
+  const { t } = useI18n();
   const [presetId, setPresetId] = useState(DUMP_PRESETS[0].id);
   const [state, setState] = useState<DumpState>({ phase: "idle" });
   const abortRef = useRef<AbortController | null>(null);
@@ -411,6 +434,11 @@ function FirmwareDumper() {
   const preset = DUMP_PRESETS.find((p) => p.id === presetId) ?? DUMP_PRESETS[0];
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  const presetLabel = (p: DumpPreset) =>
+    DUMP_PRESET_KEYS[p.id] ? t(DUMP_PRESET_KEYS[p.id].label) : p.label;
+  const presetDesc = (p: DumpPreset) =>
+    DUMP_PRESET_KEYS[p.id] ? t(DUMP_PRESET_KEYS[p.id].desc) : p.description;
 
   const start = async () => {
     if (!yfy || running) return;
@@ -434,11 +462,11 @@ function FirmwareDumper() {
       const fileName = `airreps-${fw}-${p.id}-${hex32(p.startAddr)}.bin`;
       triggerDownload(bytes, fileName);
       setState({ phase: "done", preset: p, bytes, fileName, seconds: Math.round((Date.now() - startedAt) / 1000) });
-      toast({ tone: "success", title: "Dump complete", body: `${fileName} · ${formatBytes(bytes.length)}` });
+      toast({ tone: "success", title: t("lab.dumpComplete"), body: `${fileName} · ${formatBytes(bytes.length)}` });
     } catch (e) {
       if (ctrl.signal.aborted) {
         setState({ phase: "idle" });
-        toast({ tone: "info", title: "Dump cancelled", body: "Nothing was written to the earbuds." });
+        toast({ tone: "info", title: t("lab.dumpCancelled"), body: t("lab.dumpCancelledBody") });
       } else {
         setState({ phase: "error", preset: p, message: errorMessage(e) });
       }
@@ -451,29 +479,28 @@ function FirmwareDumper() {
     <Card
       icon={HardDrive}
       eyebrow="RACE 0x0403 · STORAGE_READ_PAGE"
-      title="Firmware Dumper"
+      title={t("lab.dumperTitle")}
       actions={
         <span className="badge badge-ok">
-          <ShieldCheck size={12} /> Read-only
+          <ShieldCheck size={12} /> {t("lab.readOnly")}
         </span>
       }
     >
       <p className="text-[13.5px] leading-relaxed text-ink-2">
-        Back up a flash region straight to a <code className="font-mono">.bin</code> on your computer. It only
-        reads pages; nothing on the earbuds changes.
+        {t("lab.dumperDesc")}
       </p>
 
       {!yfy && (
         <div className="notice notice-info mt-4">
           <span>
             {session
-              ? "The dumper talks Airoha RACE, so it needs TigerBuilder / Airoha (YFY) earbuds."
-              : "Connect TigerBuilder / Airoha earbuds to dump flash."}
+              ? t("lab.dumperNeedsYfy")
+              : t("lab.dumperConnectFirst")}
           </span>
         </div>
       )}
 
-      <div role="radiogroup" aria-label="Flash region" className="mt-4 grid gap-2 sm:grid-cols-2">
+      <div role="radiogroup" aria-label={t("lab.dumperTitle")} className="mt-4 grid gap-2 sm:grid-cols-2">
         {DUMP_PRESETS.map((p) => {
           const selected = p.id === presetId;
           return (
@@ -498,8 +525,8 @@ function FirmwareDumper() {
                 {selected && <span className="size-2 rounded-full bg-teal" />}
               </span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-ink">{p.label}</span>
-                <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">{p.description}</span>
+                <span className="block text-[13px] font-medium text-ink">{presetLabel(p)}</span>
+                <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">{presetDesc(p)}</span>
               </span>
             </button>
           );
@@ -511,7 +538,7 @@ function FirmwareDumper() {
           <div>
             <div className="mb-2 flex items-baseline justify-between gap-3 text-[13px]">
               <span className="text-ink-2">
-                Reading {state.preset.label.toLowerCase()}…
+                {t("lab.readingRegion", { label: presetLabel(state.preset) })}
               </span>
               <span className="font-mono tabular-nums">{state.progress.percent}%</span>
             </div>
@@ -519,18 +546,21 @@ function FirmwareDumper() {
             <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[11.5px] text-ink-3">
               <span>
                 {formatBytes(state.progress.bytesRead)} / {formatBytes(state.progress.bytesTotal)} ·{" "}
-                {state.progress.pagesRead}/{state.progress.pagesTotal} pages
+                {t("lab.pagesProgress", {
+                  read: state.progress.pagesRead,
+                  total: state.progress.pagesTotal,
+                })}
               </span>
-              <span>{formatEta(state.progress.etaSeconds)}</span>
+              <span>{formatEta(state.progress.etaSeconds, t)}</span>
             </div>
             <Button variant="danger" icon={X} className="mt-4 w-full" onClick={() => abortRef.current?.abort()}>
-              Cancel dump
+              {t("lab.cancelDump")}
             </Button>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" icon={Download} disabled={!yfy} onClick={() => void start()}>
-              Dump {formatBytes(preset.length)} to .bin
+              {t("lab.dumpBtn", { size: formatBytes(preset.length) })}
             </Button>
             <span className="font-mono text-[11.5px] text-ink-3">
               {hex32(preset.startAddr)} → {hex32(preset.startAddr + preset.length - 1)}
@@ -542,14 +572,19 @@ function FirmwareDumper() {
           <div className="notice notice-ok mt-4">
             <CircleCheck size={16} className="mt-0.5 flex-none" />
             <div className="min-w-0 flex-1">
-              <div className="font-medium">Saved {formatBytes(state.bytes.length)} in {state.seconds}s</div>
+              <div className="font-medium">
+                {t("lab.savedInSec", {
+                  size: formatBytes(state.bytes.length),
+                  sec: state.seconds,
+                })}
+              </div>
               <div className="mt-0.5 truncate font-mono text-[12px] opacity-85">{state.fileName}</div>
               <button
                 type="button"
                 className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium hover:underline"
                 onClick={() => triggerDownload(state.bytes, state.fileName)}
               >
-                <Download size={13} /> Download again
+                <Download size={13} /> {t("lab.downloadAgain")}
               </button>
             </div>
           </div>
@@ -567,6 +602,7 @@ function FirmwareDumper() {
 
 export function LabTab() {
   const { setTab } = useSession();
+  const { t } = useI18n();
   return (
     <div className="grid grid-cols-1 gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -575,14 +611,12 @@ export function LabTab() {
             <FlaskConical size={18} />
           </span>
           <div>
-            <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Advanced Lab</h2>
-            <p className="text-[12.5px] text-ink-3">
-              For modders: flash dumps, raw NVKEYs and live packets. Writes here skip the friendly guard rails.
-            </p>
+            <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{t("lab.title")}</h2>
+            <p className="text-[12.5px] text-ink-3">{t("lab.subtitle")}</p>
           </div>
         </div>
         <Button size="sm" variant="ghost" icon={ArrowLeft} onClick={() => setTab("controls")}>
-          Back to Controls
+          {t("lab.backToControls")}
         </Button>
       </div>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">

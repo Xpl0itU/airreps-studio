@@ -32,6 +32,7 @@ export const RACE_CMD = {
   FLASH_SET_PROTECT_BIT: 0x0702,
   HOSTAUDIO_MMI_SET_ENUM: 0x0900,
   HOSTAUDIO_MMI_GET_ENUM: 0x0901,
+  HOSTAUDIO_PEQ_SAVE_STATUS: 0x09fd,
   NVKEY_READ: 0x0a00,
   NVKEY_WRITE: 0x0a01,
   NVKEY_RECLAIM: 0x0a03,
@@ -41,6 +42,11 @@ export const RACE_CMD = {
   RELAY_GET_AVA_DST: 0x0d00,
   RELAY_PASS_TO_DST: 0x0d01,
   DSP_REALTIME_PEQ: 0x0e03,
+  DSP_REALTIME_ANC: 0x0e06,
+  DSP_REALTIME_LEAKAGE: 0x0e13,
+  DSP_REALTIME_LEAKAGE_STATUS: 0x0e14,
+  DSP_REALTIME_ENV_DETECT: 0x0e15,
+  DSP_REALTIME_ENV_DETECT_1562: 0x0e18,
   FOTA_PARTITION_INFO: 0x1c00,
   FOTA_INTEGRITY_CHECK: 0x1c01,
   FOTA_COMMIT: 0x1c02,
@@ -49,6 +55,7 @@ export const RACE_CMD = {
   FOTA_WRITE_STATE: 0x1c06,
   FOTA_GET_VERSION: 0x1c07,
   FOTA_START: 0x1c08,
+  FOTA_GET_AE_INFO: 0x1c09,
   FOTA_START_TRANSACTION: 0x1c0a,
   FOTA_TWS_START_TRANSACTION: 0x1c10,
   FOTA_TWS_COMMIT: 0x1c11,
@@ -235,6 +242,81 @@ export function parsePeerFromDestinations(
     }
   }
   return null;
+}
+
+function decodePrintableAscii(bytes: Uint8Array): string | null {
+  let end = bytes.length;
+  while (end > 0 && (bytes[end - 1] === 0 || bytes[end - 1] === 0xff)) end--;
+  if (end === 0) return null;
+  let out = "";
+  for (let i = 0; i < end; i++) {
+    const b = bytes[i];
+    if (b >= 32 && b < 127) out += String.fromCharCode(b);
+  }
+  return out.trim() || null;
+}
+
+/**
+ * Parse `RACE_FOTA_GET_VERSION` (0x1C07) indication payload (`FotaStage_00_GetVersion.java`):
+ *   payload[0] = status (0x00 = OK)
+ *   payload[1] = recipientCount (1)
+ *   payload[2] = recipient (0xFF = Agent)
+ *   payload[3] = asciiLength
+ *   payload[4..4+asciiLength] = ASCII firmware version (e.g. `31.6.505.109`)
+ */
+export function parseFotaVersion1562Payload(payload: Uint8Array): string | null {
+  if (payload.length < 5 || payload[0] !== 0) return null;
+  if (payload[1] === 1) {
+    const len = payload[3];
+    if (len > 0 && 4 + len <= payload.length) {
+      return decodePrintableAscii(payload.subarray(4, 4 + len));
+    }
+  }
+  return null;
+}
+
+export interface FotaAeInfo1562 {
+  companyName: string | null;
+  moduleName: string | null;
+}
+
+/**
+ * Parse `RACE_FOTA_GET_AE_INFO` (0x1C09) indication payload (`FotaStage_00_GetFwInfo.java` +
+ * `Airoha1562FotaMgr.setAgentFwInfo`):
+ *   payload[0] = status (0x00 = OK)
+ *   payload[1] = recipientCount
+ *   payload[2] = recipient
+ *   payload[3] = infoLength
+ *   info = payload[4..4+infoLength]:
+ *     if info.length > 20:
+ *       info[9..29]  = companyName (e.g. `S505_cc ultra`)
+ *       info[29..49] = moduleName  (e.g. `AB1562AE_ENC+_L`)
+ *     else:
+ *       info[0..]    = moduleName
+ */
+export function parseFotaAeInfo1562Payload(
+  payload: Uint8Array,
+): FotaAeInfo1562 | null {
+  if (payload.length < 5 || payload[0] !== 0) return null;
+  const len = payload[3];
+  if (len === 0 || 4 + len > payload.length) return null;
+  const info = payload.subarray(4, 4 + len);
+  if (info.length > 20) {
+    const companyName =
+      info.length >= 29
+        ? decodePrintableAscii(info.subarray(9, 29))
+        : decodePrintableAscii(info.subarray(9));
+    const moduleName =
+      info.length > 29
+        ? decodePrintableAscii(
+            info.subarray(29, Math.min(49, info.length)),
+          )
+        : null;
+    if (!companyName && !moduleName) return null;
+    return { companyName, moduleName };
+  }
+  const moduleName = decodePrintableAscii(info);
+  return moduleName ? { companyName: null, moduleName } : null;
 }
 
 export function parseNullStrings(
@@ -473,6 +555,45 @@ export class RaceClient {
         1500,
       );
       return parseNullStrings(resp.payload, true)[0] ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Read the AB1562 FOTA firmware version via `RACE_FOTA_GET_VERSION` (`0x1C07`, payload `[0x01, 0xFF]`).
+   * Used on AB1562AE / AB1562E / AB1563E units where NVKEY `0xFC06` is not populated.
+   */
+  async getFotaVersion1562(timeoutMs = 1500): Promise<string | null> {
+    try {
+      const resp = await this.request(
+        buildRaceFrame(RACE_CMD.FOTA_GET_VERSION, new Uint8Array([0x01, 0xff])),
+        (f) =>
+          f.cmd === RACE_CMD.FOTA_GET_VERSION &&
+          f.type === RACE_TYPE_INDICATION,
+        timeoutMs,
+      );
+      return parseFotaVersion1562Payload(resp.payload);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Read the AB1562 AE company & module identifiers via `RACE_FOTA_GET_AE_INFO` (`0x1C09`, payload `[0x01, 0xFF]`).
+   * Returns strings like `companyName: "S505_cc ultra"`, `moduleName: "AB1562AE_ENC+_L"` needed
+   * for exact multi-branch FlyCC OTA manifest matching (S505 / H20).
+   */
+  async getFotaAeInfo1562(timeoutMs = 1500): Promise<FotaAeInfo1562 | null> {
+    try {
+      const resp = await this.request(
+        buildRaceFrame(RACE_CMD.FOTA_GET_AE_INFO, new Uint8Array([0x01, 0xff])),
+        (f) =>
+          f.cmd === RACE_CMD.FOTA_GET_AE_INFO &&
+          f.type === RACE_TYPE_INDICATION,
+        timeoutMs,
+      );
+      return parseFotaAeInfo1562Payload(resp.payload);
     } catch {
       return null;
     }

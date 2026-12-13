@@ -6,6 +6,7 @@ import { Button, Modal, Spinner } from "./ui";
 import { copyText } from "../util";
 import { CHIP_THEME } from "./Chipset";
 import { LOGO_256 } from "../brand";
+import { useI18n } from "../i18n";
 
 /* ------------------------------------------------------------------ */
 /* Canvas renderer                                                     */
@@ -409,6 +410,7 @@ function specsText(view: DeviceView, session: Session): string {
 
 export function QcCardModal() {
   const { qcOpen, setQcOpen, session, toast } = useSession();
+  const { t } = useI18n();
   const [png, setPng] = useState<{ url: string; blob: Blob } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -456,16 +458,16 @@ export function QcCardModal() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    toast({ tone: "success", title: "QC card saved", body: fileName });
+    toast({ tone: "success", title: t("qc.savedToast"), body: fileName });
   };
 
   const copyImage = async () => {
     if (!png) return;
     try {
       await navigator.clipboard.write([new ClipboardItem({ "image/png": png.blob })]);
-      toast({ tone: "success", title: "Image copied", body: "Paste it straight into Discord." });
+      toast({ tone: "success", title: t("qc.imageCopied"), body: t("qc.imageCopiedBody") });
     } catch {
-      toast({ tone: "warning", title: "Clipboard blocked", body: "Use Download PNG instead." });
+      toast({ tone: "warning", title: t("common.clipboardBlocked"), body: t("qc.useDownloadInstead") });
     }
   };
 
@@ -473,8 +475,8 @@ export function QcCardModal() {
     const ok = await copyText(specsText(view, session));
     toast(
       ok
-        ? { tone: "success", title: "Specs copied", body: "Formatted for Discord." }
-        : { tone: "error", title: "Clipboard blocked" }
+        ? { tone: "success", title: t("qc.specsCopied"), body: t("qc.specsCopiedBody") }
+        : { tone: "error", title: t("common.clipboardBlocked") }
     );
   };
 
@@ -485,26 +487,25 @@ export function QcCardModal() {
       width={860}
       title={
         <span className="flex items-center gap-2">
-          <ShieldCheck size={17} className="text-ok" /> Share QC Card
+          <ShieldCheck size={17} className="text-ok" /> {t("qc.title")}
         </span>
       }
       footer={
         <>
           <Button variant="ghost" icon={ClipboardCopy} onClick={() => void copySpecs()}>
-            Copy Specs
+            {t("qc.copySpecs")}
           </Button>
           <Button variant="secondary" icon={ImageDown} disabled={!png} onClick={() => void copyImage()}>
-            Copy Image
+            {t("qc.copyImage")}
           </Button>
           <Button variant="primary" icon={Download} disabled={!png} onClick={download}>
-            Download PNG
+            {t("qc.downloadPng")}
           </Button>
         </>
       }
     >
       <p className="mb-4 text-[13.5px] leading-relaxed text-ink-2">
-        A snapshot of what your earbuds reported over Bluetooth just now, ready for the AirReps
-        Discord or a QC thread.
+        {t("qc.desc")}
       </p>
       <div
         className="relative overflow-hidden rounded-[18px] border border-line bg-well"
@@ -523,7 +524,7 @@ export function QcCardModal() {
       {view.isDemo && (
         <div className="notice notice-warn mt-4">
           <TriangleAlert size={16} className="mt-0.5 flex-none" />
-          <span>Demo data is clearly marked as simulated on the card, so it can’t pass as a real QC result.</span>
+          <span>{t("qc.demoNotice")}</span>
         </div>
       )}
     </Modal>

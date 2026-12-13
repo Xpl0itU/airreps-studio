@@ -1,0 +1,2198 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { cx } from "./util";
+
+export type Locale = "en" | "zh";
+
+export const LOCALE_STORAGE_KEY = "airreps.locale";
+
+const EN = {
+  // Common / shared
+  "common.left": "Left",
+  "common.right": "Right",
+  "common.case": "Case",
+  "common.center": "Center",
+  "common.primary": "Primary",
+  "common.partner": "Partner",
+  "common.headset": "Headset",
+  "common.copy": "Copy",
+  "common.copied": "Copied",
+  "common.cancel": "Cancel",
+  "common.close": "Close",
+  "common.refresh": "Refresh",
+  "common.recheck": "Re-check",
+  "common.checking": "Checking…",
+  "common.connecting": "Connecting…",
+  "common.saving": "saving…",
+  "common.reading": "Reading…",
+  "common.reset": "Reset",
+  "common.save": "Save",
+  "common.restore": "Restore",
+  "common.dismiss": "Dismiss",
+  "common.write": "Write",
+  "common.read": "Read",
+  "common.clear": "Clear",
+  "common.all": "All",
+  "common.on": "ON",
+  "common.off": "Off",
+  "common.active": "Active",
+  "common.unknown": "unknown",
+  "common.notReported": "Not reported",
+  "common.supported": "Supported",
+  "common.notSupported": "Not supported",
+  "common.startOver": "Start over",
+  "common.clipboardBlocked": "Clipboard blocked",
+  "common.paste": "Paste",
+
+  // Chipset display names
+  "chipset.tigerbuilder": "TigerBuilder",
+  "chipset.huilian": "Huilian",
+  "chipset.hr": "HR",
+  "chipset.tbFull": "TigerBuilder · YFY",
+  "chipset.hlFull": "Huilian · StarFun",
+  "chipset.hrFull": "HR · BullSuper",
+
+  // Header & navigation
+  "header.homeAria": "AirReps Studio home",
+  "header.studioTools": "Studio tools",
+  "header.demoMode": "Demo mode",
+  "header.connected": "Connected",
+  "header.compatibleModels": "Compatible models",
+  "header.modelsShort": "Models",
+  "header.languageAria": "Language switcher",
+
+  // Tabs
+  "tabs.sectionsAria": "Sections",
+  "tabs.controls": "Controls",
+  "tabs.eq": "Equalizer",
+  "tabs.identity": "Identity",
+  "tabs.firmware": "Firmware",
+  "tabs.lab": "Advanced Lab",
+  "tabs.labShort": "Advanced",
+  "tabs.labTitle": "Advanced Lab: firmware dumper, NVKEY inspector, packet console",
+  "tabs.fotaLockHint": "Finish or cancel the firmware update first",
+  "tabs.needsDeviceTitle": "{tab} needs your earbuds",
+  "tabs.needsDeviceBody":
+    "Connect your earbuds above to unlock live controls. Equalizer and Firmware work without a connection.",
+
+  // Footer
+  "footer.disclaimer":
+    "AirReps Studio · built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun or BullSuper.",
+  "footer.sourceOnGithub": "Source on GitHub",
+
+  // Connect Panel (Home)
+  "connect.supportedChipsetsAria": "Supported chipsets",
+  "connect.supports": "Supports",
+  "connect.headlineTop": "Your AirReps,",
+  "connect.headlineAccent": "fully unlocked.",
+  "connect.subtitle":
+    "Flash custom firmware, dial in 10-band parametric EQ, tune ANC and gestures, and restore the iOS popup — straight from your browser.",
+  "connect.connectEarbuds": "Connect earbuds",
+  "connect.browseFirmware": "Browse firmware",
+  "connect.readyInBrowser":
+    "Ready in this browser · Zero installs, connects directly over Bluetooth",
+  "connect.unsupportedBrowser":
+    "Open Studio in Chrome or Edge on a computer to connect earbuds. Equalizer and Firmware work in any browser.",
+  "connect.couldntConnect": "Couldn’t connect",
+  "connect.connectingBle": "Connecting via BLE…",
+  "connect.tryBle": "Try Connect via BLE (Beta)",
+  "connect.connectBle": "Connect via BLE (Beta)",
+  "connect.connectingBridge": "Connecting via Bridge…",
+  "connect.connectBridge": "Connect via macOS Bridge",
+  "connect.macHint":
+    "On macOS, try BLE (Beta) first (for Airoha AB1562AE & Huilian 0xFFF0), or use the lightweight macOS Bridge for Pro 2 V5.2 TB (#1) and V5.4 Huilian (#6).",
+  "connect.bleHint":
+    "BLE (Beta) fallback for Airoha AB1562AE and Huilian 0xFFF0 earbuds. Open the case in pairing mode so Chrome’s BLE picker can see them.",
+  "connect.bridgeTitle": "Start the AirReps macOS Bridge",
+  "connect.bridgeDesc":
+    "macOS blocks browsers from overriding Huilian’s RFCOMM channel (#6) or attaching to already-connected AB1562AE BLE earbuds (#1). Run this one-liner in Terminal (runs locally on 127.0.0.1 only), then click Connect:",
+  "connect.copiedCmd": "Copied command",
+  "connect.copyCmd": "Copy command",
+  "connect.retryBridge": "Retry macOS Bridge",
+  "connect.chooseBridgeAria": "Select earbuds from macOS Bridge",
+  "connect.chooseBridgeTitle": "Choose earbuds from macOS Bridge",
+  "connect.pillarsAria": "Key capabilities",
+  "connect.pillar1Title": "Firmware & iOS Popup",
+  "connect.pillar1Body":
+    "Flash community builds like Ultra, restore the native iOS popup, and keep both buds in sync.",
+  "connect.pillar2Title": "10-Band Parametric EQ",
+  "connect.pillar2Body":
+    "Sculpt sound live with a real-time curve, curated presets, shareable codes, and Huilian profiles.",
+  "connect.pillar3Title": "ANC, Spatial & Gestures",
+  "connect.pillar3Body":
+    "Tune noise control, wind filters, hearing assistance, head tracking, press timing, and call nods.",
+  "connect.pillar4Title": "Identity & Live Battery",
+  "connect.pillar4Body":
+    "Verify chipset and firmware, repair Bluetooth names on both buds, track charge, and export QC cards.",
+  "connect.beforeYouConnect": "Before you connect",
+  "connect.cantFindBuds": "Can’t find your earbuds?",
+  "connect.helpBody":
+    "Choose your paired earbuds in the browser prompt. Studio automatically detects TigerBuilder, Huilian and HR. If you have a TigerBuilder pair, you can narrow down the device list — or try BLE GATT (Beta) on macOS if an older AB1562AE unit fails to open RFCOMM channel 1.",
+  "connect.filterTbOnly": "Filter TigerBuilder only",
+  "connect.bleTipMac":
+    "BLE tip (macOS): disconnect your buds in Bluetooth settings (or open the lid in pairing mode) so they show up in Chrome’s BLE picker.",
+  "connect.step1Title": "Pair with your computer",
+  "connect.step1Body": "Connect your earbuds in Bluetooth settings first.",
+  "connect.step2Title": "Take both earbuds out",
+  "connect.step2Body": "Keep both buds awake and linked together.",
+  "connect.step3Title": "Close the companion app",
+  "connect.step3Body": "Quit FlyCC, StarFun or BullSuper on your phone.",
+
+  // Device Hero
+  "hero.demoSimulated": "Demo · simulated earbuds",
+  "hero.bluetoothSpp": "Bluetooth SPP",
+  "hero.unpatched86510": "865.10 unpatched",
+  "hero.fw": "FW",
+  "hero.chip": "Chip",
+  "hero.sdk": "SDK",
+  "hero.model": "Model",
+  "hero.built": "Built",
+  "hero.mac": "MAC",
+  "hero.showCompat": "Show compatibility",
+  "hero.readingBattery": "Reading battery…",
+  "hero.batteryNotReported": "Battery not reported",
+  "hero.updated": "Updated {age} · {detail}",
+  "hero.mayBeStale": "may be out of date",
+  "hero.sourceCheck": "device check",
+  "hero.sourceEvent": "live update",
+  "hero.sourceRace": "per-bud query",
+  "hero.sourceUnavailable": "not reported",
+  "hero.lowBattery": "Low · {items}",
+  "hero.lrGap": "L/R differ by {gap} pts",
+  "hero.bothLinked": "Both buds linked. Changes reach left and right.",
+  "hero.partnerNotLinked":
+    "Partner bud not linked. Settings reach the primary bud only; take both buds out.",
+  "hero.stopChime": "Stop chime",
+  "hero.findMyBuds": "Find My Buds",
+  "hero.shareQcCard": "Share QC Card",
+  "hero.refreshBattery": "Refresh battery",
+  "hero.disconnectFotaWarn": "Cancel the firmware update before disconnecting",
+  "hero.exitDemo": "Exit demo",
+  "hero.disconnect": "Disconnect",
+
+  // Models Drawer
+  "models.title": "Compatible models",
+  "models.intro":
+    "AirReps Studio auto-detects the chipset when you connect. Earbuds that don’t pass their chipset’s handshake are never written to.",
+  "models.statusSupported": "Supported",
+  "models.statusBeta": "Beta",
+  "models.statusPlanned": "Coming soon",
+  "models.capPopup": "iOS popup",
+  "models.capSerial": "Serial",
+  "models.capEq": "10-band EQ",
+  "models.capMultipoint": "Multipoint",
+  "models.capAnc": "Noise control",
+  "models.capStem": "Stem remap",
+  "models.capFota": "Firmware (FOTA)",
+  "models.capFindMe": "Find My Buds",
+  "models.groupTbBlurb":
+    "YFY firmware over Airoha RACE · must answer the 0x2100 settings channel",
+  "models.groupHlBlurb":
+    "StarFun 0xC0 protocol over SPP 0x1101 · must pass the LFSR handshake",
+  "models.groupHrBlurb":
+    "BullSuper AT protocol over SPP 0x1101 · serial numbers, ANC & sensors",
+  "models.footerNote":
+    "Have a different model? Model support is plain data in models.ts. Open a pull request on the GitHub repo with your firmware version and a packet log from the Lab tab.",
+
+  // QC Card Modal
+  "qc.title": "Share QC Card",
+  "qc.copySpecs": "Copy Specs",
+  "qc.copyImage": "Copy Image",
+  "qc.downloadPng": "Download PNG",
+  "qc.desc":
+    "A snapshot of what your earbuds reported over Bluetooth just now, ready for the AirReps Discord or a QC thread.",
+  "qc.demoNotice":
+    "Demo data is clearly marked as simulated on the card, so it can’t pass as a real QC result.",
+  "qc.savedToast": "QC card saved",
+  "qc.imageCopied": "Image copied",
+  "qc.imageCopiedBody": "Paste it straight into Discord.",
+  "qc.useDownloadInstead": "Use Download PNG instead.",
+  "qc.specsCopied": "Specs copied",
+  "qc.specsCopiedBody": "Formatted for Discord.",
+
+  // Controls Tab
+  "controls.ancOff": "Off",
+  "controls.ancOn": "ANC",
+  "controls.ancFull": "Active Noise Cancellation",
+  "controls.transparency": "Transparency",
+  "controls.adaptive": "Adaptive",
+  "controls.wind": "Wind",
+  "controls.windHint": "Wind-noise mode (no active cancellation)",
+
+  "controls.popupTitle": "iOS Connect Popup",
+  "controls.popupEyebrowYfy": "Stored in firmware · setting 3",
+  "controls.popupEyebrowHl": "StarFun 0xC0 · command 0x60",
+  "controls.popupNearbyLabel": "What nearby iPhones see",
+  "controls.popupOnHeadline": "Popup is on.",
+  "controls.popupOffHeadline": "Popup is off.",
+  "controls.popupOnDesc":
+    "Open the case near an iPhone and the “AirPods Pro” connect card slides up, just like genuine AirPods.",
+  "controls.popupOffDesc":
+    "The earbuds stay quiet. No connect card appears on nearby iPhones when you open the case.",
+  "controls.popupShow": "Show popup",
+  "controls.popupShowDesc": "Connect card appears",
+  "controls.popupHide": "Hide popup",
+  "controls.popupHideDesc": "Nothing appears on iPhone",
+  "controls.popupBullet1": "Stored inside the earbuds",
+  "controls.popupBullet2": "Survives reboots & re-pairing",
+  "controls.popupBullet3": "Confirmed after every change",
+  "controls.popupTurnedOn": "Popup turned on",
+  "controls.popupTurnedOff": "Popup turned off",
+  "controls.popupIgnoredToast": "The earbuds ignored the popup write",
+  "controls.popupIgnoredToastBody":
+    "Firmware 865.10 doesn’t store the popup flag. Flash a patched build from the Firmware tab.",
+  "controls.popupRejectedTitle": "The earbuds ignored that write.",
+  "controls.popupUnpatchedTitle": "Firmware 865.10 ignores popup writes.",
+  "controls.popupUnpatchedBody":
+    "The stock V310.1.865.10 build accepts the command but never stores the flag. Flash a community-patched 865.10 build, or roll back to 865.8, to make it stick.",
+  "controls.openFirmwareUpdater": "Open Firmware updater",
+
+  "controls.noiseControl": "Noise Control",
+  "controls.noiseControlMode": "Noise control mode",
+  "controls.ancNotSwitched": "Earbuds didn’t switch to {label}",
+  "controls.ancNotSwitchedInEar":
+    "Put at least one earbud in your ear (or turn off In-Ear Detection below) to switch Noise Control.",
+  "controls.ancNotSwitchedKept": "The earbuds kept their current noise control mode.",
+  "controls.adaptiveAnc": "Adaptive ANC",
+  "controls.adaptiveAncDesc": "Adjusts cancellation to your surroundings.",
+  "controls.vividTransparency": "Vivid Transparency",
+  "controls.vividTransparencyDesc": "Brighter, more natural pass-through.",
+  "controls.windNoise": "Wind Noise Reduction",
+  "controls.windNoiseDesc": "Cuts wind rumble on the outer mics.",
+  "controls.conversationAwareness": "Conversation Awareness",
+  "controls.conversationAwarenessDesc": "Lowers media when you start talking.",
+  "controls.conversationAwarenessHlDesc":
+    "Lowers media and boosts voices when you start talking.",
+  "controls.conversationAwarenessHrDesc": "Lower media when you speak.",
+  "controls.conversationAwarenessFailed":
+    "Earbuds didn’t apply Conversation Awareness",
+  "controls.conversationAwarenessKept":
+    "This firmware kept Conversation Awareness unchanged.",
+  "controls.personalizedVolume": "Personalized Volume",
+  "controls.personalizedVolumeDesc":
+    "Fine-tunes media volume to your environment.",
+  "controls.loudSoundReduction": "Loud Sound Reduction",
+  "controls.loudSoundReductionDesc": "Softens sudden loud noise around you.",
+  "controls.windSensitivity": "Wind sensitivity · setting 22",
+  "controls.windSensLow": "Low",
+  "controls.windSensMedium": "Medium",
+  "controls.windSensHigh": "High",
+  "controls.ancScene": "ANC scene · setting 8",
+  "controls.ancSceneNotChanged": "Earbuds didn’t change ANC scene",
+  "controls.ancSceneNotChangedBody":
+    "Switch to ANC mode with buds worn, or this firmware locks the scene.",
+  "controls.ancSceneHint":
+    "Matches FlyCC’s ANC profile tuning for different environments.",
+  "controls.ancSceneDefault": "Default",
+  "controls.ancSceneDeep": "Deep",
+  "controls.ancSceneBalanced": "Balanced",
+  "controls.ancSceneMild": "Mild",
+  "controls.ancSceneIndoor": "Indoor",
+  "controls.ancSceneOutdoor": "Outdoor",
+
+  "controls.multipoint": "Multipoint",
+  "controls.multipointDesc":
+    "Lets the earbuds hold two connections at once, say your phone and laptop. How audio hands over depends on the firmware and your devices; it isn’t Apple’s automatic switching.",
+  "controls.empCaptionOn": "Multipoint on · up to two devices",
+  "controls.empCaptionOff": "Multipoint off · one device at a time",
+  "controls.empCaptionUnknown": "Second-device support not reported",
+  "controls.switchingSetup": "Switching setup",
+  "controls.switchingSetupDesc":
+    "One click {steps}. Settings this firmware doesn’t expose are skipped.",
+  "controls.switchingStepMultipoint": "turns multipoint on",
+  "controls.switchingStepSmartEmp": "selects Smart EMP",
+  "controls.setUpSwitching": "Set up switching",
+  "controls.switchingConfirmed":
+    "Set. The earbuds report multipoint on and Smart EMP selected.",
+  "controls.switchingUnconfirmed":
+    "Smart EMP selected. This firmware doesn’t report multipoint, so two connections can’t be confirmed from here.",
+  "controls.empUnknownNotice":
+    "This firmware answers 0xFF for setting 36, so it doesn’t say whether multipoint is available or on, and there’s nothing to toggle. Smart EMP alone can’t confirm two connections; your devices’ Bluetooth settings show what’s connected.",
+  "controls.switchingMode": "Switching mode",
+  "controls.smartEmp": "Smart EMP",
+  "controls.normalEmp": "Normal EMP",
+  "controls.smartEmpHint":
+    "Smart EMP: the earbuds try to follow whichever connected device starts playing.",
+  "controls.normalEmpHint":
+    "Normal EMP: the earbuds stay with the current device until it pauses.",
+  "controls.empUnknownSuffix": " Only applies if this firmware has multipoint.",
+  "controls.empSmartSuffix":
+    " The mode on its own can’t confirm that two devices are connected.",
+  "controls.empNoMode": "This firmware doesn’t expose a switching mode (setting 21).",
+  "controls.icloudConnect": "iCloud Connect",
+
+  "controls.stemRemapperTitle": "Stem Controls & Remapper",
+  "controls.stemRemapperDesc":
+    "Pick what each stem does. Changes save to the earbuds instantly and stick after reboots.",
+  "controls.gesture": "Gesture",
+  "controls.leftBud": "Left bud",
+  "controls.rightBud": "Right bud",
+  "controls.doubleTap": "Double-tap",
+  "controls.doubleTapDesc": "Tap the stem twice",
+  "controls.pressHold": "Press & hold",
+  "controls.pressHoldDesc": "Squeeze and hold the stem",
+  "controls.tripleTap": "Triple-tap",
+  "controls.tripleTapDesc": "Three quick taps",
+  "controls.fiveTaps": "Five taps",
+  "controls.fiveTapsDesc": "Quick shortcut",
+  "controls.badgeHold": "Hold",
+  "controls.actVoiceControl": "Voice Control",
+  "controls.actPlayPause": "Play / Pause",
+  "controls.actNextTrack": "Next Track",
+  "controls.actPrevTrack": "Previous Track",
+  "controls.actAncTrans": "ANC ↔ Transparency",
+  "controls.actAncOffTrans": "ANC → Off → Transparency",
+  "controls.actOffTransAdaptive": "Off → Transparency → Adaptive",
+  "controls.actCycleAll4": "Cycle all 4 modes",
+  "controls.actToggleGameMode": "Toggle Game Mode",
+
+  "controls.spatialAndFeatures": "Spatial & Features",
+  "controls.sensorsAndFeatures": "Sensors & Features",
+  "controls.spatialHeadTracking": "Spatial Audio · Head Tracking",
+  "controls.spatialAudio": "Spatial Audio",
+  "controls.htHeadTracked": "Head Tracked",
+  "controls.htFixed": "Fixed",
+  "controls.headGestures": "Head Gestures",
+  "controls.headGesturesDesc": "Nod to accept, shake to decline.",
+  "controls.headGesturesHrDesc": "Nod or shake your head to answer calls.",
+  "controls.gameMode": "Game Mode",
+  "controls.gameModeDesc": "Low-latency audio.",
+  "controls.inEarDetection": "In-Ear Detection",
+  "controls.inEarDetectionDesc": "Pause when you take a bud out.",
+  "controls.heySiri": "Hey Siri",
+  "controls.heySiriDesc": "Voice wake on the earbuds.",
+  "controls.voiceWake": "Voice Wake",
+  "controls.voiceWakeDesc": "“Hey Siri” wake word on the earbuds.",
+  "controls.caseChime": "Case Chime",
+  "controls.caseChimeDesc":
+    "Sound when the case opens or charges. Dock both buds in the case once after changing to sync it to the case speaker.",
+  "controls.autoSwitchLr": "Auto-Switch L/R",
+  "controls.autoSwitchLrDesc": "Either bud can act as primary.",
+  "controls.touchOnlyWhenWorn": "Touch Only When Worn",
+  "controls.touchOnlyWhenWornDesc":
+    "Ignore stem presses while the bud is out of your ear.",
+  "controls.answerCallsWith": "Answer calls with",
+  "controls.nodAccepts": "Nod accepts",
+  "controls.shakeAccepts": "Shake accepts",
+  "controls.otherMotionDeclines": "The other motion declines.",
+  "controls.headTrackingGyros": "Head-tracking gyros",
+  "controls.calibrate": "Calibrate",
+  "controls.syncBothBuds": "Sync both buds",
+  "controls.gyroHint":
+    "Lay both buds flat and still, then calibrate. Fixes drifting spatial audio.",
+  "controls.gyroCalibrated": "Gyro calibrated",
+  "controls.gyroCalibratedBody": "Spatial audio re-centred.",
+  "controls.gyrosSynced": "Gyros synced",
+  "controls.gyrosSyncedBody": "Both buds share the same centre.",
+
+  "controls.pressSensTiming": "Press Sensitivity & Timing",
+  "controls.pressSensDesc":
+    "How firmly the stems respond to a squeeze. Saves a moment after you stop dragging.",
+  "controls.leftStem": "Left stem",
+  "controls.rightStem": "Right stem",
+  "controls.light": "Light",
+  "controls.firm": "Firm",
+  "controls.sensitive": "Sensitive",
+  "controls.pressSpeed": "Press speed · setting 19",
+  "controls.pressSpeedHint":
+    "How quickly double and triple presses must follow each other.",
+  "controls.pressHoldDuration": "Press-and-hold duration",
+  "controls.speedDefault": "Default",
+  "controls.speedSlow": "Slow",
+  "controls.speedSlowest": "Slowest",
+  "controls.holdDefault": "Default",
+  "controls.holdShorter": "Shorter",
+  "controls.holdShortest": "Shortest",
+  "controls.huilianHandshakeNote":
+    "Huilian writes are sent only after the StarFun LFSR handshake verifies the earbuds. Each change is acknowledged by the earbuds before it shows here.",
+  "controls.hrUpdateFailed": "HR setting update failed",
+
+  // Extras (Hearing Assistance, YfyExtras, HrExtras)
+  "extras.hearingTitle": "Hearing Assistance",
+  "extras.hearingDesc":
+    "Custom transparency: amplify voices and quiet sounds around you, tuned per ear. Works in Transparency mode.",
+  "extras.hearingSplitLr": "Split L/R",
+  "extras.hearingReading": "Reading hearing settings…",
+  "extras.hearingPutBothIn":
+    "Put both buds in your ears to hear changes as you make them.",
+  "extras.hearingSwitchTrans": "Switch to Transparency",
+  "extras.hearingCustomTrans": "Custom Transparency",
+  "extras.hearingCustomTransDesc": "Turn on hearing assistance.",
+  "extras.hearingConvBoost": "Conversation Boost",
+  "extras.hearingConvBoostDesc":
+    "Focus on the person talking in front of you.",
+  "extras.hearingTuningProfile": "Tuning profile",
+  "extras.hearingStrength": "Strength",
+  "extras.hearingBalanced": "Balanced",
+  "extras.hearingVocalRange": "Vocal Range",
+  "extras.hearingBrightness": "Brightness",
+  "extras.hearingSoft": "Soft",
+  "extras.hearingMid": "Mid",
+  "extras.hearingStrong": "Strong",
+  "extras.hearingAmplification": "Amplification",
+  "extras.hearingBalance": "Balance",
+  "extras.hearingTone": "Tone",
+  "extras.hearingAmbientNr": "Ambient noise reduction",
+  "extras.hearingSofter": "Softer",
+  "extras.hearingLouder": "Louder",
+  "extras.hearingDarker": "Darker",
+  "extras.hearingBrighter": "Brighter",
+  "extras.hearingMax": "Max",
+  "extras.callAndInEarTitle": "Call Control & In-Ear Sensitivity",
+  "extras.inEarSensTitle": "In-Ear Detection Sensitivity",
+  "extras.callControlTitle": "Call Control",
+  "extras.earAdaptTitle": "Ear Adaptation",
+  "extras.endCallGesture": "End call gesture · setting 26",
+  "extras.inEarSensorSens": "In-ear sensor sensitivity · settings 31 & 32",
+  "extras.maxControlsTitle": "AirPods Max Controls",
+  "extras.hrNoiseStrengthTitle": "Noise Control Strength",
+  "extras.hrAncStrength": "ANC Strength",
+  "extras.hrTransLevel": "Transparency Level",
+  "extras.hrAudioExtrasTitle": "Audio & Extra Features",
+  "extras.hrStemPressTitle": "Stem Controls & Press Sensitivity",
+
+  // Pro DSP Controls
+  "dsp.eyebrow": "Pro DSP · Live Tuning",
+  "dsp.title": "Transparency, Latency & Acoustic Tools",
+  "dsp.gainTitle": "ANC & Transparency Gain Trim",
+  "dsp.gainDesc":
+    "Additive runtime trim — factory per-unit calibration stays untouched. Lower Transparency (−2 to −4 dB) to cut hiss, or boost (+2 to +4 dB) for louder ambient pass-through.",
+  "dsp.transGain": "Transparency gain",
+  "dsp.ancGain": "ANC gain trim",
+  "dsp.applyAndSave": "Apply & Save",
+  "dsp.reset0db": "Reset 0 dB",
+  "dsp.gainSaved": "ANC / Transparency gain saved",
+  "dsp.gainFailed": "Couldn’t update gain",
+  "dsp.latencyTitle": "A2DP Audio Latency Tuner",
+  "dsp.latencyDesc":
+    "5 ms hardware steps (NVKEY 0xE440). Lower Game Mode to 80 ms (vs ~125 ms retail AirPods Pro 3) — minimal range tradeoff.",
+  "dsp.latencyUnsupported": "This firmware didn’t expose NVKEY 0xE440.",
+  "dsp.presetStock": "Stock (140 / 100 ms)",
+  "dsp.presetLowLatency": "Low Latency (120 / 80 ms)",
+  "dsp.presetUltraGaming": "Ultra Gaming (100 / 70 ms)",
+  "dsp.normalLatency": "Normal mode latency",
+  "dsp.gameLatency": "Game Mode latency",
+  "dsp.saveLatency": "Save Latency",
+  "dsp.stockLatencyBtn": "Stock 140/100 ms",
+  "dsp.latencySaved": "A2DP latency updated on both buds",
+  "dsp.latencySavedBody":
+    "Normal {normal} ms · Game Mode {game} ms (takes effect on next play/pause or Game Mode toggle).",
+  "dsp.latencyFailed": "Couldn’t update latency",
+  "dsp.chimeTitle": "Global Chime & Prompt Volume",
+  "dsp.chimeDesc":
+    "Adjust loudness of all connect, ANC, and battery chimes live on both buds (NVKEY 0xE084, stock 13/15).",
+  "dsp.chimeUnsupported": "Not reported on this firmware.",
+  "dsp.chimeLevel": "Chime level",
+  "dsp.saveChimeLevel": "Save Chime Level",
+  "dsp.stock13": "Stock (13)",
+  "dsp.chimeSaved": "Chime volume updated",
+  "dsp.chimeSavedBody":
+    "Global chime & prompt level set to {level}/{max} on both buds.",
+  "dsp.chimeFailed": "Couldn’t update chime volume",
+  "dsp.fitTitle": "Ear Tip Fit Test & Ambient Sensors",
+  "dsp.fitDesc":
+    "Run Airoha’s built-in acoustic seal check (keep both buds in your ears) or sample live ambient noise & wind detection.",
+  "dsp.testingSeal": "Testing seal…",
+  "dsp.runFitTest": "Run Ear Tip Fit Test",
+  "dsp.readAmbientWind": "Read Ambient / Wind",
+  "dsp.goodSeal": "Good seal",
+  "dsp.adjustFit": "Adjust fit",
+  "dsp.notDetected": "Not detected",
+  "dsp.fitComplete": "Ear Tip Fit Test complete",
+  "dsp.fitStopped": "Ear Tip Fit Test stopped",
+  "dsp.envUnavailable": "Ambient telemetry unavailable",
+  "dsp.envUnavailableBody":
+    "Switch into ANC or Transparency mode with both buds in-ear to read live ambient & wind sensors.",
+  "dsp.envFailed": "Couldn’t read ambient sensors",
+  "dsp.envLevel": "Env level {level}",
+  "dsp.ambientDb": "Ambient {db} dB",
+  "dsp.windDetected": "Wind detected",
+  "dsp.calmNoWind": "Calm (no wind)",
+
+  // Equalizer Tab
+  "eq.eyebrowHl": "10-band custom EQ · StarFun 0xC0 A3",
+  "eq.eyebrowYfy": "10-band parametric EQ · RACE 0x0E03",
+  "eq.presetNameAria": "Preset name",
+  "eq.peak": "Peak {val} dB",
+  "eq.peakTitle": "Headroom is applied automatically",
+  "eq.onEarbuds": "On earbuds",
+  "eq.notApplied": "Not applied",
+  "eq.dragHint":
+    "Drag a node to move frequency and gain (hold Shift to lock frequency). Double-click a fader to zero it.",
+  "eq.freq": "Freq",
+  "eq.lowShelf": "Low shelf",
+  "eq.peakFilter": "Peak",
+  "eq.highShelf": "High shelf",
+  "eq.filterType": "Filter type",
+  "eq.resetBand": "Reset band",
+  "eq.curatedPresets": "Curated presets",
+  "eq.resetAll": "Reset all",
+  "eq.preset.flat": "Flat",
+  "eq.preset.flatDesc": "Neutral reference with 0 dB across all 10 bands",
+  "eq.preset.airpods-target": "Pro 3 Balanced",
+  "eq.preset.airpods-targetDesc":
+    "Tight sub-bass, clean mids, smooth upper treble",
+  "eq.preset.bass-boost": "Deep Bass",
+  "eq.preset.bass-boostDesc": "Punchy low end without muddying vocals",
+  "eq.preset.vocal": "Vocal Clarity",
+  "eq.preset.vocalDesc": "Forward voices and podcasts, reduced boominess",
+  "eq.preset.v-shape": "Energetic V",
+  "eq.preset.v-shapeDesc": "Lively lows and crisp sparkling highs",
+  "eq.preset.treble-smooth": "Warm & Smooth",
+  "eq.preset.treble-smoothDesc":
+    "Tames harsh sibilance for long listening sessions",
+  "eq.sendEyebrow": "Send to earbuds",
+  "eq.applyAndSave": "Apply & Save",
+  "eq.hrNotice":
+    "Custom 10-band EQ is available on TigerBuilder and Huilian earbuds.",
+  "eq.offlineNotice":
+    "Design freely without earbuds. Connect your earbuds to preview and save it.",
+  "eq.autoPreview": "Auto-preview as you drag",
+  "eq.autoPreviewDesc":
+    "Hear slider changes right away while music plays (temporary until you save).",
+  "eq.previewTemp": "Preview on Earbuds (Temporary)",
+  "eq.liveFailed": "Live EQ failed",
+  "eq.appliedLive": "EQ applied live",
+  "eq.rejectedCurve": "Earbuds rejected the EQ curve",
+  "eq.builtInSoundPreset": "Built-in sound preset",
+  "eq.hlSoundPresetDesc":
+    "Switches the earbuds’ built-in sound profile. A live preview curve stays on top until you put the buds back in the case.",
+  "eq.savePermanently":
+    "Save permanently (stays after putting buds in case)",
+  "eq.slot": "Slot {n}",
+  "eq.saveToBuds": "Save to Buds",
+  "eq.saveFailed": "Save failed",
+  "eq.savedSlot": "Saved permanently to Slot {slot} on both buds",
+  "eq.rejectedSlot": "Earbuds rejected the slot write",
+  "eq.builtInEqPreset": "Built-in EQ preset",
+  "eq.default": "Default",
+  "eq.presetN": "Preset {n}",
+  "eq.presetSwitchFailed": "Preset switch failed",
+  "eq.builtInEqDesc":
+    "Switches between the earbuds’ built-in factory sound profiles (Default = stock tuning). Any temporary preview above overrides it until the buds go back in the case.",
+  "eq.shareEyebrow": "AirReps Discord",
+  "eq.shareTitle": "Share Code",
+  "eq.shareDesc":
+    "Post your curve in the AirReps Discord as a single line. Anyone can paste it here to load the exact same 10 bands.",
+  "eq.shareCodeCopied": "Share code copied",
+  "eq.sharesAs":
+    "Shares as “{name}”, all 10 bands with frequency, gain, Q and on/off.",
+  "eq.importCode": "Import a share code",
+  "eq.loadedToast": "Loaded “{name}”",
+  "eq.importModalTitle": "Import EQ share code",
+  "eq.loadCurve": "Load curve",
+  "eq.pastePrompt": "Paste a code starting with",
+
+  // Identity Tab
+  "identity.passportEyebrow": "Device passport",
+  "identity.chipset": "Chipset",
+  "identity.firmware": "Firmware",
+  "identity.sdk": "SDK",
+  "identity.built": "Built",
+  "identity.btAddress": "BT address",
+  "identity.battery": "Battery",
+  "identity.demoData": "Demo data",
+  "identity.btNameTitle": "Bluetooth Name",
+  "identity.storedName": "Stored name",
+  "identity.outOfSync": "Out of sync",
+  "identity.outOfSyncTitle":
+    "Not every name copy on the earbuds matches this one.",
+  "identity.notSet": "Not set (firmware default)",
+  "identity.anotherCopyReads": "Another copy reads",
+  "identity.newName": "New name",
+  "identity.bytesUnit": "bytes",
+  "identity.rename": "Rename",
+  "identity.reapply": "Reapply",
+  "identity.nameControlErr":
+    "Bluetooth name cannot contain line breaks or control characters.",
+  "identity.nameTooLong": "Name exceeds the {max}-{unit} limit.",
+  "identity.unitByte": "byte",
+  "identity.unitChar": "character",
+  "identity.verifiedReadBack": "Verified on read-back:",
+  "identity.savedPrefix": "Saved. ",
+  "identity.forgetRepairHint":
+    "Forget and re-pair on your devices so they pick up the new name.",
+  "identity.nameMismatchNotice":
+    "The earbuds’ name copies don’t all match, so iPhones and Macs may still show an older name.",
+  "identity.reapplyHint": "Reapply to write this name to every copy.",
+  "identity.saveAllCopiesHint": "Saving a name writes every copy.",
+  "identity.nameHelp":
+    "The name your phone and computer show in Bluetooth settings.",
+  "identity.nameHelpBytes":
+    "1–{max} bytes; accented letters and emoji take 2–4 bytes each.",
+  "identity.nameHelpChars": "1–{max} characters.",
+  "identity.renameFailed": "Rename failed",
+  "identity.renameRefused": "The earbuds didn’t accept the new name.",
+  "identity.hrReadbackDiffTitle": "Earbuds read back a different name",
+  "identity.hrReadbackDiffBody": "Stored name is “{name}”.",
+  "identity.driftNotice": "The last firmware update reset your buds’ identity",
+  "identity.driftCalled": "— they were called",
+  "identity.driftNow": "and now show up as",
+  "identity.driftSerialWas": "serial was",
+  "identity.keepNew": "Keep new",
+  "identity.serialNumber": "Serial Number",
+  "identity.serialNumbers": "Serial Numbers",
+  "identity.currentSerial": "Current serial",
+  "identity.currentCaseSerial": "Current case serial",
+  "identity.newSerial": "New serial",
+  "identity.serialAsciiErr":
+    "Use printable ASCII characters only (no accented letters or emoji).",
+  "identity.serialTooLong": "Too long: maximum {max} characters.",
+  "identity.serialHelpYfy":
+    "Printable ASCII, up to {max} characters. Written to both buds over the partner relay, then read back to confirm.",
+  "identity.serialHelpHr":
+    "Printable ASCII, up to {max} characters. Each serial is read back after writing to confirm.",
+  "identity.serialSynced": "Synced to the partner bud too. ",
+  "identity.serialNotSynced":
+    "Partner bud didn’t confirm. Take both buds out and write again. ",
+  "identity.serialIosHint":
+    "On iPhone, forget the earbuds and re-pair (or reconnect) to see the new serial.",
+  "identity.serialLeftHw": "Left bud hardware serial",
+  "identity.serialRightHw": "Right bud hardware serial",
+  "identity.modelNumber": "Model number",
+  "identity.serialBackupWarn":
+    "Write down the original serial before you change it, so you can always restore it:",
+  "identity.caseSerialBackupWarn":
+    "Write down your original case serial before changing it:",
+  "identity.serialWriteFailed": "Serial write failed",
+  "identity.serialRestoreFailed": "Serial restore failed",
+  "identity.hlSerialReadOnly":
+    "Huilian firmware reports the serial read-only over StarFun. It’s shown here and on your QC card.",
+  "identity.chip": "Chip",
+  "identity.productModel": "Product model",
+  "identity.productType": "Product type",
+  "identity.manufacturer": "Manufacturer",
+  "identity.earbudHw": "Earbud hardware",
+  "identity.caseHw": "Case hardware",
+  "identity.caseFw": "Case firmware",
+  "identity.otaVersion": "OTA version",
+  "identity.caseSerialLabel": "Case serial (AT+SN=)",
+  "identity.leftBudSerialLabel": "Left bud serial (AT+SNL=)",
+  "identity.rightBudSerialLabel": "Right bud serial (AT+SNR=)",
+  "identity.hrSerialVerified":
+    "{label} verified on read-back: {val}. Re-pair on iOS to refresh the displayed serial.",
+  "identity.hrSerialMismatch":
+    "{label} read back as {actual} instead of {expected}. Check that both buds are out of the case and try again.",
+  "identity.copiedToast": "{label} copied",
+
+  // Advanced Lab Tab
+  "lab.title": "Advanced Lab",
+  "lab.subtitle":
+    "For modders: flash dumps, raw NVKEYs and live packets. Writes here skip the friendly guard rails.",
+  "lab.backToControls": "Back to Controls",
+  "lab.dumperTitle": "Firmware Dumper",
+  "lab.readOnly": "Read-only",
+  "lab.dumperDesc":
+    "Back up a flash region straight to a .bin on your computer. It only reads pages; nothing on the earbuds changes.",
+  "lab.dumperNeedsYfy":
+    "The dumper talks Airoha RACE, so it needs TigerBuilder / Airoha (YFY) earbuds.",
+  "lab.dumperConnectFirst":
+    "Connect TigerBuilder / Airoha earbuds to dump flash.",
+  "lab.dumpPreset.rofs-chimes": "Chimes & Voice Prompts (ROFS)",
+  "lab.dumpPreset.rofs-chimesDesc":
+    "0x46F000 · 192 KB (~5 sec) — all MP3 chimes & voice prompts",
+  "lab.dumpPreset.nvdm-config": "NVDM / Settings & ANC Backup",
+  "lab.dumpPreset.nvdm-configDesc":
+    "0x7E0000 · 128 KB (~4 sec) — backup serial, ANC, EQ & settings",
+  "lab.dumpPreset.bootloader": "Bootloader & Partition Table",
+  "lab.dumpPreset.bootloaderDesc":
+    "0x000000 · 80 KB (~3 sec) — partition layout & FOTA bootloader",
+  "lab.dumpPreset.full-8mb": "Full 8 MB Flash Image",
+  "lab.dumpPreset.full-8mbDesc":
+    "0x000000 · 8 MB (~2–4 min) — complete firmware backup for modding",
+  "lab.dumpBtn": "Dump {size} to .bin",
+  "lab.readingRegion": "Reading {label}…",
+  "lab.pagesProgress": "{read}/{total} pages",
+  "lab.etaEstimating": "estimating…",
+  "lab.etaSec": "{sec}s left",
+  "lab.etaMinSec": "{min}m {sec}s left",
+  "lab.cancelDump": "Cancel dump",
+  "lab.dumpComplete": "Dump complete",
+  "lab.dumpCancelled": "Dump cancelled",
+  "lab.dumpCancelledBody": "Nothing was written to the earbuds.",
+  "lab.savedInSec": "Saved {size} in {sec}s",
+  "lab.downloadAgain": "Download again",
+  "lab.nvkeyTitle": "NVKEY Inspector",
+  "lab.nvkeyAirohaOnly":
+    "NVKEYs are an Airoha RACE feature. {chip} earbuds don’t expose them.",
+  "lab.qkSerial": "Serial",
+  "lab.qkFwVersion": "FW version",
+  "lab.qkEmpEnable": "EMP enable",
+  "lab.qkBtName": "BT name",
+  "lab.qkModel": "Model",
+  "lab.emptyBytes": "(empty: 0 bytes)",
+  "lab.bytesCount": "{n} bytes",
+  "lab.hexCopied": "Hex copied",
+  "lab.writeValue": "Write value",
+  "lab.hexInvalid": "Hex must be pairs of 0–9 / a–f",
+  "lab.relayPartner": "Relay to partner bud",
+  "lab.clickAgainWrite": "Click again to write {key}",
+  "lab.wroteBytes": "Wrote {n} bytes to {key}",
+  "lab.relayedPartner": "Relayed to partner bud.",
+  "lab.primaryOnly": "Primary bud only.",
+  "lab.nvkeyRejected": "Earbuds rejected the write to {key}",
+  "lab.liveTransTitle": "Live Translation flag testing (865.10)",
+  "lab.liveTransBody":
+    "865.10 adds an extended flags byte (setting {settingId}, now {hex}) and new NVKEYs around 0xFC08/0xFC0C. What they control isn’t confirmed yet. Read and save the original bytes before you write, and share findings with a packet log.",
+  "lab.consoleTitle": "Packet Console",
+  "lab.consoleEyebrow": "{count} frames · newest last",
+  "lab.pause": "Pause",
+  "lab.resume": "Resume",
+  "lab.copyLog": "Copy log",
+  "lab.clearLog": "Clear log",
+  "lab.copiedFrames": "Copied {n} frames",
+  "lab.consoleEmpty": "Frames appear here as the app talks to the earbuds.",
+  "lab.consolePaused": "Paused. New frames are still captured.",
+
+  // Huilian FOTA Card
+  "huilianFota.eyebrow": "Huilian StarFun OTA · 55 AA protocol",
+  "huilianFota.title": "Huilian firmware flasher",
+  "huilianFota.discretionBadge": "Discretion Advised",
+  "huilianFota.bannerTitle":
+    "Discretion Advised · Experimental Huilian Flashing",
+  "huilianFota.bannerBody":
+    "Huilian OTA flashing carries higher risk than TigerBuilder / Airoha FOTA. StarFun flashes Huilian earbuds one bud at a time sequentially: after the first bud finishes and reboots, reconnect and flash the second bud with the exact same .up image (unless your firmware supports dual-sync). Flashing the wrong .up build, disconnecting mid-index write, or letting a bud lose power can brick the earbuds.",
+  "huilianFota.bannerTip":
+    "Disconnect the earbuds from any other phone/device (multipoint off), keep both buds out of the case, and keep this tab open until done.",
+  "huilianFota.step1": "1 · Huilian .up image",
+  "huilianFota.officialServer": "Official StarFun OTA server",
+  "huilianFota.checkOfficial": "Check official update",
+  "huilianFota.updateAvailable": "Official update available",
+  "huilianFota.alreadyLatest": "Already on latest StarFun build",
+  "huilianFota.downloading": "Downloading{pct}",
+  "huilianFota.downloadLoad": "Download & load {name}",
+  "huilianFota.dropTitle": "Drop a Huilian StarFun .up firmware file",
+  "huilianFota.dropDesc":
+    "Verified locally: CONFIG header, partition table (FIRM & OTAP), CRC-16/CCITT and SHA-256. Nothing is uploaded.",
+  "huilianFota.chooseUp": "Choose .up file",
+  "huilianFota.useDemoUp": "Use small demo .up package",
+  "huilianFota.parsing": "Parsing partitions & computing CRC-16 / SHA-256…",
+  "huilianFota.validImage": "Valid Huilian .up image ({magic} header)",
+  "huilianFota.copySha256": "Copy SHA-256",
+  "huilianFota.shaCopied": "SHA-256 copied",
+  "huilianFota.imageVersion": "Image version",
+  "huilianFota.fileSize": "File size",
+  "huilianFota.otaPayload": "OTA payload",
+  "huilianFota.transferChunks": "Transfer chunks",
+  "huilianFota.colPartition": "Partition",
+  "huilianFota.colOffset": "Offset",
+  "huilianFota.colLength": "Length",
+  "huilianFota.colCrc": "CRC",
+  "huilianFota.step2": "2 · Pre-flight",
+  "huilianFota.recheckEarbuds": "Re-check earbuds",
+  "huilianFota.versionMismatch":
+    "Left and right buds report different firmware versions (C012 = 0x01). This is normal between Bud 1 and Bud 2 passes — finish flashing the remaining bud with the same .up file.",
+  "huilianFota.checkBothTitle": "Both buds out of the case & connected",
+  "huilianFota.connectFirst": "Connect Huilian earbuds first.",
+  "huilianFota.singleBudReported":
+    "Single-bud status reported (C012 = 0x02). Take both buds out.",
+  "huilianFota.bothDetected": "Left and right buds detected.",
+  "huilianFota.onlyOneBud":
+    "Only one bud is reporting — take both buds out of the case.",
+  "huilianFota.checkBatteryTitle": "Battery ≥ {min}% & not charging",
+  "huilianFota.readingBattery": "Reading live battery from earbuds…",
+  "huilianFota.chargingActive":
+    "Charging bit active (Left {l}% · Right {r}%). Take both buds out of the case.",
+  "huilianFota.batteryUnknown":
+    "Left {l} · Right {r}. Take both buds out of the case.",
+  "huilianFota.batteryLow":
+    "Left {l}% · Right {r}%. Charge both buds to at least {min}% before flashing.",
+  "huilianFota.checkOtaTitle": "Earbuds report OTA supported (C013)",
+  "huilianFota.checkImageTitle": "Valid Huilian .up firmware parsed",
+  "huilianFota.chooseUpHint": "Choose a Huilian .up file.",
+  "huilianFota.validationFailed": "Selected file failed validation.",
+  "huilianFota.ackPrefix": "Discretion advised:",
+  "huilianFota.ackBody":
+    "I understand Huilian OTA flashing is experimental and riskier than TigerBuilder FOTA, that a wrong or interrupted .up flash can brick my earbuds, and that I must keep both buds out of the case and reconnect if a second bud pass is required.",
+  "huilianFota.step3": "3 · Flash",
+  "huilianFota.flashBtn": "Flash Huilian firmware (Discretion Advised)",
+  "huilianFota.stepPreflight": "Preflight",
+  "huilianFota.stepPrepare": "Prepare",
+  "huilianFota.stepTransfer": "Transfer",
+  "huilianFota.stepVerify": "Verify",
+  "huilianFota.stepReboot": "Reboot",
+  "huilianFota.abortTransfer": "Abort transfer",
+  "huilianFota.secondBudNotice":
+    "Sequential bud pass finished ({side}). Once it reboots, reconnect to update the other bud with the same .up image.",
+  "huilianFota.flashAnother": "Flash another bud / image",
+
+  // HR FOTA Card
+  "hrFota.eyebrow": "HR · BullSuper Dual-Bud FOTA",
+  "hrFota.title": "Update HR firmware",
+  "hrFota.loadDemoBins": "Load demo L+R bins",
+  "hrFota.backupSavedTitle": "Pre-update HR backup saved",
+  "hrFota.backupSavedHint": "Restore if your firmware update reset them.",
+  "hrFota.step1": "1 · HR Firmware Package(s)",
+  "hrFota.modeDual": "Dual L + R .bin",
+  "hrFota.modeSingle": "Single .bin",
+  "hrFota.leftBin": "Left earbud (.bin)",
+  "hrFota.rightBin": "Right earbud (.bin)",
+  "hrFota.unifiedBin": "Unified HR firmware (.bin)",
+  "hrFota.chooseBin": "Choose .bin",
+  "hrFota.dropBinDual":
+    "Drop an HR Airoha .bin here (or drop both L & R together).",
+  "hrFota.dropBinSingle": "Drop an HR Airoha .bin here.",
+  "hrFota.shaValid": "SHA-256 valid",
+  "hrFota.shaBad": "Bad SHA-256",
+  "hrFota.swappedWarn": "Filenames look swapped (L vs R).",
+  "hrFota.autoMapHint":
+    "Studio auto-maps Left/Right to Agent & Partner over RACE.",
+  "hrFota.swapLr": "Swap L ↔ R",
+  "hrFota.officialServer": "Official BullSuper OTA server",
+  "hrFota.officialFound": "Official firmware found",
+  "hrFota.noOfficial": "No official package listed",
+  "hrFota.downloadOfficialLr": "Download & load official L + R .bin",
+  "hrFota.downloadOfficialSingle": "Download & load official .bin",
+  "hrFota.copyDirectUrl": "Copy direct URL",
+  "hrFota.openRawJson": "Open raw JSON",
+  "hrFota.step2": "2 · Airoha RACE OTA Channel",
+  "hrFota.raceDesc":
+    "BullSuper sends controls over SPP 0x1101 and flashes firmware over the earbuds’ Airoha RACE channel (0099-aabbccddeeff). Open it below with both buds out of the case.",
+  "hrFota.openDemoRace": "Open demo RACE channel",
+  "hrFota.openRaceSpp": "Open RACE OTA (SPP)",
+  "hrFota.raceViaBle": "RACE via BLE",
+  "hrFota.macBridge": "macOS Bridge",
+  "hrFota.raceLive": "RACE channel live",
+  "hrFota.checkRaceLinked": "Both buds linked on RACE OTA channel",
+  "hrFota.openRaceAbove": "Open the RACE OTA channel above.",
+  "hrFota.partnerNotAnswering":
+    "Partner bud isn’t answering — take both buds out of the case and click Re-check.",
+  "hrFota.checkSides": "Left / Right bud sides identified",
+  "hrFota.sidesAuto": "Detected automatically when RACE opens.",
+  "hrFota.sidesConfirmed":
+    "Agent is {side} bud — L/R bins will route to the matching buds.",
+  "hrFota.sidesBlocked":
+    "Couldn’t confirm Agent side — dual L+R flashing is blocked for safety.",
+  "hrFota.checkBattery": "Battery ≥ {min}% on both buds",
+  "hrFota.batteryNotReported": "Battery not reported yet.",
+  "hrFota.checkPkgs": "HR package(s) verified & silicon compatible",
+  "hrFota.chooseBothBins": "Choose both Left and Right .bin files.",
+  "hrFota.chooseSingleBin": "Choose an HR .bin file.",
+  "hrFota.pkgsPassed":
+    "SHA-256 verified · TigerBuilder cross-flash guard passed.",
+  "hrFota.ackBody":
+    "I understand that flashing HR firmware is at my own risk. Studio will back up my name, serials & icon/EQ first, and I’ll keep both buds out of the case until reboot finishes.",
+  "hrFota.step3": "3 · Flash",
+  "hrFota.flashBtn": "Flash & reboot both HR buds",
+  "hrFota.stepVerify": "Verify",
+  "hrFota.stepErase": "Erase",
+  "hrFota.stepWrite": "Write",
+  "hrFota.stepIntegrity": "Integrity",
+  "hrFota.stepCommit": "Commit",
+
+  // Firmware Tab (owned by parent for wiring; full keys provided here)
+  "firmware.installedEyebrow": "Installed",
+  "firmware.currentFirmware": "Current firmware",
+  "firmware.chip": "Chip",
+  "firmware.product": "Product",
+  "firmware.protocol": "Protocol",
+  "firmware.hardware": "Hardware",
+  "firmware.otaVersion": "OTA version",
+  "firmware.project": "Project",
+  "firmware.sdk": "SDK",
+  "firmware.build": "Build",
+  "firmware.flyccFeed": "FlyCC feed",
+  "firmware.officialFlyccOta": "Official FlyCC OTA",
+  "firmware.checkOfficialUpdate": "Check official update",
+  "firmware.officialCheckHint":
+    "Checks FlyCC’s live server for official builds matching {project} (Pro 3, Pro 2 V5.3/V5.2, AirPods 4, AirPods Max).",
+  "firmware.officialUpdateAvailable": "Official update available",
+  "firmware.officialServerChecked": "Official server checked",
+  "firmware.upToDate": "Up to date",
+  "firmware.pkgDualLr": "Dual L+R package",
+  "firmware.pkgSingleRofs": "Single-unit headset package",
+  "firmware.pkgUnifiedTws": "Unified TWS package",
+  "firmware.downloadOfficialLr": "Download & load official L + R .bin",
+  "firmware.downloadOfficialSingle": "Download & load official .bin",
+  "firmware.downloading": "Downloading {label}{pct}",
+  "firmware.onBudSha256": "On-bud SHA-256",
+  "firmware.verifySha256": "Verify SHA-256",
+  "firmware.reverify": "Re-verify",
+  "firmware.hashingFlash": "Hashing flash…",
+  "firmware.verifyHint":
+    "Reads the active CM4 & ROFS flash hashes directly from both buds (RACE 0x0431) to confirm whether you’re on the latest community build.",
+  "firmware.statusLatest": "Up to date · latest community build",
+  "firmware.statusOutdated": "Update available · older build installed",
+  "firmware.statusStock": "Verified official stock build",
+  "firmware.statusUnrecognized": "Custom or unrecognized build",
+  "firmware.statusUnsupported": "On-bud SHA-256 check unavailable",
+  "firmware.bothBudsMatch": "Both buds match",
+  "firmware.partnerMismatch": "Partner bud mismatch",
+  "firmware.loadLatest": "Load latest {code}",
+  "firmware.partitionDigests": "Partition SHA-256 digests",
+  "firmware.bleWarning":
+    "Connected over BLE GATT (Beta). Settings, EQ, and SHA-256 verification work over BLE; for full 1.6 MB firmware flashing, use standard Bluetooth RFCOMM when available.",
+  "firmware.offlineHint":
+    "Connect your earbuds to read the installed version. You can still load and inspect firmware without earbuds.",
+  "firmware.unpatchedTitle":
+    "You’re on stock 865.10, so popup writes won’t stick.",
+  "firmware.unpatchedBody":
+    "Load the recommended 865.10.ULTRA build below to restore the popup. It is checked against its SHA-256 and target chip before anything is written.",
+  "firmware.catalogEyebrow": "Catalog",
+  "firmware.catalogMatchedEyebrow": "Catalog · matched to {target}",
+  "firmware.catalogTitle": "Official & community builds",
+  "firmware.allModels": "All models",
+  "firmware.forMyBuds": "For my buds ({target})",
+  "firmware.noMatchingBuilds":
+    "No catalog builds match {target} yet. Builds for other chipsets or models are hidden to prevent accidental cross-model flashing.",
+  "firmware.recommended": "Recommended",
+  "firmware.officialStockRevert": "Official Stock / Revert",
+  "firmware.otherCommunityMods": "Other Community Mods",
+  "firmware.badgeOfficial": "Official",
+  "firmware.badgeCommunityMod": "Community mod",
+  "firmware.badgeMod": "Mod",
+  "firmware.whatsNew": "What’s new in this build",
+  "firmware.auditionChimes": "Audition chimes",
+  "firmware.details": "Details",
+  "firmware.detailsWithChimes": "Details & {n} chime previews",
+  "firmware.useCustomUploader": "Use custom uploader",
+  "firmware.loadAndVerify": "Load & Verify Directly",
+  "firmware.loadedGoToFlash": "Loaded & verified · go to Flash",
+  "firmware.loadingPct": "Loading{pct}",
+  "firmware.forOtherModel": "For {model}",
+  "firmware.vendorMirror": "Original vendor mirror",
+  "firmware.showingMatchedOnly":
+    "Showing builds matched to {project} only ({count} builds for other models hidden to prevent cross-model flashing).",
+  "firmware.prNote":
+    "Builds are added by pull request to src/lib/models.ts with the version, target chip and SHA-256.",
+  "firmware.openPrs": "Open PRs",
+  "firmware.eyebrowMax": "Single-unit FOTA (AirPods Max)",
+  "firmware.eyebrowAb1562": "Dual-bud AB1562 TWS FOTA",
+  "firmware.eyebrowTws": "Dual-bud TWS FOTA",
+  "firmware.updateFirmware": "Update firmware",
+  "firmware.stepPackage": "1 · Package",
+  "firmware.dropOrPickTitle":
+    "Pick a build from the catalog above, or drop a custom .bin",
+  "firmware.dropOrPickDesc":
+    "Checked locally: SHA-256, target chip and mover regions. Nothing is uploaded.",
+  "firmware.chooseFile": "Choose file",
+  "firmware.useDemoPkg": "Use small demo package",
+  "firmware.fromCatalog": "From AirReps catalog",
+  "firmware.dualLrPaired": "Dual L + R paired",
+  "firmware.removePackage": "Remove package",
+  "firmware.hashingParsing": "Hashing and parsing…",
+  "firmware.shaMismatch": "SHA-256 mismatch: file is corrupt or modified",
+  "firmware.shaCatalogMismatch": "Doesn’t match the catalog SHA-256",
+  "firmware.shaVerifiedCatalog":
+    "SHA-256 verified · matches the AirReps catalog",
+  "firmware.shaVerified": "SHA-256 verified",
+  "firmware.version": "Version",
+  "firmware.targetChip": "Target chip",
+  "firmware.board": "Board",
+  "firmware.compression": "Compression",
+  "firmware.regionHashes": "Region hashes",
+  "firmware.colSource": "Source",
+  "firmware.colLength": "Length",
+  "firmware.colDestination": "Destination",
+  "firmware.nvdmWarning":
+    "This package flags an NVDM layout change. Your earbud settings may reset after flashing.",
+  "firmware.stepPreflight": "2 · Pre-flight",
+  "firmware.checkMaxReady": "Single-unit headset ready (AirPods Max)",
+  "firmware.checkBothBudsLinked": "Both buds out of the case & linked",
+  "firmware.connectFirst": "Connect first.",
+  "firmware.needsTbConnection": "Needs a TigerBuilder (FlyCC) connection.",
+  "firmware.singleUnitActive": "Single-unit Airoha FOTA mode active.",
+  "firmware.partnerRelayUp": "Partner relay is up.",
+  "firmware.partnerNotAnswering": "Partner bud isn’t answering.",
+  "firmware.checkBatteryMax": "Battery ≥ {min}%",
+  "firmware.checkBatteryBoth": "Battery ≥ {min}% on both buds",
+  "firmware.batteryNoReading":
+    "No battery reading from the earbuds yet. Both buds need one before flashing.",
+  "firmware.refreshBattery": "Refresh battery",
+  "firmware.checkChipAb1562": "Target chip matches (AB1562)",
+  "firmware.checkChipMax": "Target chip matches (Airoha FOTA)",
+  "firmware.checkChipAb1571": "Target chip matches (AB1571)",
+  "firmware.noChipTag": "No chip tag in package",
+  "firmware.choosePackage": "Choose a package.",
+  "firmware.checkProjectMatches": "Model / project matches ({project})",
+  "firmware.checkProjectValid": "Model / project code valid",
+  "firmware.packageVerified": "Package verified.",
+  "firmware.projectMismatch":
+    "Project mismatch — cross-model flashing is blocked.",
+  "firmware.checkShaCatalog": "SHA-256 verified against catalog",
+  "firmware.checkSha": "SHA-256 verified",
+  "firmware.ackText":
+    "I understand that flashing firmware, and especially modded firmware, is at my own risk. I’ll keep the buds out of the case and this tab open until it finishes.",
+  "firmware.stepFlash": "3 · Flash",
+  "firmware.flashRebootHeadset": "Flash & reboot headset",
+  "firmware.flashRebootBoth": "Flash & reboot both buds",
+  "firmware.flashFirmware": "Flash Firmware",
+  "firmware.stepVerify": "Verify",
+  "firmware.stepErase": "Erase",
+  "firmware.stepWrite": "Write",
+  "firmware.stepIntegrity": "Integrity",
+  "firmware.stepCommit": "Commit",
+  "firmware.pageWrites": "{written}/{total} page writes",
+  "firmware.stagedNotice":
+    "Staged and verified on both buds. Commit to swap it in and reboot.",
+  "firmware.discard": "Discard",
+  "firmware.commitReboot": "Commit & Reboot",
+} as const;
+
+export type MessageKey = keyof typeof EN;
+
+const ZH: Record<MessageKey, string> = {
+  // Common / shared
+  "common.left": "左耳",
+  "common.right": "右耳",
+  "common.case": "充电仓",
+  "common.center": "中置",
+  "common.primary": "主耳",
+  "common.partner": "副耳",
+  "common.headset": "头戴耳机",
+  "common.copy": "复制",
+  "common.copied": "已复制",
+  "common.cancel": "取消",
+  "common.close": "关闭",
+  "common.refresh": "刷新",
+  "common.recheck": "重新检测",
+  "common.checking": "检测中…",
+  "common.connecting": "连接中…",
+  "common.saving": "保存中…",
+  "common.reading": "读取中…",
+  "common.reset": "重置",
+  "common.save": "保存",
+  "common.restore": "恢复",
+  "common.dismiss": "忽略",
+  "common.write": "写入",
+  "common.read": "读取",
+  "common.clear": "清除",
+  "common.all": "全部",
+  "common.on": "开",
+  "common.off": "关闭",
+  "common.active": "当前生效",
+  "common.unknown": "未知",
+  "common.notReported": "未上报",
+  "common.supported": "支持",
+  "common.notSupported": "不支持",
+  "common.startOver": "重新开始",
+  "common.clipboardBlocked": "剪贴板权限被阻止",
+  "common.paste": "粘贴",
+
+  // Chipset display names
+  "chipset.tigerbuilder": "悦虎 (TigerBuilder)",
+  "chipset.huilian": "慧联 (Huilian)",
+  "chipset.hr": "洛达 HR (BullSuper)",
+  "chipset.tbFull": "悦虎 (TigerBuilder) · YFY",
+  "chipset.hlFull": "慧联 (Huilian) · StarFun",
+  "chipset.hrFull": "洛达 HR (BullSuper)",
+
+  // Header & navigation
+  "header.homeAria": "AirReps Studio 首页",
+  "header.studioTools": "离线工具",
+  "header.demoMode": "演示模式",
+  "header.connected": "已连接",
+  "header.compatibleModels": "支持机型",
+  "header.modelsShort": "机型",
+  "header.languageAria": "切换语言",
+
+  // Tabs
+  "tabs.sectionsAria": "功能标签",
+  "tabs.controls": "控制",
+  "tabs.eq": "均衡器 (EQ)",
+  "tabs.identity": "设备信息",
+  "tabs.firmware": "固件刷机",
+  "tabs.lab": "高级实验室",
+  "tabs.labShort": "高级",
+  "tabs.labTitle": "高级实验室：固件提取、NVKEY 读写、蓝牙数据包控制台",
+  "tabs.fotaLockHint": "请先完成或取消当前固件刷写",
+  "tabs.needsDeviceTitle": "请先连接耳机以使用「{tab}」",
+  "tabs.needsDeviceBody":
+    "在上方连接耳机即可解锁实时控制；均衡器 (EQ) 与固件刷机页面支持离线浏览。",
+
+  // Footer
+  "footer.disclaimer":
+    "AirReps Studio · 由 AirReps 社区开发，与 Apple、Airoha、FlyCC、StarFun 或 BullSuper 无隶属关系。",
+  "footer.sourceOnGithub": "GitHub 源码",
+
+  // Connect Panel (Home)
+  "connect.supportedChipsetsAria": "支持的方案芯片",
+  "connect.supports": "支持方案",
+  "connect.headlineTop": "你的 AirReps 耳机，",
+  "connect.headlineAccent": "全部功能一键解锁。",
+  "connect.subtitle":
+    "浏览器直连刷入固件、10 段参量均衡器 (EQ) 调音、调节降噪与手势、修复 iOS 弹窗 —— 无需安装 App。",
+  "connect.connectEarbuds": "连接耳机",
+  "connect.browseFirmware": "浏览固件库",
+  "connect.readyInBrowser": "当前浏览器已就绪 · 零安装，蓝牙直连耳机",
+  "connect.unsupportedBrowser":
+    "请在电脑端使用 Chrome 或 Edge 打开以连接耳机。均衡器 (EQ) 与固件库支持任意浏览器访问。",
+  "connect.couldntConnect": "连接失败",
+  "connect.connectingBle": "正在通过 BLE 连接…",
+  "connect.tryBle": "尝试 BLE 连接 (Beta)",
+  "connect.connectBle": "通过 BLE 连接 (Beta)",
+  "connect.connectingBridge": "正在通过桥接连接…",
+  "connect.connectBridge": "通过 macOS 蓝牙桥接连接",
+  "connect.macHint":
+    "在 macOS 上可先尝试 BLE (Beta)（适用于洛达 AB1562AE 及慧联 0xFFF0），或使用轻量级 macOS 蓝牙桥接连接 Pro 2 V5.2 悦虎 (#1) 与 V5.4 慧联 (#6)。",
+  "connect.bleHint":
+    "BLE (Beta) 备用连接适用于洛达 AB1562AE 与慧联 0xFFF0 耳机。请开盖进入配对模式以便 Chrome BLE 列表发现设备。",
+  "connect.bridgeTitle": "启动 AirReps macOS 蓝牙桥接",
+  "connect.bridgeDesc":
+    "macOS 会限制浏览器指定慧联 RFCOMM 通道 (#6) 或连接已配对的 AB1562AE BLE 耳机 (#1)。在终端运行以下一行命令（仅本地 127.0.0.1 监听），再点击连接：",
+  "connect.copiedCmd": "已复制命令",
+  "connect.copyCmd": "复制命令",
+  "connect.retryBridge": "重试 macOS 蓝牙桥接",
+  "connect.chooseBridgeAria": "从 macOS 蓝牙桥接选择耳机",
+  "connect.chooseBridgeTitle": "选择 macOS 蓝牙桥接发现的耳机",
+  "connect.pillarsAria": "核心功能",
+  "connect.pillar1Title": "固件刷机与 iOS 弹窗",
+  "connect.pillar1Body":
+    "刷入 Ultra 等社区固件、修复原生 iOS 弹窗，双耳版本保持同步。",
+  "connect.pillar2Title": "10 段参量均衡器 (EQ)",
+  "connect.pillar2Body":
+    "实时拖拽频响曲线调音，内置精选预设、分享码导入及慧联音效配置。",
+  "connect.pillar3Title": "主动降噪、空间音频与手势",
+  "connect.pillar3Body":
+    "精细调节降噪、抗风噪、听力辅助 (助听)、头部追踪、按压灵敏度与点头接听。",
+  "connect.pillar4Title": "设备信息、改名与 QC 质检卡",
+  "connect.pillar4Body":
+    "核验芯片方案与固件版本、同步修复双耳蓝牙名称、实时查看电量并导出 QC 质检卡。",
+  "connect.beforeYouConnect": "连接前准备",
+  "connect.cantFindBuds": "找不到耳机？",
+  "connect.helpBody":
+    "在浏览器弹窗中选择已配对的耳机，系统会自动识别悦虎 (TigerBuilder)、慧联 (Huilian) 和洛达 HR (BullSuper)。若为悦虎耳机可仅筛选悦虎设备；macOS 上老款 AB1562AE 若无法打开 RFCOMM 通道 1，可改用 BLE GATT (Beta) 或 macOS 蓝牙桥接。",
+  "connect.filterTbOnly": "仅筛选悦虎 (TigerBuilder)",
+  "connect.bleTipMac":
+    "macOS BLE 提示：先在系统蓝牙中断开耳机（或开盖进入配对状态），即可在 Chrome BLE 列表中看到设备。",
+  "connect.step1Title": "先与电脑蓝牙配对",
+  "connect.step1Body": "在系统蓝牙设置中连接好耳机。",
+  "connect.step2Title": "取出左右双耳",
+  "connect.step2Body": "保持双耳唤醒且主副耳已互联。",
+  "connect.step3Title": "关闭手机配套 App",
+  "connect.step3Body": "彻底退出手机上的 FlyCC、StarFun 或 BullSuper。",
+
+  // Device Hero
+  "hero.demoSimulated": "演示模式 · 模拟耳机数据",
+  "hero.bluetoothSpp": "蓝牙 SPP",
+  "hero.unpatched86510": "865.10 原版未修补",
+  "hero.fw": "固件",
+  "hero.chip": "芯片",
+  "hero.sdk": "SDK",
+  "hero.model": "型号",
+  "hero.built": "编译",
+  "hero.mac": "MAC",
+  "hero.showCompat": "查看支持机型",
+  "hero.readingBattery": "正在读取电量…",
+  "hero.batteryNotReported": "暂未上报电量",
+  "hero.updated": "更新于 {age} · {detail}",
+  "hero.mayBeStale": "数据可能已过期",
+  "hero.sourceCheck": "设备查询",
+  "hero.sourceEvent": "实时推送",
+  "hero.sourceRace": "单耳查询",
+  "hero.sourceUnavailable": "未上报",
+  "hero.lowBattery": "低电量 · {items}",
+  "hero.lrGap": "左右耳电量差 {gap}%",
+  "hero.bothLinked": "双耳已互联，修改将同步写入左右耳。",
+  "hero.partnerNotLinked":
+    "副耳未连接，设置仅作用于主耳，请取出双耳。",
+  "hero.stopChime": "停止发声",
+  "hero.findMyBuds": "查找耳机",
+  "hero.shareQcCard": "导出 QC 质检卡",
+  "hero.refreshBattery": "刷新电量",
+  "hero.disconnectFotaWarn": "请先取消固件刷写再断开连接",
+  "hero.exitDemo": "退出演示",
+  "hero.disconnect": "断开连接",
+
+  // Models Drawer
+  "models.title": "支持机型列表",
+  "models.intro":
+    "连接时 AirReps Studio 会自动识别芯片方案；未通过协议握手的耳机绝不会被写入任何数据。",
+  "models.statusSupported": "已支持",
+  "models.statusBeta": "测试版",
+  "models.statusPlanned": "即将支持",
+  "models.capPopup": "iOS 弹窗",
+  "models.capSerial": "序列号读写",
+  "models.capEq": "10 段均衡器",
+  "models.capMultipoint": "一拖二",
+  "models.capAnc": "降噪控制",
+  "models.capStem": "耳柄手势",
+  "models.capFota": "固件刷机 (FOTA)",
+  "models.capFindMe": "查找耳机",
+  "models.groupTbBlurb":
+    "洛达 RACE 协议悦虎 (YFY) 固件 · 需响应 0x2100 设置通道",
+  "models.groupHlBlurb":
+    "SPP 0x1101 上运行 StarFun 0xC0 协议 · 需通过 LFSR 安全握手",
+  "models.groupHrBlurb":
+    "SPP 0x1101 上运行 BullSuper AT 协议 · 支持序列号、降噪与传感器控制",
+  "models.footerNote":
+    "有其他机型需要适配？机型数据均配置在 models.ts 中，欢迎附上固件版本和高级实验室的数据包日志前往 GitHub 提交 PR。",
+
+  // QC Card Modal
+  "qc.title": "导出 QC 质检卡",
+  "qc.copySpecs": "复制参数文本",
+  "qc.copyImage": "复制图片",
+  "qc.downloadPng": "下载 PNG 图片",
+  "qc.desc":
+    "实时通过蓝牙读取的耳机硬件快照，可直接发给客户、工厂质检或 AirReps 社区验机。",
+  "qc.demoNotice":
+    "演示模式数据会在卡片上显著标明「模拟数据」，无法冒充真实质检结果。",
+  "qc.savedToast": "QC 质检卡已保存",
+  "qc.imageCopied": "图片已复制",
+  "qc.imageCopiedBody": "可直接粘贴发送。",
+  "qc.useDownloadInstead": "请改用「下载 PNG 图片」。",
+  "qc.specsCopied": "参数已复制",
+  "qc.specsCopiedBody": "已按验机格式排版。",
+
+  // Controls Tab
+  "controls.ancOff": "关闭",
+  "controls.ancOn": "主动降噪",
+  "controls.ancFull": "主动降噪 (ANC)",
+  "controls.transparency": "通透模式",
+  "controls.adaptive": "自适应音频",
+  "controls.wind": "抗风噪",
+  "controls.windHint": "抗风噪模式（不开启主动降噪）",
+
+  "controls.popupTitle": "iOS 弹窗",
+  "controls.popupEyebrowYfy": "写入固件保存 · 设置项 3",
+  "controls.popupEyebrowHl": "StarFun 0xC0 · 指令 0x60",
+  "controls.popupNearbyLabel": "附近 iPhone 显示效果",
+  "controls.popupOnHeadline": "iOS 弹窗已开启。",
+  "controls.popupOffHeadline": "iOS 弹窗已关闭。",
+  "controls.popupOnDesc":
+    "在 iPhone 附近打开充电仓盖时，会像正品一样弹出“AirPods Pro”连接卡片。",
+  "controls.popupOffDesc":
+    "耳机保持静默，开盖时附近 iPhone 不会弹出连接卡片。",
+  "controls.popupShow": "显示弹窗",
+  "controls.popupShowDesc": "开盖弹出 iOS 连接卡片",
+  "controls.popupHide": "隐藏弹窗",
+  "controls.popupHideDesc": "开盖不弹窗",
+  "controls.popupBullet1": "直接保存在耳机内部",
+  "controls.popupBullet2": "重启或重新配对后依然生效",
+  "controls.popupBullet3": "每次修改均会回读校验",
+  "controls.popupTurnedOn": "iOS 弹窗已开启",
+  "controls.popupTurnedOff": "iOS 弹窗已关闭",
+  "controls.popupIgnoredToast": "耳机忽略了弹窗写入",
+  "controls.popupIgnoredToastBody":
+    "原版 865.10 固件不会保存弹窗标志位，请前往「固件刷机」刷入修补版固件。",
+  "controls.popupRejectedTitle": "耳机忽略了此次写入。",
+  "controls.popupUnpatchedTitle": "原版 865.10 固件无法保存弹窗开关。",
+  "controls.popupUnpatchedBody":
+    "原厂 V310.1.865.10 虽会响应指令但不会持久化弹窗标志。请刷入社区修补版 865.10 (Ultra) 或回退至 865.8。",
+  "controls.openFirmwareUpdater": "前往固件刷机",
+
+  "controls.noiseControl": "噪声控制",
+  "controls.noiseControlMode": "噪声控制模式",
+  "controls.ancNotSwitched": "耳机未切换至「{label}」",
+  "controls.ancNotSwitchedInEar":
+    "请至少佩戴一只耳机（或先关闭下方「入耳检测」）再切换降噪模式。",
+  "controls.ancNotSwitchedKept": "耳机保持了原有噪声控制模式。",
+  "controls.adaptiveAnc": "自适应降噪",
+  "controls.adaptiveAncDesc": "根据周围环境噪音自动调整降噪深度。",
+  "controls.vividTransparency": "增强通透",
+  "controls.vividTransparencyDesc": "更明亮、更自然的环境人声通透效果。",
+  "controls.windNoise": "抗风噪模式",
+  "controls.windNoiseDesc": "抑制外部麦克风采集的风声轰鸣。",
+  "controls.conversationAwareness": "对话感知",
+  "controls.conversationAwarenessDesc": "检测到你开口说话时自动降低媒体音量。",
+  "controls.conversationAwarenessHlDesc":
+    "说话时自动降低媒体音量并增强对方人声。",
+  "controls.conversationAwarenessHrDesc": "检测到说话时自动压低媒体音量。",
+  "controls.conversationAwarenessFailed": "耳机未应用对话感知设置",
+  "controls.conversationAwarenessKept": "当前固件保持对话感知状态未变。",
+  "controls.personalizedVolume": "个性化音量",
+  "controls.personalizedVolumeDesc": "根据环境噪音智能微调媒体音量。",
+  "controls.loudSoundReduction": "高音量降低",
+  "controls.loudSoundReductionDesc": "自动柔化周围突发的刺耳巨响。",
+  "controls.windSensitivity": "抗风噪灵敏度 · 设置项 22",
+  "controls.windSensLow": "低",
+  "controls.windSensMedium": "中",
+  "controls.windSensHigh": "高",
+  "controls.ancScene": "降噪场景 · 设置项 8",
+  "controls.ancSceneNotChanged": "耳机未切换降噪场景",
+  "controls.ancSceneNotChangedBody":
+    "请佩戴双耳并开启主动降噪 (ANC) 后重试，或当前固件已锁定场景。",
+  "controls.ancSceneHint": "对应 FlyCC 中不同使用环境的降噪预设。",
+  "controls.ancSceneDefault": "默认",
+  "controls.ancSceneDeep": "深度",
+  "controls.ancSceneBalanced": "均衡",
+  "controls.ancSceneMild": "轻度",
+  "controls.ancSceneIndoor": "室内",
+  "controls.ancSceneOutdoor": "室外",
+
+  "controls.multipoint": "一拖二 / 多设备连接",
+  "controls.multipointDesc":
+    "允许耳机同时连接两台设备（如手机和电脑）。音频抢占方式取决于固件和系统，不同于苹果原厂 iCloud 无缝切换。",
+  "controls.empCaptionOn": "一拖二已开启 · 最多同时连接两台设备",
+  "controls.empCaptionOff": "一拖二已关闭 · 仅连接单台设备",
+  "controls.empCaptionUnknown": "当前固件未上报一拖二状态",
+  "controls.switchingSetup": "一键配置一拖二切换",
+  "controls.switchingSetupDesc":
+    "一键执行：{steps}。固件不支持的项会自动跳过。",
+  "controls.switchingStepMultipoint": "开启一拖二",
+  "controls.switchingStepSmartEmp": "设为智能抢占 (Smart EMP)",
+  "controls.setUpSwitching": "一键配置",
+  "controls.switchingConfirmed":
+    "已生效：耳机已开启一拖二并设为智能抢占 (Smart EMP)。",
+  "controls.switchingUnconfirmed":
+    "已设为智能抢占 (Smart EMP)。当前固件不上报一拖二总开关状态，请以设备蓝牙列表为准。",
+  "controls.empUnknownNotice":
+    "该固件对设置项 36 返回 0xFF，未暴露一拖二开关状态。单独开启 Smart EMP 无法确认是否已连两台设备，请在手机/电脑蓝牙设置中查看。",
+  "controls.switchingMode": "多设备切换模式",
+  "controls.smartEmp": "智能抢占 (Smart EMP)",
+  "controls.normalEmp": "普通模式 (Normal EMP)",
+  "controls.smartEmpHint":
+    "智能抢占 (Smart EMP)：哪台已连设备开始播放，耳机自动切过去。",
+  "controls.normalEmpHint":
+    "普通模式 (Normal EMP)：需当前播放设备暂停后，才会切换到另一台设备。",
+  "controls.empUnknownSuffix": " 仅在固件支持一拖二时生效。",
+  "controls.empSmartSuffix": " 此选项本身不代表当前已连接两台设备。",
+  "controls.empNoMode": "当前固件未提供切换模式设置（设置项 21）。",
+  "controls.icloudConnect": "iCloud 无缝切换",
+
+  "controls.stemRemapperTitle": "耳柄操控与手势自定义",
+  "controls.stemRemapperDesc":
+    "自定义左右耳柄的按压/轻点动作，修改即时写入耳机，重启不丢失。",
+  "controls.gesture": "手势动作",
+  "controls.leftBud": "左耳",
+  "controls.rightBud": "右耳",
+  "controls.doubleTap": "双击 / 轻点两下",
+  "controls.doubleTapDesc": "连续轻点耳柄两次",
+  "controls.pressHold": "长按耳柄",
+  "controls.pressHoldDesc": "捏住耳柄保持不动",
+  "controls.tripleTap": "三击 / 轻点三下",
+  "controls.tripleTapDesc": "快速轻点耳柄三次",
+  "controls.fiveTaps": "五击快捷操作",
+  "controls.fiveTapsDesc": "连续轻点五次快捷键",
+  "controls.badgeHold": "长按",
+  "controls.actVoiceControl": "语音助手 (Siri)",
+  "controls.actPlayPause": "播放 / 暂停",
+  "controls.actNextTrack": "下一曲",
+  "controls.actPrevTrack": "上一曲",
+  "controls.actAncTrans": "主动降噪 ↔ 通透模式",
+  "controls.actAncOffTrans": "主动降噪 → 关闭 → 通透模式",
+  "controls.actOffTransAdaptive": "关闭 → 通透模式 → 自适应音频",
+  "controls.actCycleAll4": "四模式循环切换",
+  "controls.actToggleGameMode": "开关低延迟 / 游戏模式",
+
+  "controls.spatialAndFeatures": "空间音频与常用功能",
+  "controls.sensorsAndFeatures": "传感器与功能开关",
+  "controls.spatialHeadTracking": "空间音频 · 头部追踪",
+  "controls.spatialAudio": "空间音频",
+  "controls.htHeadTracked": "头部追踪",
+  "controls.htFixed": "固定空间",
+  "controls.headGestures": "头部手势 (点头/摇头)",
+  "controls.headGesturesDesc": "点头接听来电，摇头拒接。",
+  "controls.headGesturesHrDesc": "来电时点头或摇头控制接听/拒接。",
+  "controls.gameMode": "低延迟 / 游戏模式",
+  "controls.gameModeDesc": "降低蓝牙音频传输延迟。",
+  "controls.inEarDetection": "入耳检测",
+  "controls.inEarDetectionDesc": "摘下耳机自动暂停播放。",
+  "controls.heySiri": "嘿 Siri 语音唤醒",
+  "controls.heySiriDesc": "支持在耳机端语音唤醒助手。",
+  "controls.voiceWake": "语音唤醒",
+  "controls.voiceWakeDesc": "耳机端“嘿 Siri”语音唤醒。",
+  "controls.caseChime": "充电仓提示音",
+  "controls.caseChimeDesc":
+    "开盖或充电时充电仓发声。修改后请将双耳放入充电仓一次，以同步至充电仓扬声器。",
+  "controls.autoSwitchLr": "左右耳自适应切换",
+  "controls.autoSwitchLrDesc": "左右任意一只耳机均可作为主耳使用。",
+  "controls.touchOnlyWhenWorn": "仅佩戴时响应触控",
+  "controls.touchOnlyWhenWornDesc": "摘下耳机时屏蔽耳柄按压，防止误触。",
+  "controls.answerCallsWith": "接听来电手势",
+  "controls.nodAccepts": "点头接听",
+  "controls.shakeAccepts": "摇头接听",
+  "controls.otherMotionDeclines": "相反动作将用于拒接来电。",
+  "controls.headTrackingGyros": "头部追踪陀螺仪校准",
+  "controls.calibrate": "校准中心",
+  "controls.syncBothBuds": "同步双耳陀螺仪",
+  "controls.gyroHint":
+    "将双耳平放静止后点击校准，可解决空间音频偏移问题。",
+  "controls.gyroCalibrated": "陀螺仪校准完成",
+  "controls.gyroCalibratedBody": "空间音频中心点已重置。",
+  "controls.gyrosSynced": "双耳陀螺仪已同步",
+  "controls.gyrosSyncedBody": "左右耳已对齐同一中心参考。",
+
+  "controls.pressSensTiming": "按压力度与响应速度",
+  "controls.pressSensDesc":
+    "调节捏按耳柄的触发灵敏度，松手后自动保存至耳机。",
+  "controls.leftStem": "左耳柄",
+  "controls.rightStem": "右耳柄",
+  "controls.light": "轻按",
+  "controls.firm": "重按",
+  "controls.sensitive": "灵敏",
+  "controls.pressSpeed": "连按速度 · 设置项 19",
+  "controls.pressSpeedHint": "调整双击与三击识别的时间间隔。",
+  "controls.pressHoldDuration": "长按触发时长",
+  "controls.speedDefault": "默认",
+  "controls.speedSlow": "较慢",
+  "controls.speedSlowest": "最慢",
+  "controls.holdDefault": "默认",
+  "controls.holdShorter": "较短",
+  "controls.holdShortest": "最短",
+  "controls.huilianHandshakeNote":
+    "慧联 (Huilian) 指令仅在通过 StarFun LFSR 握手校验后才会发送，每项修改均需耳机应答确认。",
+  "controls.hrUpdateFailed": "洛达 HR 设置更新失败",
+
+  // Extras (Hearing Assistance, YfyExtras, HrExtras)
+  "extras.hearingTitle": "听力辅助 (助听)",
+  "extras.hearingDesc":
+    "自定义通透模式：按左右耳分别放大环境人声与细微声音，需在通透模式下生效。",
+  "extras.hearingSplitLr": "左右耳独立调节",
+  "extras.hearingReading": "正在读取听力辅助设置…",
+  "extras.hearingPutBothIn": "请佩戴双耳以实时试听调节效果。",
+  "extras.hearingSwitchTrans": "切换至通透模式",
+  "extras.hearingCustomTrans": "自定义通透模式",
+  "extras.hearingCustomTransDesc": "开启听力辅助 (助听) 增强功能。",
+  "extras.hearingConvBoost": "对话增强",
+  "extras.hearingConvBoostDesc": "聚焦并增强正前方说话者的人声。",
+  "extras.hearingTuningProfile": "声音风格",
+  "extras.hearingStrength": "增强力度",
+  "extras.hearingBalanced": "均衡",
+  "extras.hearingVocalRange": "人声突出",
+  "extras.hearingBrightness": "明亮清晰",
+  "extras.hearingSoft": "柔和",
+  "extras.hearingMid": "适中",
+  "extras.hearingStrong": "强效",
+  "extras.hearingAmplification": "环境音放大",
+  "extras.hearingBalance": "左右平衡",
+  "extras.hearingTone": "音色明暗",
+  "extras.hearingAmbientNr": "环境降噪",
+  "extras.hearingSofter": "更轻柔",
+  "extras.hearingLouder": "更响亮",
+  "extras.hearingDarker": "更柔和",
+  "extras.hearingBrighter": "更明亮",
+  "extras.hearingMax": "最大",
+  "extras.callAndInEarTitle": "通话挂断与入耳灵敏度",
+  "extras.inEarSensTitle": "入耳检测灵敏度",
+  "extras.callControlTitle": "通话控制",
+  "extras.earAdaptTitle": "左右耳自适应",
+  "extras.endCallGesture": "挂断通话手势 · 设置项 26",
+  "extras.inEarSensorSens": "入耳光感/压感灵敏度 · 设置项 31 & 32",
+  "extras.maxControlsTitle": "AirPods Max 专属控制",
+  "extras.hrNoiseStrengthTitle": "降噪与通透强度调节",
+  "extras.hrAncStrength": "主动降噪 (ANC) 深度",
+  "extras.hrTransLevel": "通透模式音量",
+  "extras.hrAudioExtrasTitle": "音效与扩展功能",
+  "extras.hrStemPressTitle": "耳柄手势与按压灵敏度",
+
+  // Pro DSP Controls
+  "dsp.eyebrow": "专业 DSP · 实时调校",
+  "dsp.title": "通透增益、蓝牙延迟与声学工具",
+  "dsp.gainTitle": "主动降噪 (ANC) 与通透增益微调",
+  "dsp.gainDesc":
+    "运行时叠加微调，不影响出厂单机声学校准。调低通透增益（−2 至 −4 dB）可减少底噪，调高（+2 至 +4 dB）可增强环境声。",
+  "dsp.transGain": "通透模式增益",
+  "dsp.ancGain": "主动降噪 (ANC) 增益微调",
+  "dsp.applyAndSave": "应用并保存",
+  "dsp.reset0db": "重置为 0 dB",
+  "dsp.gainSaved": "ANC / 通透增益已保存",
+  "dsp.gainFailed": "增益更新失败",
+  "dsp.latencyTitle": "A2DP 音频延迟微调",
+  "dsp.latencyDesc":
+    "按 5 ms 硬件步进调节（NVKEY 0xE440）。可将低延迟 / 游戏模式降至 80 ms（对比零售 AirPods Pro 3 约 125 ms），传输距离影响极小。",
+  "dsp.latencyUnsupported": "当前固件未开放 NVKEY 0xE440。",
+  "dsp.presetStock": "原厂默认 (140 / 100 ms)",
+  "dsp.presetLowLatency": "低延迟 (120 / 80 ms)",
+  "dsp.presetUltraGaming": "极限电竞 (100 / 70 ms)",
+  "dsp.normalLatency": "常规模式延迟",
+  "dsp.gameLatency": "低延迟 / 游戏模式延迟",
+  "dsp.saveLatency": "保存延迟设置",
+  "dsp.stockLatencyBtn": "恢复默认 140/100 ms",
+  "dsp.latencySaved": "双耳 A2DP 延迟已更新",
+  "dsp.latencySavedBody":
+    "常规 {normal} ms · 游戏模式 {game} ms（下次播放/暂停或切换游戏模式时生效）。",
+  "dsp.latencyFailed": "延迟更新失败",
+  "dsp.chimeTitle": "全局提示音音量",
+  "dsp.chimeDesc":
+    "实时调整双耳连接、切换降噪与低电量提示音的响度（NVKEY 0xE084，原厂默认 13/15）。",
+  "dsp.chimeUnsupported": "当前固件未上报该参数。",
+  "dsp.chimeLevel": "提示音档位",
+  "dsp.saveChimeLevel": "保存提示音音量",
+  "dsp.stock13": "恢复默认 (13)",
+  "dsp.chimeSaved": "提示音音量已更新",
+  "dsp.chimeSavedBody": "双耳全局提示音音量已设为 {level}/{max}。",
+  "dsp.chimeFailed": "提示音音量更新失败",
+  "dsp.fitTitle": "耳塞贴合度测试与环境传感器",
+  "dsp.fitDesc":
+    "运行洛达内置声学气密性检测（请保持佩戴双耳），或读取实时环境噪声与风噪检测数据。",
+  "dsp.testingSeal": "正在检测贴合度…",
+  "dsp.runFitTest": "运行耳塞贴合度测试",
+  "dsp.readAmbientWind": "读取环境音 / 风噪",
+  "dsp.goodSeal": "贴合良好",
+  "dsp.adjustFit": "建议调整耳塞",
+  "dsp.notDetected": "未检测到",
+  "dsp.fitComplete": "耳塞贴合度测试完成",
+  "dsp.fitStopped": "耳塞贴合度测试已中止",
+  "dsp.envUnavailable": "环境传感器暂不可用",
+  "dsp.envUnavailableBody":
+    "请佩戴双耳并切换至主动降噪 (ANC) 或通透模式后再读取实时环境与风噪数据。",
+  "dsp.envFailed": "读取环境传感器失败",
+  "dsp.envLevel": "环境等级 {level}",
+  "dsp.ambientDb": "环境声 {db} dB",
+  "dsp.windDetected": "检测到风噪",
+  "dsp.calmNoWind": "环境平稳（无风噪）",
+
+  // Equalizer Tab
+  "eq.eyebrowHl": "10 段自定义均衡器 (EQ) · StarFun 0xC0 A3",
+  "eq.eyebrowYfy": "10 段参量均衡器 (EQ) · RACE 0x0E03",
+  "eq.presetNameAria": "预设名称",
+  "eq.peak": "峰值 {val} dB",
+  "eq.peakTitle": "系统会自动保留余量防止削波失真",
+  "eq.onEarbuds": "已同步至耳机",
+  "eq.notApplied": "尚未应用",
+  "eq.dragHint":
+    "拖动节点可调整频点与增益（按住 Shift 锁定频率），双击推子快速归零。",
+  "eq.freq": "频率",
+  "eq.lowShelf": "低频搁架",
+  "eq.peakFilter": "峰值滤波",
+  "eq.highShelf": "高频搁架",
+  "eq.filterType": "滤波器类型",
+  "eq.resetBand": "重置当前频段",
+  "eq.curatedPresets": "精选调音预设",
+  "eq.resetAll": "全部归零",
+  "eq.preset.flat": "原声平直 (Flat)",
+  "eq.preset.flatDesc": "全频段 0 dB，保持原厂参考听感",
+  "eq.preset.airpods-target": "Pro 3 均衡目标",
+  "eq.preset.airpods-targetDesc": "低频紧凑、中频干净、高频顺滑耐听",
+  "eq.preset.bass-boost": "澎湃重低音",
+  "eq.preset.bass-boostDesc": "强劲下潜与弹性，同时不浑浊人声",
+  "eq.preset.vocal": "人声清澈",
+  "eq.preset.vocalDesc": "突出人声与播客细节，减少低频轰头",
+  "eq.preset.v-shape": "动感 V 型",
+  "eq.preset.v-shapeDesc": "高低频两端增强，氛围感强、高频通透",
+  "eq.preset.treble-smooth": "温润耐听",
+  "eq.preset.treble-smoothDesc": "柔化齿音与刺耳高频，适合长时间聆听",
+  "eq.sendEyebrow": "发送至耳机",
+  "eq.applyAndSave": "实时试听与保存",
+  "eq.hrNotice": "10 段自定义均衡器 (EQ) 适用于悦虎 (TigerBuilder) 和慧联 (Huilian) 耳机。",
+  "eq.offlineNotice": "离线状态下也可自由调音；连接耳机后即可实时试听并写入保存。",
+  "eq.autoPreview": "拖动时自动实时试听",
+  "eq.autoPreviewDesc":
+    "播放音乐时即时生效，边调边听（未保存前为临时预览）。",
+  "eq.previewTemp": "发送到耳机试听（临时）",
+  "eq.liveFailed": "实时均衡器应用失败",
+  "eq.appliedLive": "已实时应用均衡器 (EQ)",
+  "eq.rejectedCurve": "耳机拒绝了该 EQ 曲线",
+  "eq.builtInSoundPreset": "内置音效风格",
+  "eq.hlSoundPresetDesc":
+    "切换耳机内置调音风格。上方的临时试听曲线在入仓前会覆盖此预设。",
+  "eq.savePermanently": "永久写入耳机（放回充电仓后不丢失）",
+  "eq.slot": "槽位 {n}",
+  "eq.saveToBuds": "保存到耳机",
+  "eq.saveFailed": "保存失败",
+  "eq.savedSlot": "已永久保存到双耳槽位 {slot}",
+  "eq.rejectedSlot": "耳机拒绝写入该槽位",
+  "eq.builtInEqPreset": "耳机内置 EQ 预设",
+  "eq.default": "原厂默认",
+  "eq.presetN": "预设 {n}",
+  "eq.presetSwitchFailed": "预设切换失败",
+  "eq.builtInEqDesc":
+    "在耳机出厂内置音效之间切换（「原厂默认」即出厂调音）。上方临时试听在入仓前会优先覆盖。",
+  "eq.shareEyebrow": "社区调音分享",
+  "eq.shareTitle": "EQ 分享码",
+  "eq.shareDesc":
+    "将当前 10 段曲线编码为一行文本，发给朋友或客户粘贴导入即可复现完全一致的调音。",
+  "eq.shareCodeCopied": "分享码已复制",
+  "eq.sharesAs":
+    "导出名称「{name}」，包含全部 10 段频点、增益、Q 值与开关状态。",
+  "eq.importCode": "导入 EQ 分享码",
+  "eq.loadedToast": "已加载「{name}」",
+  "eq.importModalTitle": "导入 EQ 分享码",
+  "eq.loadCurve": "加载曲线",
+  "eq.pastePrompt": "粘贴以该前缀开头的分享码：",
+
+  // Identity Tab
+  "identity.passportEyebrow": "设备档案",
+  "identity.chipset": "芯片方案",
+  "identity.firmware": "固件版本",
+  "identity.sdk": "SDK 版本",
+  "identity.built": "编译日期",
+  "identity.btAddress": "蓝牙 MAC",
+  "identity.battery": "当前电量",
+  "identity.demoData": "演示数据",
+  "identity.btNameTitle": "蓝牙名称",
+  "identity.storedName": "当前存储名称",
+  "identity.outOfSync": "双耳名称不一致",
+  "identity.outOfSyncTitle": "耳机内部多处蓝牙名称副本不一致。",
+  "identity.notSet": "未设置（使用固件默认名）",
+  "identity.anotherCopyReads": "另一份副本显示为",
+  "identity.newName": "新蓝牙名称",
+  "identity.bytesUnit": "字节",
+  "identity.rename": "修改名称",
+  "identity.reapply": "重新同步",
+  "identity.nameControlErr": "蓝牙名称不能包含换行符或控制字符。",
+  "identity.nameTooLong": "名称超出 {max} {unit}上限。",
+  "identity.unitByte": "字节",
+  "identity.unitChar": "字符",
+  "identity.verifiedReadBack": "回读校验通过：",
+  "identity.savedPrefix": "已保存。",
+  "identity.forgetRepairHint":
+    "请在手机/电脑上忽略设备并重新配对，以显示新名称。",
+  "identity.nameMismatchNotice":
+    "耳机内部存储的多份蓝牙名称不一致，iPhone 或 Mac 可能仍显示旧名称。",
+  "identity.reapplyHint": "点击「重新同步」将该名称统一写入所有副本。",
+  "identity.saveAllCopiesHint": "保存时将同步写入所有副本。",
+  "identity.nameHelp": "手机和电脑蓝牙列表中显示的设备名称。",
+  "identity.nameHelpBytes":
+    "1–{max} 字节；中文与表情符号每个占 2–4 字节。",
+  "identity.nameHelpChars": "1–{max} 个字符。",
+  "identity.renameFailed": "改名失败",
+  "identity.renameRefused": "耳机拒绝写入新名称。",
+  "identity.hrReadbackDiffTitle": "耳机回读的名称与写入值不一致",
+  "identity.hrReadbackDiffBody": "当前存储名称为「{name}」。",
+  "identity.driftNotice": "上次固件升级重置了耳机身份信息",
+  "identity.driftCalled": "—— 原名称为",
+  "identity.driftNow": "，现显示为",
+  "identity.driftSerialWas": "原序列号为",
+  "identity.keepNew": "保留新值",
+  "identity.serialNumber": "序列号 (SN)",
+  "identity.serialNumbers": "序列号 (SN)",
+  "identity.currentSerial": "当前序列号",
+  "identity.currentCaseSerial": "当前充电仓序列号",
+  "identity.newSerial": "新序列号",
+  "identity.serialAsciiErr":
+    "仅支持标准 ASCII 可打印字符（不可包含中文或表情）。",
+  "identity.serialTooLong": "长度超限：最多 {max} 个字符。",
+  "identity.serialHelpYfy":
+    "仅限 ASCII 字符，最长 {max} 位。写入时会同步到左右双耳并自动回读验证。",
+  "identity.serialHelpHr":
+    "仅限 ASCII 字符，最长 {max} 位。每次写入后均会自动回读校验。",
+  "identity.serialSynced": "已同步写入副耳。",
+  "identity.serialNotSynced": "副耳未确认，请取出双耳后重新写入。",
+  "identity.serialIosHint":
+    "在 iPhone 上忽略此设备并重新配对即可刷新关于本机中的序列号。",
+  "identity.serialLeftHw": "左耳硬件序列号",
+  "identity.serialRightHw": "右耳硬件序列号",
+  "identity.modelNumber": "型号代码",
+  "identity.serialBackupWarn": "修改前请务必记录原机序列号，方便日后恢复：",
+  "identity.caseSerialBackupWarn": "修改前请先记录原机充电仓序列号：",
+  "identity.serialWriteFailed": "序列号写入失败",
+  "identity.serialRestoreFailed": "序列号恢复失败",
+  "identity.hlSerialReadOnly":
+    "慧联 (Huilian) 固件在 StarFun 协议下序列号为只读，仅用于核验与生成 QC 质检卡。",
+  "identity.chip": "主控芯片",
+  "identity.productModel": "产品型号",
+  "identity.productType": "产品形态",
+  "identity.manufacturer": "方案商 / 厂商",
+  "identity.earbudHw": "耳机硬件版本",
+  "identity.caseHw": "充电仓硬件版本",
+  "identity.caseFw": "充电仓固件版本",
+  "identity.otaVersion": "OTA 版本标识",
+  "identity.caseSerialLabel": "充电仓序列号 (AT+SN=)",
+  "identity.leftBudSerialLabel": "左耳序列号 (AT+SNL=)",
+  "identity.rightBudSerialLabel": "右耳序列号 (AT+SNR=)",
+  "identity.hrSerialVerified":
+    "{label} 回读校验成功：{val}。在 iOS 上重新配对即可刷新显示。",
+  "identity.hrSerialMismatch":
+    "{label} 回读结果为 {actual}（预期 {expected}）。请确认双耳在仓外后重试。",
+  "identity.copiedToast": "已复制 {label}",
+
+  // Advanced Lab Tab
+  "lab.title": "高级实验室",
+  "lab.subtitle":
+    "面向固件开发者与工厂调试：Flash 固件提取、底层 NVKEY 读写与实时蓝牙数据包监控（此处写入无安全拦截）。",
+  "lab.backToControls": "返回控制页",
+  "lab.dumperTitle": "固件提取器 (SPI Flash Dumper)",
+  "lab.readOnly": "只读安全",
+  "lab.dumperDesc":
+    "将耳机 Flash 指定区域直接导出为 .bin 文件到本地电脑。纯只读操作，不会修改耳机任何字节。",
+  "lab.dumperNeedsYfy":
+    "固件提取依赖洛达 RACE 协议，仅支持悦虎 (TigerBuilder) / Airoha 耳机。",
+  "lab.dumperConnectFirst": "请先连接悦虎 (TigerBuilder) / Airoha 耳机。",
+  "lab.dumpPreset.rofs-chimes": "提示音与语音包分区 (ROFS)",
+  "lab.dumpPreset.rofs-chimesDesc":
+    "0x46F000 · 192 KB（约 5 秒）—— 提取全部 MP3 提示音与语音提示",
+  "lab.dumpPreset.nvdm-config": "NVDM 配置 / 序列号与降噪备份",
+  "lab.dumpPreset.nvdm-configDesc":
+    "0x7E0000 · 128 KB（约 4 秒）—— 备份序列号、ANC、EQ 与全部参数",
+  "lab.dumpPreset.bootloader": "引导程序与分区表 (Bootloader)",
+  "lab.dumpPreset.bootloaderDesc":
+    "0x000000 · 80 KB（约 3 秒）—— 提取分区布局与 FOTA 引导",
+  "lab.dumpPreset.full-8mb": "完整 8 MB Flash 镜像",
+  "lab.dumpPreset.full-8mbDesc":
+    "0x000000 · 8 MB（约 2–4 分钟）—— 完整固件备份，适合逆向与改包",
+  "lab.dumpBtn": "提取 {size} 为 .bin",
+  "lab.readingRegion": "正在读取「{label}」…",
+  "lab.pagesProgress": "{read}/{total} 页",
+  "lab.etaEstimating": "估算剩余时间…",
+  "lab.etaSec": "剩余 {sec} 秒",
+  "lab.etaMinSec": "剩余 {min} 分 {sec} 秒",
+  "lab.cancelDump": "取消提取",
+  "lab.dumpComplete": "固件提取完成",
+  "lab.dumpCancelled": "已取消提取",
+  "lab.dumpCancelledBody": "未对耳机执行任何写入操作。",
+  "lab.savedInSec": "已保存 {size}，用时 {sec} 秒",
+  "lab.downloadAgain": "重新下载",
+  "lab.nvkeyTitle": "NVKEY 底层读写器",
+  "lab.nvkeyAirohaOnly":
+    "NVKEY 为洛达 RACE 专属机制，{chip} 耳机不开放此接口。",
+  "lab.qkSerial": "序列号",
+  "lab.qkFwVersion": "固件版本",
+  "lab.qkEmpEnable": "一拖二开关",
+  "lab.qkBtName": "蓝牙名称",
+  "lab.qkModel": "型号",
+  "lab.emptyBytes": "（空：0 字节）",
+  "lab.bytesCount": "{n} 字节",
+  "lab.hexCopied": "已复制十六进制数据",
+  "lab.writeValue": "写入数值",
+  "lab.hexInvalid": "十六进制必须为成对的 0–9 / a–f 字符",
+  "lab.relayPartner": "同步中继至副耳",
+  "lab.clickAgainWrite": "再次点击确认写入 {key}",
+  "lab.wroteBytes": "已向 {key} 写入 {n} 字节",
+  "lab.relayedPartner": "已同步中继至副耳。",
+  "lab.primaryOnly": "仅写入主耳。",
+  "lab.nvkeyRejected": "耳机拒绝写入 {key}",
+  "lab.liveTransTitle": "865.10 实时翻译标志位研究",
+  "lab.liveTransBody":
+    "865.10 新增了扩展标志字节（设置项 {settingId}，当前值 {hex}）以及 0xFC08/0xFC0C 等 NVKEY。具体功能仍在验证中，写入前请先读取备份原始字节。",
+  "lab.consoleTitle": "蓝牙数据包控制台",
+  "lab.consoleEyebrow": "共 {count} 帧 · 最新在底部",
+  "lab.pause": "暂停滚动",
+  "lab.resume": "恢复滚动",
+  "lab.copyLog": "复制日志",
+  "lab.clearLog": "清空日志",
+  "lab.copiedFrames": "已复制 {n} 条数据包",
+  "lab.consoleEmpty": "应用与耳机通信时，原始数据包将实时显示在此。",
+  "lab.consolePaused": "已暂停刷新，后台仍在持续抓包。",
+
+  // Huilian FOTA Card
+  "huilianFota.eyebrow": "慧联 (Huilian) StarFun OTA · 55 AA 协议",
+  "huilianFota.title": "慧联固件刷写器",
+  "huilianFota.discretionBadge": "谨慎操作",
+  "huilianFota.bannerTitle": "风险提示 · 实验性慧联刷机功能",
+  "huilianFota.bannerBody":
+    "慧联 OTA 刷机风险高于悦虎 / 洛达 FOTA。StarFun 采用逐耳顺序刷写机制：第一只耳机刷完重启后，需重新连接并使用同一个 .up 文件刷写另一只耳机（除非固件支持双耳同步）。刷错 .up 固件、写入索引时断连或耳机没电均可能导致变砖。",
+  "huilianFota.bannerTip":
+    "刷机前请断开其他手机/电脑连接（关闭一拖二），双耳保持在仓外，且切勿关闭本页面。",
+  "huilianFota.step1": "1 · 选择慧联 .up 固件包",
+  "huilianFota.officialServer": "StarFun 官方 OTA 服务器",
+  "huilianFota.checkOfficial": "检查官方固件更新",
+  "huilianFota.updateAvailable": "发现官方新固件",
+  "huilianFota.alreadyLatest": "已是最新 StarFun 官方版本",
+  "huilianFota.downloading": "正在下载{pct}",
+  "huilianFota.downloadLoad": "下载并加载 {name}",
+  "huilianFota.dropTitle": "拖入慧联 StarFun .up 固件文件",
+  "huilianFota.dropDesc":
+    "纯本地校验：CONFIG 文件头、分区表 (FIRM / OTAP)、CRC-16/CCITT 与 SHA-256，不会上传任何文件。",
+  "huilianFota.chooseUp": "选择 .up 文件",
+  "huilianFota.useDemoUp": "加载演示用 .up 包",
+  "huilianFota.parsing": "正在解析分区并校验 CRC-16 / SHA-256…",
+  "huilianFota.validImage": "有效的慧联 .up 固件（{magic} 文件头）",
+  "huilianFota.copySha256": "复制 SHA-256",
+  "huilianFota.shaCopied": "已复制 SHA-256",
+  "huilianFota.imageVersion": "固件版本",
+  "huilianFota.fileSize": "文件大小",
+  "huilianFota.otaPayload": "OTA 有效载荷",
+  "huilianFota.transferChunks": "传输分片",
+  "huilianFota.colPartition": "分区",
+  "huilianFota.colOffset": "偏移",
+  "huilianFota.colLength": "长度",
+  "huilianFota.colCrc": "CRC",
+  "huilianFota.step2": "2 · 刷前安全检查",
+  "huilianFota.recheckEarbuds": "重新检测耳机",
+  "huilianFota.versionMismatch":
+    "左右耳固件版本不一致 (C012 = 0x01)。若刚刷完第一只耳机属正常现象，请使用同一个 .up 文件完成另一只耳机刷写。",
+  "huilianFota.checkBothTitle": "双耳已在仓外且已连接",
+  "huilianFota.connectFirst": "请先连接慧联 (Huilian) 耳机。",
+  "huilianFota.singleBudReported":
+    "检测到单耳状态 (C012 = 0x02)，请将左右双耳都取出。",
+  "huilianFota.bothDetected": "已检测到左右双耳。",
+  "huilianFota.onlyOneBud": "仅检测到单只耳机，请取出双耳。",
+  "huilianFota.checkBatteryTitle": "双耳电量 ≥ {min}% 且未处于充电状态",
+  "huilianFota.readingBattery": "正在读取耳机实时电量…",
+  "huilianFota.chargingActive":
+    "检测到充电标志位（左耳 {l}% · 右耳 {r}%），请将双耳拿出充电仓。",
+  "huilianFota.batteryUnknown":
+    "左耳 {l} · 右耳 {r}，请将双耳从充电仓取出。",
+  "huilianFota.batteryLow":
+    "左耳 {l}% · 右耳 {r}%，刷机前请将双耳充至 {min}% 以上。",
+  "huilianFota.checkOtaTitle": "耳机确认支持 OTA 升级 (C013)",
+  "huilianFota.checkImageTitle": "慧联 .up 固件包校验通过",
+  "huilianFota.chooseUpHint": "请选择慧联 .up 固件文件。",
+  "huilianFota.validationFailed": "所选文件校验失败。",
+  "huilianFota.ackPrefix": "风险确认：",
+  "huilianFota.ackBody":
+    "我已了解慧联 OTA 刷机属实验性功能且风险高于悦虎 FOTA，刷错包或中断可能导致变砖；刷机全程我将保持双耳在仓外，并在需要时重连刷写第二只耳机。",
+  "huilianFota.step3": "3 · 开始刷入固件",
+  "huilianFota.flashBtn": "刷入慧联固件（谨慎操作）",
+  "huilianFota.stepPreflight": "检查",
+  "huilianFota.stepPrepare": "准备",
+  "huilianFota.stepTransfer": "传输",
+  "huilianFota.stepVerify": "校验",
+  "huilianFota.stepReboot": "重启",
+  "huilianFota.abortTransfer": "中止传输",
+  "huilianFota.secondBudNotice":
+    "单耳刷写已完成（{side}）。待其重启后请重新连接，并用同一份 .up 文件刷写另一只耳机。",
+  "huilianFota.flashAnother": "刷写另一只耳机 / 其他固件",
+
+  // HR FOTA Card
+  "hrFota.eyebrow": "洛达 HR (BullSuper) · 双耳 FOTA",
+  "hrFota.title": "刷入洛达 HR 固件",
+  "hrFota.loadDemoBins": "加载演示 L+R 固件",
+  "hrFota.backupSavedTitle": "已保存刷机前 HR 设备备份",
+  "hrFota.backupSavedHint": "若升级后蓝牙名或序列号被重置，可一键恢复。",
+  "hrFota.step1": "1 · 选择 HR 固件包",
+  "hrFota.modeDual": "左右双文件 (.bin)",
+  "hrFota.modeSingle": "单文件 (.bin)",
+  "hrFota.leftBin": "左耳固件 (.bin)",
+  "hrFota.rightBin": "右耳固件 (.bin)",
+  "hrFota.unifiedBin": "通用 HR 固件 (.bin)",
+  "hrFota.chooseBin": "选择 .bin",
+  "hrFota.dropBinDual": "拖入洛达 HR .bin 文件（支持同时拖入左右耳两个文件）。",
+  "hrFota.dropBinSingle": "拖入洛达 HR .bin 文件。",
+  "hrFota.shaValid": "SHA-256 校验通过",
+  "hrFota.shaBad": "SHA-256 校验失败",
+  "hrFota.swappedWarn": "文件名疑似左右放反 (L / R)。",
+  "hrFota.autoMapHint": "系统会通过 RACE 自动将左右耳固件路由至主/副耳。",
+  "hrFota.swapLr": "互换左 ↔ 右",
+  "hrFota.officialServer": "BullSuper 官方 OTA 服务器",
+  "hrFota.officialFound": "已获取官方固件",
+  "hrFota.noOfficial": "官方服务器暂无对应固件包",
+  "hrFota.downloadOfficialLr": "下载并加载官方 L + R .bin",
+  "hrFota.downloadOfficialSingle": "下载并加载官方 .bin",
+  "hrFota.copyDirectUrl": "复制直链地址",
+  "hrFota.openRawJson": "查看原始 JSON",
+  "hrFota.step2": "2 · 打开洛达 RACE OTA 通道",
+  "hrFota.raceDesc":
+    "BullSuper 日常控制走 SPP 0x1101，刷机则需打开耳机的洛达 RACE 通道 (0099-aabbccddeeff)。请取出双耳后点击下方按钮连接。",
+  "hrFota.openDemoRace": "打开演示 RACE 通道",
+  "hrFota.openRaceSpp": "打开 RACE OTA (SPP)",
+  "hrFota.raceViaBle": "通过 BLE 打开 RACE",
+  "hrFota.macBridge": "macOS 蓝牙桥接",
+  "hrFota.raceLive": "RACE 通道已就绪",
+  "hrFota.checkRaceLinked": "双耳已在 RACE OTA 通道互联",
+  "hrFota.openRaceAbove": "请先在上方打开 RACE OTA 通道。",
+  "hrFota.partnerNotAnswering":
+    "副耳无响应 —— 请将双耳取出充电仓后点击「重新检测」。",
+  "hrFota.checkSides": "已识别左右耳主副角色",
+  "hrFota.sidesAuto": "打开 RACE 通道后将自动识别。",
+  "hrFota.sidesConfirmed":
+    "当前主耳为{side} —— L/R 固件包将自动精准路由至对应耳机。",
+  "hrFota.sidesBlocked":
+    "无法确认主耳声道，为防刷错已锁定双文件刷机。",
+  "hrFota.checkBattery": "双耳电量 ≥ {min}%",
+  "hrFota.batteryNotReported": "暂未读取到电量。",
+  "hrFota.checkPkgs": "HR 固件包校验通过且芯片匹配",
+  "hrFota.chooseBothBins": "请同时选择左耳与右耳 .bin 文件。",
+  "hrFota.chooseSingleBin": "请选择 HR .bin 固件文件。",
+  "hrFota.pkgsPassed": "SHA-256 校验通过 · 防跨方案（悦虎）误刷保护已通过。",
+  "hrFota.ackBody":
+    "我已了解刷入 HR 固件的风险。刷机前系统会自动备份名称、序列号与 EQ 设置，刷机完成重启前我将保持双耳在仓外。",
+  "hrFota.step3": "3 · 刷入固件",
+  "hrFota.flashBtn": "刷入固件并重启双耳",
+  "hrFota.stepVerify": "校验",
+  "hrFota.stepErase": "擦除",
+  "hrFota.stepWrite": "写入",
+  "hrFota.stepIntegrity": "完整性",
+  "hrFota.stepCommit": "生效",
+
+  // Firmware Tab (full dictionary ready for FirmwareTab.tsx)
+  "firmware.installedEyebrow": "当前设备",
+  "firmware.currentFirmware": "已安装固件",
+  "firmware.chip": "芯片",
+  "firmware.product": "产品",
+  "firmware.protocol": "协议",
+  "firmware.hardware": "硬件版本",
+  "firmware.otaVersion": "OTA 版本",
+  "firmware.project": "项目代号",
+  "firmware.sdk": "SDK 版本",
+  "firmware.build": "编译信息",
+  "firmware.flyccFeed": "FlyCC 源",
+  "firmware.officialFlyccOta": "FlyCC 官方 OTA",
+  "firmware.checkOfficialUpdate": "检查官方固件更新",
+  "firmware.officialCheckHint":
+    "实时查询 FlyCC 官方服务器匹配 {project} 的固件（支持 Pro 3、Pro 2 V5.3/V5.2、AirPods 4、AirPods Max）。",
+  "firmware.officialUpdateAvailable": "发现官方新固件",
+  "firmware.officialServerChecked": "已完成官方服务器检查",
+  "firmware.upToDate": "已是最新",
+  "firmware.pkgDualLr": "双耳独立 L+R 包",
+  "firmware.pkgSingleRofs": "单机头戴固件包",
+  "firmware.pkgUnifiedTws": "TWS 通用固件包",
+  "firmware.downloadOfficialLr": "下载并加载官方 L + R .bin",
+  "firmware.downloadOfficialSingle": "下载并加载官方 .bin",
+  "firmware.downloading": "正在下载 {label}{pct}",
+  "firmware.onBudSha256": "耳机端 SHA-256 校验",
+  "firmware.verifySha256": "校验 SHA-256",
+  "firmware.reverify": "重新校验",
+  "firmware.hashingFlash": "正在计算 Flash 哈希…",
+  "firmware.verifyHint":
+    "通过 RACE 0x0431 直接读取双耳 CM4 与 ROFS 分区哈希，核验是否已刷入最新社区固件。",
+  "firmware.statusLatest": "已是最新 · 社区最新版固件",
+  "firmware.statusOutdated": "有可用更新 · 当前为旧版社区固件",
+  "firmware.statusStock": "已校验 · 官方原厂固件",
+  "firmware.statusUnrecognized": "自定义或未收录固件",
+  "firmware.statusUnsupported": "当前固件不支持端侧 SHA-256 校验",
+  "firmware.bothBudsMatch": "双耳哈希完全一致",
+  "firmware.partnerMismatch": "副耳哈希不一致",
+  "firmware.loadLatest": "加载最新版 {code}",
+  "firmware.partitionDigests": "分区 SHA-256 摘要",
+  "firmware.bleWarning":
+    "当前通过 BLE GATT (Beta) 连接。设置、均衡器与 SHA-256 校验均支持 BLE；如需刷入完整 1.6 MB 固件，请优先使用标准蓝牙 RFCOMM 连接。",
+  "firmware.offlineHint":
+    "连接耳机后可读取当前固件版本；离线状态下也可浏览与本地解析校验固件包。",
+  "firmware.unpatchedTitle": "当前为原厂 865.10 固件，iOS 弹窗开关无法保存。",
+  "firmware.unpatchedBody":
+    "可在下方一键加载推荐的 865.10.ULTRA 固件修复 iOS 弹窗；写入前会自动校验 SHA-256 与目标芯片。",
+  "firmware.catalogEyebrow": "固件库",
+  "firmware.catalogMatchedEyebrow": "固件库 · 已匹配 {target}",
+  "firmware.catalogTitle": "官方与社区精选固件",
+  "firmware.allModels": "全部机型",
+  "firmware.forMyBuds": "适配我的耳机 ({target})",
+  "firmware.noMatchingBuilds":
+    "固件库暂未收录匹配 {target} 的固件。其他方案或机型的固件已自动隐藏，防止误刷。",
+  "firmware.recommended": "推荐版本",
+  "firmware.officialStockRevert": "官方原厂 / 回退版本",
+  "firmware.otherCommunityMods": "其他社区改包",
+  "firmware.badgeOfficial": "官方原版",
+  "firmware.badgeCommunityMod": "社区优化版",
+  "firmware.badgeMod": "改包",
+  "firmware.whatsNew": "本版更新内容",
+  "firmware.auditionChimes": "试听提示音",
+  "firmware.details": "查看详情",
+  "firmware.detailsWithChimes": "查看详情与 {n} 段提示音试听",
+  "firmware.useCustomUploader": "手动选择本地文件",
+  "firmware.loadAndVerify": "一键加载并校验",
+  "firmware.loadedGoToFlash": "已加载并校验 · 去刷机",
+  "firmware.loadingPct": "加载中{pct}",
+  "firmware.forOtherModel": "仅限 {model}",
+  "firmware.vendorMirror": "原厂镜像直链",
+  "firmware.showingMatchedOnly":
+    "仅显示匹配 {project} 的固件（已自动隐藏 {count} 个其他机型固件以防跨型号误刷）。",
+  "firmware.prNote":
+    "社区固件通过 Pull Request 提交至 src/lib/models.ts，并附带版本号、目标芯片与 SHA-256。",
+  "firmware.openPrs": "查看 PR",
+  "firmware.eyebrowMax": "单机 FOTA（AirPods Max）",
+  "firmware.eyebrowAb1562": "双耳 AB1562 TWS FOTA",
+  "firmware.eyebrowTws": "双耳 TWS FOTA",
+  "firmware.updateFirmware": "刷入固件",
+  "firmware.stepPackage": "1 · 固件包",
+  "firmware.dropOrPickTitle": "从上方固件库一键加载，或拖入本地 .bin 文件",
+  "firmware.dropOrPickDesc":
+    "纯本地校验：SHA-256、目标芯片与分区搬移表，文件不会上传到任何服务器。",
+  "firmware.chooseFile": "选择本地文件",
+  "firmware.useDemoPkg": "加载演示固件包",
+  "firmware.fromCatalog": "来自 AirReps 固件库",
+  "firmware.dualLrPaired": "已配对 L + R 双文件",
+  "firmware.removePackage": "移除固件包",
+  "firmware.hashingParsing": "正在解析并计算 SHA-256…",
+  "firmware.shaMismatch": "SHA-256 校验失败：文件已损坏或被篡改",
+  "firmware.shaCatalogMismatch": "与固件库记录的 SHA-256 不一致",
+  "firmware.shaVerifiedCatalog": "SHA-256 校验通过 · 与固件库完全一致",
+  "firmware.shaVerified": "SHA-256 校验通过",
+  "firmware.version": "版本",
+  "firmware.targetChip": "目标芯片",
+  "firmware.board": "板级型号",
+  "firmware.compression": "压缩方式",
+  "firmware.regionHashes": "分区哈希数",
+  "firmware.colSource": "源偏移",
+  "firmware.colLength": "长度",
+  "firmware.colDestination": "目标地址",
+  "firmware.nvdmWarning":
+    "此固件包含 NVDM 配置结构变更，刷机后部分耳机设置可能会恢复出厂。",
+  "firmware.stepPreflight": "2 · 刷前安全检查",
+  "firmware.checkMaxReady": "头戴式耳机已就绪 (AirPods Max)",
+  "firmware.checkBothBudsLinked": "双耳已在仓外且主副耳已互联",
+  "firmware.connectFirst": "请先连接耳机。",
+  "firmware.needsTbConnection": "需要连接悦虎 (TigerBuilder / FlyCC) 耳机。",
+  "firmware.singleUnitActive": "单机洛达 FOTA 模式已就绪。",
+  "firmware.partnerRelayUp": "副耳中继正常。",
+  "firmware.partnerNotAnswering": "副耳无响应。",
+  "firmware.checkBatteryMax": "电量 ≥ {min}%",
+  "firmware.checkBatteryBoth": "双耳电量均 ≥ {min}%",
+  "firmware.batteryNoReading": "尚未读取到耳机电量，刷机前需确认双耳电量。",
+  "firmware.refreshBattery": "刷新电量",
+  "firmware.checkChipAb1562": "目标芯片匹配 (AB1562)",
+  "firmware.checkChipMax": "目标芯片匹配 (Airoha FOTA)",
+  "firmware.checkChipAb1571": "目标芯片匹配 (AB1571)",
+  "firmware.noChipTag": "固件包未标注芯片型号",
+  "firmware.choosePackage": "请先选择固件包。",
+  "firmware.checkProjectMatches": "机型 / 项目代号匹配 ({project})",
+  "firmware.checkProjectValid": "机型 / 项目代号有效",
+  "firmware.packageVerified": "固件包已通过校验。",
+  "firmware.projectMismatch": "项目代号不匹配 —— 已阻止跨型号刷机。",
+  "firmware.checkShaCatalog": "SHA-256 与固件库一致",
+  "firmware.checkSha": "SHA-256 校验通过",
+  "firmware.ackText":
+    "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
+  "firmware.stepFlash": "3 · 刷入固件",
+  "firmware.flashRebootHeadset": "刷入固件并重启头戴耳机",
+  "firmware.flashRebootBoth": "刷入固件并重启双耳",
+  "firmware.flashFirmware": "刷入固件",
+  "firmware.stepVerify": "校验",
+  "firmware.stepErase": "擦除",
+  "firmware.stepWrite": "写入",
+  "firmware.stepIntegrity": "完整性",
+  "firmware.stepCommit": "生效",
+  "firmware.pageWrites": "已写入 {written}/{total} 页",
+  "firmware.stagedNotice": "双耳均已写入并校验通过，点击下方按钮立即生效并重启。",
+  "firmware.discard": "放弃更新",
+  "firmware.commitReboot": "生效并重启",
+};
+
+export const MESSAGES: Record<Locale, Record<MessageKey, string>> = {
+  en: EN,
+  zh: ZH,
+};
+
+export function translate(
+  locale: Locale,
+  key: MessageKey,
+  params?: Record<string, string | number>,
+): string {
+  const dict = MESSAGES[locale] ?? MESSAGES.en;
+  let template: string = dict[key] ?? MESSAGES.en[key] ?? key;
+  if (!params) return template;
+  for (const [k, v] of Object.entries(params)) {
+    template = template.replaceAll(`{${k}}`, String(v));
+  }
+  return template;
+}
+
+export function detectInitialLocale(opts?: {
+  storage?: Pick<Storage, "getItem"> | null;
+  navigatorLanguage?: string | null;
+  navigatorLanguages?: readonly string[] | null;
+}): Locale {
+  const storage =
+    opts && "storage" in opts
+      ? opts.storage
+      : typeof window !== "undefined"
+        ? (() => {
+            try {
+              return window.localStorage;
+            } catch {
+              return null;
+            }
+          })()
+        : null;
+
+  if (storage) {
+    try {
+      const saved = storage.getItem(LOCALE_STORAGE_KEY);
+      if (saved === "en" || saved === "zh") return saved;
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  const navLang =
+    opts && "navigatorLanguage" in opts
+      ? opts.navigatorLanguage
+      : typeof navigator !== "undefined"
+        ? navigator.language
+        : null;
+  const navLangs =
+    opts && "navigatorLanguages" in opts
+      ? opts.navigatorLanguages
+      : typeof navigator !== "undefined"
+        ? navigator.languages
+        : null;
+
+  const candidate = navLang || navLangs?.[0] || "";
+  if (candidate.toLowerCase().startsWith("zh")) return "zh";
+  return "en";
+}
+
+export interface I18nContextValue {
+  locale: Locale;
+  setLocale: (next: Locale) => void;
+  toggleLocale: () => void;
+  t: (key: MessageKey, params?: Record<string, string | number>) => string;
+}
+
+const DEFAULT_CTX: I18nContextValue = {
+  locale: "en",
+  setLocale: () => {},
+  toggleLocale: () => {},
+  t: (key, params) => translate("en", key, params),
+};
+
+const I18nContext = createContext<I18nContextValue>(DEFAULT_CTX);
+
+export function I18nProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(
+    () => initialLocale ?? detectInitialLocale(),
+  );
+
+  const setLocale = useCallback((next: Locale) => {
+    setLocaleState(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleLocale = useCallback(() => {
+    setLocale(locale === "en" ? "zh" : "en");
+  }, [locale, setLocale]);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+    }
+  }, [locale]);
+
+  const t = useCallback(
+    (key: MessageKey, params?: Record<string, string | number>) =>
+      translate(locale, key, params),
+    [locale],
+  );
+
+  const value = useMemo<I18nContextValue>(
+    () => ({ locale, setLocale, toggleLocale, t }),
+    [locale, setLocale, toggleLocale, t],
+  );
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n(): I18nContextValue {
+  return useContext(I18nContext);
+}
+
+/** Minimal pill toggle (`EN | 中文`) for the header bar. */
+export function LanguageToggle({ className }: { className?: string }) {
+  const { locale, setLocale, t } = useI18n();
+  return (
+    <div
+      role="group"
+      aria-label={t("header.languageAria")}
+      className={cx(
+        "inline-flex flex-none items-center rounded-full border border-line bg-surface/80 p-0.5 text-[12px] leading-none",
+        className,
+      )}
+    >
+      <button
+        type="button"
+        aria-pressed={locale === "en"}
+        onClick={() => setLocale("en")}
+        className={cx(
+          "cursor-pointer rounded-full px-2 py-1 font-medium transition-colors",
+          locale === "en"
+            ? "bg-white/[0.12] text-ink"
+            : "text-ink-3 hover:text-ink-2",
+        )}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        aria-pressed={locale === "zh"}
+        onClick={() => setLocale("zh")}
+        className={cx(
+          "cursor-pointer rounded-full px-2 py-1 font-medium transition-colors",
+          locale === "zh"
+            ? "bg-white/[0.12] text-ink"
+            : "text-ink-3 hover:text-ink-2",
+        )}
+      >
+        中文
+      </button>
+    </div>
+  );
+}

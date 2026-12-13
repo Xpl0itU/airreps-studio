@@ -1,5 +1,5 @@
 /* Thumb-2 Assembly Trampolines for AACP Unknown-Opcode & Partner AWS RX Hooks
- * Compiled with -DTARGET_865 or -DTARGET_705 via preprocessor (.S). */
+ * Compiled with -DTARGET_865, -DTARGET_705, or -DTARGET_605 via preprocessor (.S). */
 .syntax unified
 .thumb
 .text
@@ -9,6 +9,11 @@
   #define AACP_UNK_RESUME  0x0825752B
   #define AACP_UNK_FMT     0x060B6DCA
   #define AWS_RX_RESUME    0x08258521
+#elif defined(TARGET_605) || defined(TARGET_S605)
+  #define AACP_FREE_EXIT   0x08259435
+  #define AACP_UNK_RESUME  0x08259595
+  #define AACP_UNK_FMT     0x060B8E18
+  #define AWS_RX_RESUME    0x0825A565
 #else
   #define AACP_FREE_EXIT   0x0825A90D
   #define AACP_UNK_RESUME  0x0825AA77
