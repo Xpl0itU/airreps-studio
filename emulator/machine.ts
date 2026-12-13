@@ -94,15 +94,11 @@ export interface BreakHit {
 
 export class BootRejected extends Error {}
 
-type Region =
-  | { kind: "flash" }
-  | { kind: "sysram" }
-  | { kind: "ram2" }
-  | { kind: "dsp" }
-  | { kind: "ppb" }
-  | { kind: "cachectl" }
-  | { kind: "mmio" }
-  | { kind: "unmapped" };
+// Region codes (Task BE: region() runs on every bus access; returning
+// a small int instead of a fresh { kind } object removes a per-access
+// allocation from the interpreter hot loop. Same classification.)
+const R_FLASH = 0, R_SYSRAM = 1, R_RAM2 = 2, R_DSP = 3,
+  R_PPB = 4, R_CACHECTL = 5, R_MMIO = 6, R_UNMAPPED = 7;
 
 export class Ab1571Machine implements Bus {
   core: Cm4Core;
@@ -290,17 +286,17 @@ export class Ab1571Machine implements Bus {
 
   // ---- region decode -------------------------------------------------------
 
-  private region(addr: number): Region {
-    if (addr >= FLASH_XIP_BASE && addr < FLASH_XIP_BASE + FLASH_SIZE) return { kind: "flash" };
-    if (addr < FLASH_SIZE) return { kind: "flash" }; // masked alias 0x00000000..
+  private region(addr: number): number {
+    if (addr >= FLASH_XIP_BASE && addr < FLASH_XIP_BASE + FLASH_SIZE) return R_FLASH;
+    if (addr < FLASH_SIZE) return R_FLASH; // masked alias 0x00000000..
     const phys = addr & 0x0fffffff;
-    if (phys >= 0x04000000 && phys < 0x04030000) return { kind: "sysram" };
-    if (phys >= RAM2_PHYS && phys < RAM2_PHYS + RAM2_SIZE) return { kind: "ram2" };
-    if (phys >= DSP_SYSRAM_PHYS && phys < DSP_SYSRAM_PHYS + DSP_SYSRAM_SIZE) return { kind: "dsp" };
-    if (addr >= 0xe000e000 && addr < 0xe000f000) return { kind: "ppb" };
-    if (addr >= 0xe0180000 && addr < 0xe01a0000) return { kind: "cachectl" };
-    if ((addr >= 0x40000000 && addr < 0x60000000) || (addr >= 0xa0000000 && addr < 0xb0000000)) return { kind: "mmio" };
-    return { kind: "unmapped" };
+    if (phys >= 0x04000000 && phys < 0x04030000) return R_SYSRAM;
+    if (phys >= RAM2_PHYS && phys < RAM2_PHYS + RAM2_SIZE) return R_RAM2;
+    if (phys >= DSP_SYSRAM_PHYS && phys < DSP_SYSRAM_PHYS + DSP_SYSRAM_SIZE) return R_DSP;
+    if (addr >= 0xe000e000 && addr < 0xe000f000) return R_PPB;
+    if (addr >= 0xe0180000 && addr < 0xe01a0000) return R_CACHECTL;
+    if ((addr >= 0x40000000 && addr < 0x60000000) || (addr >= 0xa0000000 && addr < 0xb0000000)) return R_MMIO;
+    return R_UNMAPPED;
   }
 
   /** Map the source-built boot region (exactly 0x14000 bytes) at
@@ -317,12 +313,45 @@ export class Ab1571Machine implements Bus {
       return this.bootRegionImage[addr - 0x08000000];
     }
     const off = (addr - IMAGE_XIP_BASE) >>> 0;
-    const page = Math.floor(off / 4096);
-    const ov = this.flashOverlay.get(page);
-    if (ov) return ov[off % 4096];
+    // Fast path (Task BE): with no overlay pages the Map lookup can
+    // only miss, so go straight to the raw image. Same result.
+    if (this.flashOverlay.size !== 0) {
+      const page = Math.floor(off / 4096);
+      const ov = this.flashOverlay.get(page);
+      if (ov) return ov[off % 4096];
+    }
     const raw = this.rawImage;
     if (!raw || off >= raw.length) return 0xff;
     return raw[off];
+  }
+
+  /**
+   * Multi-byte flash read (Task BE fast path): when no overlay page
+   * exists and the whole range sits inside one backing store (the
+   * boot region or the raw image), read it directly; anything else
+   * (overlay present, a range straddling a store boundary or the end
+   * of the raw image) falls back to the per-byte path, byte for byte
+   * identical.
+   */
+  private flashRead(addr: number, size: number): number {
+    if (this.flashOverlay.size === 0) {
+      if (this.bootRegionImage && addr >= 0x08000000 && addr + size <= 0x08014000) {
+        let v = 0;
+        const o = addr - 0x08000000;
+        for (let i = 0; i < size; i++) v |= this.bootRegionImage[o + i] << (8 * i);
+        return v >>> 0;
+      }
+      const raw = this.rawImage;
+      const off = (addr - IMAGE_XIP_BASE) >>> 0;
+      if (raw && off + size <= raw.length) {
+        let v = 0;
+        for (let i = 0; i < size; i++) v |= raw[off + i] << (8 * i);
+        return v >>> 0;
+      }
+    }
+    let v = 0;
+    for (let i = 0; i < size; i++) v |= this.flashByte(addr + i) << (8 * i);
+    return v >>> 0;
   }
   private flashWriteByte(addr: number, v: number): void {
     const off = (addr - IMAGE_XIP_BASE) >>> 0;
@@ -364,12 +393,11 @@ export class Ab1571Machine implements Bus {
 
   fetch16(addr: number): number {
     addr = addr >>> 0;
-    const r = this.region(addr);
-    switch (r.kind) {
-      case "flash": return this.flashByte(addr) | (this.flashByte(addr + 1) << 8);
-      case "sysram": return this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, 2);
-      case "ram2": return this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, 2);
-      case "dsp": return this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, 2);
+    switch (this.region(addr)) {
+      case R_FLASH: return this.flashRead(addr, 2);
+      case R_SYSRAM: return this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, 2);
+      case R_RAM2: return this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, 2);
+      case R_DSP: return this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, 2);
       default:
         throw new BusFault("mem", addr, `Instruction fetch from non-executable/unmapped address 0x${addr.toString(16)}`);
     }
@@ -377,27 +405,25 @@ export class Ab1571Machine implements Bus {
 
   read(addr: number, size: 1 | 2 | 4): { value: number; wait: number } {
     addr = addr >>> 0;
-    const r = this.region(addr);
-    const note = (value: number): void => {
-      if (this.watches.length) this.noteAccess(addr, size, false, value);
-    };
-    switch (r.kind) {
-      case "flash": {
-        let v = 0;
-        for (let i = 0; i < size; i++) v |= this.flashByte(addr + i) << (8 * i);
-        note(v);
-        return { value: v >>> 0, wait: 1 }; // flash data-read wait (timing-model §3)
+    // Watchpoint note, inlined at each return (Task BE: the previous
+    // per-call `note` closure allocated on every bus read).
+    const watched = this.watches.length !== 0;
+    switch (this.region(addr)) {
+      case R_FLASH: {
+        const v = this.flashRead(addr, size);
+        if (watched) this.noteAccess(addr, size, false, v);
+        return { value: v, wait: 1 }; // flash data-read wait (timing-model §3)
       }
-      case "sysram": { const v = this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size); note(v); return { value: v, wait: 0 }; }
-      case "ram2": { const v = this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size); note(v); return { value: v, wait: 0 }; }
-      case "dsp": { const v = this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size); note(v); return { value: v, wait: 0 }; }
-      case "ppb": { const v = this.ppbRead(addr, size); note(v); return { value: v, wait: 0 }; }
-      case "cachectl": { const v = this.mmioStore.get((addr & ~3) >>> 0) ?? 0; note(v); return { value: v, wait: 0 }; }
-      case "mmio": {
+      case R_SYSRAM: { const v = this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_RAM2: { const v = this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_DSP: { const v = this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_PPB: { const v = this.ppbRead(addr, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_CACHECTL: { const v = this.mmioStore.get((addr & ~3) >>> 0) ?? 0; if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_MMIO: {
         this.logMmio(addr, size, false);
         const modelled = this.peripherals.read(addr, this.core.cycles);
         const v = modelled ?? (this.mmioStore.get((addr & ~3) >>> 0) ?? 0);
-        note(v);
+        if (watched) this.noteAccess(addr, size, false, v);
         return { value: v, wait: 1 };
       }
       default:
@@ -408,21 +434,20 @@ export class Ab1571Machine implements Bus {
   write(addr: number, size: 1 | 2 | 4, value: number): { wait: number } {
     addr = addr >>> 0;
     if (this.watches.length) this.noteAccess(addr, size, true, value);
-    const r = this.region(addr);
-    switch (r.kind) {
-      case "flash": {
+    switch (this.region(addr)) {
+      case R_FLASH: {
         for (let i = 0; i < size; i++) this.flashWriteByte(addr + i, value >> (8 * i));
         return { wait: 10 }; // flash program wait placeholder (timing-model §3)
       }
-      case "sysram": this.ramWrite(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size, value); return { wait: 0 };
-      case "ram2": this.ramWrite(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size, value); return { wait: 0 };
-      case "dsp":
+      case R_SYSRAM: this.ramWrite(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size, value); return { wait: 0 };
+      case R_RAM2: this.ramWrite(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size, value); return { wait: 0 };
+      case R_DSP:
         this.ramWrite(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size, value);
         if (this.dspEvents.length < 10000) this.dspEvents.push({ cycle: this.core.cycles, addr, value });
         return { wait: 0 };
-      case "ppb": this.ppbWrite(addr, size, value); return { wait: 0 };
-      case "cachectl": this.mmioStore.set((addr & ~3) >>> 0, value >>> 0); return { wait: 0 };
-      case "mmio":
+      case R_PPB: this.ppbWrite(addr, size, value); return { wait: 0 };
+      case R_CACHECTL: this.mmioStore.set((addr & ~3) >>> 0, value >>> 0); return { wait: 0 };
+      case R_MMIO:
         this.logMmio(addr, size, true);
         if (!this.peripherals.write(addr, size, value, this.core.cycles)) {
           this.mmioStore.set((addr & ~3) >>> 0, value >>> 0);
@@ -508,6 +533,16 @@ export class Ab1571Machine implements Bus {
   }
 
   private selectPendingException(): number | null {
+    // Fast path (Task BE): Cm4Core.run() polls this before every
+    // instruction. When nothing is pending anywhere — the overwhelming
+    // common case — the full scan below can only return null, so say
+    // so after an 8-word check instead of walking all 240 IRQ lines
+    // and allocating the candidate list per instruction.
+    if (!this.systickPending && !this.pendsvPending) {
+      let any = 0;
+      for (let w = 0; w < 8; w++) any |= this.nvicPending[w] & this.nvicEnable[w];
+      if (any === 0) return null;
+    }
     const cur = this.core.ipsr;
     const curPrio = cur === 0 ? 256 : cur === 2 ? -2 : cur === 3 ? -1 : cur >= 16 ? this.nvicPrio[cur - 16] : this.sysPrio(cur);
     const candidates: { exc: number; prio: number }[] = [];

@@ -117,6 +117,12 @@ export function xtensaCanonicalAddress(addr: number): number {
 export class XtensaSparseMemory implements XtensaMemory {
   private pages = new Map<number, Uint8Array>();
   private external: { base: number; size: number; mem: XtensaMemory }[] = [];
+  // Last-page cache (Task BE): accesses cluster on one page (fetch,
+  // stack, data), so remembering the most recent page turns most
+  // Map lookups into a field compare. Pages are never evicted or
+  // replaced once created, so the cached entry cannot go stale.
+  private lastPageIdx = -1;
+  private lastPage: Uint8Array | null = null;
 
   addExternal(base: number, size: number, mem: XtensaMemory): void {
     this.external.push({ base: xtensaCanonicalAddress(base), size, mem });
@@ -131,19 +137,32 @@ export class XtensaSparseMemory implements XtensaMemory {
 
   private page(addr: number, create: boolean): Uint8Array | null {
     const idx = Math.floor(addr / PAGE_SIZE);
+    if (idx === this.lastPageIdx) {
+      if (this.lastPage !== null || !create) return this.lastPage;
+      // Cached miss with creation requested: fall through and create.
+    }
     let p = this.pages.get(idx);
     if (!p && create) {
       p = new Uint8Array(PAGE_SIZE);
       this.pages.set(idx, p);
     }
+    this.lastPageIdx = idx;
+    this.lastPage = p ?? null;
     return p ?? null;
   }
 
   loadBytes(base: number, bytes: Uint8Array): void {
     base = xtensaCanonicalAddress(base);
-    for (let i = 0; i < bytes.length; i++) {
-      const p = this.page(base + i, true)!;
-      p[(base + i) % PAGE_SIZE] = bytes[i];
+    // Page-chunked copy (Task BE): same bytes land in the same pages
+    // as the previous per-byte loop, without a Map lookup per byte.
+    let i = 0;
+    while (i < bytes.length) {
+      const addr = base + i;
+      const p = this.page(addr, true)!;
+      const o = addr % PAGE_SIZE;
+      const n = Math.min(PAGE_SIZE - o, bytes.length - i);
+      p.set(bytes.subarray(i, i + n), o);
+      i += n;
     }
   }
 
@@ -167,6 +186,18 @@ export class XtensaSparseMemory implements XtensaMemory {
     addr = xtensaCanonicalAddress(addr);
     const e = this.ext(addr);
     if (e) return e.mem.read(addr, size);
+    // Same-page fast path (Task BE): identical bytes and identical
+    // fault behaviour — a missing page, or a range crossing into one,
+    // takes the per-byte path, which faults at the same address.
+    const o = addr % PAGE_SIZE;
+    if (o + size <= PAGE_SIZE) {
+      const p = this.page(addr, false);
+      if (p) {
+        let v = 0;
+        for (let i = 0; i < size; i++) v |= p[o + i] << (8 * i);
+        return v >>> 0;
+      }
+    }
     let v = 0;
     for (let i = 0; i < size; i++) v |= this.byteRead(addr + i) << (8 * i);
     return v >>> 0;
@@ -176,6 +207,12 @@ export class XtensaSparseMemory implements XtensaMemory {
     addr = xtensaCanonicalAddress(addr);
     const e = this.ext(addr);
     if (e) { e.mem.write(addr, size, value); return; }
+    const o = addr % PAGE_SIZE;
+    if (o + size <= PAGE_SIZE) {
+      const p = this.page(addr, true)!;
+      for (let i = 0; i < size; i++) p[o + i] = (value >>> (8 * i)) & 0xff;
+      return;
+    }
     for (let i = 0; i < size; i++) this.byteWrite(addr + i, (value >>> (8 * i)) & 0xff);
   }
 
@@ -183,7 +220,18 @@ export class XtensaSparseMemory implements XtensaMemory {
   readBytes(addr: number, len: number): Uint8Array {
     addr = xtensaCanonicalAddress(addr);
     const out = new Uint8Array(len);
-    for (let i = 0; i < len; i++) out[i] = this.byteRead(addr + i);
+    // Page-chunked (Task BE): a missing page faults at the first byte
+    // of its chunk, exactly where the per-byte loop faulted.
+    let i = 0;
+    while (i < len) {
+      const a = addr + i;
+      const p = this.page(a, false);
+      if (!p) throw new XtensaFault("bus", 0, `Xtensa read from unmapped address 0x${a.toString(16)}`, a);
+      const o = a % PAGE_SIZE;
+      const n = Math.min(PAGE_SIZE - o, len - i);
+      out.set(p.subarray(o, o + n), i);
+      i += n;
+    }
     return out;
   }
 }
@@ -241,11 +289,20 @@ export const XTENSA_CYCLE_MODEL: Record<string, number> = {
   "moveqz.s": 3, "movnez.s": 3, "movltz.s": 3, "movgez.s": 3, "movf.s": 3, "movt.s": 3,
 };
 
+const cycleCostCache = new Map<string, number>();
+
 export function xtensaCycleCost(mnemonic: string): number {
+  // Memoised (Task BE): stepOne asks for the cost of every executed
+  // instruction, and the mnemonic set is small and closed. The first
+  // lookup per mnemonic runs the exact original computation.
+  const hit = cycleCostCache.get(mnemonic);
+  if (hit !== undefined) return hit;
   const c = XTENSA_CYCLE_MODEL[mnemonic];
-  if (c !== undefined) return c;
-  if (mnemonic.startsWith("mul.") || mnemonic.startsWith("mula.") || mnemonic.startsWith("umul.")) return 2;
-  return 1;
+  const cost = c !== undefined ? c
+    : (mnemonic.startsWith("mul.") || mnemonic.startsWith("mula.") || mnemonic.startsWith("umul.")) ? 2
+    : 1;
+  cycleCostCache.set(mnemonic, cost);
+  return cost;
 }
 
 // ---------------------------------------------------------------- decode
