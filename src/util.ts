@@ -86,12 +86,21 @@ export function resolveModel(
   if (opts?.isAirPodsMax) {
     return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
   }
-  const versionOrCompany = firmwareVersion || opts?.fotaCompany || null;
+  const versionOrCompany = [opts?.fotaCompany, firmwareVersion]
+    .filter((s): s is string => Boolean(s && s.trim()))
+    .join(" ");
   if (versionOrCompany) {
-    if (/(?:^|[._\s-])(?:H20|H25|H230)(?:$|[._\s-])|\b152\.\d+\.230\./i.test(versionOrCompany)) {
+    if (
+      /(?:^|[._\s-])(?:H20|H22|H25|H230)(?:$|[._\s-])|\bV?152\.\d+\.(?:20|22|230)\./i.test(
+        versionOrCompany,
+      )
+    ) {
       return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
     }
-    const urls = getFlyccFotaUrls(versionOrCompany);
+    const urls = getFlyccFotaUrls(
+      firmwareVersion || opts?.fotaCompany || "",
+      opts?.fotaCompany,
+    );
     if (urls) {
       if (urls.project === "S62" || urls.project === "S65") {
         return SUPPORTED_MODELS.find((m) => m.id === "airpods4-v3-tb") ?? null;

@@ -106,6 +106,8 @@ const EN = {
   "connect.connectBle": "Connect via BLE (Beta)",
   "connect.connectingBridge": "Connecting via Bridge…",
   "connect.connectBridge": "Connect via macOS Bridge",
+  "connect.bridgeDetectedReady":
+    "macOS Bridge v{version} running · Ready to connect",
   "connect.macHint":
     "On macOS, try BLE (Beta) first (for Airoha AB1562AE & Huilian 0xFFF0), or use the lightweight macOS Bridge for Pro 2 V5.2 TB (#1) and V5.4 Huilian (#6).",
   "connect.bleHint":
@@ -1130,6 +1132,7 @@ const ZH: Record<MessageKey, string> = {
   "connect.connectBle": "通过 BLE 连接 (Beta)",
   "connect.connectingBridge": "正在通过桥接连接…",
   "connect.connectBridge": "通过 macOS 蓝牙桥接连接",
+  "connect.bridgeDetectedReady": "macOS 蓝牙桥接 v{version} 运行中 · 可直接连接",
   "connect.macHint":
     "在 macOS 上可先尝试 BLE (Beta)（适用于洛达 AB1562AE 及慧联 0xFFF0），或使用轻量级 macOS 蓝牙桥接连接 Pro 2 V5.2 悦虎 (#1) 与 V5.4 慧联 (#6)。",
   "connect.bleHint":

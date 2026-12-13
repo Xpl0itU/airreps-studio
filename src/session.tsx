@@ -165,6 +165,7 @@ interface SessionContextValue {
   support: WebSerialSupport;
   bleSupport: WebSerialSupport;
   isMacOs: boolean;
+  bridgeDetected: { version: string; deviceCount: number } | null;
   bridgeNeedsSetup: boolean;
   bridgeDevices: BridgeDeviceInfo[];
   session: Session | null;
@@ -348,6 +349,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     checkWebBluetoothSupport(),
   );
   const [isMacOs] = useState<boolean>(() => isMacOsHost());
+  const [bridgeDetected, setBridgeDetected] = useState<{
+    version: string;
+    deviceCount: number;
+  } | null>(null);
   const [bridgeNeedsSetup, setBridgeNeedsSetup] = useState(false);
   const [bridgeDevices, setBridgeDevices] = useState<BridgeDeviceInfo[]>([]);
   const [session, setSession] = useState<Session | null>(null);
@@ -591,6 +596,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           let chosenId = opts.bridgeDeviceId;
           if (!chosenId) {
             const probe = await probeLocalBridge();
+            setBridgeDetected({
+              version: probe.version,
+              deviceCount: probe.devices.length,
+            });
             setBridgeNeedsSetup(false);
             if (probe.devices.length === 0) {
               setBridgeDevices([]);
@@ -735,16 +744,30 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           }
         }
         if (e instanceof BridgeUnavailableError) {
+          setBridgeDetected(null);
           setBridgeNeedsSetup(true);
           setBridgeDevices([]);
         } else if (!isUserCancel(e)) {
           setConnectError(errorMessage(e));
+          if (kind === "webserial" && isMacOs) {
+            void probeLocalBridge({ connectTimeoutMs: 450, openTimeoutMs: 1200 })
+              .then((res) => {
+                setBridgeDetected({
+                  version: res.version,
+                  deviceCount: res.devices.length,
+                });
+                setBridgeNeedsSetup(false);
+              })
+              .catch(() => {
+                setBridgeDetected(null);
+              });
+          }
         }
       } finally {
         setConnecting(null);
       }
     },
-    [commitSession, connecting, pushLog, toast],
+    [commitSession, connecting, isMacOs, pushLog, toast],
   );
 
   const disconnect = useCallback(async () => {
@@ -974,11 +997,51 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [fotaLock]);
 
+  // On macOS, detect an already-running local AirReps Bridge once on mount & window focus
+  // so clicking the primary Connect button routes straight through Bridge instead of hitting
+  // Web Serial's IOBluetooth port-open error.
+  useEffect(() => {
+    if (!isMacOs || session) return;
+    let cancelled = false;
+    let inFlight = false;
+    const probe = async () => {
+      if (inFlight || cancelled) return;
+      inFlight = true;
+      try {
+        const res = await probeLocalBridge({
+          connectTimeoutMs: 450,
+          openTimeoutMs: 1200,
+        });
+        if (!cancelled) {
+          setBridgeDetected({
+            version: res.version,
+            deviceCount: res.devices.length,
+          });
+          setBridgeNeedsSetup(false);
+        }
+      } catch {
+        if (!cancelled) setBridgeDetected(null);
+      } finally {
+        inFlight = false;
+      }
+    };
+    void probe();
+    const onFocus = () => {
+      void probe();
+    };
+    window.addEventListener("focus", onFocus);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [isMacOs, session]);
+
   const value = useMemo<SessionContextValue>(
     () => ({
       support,
       bleSupport,
       isMacOs,
+      bridgeDetected,
       bridgeNeedsSetup,
       bridgeDevices,
       session,
@@ -1016,6 +1079,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       support,
       bleSupport,
       isMacOs,
+      bridgeDetected,
       bridgeNeedsSetup,
       bridgeDevices,
       session,
