@@ -1,0 +1,30 @@
+{
+ "comment": "Declared layout of flash phys [0, 0x14000) for the source-built boot region (tools/bootregion_build.py). Every byte of the region comes from exactly one entry: the registry data asset, the assembled code extent, or a declared erased extent (erased flash reads 0xFF; the capture shows these extents erased \u2014 runs of 0xFF measured at intake, not assumed).",
+ "region_length": 81920,
+ "extents": [
+  {
+   "kind": "registry",
+   "start": 0,
+   "end": 576,
+   "source": "src/data/bootregion-registry.json"
+  },
+  {
+   "kind": "erased",
+   "start": 576,
+   "end": 12288,
+   "fill": 255
+  },
+  {
+   "kind": "code",
+   "start": 12288,
+   "end": 50416,
+   "source": "src/boot/boot_*.S"
+  },
+  {
+   "kind": "erased",
+   "start": 50416,
+   "end": 81920,
+   "fill": 255
+  }
+ ]
+}

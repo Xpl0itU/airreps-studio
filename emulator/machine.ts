@@ -117,6 +117,14 @@ export class Ab1571Machine implements Bus {
   pkg: EmuFotaPackage | null = null;
   rawImage: Uint8Array | null = null;
   private flashOverlay = new Map<number, Uint8Array>(); // page index -> 4 KiB
+  // Flash phys [0, 0x14000): the registry page + first-stage
+  // bootloader. No FOTA package contains it (every mover destination
+  // is >= 0x14000), so by default it reads back as erased flash —
+  // the corpus gap that parked the AH4 boot. setBootRegion() maps
+  // the source-built region (decomp/tools/bootregion_build.py
+  // output); the region is reconstruction-only and is never a
+  // flash target. Null = erased (pre-dump behaviour).
+  bootRegionImage: Uint8Array | null = null;
   private sysram = new Uint8Array(SYSRAM_SIZE);
   private ram2 = new Uint8Array(RAM2_SIZE);
   private dspRam = new Uint8Array(DSP_SYSRAM_SIZE);
@@ -295,7 +303,19 @@ export class Ab1571Machine implements Bus {
     return { kind: "unmapped" };
   }
 
+  /** Map the source-built boot region (exactly 0x14000 bytes) at
+   * flash phys [0, 0x14000). Pass null to restore erased reads. */
+  setBootRegion(bytes: Uint8Array | null): void {
+    if (bytes !== null && bytes.length !== 0x14000) {
+      throw new Error(`boot region must be exactly 0x14000 bytes, got 0x${bytes.length.toString(16)}`);
+    }
+    this.bootRegionImage = bytes;
+  }
+
   private flashByte(addr: number): number {
+    if (this.bootRegionImage && addr >= 0x08000000 && addr < 0x08014000) {
+      return this.bootRegionImage[addr - 0x08000000];
+    }
     const off = (addr - IMAGE_XIP_BASE) >>> 0;
     const page = Math.floor(off / 4096);
     const ov = this.flashOverlay.get(page);

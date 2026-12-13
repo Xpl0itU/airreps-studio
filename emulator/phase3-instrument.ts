@@ -20,25 +20,31 @@
  * Milestones: the sysram host-init entry (0x04000120) and the
  * flash channel-send wrapper (0x081D10BC).
  *
- * STATE (2026-12-13): the stock boot parks at the phys-0 resource
- * table fault (see docs/fault-model.md, Task AH4 section) before
- * any connection lifecycle exists, so today every suspect count
- * is 0 and the run ends with that fault. The runner prints the
- * counts either way — when the corpus gap is closed (a dump of
- * flash phys [0, 0x14000) from real hardware), this same runner
- * is the Phase 3 entry point: extend the milestone set with the
- * connection-lifecycle functions as they are characterised, and
+ * STATE (2026-12-13, Task AU): the corpus gap is closed — the
+ * maintainer's dump of flash phys [0, 0x14000) was taken, the
+ * region was rebuilt from source (decomp/src/boot/ +
+ * decomp/src/data/bootregion-registry.json), and this runner now
+ * maps the BUILD OUTPUT (decomp/build/bootregion/bootregion.bin)
+ * when it exists. The registry fault is gone: the index builds,
+ * the searches succeed, and the boot's furthest point is now a
+ * status poll in sysram (0x04001696 polls MMIO 0xA0070044; see
+ * docs/fault-model.md, Task AU addendum) — still before any
+ * connection lifecycle exists, so every suspect count remains 0
+ * for now. The runner prints the counts either way: extend the
+ * milestone set with the connection-lifecycle functions as they
+ * are characterised, and
  * the suspects' first hits become the reproduction evidence.
  *
  * Usage: node phase3-instrument.mjs [budgetCycles]
  * (bundle with esbuild like the other emulator tools).
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Ab1571Machine } from "./machine";
 
 const PKG = resolve(process.cwd(), "public", "firmware", "V310.1.865.10_fota.bin");
 const RAW = resolve(process.cwd(), "..", "firmware", "unpacked_V310.1.865.10_fota.bin.raw");
+const BOOTREGION = resolve(process.cwd(), "decomp", "build", "bootregion", "bootregion.bin");
 
 export const SUSPECTS = {
   rhos_retry_check: 0x081fa390,
@@ -55,6 +61,12 @@ export function runPhase3Instrument(budgetCycles = 120_000_000): {
 } {
   const m = new Ab1571Machine();
   m.loadImage(new Uint8Array(readFileSync(PKG)), new Uint8Array(readFileSync(RAW)));
+  if (existsSync(BOOTREGION)) {
+    m.setBootRegion(new Uint8Array(readFileSync(BOOTREGION)));
+    console.log("phase3 instrument: source-built boot region mapped");
+  } else {
+    console.log("phase3 instrument: no boot-region build output; region reads erased");
+  }
   m.boot();
   const hx = (n: number) => "0x" + (n >>> 0).toString(16);
   m.addBreak(SUSPECTS.rhos_retry_check, 64);

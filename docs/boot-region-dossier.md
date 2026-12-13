@@ -278,6 +278,91 @@ a **separate corpus gap** (also absent from every package),
 noted here because it means the registry's own log strings,
 which would name the records, are not in hand either.
 
+### 2.5 Reconciled against the S865 dump (2026-12-13)
+
+The dump arrived (the maintainer's Studio dump of a real S865
+bud; stored with the corpus outside the repo as
+`bootregion_s865_V310.1.865.10.bin`, exactly 0x14000 bytes,
+SHA-256 `2bc618c59d04f4f2cfc1bd9d6396b638c6423be61c44004d7da22c897a0479a2`).
+Sections 2.1–2.4 above are the static prediction, kept as
+written; this section is the reconciliation. The headline:
+**the predicted format was right in every field** — and the
+quick preliminary parse that seemed to contradict it (ids
+apparently at +0x01, "DUMMYEND" apparently at phys 0x211) was
+an artefact of a defect in the capture itself, not a different
+format.
+
+**The capture is frame-shifted by the dumper.** The Studio
+dumper (`src/lib/dumper.ts`) parses the RACE
+STORAGE_READ_PAGE (0x0403) response as a 7-byte header
+[status, storageType, pageCount, addr(4)] + 256 data bytes.
+Real hardware returns an 8-byte header (one extra byte, value
+0x00 in all 320 pages of this capture, between the address
+field and the data). The virtual device
+(`emulator/virtualDevice.ts`) models the same 7-byte layout
+the library assumes, so the library's own round-trip test
+cannot see the defect. Net effect on every page of every
+real-hardware Studio dump (this one and the earlier preset
+dumps alike): file byte 0 of each page is the spurious header
+byte (0x00), file bytes 1..255 are the true page bytes
+0..254, and **the true byte 255 of each page is absent from
+the file** — 320 bytes of the region are not in the capture
+at all. The intake parser (`decomp/tools/bootregion_parse.py`)
+undoes the shift per page (a single global +1 shift would be
+wrong: it would fill each hole with the next page's spurious
+byte) and recovers the missing bytes by the rules in §9.
+
+**The reconciled table.** 11 data records; the terminator is
+at slot 11 (phys 0x210), exactly where the format puts it.
+Every field outside {id, base, size} — +0x04, +0x08, +0x10,
++0x18…+0x2C — is **zero in all 11 records and in the
+terminator** (whose bytes past the magic pair are also zero).
+§2.2's "owned by the boot stage" is therefore refined: in
+this build those fields are reserved-zero; no boot-stage data
+hides in them. The record spans **tile flash [0x1000,
+0x800000) exactly** — no gaps, no overlaps; the only span no
+record covers is the registry page itself, matching
+range_check's first-page rule (§2.4).
+
+| Slot | id | base (XIP) | size | span (phys) | app consumer |
+|---|---|---|---|---|---|
+| 0 | 0 | 0x08001000 | 0x1000 | [0x1000, 0x2000) | registered only |
+| 1 | 8 | 0x08002000 | 0x1000 | [0x2000, 0x3000) | registered only |
+| 2 | 1 | 0x08003000 | 0x10000 | [0x3000, 0x13000) | registered only |
+| 3 | 3 | 0x081CA000 | 0x23E000 | [0x1CA000, 0x408000) | init channel-engine config (the CM4 region itself) |
+| 4 | 4 | 0x08014000 | 0x1B6000 | [0x14000, 0x1CA000) | CCNI shared staging (the DSP0 region) |
+| 5 | 6 | 0x084B1000 | 0x33F000 | [0x4B1000, 0x7F0000) | fallback chain / fn 0x0823AD38 |
+| 6 | 7 | 0x087F0000 | 0x10000 | [0x7F0000, 0x800000) | region-table builder |
+| 7 | 15 | 0x08408000 | 0x20000 | [0x408000, 0x428000) | region-table builder (the NVDM region) |
+| 8 | 9 | 0x0846F000 | 0x42000 | [0x46F000, 0x4B1000) | structured config table (ROFS + FOTA staging) |
+| 9 | 10 | 0x08428000 | 0x47000 | [0x428000, 0x46F000) | none in the app image |
+| 10 | 16 | 0x08013000 | 0x1000 | [0x13000, 0x14000) | none in the app image |
+
+Acceptance against §8 step 1: terminator at the predicted
+slot ✓; ids unique ✓; registered set {0,1,3,4,8,9} ⊆ records
+✓; every consumer key in §3 {0,1,3,4,6,7,8,9,15} present ✓.
+Two records (ids 10, 16) have no app consumer — platform-enum
+records the app never looks up; id 16's span is the boot
+region's own last page. One §3 nuance the dump sharpens: the
+"6/7/8 fallback chain" description stands, but the heaviest
+key-6 consumer (fn 0x0823AD38, case 0x0A) computes
+get_base(6) − 0x08000000 and get_size(6) into a RAM2 table —
+it requires the base in XIP form, which is also what proves
+record 5's recovered top byte (0x08): of all 256 candidates
+for the byte the capture lost at phys 0xFF, only 0x08 makes
+the base XIP-form *and* completes the exact flash tiling
+(the intake parser proves this by enumeration, §9).
+
+**Region layout as measured** (the §5 predictions scored in
+§9): [0, 0x240) registry; [0x240, 0x3000) erased;
+[0x3000, 0xC4F0) the first-stage bootloader (code + rodata,
+§9); [0xC4F0, 0x14000) erased. Phys 0x10000 is erased, so
+§5's ambiguous-literal hypothesis (a structure at 0x10000)
+is **retired**. Of §1.7's DSP low-pointer candidates, phys
+0xC0 lands exactly on record 4's id word; the rest land on
+erased or mid-record bytes — not decisive, and the
+DSP-private reading gains weight.
+
 ---
 
 ## 3. The key space — what the records are
@@ -486,3 +571,157 @@ like the stock packages' role in the source-only builds).
 Safety: this region joins the bootloader class under the
 standing rule — reconstruction only, no modification work, and
 nothing in this plan produces a flashable artifact.
+
+## 9. Completion — the region as source (Task AU, 2026-12-13)
+
+The §8 plan has landed, with two deviations forced by the
+evidence, recorded here rather than silently absorbed:
+
+1. **The gate compares against the reconstruction, not the raw
+   capture.** §8 step 4 assumed the capture would be a complete
+   byte image. It is not: the dumper's frame defect (§2.5)
+   means the capture lacks the true byte 255 of every page.
+   The build gate is therefore: build output ==
+   **reconstruction** byte-for-byte, where the reconstruction
+   is the capture with the shift undone and each missing byte
+   recovered by a stated rule or explicitly flagged. A
+   byte-compare against the raw file would be meaningless —
+   the file's own bytes are shifted.
+2. **The ledger is `decomp/ledger-bootregion.json`**, a
+   separate file with the same schema as `ledger.json`, so the
+   boot region's entries (and its different evidence basis)
+   never mix into the app segment's build.
+
+**Pipeline (all under `decomp/tools/`).**
+`bootregion_parse.py` — intake: verifies size/SHA-256, undoes
+the per-page frame shift, recovers holes by extent rules,
+parses the registry with §2's format and mechanises the §8
+step-1 acceptance (all pass; §2.5). `bootregion_recover.py` —
+the remaining holes, by the channels below.
+`bootregion_census.py` — census of the code extent into
+`decomp/census-bootregion.json`. `bootregion_gen.py` — emits
+the source tree. `bootregion_build.py` — the gate.
+
+**The 320 missing bytes: 211 proven, 109 enumerated.**
+Recovery rules, each mechanical: erased-extent (a hole inside
+a measured ≥16-byte run of 0xFF is 0xFF) — 170; corpus-match
+(the hole's 33-byte context occurs in the S865/S705/S605 app
+images — shared IoT SDK library code — with every occurrence
+agreeing) — 24; constant-extent — 4; string-forced (the byte
+completes a word/format token of the string table with
+exactly one possible character, or is the NUL terminator of a
+complete CRLF-terminated string) — 11; registry-tiling (the
+phys-0xFF byte, §2.5) — 1; pool-usage (the word 0xA2020000:
+11 read-modify-write users at offsets 0x200–0x304, and the
+only candidate block containing the app's known CKSYS
+register 0xA2020250) — 1. The remaining **109 bytes** (103 in
+code, 4 literal-pool top bytes narrowed to a candidate set, 2
+in strings) are **not uniquely determined by this capture**:
+a Thumb-2 opcode byte admits ~200 decode-consistent values,
+and no corpus copy of the bootloader-specific functions
+exists. Each is recorded in
+`decomp/build/bootregion/holes.json` (and in the ledger for
+the 103 in function spans) with its surviving candidate set;
+the reconstruction carries the first surviving candidate,
+marked as a choice, never as a recovery. **A re-capture with
+the dumper's header parse corrected retires all 109 at once**
+— every byte is then read directly, and the new capture must
+agree with all 211 proven bytes and land inside every
+candidate set, which makes the re-capture self-verifying.
+Fixing `src/lib/dumper.ts` (and the virtual device's response
+model, which mirrors the wrong header) is the one
+Studio-side follow-up this task leaves behind; it was out of
+this task's scope and is flagged for the maintainer.
+
+**Census outcome.** The code extent [0x3000, 0xC4F0) holds
+the Airoha IoT SDK first-stage bootloader (its own strings:
+`bl_fota_process`, "Begin FOTA upgrade", "FOTA upgrade
+complete", "Jump to addr %x"; build stamp 2026/10/12,
+`IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1`, board
+`ab157x_evb`): **149 functions** (75 leaves) by the
+span-partition census, a string table at [0x918C, 0x9EAA),
+pattern/data tables at [0x9EAA, 0xA30A), and a trailing data
+block at [0xC150, 0xC4F0). The entry at phys 0x3000 is the
+reset code (loads SP from a literal, `cpsid i`, calls through
+pointer slots) — §5's "executor of the mover table… lives in
+[0, 0x14000)" is confirmed in substance, with the measured
+correction that the code is 0x94F0 bytes starting at 0x3000,
+not a near-full region: [0x240, 0x3000) and [0xC4F0, 0x14000)
+are erased (≈ 52.7% of the region). No separate
+partition-layout block exists — the registry is what the
+Studio preset's name refers to. §5's vector-table row stays
+refuted (phys 0 is record data, word0 = id 0, as predicted);
+the 0x10000 structure row is retired (§2.5); the DSP-pointer
+row stays open with the DSP-private reading favoured.
+
+**Source tree.** The registry is the data asset
+`decomp/src/data/bootregion-registry.json` (records as
+{id, base, size}; generated from the parse by
+`bootregion_gen.py`). The code extent is
+`decomp/src/boot/boot_*.S` (one file per 0x1000 band; each
+function a `.text.func_<vma>` section) plus
+`decomp/src/boot/extents.json` declaring the four extents
+(registry / erased / code / erased). Function bodies are at
+tier **asm-bytes**: the recovered bytes as `.byte` rows with
+the full disassembly as comments (pool words as `.word`).
+This is the residue tier, entered deliberately: emitting
+instruction-level assembly — let alone C — for functions
+whose bytes are partly undecided would bake guesses into
+code. Promotion to instruction-level .S and then C follows
+the standard ladder once a re-capture retires the 109
+uncertain bytes; that promotion tranche is what remains of
+this region's decompilation.
+
+**The gate.** `bootregion_build.py` assembles the .S bands
+with the pinned Arm GNU toolchain, links every section at
+its VMA, emits the registry from the asset, fills the erased
+extents, and composes exactly 0x14000 bytes.
+`--verify`: **PASS — byte-identical to the reconstruction.**
+The build reads nothing from the capture or the corpus; the
+capture's filename occurs in exactly one file in the repo,
+the intake parser (grep-verified across tools, tests and
+build paths; the dossier's mentions are provenance text, not
+read paths).
+
+**Boot acceptance (emulator, build output mapped).** The
+machine gained `setBootRegion()` (`emulator/machine.ts`);
+default (null) keeps the erased behaviour and the AH4 pins.
+On the mapped configuration (`emulator/bootregion.test.ts`):
+build_index **returns 0** (descriptor at 0x04024694 reads
+built=1, count=11, registered-key count=6); **search(3) is
+found** — two searches (get_base at insn 1,421,852, get_size
+at 1,421,899) with no fault; all nine type-2 channel sends
+complete; **zero fault events and zero asserts over the full
+120M-cycle budget** (and over a 240M-cycle diagnostic run).
+The §7 refinement-2 re-check is **closed**: under erased
+flash the builder did fail as statically predicted (returned
+−5, built flag 0) — but it leaves count=85 and a valid index
+pointer (0x1420B610) in the descriptor, and the consumer path
+that calls search(3) does not gate on the built flag, so the
+search ran over the 85-entry all-0xFFFFFFFF index and
+diverged. Both the static prediction and the AH4 trace were
+right; the firmware's missing-table behaviour is a latent
+robustness bug that only an absent table triggers.
+
+**New furthest point.** The mapped boot does not park in a
+fault handler any more; it settles into a sysram status poll
+— the loop at 0x04001696 reading MMIO **0xA0070044** (sampled
+at pc 0x0400169C, thread mode), consuming the rest of the
+budget at a steady 15M instructions per 30M cycles. The
+sysram host-init task is not reached in this configuration:
+under erased flash it ran only because the fault path
+scheduled it. Characterising the 0xA0070044 contract (which
+peripheral, which bit, what posts it) is the next
+emulator-fidelity item, of the same class as AH4's completion
+contracts. The Phase-3 instrument, re-run on the mapped
+configuration, reports the nine sends and zero RHOS/AWS
+suspect hits — the connection lifecycle is still ahead of
+the furthest point, but the registry wall in front of it is
+gone. Detail: `emulator/docs/fault-model.md`, Task AU
+addendum.
+
+**Safety.** Unchanged and absolute: this region is
+reconstruction-only. The build output exists so the emulator
+can map the region from source; nothing here is a flash
+target, and the bootloader segment stays untouchable for
+modification.

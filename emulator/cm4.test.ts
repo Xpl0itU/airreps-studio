@@ -476,9 +476,19 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // and its probe load at 0x081E5A82 reads 0x1C20B608: a
     // MemManage fault. The handler's path gives the host-init task
     // its slice (it arms the gate), then parks in its RAM delay
-    // loop for the rest of the budget. Settling evidence: a dump
-    // of flash phys [0, 0x14000) from a real AB1571AM device.
-    // Pinned so any change is deliberate.
+    // loop for the rest of the budget. Settling evidence was a
+    // dump of flash phys [0, 0x14000) from a real AB1571AM device:
+    // it has since been taken and the region rebuilt from source
+    // (Task AU) — this pin covers the ERASED configuration (the
+    // machine default, no region mapped), which is unchanged; the
+    // mapped configuration is pinned in bootregion.test.ts (the
+    // search succeeds there, and the boot's furthest point moves
+    // to a status poll in sysram). Task AU also resolved why the
+    // search runs at all here: build_index DID fail cleanly
+    // (returned -5, built flag 0) but left count=85 and a valid
+    // index pointer in the descriptor at 0x04024694, and the
+    // consumer path that calls search(3) does not gate on the
+    // built flag. Pinned so any change is deliberate.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();

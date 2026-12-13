@@ -480,6 +480,63 @@ build returning 0 and search(3) found, and the erased-flash
 run should be re-examined against the −5/−3 prediction. The
 settling evidence is unchanged.
 
+**Addendum (Task AU, 2026-12-13) — the re-check is closed,
+and the furthest point has moved.** The dump was taken (the
+maintainer's S865 bud, Studio dump button) and the region was
+rebuilt from source (docs/boot-region-dossier.md §9); the
+machine maps the build output via `setBootRegion()` (default
+null = the erased behaviour pinned above, unchanged).
+
+*Re-check resolution.* A descriptor watchpoint on the erased
+run shows the descriptor at 0x04024694, at the moment
+search(3) is entered (insn 1,428,164), reading: built flag
+**0**, count **0x55 (85)**, index pointer **0x1420B610**,
+registered-key pointer/count 0. The builder therefore DID
+fail exactly as the static analysis predicted — it inserted
+all 85 pseudo-records (the count field walks 0→85 across
+insns ~1,069,638–1,071,633), detected the duplicate keys and
+returned −5 — but the −5 path clears only the built flag and
+the registered-key pointer; it leaves count=85 and a valid
+index pointer behind, and the consumer path that calls
+get_base(3) does not gate on the built flag (nor does the
+wrapper chain check the build's return). The search then ran
+over the 85-entry all-0xFFFFFFFF index and diverged to the
+0x1C20B608 probe. Static prediction and dynamic trace were
+both right; the divergence is a latent firmware robustness
+bug that fires only when the table is absent — on hardware
+the table exists, so it never fires there.
+
+*Mapped configuration (pinned in bootregion.test.ts).* With
+the source-built region mapped: build_index returns 0
+(descriptor: built=1, count=11, index 0x1420B610,
+registered-key array 0x083222E4, count 6); search(3) runs
+twice — get_base at insn 1,421,852 (lr 0x081E5C03), get_size
+at 1,421,899 (lr 0x081E5C2B) — both found, no fault; the nine
+type-2 channel sends complete; **zero fault events, zero
+assert entries** over the full 120M-cycle budget (verified
+again over 240M cycles). The boot no longer parks in the
+MemManage handler. Its new furthest point is a **status
+poll**: after ~15.1M instructions the boot settles into the
+sysram loop whose body at 0x04001696 reads MMIO
+**0xA0070044** every iteration (sampled pc 0x0400169C,
+ipsr 0 — thread mode), advancing at a steady 15,000,000
+instructions per 30M cycles for the rest of the budget. The
+log-level byte stays 1 and the sysram host-init task
+(0x04000120) is never entered in this configuration — under
+erased flash it ran only because the fault-handler path
+scheduled it; with the table present, bring-up reaches this
+poll first and waits on a condition the peripheral models do
+not yet post. Characterising the 0xA0070044 contract (which
+peripheral block 0xA0070000 is, which bit the loop tests,
+what hardware event posts it) is the next fidelity item, of
+the same class as the AH4 completion contracts: it must be
+read off the firmware's checks before any model is written,
+not guessed. The Phase-3 instrument, re-run on the mapped
+configuration, reports channel_send_wrapper 9 and zero hits
+on all three RHOS/AWS suspects — no connection lifecycle
+exists yet for them to fire on, but the wall in front of it
+is now this poll, not the registry.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -504,3 +561,12 @@ peripherals.test.ts pins the four AH4 peripheral contracts
 ready status, upload completion status). Escalation and lockup
 remain exercised by the fault-injection tests; the stock boot no
 longer reaches them.
+bootregion.test.ts pins the Task AU mapped configuration:
+setBootRegion length validation, erased-by-default reads vs
+mapped registry reads (slot 3 base 0x081CA000 at phys 0x9C,
+terminator magic at phys 0x210), and the boot acceptance —
+descriptor built=1 / count=11 / registered keys 6, the two
+search(3) hits at insns 1,421,852 and 1,421,899, nine channel
+sends, zero faults, and the furthest-point pin (60,120,648
+instructions at the 120M-cycle budget, parked at 0x0400169C,
+host-init not entered, log-level byte 1).

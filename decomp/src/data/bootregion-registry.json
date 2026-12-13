@@ -1,0 +1,73 @@
+{
+ "comment": "The AB1571AM resource registry, flash phys [0, 0x240): 11 records of 0x30 bytes + the DUMMYEND terminator slot. Record format (from the app's registry code \u2014 build_index 0x081E5AC8, search 0x081E5A68, get_base 0x081E5BF8, get_size 0x081E5C20 in the stock S865 image): +0x00 u32 id (the sort/search key), +0x0C u32 base (XIP form), +0x14 u32 size; every other field is zero in the capture (asserted by tools/bootregion_parse.py at intake). The record spans tile flash [0x1000, 0x800000) exactly; the registry page itself is the one span no record covers. Source asset for the source-built boot region (tools/bootregion_build.py); the capture it was parsed from is evidence only and is not a build input.",
+ "record_size": 48,
+ "terminator": {
+  "slot": 11,
+  "magic": "DUMMYEND"
+ },
+ "registered_keys": [
+  0,
+  1,
+  3,
+  4,
+  8,
+  9
+ ],
+ "records": [
+  {
+   "id": 0,
+   "base": "0x08001000",
+   "size": "0x00001000"
+  },
+  {
+   "id": 8,
+   "base": "0x08002000",
+   "size": "0x00001000"
+  },
+  {
+   "id": 1,
+   "base": "0x08003000",
+   "size": "0x00010000"
+  },
+  {
+   "id": 3,
+   "base": "0x081ca000",
+   "size": "0x0023e000"
+  },
+  {
+   "id": 4,
+   "base": "0x08014000",
+   "size": "0x001b6000"
+  },
+  {
+   "id": 6,
+   "base": "0x084b1000",
+   "size": "0x0033f000"
+  },
+  {
+   "id": 7,
+   "base": "0x087f0000",
+   "size": "0x00010000"
+  },
+  {
+   "id": 15,
+   "base": "0x08408000",
+   "size": "0x00020000"
+  },
+  {
+   "id": 9,
+   "base": "0x0846f000",
+   "size": "0x00042000"
+  },
+  {
+   "id": 10,
+   "base": "0x08428000",
+   "size": "0x00047000"
+  },
+  {
+   "id": 16,
+   "base": "0x08013000",
+   "size": "0x00001000"
+  }
+ ]
+}

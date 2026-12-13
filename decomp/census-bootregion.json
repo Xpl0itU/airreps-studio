@@ -1,0 +1,2977 @@
+{
+ "summary": {
+  "segment": {
+   "base": 134217728,
+   "length": 38128,
+   "raw_offset": 12288,
+   "image": "bootregion reconstruction (S865)"
+  },
+  "function_count_total": 149,
+  "leaf_count": 75,
+  "uncertain_bytes_total": 109,
+  "uncertain_bytes_in_code": 103,
+  "data_extents": [
+   {
+    "kind": "strings",
+    "start": 37260,
+    "end": 40618
+   },
+   {
+    "kind": "gap-data",
+    "start": 40618,
+    "end": 41738
+   },
+   {
+    "kind": "trailing-data",
+    "start": 49488,
+    "end": 50416
+   }
+  ]
+ },
+ "layout": {
+  "region": {
+   "phys_base": 0,
+   "length": 81920,
+   "xip_base": 134217728
+  },
+  "registry": {
+   "start": 0,
+   "end": 576,
+   "note": "records + DUMMYEND terminator; source asset decomp/src/data/bootregion-registry.json"
+  },
+  "erased": [
+   {
+    "start": 576,
+    "end": 12288
+   },
+   {
+    "start": 50416,
+    "end": 81920
+   }
+  ],
+  "code": {
+   "start": 12288,
+   "end": 50416
+  },
+  "data_extents_in_code": [
+   {
+    "kind": "strings",
+    "start": 37260,
+    "end": 40618
+   },
+   {
+    "kind": "gap-data",
+    "start": 40618,
+    "end": 41738
+   },
+   {
+    "kind": "trailing-data",
+    "start": 49488,
+    "end": 50416
+   }
+  ],
+  "functions_partition_code": true
+ },
+ "functions": [
+  {
+   "address": 134230016,
+   "size": 68,
+   "leaf": false,
+   "calls": [
+    134230094,
+    134245288
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "entry"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08003000",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230084,
+   "size": 4,
+   "leaf": false,
+   "calls": [
+    134230084
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08003044",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230088,
+   "size": 6,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08003048",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230094,
+   "size": 194,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800304e",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230288,
+   "size": 100,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08003110",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230388,
+   "size": 44,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08003174",
+   "caller_count": 5,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230432,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080031a0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230448,
+   "size": 76,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080031b0",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230524,
+   "size": 52,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080031fc",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    12799
+   ]
+  },
+  {
+   "address": 134230576,
+   "size": 60,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08003230",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230636,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800326c",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230638,
+   "size": 102,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800326e",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230740,
+   "size": 40,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080032d4",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134230780,
+   "size": 1060,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080032fc",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    13055,
+    13311,
+    13567,
+    13823,
+    14079
+   ]
+  },
+  {
+   "address": 134231840,
+   "size": 2078,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08003720",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    14335,
+    14591,
+    14847,
+    15103,
+    15359,
+    15615,
+    15871,
+    16127
+   ]
+  },
+  {
+   "address": 134233918,
+   "size": 134,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08003f3e",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134234052,
+   "size": 48,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08003fc4",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134234100,
+   "size": 56,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08003ff4",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    16383
+   ]
+  },
+  {
+   "address": 134234156,
+   "size": 64,
+   "leaf": false,
+   "calls": [
+    134264840,
+    134264856
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800402c",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134234220,
+   "size": 56,
+   "leaf": false,
+   "calls": [
+    134264840,
+    134264856
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800406c",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134234276,
+   "size": 96,
+   "leaf": false,
+   "calls": [
+    134230388,
+    134253340
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080040a4",
+   "caller_count": 3,
+   "uncertain_bytes": [
+    16639
+   ]
+  },
+  {
+   "address": 134234372,
+   "size": 16,
+   "leaf": false,
+   "calls": [
+    134234276
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004104",
+   "caller_count": 4,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134234388,
+   "size": 1228,
+   "leaf": false,
+   "calls": [
+    134230288,
+    134230388,
+    134234052,
+    134234100,
+    134253340,
+    134253368,
+    134259528,
+    134259724,
+    134260852,
+    134264760
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004114",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    16895,
+    17151,
+    17407,
+    17663
+   ]
+  },
+  {
+   "address": 134235616,
+   "size": 736,
+   "leaf": false,
+   "calls": [
+    134230636,
+    134244404
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080045e0",
+   "caller_count": 11,
+   "uncertain_bytes": [
+    17919,
+    18175,
+    18431
+   ]
+  },
+  {
+   "address": 134236352,
+   "size": 112,
+   "leaf": false,
+   "calls": [
+    134235616
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080048c0",
+   "caller_count": 3,
+   "uncertain_bytes": [
+    18687
+   ]
+  },
+  {
+   "address": 134236464,
+   "size": 42,
+   "leaf": false,
+   "calls": [
+    134236352
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004930",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134236506,
+   "size": 86,
+   "leaf": false,
+   "calls": [
+    134236464
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800495a",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134236592,
+   "size": 80,
+   "leaf": false,
+   "calls": [
+    134236464,
+    134236506
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080049b0",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    18943
+   ]
+  },
+  {
+   "address": 134236672,
+   "size": 62,
+   "leaf": false,
+   "calls": [
+    134236506,
+    134236592
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004a00",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134236734,
+   "size": 6,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004a3e",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134236740,
+   "size": 88,
+   "leaf": false,
+   "calls": [
+    134235616
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004a44",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134236828,
+   "size": 440,
+   "leaf": false,
+   "calls": [
+    134230576,
+    134234372,
+    134235616,
+    134236506,
+    134236592,
+    134236672,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004a9c",
+   "caller_count": 3,
+   "uncertain_bytes": [
+    19199,
+    19455
+   ]
+  },
+  {
+   "address": 134237268,
+   "size": 52,
+   "leaf": false,
+   "calls": [
+    134236828
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004c54",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134237320,
+   "size": 88,
+   "leaf": false,
+   "calls": [
+    134235616
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004c88",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134237408,
+   "size": 160,
+   "leaf": false,
+   "calls": [
+    134235616,
+    134237320
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004ce0",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    19711
+   ]
+  },
+  {
+   "address": 134237568,
+   "size": 24,
+   "leaf": false,
+   "calls": [
+    134237320
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004d80",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134237592,
+   "size": 24,
+   "leaf": false,
+   "calls": [
+    134237320
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004d98",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134237616,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08004db0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134237618,
+   "size": 238,
+   "leaf": false,
+   "calls": [
+    134234220,
+    134251812,
+    134251852,
+    134251876,
+    134252068,
+    134264840,
+    134264908,
+    134265420
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004db2",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    19967
+   ]
+  },
+  {
+   "address": 134237856,
+   "size": 328,
+   "leaf": false,
+   "calls": [
+    134244528,
+    134265044,
+    134265524
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004ea0",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    20223
+   ]
+  },
+  {
+   "address": 134238184,
+   "size": 304,
+   "leaf": false,
+   "calls": [
+    134234220,
+    134234372,
+    134252120,
+    134252512,
+    134252672,
+    134253368,
+    134264908,
+    134265420,
+    134266888
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08004fe8",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    20479,
+    20735
+   ]
+  },
+  {
+   "address": 134238488,
+   "size": 88,
+   "leaf": false,
+   "calls": [
+    134264840,
+    134264856,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005118",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134238576,
+   "size": 124,
+   "leaf": false,
+   "calls": [
+    134264840,
+    134264856,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005170",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134238700,
+   "size": 50,
+   "leaf": false,
+   "calls": [
+    134267200
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080051ec",
+   "caller_count": 3,
+   "uncertain_bytes": [
+    20991
+   ]
+  },
+  {
+   "address": 134238750,
+   "size": 286,
+   "leaf": false,
+   "calls": [
+    134230432,
+    134238700,
+    134253368,
+    134264760,
+    134264840,
+    134264856,
+    134264908,
+    134265044,
+    134267200
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800521e",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    21247
+   ]
+  },
+  {
+   "address": 134239036,
+   "size": 128,
+   "leaf": false,
+   "calls": [
+    134238700,
+    134238750,
+    134253368,
+    134267200
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800533c",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134239164,
+   "size": 424,
+   "leaf": false,
+   "calls": [
+    134230388,
+    134237408,
+    134259892,
+    134264840,
+    134264856,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080053bc",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    21503,
+    21759
+   ]
+  },
+  {
+   "address": 134239588,
+   "size": 244,
+   "leaf": false,
+   "calls": [
+    134230576,
+    134234372,
+    134235616,
+    134236672,
+    134236828,
+    134239164,
+    134253312,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005564",
+   "caller_count": 4,
+   "uncertain_bytes": [
+    22015
+   ]
+  },
+  {
+   "address": 134239832,
+   "size": 296,
+   "leaf": false,
+   "calls": [
+    134230388,
+    134237408,
+    134259892,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005658",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    22271
+   ]
+  },
+  {
+   "address": 134240128,
+   "size": 468,
+   "leaf": false,
+   "calls": [
+    134230740,
+    134235616,
+    134236464,
+    134236828,
+    134237268,
+    134239832,
+    134240596,
+    134241512,
+    134241636,
+    134241686,
+    134241864,
+    134253340,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005780",
+   "caller_count": 4,
+   "uncertain_bytes": [
+    22527,
+    22783
+   ]
+  },
+  {
+   "address": 134240596,
+   "size": 48,
+   "leaf": false,
+   "calls": [
+    134239588,
+    134240128
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08005954",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134240644,
+   "size": 868,
+   "leaf": false,
+   "calls": [
+    134234276,
+    134235616,
+    134236352,
+    134236734,
+    134240596
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005984",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    23039,
+    23295,
+    23551
+   ]
+  },
+  {
+   "address": 134241512,
+   "size": 124,
+   "leaf": false,
+   "calls": [
+    134230740,
+    134239588,
+    134240128,
+    134241864,
+    134253340,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08005ce8",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    23807
+   ]
+  },
+  {
+   "address": 134241636,
+   "size": 50,
+   "leaf": false,
+   "calls": [
+    134239588,
+    134240128
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08005d64",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134241686,
+   "size": 48,
+   "leaf": false,
+   "calls": [
+    134239588,
+    134240128
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08005d96",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134241734,
+   "size": 130,
+   "leaf": false,
+   "calls": [
+    134235616,
+    134238488,
+    134239832
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08005dc6",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    24063
+   ]
+  },
+  {
+   "address": 134241864,
+   "size": 28,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08005e48",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134241892,
+   "size": 632,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08005e64",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242524,
+   "size": 10,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080060dc",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242534,
+   "size": 32,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080060e6",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242566,
+   "size": 76,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08006106",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242642,
+   "size": 26,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08006152",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242668,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800616c",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242684,
+   "size": 84,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800617c",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134242768,
+   "size": 476,
+   "leaf": false,
+   "calls": [
+    134243244
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080061d0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134243244,
+   "size": 120,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080063ac",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134243364,
+   "size": 366,
+   "leaf": false,
+   "calls": [
+    134243730
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08006424",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134243730,
+   "size": 98,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08006592",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134243828,
+   "size": 576,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080065f4",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    26111
+   ]
+  },
+  {
+   "address": 134244404,
+   "size": 124,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08006834",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134244528,
+   "size": 48,
+   "leaf": false,
+   "calls": [
+    134244576
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080068b0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134244576,
+   "size": 712,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080068e0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134245288,
+   "size": 6412,
+   "leaf": false,
+   "calls": [
+    134230088,
+    134230388,
+    134230524,
+    134230740,
+    134230780,
+    134231840,
+    134234276,
+    134234372,
+    134234388,
+    134235616,
+    134236352,
+    134236734,
+    134237268,
+    134237568,
+    134237592,
+    134237618,
+    134237856,
+    134238184,
+    134238488,
+    134238700,
+    134238750,
+    134239036,
+    134239164,
+    134240644,
+    134241512,
+    134241636,
+    134241686,
+    134241734,
+    134253312,
+    134253340,
+    134253368,
+    134253384,
+    134253510,
+    134259528,
+    134259724,
+    134264296,
+    134264372,
+    134264508,
+    134264760,
+    134264840,
+    134264856,
+    134264908,
+    134265640,
+    134266888
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08006ba8",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    27647,
+    27903,
+    28159,
+    28415,
+    28671,
+    28927,
+    29183,
+    29439,
+    29695,
+    29951,
+    30207,
+    30463,
+    30719,
+    30975,
+    31231,
+    31487,
+    31743,
+    31999,
+    32255,
+    32511,
+    32767,
+    33023,
+    33279,
+    33535,
+    33791
+   ]
+  },
+  {
+   "address": 134251700,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080084b4",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134251702,
+   "size": 58,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080084b6",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134251760,
+   "size": 52,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080084f0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134251812,
+   "size": 40,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008524",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134251852,
+   "size": 24,
+   "leaf": false,
+   "calls": [
+    134251700
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800854c",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134251876,
+   "size": 192,
+   "leaf": false,
+   "calls": [
+    134251760,
+    134252896,
+    134253096
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008564",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134252068,
+   "size": 52,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008624",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134252120,
+   "size": 92,
+   "leaf": false,
+   "calls": [
+    134253340,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008658",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134252212,
+   "size": 300,
+   "leaf": false,
+   "calls": [
+    134237616,
+    134253340,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_080086b4",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    34559
+   ]
+  },
+  {
+   "address": 134252512,
+   "size": 160,
+   "leaf": false,
+   "calls": [
+    134252212,
+    134253340,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080087e0",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    34815
+   ]
+  },
+  {
+   "address": 134252672,
+   "size": 184,
+   "leaf": false,
+   "calls": [
+    134252212,
+    134253340,
+    134253368
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008880",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    35071
+   ]
+  },
+  {
+   "address": 134252856,
+   "size": 40,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008938",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134252896,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008960",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134252912,
+   "size": 184,
+   "leaf": false,
+   "calls": [
+    134252856
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008970",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253096,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008a28",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253098,
+   "size": 206,
+   "leaf": false,
+   "calls": [
+    134252912
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008a2a",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253304,
+   "size": 8,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008af8",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    35583
+   ]
+  },
+  {
+   "address": 134253312,
+   "size": 28,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008b00",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253340,
+   "size": 12,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008b1c",
+   "caller_count": 9,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253352,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008b28",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253368,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008b38",
+   "caller_count": 14,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253384,
+   "size": 124,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008b48",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253508,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08008bc4",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253510,
+   "size": 66,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008bc6",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253576,
+   "size": 120,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008c08",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253696,
+   "size": 188,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008c80",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134253884,
+   "size": 294,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008d3c",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134254178,
+   "size": 810,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_08008e62",
+   "caller_count": 0,
+   "uncertain_bytes": [
+    37119
+   ]
+  },
+  {
+   "address": 134259466,
+   "size": 62,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a30a",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259528,
+   "size": 24,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a348",
+   "caller_count": 8,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259552,
+   "size": 112,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a360",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259664,
+   "size": 48,
+   "leaf": false,
+   "calls": [
+    134264372
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a3d0",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    41983
+   ]
+  },
+  {
+   "address": 134259712,
+   "size": 12,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a400",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259724,
+   "size": 112,
+   "leaf": false,
+   "calls": [
+    134264296,
+    134264372
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a40c",
+   "caller_count": 5,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259836,
+   "size": 48,
+   "leaf": false,
+   "calls": [
+    134259724
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a47c",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259884,
+   "size": 8,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a4ac",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259892,
+   "size": 70,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a4b4",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134259962,
+   "size": 202,
+   "leaf": false,
+   "calls": [
+    134259962
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a4fa",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    42239
+   ]
+  },
+  {
+   "address": 134260164,
+   "size": 72,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a5c4",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    42495
+   ]
+  },
+  {
+   "address": 134260236,
+   "size": 56,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a60c",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134260292,
+   "size": 280,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a644",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134260572,
+   "size": 132,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a75c",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134260704,
+   "size": 148,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a7e0",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134260852,
+   "size": 72,
+   "leaf": false,
+   "calls": [
+    134259528,
+    134259724,
+    134264760
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a874",
+   "caller_count": 1,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134260924,
+   "size": 908,
+   "leaf": false,
+   "calls": [
+    134259528,
+    134259664,
+    134259712,
+    134259724,
+    134259836,
+    134259884,
+    134264296,
+    134264372,
+    134264400,
+    134264452,
+    134264760,
+    134264776
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800a8bc",
+   "caller_count": 0,
+   "uncertain_bytes": [
+    43263,
+    43519,
+    43775,
+    44031
+   ]
+  },
+  {
+   "address": 134261832,
+   "size": 40,
+   "leaf": false,
+   "calls": [
+    134264776
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800ac48",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134261872,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800ac70",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134261874,
+   "size": 134,
+   "leaf": false,
+   "calls": [
+    134260164,
+    134264908,
+    134265044,
+    134265420
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800ac72",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134262008,
+   "size": 692,
+   "leaf": false,
+   "calls": [
+    134235616,
+    134237856,
+    134260236,
+    134261872,
+    134264908,
+    134265044,
+    134265420
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800acf8",
+   "caller_count": 1,
+   "uncertain_bytes": [
+    44287,
+    44543,
+    44799
+   ]
+  },
+  {
+   "address": 134262700,
+   "size": 76,
+   "leaf": false,
+   "calls": [
+    134264452,
+    134265044,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800afac",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134262776,
+   "size": 256,
+   "leaf": false,
+   "calls": [
+    134259528,
+    134261832,
+    134262700,
+    134264400,
+    134264760,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800aff8",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    45055
+   ]
+  },
+  {
+   "address": 134263032,
+   "size": 116,
+   "leaf": false,
+   "calls": [
+    134259528,
+    134259712,
+    134262776,
+    134264400,
+    134264452,
+    134264760
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b0f8",
+   "caller_count": 0,
+   "uncertain_bytes": [
+    45311
+   ]
+  },
+  {
+   "address": 134263148,
+   "size": 1148,
+   "leaf": false,
+   "calls": [
+    134234052,
+    134259528,
+    134259552,
+    134259664,
+    134259712,
+    134259884,
+    134259962,
+    134261832,
+    134262700,
+    134262776,
+    134264296,
+    134264372,
+    134264400,
+    134264760,
+    134265044,
+    134267104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b16c",
+   "caller_count": 0,
+   "uncertain_bytes": [
+    45567,
+    45823,
+    46079,
+    46335
+   ]
+  },
+  {
+   "address": 134264296,
+   "size": 76,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b5e8",
+   "caller_count": 6,
+   "uncertain_bytes": [
+    46591
+   ]
+  },
+  {
+   "address": 134264372,
+   "size": 28,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b634",
+   "caller_count": 8,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264400,
+   "size": 52,
+   "leaf": false,
+   "calls": [
+    134264296,
+    134264372
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b650",
+   "caller_count": 4,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264452,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800b684",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264454,
+   "size": 54,
+   "leaf": false,
+   "calls": [
+    134264372
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b686",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264508,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800b6bc",
+   "caller_count": 4,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264510,
+   "size": 250,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b6be",
+   "caller_count": 0,
+   "uncertain_bytes": [
+    46847
+   ]
+  },
+  {
+   "address": 134264760,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800b7b8",
+   "caller_count": 9,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264776,
+   "size": 64,
+   "leaf": false,
+   "calls": [
+    134259528,
+    134264296,
+    134264372,
+    134264760
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b7c8",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    47103
+   ]
+  },
+  {
+   "address": 134264840,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800b808",
+   "caller_count": 8,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264856,
+   "size": 52,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b818",
+   "caller_count": 7,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264908,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800b84c",
+   "caller_count": 6,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134264910,
+   "size": 114,
+   "leaf": false,
+   "calls": [
+    134260292,
+    134264508,
+    134265640
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b84e",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134265024,
+   "size": 20,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b8c0",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134265044,
+   "size": 60,
+   "leaf": false,
+   "calls": [
+    134265024
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b8d4",
+   "caller_count": 7,
+   "uncertain_bytes": [
+    47359
+   ]
+  },
+  {
+   "address": 134265104,
+   "size": 316,
+   "leaf": false,
+   "calls": [
+    134253368,
+    134260164,
+    134260292,
+    134260572,
+    134261872,
+    134264508
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b910",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    47615
+   ]
+  },
+  {
+   "address": 134265420,
+   "size": 2,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800ba4c",
+   "caller_count": 4,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134265422,
+   "size": 102,
+   "leaf": false,
+   "calls": [
+    134264508,
+    134265104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "prologue"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800ba4e",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134265524,
+   "size": 116,
+   "leaf": false,
+   "calls": [
+    134265044
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800bab4",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    47871
+   ]
+  },
+  {
+   "address": 134265640,
+   "size": 1248,
+   "leaf": false,
+   "calls": [
+    134260292,
+    134260704,
+    134262008,
+    134265104
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800bb28",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    48127,
+    48383,
+    48639,
+    48895
+   ]
+  },
+  {
+   "address": 134266888,
+   "size": 216,
+   "leaf": false,
+   "calls": [
+    134242524,
+    134242768,
+    134243364,
+    134243828,
+    134253304,
+    134265024,
+    134265524
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800c008",
+   "caller_count": 2,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134267104,
+   "size": 96,
+   "leaf": false,
+   "calls": [
+    134265024
+   ],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800c0e0",
+   "caller_count": 7,
+   "uncertain_bytes": [
+    49407
+   ]
+  },
+  {
+   "address": 134267200,
+   "size": 16,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800c140",
+   "caller_count": 3,
+   "uncertain_bytes": []
+  }
+ ]
+}
