@@ -51,6 +51,22 @@ segment byte-for-byte.
                      source / module / placed sites) that must
                      partition the segment exactly — zero gaps, zero
                      overlaps.
+  --baseline custom    The INDEPENDENT custom build (Task AK): the
+                     same construction as ultra150 — stock residue,
+                     native source forms, the compiled MagicPairing
+                     module, the BT-name source file — but the
+                     shipped ULTRA image is never opened: the stock
+                     image is the only firmware input. The verdict
+                     is stock-confinement, not oracle parity: every
+                     byte that differs from stock must lie inside
+                     the declared change set (the regions this build
+                     itself placed from non-stock source: the native
+                     forms, the module slot, the hook/pointer sites,
+                     the name rodata, and the opt-in DID byte). The
+                     report carries the change set and the
+                     confinement verdict. This is the segment the
+                     custom firmware (scripts/build_custom_
+                     firmware.py) ships.
   --did-apple-vendor   Opt-in, ultra150 only: place the DID legacy
                      PnP record's corrected vendor byte from
                      src/ultra/did_legacy_vendor.S (data of record in
@@ -396,22 +412,30 @@ def promoted_865():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["865", "705"], required=True)
-    ap.add_argument("--baseline", choices=["stock", "ultra", "ultra150"],
+    ap.add_argument("--baseline",
+                    choices=["stock", "ultra", "ultra150", "custom"],
                     default="stock")
     ap.add_argument("--did-apple-vendor", action="store_true",
-                    help="ultra150 only: place the DID legacy vendor "
-                         "byte from src/ultra/did_legacy_vendor.S")
+                    help="ultra150/custom only: place the DID legacy "
+                         "vendor byte from "
+                         "src/ultra/did_legacy_vendor.S")
     args = ap.parse_args()
     cfg = MODELS[args.model]
     seg_len = cfg["seg_len"]
-    image = (CORPUS / cfg[args.baseline]).read_bytes()
+    # The custom baseline never opens a ULTRA image: its comparison
+    # baseline IS the stock segment (stock-confinement verdict).
+    if args.baseline == "custom":
+        image = (CORPUS / cfg["stock"]).read_bytes()
+    else:
+        image = (CORPUS / cfg[args.baseline]).read_bytes()
     baseline = image[APP_RAW:APP_RAW + seg_len]
     assert len(baseline) == seg_len
     # Gate 2 (ultra150) is assembled from the STOCK image (residue and
     # promoted forms are stock bytes; the ULTRA difference enters only
     # as placed source/data sections, below) and compared against the
-    # shipped v1.5.0 segment.
-    if args.baseline == "ultra150":
+    # shipped v1.5.0 segment. The custom baseline is the same
+    # construction with the stock image as its only input.
+    if args.baseline in ("ultra150", "custom"):
         stock_image = (CORPUS / cfg["stock"]).read_bytes()
         residue_seg = stock_image[APP_RAW:APP_RAW + seg_len]
     else:
@@ -431,9 +455,10 @@ def main():
                      "section": f".text.func_{a:08x}"}
                     for a, s in sorted(STOCK_705.items())]
 
-    # ULTRA baselines: swap the §2.5 code patches to native forms.
+    # ULTRA-behaviour baselines and the custom build: swap the §2.5
+    # code patches to native forms.
     native_files = []
-    if args.baseline in ("ultra", "ultra150"):
+    if args.baseline in ("ultra", "ultra150", "custom"):
         by_addr = {p["addr"]: p for p in promoted}
         for addr, stock_span, fname, section, nlen in NATIVE[args.model]:
             span = nlen if nlen is not None else stock_span
@@ -472,7 +497,8 @@ def main():
     # freedom), which is a separate, gated step.
     mp_link, mp_sites, superseded = [], [], []
     module_elf = None
-    if args.baseline == "ultra150":
+    carve_all = []
+    if args.baseline in ("ultra150", "custom"):
         targets = json.loads(
             (SRC / "magicpairing" / "targets.json").read_text())
         tcfg = targets["models"][args.model]
@@ -546,6 +572,7 @@ def main():
         # (see realise_in_span_sites). The remaining sites are
         # generated into mp_sites.S here.
         realised = realise_in_span_sites(promoted, carve, work)
+        carve_all = list(carve)
         realised_ids = {id(c) for c in realised}
         site_lines = ["    .thumb", "    .syntax unified"]
         for c in carve:
@@ -628,7 +655,7 @@ def main():
         covered_end = p["addr"] + p["span"]
     promoted = kept
     spans = [(p["addr"], p["addr"] + p["span"]) for p in promoted]
-    if args.baseline == "ultra150":
+    if args.baseline in ("ultra150", "custom"):
         placed_secs = {p["section"] for p in promoted}
         missing = [s["section"] for s in mp_sites
                    if s["realised"] == "placed-section"
@@ -813,6 +840,55 @@ def main():
             "diff_ranges_outside_envelope": outside,
             "gate2_pass": not outside,
         }
+    # Stock-confinement (custom): the declared change set is every
+    # region this build placed from non-stock source — the native
+    # forms, the module slot, the hook/pointer sites (placed sections
+    # and in-span variants alike), the BT-name rodata and the opt-in
+    # DID byte. Promoted plain-source spans are byte-identical to
+    # stock by the ledger gate and residue IS stock, so any diff vs
+    # stock outside the declared set is a build defect by
+    # construction. The verdict is mechanical: merge the declared
+    # intervals and require every diff range to be covered.
+    change_set = None
+    confinement = None
+    if args.baseline == "custom":
+        declared = []
+        for p in promoted:
+            cls = p.get("cls")
+            if cls in ("source-native", "module-c-source",
+                       "source-hook", "source-pointer", "source-data"):
+                declared.append((p["addr"], p["addr"] + p["span"], cls))
+        for c in carve_all:
+            if any(c["addr"] == a and c["cls"] == cl
+                   for a, _, cl in declared):
+                continue
+            declared.append((c["addr"], c["addr"] + c["span"],
+                             c["cls"]))
+        declared.sort()
+        change_set = [{"addr": hex(a), "span": e - a, "class": cl}
+                      for a, e, cl in declared]
+        merged = []
+        for a, e, _cl in declared:
+            if merged and a <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([a, e])
+        outside = []
+        declared_bytes = 0
+        for hx, ln in diff_ranges:
+            st = int(hx, 16)
+            en = st + ln
+            if any(a <= st and en <= e for a, e in merged):
+                declared_bytes += ln
+            else:
+                outside.append([hx, ln])
+        confinement = {
+            "declared_regions": len(declared),
+            "diff_bytes_total": sum(ln for _, ln in diff_ranges),
+            "diff_bytes_inside_change_set": declared_bytes,
+            "diff_ranges_outside_change_set": outside,
+            "confinement_pass": not outside,
+        }
     report = {
         "model": f"S{args.model}", "baseline": args.baseline,
         "segment_base": hex(APP_BASE), "segment_len": seg_len,
@@ -842,11 +918,15 @@ def main():
         "diff_range_count": len(diff_ranges),
         "diff_bytes_total": sum(ln for _, ln in diff_ranges),
         "gate2": gate2,
+        "change_set": change_set,
+        "stock_confinement": confinement,
     }
     (work / "report.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
     if args.baseline == "ultra150":
         return 0 if gate2 and gate2["gate2_pass"] else 1
+    if args.baseline == "custom":
+        return 0 if confinement and confinement["confinement_pass"] else 1
     return 0 if built == baseline else 1
 
 

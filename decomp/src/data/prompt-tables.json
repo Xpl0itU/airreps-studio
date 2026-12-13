@@ -1,0 +1,477 @@
+{
+ "comment": "Voice-prompt tables (ROFS en-US.bin / zh-TW.bin) in source form. These tables are the stock tables, transcribed entry-for-entry (the stock firmware is a build input; the transcription is verified mechanically at ROFS build time: the generated table minus our inserted entry must byte-equal the stock table in the stock image), plus OUR one insertion: prompt 0x2E.",
+ "structure": "byte 0: entry count. Then entries in ascending prompt-id order, each: prompt id (u8), flag (u8). Flag 1 is followed by a u16 little-endian ROFS resource id \u2014 the file that speaks this prompt in this language. Flag 0: no language-specific file; the firmware falls back to the default resource. Stock covers prompt ids 0x00-0x29 and 0x2F-0x3C (56 entries); ids 0x2A-0x2E are the volume-swipe prompt range the stock tables do not carry.",
+ "our_change": {
+  "insert": {
+   "id": "0x2E",
+   "after": "0x29"
+  },
+  "values": {
+   "en-US.bin": "0x010E",
+   "zh-TW.bin": null
+  },
+  "why": "Our directional volume-swipe implementation (native source form of the swipe handler) speaks prompt 0x2E for the up-click. The prompt must exist in the tables for the firmware to resolve it: en-US maps it to our YFY_NT_Slide_Up.mp3 (rid 0x010E); zh-TW carries flag 0 (no language-specific file), the same treatment the tables give prompts without a localised recording."
+ },
+ "languages": [
+  {
+   "file": "en-US.bin",
+   "rid": "0x7102",
+   "entries": [
+    {
+     "id": "0x00",
+     "rid": null
+    },
+    {
+     "id": "0x01",
+     "rid": null
+    },
+    {
+     "id": "0x02",
+     "rid": null
+    },
+    {
+     "id": "0x03",
+     "rid": "0x00F2"
+    },
+    {
+     "id": "0x04",
+     "rid": "0x00F3"
+    },
+    {
+     "id": "0x05",
+     "rid": "0x0101"
+    },
+    {
+     "id": "0x06",
+     "rid": null
+    },
+    {
+     "id": "0x07",
+     "rid": null
+    },
+    {
+     "id": "0x08",
+     "rid": "0x0102"
+    },
+    {
+     "id": "0x09",
+     "rid": null
+    },
+    {
+     "id": "0x0A",
+     "rid": null
+    },
+    {
+     "id": "0x0B",
+     "rid": null
+    },
+    {
+     "id": "0x0C",
+     "rid": "0x010B"
+    },
+    {
+     "id": "0x0D",
+     "rid": null
+    },
+    {
+     "id": "0x0E",
+     "rid": null
+    },
+    {
+     "id": "0x0F",
+     "rid": null
+    },
+    {
+     "id": "0x10",
+     "rid": null
+    },
+    {
+     "id": "0x11",
+     "rid": null
+    },
+    {
+     "id": "0x12",
+     "rid": null
+    },
+    {
+     "id": "0x13",
+     "rid": "0x0101"
+    },
+    {
+     "id": "0x14",
+     "rid": "0x0105"
+    },
+    {
+     "id": "0x15",
+     "rid": null
+    },
+    {
+     "id": "0x16",
+     "rid": null
+    },
+    {
+     "id": "0x17",
+     "rid": null
+    },
+    {
+     "id": "0x18",
+     "rid": null
+    },
+    {
+     "id": "0x19",
+     "rid": null
+    },
+    {
+     "id": "0x1A",
+     "rid": null
+    },
+    {
+     "id": "0x1B",
+     "rid": null
+    },
+    {
+     "id": "0x1C",
+     "rid": null
+    },
+    {
+     "id": "0x1D",
+     "rid": null
+    },
+    {
+     "id": "0x1E",
+     "rid": null
+    },
+    {
+     "id": "0x1F",
+     "rid": null
+    },
+    {
+     "id": "0x20",
+     "rid": null
+    },
+    {
+     "id": "0x21",
+     "rid": null
+    },
+    {
+     "id": "0x22",
+     "rid": null
+    },
+    {
+     "id": "0x23",
+     "rid": null
+    },
+    {
+     "id": "0x24",
+     "rid": null
+    },
+    {
+     "id": "0x25",
+     "rid": null
+    },
+    {
+     "id": "0x26",
+     "rid": null
+    },
+    {
+     "id": "0x27",
+     "rid": null
+    },
+    {
+     "id": "0x28",
+     "rid": null
+    },
+    {
+     "id": "0x29",
+     "rid": null
+    },
+    {
+     "id": "0x2F",
+     "rid": "0x00F2"
+    },
+    {
+     "id": "0x30",
+     "rid": "0x010A"
+    },
+    {
+     "id": "0x31",
+     "rid": "0x010C"
+    },
+    {
+     "id": "0x32",
+     "rid": "0x0109"
+    },
+    {
+     "id": "0x33",
+     "rid": "0x0108"
+    },
+    {
+     "id": "0x34",
+     "rid": "0x0107"
+    },
+    {
+     "id": "0x35",
+     "rid": "0x0104"
+    },
+    {
+     "id": "0x36",
+     "rid": "0x0105"
+    },
+    {
+     "id": "0x37",
+     "rid": "0x0106"
+    },
+    {
+     "id": "0x38",
+     "rid": "0x0103"
+    },
+    {
+     "id": "0x39",
+     "rid": "0x0100"
+    },
+    {
+     "id": "0x3A",
+     "rid": "0x00FF"
+    },
+    {
+     "id": "0x3B",
+     "rid": "0x00F0"
+    },
+    {
+     "id": "0x3C",
+     "rid": "0x00F1"
+    }
+   ]
+  },
+  {
+   "file": "zh-TW.bin",
+   "rid": "0x7101",
+   "entries": [
+    {
+     "id": "0x00",
+     "rid": null
+    },
+    {
+     "id": "0x01",
+     "rid": null
+    },
+    {
+     "id": "0x02",
+     "rid": null
+    },
+    {
+     "id": "0x03",
+     "rid": null
+    },
+    {
+     "id": "0x04",
+     "rid": null
+    },
+    {
+     "id": "0x05",
+     "rid": null
+    },
+    {
+     "id": "0x06",
+     "rid": null
+    },
+    {
+     "id": "0x07",
+     "rid": null
+    },
+    {
+     "id": "0x08",
+     "rid": null
+    },
+    {
+     "id": "0x09",
+     "rid": null
+    },
+    {
+     "id": "0x0A",
+     "rid": null
+    },
+    {
+     "id": "0x0B",
+     "rid": null
+    },
+    {
+     "id": "0x0C",
+     "rid": null
+    },
+    {
+     "id": "0x0D",
+     "rid": null
+    },
+    {
+     "id": "0x0E",
+     "rid": null
+    },
+    {
+     "id": "0x0F",
+     "rid": null
+    },
+    {
+     "id": "0x10",
+     "rid": null
+    },
+    {
+     "id": "0x11",
+     "rid": null
+    },
+    {
+     "id": "0x12",
+     "rid": null
+    },
+    {
+     "id": "0x13",
+     "rid": null
+    },
+    {
+     "id": "0x14",
+     "rid": null
+    },
+    {
+     "id": "0x15",
+     "rid": null
+    },
+    {
+     "id": "0x16",
+     "rid": null
+    },
+    {
+     "id": "0x17",
+     "rid": null
+    },
+    {
+     "id": "0x18",
+     "rid": null
+    },
+    {
+     "id": "0x19",
+     "rid": null
+    },
+    {
+     "id": "0x1A",
+     "rid": null
+    },
+    {
+     "id": "0x1B",
+     "rid": null
+    },
+    {
+     "id": "0x1C",
+     "rid": null
+    },
+    {
+     "id": "0x1D",
+     "rid": null
+    },
+    {
+     "id": "0x1E",
+     "rid": null
+    },
+    {
+     "id": "0x1F",
+     "rid": null
+    },
+    {
+     "id": "0x20",
+     "rid": null
+    },
+    {
+     "id": "0x21",
+     "rid": null
+    },
+    {
+     "id": "0x22",
+     "rid": null
+    },
+    {
+     "id": "0x23",
+     "rid": null
+    },
+    {
+     "id": "0x24",
+     "rid": null
+    },
+    {
+     "id": "0x25",
+     "rid": null
+    },
+    {
+     "id": "0x26",
+     "rid": null
+    },
+    {
+     "id": "0x27",
+     "rid": null
+    },
+    {
+     "id": "0x28",
+     "rid": null
+    },
+    {
+     "id": "0x29",
+     "rid": null
+    },
+    {
+     "id": "0x2F",
+     "rid": null
+    },
+    {
+     "id": "0x30",
+     "rid": null
+    },
+    {
+     "id": "0x31",
+     "rid": null
+    },
+    {
+     "id": "0x32",
+     "rid": null
+    },
+    {
+     "id": "0x33",
+     "rid": null
+    },
+    {
+     "id": "0x34",
+     "rid": null
+    },
+    {
+     "id": "0x35",
+     "rid": null
+    },
+    {
+     "id": "0x36",
+     "rid": null
+    },
+    {
+     "id": "0x37",
+     "rid": null
+    },
+    {
+     "id": "0x38",
+     "rid": null
+    },
+    {
+     "id": "0x39",
+     "rid": null
+    },
+    {
+     "id": "0x3A",
+     "rid": null
+    },
+    {
+     "id": "0x3B",
+     "rid": null
+    },
+    {
+     "id": "0x3C",
+     "rid": null
+    }
+   ]
+  }
+ ]
+}

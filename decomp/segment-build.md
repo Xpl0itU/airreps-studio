@@ -338,6 +338,26 @@ and TS-runner invocation repaired at the AD seam) then produced
 the `.CUSTOM.v1` packages with `auditStatus: verified`:
 865 `91450cd0…`, 705 `3526544b…`.
 
+## Task AK — the `custom` baseline (independence)
+
+`build_segment.py` gained a fourth baseline, `--baseline
+custom`: the ultra150 construction (stock residue, native
+forms, compiled MagicPairing module, BT-name source file) with
+the shipped ULTRA image never opened — the stock image is the
+only firmware input, and the verdict is **stock-confinement**
+instead of Gate-2 parity: the report carries the declared
+change set (every region placed from non-stock source — 15
+regions per model: 4 native-form functions, the module slot, 6
+hook sites, 3 pointer sites, the name rodata) and requires
+every diff byte vs stock to lie inside it (865: 8,012 B, 705:
+8,023 B, 0 outside). Result: the stock-only segment is
+**byte-identical to the Gate-2 segment on both models**
+(`029b5ef9…` / `fc9e61da…`) — the ULTRA image was only ever the
+comparison target for the CM4, never an input. The custom
+firmware (`.CUSTOM.v2`, `docs/custom-firmware.md`) ships this
+baseline; Gate 2 remains available as a non-gating reference
+check.
+
 ## Exact remaining gap list
 
 1. S865 residue 1,384,948 B in 668 chunks; largest gaps are the
