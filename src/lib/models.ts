@@ -321,6 +321,8 @@ export interface CommunityFirmwareEntry {
   chip: string;
   channel: "official" | "community-mod";
   recommended?: boolean;
+  /** True for newly ported community firmware builds awaiting broader real-hardware field confirmation. */
+  experimental?: boolean;
   notes: string;
   /** FOTA header SHA-256 (for dual-LR entries, Left bud header SHA-256). */
   sha256?: string;
@@ -728,6 +730,33 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "h25-25.13-icloud-beta",
+    modelId: "max-v3-tb",
+    targetProject: "H25",
+    version: "V310.6.25.13.ULTRA_ICLOUD (AirPods Max V3 Metal · iCloud Connect + Chimes)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030 with Flash CID 0x0001 InfoReq wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods Max\" default name fix on AirPods Max V3 TB Metal (H25). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
+    sha256: "30a22cd1b4d8459f9d88e3fe0e55355bb6812d829367447621829b7cec6f264c",
+    rightSha256: "777e22579b7ce0a12049111de61030ce1e58c5860b8db6882fc63293d84d2e4a",
+    bundledLeftUrl: "./firmware/H25_V310.6.25.13_icloud_beta_L_fota.bin?v=30a22cd1",
+    bundledRightUrl: "./firmware/H25_V310.6.25.13_icloud_beta_R_fota.bin?v=777e2257",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "Dual-bud AWS-MCE key sync",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods Max)",
+    ],
+  },
+  {
     id: "h25-25.13-ultra-chimes",
     modelId: "max-v3-tb",
     targetProject: "H25",
@@ -752,6 +781,24 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods Max)",
       "Zero executable code changes",
+    ],
+  },
+  {
+    id: "h230-230.5-icloud-beta",
+    modelId: "max-v3-tb",
+    targetProject: "H230",
+    version: "V152.6.230.5.ULTRA_ICLOUD (AirPods Max V3P · iCloud Connect + Name)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, NVKEY 0xFC20 persistence, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V3P USB-C (H230, single-unit AB1561M). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
+    sha256: "3da85f9c3d1f7f61518e85930f4905e723068651a914a42da176e4ef8fdf7412",
+    bundledUrl: "./firmware/H230_V152.6.230.5_icloud_beta_fota.bin?v=3da85f9c",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "AirPods Max V3P (H230) single-unit OS",
+      "Default name fixed (AirPods Max)",
     ],
   },
   {
@@ -787,6 +834,42 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "AirPods Max V3P (H230) OS FOTA",
       "Default name fixed (AirPods Max)",
       "Zero executable code changes",
+    ],
+  },
+  {
+    id: "h20-20.126-icloud-beta",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.126.ULTRA_ICLOUD (AirPods Max V2 .126 · iCloud Connect + Name)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V2 (H20 .126 branch). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
+    sha256: "2ad977e6ce35c2d0bd09e4e4e56a42e4d8ac0e54f506929345ef66e80bdfd76d",
+    bundledUrl: "./firmware/H20_V152.6.20.126_icloud_beta_fota.bin?v=2ad977e6",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "AirPods Max V2 (H20 .126 branch)",
+      "Default name fixed (AirPods Max)",
+    ],
+  },
+  {
+    id: "h20-20.125-icloud-beta",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.125.ULTRA_ICLOUD (AirPods Max V2 .125 · iCloud Connect + Name)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V2 (H20 .125 branch). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
+    sha256: "d60da8e189d31b5557d8801a0df684eb49f744aebd39e0865a8509464aee660d",
+    bundledUrl: "./firmware/H20_V152.6.20.125_icloud_beta_fota.bin?v=d60da8e1",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "AirPods Max V2 (H20 .125 branch)",
+      "Default name fixed (AirPods Max)",
     ],
   },
   {
@@ -842,6 +925,33 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s505-505.190-icloud-beta",
+    modelId: "pro2-v52-tb",
+    targetProject: "S505",
+    version: "V310.6.505.190.U_ICLOUD (Pro 2 V5.2 TB · iCloud Connect + Chimes)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030 with Flash CID 0x0001 InfoReq wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods Pro chimes and \"AirPods Pro\" default name fix on Pro 2 V5.2 TB (S505). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
+    sha256: "7d50a27fba3383dea640adb41f68256d1dd9a994e7c5a5ea5b886734af680284",
+    rightSha256: "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
+    bundledLeftUrl: "./firmware/S505_V310.6.505.190_icloud_beta_L_fota.bin?v=7d50a27f",
+    bundledRightUrl: "./firmware/S505_V310.6.505.190_icloud_beta_R_fota.bin?v=d2c85920",
+    chimePreviews: [
+      { label: "Connect", url: "./chimes/ultra/YFY_NT_Connect_or_InEar.mp3?v=82edc4e2" },
+      { label: "ANC On", url: "./chimes/ultra/YFY_NT_Noise_Anc_On.mp3?v=82edc4e2" },
+      { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
+      { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
+    ],
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "Dual-bud AWS-MCE key sync",
+      "10 padded 48 kHz AirPods Pro chimes",
+      "Default name fixed (AirPods Pro)",
+    ],
+  },
+  {
     id: "s505-505.190-ultra-chimes",
     modelId: "pro2-v52-tb",
     targetProject: "S505",
@@ -869,6 +979,28 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s62-62.15-icloud-beta",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S62",
+    version: "V31.6.62.15.ULTRA_ICLOUD (AirPods 4 V2 TB AB1563E · iCloud Connect + Chimes)",
+    chip: "AB1563E",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on AirPods 4 V2 TB (S62 / AB1563E). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
+    sha256: "f4490e67494b610fef4c6704f8671edc2d05f5e3553bab62d54e2eaf194f6a88",
+    rightSha256: "6d2c6ee4bdbcf97542406b3c10953f2617da2429214403cb9cc8b3d874a8fc10",
+    bundledLeftUrl: "./firmware/S62_V31.6.62.15_icloud_beta_L_fota.bin?v=f4490e67",
+    bundledRightUrl: "./firmware/S62_V31.6.62.15_icloud_beta_R_fota.bin?v=6d2c6ee4",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
+      "Dual-bud AWS-MCE key sync",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
+    ],
+  },
+  {
     id: "s62-62.15-ultra-chimes",
     modelId: "airpods4-v3-tb",
     targetProject: "S62",
@@ -886,6 +1018,28 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods)",
       "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s65-65.6-icloud-beta",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S65",
+    version: "V31.6.65.6.ULTRA_ICLOUD (AirPods 4 V2 TB AB1562E · iCloud Connect + Chimes)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on AirPods 4 V2 TB (S65 / AB1562E). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
+    sha256: "93389634ef34ba950d3e76d2fb01366a6404c0851ea552f707d1c1697bd1b8b4",
+    rightSha256: "3bd6bce5eddcb6494722b7fadd6fdedf0e4d78af27cede6b9d5538d6fd2e3850",
+    bundledLeftUrl: "./firmware/S65_V31.6.65.6_icloud_beta_L_fota.bin?v=93389634",
+    bundledRightUrl: "./firmware/S65_V31.6.65.6_icloud_beta_R_fota.bin?v=3bd6bce5",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "AirPods 4 V2 TB (S65 / AB1562E) dual L+R",
+      "Dual-bud AWS-MCE key sync",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
     ],
   },
   {
@@ -909,6 +1063,28 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s45-45.153-icloud-beta",
+    modelId: "airpods3-v1e-tb",
+    targetProject: "S45",
+    version: "V31.6.45.153.ULTRA_ICLOUD (AirPods 3 V1E TB · iCloud Connect + Chimes)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on AirPods 3 V1E TB (S45). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
+    sha256: "15447ed10d77eccebdccb10f8fb6071c178f6a7b8d798016866a41607bdbe5a4",
+    rightSha256: "e1316805fac6edf36b964549d529d0a6ba2af46c1f9031c2d05e2cdcbec07060",
+    bundledLeftUrl: "./firmware/S45_V31.6.45.153_icloud_beta_L_fota.bin?v=15447ed1",
+    bundledRightUrl: "./firmware/S45_V31.6.45.153_icloud_beta_R_fota.bin?v=e1316805",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "AirPods 3 V1E TB (S45) dual L+R",
+      "Dual-bud AWS-MCE key sync",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
+    ],
+  },
+  {
     id: "s45-45.153-ultra-chimes",
     modelId: "airpods3-v1e-tb",
     targetProject: "S45",
@@ -927,6 +1103,28 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods)",
       "Zero executable code changes",
+    ],
+  },
+  {
+    id: "s235-235.138-icloud-beta",
+    modelId: "airpods2-v3e-tb",
+    targetProject: "S235",
+    version: "V31.6.235.138.ULTRAICLOUD (AirPods 2 V3E TB · iCloud Connect + Chimes)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on Classic AirPods 2 V3E TB (S235). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
+    sha256: "1656d3a2b699c5ccb2802720736723864b650722131d872f385f2a6682e8f5cc",
+    rightSha256: "b9f2cea5545cf5a984e57bdbc82f0fe0de623a21bda2a19c29ff20a44b6c40c5",
+    bundledLeftUrl: "./firmware/S235_V31.6.235.138_icloud_beta_L_fota.bin?v=1656d3a2",
+    bundledRightUrl: "./firmware/S235_V31.6.235.138_icloud_beta_R_fota.bin?v=b9f2cea5",
+    features: [
+      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
+      "Classic AirPods 2 V3E TB (S235) dual L+R",
+      "Dual-bud AWS-MCE key sync",
+      "10 padded 48 kHz AirPods chimes",
+      "Default name fixed (AirPods)",
     ],
   },
   {

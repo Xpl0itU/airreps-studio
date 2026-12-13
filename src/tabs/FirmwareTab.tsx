@@ -1500,9 +1500,14 @@ export function FirmwareTab() {
                               )}
                             >
                               {fw.channel === "official"
-                                ? "Official"
-                                : "Community mod"}
+                                ? t("firmware.badgeOfficial")
+                                : t("firmware.badgeCommunityMod")}
                             </span>
+                            {fw.experimental && (
+                              <span className="badge badge-warn">
+                                {t("firmware.badgeBeta")}
+                              </span>
+                            )}
                             {model && (
                               <ChipBadge
                                 family={model.chipset}
@@ -1708,7 +1713,14 @@ export function FirmwareTab() {
                               <span className="font-mono text-[13px] font-medium text-ink">
                                 {code}
                               </span>
-                              <span className="badge badge-coral">Mod</span>
+                              <span className="badge badge-coral">
+                                {t("firmware.badgeMod")}
+                              </span>
+                              {fw.experimental && (
+                                <span className="badge badge-warn">
+                                  {t("firmware.badgeBeta")}
+                                </span>
+                              )}
                               {model && (
                                 <ChipBadge
                                   family={model.chipset}
