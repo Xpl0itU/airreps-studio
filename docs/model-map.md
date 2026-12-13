@@ -27,7 +27,7 @@ are all Pro 3**. "V5.x = Pro 2" fails for V5.5 (Pro 3, Bluetrum — not TB anywa
 | V4.9 TB | AirPods Pro (1st gen) | **S305** | AB1562AE | FlyCC / CloudCC | V31.6.305.162 (per-side L/R) | **CONFIRMED** (two sources combined) |
 | V1E | AirPods (3rd gen) | **S45** | AB1562E | FlyCC | V31.6.45.144 (per-side L/R) | **CONFIRMED** |
 | V3 TB | AirPods 4 | **S605** | AB1571AM | FlyCC | V310.1.605.27 CC (in hand; + ULTRA v1.5.0 community) | **CONFIRMED** (upstream v1.7.0 — see S605 note) |
-| V6 TB | AirPods Pro 3 | — none found | 1563E | FlyCC | — | Retail+chip CONFIRMED; project UNKNOWN |
+| V6 TB | AirPods Pro 3 | — none found | AB1563E | FlyCC | — none in hand | Retail+chip CONFIRMED; project UNKNOWN |
 | V2 TB | AirPods 4 | **S62 / S65** | 1563E / 1562E | FlyCC / CloudCC | V31.6.62.15 (S62), V31.6.65.6 (S65) | **CONFIRMED** per upstream v1.7.0 catalog (see AirPods 4 note) |
 | V3E | AirPods (2nd gen) | — none found | 1562E | FlyCC | — | Retail+chip CONFIRMED; TB attribution **INFERRED** |
 | V3 TB (Max) | AirPods Max | — none found | AB1562AE | FlyCC | — | Retail+chip CONFIRMED; project UNKNOWN |
@@ -147,9 +147,19 @@ firmware entries split V2 TB into S62 (AB1563E, V31.6.62.15) and S65
 (AB1562E, V31.6.65.6) — so AirReps' 1563E and Studio's 1562E were both
 real, for two different V2 projects, not a conflict over one.
 
-### Pro 3 V6 TB — 1563E — retail/chip CONFIRMED, project UNKNOWN
+### Pro 3 V6 TB — AB1563E — retail/chip CONFIRMED, project UNKNOWN
 AirReps Pro page + seller pages (Jenny/Earhive): "Pro 3 V6 TB — Airoha 1563E",
-FlyCC. Studio has **no** V6 TB entry at all; no project code found anywhere.
+FlyCC. Upstream Studio v1.10.3 added a first-class entry (`pro3-v6-tb`,
+"SUPPORTED_MODELS" + `resolveModel()`): chip stated as **AB1563E · YFY**,
+identified by Apple model numbers **A3063 / A3064 / A3065** together with an
+AB1563 chip string (fotaModule / sdkVersion, e.g. `AB1563E_YFY`), with the
+full YFY capability surface claimed (popup, serial, 10-band EQ, EMP
+multipoint, ANC controls, stem remap, FOTA, Find Me). Still **no project
+code** (no S-code) and no firmware package bundled or in hand; upstream's
+`getFlyccFotaUrls()` is keyed by project code, so v1.10.3 adds no OTA
+download path for V6 either. (The machine-readable twin,
+`emulator/models.ts`, still carries the older "1563E" chip string for
+this row — sync flagged for the emulator track.)
 
 ### Gen 2 V3E — 1562E — retail CONFIRMED, TB attribution INFERRED
 AirReps: "the V3E (Airoha 1562E) is the only remaining actively produced

@@ -931,3 +931,172 @@ upstream contract to mirror.
   separate commit, then this inventory.
 - New upstream head: `54fb4eb292ce97d45cb8fb5aa8ef6f9fcad2cb2a`
   (v1.10.2).
+
+# Part VI — Upstream v1.10.3
+
+## 19. The two commits at a glance
+
+### `3af9d66` — dumper: hardware-true 8-byte RACE `0x0403` page-read header
+
+| Area | What landed |
+| --- | --- |
+| Parser | `src/lib/dumper.ts`: page-read response gate `7 + 256` → `8 + 256`, page data read at `subarray(8, 8 + 256)`; comment records the reserved byte at offset 7. |
+| Demo device | `src/lib/transport.ts` (`DemoTransport`): emits the 264-byte response, `out[7] = 0`, "ROFS" marker at offset 8. |
+| Tests | `protocol.test.ts`: the DemoTransport dump test captures the response frames and asserts payload length 264 + `payload[7] === 0x00`. |
+
+This is the **same bug our Task AY fixed independently** (fork
+`ba11a48`), from the two real S865 captures (dossier §2.5/§9).
+Upstream converged on the identical layout; §20 reconciles the
+two fixes line by line.
+
+### v1.10.3 (`4b97dac`) — Pro 3 V6 TB, macOS picker guidance, ROFS-only post-flash note
+
+| Area | What landed |
+| --- | --- |
+| Model support | `models.ts`: new `pro3-v6-tb` entry (AirPods Pro 3 V6 TB, AB1563E · YFY, full capability surface claimed). `util.ts` `resolveModel()`: model numbers A3063/A3064/A3065 + an AB1563 chip string → `pro3-v6-tb`. `settings.test.ts`: resolution tests for both identification paths. |
+| FOTA | `fota.ts`: `isRofsOnlyFotaPackage()` (single mover to a ROFS base, or version string ending in `FS`). `FirmwareTab.tsx`: post-flash completion message + toast for ROFS-only packages — the OS version string (`0x1C07`) intentionally stays unchanged; verify via the ROFS hash (`0x0431`) or the new chimes. `protocol.test.ts`: parse-all asserts the predicate against every bundled catalog entry (`=== entry.id.endsWith("-fs")`). |
+| Connect UX | `session.tsx`: `macPickerHint` state, set when a Web Serial connect attempt ends unconnected on macOS (+ a bridge probe). `ConnectPanel.tsx`: notice offering Bridge / BLE (Beta) connect. `i18n.tsx`: EN + ZH copy. |
+| Meta | `package.json` → 1.10.3. No `public/firmware/` changes: no packages bundled. |
+
+## 20. Dumper reconciliation — **semantically identical; our proof wording and broader tests kept**
+
+The overlap was reconciled by hand against the hardware-proven
+layout (payload 264 bytes: status@0, storage@1, count@2,
+addr@3–6 LE, reserved `0x00`@7, page data@8–263), proven by two
+real S865 captures (dossier §2.5/§9):
+
+- **Parser** (`dumper.ts`): upstream's gate
+  (`payload.length < 8 + 256 || payload[0] !== 0`) and data slice
+  (`subarray(8, 8 + 256)`) are byte-for-byte the same code as
+  Task AY's. The only difference is the comment: upstream calls
+  offset 7 "reserved"; ours documents the proof (0x00 in every
+  page of both captures, dossier pointer). Ours kept, with a
+  line noting upstream's independent convergence in `3af9d66`.
+- **DemoTransport** (`transport.ts`): identical emission —
+  264-byte buffer, `out[7] = 0` set explicitly over the 0xFF
+  fill, "ROFS" marker written at offset 8. Comment-only
+  conflict; ours kept.
+- **Tests** (`protocol.test.ts`): unioned. Upstream's frame
+  capture + length/byte-7 assertions are in, alongside our
+  pre-existing "ROFS"-at-payload-offset-8 assertion (upstream
+  has no equivalent). `dumper.test.ts` is untouched by upstream
+  and continues to pin the full wire format — all 320
+  boot-region response frames byte-by-byte, parser-only
+  synthetic frames, and loud rejection of the old 7-byte layout
+  (mutation-verified in Task AY). **Nothing upstream's fix
+  covers is missing on our side; our coverage is strictly
+  broader.**
+- **Virtual device**: upstream has none; ours
+  (`emulator/virtualDevice.ts`) already emits the true layout
+  since `ba11a48` and is untouched by this merge.
+
+## 21. Reuse review (standing rule, extended)
+
+### 21.1 Pro 3 V6 TB support — **adopted into docs; no emulator/custom scope change**
+
+What upstream actually added (from the diff): a host-side
+recognition entry only — `pro3-v6-tb` in `SUPPORTED_MODELS`
+(chipset `airoha-yfy`, chipLabel "Airoha AB1563E · YFY",
+capabilities popup/serial/eq10Band/empMultipoint/ancControls/
+stemRemap/fota/findMe all claimed true) and a `resolveModel()`
+rule keyed on Apple model numbers **A3063 / A3064 / A3065**
+plus an `AB1563` chip string (their tests resolve via
+`fotaModule: "AB1563E"` and `sdkVersion: "AB1563E_YFY"`).
+
+Folded in (reuse commit):
+
+- `docs/model-map.md`: the V6 TB master-table row's chip
+  corrected `1563E` → `AB1563E`; the per-model note — which
+  previously recorded that Studio had **no** V6 entry at all —
+  updated with the v1.10.3 facts (entry, model numbers,
+  identification paths). Project code remains **UNKNOWN** and
+  no firmware is in hand; both labels stay.
+
+Not adopted / no action, with reasons:
+
+- **No package, no download path.** The release bundles no
+  V6 firmware (no `public/firmware/` changes) and adds no OTA
+  path: `getFlyccFotaUrls()` is keyed by project code and V6
+  has none. There is nothing to catalogue; if a V6 package or
+  project code surfaces later, it enters the corpus process
+  then. The entry's "official FlyCC OTA" capability wording is
+  upstream's claim, not a verified path.
+- **Scope check: V6 does not join anything of ours.** It is
+  AB1563E (the Xtensa AB156x family), not AB1571AM — outside
+  the CM4 emulator, the virtual device, and the custom
+  firmware (S865/S705). Nothing in those tracks keys off
+  `SUPPORTED_MODELS`.
+- **Flagged follow-up (not done here):** the model map's
+  machine-readable twin, `emulator/models.ts`, still carries
+  chip `"1563E"` for the V6 row. Syncing it to `"AB1563E"` is
+  a one-line change for the emulator track next time that tree
+  is touched (it was another track's live work area during
+  this integration, so it is deliberately left alone here).
+
+### 21.2 ROFS-only post-flash note — **adopted via the shared path; fact recorded in our docs**
+
+Behavioural fact: a ROFS-only package writes only the
+chime/voice-prompt partition; the CM4 partition — and with it
+the device-reported OS version string (`0x1C07`) — is
+intentionally unchanged by the flash. Verify via the `0x0431`
+ROFS digest or by listening for the new chimes. Upstream's
+detector: single mover with dst ∈ {`0x46F000` (AB1571AM),
+`0x1EA000` (AB1561M), `0x1A6000` (AB1562)} — the same ROFS
+bases as our dump presets — or a version string ending in
+`FS`.
+
+Our side: the messaging lives in the shared `FirmwareTab`
+completion path, so it now fires correctly for the catalog's
+ROFS-only chime packs (the Max data-only packs among them) —
+and, verified by the parse-all assertion running over the
+fork's full bundled catalog (preserved `ultra-v150/` set
+included), it does **not** fire for our Custom packages (four
+movers each; tags end `.CUSTOM.v2`). The fact is also recorded
+in `docs/firmware-analysis.md` §6 (ROFS-only packages). No
+device or emulator change is implied: the predicate is
+host-side messaging only.
+
+### 21.3 macOS picker guidance — **noted-only**
+
+Host-side connect UX: `macPickerHint` session state (set when
+a Web Serial attempt ends unconnected on macOS, plus a bridge
+probe), a `ConnectPanel` notice offering Bridge / BLE (Beta),
+EN + ZH copy. It touches no flow we share — the emulator
+toggle connects through `DemoTransport`, not Web Serial, and
+the hint is keyed to the webserial path on macOS only. No
+fold-in.
+
+## 22. Merge notes (Part VI)
+
+- **Conflicts: 3 files, all in the dumper overlap** —
+  `dumper.ts` and `transport.ts` were comment-only (identical
+  code both sides); `protocol.test.ts` was assertion-structure
+  only and was unioned (§20). All other upstream files
+  auto-merged (`package.json`, `ConnectPanel.tsx`, `i18n.tsx`,
+  `fota.ts`, `models.ts`, `settings.test.ts`, `session.tsx`,
+  `FirmwareTab.tsx`, `util.ts`).
+- Diff-verified untouched: the Custom firmware section +
+  manifest twins, `emulator/` (merge side), `decomp/`,
+  `scripts/ci/`, `.github/`, our MagicPairing module, the
+  settingsBackup / yfySettings device tests, the boot-region
+  dump button + sources, and the dumper wire-format tests.
+  Other tracks' uncommitted `emulator/*` / `dsp-emu/*` work in
+  this tree was not touched, staged, or committed.
+- Verification (scoped per the maintainer's process change —
+  the full suite runs once, centrally, at integration):
+  `tsc --noEmit` clean; targeted suites — dumper + settings +
+  settingsBackup + yfySettings + dspControls + customFirmware
+  (src + emulator) **36/36**, `protocol.test.ts` standalone
+  **41/41** (incl. the unioned wire test and the
+  `isRofsOnlyFotaPackage` parse-all assertion over the fork's
+  full catalog); CI staging simulation (fresh temp HOME,
+  env-only keys, pinned toolchains): `verify-source-firmware.sh`
+  exit 0 — reference report **26/26**, "Source firmware build
+  verified."; `build-custom-firmware.sh` exit 0 — "check OK:
+  rebuild matches the committed packages + manifest" from a
+  stock-only staged corpus.
+- Commits on fork main: the 2-parent merge, then the reuse
+  fold-in (model-map + firmware-analysis + this inventory) as
+  a separate commit.
+- New upstream head: `4b97dacd2a19423319fd7e0a341a434f423fab85`
+  (v1.10.3).

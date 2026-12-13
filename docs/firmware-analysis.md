@@ -126,6 +126,9 @@ Preflight (parse + SHA + chip + project match + battery ≥ 20 % + peer present)
 ### Firmware verification (firmwareVerify.ts)
 Read-only: `0x0431` `[storageType=0][role][addr u32][len u32]` → 1-byte 0x5B status, then 43-byte 0x5D `[status][storage][role][addr][len][sha256×32]` over the *active* CM4/ROFS partitions, matched against `models.ts` catalog fingerprints (which equal TLV 0x0014 region digests — cross-checked in tests).
 
+### ROFS-only packages (upstream v1.10.3, `isRofsOnlyFotaPackage` in fota.ts)
+A package whose single mover targets only the ROFS partition (phys `0x46F000` on AB1571AM; `0x1EA000` AB1561M / `0x1A6000` AB1562 — the same bases as the dump presets), or whose version string ends in `FS`, writes chimes/voice prompts only: the CM4 partition and the device-reported OS version string (`0x1C07`) are **intentionally unchanged** by such a flash. Verify a chime-pack flash via the `0x0431` ROFS digest above or by listening for the new chimes, never by the version string. Studio's post-flash messaging states this since v1.10.3. Our Custom packages are full four-mover packages (tags end `.CUSTOM.v2`) and are not ROFS-only — the parse-all catalog test pins the predicate against every bundled entry.
+
 ## 7. Clean-room reimplementation plan (binary matching)
 
 Goal: reimplement the firmware tooling so it can be developed/tested without hardware, proving equivalence by output equality on every available sample ("binary matching" at the data level — the same discipline as matching-build decompilation projects, applied to parsers/state machines).
