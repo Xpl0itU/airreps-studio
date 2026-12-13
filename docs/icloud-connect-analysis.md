@@ -515,3 +515,144 @@ Headline: the protocol and the genuine accessory are host-agnostic and
 macOS is a full provisioning host, so the gap is in TB's provisioning
 phase — handlers fitted to iOS's exact message pattern, plus partially
 verified macOS classification signals (DID vendor is the prime suspect).
+**Implemented in Task T — see §11.**
+
+## 11. Task T — any-device design implemented, DID audited
+
+All changes are in `scripts/magicpairing/magicpairing.c` (plus build /
+harness support in `build_magicpairing.py` / `unicorn_harness.py`).
+Nothing was flashed; the rebuilt packages are local-corpus only
+(`*_ultra_v150_anydevice_fota.bin`, alongside the F3/F5 packages).
+
+### 11.1 Per-item status (design numbering, §10's doc)
+
+- **P1 accumulating provisioning — done.** Two persistent bits in
+  `nv.reserved[0]` (`MP_PROV_HAS_KEY`/`MP_PROV_HAS_HINT`);
+  `has_cloud_keys` is now the derived summary, recomputed by
+  `mp_prov_sync()` at every mutation. The 0x0031 handler collects TLVs
+  first, then applies them, so key/hint/ratchet may arrive in any
+  order, in separate packets, across connections. Reset semantics: a
+  *changed* accKey invalidates a previously held hint (a hint binds
+  its key epoch); DeleteKeys clears held state per its scope; there
+  is no wall-clock expiry (the module has no trusted time source, and
+  a half-provisioned record is inert — Msg1 keeps answering
+  KEY_NOT_FOUND). Records written by the shipped build, or synced
+  from a partner running it, are upgraded in place by
+  `mp_prov_migrate()` on NV load and on AWS receipt — without it, the
+  first hint-only packet against a shipped-provisioned unit would
+  have *dropped* its provisioned state.
+- **P1 ratchet TLV — done.** In 0x0031: adopted when it accompanies a
+  changed accKey (the paper's re-send-after-ratchet flow — the sent
+  key *is* the key at that ratchet); ignored when the key is
+  byte-identical (a key cannot belong to two ratchet epochs; the key
+  wins); applied ratchet-only by ratcheting the stored key forward
+  under `MP_MAX_RATCHET_JUMP`. A changed accKey with no ratchet TLV
+  still resets the ratchet to 1, so the iOS pattern is unchanged.
+- **P2 CID 0x0030 surface — done.** Ping (0xF0) → status SUCCESS.
+  Ratchet (0x04) → TLV-parsed; applies forward-only by ratcheting the
+  stored accKey (preserving the key↔ratchet invariant Msg1/Msg3 rely
+  on), capped, persisted; at/below current value is a no-op SUCCESS;
+  over-cap → KEY_NOT_FOUND, mirroring Msg1. Unknown opcodes → status
+  INVALID_PARAMETERS instead of the shipped silence.
+- **P3 RequestKeys completeness — done.** `mp_send_aacp_keys` answers
+  accKey/accHint (0x0008/0x0010) when held and requested; a mask
+  asking only for unimplemented types (guest keys) falls back to the
+  identity set instead of silence. Send buffer grew 64 → 104 bytes
+  (worst case 95).
+- **P4 scoped DeleteKeys — done, F3 preserved.** A 0x0032 carrying a
+  TLV list deletes only the listed classes (0x0008 key — also resets
+  the ratchet — 0x0010 hint, 0x1000 fc IRK, 0x2000 master address);
+  identity types and the ratchet are not independently deletable. A
+  type-less 0x0032 keeps the full-clear F3 semantics exactly (the
+  existing harness expectations pass unchanged), and now also clears
+  the provisioning bits — without that, a later hint-only packet
+  would have resurrected provisioning around a zeroed key.
+- **P6 diagnostics — done.** `-DMP_DIAGNOSTICS` (build flag
+  `--diagnostics`) mirrors provisioning events (14 event codes:
+  SendKeys key/hint/ratchet/unknown-TLV, provisioned, RequestKeys,
+  full/scoped DeleteKeys, Msg1/Msg3, Ping, Ratchet-applied, unknown
+  CID opcode, key-changed) into a 64-byte ring record in scratch
+  NVKEY 0xFC21. Release builds do not define it and contain no diag
+  code paths beyond a no-op macro.
+
+### 11.2 P5 — DID audit result (image-proven)
+
+The SDP database in the CM4 image is a descriptor table
+({attr_id u16, len u16, value_ptr u32} entries + {byte_len, attrs_ptr}
+record descriptors; 865 table at 0x083292A8, 705 at 0x083211A4;
+byte-identical in stock and shipped ULTRA — the patch never touches
+it). It holds **two** PnP (UUID 0x1200) records. In the table's
+numbering the DID values sit in spec order (SpecificationId,
+VendorId, ProductId, Version, PrimaryRecord, VendorIdSource):
+
+| Record | Spec | **Vendor** | Product | Version | Notes |
+|---|---|---|---|---|---|
+| Full (15 attrs) | 0x0102 | **0x004C Apple** | 0x2027 (865) / 0x2014 (705) | 0x0165 / 0x4C1B | ServiceName "PnP Information", language bases en/fr/de/ja, browse group, vendor attrs 0xA000/0xA001/0xAFFF |
+| Minimal (7 attrs) | 0x0103 | **0x0094 Airoha** | 0x0004 | 0x0100 | DID attrs only; the Airoha stack's stock record |
+
+**The design's prime suspect is refuted for the record that looks
+like the product identity: TB already presents DID VendorId 0x004C
+(Apple)**, with per-model product IDs in Apple's AirPods range. The
+residual deviation from the genuine surface is the *second* record:
+genuine AirPods expose one PnP record, TB exposes two, and the
+minimal one still says Airoha (0x0094 is Airoha Technology Corp.'s
+Bluetooth SIG company ID). Which record a given host reads when both
+match a PnP service search — and whether macOS cares — is not
+determinable from the image; it is exactly what the §4 capture in the
+design doc settles.
+
+Correction, classified as a **build-layer data patch** (F8 family,
+one byte): the minimal record's vendor value element `09 00 94`
+(865 @0x0832938B / 705 @0x08321287) → `09 00 4C`, i.e. byte
+`DID_LEGACY_VENDOR_BYTE_ADDR` (0x0832938D / 0x08321289, documented in
+`airoha_targets.h`). Implemented in `build_magicpairing.py` as the
+**opt-in** `--did-apple-vendor` flag (stock byte asserted before
+patching), *not* in the default patch set: the full record already
+presents Apple, so the patch ships only if the capture shows a host
+reading the legacy record. The BLE proximity-advertisement half of
+design P5 (full-length form / pairing-mode status bytes vs the
+genuine template) was not audited here and remains open.
+
+### 11.3 Verification (both models, GCC 15.2.1)
+
+- Harness: the full pre-existing battery passes unchanged
+  (shipped-pattern provisioning/session vectors, F3/F5 expectations,
+  crypto, ATCI/F8 against the newly patched CM4 images). New
+  `--anydevice` vectors (27 checks: split provisioning, ratchet
+  adoption in all four forms, Ping/Ratchet/unknown-opcode, RequestKeys
+  completeness, scoped DeleteKeys) + record-migration test (4 checks)
+  pass on the new builds in release **and** diagnostics
+  configurations; the diagnostics run also asserts the 0xFC21 event
+  mirror. Run against the *shipped* module, exactly those 23
+  any-device/migration checks fail and everything else passes — the
+  before/after delta is confined to the gap being closed.
+- Shipped-module characterisation runs (`--expect-deletekeys
+  shipped`, no `--anydevice`) still pass, so the harness keeps its
+  dual use.
+- Diff audit (`build_magicpairing.py verify` vs shipped v1.5.0):
+  **0 diff ranges outside the module region + hook sites** in every
+  configuration (release, diagnostics, DID-patched — the DID byte is
+  classified as a patch site when the flag is on). Module content
+  4,502 / 8,064 bytes (diagnostics 4,838), inside the 0x1F80 slot.
+- Repacked packages round-trip: decrypting
+  `*_ultra_v150_anydevice_fota.bin` yields exactly the harness-tested
+  CM4 segment.
+
+### 11.4 What remains capture-bound (locus A vs B)
+
+**Code-proven fixed (locus B):** every handler-level mismatch the
+design found in §2.1 — single-packet completeness, ignored ratchet
+TLV, silent Ping/Ratchet drops, partial RequestKeys answers, unscoped
+DeleteKeys. If macOS *offers* provisioning to these buds at all, the
+accessory side now accepts its documented message patterns.
+
+**Still open (locus A):** whether macOS offers provisioning in the
+first place. The DID prime suspect is downgraded (full record already
+presents 0x004C), leaving: the duplicate legacy PnP record (§11.2,
+patch ready, opt-in), the unaudited pairing-mode BLE advertisement
+form, and any undocumented bluetoothd trigger condition. One
+Mac-first PacketLogger capture against the stock upstream build —
+per the design's §4, observation only — still settles which locus
+dominates; the P6 diagnostics build exists to make the follow-up
+attempt a one-shot diagnosis once a build with these fixes is
+involved.

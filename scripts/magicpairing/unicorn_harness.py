@@ -25,6 +25,14 @@ mocks that record everything, and then exercises the real module code:
     --expect-deletekeys shipped|fixed to assert the shipped behaviour
     (identity keys survive; finding F3) or the fixed behaviour
     (identity regenerated, fc-cloud material cleared);
+  * any-device provisioning (Task T, design P1-P6; only with
+    --anydevice) — split accKey/accHint packets, SendKeys ratchet-TLV
+    adoption, CID 0x0030 Ping/Ratchet/unknown-opcode answers,
+    RequestKeys completeness, scoped DeleteKeys, shipped-format
+    record migration, and (with --expect-diagnostics) the P6 event
+    mirror in NVKEY 0xFC21. These vectors assert the NEW behaviour;
+    they fail against the shipped module by design (that is the gap
+    they close), so shipped characterisation runs omit --anydevice;
   * mp_atci_stub + the ATCI table entries (finding F8) when a full CM4
     image is supplied via --cm4.
 
@@ -409,10 +417,87 @@ class Harness:
             return None
         return dict(
             magic=struct.unpack_from("<I", raw, 0)[0],
-            has_cloud=raw[4], has_fc=raw[5],
+            has_cloud=raw[4], has_fc=raw[5], prov=raw[6],
             ratchet=struct.unpack_from("<I", raw, 8)[0],
             irk=raw[12:28], enc=raw[28:44], key=raw[44:60], hint=raw[60:76],
             fc=raw[76:92], master=raw[92:98], raw=raw)
+
+    # -- any-device (Task T) helpers --------------------------------------
+    def _sendkeys(self, tlvs):
+        pkt = bytearray(7)
+        pkt[4] = 0x31
+        pkt[6] = len(tlvs)
+        for t, v in tlvs:
+            pkt += struct.pack("<HH", t, len(v)) + v
+        self.put(bytes(pkt), self.buf)
+        return self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+
+    def _deletekeys(self, types=None):
+        pkt = bytearray(7)
+        pkt[4] = 0x32
+        if types:
+            pkt[6] = len(types)
+            for t in types:
+                pkt += struct.pack("<HH", t, 0)
+        self.put(bytes(pkt), self.buf)
+        return self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+
+    def _requestkeys(self, mask):
+        self.sent_aacp.clear()
+        pkt = bytearray(8)
+        pkt[4] = 0x30
+        struct.pack_into("<H", pkt, 6, mask)
+        self.put(bytes(pkt), self.buf)
+        self.call("mp_aacp_handle_ext", 0, self.buf, len(pkt))
+        if not self.sent_aacp:
+            return None
+        resp = self.sent_aacp[-1][1]
+        if resp[:6] != b"\x04\x00\x04\x00\x31\x00":
+            return None
+        off, seen = 7, {}
+        for _ in range(resp[6]):
+            t, ln = struct.unpack_from("<HH", resp, off)
+            seen[t] = resp[off + 4:off + 4 + ln]
+            off += 4 + ln
+        return seen
+
+    def _cid30_status(self, pdu):
+        self.sent_l2cap.clear()
+        self._run_cb(pdu)
+        frames = [d for cid, d in self.sent_l2cap if cid == 0x0030]
+        return frames[-1] if frames else None
+
+    def _handshake(self, stored_key, hint, stored_ratchet, host_ratchet):
+        """Full Msg1->Msg2->Msg3 against the currently stored record.
+        stored_key is the accKey as stored (i.e. the key at
+        stored_ratchet). Returns True iff Msg3 yields status SUCCESS."""
+        host_rand1 = bytes(range(0x60, 0x70))
+        pdu = bytearray([0x01, 0x01, 3])
+        for t, v in ((0x0010, hint), (0x0020, host_rand1),
+                     (0x0100, struct.pack("<I", host_ratchet))):
+            pdu += struct.pack("<HH", t, len(v)) + v
+        self.sent_l2cap.clear()
+        self._run_cb(bytes(pdu))
+        msg2 = next((d for cid, d in self.sent_l2cap
+                     if cid == 0x0030 and d[0] == 0x02), None)
+        if msg2 is None:
+            return False
+        if host_ratchet > stored_ratchet:
+            pend = ref_kdf1(stored_key, host_ratchet - stored_ratchet)
+        else:
+            pend = stored_key
+        siv_key = ref_kdf2(pend)
+        t, ln = struct.unpack_from("<HH", msg2, 3)
+        if t != 0x0080:
+            return False
+        pt = self._ref_siv_decrypt(siv_key, msg2[7:7 + ln])
+        if pt is None or pt[16:32] != host_rand1:
+            return False
+        acc_rand = pt[:16]
+        host_rand2 = bytes(range(0x70, 0x80))
+        siv3 = ref_siv_encrypt(siv_key, host_rand1 + host_rand2 + acc_rand + hint)
+        pdu = bytearray([0x03, 0x01, 1]) + struct.pack("<HH", 0x0080, 80) + siv3
+        return self._cid30_status(bytes(pdu)) == b"\xff\x01\x00"
 
     def test_handshake(self):
         print("== provisioning + CID 0x0030 handshake ==")
@@ -547,6 +632,129 @@ class Harness:
         self.put(struct.pack("<HHIH", 0x0042, 0x0030, payload_at, len(pdu)), ind)
         self.call("mp_l2cap_cid30_cb", 3, 0, ind)
 
+    def test_anydevice(self):
+        print("== any-device provisioning (Task T: P1/P2/P3 + scoped DeleteKeys) ==")
+        rec = self._nv_record()
+        if not rec or rec["has_cloud"] != 1:
+            print("  (skipped — device not provisioned by the handshake test)")
+            return
+        K1 = bytes(range(0x40, 0x50))   # handshake-test key/hint
+        H1 = bytes(range(0x50, 0x60))
+        K2, H2 = bytes(range(0x80, 0x90)), bytes(range(0x90, 0xA0))
+        K3, H3 = bytes(range(0xA0, 0xB0)), bytes(range(0xB0, 0xC0))
+
+        # --- P1: split provisioning, macOS pattern (key and hint in
+        # separate 0x0031 packets). A changed key must invalidate the
+        # previously held hint. ---
+        self._sendkeys([(0x0008, K2)])
+        rec = self._nv_record()
+        self.check("P1 key-only packet: key stored, ratchet reset, NOT provisioned",
+                   rec and rec["key"] == K2 and rec["ratchet"] == 1
+                   and rec["has_cloud"] == 0 and (rec["prov"] & 3) == 1)
+        pdu = bytearray([0x01, 0x01, 3])
+        for t, v in ((0x0010, H2), (0x0020, bytes(range(0x60, 0x70))),
+                     (0x0100, struct.pack("<I", 1))):
+            pdu += struct.pack("<HH", t, len(v)) + v
+        self.check("P1 half-provisioned: Msg1 -> KEY_NOT_FOUND",
+                   self._cid30_status(bytes(pdu)) == b"\xff\x01\x02")
+        self._sendkeys([(0x0010, H2)])
+        rec = self._nv_record()
+        self.check("P1 hint-only packet completes provisioning",
+                   rec and rec["has_cloud"] == 1 and rec["hint"] == H2
+                   and (rec["prov"] & 3) == 3)
+        self.check("P1 split-provisioned handshake succeeds",
+                   self._handshake(K2, H2, 1, 1))
+
+        # --- P2: ratchet TLV adopted alongside a changed key (the
+        # paper's re-send-after-ratchet flow) ---
+        self._sendkeys([(0x0008, K3), (0x0010, H3),
+                        (0x0100, struct.pack("<I", 7))])
+        rec = self._nv_record()
+        self.check("P2 key+hint+ratchet TLV: ratchet adopted, key as sent",
+                   rec and rec["key"] == K3 and rec["hint"] == H3
+                   and rec["ratchet"] == 7 and rec["has_cloud"] == 1)
+        self.check("P2 handshake at adopted ratchet 7",
+                   self._handshake(K3, H3, 7, 7))
+
+        # --- P2b: ratchet-only TLV ratchets the stored key forward ---
+        self._sendkeys([(0x0100, struct.pack("<I", 9))])
+        rec = self._nv_record()
+        K3r = ref_kdf1(K3, 2)
+        self.check("P2 ratchet-only TLV: stored key ratcheted, ratchet=9",
+                   rec and rec["ratchet"] == 9 and rec["key"] == K3r)
+        self._sendkeys([(0x0100, struct.pack("<I", 4))])
+        rec = self._nv_record()
+        self.check("P2 backwards ratchet-only TLV ignored",
+                   rec and rec["ratchet"] == 9 and rec["key"] == K3r)
+        self._sendkeys([(0x0100, struct.pack("<I", 9 + 65))])
+        rec = self._nv_record()
+        self.check("P2 over-cap ratchet-only TLV ignored",
+                   rec and rec["ratchet"] == 9 and rec["key"] == K3r)
+        self.check("P2 handshake after AACP ratchet to 9",
+                   self._handshake(K3r, H3, 9, 9))
+
+        # --- P3: full CID 0x0030 surface ---
+        self.check("P3 Ping -> status SUCCESS",
+                   self._cid30_status(bytes([0xF0, 0x01])) == b"\xff\x01\x00")
+        self.check("P3 unknown opcode -> status INVALID_PARAMETERS (not silence)",
+                   self._cid30_status(bytes([0x77, 0x01])) == b"\xff\x01\x03")
+        pdu = bytearray([0x04, 0x01, 1]) + struct.pack("<HH", 0x0100, 4) \
+            + struct.pack("<I", 12)
+        self.check("P3 Ratchet message -> SUCCESS",
+                   self._cid30_status(bytes(pdu)) == b"\xff\x01\x00")
+        rec = self._nv_record()
+        K3rr = ref_kdf1(K3r, 3)
+        self.check("P3 Ratchet message ratcheted stored key to 12",
+                   rec and rec["ratchet"] == 12 and rec["key"] == K3rr)
+        self.check("P3 Ratchet message no-op at current value",
+                   self._cid30_status(bytes(pdu)) == b"\xff\x01\x00")
+        pdu = bytearray([0x04, 0x01, 1]) + struct.pack("<HH", 0x0100, 4) \
+            + struct.pack("<I", 12 + 100)
+        self.check("P3 Ratchet message over-cap -> KEY_NOT_FOUND, state kept",
+                   self._cid30_status(bytes(pdu)) == b"\xff\x01\x02")
+        rec = self._nv_record()
+        self.check("P3 state unchanged after over-cap Ratchet",
+                   rec and rec["ratchet"] == 12 and rec["key"] == K3rr)
+        self.check("P3 handshake after Ratchet message to 12",
+                   self._handshake(K3rr, H3, 12, 12))
+
+        # --- RequestKeys completeness (design P3) ---
+        seen = self._requestkeys(0x0018)
+        self.check("RequestKeys mask 0x0018 returns held accKey+accHint",
+                   seen is not None and seen.get(0x0008) == K3rr
+                   and seen.get(0x0010) == H3)
+        seen = self._requestkeys(0x0200)
+        rec = self._nv_record()
+        self.check("RequestKeys guest-only mask falls back to identity set",
+                   seen is not None and seen.get(0x0001) == rec["irk"]
+                   and seen.get(0x0004) == rec["enc"])
+
+        # --- Scoped DeleteKeys (design P4); F3 full-clear is asserted
+        # separately by test_deletekeys on a type-less packet ---
+        irk0, enc0 = rec["irk"], rec["enc"]
+        self._deletekeys([0x0010])
+        rec = self._nv_record()
+        self.check("Scoped delete (hint): hint gone, key/ratchet/identity kept",
+                   rec and rec["hint"] == bytes(16) and rec["has_cloud"] == 0
+                   and rec["key"] == K3rr and rec["ratchet"] == 12
+                   and rec["irk"] == irk0 and rec["enc"] == enc0)
+        self._sendkeys([(0x0010, H3)])
+        rec = self._nv_record()
+        self.check("Scoped delete: hint re-supply restores provisioning",
+                   rec and rec["has_cloud"] == 1)
+        self._deletekeys([0x0008])
+        rec = self._nv_record()
+        self.check("Scoped delete (key): key gone, ratchet reset, hint kept",
+                   rec and rec["key"] == bytes(16) and rec["ratchet"] == 1
+                   and rec["hint"] == H3 and rec["has_cloud"] == 0
+                   and rec["irk"] == irk0)
+        # leave a clean iOS-pattern provisioned state for the tests
+        # that follow (ble_adv / DeleteKeys full-clear)
+        self._sendkeys([(0x0008, K1), (0x0010, H1)])
+        rec = self._nv_record()
+        self.check("Re-provisioned (combined packet) for later tests",
+                   rec and rec["has_cloud"] == 1 and rec["ratchet"] == 1)
+
     def test_siv_large(self, expect):
         print(f"== AES-SIV beyond the 80-byte staging buffer (F5, expect: {expect}) ==")
         B = self.buf
@@ -632,6 +840,56 @@ class Harness:
         print(f"  (entries are for: {', '.join(names)})")
 
 
+def test_migration(model, module, symbols, cm4):
+    """A record written by the SHIPPED build (has_cloud_keys=1,
+    provisioning bits never written) must be upgraded in place (P1):
+    both bits set on load, keys/ratchet preserved, and a later
+    same-key-only packet must not drop the held hint."""
+    print("== shipped-format record migration (P1) ==")
+    h = Harness(model, module, symbols, cm4)
+    irk, enc = bytes(range(0x20, 0x30)), bytes(range(0x30, 0x40))
+    key, hint = bytes(range(0xC0, 0xD0)), bytes(range(0xD0, 0xE0))
+    rec = bytearray(100)
+    struct.pack_into("<I", rec, 0, 0x31504D41)  # 'AMP1'
+    rec[4] = 1                                  # has_cloud_keys
+    struct.pack_into("<I", rec, 8, 5)           # ratchet
+    rec[12:28], rec[28:44] = irk, enc
+    rec[44:60], rec[60:76] = key, hint
+    h.nv[0xFC20] = bytes(rec)
+    h.call("mp_init_hook")
+    r = h._nv_record()
+    h.check("migration set both provisioning bits",
+            r is not None and (r["prov"] & 3) == 3)
+    h.check("migration kept key/hint/ratchet/identity",
+            r is not None and r["key"] == key and r["hint"] == hint
+            and r["ratchet"] == 5 and r["irk"] == irk)
+    h._sendkeys([(0x0008, key)])
+    r = h._nv_record()
+    h.check("same-key-only packet keeps provisioned state",
+            r is not None and r["has_cloud"] == 1)
+    h.check("handshake on migrated record @ ratchet 5",
+            h._handshake(key, hint, 5, 5))
+    return h.failures
+
+
+def test_diagnostics(h):
+    """Diagnostics build (P6): the provisioning flow above must have
+    been mirrored into the scratch NVKEY 0xFC21 ring record."""
+    print("== diagnostics build event mirror (P6) ==")
+    raw = h.nv.get(0xFC21)
+    if not h.check("diag record written to NVKEY 0xFC21",
+                   raw is not None and len(raw) == 64):
+        return
+    magic, head, count = struct.unpack_from("<IBB", raw, 0)
+    events = raw[6:6 + 58]
+    h.check("diag record magic/head/count sane",
+            magic == 0x3144504D and count > 0 and head < 58)
+    h.check("diag ring captured Ping (0x0B) and scoped DeleteKeys (0x08)",
+            0x0B in events[:count] and 0x08 in events[:count])
+    h.check("diag ring captured provisioning (0x05) and Msg1 (0x09)",
+            0x05 in events[:count] and 0x09 in events[:count])
+
+
 def load_symbols(elf):
     import shutil
     import subprocess
@@ -668,6 +926,15 @@ def main():
                     default="shipped")
     ap.add_argument("--expect-f5", choices=("shipped", "fixed"), default=None,
                     help="defaults to --expect-deletekeys")
+    ap.add_argument("--expect-diagnostics", action="store_true",
+                    help="module was built with -DMP_DIAGNOSTICS: assert "
+                         "the P6 event mirror in NVKEY 0xFC21")
+    ap.add_argument("--anydevice", action="store_true",
+                    help="also run the Task T any-device vectors "
+                         "(design P1-P6) and the record-migration test; "
+                         "these assert the NEW behaviour and fail "
+                         "against the shipped module by design — omit "
+                         "for shipped-behaviour characterisation runs")
     args = ap.parse_args()
 
     with open(args.module, "rb") as f:
@@ -688,12 +955,20 @@ def main():
     h.test_crypto()
     h.test_siv_large(args.expect_f5 or args.expect_deletekeys)
     h.test_handshake()
+    if args.anydevice:
+        h.test_anydevice()
     h.test_ble_adv()
     h.test_deletekeys(args.expect_deletekeys)
     h.test_atci(atci_cm4)
+    failures = list(h.failures)
+    if args.anydevice:
+        if args.expect_diagnostics:
+            test_diagnostics(h)
+            failures = list(h.failures)
+        failures += test_migration(args.model, module, symbols, cm4)
     print()
-    if h.failures:
-        print(f"RESULT: {len(h.failures)} FAILURE(S): {h.failures}")
+    if failures:
+        print(f"RESULT: {len(failures)} FAILURE(S): {failures}")
         return 1
     print("RESULT: all checks passed")
     return 0

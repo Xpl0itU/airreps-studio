@@ -12,6 +12,13 @@
  *  - Left <-> Right bud AWS-MCE key sync (event ID 0x5A) for seamless RHO
  *  - BLE RPA rotation from MagicAccIRK (ah(IRK, prand)) + MagicAccEncKey ADV
  *  - Zero extra static .bss addresses (state discovered via L2CAP CID 0x0030 node!)
+ *  - Any-device first pairing (fork, design P1-P6): accumulating
+ *    provisioning state (accKey/accHint may arrive in separate 0x0031
+ *    packets), SendKeys ratchet-TLV adoption, full CID 0x0030 message
+ *    surface (Ping 0xF0 / Ratchet 0x04 answered, unknown opcodes get a
+ *    status PDU), RequestKeys completeness, scoped DeleteKeys.
+ *    Optional -DMP_DIAGNOSTICS build mirrors provisioning events to
+ *    NVKEY 0xFC21 (analysis tool only, never for release builds).
  * ============================================================================ */
 
 #define MP_NV_MAGIC         0x31504D41u /* 'AMP1' */
@@ -22,6 +29,8 @@
 #define MP_OP_MSG1_HINT      0x01u
 #define MP_OP_MSG2_ACC_SIV   0x02u
 #define MP_OP_MSG3_HOST_SIV  0x03u
+#define MP_OP_RATCHET        0x04u
+#define MP_OP_PING           0xF0u
 #define MP_OP_STATUS         0xFFu
 
 #define MP_STATUS_SUCCESS             0x00u
@@ -30,6 +39,21 @@
 #define MP_STATUS_INVALID_PARAMETERS  0x03u
 #define MP_STATUS_UNSUPPORTED_VERSION 0x05u
 #define MP_STATUS_FAILED_VERIFICATION 0x07u
+
+/* Provisioning-state bits, stored in mp_nv_record_t.reserved[0].
+ * The shipped build set has_cloud_keys only when accKey (0x0008) and
+ * accHint (0x0010) arrived in the SAME AACP 0x0031 packet — iOS's exact
+ * pattern. Any-device provisioning (design P1) tracks the two halves
+ * independently so they may arrive in separate packets/connections;
+ * has_cloud_keys remains the derived summary byte
+ * (has_cloud_keys == (both bits set)), maintained by mp_prov_sync() at
+ * every mutation point so all existing readers keep working. Records
+ * written by the shipped build (or synced from a partner running it)
+ * have these bits clear with has_cloud_keys set; mp_prov_migrate()
+ * upgrades them on load/receipt. */
+#define MP_PROV_HAS_KEY   0x01u
+#define MP_PROV_HAS_HINT  0x02u
+#define MP_PROV_MASK      (MP_PROV_HAS_KEY | MP_PROV_HAS_HINT)
 
 typedef struct __attribute__((packed)) {
     uint32_t magic;
@@ -63,6 +87,38 @@ typedef struct {
     uint8_t  remote_rand[16];
 } mp_session_t;
 
+/* Diagnostics build (design P6): -DMP_DIAGNOSTICS mirrors provisioning
+ * events into a scratch NVKEY (MP_NVKEY_DIAG) as a 64-byte ring record,
+ * so one Mac-first pairing attempt on a test unit identifies the
+ * failing step without a sniffer. Analysis-phase tool only — release
+ * builds must NOT define MP_DIAGNOSTICS (the scratch key is written on
+ * every provisioning event). Event codes: */
+#ifdef MP_DIAGNOSTICS
+#define MP_NVKEY_DIAG        0xFC21u /* adjacent to NVKEY_MAGIC_PAIRING */
+#define MP_DIAG_MAGIC        0x3144504Du /* 'MPD1' */
+#define MP_EV_SENDKEYS_KEY     0x01u /* 0x0031 carried accKey */
+#define MP_EV_SENDKEYS_HINT    0x02u /* 0x0031 carried accHint */
+#define MP_EV_SENDKEYS_RATCHET 0x03u /* 0x0031 ratchet TLV adopted/applied */
+#define MP_EV_SENDKEYS_UNKNOWN 0x04u /* 0x0031 carried an unknown TLV type */
+#define MP_EV_PROVISIONED      0x05u /* has_cloud_keys rose 0 -> 1 */
+#define MP_EV_REQUESTKEYS      0x06u /* 0x0030 RequestKeys served */
+#define MP_EV_DELETEKEYS_FULL  0x07u /* type-less 0x0032 (full clear) */
+#define MP_EV_DELETEKEYS_SCOPED 0x08u /* 0x0032 with a TLV list (scoped) */
+#define MP_EV_MSG1             0x09u /* CID 0x0030 Msg1 seen */
+#define MP_EV_MSG3             0x0Au /* CID 0x0030 Msg3 seen */
+#define MP_EV_PING             0x0Bu /* CID 0x0030 Ping seen */
+#define MP_EV_RATCHET_MSG      0x0Cu /* CID 0x0030 Ratchet applied */
+#define MP_EV_CID30_UNKNOWN_OP 0x0Du /* CID 0x0030 unknown opcode */
+#define MP_EV_KEY_CHANGED      0x0Eu /* accKey replaced by a different key */
+
+typedef struct __attribute__((packed)) {
+    uint32_t magic;
+    uint8_t  head;        /* next write position in events[] */
+    uint8_t  count;       /* valid events, saturates at 58 */
+    uint8_t  events[58];
+} mp_diag_t;              /* 64 bytes */
+#endif /* MP_DIAGNOSTICS */
+
 /* IMPORTANT: l2cap_node MUST be at offset 0 so walking L2CAP_EDR_USER_LIST_ADDR
  * for cid == 0x0030 directly yields `mp_state_t *` with zero extra BSS slots! */
 typedef struct {
@@ -74,6 +130,9 @@ typedef struct {
     uint8_t               rpa_initialized;
     uint8_t               lk_next_idx;
     mp_linkkey_slot_t     lk_cache[MP_MAX_LINKKEYS];
+#ifdef MP_DIAGNOSTICS
+    mp_diag_t             diag;
+#endif
 } mp_state_t;
 
 static inline uint16_t rd_u16le(const uint8_t *p) {
@@ -112,6 +171,45 @@ static void mp_save_nv(const mp_state_t *st, int sync_partner) {
         fw_aws_sync_send(MP_AWS_EVENT_ID, &st->nv, (uint16_t)sizeof(st->nv));
     }
 }
+
+/* Recompute the derived has_cloud_keys byte from the provisioning bits.
+ * Must be called after any change to the bits (or to the key/hint
+ * material they describe) so the session handler's single read of
+ * has_cloud_keys stays authoritative. */
+static void mp_prov_sync(mp_state_t *st) {
+    st->nv.has_cloud_keys =
+        ((st->nv.reserved[0] & MP_PROV_MASK) == MP_PROV_MASK) ? 1u : 0u;
+}
+
+/* Upgrade a record written by the shipped build (has_cloud_keys set,
+ * provisioning bits never written): a record that claims cloud keys
+ * holds both halves by construction, so set both bits. Returns 1 if
+ * the record changed. Called on NV load and on AWS partner receipt —
+ * the two paths by which a foreign-format record enters this build. */
+static int mp_prov_migrate(mp_state_t *st) {
+    if (st->nv.has_cloud_keys && (st->nv.reserved[0] & MP_PROV_MASK) != MP_PROV_MASK) {
+        st->nv.reserved[0] |= MP_PROV_MASK;
+        return 1;
+    }
+    return 0;
+}
+
+#ifdef MP_DIAGNOSTICS
+static void mp_diag_event(mp_state_t *st, uint8_t code) {
+    if (!st) return;
+    if (st->diag.magic != MP_DIAG_MAGIC) {
+        mp_memset(&st->diag, 0, sizeof(st->diag));
+        st->diag.magic = MP_DIAG_MAGIC;
+    }
+    st->diag.events[st->diag.head] = code;
+    st->diag.head = (uint8_t)((st->diag.head + 1u) % 58u);
+    if (st->diag.count < 58u) st->diag.count++;
+    fw_nvkey_write(MP_NVKEY_DIAG, (const uint8_t *)&st->diag,
+                   (uint32_t)sizeof(st->diag));
+}
+#else
+#define mp_diag_event(st, code) ((void)0)
+#endif /* MP_DIAGNOSTICS */
 
 static void mp_gen_nonzero_16(uint8_t out[16]) {
     for (int tries = 0; tries < 8; tries++) {
@@ -164,6 +262,7 @@ static void mp_cache_link_key(mp_state_t *st, const uint8_t bdaddr_le[6], const 
  * ============================================================================ */
 static void mp_handle_msg1(mp_state_t *st, bt_acl_t *conn, uint16_t handle,
                            const uint8_t *p, uint16_t len) {
+    mp_diag_event(st, MP_EV_MSG1);
     if (len < 3u) { mp_send_status(conn, MP_STATUS_INVALID_PARAMETERS); return; }
     if (!st->nv.has_cloud_keys) { mp_send_status(conn, MP_STATUS_KEY_NOT_FOUND); return; }
 
@@ -231,6 +330,7 @@ static void mp_handle_msg1(mp_state_t *st, bt_acl_t *conn, uint16_t handle,
 
 static void mp_handle_msg3(mp_state_t *st, bt_acl_t *conn, uint16_t handle,
                            const uint8_t *p, uint16_t len) {
+    mp_diag_event(st, MP_EV_MSG3);
     mp_session_t *s = &st->sess;
     if (!s->active || s->handle != handle) { mp_send_status(conn, MP_STATUS_INTERNAL_ERROR); return; }
     if (len < 3u) { s->active = 0; mp_send_status(conn, MP_STATUS_INVALID_PARAMETERS); return; }
@@ -272,6 +372,43 @@ static void mp_handle_msg3(mp_state_t *st, bt_acl_t *conn, uint16_t handle,
     mp_send_status(conn, MP_STATUS_SUCCESS);
 }
 
+/* CID 0x0030 Ratchet message (design P2): a host may push its current
+ * ratchet value outside the Msg1 flow. Applying it means ratcheting
+ * the STORED accKey forward by the same delta (the stored key is
+ * always the key for nv.acc_ratchet — the invariant Msg1/Msg3 rely
+ * on), forward-only under the same jump cap Msg1 enforces. A value at
+ * or below the stored ratchet is a no-op success, so a host probing
+ * with its current value hears a sane answer either way. */
+static void mp_handle_ratchet(mp_state_t *st, bt_acl_t *conn,
+                              const uint8_t *p, uint16_t len) {
+    if (len < 3u) { mp_send_status(conn, MP_STATUS_INVALID_PARAMETERS); return; }
+    if (!st->nv.has_cloud_keys) { mp_send_status(conn, MP_STATUS_KEY_NOT_FOUND); return; }
+
+    uint8_t count = p[2];
+    uint32_t host_ratchet = 0;
+    uint8_t got_ratchet = 0;
+    uint16_t off = 3u;
+    for (uint8_t i = 0; i < count && off + 4u <= len; i++) {
+        uint16_t tag = rd_u16le(p + off);
+        uint16_t tlen = rd_u16le(p + off + 2u);
+        off += 4u;
+        if (off + tlen > len) { mp_send_status(conn, MP_STATUS_INVALID_PARAMETERS); return; }
+        if (tag == 0x0100u && tlen == 4u) { host_ratchet = rd_u32le(p + off); got_ratchet = 1; }
+        off += tlen;
+    }
+    if (!got_ratchet) { mp_send_status(conn, MP_STATUS_INVALID_PARAMETERS); return; }
+
+    if (host_ratchet > st->nv.acc_ratchet) {
+        uint32_t delta = host_ratchet - st->nv.acc_ratchet;
+        if (delta > MP_MAX_RATCHET_JUMP) { mp_send_status(conn, MP_STATUS_KEY_NOT_FOUND); return; }
+        mp_kdf1_ratchet(st->nv.acc_key, delta);
+        st->nv.acc_ratchet = host_ratchet;
+        mp_save_nv(st, 1);
+        mp_diag_event(st, MP_EV_RATCHET_MSG);
+    }
+    mp_send_status(conn, MP_STATUS_SUCCESS);
+}
+
 static void mp_l2cap_cid30_cb(uint32_t event, uint32_t status, const bt_l2cap_fixed_ind_t *ind) {
     (void)status;
     if (event != 3u || !ind || !ind->payload || ind->length < 2u) return;
@@ -285,17 +422,43 @@ static void mp_l2cap_cid30_cb(uint32_t event, uint32_t status, const bt_l2cap_fi
     if (ver != 0x01u) { mp_send_status(conn, MP_STATUS_UNSUPPORTED_VERSION); return; }
     if (op == MP_OP_MSG1_HINT)     mp_handle_msg1(st, conn, ind->handle, ind->payload, ind->length);
     else if (op == MP_OP_MSG3_HOST_SIV) mp_handle_msg3(st, conn, ind->handle, ind->payload, ind->length);
+    else if (op == MP_OP_RATCHET)  mp_handle_ratchet(st, conn, ind->payload, ind->length);
+    else if (op == MP_OP_PING) {
+        /* Design P2: genuine Ping semantics are not publicly
+         * documented; a SUCCESS status is the lowest-risk liveness
+         * answer. The shipped build dropped Ping silently, which a
+         * probing host can only read as "channel broken". */
+        mp_diag_event(st, MP_EV_PING);
+        mp_send_status(conn, MP_STATUS_SUCCESS);
+    } else {
+        /* Design P2: never answer a probing host with silence. */
+        mp_diag_event(st, MP_EV_CID30_UNKNOWN_OP);
+        mp_send_status(conn, MP_STATUS_INVALID_PARAMETERS);
+    }
 }
 
 /* ============================================================================
  * AACP Key Provisioning (0x0030 RequestKeys, 0x0031 SendKeys, 0x0032 DeleteKeys)
  * ============================================================================ */
 static void mp_send_aacp_keys(mp_state_t *st, uint8_t slot, uint16_t mask) {
-    uint8_t pkt[64];
+    /* Worst case: header 7 + 4 key TLVs x 20 + ratchet TLV 8 = 95. */
+    uint8_t pkt[104];
     pkt[0] = 0x04; pkt[1] = 0x00; pkt[2] = 0x04; pkt[3] = 0x00;
     pkt[4] = 0x31; pkt[5] = 0x00;
     uint8_t num = 0;
     uint16_t off = 7u;
+
+    /* Design P3 (RequestKeys completeness): honour the documented
+     * key-type space, not just the subset iOS was observed to request.
+     * accKey/accHint are answered when the buds hold them — a
+     * provisioned genuine accessory answers its account host (the AACP
+     * link is SSP-encrypted; the host is the keys' owner). When not
+     * provisioned they are omitted: absence is the signal, not an
+     * error. A mask asking only for unimplemented types (e.g. guest
+     * keys 0x0200/0x0400) falls back to the identity set rather than
+     * the shipped build's silence. */
+    uint16_t implemented = 0x0105u | (st->nv.has_cloud_keys ? 0x0018u : 0u);
+    if ((mask & implemented) == 0u) mask = 0x0105u;
 
     if (mask & 0x0001u) {
         wr_u16le(pkt + off, 0x0001u); wr_u16le(pkt + off + 2u, 16u);
@@ -305,6 +468,16 @@ static void mp_send_aacp_keys(mp_state_t *st, uint8_t slot, uint16_t mask) {
     if (mask & 0x0004u) {
         wr_u16le(pkt + off, 0x0004u); wr_u16le(pkt + off + 2u, 16u);
         mp_memcpy(pkt + off + 4u, st->nv.acc_enc_key, 16u);
+        off += 20u; num++;
+    }
+    if ((mask & 0x0008u) && st->nv.has_cloud_keys) {
+        wr_u16le(pkt + off, 0x0008u); wr_u16le(pkt + off + 2u, 16u);
+        mp_memcpy(pkt + off + 4u, st->nv.acc_key, 16u);
+        off += 20u; num++;
+    }
+    if ((mask & 0x0010u) && st->nv.has_cloud_keys) {
+        wr_u16le(pkt + off, 0x0010u); wr_u16le(pkt + off + 2u, 16u);
+        mp_memcpy(pkt + off + 4u, st->nv.acc_hint, 16u);
         off += 20u; num++;
     }
     if (mask & 0x0100u) {
@@ -330,37 +503,102 @@ uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) 
             uint16_t mask = rd_u16le(pkt + 6u);
             if (mask == 0) mask = 0x0005u;
             mp_send_aacp_keys(st, slot, mask);
+            mp_diag_event(st, MP_EV_REQUESTKEYS);
         }
         return 1;
     }
 
     if (op == 0x31u) {
         if (pkt_len < 7u) return 1;
+        /* Design P1: accumulating provisioning. TLVs are first
+         * collected, then applied, so key/hint/ratchet may arrive in
+         * any order, in separate packets, across connections — the
+         * state lives in the NV record, not in this call. Reset
+         * semantics: a CHANGED accKey invalidates a previously held
+         * hint (a hint binds its key to this accessory; a hint from a
+         * different key epoch must not complete provisioning), and
+         * DeleteKeys clears held state per its scope. There is no
+         * wall-clock expiry: the module has no trusted time source,
+         * and a half-provisioned record is inert (Msg1 keeps
+         * answering KEY_NOT_FOUND until both halves are held).
+         *
+         * Ratchet TLV (0x0100) handling, per the paper's
+         * UpdateMagicCloudKeys-after-ratchet flow:
+         *  - with a changed accKey in the same packet, the ratchet is
+         *    adopted: the sent key IS the key at that ratchet.
+         *  - with an unchanged accKey, the key wins and the TLV is
+         *    ignored — a byte-identical key cannot belong to a
+         *    different ratchet epoch, so adopting would desync the
+         *    stored key/ratchet pair.
+         *  - with no accKey in the packet, the stored key is ratcheted
+         *    forward to the offered value under MP_MAX_RATCHET_JUMP.
+         *  - a changed accKey with NO ratchet TLV resets the ratchet
+         *    to 1 (fresh provisioning epoch), as the shipped build did
+         *    unconditionally. */
         uint8_t num = pkt[6];
         uint16_t off = 7u;
-        uint8_t got_key = 0, got_hint = 0, dirty = 0;
+        const uint8_t *tlv_key = NULL, *tlv_hint = NULL, *tlv_ratchet = NULL;
+        const uint8_t *tlv_fc = NULL, *tlv_master = NULL;
+        uint8_t was_provisioned = st->nv.has_cloud_keys;
+        uint8_t dirty = 0;
         for (uint8_t i = 0; i < num && off + 4u <= pkt_len; i++) {
             uint16_t ktype = rd_u16le(pkt + off);
             uint16_t klen  = rd_u16le(pkt + off + 2u);
             off += 4u;
             if (off + klen > pkt_len) break;
-            if (ktype == 0x0008u && klen == 16u) {
-                mp_memcpy(st->nv.acc_key, pkt + off, 16u);
-                st->nv.acc_ratchet = 1u;
-                got_key = 1; dirty = 1;
-            } else if (ktype == 0x0010u && klen == 16u) {
-                mp_memcpy(st->nv.acc_hint, pkt + off, 16u);
-                got_hint = 1; dirty = 1;
-            } else if (ktype == 0x1000u && klen == 16u) {
-                mp_memcpy(st->nv.fc_cloud_irk_wire, pkt + off, 16u);
-                st->nv.has_fc_cloud = 1u; dirty = 1;
-            } else if (ktype == 0x2000u && klen == 6u) {
-                mp_memcpy(st->nv.master_cloud_addr, pkt + off, 6u);
-                dirty = 1;
-            }
+            if (ktype == 0x0008u && klen == 16u)      tlv_key = pkt + off;
+            else if (ktype == 0x0010u && klen == 16u) tlv_hint = pkt + off;
+            else if (ktype == 0x0100u && klen == 4u)  tlv_ratchet = pkt + off;
+            else if (ktype == 0x1000u && klen == 16u) tlv_fc = pkt + off;
+            else if (ktype == 0x2000u && klen == 6u)  tlv_master = pkt + off;
+            else mp_diag_event(st, MP_EV_SENDKEYS_UNKNOWN);
             off += klen;
         }
-        if (got_key && got_hint) st->nv.has_cloud_keys = 1u;
+
+        if (tlv_key) {
+            mp_diag_event(st, MP_EV_SENDKEYS_KEY);
+            if (mp_memcmp(st->nv.acc_key, tlv_key, 16) != 0) {
+                mp_memcpy(st->nv.acc_key, tlv_key, 16u);
+                st->nv.reserved[0] &= (uint8_t)~MP_PROV_HAS_HINT;
+                if (tlv_ratchet) {
+                    uint32_t r = rd_u32le(tlv_ratchet);
+                    st->nv.acc_ratchet = (r == 0u) ? 1u : r;
+                    mp_diag_event(st, MP_EV_SENDKEYS_RATCHET);
+                } else {
+                    st->nv.acc_ratchet = 1u;
+                }
+                mp_diag_event(st, MP_EV_KEY_CHANGED);
+            }
+            st->nv.reserved[0] |= MP_PROV_HAS_KEY;
+            dirty = 1;
+        } else if (tlv_ratchet && (st->nv.reserved[0] & MP_PROV_HAS_KEY)) {
+            uint32_t r = rd_u32le(tlv_ratchet);
+            if (r > st->nv.acc_ratchet &&
+                (r - st->nv.acc_ratchet) <= MP_MAX_RATCHET_JUMP) {
+                mp_kdf1_ratchet(st->nv.acc_key, r - st->nv.acc_ratchet);
+                st->nv.acc_ratchet = r;
+                mp_diag_event(st, MP_EV_SENDKEYS_RATCHET);
+                dirty = 1;
+            }
+        }
+        if (tlv_hint) {
+            mp_diag_event(st, MP_EV_SENDKEYS_HINT);
+            mp_memcpy(st->nv.acc_hint, tlv_hint, 16u);
+            st->nv.reserved[0] |= MP_PROV_HAS_HINT;
+            dirty = 1;
+        }
+        if (tlv_fc) {
+            mp_memcpy(st->nv.fc_cloud_irk_wire, tlv_fc, 16u);
+            st->nv.has_fc_cloud = 1u; dirty = 1;
+        }
+        if (tlv_master) {
+            mp_memcpy(st->nv.master_cloud_addr, tlv_master, 6u);
+            dirty = 1;
+        }
+        mp_prov_sync(st);
+        if (st->nv.has_cloud_keys && !was_provisioned) {
+            mp_diag_event(st, MP_EV_PROVISIONED);
+        }
         if (dirty) {
             mp_save_nv(st, 1);
             mp_rotate_ble_rpa(st);
@@ -368,8 +606,50 @@ uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) 
         return 1;
     }
 
-    /* op == 0x32: DeleteKeys */
+    /* op == 0x32: DeleteKeys. Design P4 (scoped delete): if the
+     * packet carries a TLV list, delete only the listed key classes —
+     * a host clearing a stale master record must not take the account
+     * keys with it. A type-less 0x0032 keeps the full-clear semantics
+     * below (including the F3 identity rotation). Identity key types
+     * (0x0001/0x0004) and the ratchet (0x0100) are deliberately NOT
+     * independently deletable: identity rotation happens only as part
+     * of a full forget (F3), and the ratchet is meaningless without
+     * its key — deleting accKey (0x0008) resets it. */
+    if (pkt_len >= 7u && pkt[6] != 0u) {
+        uint8_t num = pkt[6];
+        uint16_t off = 7u;
+        uint8_t deleted_key = 0;
+        mp_diag_event(st, MP_EV_DELETEKEYS_SCOPED);
+        for (uint8_t i = 0; i < num && off + 4u <= pkt_len; i++) {
+            uint16_t ktype = rd_u16le(pkt + off);
+            uint16_t klen  = rd_u16le(pkt + off + 2u);
+            off += 4u;
+            if (off + klen > pkt_len) break;
+            if (ktype == 0x0008u) {
+                mp_memset(st->nv.acc_key, 0, 16);
+                st->nv.reserved[0] &= (uint8_t)~MP_PROV_HAS_KEY;
+                deleted_key = 1;
+            } else if (ktype == 0x0010u) {
+                mp_memset(st->nv.acc_hint, 0, 16);
+                st->nv.reserved[0] &= (uint8_t)~MP_PROV_HAS_HINT;
+            } else if (ktype == 0x1000u) {
+                mp_memset(st->nv.fc_cloud_irk_wire, 0, 16);
+                st->nv.has_fc_cloud = 0;
+            } else if (ktype == 0x2000u) {
+                mp_memset(st->nv.master_cloud_addr, 0, 6);
+            }
+            off += klen;
+        }
+        if (deleted_key) st->nv.acc_ratchet = 1u;
+        mp_prov_sync(st);
+        mp_save_nv(st, 1);
+        return 1;
+    }
+
+    /* op == 0x32, type-less: full clear */
+    mp_diag_event(st, MP_EV_DELETEKEYS_FULL);
     st->nv.has_cloud_keys = 0;
+    st->nv.reserved[0] &= (uint8_t)~MP_PROV_MASK;
     st->nv.has_fc_cloud = 0;
     st->nv.acc_ratchet = 1u;
     mp_memset(st->nv.acc_key, 0, 16);
@@ -421,6 +701,9 @@ uint32_t mp_aws_rx_handle(const uint8_t *data, uint32_t len) {
     if (mp_memcmp(&st->nv, &incoming, sizeof(incoming)) != 0) {
         int irk_changed = (mp_memcmp(st->nv.acc_irk, incoming.acc_irk, 16) != 0);
         mp_memcpy(&st->nv, &incoming, sizeof(incoming));
+        /* A partner on the shipped build syncs records whose
+         * provisioning bits were never written; upgrade in place. */
+        mp_prov_migrate(st);
         mp_save_nv(st, 0); /* Persist locally on Partner; do NOT echo back */
         if (irk_changed) mp_rotate_ble_rpa(st);
     }
@@ -451,6 +734,22 @@ void mp_init_hook(void) {
         mp_save_nv(st, 1);
     }
     if (st->nv.acc_ratchet == 0u) st->nv.acc_ratchet = 1u;
+    /* Upgrade a record written by the shipped build (provisioning
+     * bits clear, has_cloud_keys set) so the accumulating state
+     * machine starts from the truth the record already claims. */
+    if (mp_prov_migrate(st)) mp_save_nv(st, 0);
+
+#ifdef MP_DIAGNOSTICS
+    {
+        uint32_t dsz = (uint32_t)sizeof(st->diag);
+        if (fw_nvkey_read(MP_NVKEY_DIAG, (uint8_t *)&st->diag, &dsz) != 0 ||
+            dsz != (uint32_t)sizeof(st->diag) ||
+            st->diag.magic != MP_DIAG_MAGIC) {
+            mp_memset(&st->diag, 0, sizeof(st->diag));
+            st->diag.magic = MP_DIAG_MAGIC;
+        }
+    }
+#endif
 
     /* Register CID 0x0030 into Airoha's BR/EDR user fixed-channel list */
     void **list_head = (void **)L2CAP_EDR_USER_LIST_ADDR;

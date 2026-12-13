@@ -33,6 +33,19 @@ Build pipeline:
          redirected to mp_atci_stub (u32 = symbol|1). (Finding F8,
          characterised during this reconstruction.)
 
+Options:
+  --diagnostics       build the module with -DMP_DIAGNOSTICS (design
+                      P6: provisioning events mirrored to NVKEY 0xFC21;
+                      analysis builds only, never for release)
+  --did-apple-vendor  additionally apply the DID data patch (design
+                      P5): the legacy minimal PnP record's VendorId
+                      byte 0x94 (Airoha) -> 0x4C (Apple) at
+                      DID_LEGACY_VENDOR_BYTE_ADDR per model (see
+                      airoha_targets.h). Opt-in: the full PnP record
+                      already presents 0x004C; whether a host ever
+                      reads the legacy record is capture-level
+                      knowledge, so shipped parity is the default.
+
 Subcommands:
   build   compile+link only, emit module_<model>.bin (+ symbol map)
   patch   build (unless --module given) and apply the patch set to --base
@@ -75,6 +88,9 @@ MODELS = {
             (0x083118D0, "mp_atci_stub"),         # ATCI table: AT+ENVDM handler
             (0x08311950, "mp_atci_stub"),         # ATCI table: AT+EVIB handler
         ],
+        # DID legacy-record VendorId byte (design P5, opt-in patch):
+        # (flash addr, stock byte, patched byte)
+        "did_vendor": (0x0832938D, 0x94, 0x4C),
     },
     "705": {
         "define": "TARGET_705",
@@ -92,6 +108,7 @@ MODELS = {
             (0x08309A54, "mp_atci_stub"),         # ATCI table: AT+ENVDM handler
             (0x08309AD4, "mp_atci_stub"),         # ATCI table: AT+EVIB handler
         ],
+        "did_vendor": (0x08321289, 0x94, 0x4C),
     },
 }
 
@@ -160,7 +177,7 @@ SECTIONS {{
 """
 
 
-def build_module(model, workdir):
+def build_module(model, workdir, diagnostics=False):
     """Compile + link the patch module. Returns (module_bytes, symbols)."""
     cfg = MODELS[model]
     gcc, ver = find_tool("arm-none-eabi-gcc")
@@ -173,6 +190,8 @@ def build_module(model, workdir):
     objcopy = find_tool("arm-none-eabi-objcopy")[0]
     nm = find_tool("arm-none-eabi-nm")[0]
     flags = CFLAGS + [f"-D{cfg['define']}", f"-I{HERE}"]
+    if diagnostics:
+        flags.append("-DMP_DIAGNOSTICS")
     objs = []
     for src in ("magicpairing.c", "siv_crypto.c", "trampoline.S"):
         obj = os.path.join(workdir, src + ".o")
@@ -224,7 +243,7 @@ def encode_branch(site, target, link):
     return struct.pack("<HH", hw1, hw2)
 
 
-def apply_patches(base_cm4, model, module, symbols):
+def apply_patches(base_cm4, model, module, symbols, did_apple_vendor=False):
     """Return a patched copy of the base CM4 image (bytes)."""
     cfg = MODELS[model]
     img = bytearray(base_cm4)
@@ -239,6 +258,13 @@ def apply_patches(base_cm4, model, module, symbols):
         if sym not in symbols:
             raise SystemExit(f"missing symbol {sym}")
         struct.pack_into("<I", img, addr - CM4_BASE, symbols[sym] | 1)
+    if did_apple_vendor:
+        addr, stock, new = cfg["did_vendor"]
+        if img[addr - CM4_BASE] != stock:
+            raise SystemExit(f"DID vendor byte at {addr:#x} is "
+                             f"{img[addr - CM4_BASE]:#04x}, expected stock "
+                             f"{stock:#04x} — refusing to patch blind")
+        img[addr - CM4_BASE] = new
     return bytes(img)
 
 
@@ -258,7 +284,8 @@ def diff_ranges(a, b):
 
 def cmd_build(args):
     with tempfile.TemporaryDirectory() as td:
-        module, symbols = build_module(args.model, td)
+        module, symbols = build_module(args.model, td,
+                                       diagnostics=args.diagnostics)
     out = args.out or f"module_{args.model}.bin"
     with open(out, "wb") as f:
         f.write(module)
@@ -272,10 +299,12 @@ def cmd_build(args):
 
 def _build_and_patch(args):
     with tempfile.TemporaryDirectory() as td:
-        module, symbols = build_module(args.model, td)
+        module, symbols = build_module(args.model, td,
+                                       diagnostics=args.diagnostics)
     with open(args.base, "rb") as f:
         base = f.read()
-    return apply_patches(base, args.model, module, symbols), module, symbols
+    return apply_patches(base, args.model, module, symbols,
+                          did_apple_vendor=args.did_apple_vendor), module, symbols
 
 
 def cmd_patch(args):
@@ -299,6 +328,12 @@ def cmd_verify(args):
     in_module = sum(1 for x, y in zip(patched[moff:moff + MODULE_LEN],
                                       shipped[moff:moff + MODULE_LEN]) if x != y)
     site_addrs = {s for s, _, _ in cfg["branches"]} | {a for a, _ in cfg["pointers"]}
+    if args.did_apple_vendor:
+        site_addrs.add(cfg["did_vendor"][0])
+        did_off = cfg["did_vendor"][0] - CM4_BASE
+        print(f"  DID data patch applied: byte at {cfg['did_vendor'][0]:#x} "
+              f"is {patched[did_off]:#04x} (stock/shipped: "
+              f"{shipped[did_off]:#04x}) — classified as a patch site")
     outside = [(s, e) for s, e in diff_ranges(patched, shipped)
                if not (moff <= s and e <= moff + MODULE_LEN)
                and not any(abs((CM4_BASE + s) - a) <= 4 for a in site_addrs)]
@@ -371,9 +406,15 @@ def main():
         p = sub.add_parser(name)
         p.add_argument("--model", choices=sorted(MODELS), required=True)
         p.add_argument("--out")
+        p.add_argument("--diagnostics", action="store_true",
+                       help="build with -DMP_DIAGNOSTICS (design P6; "
+                            "analysis builds only)")
         if name in ("patch", "verify"):
             p.add_argument("--base", required=True,
                            help="base CM4 image (e.g. previous ULTRA seg1)")
+            p.add_argument("--did-apple-vendor", action="store_true",
+                           help="also apply the DID legacy-record "
+                                "VendorId data patch (design P5, opt-in)")
         if name == "verify":
             p.add_argument("--shipped", required=True,
                            help="shipped v1.5.0 CM4 image to compare against")

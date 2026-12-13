@@ -35,6 +35,15 @@
   #define ADDR_AACP_UNK_RESUME      0x0825752Au
   #define ADDR_AACP_UNK_FMT         0x060B6DCAu
   #define ADDR_AWS_RX_RESUME        0x08258520u
+
+  /* DID audit (design P5): the SDP PnP attribute table holds TWO
+   * records. The full record (name "PnP Information", language bases)
+   * already presents VendorId 0x004C (Apple; value element at
+   * 0x0832128A) with ProductId 0x2014. A second minimal record (DID
+   * attrs only) still presents the Airoha stack default VendorId
+   * 0x0094 (Airoha Technology Corp.), ProductId 0x0004 — its value
+   * element `09 00 94` sits at 0x08321287, so the byte to change is: */
+  #define DID_LEGACY_VENDOR_BYTE_ADDR 0x08321289u /* 0x94 -> 0x4C */
 #else /* TARGET_865 */
   #define L2CAP_EDR_USER_LIST_ADDR  0x1424150Eu
   #define BLE_ADV_PAYLOAD_BUF_ADDR  0x14208183u
@@ -60,6 +69,13 @@
   #define ADDR_AACP_UNK_RESUME      0x0825AA76u
   #define ADDR_AACP_UNK_FMT         0x060B72E4u
   #define ADDR_AWS_RX_RESUME        0x0825BAE4u
+
+  /* DID audit (design P5): see the TARGET_705 note. The full PnP
+   * record already presents VendorId 0x004C (Apple; value element at
+   * 0x0832938E) with ProductId 0x2027; the minimal second record
+   * presents Airoha's 0x0094 (value element `09 00 94` at
+   * 0x0832938B), so the byte to change is: */
+  #define DID_LEGACY_VENDOR_BYTE_ADDR 0x0832938Du /* 0x94 -> 0x4C */
 #endif
 
 #define NVKEY_MAGIC_PAIRING 0xFC20u /* Verified unused NVKEY ID in both 865 & 705 */
