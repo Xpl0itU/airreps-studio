@@ -490,24 +490,109 @@ faulting, per the fail-loud rule:
   keeps faulting. Settling observation: a dynamic run of the
   containing function with a sentinel struct, or an r=5 site in
   a fully-symbolised function. It blocks no known path.
-- **r=8** — hypothesis narrowed (Task AC): **not** a load/store
-  through a_s. At the strongest site (file 0xBB88) the encoding
-  sits immediately before `retw.n` with a_s ∈ {0, 1} on every
-  converging path (a_t holds the object pointer) — any
-  dereference of a_s is impossible there, so r=8 is a
-  register-operation class (a small-value/status transform
-  feeding the return path). The file 0x4370 sites (result tested
-  signed-ly, in a range-processing function with interleaved
-  r=9 sites) are consistent with a register op. Not proven; not
-  implemented. Settling observation: a hardware differential on
-  an r=8 site, or an r=8 site in a fully-symbolised function.
-- **r=9** — **open**. A read-modify-write site at file 0xF07C
-  excludes every load/store reading (neither field register
-  holds an address there — both are the value being updated and
-  the bits being set), so r=9 is likely a register operation or
-  an op whose operands are not both in the s/t fields. The
-  settling observation is a hardware differential on an r=9 site
-  or an r=9 site inside a fully-symbolised function.
+- **r=8 / r=9** — **narrowed to a unary halfword-domain
+  register operation, `a_t := f(a_s)`; the exact `f` is NOT
+  settled and both stay `dens?`** (Task BG, flow-disciplined
+  census + cross-site constraint analysis over both DSP0
+  images). In-flow site census (recursive-descent walk seeded
+  from the Ghidra function list; S605 seeded by entry-pattern
+  and pointer scans): S865 main image 109 r=8 / 72 r=9 sites,
+  S605 main image 138 r=8 / 100 r=9 sites (S605 is a larger
+  build of the same framework; its versions of the anchor
+  functions below are codegen-identical, same (s,t) patterns).
+  What is PROVEN for both sub-opcodes:
+  - **Destination is a_t, source is a_s.** For r=9: in the
+    four near-identical registration wrappers at file
+    0x32834/0x32864/0x32894/0x328C4 (`entry; r=9 (s=3,t=2);
+    mov.n a10, a2; callx8 …; callx8 …(…, a2); retw`) a3 is
+    never read again after the site while a2 flows into both
+    calls — a dest=s reading would be a dead write, which the
+    vendor compiler does not emit. For r=8: the classifier
+    tails at file 0xF0D0/0xF1C0 converge on `r=8 (s=3,t=2);
+    retw.n` with a3 = constant 2 on every reaching path and
+    a2 = the untouched struct-pointer argument — the return
+    value must be f(2) in a2 (all ten corpus sites immediately
+    followed by `retw.n` have t=2), and a dest=s reading would
+    return the pointer and make the constant dead.
+  - **Unary: neither reads a_t's old value.** At file
+    0x29CE4, `r=8 (s=2, t=10)` fires with a10 never written
+    since `entry` — under the windowed ABI a10..a15 are not
+    live-in at function entry (arguments arrive in a2..a7),
+    so any binary op reading a_t would consume an
+    uninitialised register. Same shape at the r=9 site in
+    the parameter wrappers (file 0x36998 cluster) and at
+    file 0x2B0BC, where r=9 converts an argument into a call
+    argument in a register the callee-facing setup otherwise
+    leaves alone.
+  - **Not a load/store through either field** (extends Task
+    AC's exclusions corpus-wide): at the file 0xF07C
+    read-modify-write site (r=9, s=3, t=2) both fields hold
+    plain values (the field being updated and the mask/bits)
+    and the updated value is stored by a separate `s16i`;
+    at the wrapper and classifier sites neither field holds
+    an address; at the file 0xBB88 site (Task AC) a_s ∈
+    {0,1} excludes a dereference of a_s.
+  - **Halfword domain, fixes small constants.** Operands at
+    the analysed sites are `l16si`/`l16ui` results, packed
+    halfword pairs (the file 0x36998 wrappers split a
+    32-bit argument into two r=9 results passed alongside
+    `extui`-extracted high halfwords), int16 arguments, and
+    the int16 quotient below; f(2) = 2 at both classifier
+    tails under every surviving candidate.
+  Surviving candidates (none refuted by any site; none
+  reaches the settlement standard — compare r=5 above,
+  where pair completion alone was likewise not enough):
+  the unary halfword-extension pair {sign-extend-16,
+  zero-extend-16} in some assignment, and the saturation
+  pair {clamp-to-int16, clamp-to-uint16}. Directional
+  evidence, recorded as tilts only: r=9 → zero-extension
+  (in the file 0x36998 wrapper, call 1 receives
+  (f(a2), f(lo16 a3)) together with the `extui` high
+  halfword of a3 — a consistent UNSIGNED unpacking of the
+  argument pair iff f zero-extends); r=8 → sign-extension
+  (pair symmetry with the group's settled signed/unsigned
+  load pairing r=2/r=4, and the boot site's context: the
+  file 0x367BC helper computes a signed division by 100 —
+  `mul16s` by the arguments, `mulsh` by the literal
+  0x51EB851F at file 0x367B8, `srai` 5 — and applies r=8
+  to the quotient for an equality test against the signed
+  second argument and to the (arg−1) fallback on the
+  return path). No site discriminates wrap-vs-saturate:
+  every provably consumed result is either in int16 range
+  on all reaching paths or consumed in a range-insensitive
+  way.
+  Dynamic check (scratch implementation, reverted): with
+  r=8/r=9 provisionally implemented as the extension pair
+  (either assignment), the DSP boot passes the Task BF
+  wall at XIP 0x0804A7D2 — the helper executes twice
+  (quotient 0 / sign 0, then the discriminating input
+  a_s = −1 on the fallback path) — and advances from
+  instruction 399,892 to **466,853**, stopping at RAM
+  0x046829E8 on a word (0x0B74A0) the core decodes as an
+  unknown/stub encoding in a region whose neighbours also
+  decode as data (the RAM library's jump-table cluster
+  around file 0x29D90). Both assignments produce the
+  IDENTICAL trajectory (same instruction count, same
+  window overflow/underflow counts 24/23, same fault
+  address): the −1-vs-65535 result difference is absorbed
+  by the caller and never influences control flow or any
+  address in the remaining ~67k instructions, so the boot
+  does NOT discriminate the assignment — a recorded
+  negative result, not a settlement. The shipped core is
+  unchanged: r=8/r=9 still fault fail-loud and the boot
+  still stops at instruction 399,892. Settling
+  observation: a hardware differential on any r=8/r=9
+  site whose input has bit 15 set (or exceeds int16
+  range) and whose result is observably consumed — e.g.
+  the file 0x367BC helper driven with a negative second
+  argument, or the file 0x29CE4 site with a negative
+  quotient — or the vendor TIE reference for this core
+  configuration, or a symbolised build naming the
+  containing functions. Cross-chip routes were checked
+  and are dead ends: the AB1562 (S505) image contains
+  neither the /100 magic literal nor the file 0xF07C
+  helper's byte pattern (different library vintage), and
+  the corpus DSO ELFs are stripped.
 
 **Zero-overhead LOOP semantics — branch-to-LEND fix (Task AC):**
 identifying r=2 was initially falsified by the strtol battery

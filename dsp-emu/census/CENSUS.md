@@ -184,6 +184,33 @@ coefficient/program tables living in the text segment). Of all DSO
   faulting in the core. Neither family is AE (both are 24-bit
   RRR forms in base/MAC16 space, and the AE verdict above is
   unaffected).
+- **Task BG addendum (density-group r=8/r=9 narrowed, not
+  settled):** a flow-disciplined recount (recursive-descent
+  walk; S865 seeded from the Ghidra function list, S605 from
+  entry-pattern and pointer scans) finds 109 r=8 / 72 r=9
+  in-flow sites in the S865 main image and 138 r=8 / 100 r=9
+  in the S605 main image. Cross-site constraint analysis
+  proves both sub-opcodes are **unary halfword-domain
+  register operations, `a_t := f(a_s)`**: destination is a_t
+  (dead-write refutation at the file 0x32834 wrapper family
+  and the file 0xF0D0/0xF1C0 classifier tails), neither
+  reads a_t's old value (unwritten-window-scratch site at
+  file 0x29CE4), and neither is a load/store through either
+  field (file 0xF07C read-modify-write site; Task AC's
+  exclusions extended corpus-wide). The exact `f` is not
+  settled: the surviving candidates are the halfword
+  extension pair {sign-extend-16, zero-extend-16} (tilts:
+  r=8 → sign, r=9 → zero) and the saturation pair
+  {clamp-to-int16, clamp-to-uint16}; no site discriminates
+  wrap-vs-saturate or the assignment decisively, and a
+  scratch-implementation boot differential under both
+  assignments produced identical trajectories (boot
+  advances 399,892 → 466,853 instructions past the r=8
+  wall at XIP 0x0804A7D2, stopping at RAM 0x046829E8),
+  so the boot does not discriminate either. Both stay
+  `dens?` and keep faulting; the settling observation is
+  named in `docs/xtensa-execution.md` (Task BG entry
+  under the TIE density group).
 - **`ill` is a non-signal:** 843 merged `ill` decodes, of which
   ≥833 are the byte pattern `000000` — zero padding swept by
   Capstone (Ghidra decodes a few dozen genuine ILL slots, mostly
