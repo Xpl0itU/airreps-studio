@@ -170,6 +170,8 @@ export function checkFotaProjectMatch(
 export interface CatalogCompatibilityInput {
   sessionChipset: "yfy" | "huilian" | "hr" | null;
   connectedProject: string | null;
+  /** Connected HR BullSuper `deviceType` (first 5 segments of `VER=`, e.g. `A5G_BY_G23_M03_EQ2`). */
+  connectedHrDeviceType?: string | null;
   entryChipset:
     | "airoha-yfy"
     | "airoha-hr"
@@ -178,21 +180,38 @@ export interface CatalogCompatibilityInput {
     | null
     | undefined;
   entryProject: string | null | undefined;
+  /** Exact HR BullSuper `deviceType` required by an HR catalog entry. */
+  entryHrDeviceType?: string | null;
 }
 
 /**
  * Determine whether a firmware catalog entry is compatible with the currently connected
  * earbuds. Prevents loading TigerBuilder (`airoha-yfy`) FOTA binaries onto HR (BullSuper)
- * or Huilian sessions, and blocks cross-project TigerBuilder flashing (e.g. S865 vs S705).
+ * or Huilian sessions, enforces exact BullSuper `deviceType` profile locks on HR community
+ * patches, and blocks cross-project TigerBuilder flashing (e.g. S865 vs S705).
  */
 export function isCatalogEntryCompatible(
   input: CatalogCompatibilityInput,
 ): boolean {
-  const { sessionChipset, connectedProject, entryChipset, entryProject } =
-    input;
+  const {
+    sessionChipset,
+    connectedProject,
+    connectedHrDeviceType,
+    entryChipset,
+    entryProject,
+    entryHrDeviceType,
+  } = input;
   if (!sessionChipset) return true;
   if (sessionChipset === "hr") {
-    return entryChipset === "airoha-hr";
+    if (entryChipset !== "airoha-hr") return false;
+    if (entryHrDeviceType) {
+      if (!connectedHrDeviceType) return false;
+      return (
+        connectedHrDeviceType.trim().toUpperCase() ===
+        entryHrDeviceType.trim().toUpperCase()
+      );
+    }
+    return true;
   }
   if (sessionChipset === "huilian") {
     return entryChipset === "huilian";

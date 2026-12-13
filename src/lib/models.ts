@@ -317,6 +317,8 @@ export interface CommunityFirmwareEntry {
   modelId: string;
   /** Optional explicit FlyCC project override when one model card covers multiple projects (e.g. H25/H230/H20, S605/S62/S65). */
   targetProject?: string;
+  /** Exact BullSuper `deviceType` profile lock for HR community patches (first 5 segments of `VER=`, e.g. `A5G_BY_G23_M03_EQ2`). */
+  hrDeviceType?: string;
   version: string;
   chip: string;
   channel: "official" | "community-mod";
@@ -1146,6 +1148,76 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods)",
       "Zero executable code changes",
+    ],
+  },
+  {
+    id: "hr-m03-eq2-v012-ios27",
+    modelId: "pro2-v53-hr",
+    hrDeviceType: "A5G_BY_G23_M03_EQ2",
+    version: "HR_M03_EQ2_V012.iOS27 (HR M03 EQ2 · iOS 27 Compatibility Patch)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Community iOS 27 compatibility patch by DDDIABLE (ported from Niaktou / NoRiCKaB3) built on official BullSuper A5G_BY_G23_M03_EQ2_012_20250715. Applies a minimal 18-byte negotiation patch (accepts 0x80 alongside 0x00) to fix iOS 27 pairing & playback. Strictly profile-locked to exact board A5G_BY_G23_M03_EQ2 (V12) — NEVER flash onto M05 (HR+) or M03_ST units.",
+    sha256: "a5dd40a93ce9fbc0981c03fd744a606b39debcf738331d998f0b7e031145c39f",
+    bundledUrl: "./firmware/HR_M03_EQ2_V012_iOS27_fota.bin?v=a5dd40a9",
+    officialUrl: "https://github.com/DDDIABLE/hr-m03-eq2-ios27-patch",
+    features: [
+      "Fixes iOS 27 pairing & playback",
+      "Exact profile lock: A5G_BY_G23_M03_EQ2",
+      "18-byte minimal negotiation patch",
+      "Community build by DDDIABLE",
+    ],
+    releaseNotes: [
+      {
+        title: "Compatibility & Safety",
+        items: [
+          "Targets ONLY HR earbuds reporting OTA profile A5G_BY_G23_M03_EQ2 (e.g. A5G_BY_G23_M03_EQ2_012_20250715_L). Studio blocks flashing onto M05 (HR+), M03_ST, or unknown HR boards.",
+          "Confirmed working on iPhone 17 / iOS 27.1 and verified flashing directly through AirReps Studio. Firmware version remains V12 intentionally after flashing.",
+        ],
+      },
+      {
+        title: "Credits",
+        items: [
+          "Ported and packaged by DDDIABLE from Niaktou (HR+ V007) and NoRiCKaB3 (HR M03 ST V012).",
+        ],
+      },
+    ],
+  },
+  {
+    id: "hrplus-v007-ios27",
+    modelId: "pro2-v53-hr",
+    hrDeviceType: "A5G_BY_G23_M05_ST",
+    version: "HRplus_V007.iOS27 (HR+ V5.3 M05 ST · iOS 27 Compatibility Patch)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    notes:
+      "Community iOS 27 compatibility patch by Niaktou built on official BullSuper A5G_BY_G23_M05_ST_007_20260122. Applies a minimal 18-byte negotiation patch (accepts 0x80 alongside 0x00) to fix iOS 27 pairing & playback. Strictly profile-locked to exact board A5G_BY_G23_M05_ST (V007) — NEVER flash onto M03_EQ2 or M03_ST units.",
+    sha256: "b416a2ab0621b40e5977fe12e60b886148c804be43218ef3c6c6abeb1e1290fb",
+    bundledUrl: "./firmware/HRplus_V007_iOS27_fota.bin?v=b416a2ab",
+    officialUrl: "https://github.com/Niaktou/hrplus-ios27-patch",
+    features: [
+      "Fixes iOS 27 pairing & playback",
+      "Exact profile lock: A5G_BY_G23_M05_ST",
+      "18-byte minimal negotiation patch",
+      "Community build by Niaktou",
+    ],
+    releaseNotes: [
+      {
+        title: "Compatibility & Safety",
+        items: [
+          "Targets ONLY Pro 2 V5.3 HR+ earbuds reporting OTA profile A5G_BY_G23_M05_ST (e.g. A5G_BY_G23_M05_ST_007_20260122_L). Studio blocks flashing onto M03_EQ2, M03_ST, or unknown HR boards.",
+          "Validated on iPhone 17 / iOS 27.0 for initial pairing and stereo playback. Firmware version remains V007 intentionally after flashing.",
+        ],
+      },
+      {
+        title: "Credits",
+        items: [
+          "Created and published by Niaktou (github.com/Niaktou/hrplus-ios27-patch).",
+        ],
+      },
     ],
   },
 ];

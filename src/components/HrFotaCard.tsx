@@ -60,8 +60,16 @@ import { LocalBridgeTransport, probeLocalBridge } from "../lib/bridge";
 import { Button, Card, CheckItem, ProgressBar } from "./ui";
 import { copyText, cx, formatBytes } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
+import type { CommunityFirmwareEntry } from "../lib/models";
 
 const MIN_BATTERY = 20;
+
+export interface HrCatalogPackage {
+  entry: CommunityFirmwareEntry;
+  fileName: string;
+  bytes: Uint8Array<ArrayBuffer>;
+  loadedAt: number;
+}
 
 type PackageMode = "dual" | "unified";
 
@@ -97,7 +105,13 @@ function stepIndex(stage: FotaProgress["stage"]): number {
   return STEPS.findIndex((s) => s.stages.includes(stage));
 }
 
-export function HrFotaCard() {
+export function HrFotaCard({
+  catalogPackage,
+  onClearCatalogPackage,
+}: {
+  catalogPackage?: HrCatalogPackage | null;
+  onClearCatalogPackage?: () => void;
+} = {}) {
   const { session, toast, setFotaLock, patchHrInfo, patchHrSettings, isMacOs } =
     useSession();
   const { t } = useI18n();
@@ -108,6 +122,8 @@ export function HrFotaCard() {
   const [leftBin, setLeftBin] = useState<LoadedBin | null>(null);
   const [rightBin, setRightBin] = useState<LoadedBin | null>(null);
   const [unifiedBin, setUnifiedBin] = useState<LoadedBin | null>(null);
+  const [loadedCatalogEntry, setLoadedCatalogEntry] =
+    useState<CommunityFirmwareEntry | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
   const [parsing, setParsing] = useState(false);
 
@@ -166,6 +182,69 @@ export function HrFotaCard() {
       void closeRaceChannel();
     };
   }, [setFotaLock, closeRaceChannel]);
+
+  const appliedCatalogAtRef = useRef<number | null>(null);
+  const hrOtaVersion = hr?.info.otaVersion ?? null;
+  useEffect(() => {
+    if (!catalogPackage || !hr) return;
+    if (appliedCatalogAtRef.current === catalogPackage.loadedAt) return;
+    appliedCatalogAtRef.current = catalogPackage.loadedAt;
+    let cancelled = false;
+    void (async () => {
+      setParsing(true);
+      setParseError(null);
+      setFlash({ phase: "idle" });
+      setAck(false);
+      try {
+        const connectedDeviceType =
+          getBullSuperOtaLookup(hrOtaVersion)?.deviceType ?? null;
+        if (
+          catalogPackage.entry.hrDeviceType &&
+          (!connectedDeviceType ||
+            connectedDeviceType.toUpperCase() !==
+              catalogPackage.entry.hrDeviceType.toUpperCase())
+        ) {
+          throw new Error(
+            `Blocked: ${catalogPackage.entry.version} requires exact HR board profile ${catalogPackage.entry.hrDeviceType}, but your earbuds report ${connectedDeviceType ?? "an unknown profile"}.`,
+          );
+        }
+        const pkg = await parseFotaPackage(catalogPackage.bytes);
+        if (
+          !pkg.sha256Valid ||
+          (catalogPackage.entry.sha256 &&
+            pkg.headerSha256.toLowerCase() !==
+              catalogPackage.entry.sha256.toLowerCase())
+        ) {
+          throw new Error(
+            "Catalog HR binary failed SHA-256 verification. Do not flash it.",
+          );
+        }
+        if (cancelled) return;
+        const file = new File([catalogPackage.bytes], catalogPackage.fileName, {
+          type: "application/octet-stream",
+        });
+        setMode("unified");
+        setUnifiedBin({
+          file,
+          data: catalogPackage.bytes,
+          pkg,
+          sideHint: detectFotaSideHint(file.name, pkg),
+        });
+        setLoadedCatalogEntry(catalogPackage.entry);
+      } catch (e) {
+        if (!cancelled) {
+          setParseError(errorMessage(e));
+        }
+      } finally {
+        if (!cancelled) {
+          setParsing(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [catalogPackage, hr, hrOtaVersion]);
 
   if (!hr) return null;
 
@@ -274,6 +353,8 @@ export function HrFotaCard() {
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
+    setLoadedCatalogEntry(null);
+    onClearCatalogPackage?.();
     try {
       const loaded = await parseFile(f);
       if (slot === "left") setLeftBin(loaded);
@@ -650,7 +731,11 @@ export function HrFotaCard() {
             onClick={() => {
               if (slot === "left") setLeftBin(null);
               else if (slot === "right") setRightBin(null);
-              else setUnifiedBin(null);
+              else {
+                setUnifiedBin(null);
+                setLoadedCatalogEntry(null);
+                onClearCatalogPackage?.();
+              }
               setFlash({ phase: "idle" });
             }}
           >
@@ -691,6 +776,9 @@ export function HrFotaCard() {
             </span>
             {loaded.pkg.version && (
               <span className="badge font-mono">{loaded.pkg.version}</span>
+            )}
+            {slot === "unified" && loadedCatalogEntry && (
+              <span className="badge badge-teal">From AirReps catalog</span>
             )}
             {loaded.pkg.sha256Valid ? (
               <span className="badge badge-ok">

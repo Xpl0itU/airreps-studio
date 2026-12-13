@@ -13,8 +13,12 @@ import {
   detectFotaSideHint,
   flashSingle1562Fota,
   flashSingleFota,
+  isCatalogEntryCompatible,
   parseFotaPackage,
 } from "./fota";
+import fs from "node:fs";
+import path from "node:path";
+import { COMMUNITY_FIRMWARES } from "./models";
 import {
   type ByteTransport,
   RACE_CMD,
@@ -564,5 +568,67 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     expect(sent).toContain("AT+ICON=2");
     expect(sent).toContain("AT+EQE=1");
     await hr.close();
+  });
+
+  it("strictly profile-locks HR iOS 27 community patches by BullSuper deviceType and verifies bundled binaries", async () => {
+    const m03 = COMMUNITY_FIRMWARES.find((f) => f.id === "hr-m03-eq2-v012-ios27");
+    const m05 = COMMUNITY_FIRMWARES.find((f) => f.id === "hrplus-v007-ios27");
+    expect(m03?.hrDeviceType).toBe("A5G_BY_G23_M03_EQ2");
+    expect(m05?.hrDeviceType).toBe("A5G_BY_G23_M05_ST");
+
+    // Exact match passes; cross-board HR (M05, M03_ST, unknown) and TigerBuilder are strictly blocked
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "hr",
+        connectedProject: null,
+        connectedHrDeviceType: "A5G_BY_G23_M03_EQ2",
+        entryChipset: "airoha-hr",
+        entryProject: undefined,
+        entryHrDeviceType: m03?.hrDeviceType,
+      }),
+    ).toBe(true);
+    for (const wrongBoard of ["A5G_BY_G23_M05_ST", "A5G_BY_G23_M03_ST", null]) {
+      expect(
+        isCatalogEntryCompatible({
+          sessionChipset: "hr",
+          connectedProject: null,
+          connectedHrDeviceType: wrongBoard,
+          entryChipset: "airoha-hr",
+          entryProject: undefined,
+          entryHrDeviceType: m03?.hrDeviceType,
+        }),
+      ).toBe(false);
+    }
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "hr",
+        connectedProject: null,
+        connectedHrDeviceType: "A5G_BY_G23_M05_ST",
+        entryChipset: "airoha-hr",
+        entryProject: undefined,
+        entryHrDeviceType: m05?.hrDeviceType,
+      }),
+    ).toBe(true);
+    expect(
+      isCatalogEntryCompatible({
+        sessionChipset: "yfy",
+        connectedProject: "S865",
+        entryChipset: "airoha-hr",
+        entryProject: undefined,
+        entryHrDeviceType: m03?.hrDeviceType,
+      }),
+    ).toBe(false);
+
+    // Both bundled HR iOS 27 binaries pass FOTA SHA-256 parsing and HR compatibility checks
+    for (const entry of [m03!, m05!]) {
+      const rel = entry.bundledUrl!.split("?")[0].replace(/^\.\//, "");
+      const bytes = new Uint8Array(
+        fs.readFileSync(path.resolve(process.cwd(), "public", rel)),
+      );
+      const pkg = await parseFotaPackage(bytes);
+      expect(pkg.sha256Valid).toBe(true);
+      expect(pkg.headerSha256).toBe(entry.sha256);
+      expect(checkHrFotaCompatibility(pkg, "AB1562AE", "AB1562AE").ok).toBe(true);
+    }
   });
 });
