@@ -543,7 +543,7 @@ export function HrExtras() {
                     </span>
                     <span className="flex items-center gap-2 font-mono text-[13px] tabular-nums text-ink-2">
                       {pending.hrPress && (
-                        <span className="text-[11px] text-ink-3">saving…</span>
+                        <span className="text-[11px] text-ink-3">{t("common.saving")}</span>
                       )}
                       {val}%
                     </span>

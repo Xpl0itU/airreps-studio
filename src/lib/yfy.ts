@@ -830,7 +830,15 @@ export class YfyDevice {
         2000,
       );
       const parsed = parseYfySettings(resp.payload, this._capabilities);
-      if (parsed) this.lastRawSettings = parsed.raw.slice();
+      if (parsed) {
+        this.lastRawSettings = parsed.raw.slice();
+        if (!parsed.empSwitchSupported) {
+          const empRaw = await this.safeReadNvkey(YFY_NVKEY.EMP_ENABLE);
+          if (empRaw && empRaw.length >= 1 && (empRaw[0] === 0 || empRaw[0] === 1)) {
+            parsed.empEnabled = empRaw[0] === 1;
+          }
+        }
+      }
       return parsed;
     } catch {
       return null;
@@ -1031,8 +1039,20 @@ export class YfyDevice {
   }
 
   async setHeadTracking(mode: HeadTrackingMode): Promise<YfySettings> {
+    this.assertVerified();
     const code = mode === "head-tracked" ? 2 : mode === "fixed" ? 3 : 1;
-    return this.setSetting(YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, code);
+    await this.sendSettingCommand(YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, code);
+    // Spatial / IMU transitions can lag slightly behind the 0x0F ACK; poll briefly.
+    for (const delayMs of [100, 220]) {
+      await new Promise((r) => setTimeout(r, delayMs));
+      const refreshed = await this.readSettings();
+      if (refreshed && refreshed.headTracking === mode) return refreshed;
+    }
+    const finalRead = await this.readSettings();
+    if (!finalRead) {
+      throw new Error("Could not read back updated settings from earbuds.");
+    }
+    return finalRead;
   }
 
   async setHeadGestures(

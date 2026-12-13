@@ -377,4 +377,32 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     expect(resolveModel("V310.1.865.10.ULTRA")?.id).toBe("pro3-v7-tb");
     expect(resolveModel("V310.1.705.59.ULTRA")?.id).toBe("pro2-v53-tb");
   });
+
+  it("reads live EMP status from NVKEY 0xF204 when setting 36 returns 0xFF and polls spatial head-tracking settle", async () => {
+    const transport = new DemoTransport("865.10");
+    const race = new RaceClient(transport);
+    const dev = new YfyDevice(race);
+
+    const { settings } = await dev.handshakeAndRead();
+    // Setting 36 is 0xFF on 865.10, so empSwitchSupported stays false,
+    // while NVKEY 0xF204 = 0x01 populates empEnabled = true.
+    expect(settings.empSwitchSupported).toBe(false);
+    expect(settings.empEnabled).toBe(true);
+
+    // Flipping NVKEY 0xF204 to 0x00 reports empEnabled = false.
+    await race.writeNvkey(0xf204, new Uint8Array([0x00]));
+    const refreshed = await dev.readSettings();
+    expect(refreshed?.empSwitchSupported).toBe(false);
+    expect(refreshed?.empEnabled).toBe(false);
+
+    // Spatial head-tracking transitions confirm through settle polling.
+    const htFixed = await dev.setHeadTracking("fixed");
+    expect(htFixed.headTracking).toBe("fixed");
+    const htTracked = await dev.setHeadTracking("head-tracked");
+    expect(htTracked.headTracking).toBe("head-tracked");
+    const htOff = await dev.setHeadTracking("off");
+    expect(htOff.headTracking).toBe("off");
+
+    await race.close();
+  });
 });
