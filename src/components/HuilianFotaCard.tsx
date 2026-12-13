@@ -8,6 +8,7 @@ import {
 } from "react";
 import {
   CircleCheck,
+  CloudDownload,
   Copy,
   FileUp,
   FlaskConical,
@@ -19,6 +20,11 @@ import {
   X,
 } from "lucide-react";
 import { errorMessage, useSession } from "../session";
+import {
+  checkStarfunOfficialOta,
+  downloadOtaBinary,
+  type StarfunOtaCheckResult,
+} from "../lib/otaClient";
 import {
   HUILIAN_MIN_BATTERY_PERCENT,
   buildDemoHuilianUpPackage,
@@ -67,6 +73,15 @@ export function HuilianFotaCard() {
   );
   const [checkingPreflight, setCheckingPreflight] = useState(false);
   const [preflightError, setPreflightError] = useState<string | null>(null);
+  const [otaChecking, setOtaChecking] = useState(false);
+  const [otaResult, setOtaResult] = useState<StarfunOtaCheckResult | null>(
+    null,
+  );
+  const [otaError, setOtaError] = useState<string | null>(null);
+  const [otaDownloading, setOtaDownloading] = useState<{
+    loaded: number;
+    total: number;
+  } | null>(null);
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
 
   const abortRef = useRef<AbortController | null>(null);
@@ -103,6 +118,10 @@ export function HuilianFotaCard() {
 
   const sessionId = huilian?.id ?? null;
   useEffect(() => {
+    setOtaResult(null);
+    setOtaError(null);
+    setOtaChecking(false);
+    setOtaDownloading(null);
     if (!sessionId) {
       setPreflight(null);
       return;
@@ -111,6 +130,52 @@ export function HuilianFotaCard() {
     // Only auto-run once per Huilian connection
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
+
+  const checkStarfunOta = async () => {
+    if (!huilian || busy || otaChecking) return;
+    setOtaChecking(true);
+    setOtaError(null);
+    try {
+      const res = await checkStarfunOfficialOta(
+        huilian.info.productModel || huilian.info.chipModel || "h2sultra",
+        huilian.info.firmwareVersion || "0",
+        huilian.info.btAddress,
+      );
+      setOtaResult(res);
+    } catch (e) {
+      setOtaError(errorMessage(e));
+    } finally {
+      setOtaChecking(false);
+    }
+  };
+
+  const downloadOfficialStarfun = async (res: StarfunOtaCheckResult) => {
+    if (!res.file || busy || otaDownloading) return;
+    setOtaDownloading({ loaded: 0, total: 0 });
+    try {
+      const bytes = await downloadOtaBinary(res.file.proxyPath, (loaded, total) =>
+        setOtaDownloading({ loaded, total }),
+      );
+      await loadFile(
+        new File([bytes], res.file.filename, {
+          type: "application/octet-stream",
+        }),
+      );
+      toast({
+        tone: "success",
+        title: `Official StarFun ${res.latestVersion ?? ""} .up loaded`,
+        body: "Parsed & CRC/SHA-256 verified locally.",
+      });
+    } catch (e) {
+      toast({
+        tone: "error",
+        title: "StarFun download failed",
+        body: errorMessage(e),
+      });
+    } finally {
+      setOtaDownloading(null);
+    }
+  };
 
   const loadFile = async (f: File) => {
     if (busy) return;
@@ -322,6 +387,100 @@ export function HuilianFotaCard() {
         {/* 1. Huilian .up Package */}
         <div>
           <div className="eyebrow mb-3">1 · Huilian .up image</div>
+
+          {huilian && (
+            <div className="mb-3 rounded-xl border border-line bg-well px-3.5 py-3 text-[12px]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-medium text-ink">
+                    Official StarFun OTA server
+                  </div>
+                  <div className="mt-0.5 truncate font-mono text-[11px] text-ink-3">
+                    model={huilian.info.productModel || huilian.info.chipModel} · fw=
+                    {huilian.info.firmwareVersion || "—"}
+                  </div>
+                </div>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  icon={otaResult ? RefreshCw : CloudDownload}
+                  loading={otaChecking}
+                  disabled={busy || otaChecking || Boolean(otaDownloading)}
+                  onClick={() => void checkStarfunOta()}
+                >
+                  {otaChecking
+                    ? "Checking…"
+                    : otaResult
+                      ? "Re-check"
+                      : "Check official update"}
+                </Button>
+              </div>
+
+              {otaError && (
+                <div className="notice notice-bad mt-2.5 text-[12px]">
+                  <TriangleAlert size={14} className="mt-0.5 flex-none" />
+                  <span>{otaError}</span>
+                </div>
+              )}
+
+              {otaResult && (
+                <div className="mt-2.5 border-t border-line pt-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-ink">
+                      {otaResult.isUpdateAvailable && otaResult.file
+                        ? `Official update available`
+                        : `Already on latest StarFun build`}
+                    </span>
+                    <span
+                      className={cx(
+                        "badge",
+                        otaResult.isUpdateAvailable && otaResult.file
+                          ? "badge-teal"
+                          : "badge-ok",
+                      )}
+                    >
+                      {otaResult.latestVersion ?? otaResult.currentVersion}
+                    </span>
+                  </div>
+                  {otaResult.comment && (
+                    <p className="mt-1 text-ink-3">{otaResult.comment}</p>
+                  )}
+                  {otaResult.file && (
+                    <div className="mt-2">
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        icon={CloudDownload}
+                        loading={Boolean(otaDownloading)}
+                        disabled={busy || Boolean(otaDownloading)}
+                        onClick={() => void downloadOfficialStarfun(otaResult)}
+                      >
+                        {otaDownloading
+                          ? `Downloading${
+                              otaDownloading.total > 0
+                                ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
+                                : "…"
+                            }`
+                          : `Download & load ${otaResult.file.filename}`}
+                      </Button>
+                    </div>
+                  )}
+                  {otaDownloading && (
+                    <ProgressBar
+                      className="mt-2 !h-1.5"
+                      percent={
+                        otaDownloading.total > 0
+                          ? (otaDownloading.loaded / otaDownloading.total) * 100
+                          : 12
+                      }
+                      animated
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {!file ? (
             <div
               onDragOver={(e) => {

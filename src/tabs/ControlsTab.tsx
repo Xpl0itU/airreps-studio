@@ -64,6 +64,7 @@ import {
 } from "../lib/huilian";
 import { HuilianHearingCard, HuilianInfoStrip } from "../components/HuilianExtras";
 import { YfyExtras } from "../components/YfyExtras";
+import { ProDspControls } from "../components/ProDspControls";
 import { HrExtras, HrInfoStrip } from "../components/HrExtras";
 import {
   Button,
@@ -1074,7 +1075,7 @@ function YfyControls({ session }: { session: YfySession }) {
               <ToggleRow
                 icon={Bell}
                 title="Case Chime"
-                desc="Sound when the case opens or charges."
+                desc="Sound when the case opens or charges. Dock both buds in the case once after changing to sync it to the case speaker."
                 checked={settings.caseChime}
                 pending={pending.chime}
                 onChange={bool("chime", YFY_SETTING_ID.CASE_CHIME)}
@@ -1258,6 +1259,7 @@ function YfyControls({ session }: { session: YfySession }) {
       )}
 
       <YfyExtras session={session} />
+      <ProDspControls session={session} />
     </div>
   );
 }

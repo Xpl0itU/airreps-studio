@@ -44,6 +44,11 @@ import {
   type FotaProgress,
 } from "../lib/fota";
 import { flashHr1562TwsFota } from "../lib/hrFota";
+import {
+  checkFlyccOfficialOta,
+  downloadOtaBinary,
+  type FlyccOtaCheckResult,
+} from "../lib/otaClient";
 import { rememberIdentity } from "../lib/identityGuard";
 import {
   COMMUNITY_FIRMWARES,
@@ -86,8 +91,6 @@ function stepIndex(stage: FotaProgress["stage"]): number {
 }
 
 const MIN_BATTERY = 20;
-
-const BUNDLED = COMMUNITY_FIRMWARES.filter((f) => f.bundledUrl);
 
 function modelOf(id: string): AirRepsModelSpec | null {
   return SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
@@ -203,6 +206,12 @@ export function FirmwareTab() {
     useSession();
   const [file, setFile] = useState<File | null>(null);
   const [data, setData] = useState<Uint8Array | null>(null);
+  const [dualSideData, setDualSideData] = useState<{
+    left: Uint8Array;
+    right: Uint8Array;
+    leftName: string;
+    rightName: string;
+  } | null>(null);
   const [pkg, setPkg] = useState<FotaPackageInfo | null>(null);
   const [catalogEntry, setCatalogEntry] =
     useState<CommunityFirmwareEntry | null>(null);
@@ -210,6 +219,14 @@ export function FirmwareTab() {
   const [parseError, setParseError] = useState<string | null>(null);
   const [fetching, setFetching] = useState<{
     id: string;
+    loaded: number;
+    total: number;
+  } | null>(null);
+  const [otaChecking, setOtaChecking] = useState(false);
+  const [otaResult, setOtaResult] = useState<FlyccOtaCheckResult | null>(null);
+  const [otaError, setOtaError] = useState<string | null>(null);
+  const [otaDownloading, setOtaDownloading] = useState<{
+    label: string;
     loaded: number;
     total: number;
   } | null>(null);
@@ -264,7 +281,13 @@ export function FirmwareTab() {
   const otherModelCount = connectedFilterLabel
     ? COMMUNITY_FIRMWARES.filter((fw) => !isEntryCompatible(fw)).length
     : 0;
-  const visibleBundled = BUNDLED.filter((fw) => isEntryCompatible(fw));
+  const recommendedCatalog = visibleCatalog.filter((fw) => fw.recommended);
+  const officialCatalog = visibleCatalog.filter(
+    (fw) => !fw.recommended && fw.channel === "official",
+  );
+  const otherModCatalog = visibleCatalog.filter(
+    (fw) => !fw.recommended && fw.channel !== "official",
+  );
   const busy = flash.phase === "flashing" || flash.phase === "committing";
   const locked = busy || flash.phase === "staged";
   useEffect(() => {
@@ -278,7 +301,115 @@ export function FirmwareTab() {
     setVerifyResult(null);
     setVerifyError(null);
     setVerifying(false);
+    setOtaResult(null);
+    setOtaError(null);
+    setOtaChecking(false);
+    setOtaDownloading(null);
   }, [sessionId]);
+
+  const runFlyccOtaCheck = async () => {
+    if (!yfy || !info?.firmwareVersion || locked || otaChecking) return;
+    setOtaChecking(true);
+    setOtaError(null);
+    try {
+      const res = await checkFlyccOfficialOta(
+        info.firmwareVersion,
+        urls?.chip ?? info.sdkVersion ?? undefined,
+      );
+      setOtaResult(res);
+    } catch (e) {
+      setOtaError(errorMessage(e));
+    } finally {
+      setOtaChecking(false);
+    }
+  };
+
+  const downloadOfficialFlycc = async (res: FlyccOtaCheckResult) => {
+    if (busy || fetching || otaDownloading || res.files.length === 0) return;
+    try {
+      if (res.mode === "dual-lr") {
+        const leftFile = res.files.find((f) => f.role === "left");
+        const rightFile = res.files.find((f) => f.role === "right");
+        if (!leftFile || !rightFile) {
+          throw new Error("Official FlyCC dual-file response is missing Left or Right binary.");
+        }
+        setOtaDownloading({ label: "Left bud (.bin)", loaded: 0, total: 0 });
+        const leftBytes = await downloadOtaBinary(leftFile.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: "Left bud (.bin)", loaded, total }),
+        );
+        setOtaDownloading({ label: "Right bud (.bin)", loaded: 0, total: 0 });
+        const rightBytes = await downloadOtaBinary(rightFile.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: "Right bud (.bin)", loaded, total }),
+        );
+        const rightParsed = await parseFotaPackage(rightBytes);
+        if (!rightParsed.sha256Valid) {
+          throw new Error("Right-bud official firmware failed SHA-256 verification.");
+        }
+        const parsed = await loadBytes(
+          new File([leftBytes], leftFile.filename, { type: "application/octet-stream" }),
+          leftBytes,
+          null,
+        );
+        if (parsed) {
+          setDualSideData({
+            left: leftBytes,
+            right: rightBytes,
+            leftName: leftFile.filename,
+            rightName: rightFile.filename,
+          });
+          toast({
+            tone: parsed.sha256Valid ? "success" : "error",
+            title: parsed.sha256Valid
+              ? `Official ${res.latestVersion ?? res.project} L + R loaded`
+              : "Verification failed",
+            body: parsed.sha256Valid
+              ? "Both Left and Right FlyCC binaries passed SHA-256 verification."
+              : "Downloaded firmware failed SHA-256 check.",
+          });
+        }
+      } else {
+        const primary = res.files.find((f) => f.role === "unified") ?? res.files[0];
+        setOtaDownloading({ label: primary.filename, loaded: 0, total: 0 });
+        const bytes = await downloadOtaBinary(primary.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: primary.filename, loaded, total }),
+        );
+        const parsed = await loadBytes(
+          new File([bytes], primary.filename, { type: "application/octet-stream" }),
+          bytes,
+          null,
+        );
+        if (parsed) {
+          toast({
+            tone: parsed.sha256Valid ? "success" : "error",
+            title: parsed.sha256Valid
+              ? `Official ${res.latestVersion ?? res.project} loaded`
+              : "Verification failed",
+            body: parsed.sha256Valid
+              ? res.mode === "single-rofs" && res.files.some((f) => f.role === "filesystem")
+                ? "Primary OS firmware verified and ready for single-unit flashing."
+                : "Official FlyCC firmware passed SHA-256 verification."
+              : "Downloaded firmware failed SHA-256 check.",
+          });
+        }
+      }
+      window.setTimeout(
+        () =>
+          flashRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          }),
+        60,
+      );
+    } catch (e) {
+      toast({
+        tone: "error",
+        title: "Official download failed",
+        body: errorMessage(e),
+      });
+    } finally {
+      setOtaDownloading(null);
+    }
+  };
 
   const runVerifyInstalled = async () => {
     if (!yfy || locked || verifying) return;
@@ -321,6 +452,7 @@ export function FirmwareTab() {
   ) => {
     setFile(f);
     setCatalogEntry(entry);
+    setDualSideData(null);
     setPkg(null);
     setData(null);
     setParseError(null);
@@ -406,6 +538,7 @@ export function FirmwareTab() {
     setFile(null);
     setPkg(null);
     setData(null);
+    setDualSideData(null);
     setCatalogEntry(null);
     setParseError(null);
     setFlash({ phase: "idle" });
@@ -569,31 +702,57 @@ export function FirmwareTab() {
           );
         },
       };
-      const { commit } = isMaxHeadset
-        ? await flashSingleFota(
-            yfy.race,
-            data,
-            yfy.info.batteryAgent ?? yfy.info.batteryLeft,
-            { ...flashOpts, allowNonAB1571: true },
-          )
-        : isDeviceAb1562 && yfy.info.peer
-          ? await flashHr1562TwsFota(
-              yfy.race,
-              data,
-              data,
-              yfy.info.peer,
-              {
-                signal: ctrl.signal,
-                onProgress: flashOpts.onProgress,
-              },
-            )
-          : await flashTwsFota(
-              yfy.race,
-              data,
-              yfy.info.batteryAgent,
-              yfy.info.batteryPartner,
-              flashOpts,
-            );
+      const { commit } =
+        dualSideData && yfy.info.peer
+          ? await (async () => {
+              const agentSide = await yfy.race.getAudioChannel(1500);
+              const agentBytes =
+                agentSide === "right" ? dualSideData.right : dualSideData.left;
+              const partnerBytes =
+                agentSide === "right" ? dualSideData.left : dualSideData.right;
+              return flashHr1562TwsFota(
+                yfy.race,
+                agentBytes,
+                partnerBytes,
+                yfy.info.peer!,
+                {
+                  signal: ctrl.signal,
+                  onProgress: flashOpts.onProgress,
+                  agentLabel: agentSide ? `${agentSide} bud` : "primary bud",
+                  partnerLabel:
+                    agentSide === "right"
+                      ? "left bud"
+                      : agentSide === "left"
+                        ? "right bud"
+                        : "partner bud",
+                },
+              );
+            })()
+          : isMaxHeadset
+            ? await flashSingleFota(
+                yfy.race,
+                data,
+                yfy.info.batteryAgent ?? yfy.info.batteryLeft,
+                { ...flashOpts, allowNonAB1571: true },
+              )
+            : isDeviceAb1562 && yfy.info.peer
+              ? await flashHr1562TwsFota(
+                  yfy.race,
+                  data,
+                  data,
+                  yfy.info.peer,
+                  {
+                    signal: ctrl.signal,
+                    onProgress: flashOpts.onProgress,
+                  },
+                )
+              : await flashTwsFota(
+                  yfy.race,
+                  data,
+                  yfy.info.batteryAgent,
+                  yfy.info.batteryPartner,
+                  flashOpts,
+                );
       // Commit & reboot immediately after integrity passes so the earbuds'
       // FOTA transaction never times out waiting for a second manual button click.
       setFlash({
@@ -828,6 +987,111 @@ export function FirmwareTab() {
                   </>
                 )}
               </dl>
+
+              {yfy && info?.firmwareVersion && (
+                <div className="mt-5 border-t border-line pt-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="eyebrow flex items-center gap-1.5">
+                      <CloudDownload size={12} /> Official FlyCC OTA
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={otaResult ? RefreshCw : CloudDownload}
+                      loading={otaChecking}
+                      disabled={locked || otaChecking || Boolean(otaDownloading)}
+                      onClick={() => void runFlyccOtaCheck()}
+                    >
+                      {otaChecking
+                        ? "Checking…"
+                        : otaResult
+                          ? "Re-check"
+                          : "Check official update"}
+                    </Button>
+                  </div>
+
+                  {!otaResult && !otaError && (
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-ink-3">
+                      Checks FlyCC’s live server for official builds matching{" "}
+                      <span className="font-mono text-ink-2">
+                        {urls?.project ?? info.firmwareVersion}
+                      </span>{" "}
+                      (Pro 3, Pro 2 V5.3/V5.2, AirPods 4, AirPods Max).
+                    </p>
+                  )}
+
+                  {otaError && (
+                    <div className="notice notice-bad mt-3 text-[12.5px]">
+                      <TriangleAlert size={15} className="mt-0.5 flex-none" />
+                      <span>{otaError}</span>
+                    </div>
+                  )}
+
+                  {otaResult && (
+                    <div className="mt-3 rounded-xl border border-line bg-well px-3 py-2.5 text-[12.5px]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-medium text-ink">
+                          {otaResult.isUpdateAvailable
+                            ? `Official update available`
+                            : `Official server checked`}
+                        </div>
+                        <span
+                          className={cx(
+                            "badge",
+                            otaResult.isUpdateAvailable ? "badge-teal" : "badge-ok",
+                          )}
+                        >
+                          {otaResult.latestVersion ?? "Up to date"}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-[12px] text-ink-3">
+                        Project{" "}
+                        <span className="font-mono text-ink-2">{otaResult.project}</span>
+                        {" · "}
+                        {otaResult.mode === "dual-lr"
+                          ? "Dual L+R package"
+                          : otaResult.mode === "single-rofs"
+                            ? "Single-unit headset package"
+                            : "Unified TWS package"}
+                        {otaResult.releaseNotes ? ` · ${otaResult.releaseNotes}` : ""}
+                      </div>
+                      {otaResult.files.length > 0 && (
+                        <div className="mt-2.5">
+                          <Button
+                            size="sm"
+                            variant={otaResult.isUpdateAvailable ? "primary" : "secondary"}
+                            icon={CloudDownload}
+                            loading={Boolean(otaDownloading)}
+                            disabled={locked || Boolean(fetching) || Boolean(otaDownloading)}
+                            onClick={() => void downloadOfficialFlycc(otaResult)}
+                          >
+                            {otaDownloading
+                              ? `Downloading ${otaDownloading.label}${
+                                  otaDownloading.total > 0
+                                    ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
+                                    : "…"
+                                }`
+                              : otaResult.mode === "dual-lr"
+                                ? "Download & load official L + R .bin"
+                                : "Download & load official .bin"}
+                          </Button>
+                        </div>
+                      )}
+                      {otaDownloading && (
+                        <ProgressBar
+                          className="mt-2.5 !h-1.5"
+                          percent={
+                            otaDownloading.total > 0
+                              ? (otaDownloading.loaded / otaDownloading.total) * 100
+                              : 10
+                          }
+                          animated
+                        />
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {yfy && (
                 <div className="mt-5 border-t border-line pt-4">
@@ -1107,168 +1371,331 @@ export function FirmwareTab() {
               </span>
             </div>
           ) : (
-          <div className="grid grid-cols-1 gap-3">
-            {visibleCatalog.map((fw) => {
-              const model = modelOf(fw.modelId);
-              const { code, subtitle } = splitVersion(fw.version);
-              return (
-                <article
-                  key={fw.id}
-                  className={cx(
-                    "rounded-[14px] border p-4",
-                    fw.recommended
-                      ? "border-coral/35 bg-gradient-to-br from-coral/[0.07] via-well to-teal/[0.05] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
-                      : "border-line bg-well",
-                  )}
-                >
-                  <div className="flex items-start gap-3.5">
-                    {model && (
-                      <ModelIcon
-                        glyph={model.iconSvg}
-                        family={model.chipset}
-                        size={44}
-                        logo
-                        className="mt-0.5 hidden sm:grid"
-                      />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {fw.recommended && <RecommendedBadge />}
-                        <span
-                          className={cx(
-                            "badge",
-                            fw.channel === "official"
-                              ? "badge-teal"
-                              : "badge-coral",
-                          )}
-                        >
-                          {fw.channel === "official"
-                            ? "Official FlyCC"
-                            : "Community mod"}
-                        </span>
+          <div className="space-y-4">
+            {/* Featured Recommended build(s) */}
+            {recommendedCatalog.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="eyebrow">Recommended</div>
+                {recommendedCatalog.map((fw) => {
+                  const model = modelOf(fw.modelId);
+                  const { code, subtitle } = splitVersion(fw.version);
+                  return (
+                    <article
+                      key={fw.id}
+                      className="rounded-[14px] border border-coral/35 bg-gradient-to-br from-coral/[0.07] via-well to-teal/[0.05] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
+                    >
+                      <div className="flex items-start gap-3.5">
                         {model && (
-                          <ChipBadge
+                          <ModelIcon
+                            glyph={model.iconSvg}
                             family={model.chipset}
-                            label={model.name.replace(/^AirPods /, "")}
+                            size={44}
+                            logo
+                            className="mt-0.5 hidden sm:grid"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <RecommendedBadge />
+                            <span
+                              className={cx(
+                                "badge",
+                                fw.channel === "official"
+                                  ? "badge-teal"
+                                  : "badge-coral",
+                              )}
+                            >
+                              {fw.channel === "official"
+                                ? "Official"
+                                : "Community mod"}
+                            </span>
+                            {model && (
+                              <ChipBadge
+                                family={model.chipset}
+                                label={model.name.replace(/^AirPods /, "")}
+                              />
+                            )}
+                          </div>
+                          <div className="mt-2 font-mono text-[14px] font-medium tracking-[-0.01em] text-ink">
+                            {code}
+                          </div>
+                          {subtitle && (
+                            <div className="text-[13px] font-medium text-ink-2">
+                              {subtitle}
+                            </div>
+                          )}
+                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">
+                            {fw.notes}
+                          </p>
+                          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                            {fw.features.map((f) => (
+                              <span
+                                key={f}
+                                className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                              >
+                                {f}
+                              </span>
+                            ))}
+                          </div>
+                          {fw.releaseNotes && fw.releaseNotes.length > 0 && (
+                            <details className="group mt-3 rounded-lg border border-line bg-well px-3 py-2">
+                              <summary className="cursor-pointer select-none list-none text-[12px] font-medium text-ink-2 marker:hidden">
+                                <span className="mr-1.5 inline-block transition-transform group-open:rotate-90">
+                                  ›
+                                </span>
+                                What&apos;s new in this build
+                              </summary>
+                              <div className="mt-2 space-y-2.5 pb-1">
+                                {fw.releaseNotes.map((sec) => (
+                                  <div key={sec.title}>
+                                    <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                                      {sec.title}
+                                    </div>
+                                    <ul className="mt-1 space-y-0.5">
+                                      {sec.items.map((it) => (
+                                        <li
+                                          key={it}
+                                          className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                                        >
+                                          {it}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ))}
+                              </div>
+                            </details>
+                          )}
+                          {fw.chimePreviews && fw.chimePreviews.length > 0 && (
+                            <ChimeAudition
+                              previews={fw.chimePreviews}
+                              player={chimes}
+                            />
+                          )}
+                          <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                            {fw.bundledUrl ? (
+                              loadButton(fw, "sm")
+                            ) : (
+                              <Button
+                                size="sm"
+                                icon={FileUp}
+                                onClick={() =>
+                                  flashRef.current?.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start",
+                                  })
+                                }
+                              >
+                                Use custom uploader
+                              </Button>
+                            )}
+                            {fw.sha256 && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                icon={Copy}
+                                title={fw.sha256}
+                                onClick={async () => {
+                                  if (await copyText(fw.sha256!))
+                                    toast({
+                                      tone: "info",
+                                      title: "SHA-256 copied",
+                                    });
+                                }}
+                              >
+                                SHA-256 {fw.sha256.slice(0, 8)}…
+                              </Button>
+                            )}
+                          </div>
+                          {fetching?.id === fw.id && (
+                            <ProgressBar
+                              className="mt-3 !h-1.5"
+                              percent={
+                                fetching.total
+                                  ? (fetching.loaded / fetching.total) * 100
+                                  : 8
+                              }
+                              animated
+                            />
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Official Stock / Revert builds */}
+            {officialCatalog.length > 0 && (
+              <div className="space-y-2">
+                <div className="eyebrow">Official Stock / Revert</div>
+                <div className="overflow-hidden rounded-xl border border-line bg-well">
+                  {officialCatalog.map((fw, idx) => {
+                    const model = modelOf(fw.modelId);
+                    const { code, subtitle } = splitVersion(fw.version);
+                    return (
+                      <div
+                        key={fw.id}
+                        className={cx(
+                          "flex flex-col gap-3 px-3.5 py-3 sm:flex-row sm:items-center",
+                          idx > 0 && "border-t border-line",
+                        )}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[13px] font-medium text-ink">
+                              {code}
+                            </span>
+                            <span className="badge badge-teal">Official</span>
+                            {model && (
+                              <ChipBadge
+                                family={model.chipset}
+                                label={model.name.replace(/^AirPods /, "")}
+                              />
+                            )}
+                          </div>
+                          <p className="mt-1 text-[12px] text-ink-3">
+                            {subtitle ? `${subtitle} · ` : ""}
+                            {fw.notes}
+                          </p>
+                          {fetching?.id === fw.id && (
+                            <ProgressBar
+                              className="mt-2 !h-1.5"
+                              percent={
+                                fetching.total
+                                  ? (fetching.loaded / fetching.total) * 100
+                                  : 8
+                              }
+                              animated
+                            />
+                          )}
+                        </div>
+                        <div className="flex flex-none flex-wrap items-center gap-1.5">
+                          {fw.officialUrl && (
+                            <a
+                              className="btn btn-ghost btn-sm"
+                              href={fw.officialUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              title="Original vendor mirror"
+                            >
+                              <Download size={13} />
+                            </a>
+                          )}
+                          {fw.bundledUrl && loadButton(fw, "sm")}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Other Community Mods */}
+            {otherModCatalog.length > 0 && (
+              <div className="space-y-2">
+                <div className="eyebrow">Other Community Mods</div>
+                <div className="overflow-hidden rounded-xl border border-line bg-well">
+                  {otherModCatalog.map((fw, idx) => {
+                    const model = modelOf(fw.modelId);
+                    const { code, subtitle } = splitVersion(fw.version);
+                    return (
+                      <div
+                        key={fw.id}
+                        className={cx(
+                          "px-3.5 py-3",
+                          idx > 0 && "border-t border-line",
+                        )}
+                      >
+                        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-[13px] font-medium text-ink">
+                                {code}
+                              </span>
+                              <span className="badge badge-coral">Mod</span>
+                              {model && (
+                                <ChipBadge
+                                  family={model.chipset}
+                                  label={model.name.replace(/^AirPods /, "")}
+                                />
+                              )}
+                            </div>
+                            <div className="mt-0.5 text-[12px] text-ink-3">
+                              {subtitle ?? fw.notes}
+                            </div>
+                          </div>
+                          <div className="flex flex-none items-center gap-1.5">
+                            {fw.sha256 && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                icon={Copy}
+                                title={fw.sha256}
+                                onClick={async () => {
+                                  if (await copyText(fw.sha256!))
+                                    toast({
+                                      tone: "info",
+                                      title: "SHA-256 copied",
+                                    });
+                                }}
+                              >
+                                {fw.sha256.slice(0, 6)}…
+                              </Button>
+                            )}
+                            {fw.bundledUrl && loadButton(fw, "sm")}
+                          </div>
+                        </div>
+                        {(fw.chimePreviews?.length || fw.features.length > 0) && (
+                          <details className="group mt-2 text-[12px]">
+                            <summary className="cursor-pointer select-none list-none text-ink-3 hover:text-ink-2 marker:hidden">
+                              <span className="mr-1 inline-block transition-transform group-open:rotate-90">
+                                ›
+                              </span>
+                              Details
+                              {fw.chimePreviews?.length
+                                ? ` & ${fw.chimePreviews.length} chime previews`
+                                : ""}
+                            </summary>
+                            <div className="mt-2 space-y-1.5">
+                              <p className="text-ink-3">{fw.notes}</p>
+                              <div className="flex flex-wrap gap-x-3 gap-y-1">
+                                {fw.features.map((f) => (
+                                  <span
+                                    key={f}
+                                    className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
+                                  >
+                                    {f}
+                                  </span>
+                                ))}
+                              </div>
+                              {fw.chimePreviews && fw.chimePreviews.length > 0 && (
+                                <ChimeAudition
+                                  previews={fw.chimePreviews}
+                                  player={chimes}
+                                />
+                              )}
+                            </div>
+                          </details>
+                        )}
+                        {fetching?.id === fw.id && (
+                          <ProgressBar
+                            className="mt-2 !h-1.5"
+                            percent={
+                              fetching.total
+                                ? (fetching.loaded / fetching.total) * 100
+                                : 8
+                            }
+                            animated
                           />
                         )}
                       </div>
-                      <div className="mt-2.5 font-mono text-[14px] font-medium tracking-[-0.01em] text-ink">
-                        {code}
-                      </div>
-                      {subtitle && (
-                        <div className="text-[13px] font-medium text-ink-2">
-                          {subtitle}
-                        </div>
-                      )}
-                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">
-                        {fw.notes}
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                        {fw.features.map((f) => (
-                          <span
-                            key={f}
-                            className="text-[11.5px] text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
-                          >
-                            {f}
-                          </span>
-                        ))}
-                      </div>
-                      {fw.releaseNotes && fw.releaseNotes.length > 0 && (
-                        <details className="group mt-3 rounded-lg border border-line bg-well px-3 py-2">
-                          <summary className="cursor-pointer select-none list-none text-[12px] font-medium text-ink-2 marker:hidden">
-                            <span className="mr-1.5 inline-block transition-transform group-open:rotate-90">›</span>
-                            What's new in this build
-                          </summary>
-                          <div className="mt-2 space-y-2.5 pb-1">
-                            {fw.releaseNotes.map((sec) => (
-                              <div key={sec.title}>
-                                <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3">
-                                  {sec.title}
-                                </div>
-                                <ul className="mt-1 space-y-0.5">
-                                  {sec.items.map((it) => (
-                                    <li
-                                      key={it}
-                                      className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']"
-                                    >
-                                      {it}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            ))}
-                          </div>
-                        </details>
-                      )}
-                      {fw.chimePreviews && fw.chimePreviews.length > 0 && (
-                        <ChimeAudition
-                          previews={fw.chimePreviews}
-                          player={chimes}
-                        />
-                      )}
-                      <div className="mt-4 flex flex-wrap items-center gap-2">
-                        {fw.bundledUrl ? (
-                          loadButton(fw, "sm")
-                        ) : (
-                          <Button
-                            size="sm"
-                            icon={FileUp}
-                            onClick={() =>
-                              flashRef.current?.scrollIntoView({
-                                behavior: "smooth",
-                                block: "start",
-                              })
-                            }
-                          >
-                            Use the custom uploader
-                          </Button>
-                        )}
-                        {fw.sha256 && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            icon={Copy}
-                            title={fw.sha256}
-                            onClick={async () => {
-                              if (await copyText(fw.sha256!))
-                                toast({
-                                  tone: "info",
-                                  title: "SHA-256 copied",
-                                });
-                            }}
-                          >
-                            SHA-256 {fw.sha256.slice(0, 8)}…
-                          </Button>
-                        )}
-                        {fw.officialUrl && (
-                          <a
-                            className="btn btn-ghost btn-sm"
-                            href={fw.officialUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            title="Original FlyCC mirror"
-                          >
-                            <Download size={14} /> Mirror
-                          </a>
-                        )}
-                      </div>
-                      {fetching?.id === fw.id && (
-                        <ProgressBar
-                          className="mt-3 !h-1.5"
-                          percent={
-                            fetching.total
-                              ? (fetching.loaded / fetching.total) * 100
-                              : 8
-                          }
-                          animated
-                        />
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
           )}
           {connectedProject && modelFilter === "all" && otherModelCount > 0 && (
@@ -1327,76 +1754,6 @@ export function FirmwareTab() {
               <div className="eyebrow mb-3">1 · Package</div>
               {!file ? (
                 <div className="grid gap-3">
-                  {visibleBundled.length > 0 && (
-                  <div className="overflow-hidden rounded-2xl border border-line bg-well">
-                    {visibleBundled.map((fw, i) => {
-                      const model = modelOf(fw.modelId);
-                      const { code, subtitle } = splitVersion(fw.version);
-                      return (
-                        <div
-                          key={fw.id}
-                          className={cx(
-                            "flex flex-col gap-3 px-3.5 py-3 sm:flex-row sm:items-center",
-                            i > 0 && "border-t border-line",
-                            fw.recommended &&
-                              "bg-gradient-to-r from-coral/[0.07] to-transparent",
-                          )}
-                        >
-                          <div className="flex min-w-0 flex-1 items-center gap-3">
-                            {model && (
-                              <ModelIcon
-                                glyph={model.iconSvg}
-                                family={model.chipset}
-                                size={36}
-                              />
-                            )}
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <span className="font-mono text-[13px] font-medium">
-                                  {code}
-                                </span>
-                                {fw.recommended && <RecommendedBadge />}
-                                {fw.channel === "official" && (
-                                  <span className="badge badge-teal">
-                                    Official
-                                  </span>
-                                )}
-                              </div>
-                              <div className="truncate text-[12px] text-ink-3">
-                                {subtitle ?? modelName(fw.modelId)}
-                                {fw.chimePreviews?.length
-                                  ? ` · ${fw.chimePreviews.length} chime previews in the catalog`
-                                  : ""}
-                              </div>
-                              {fetching?.id === fw.id && (
-                                <div className="mt-2">
-                                  <ProgressBar
-                                    className="!h-1.5"
-                                    percent={
-                                      fetching.total
-                                        ? (fetching.loaded / fetching.total) *
-                                          100
-                                        : 8
-                                    }
-                                    animated
-                                  />
-                                  <div className="mt-1 font-mono text-[11px] text-ink-3">
-                                    {formatBytes(fetching.loaded)}
-                                    {fetching.total
-                                      ? ` / ${formatBytes(fetching.total)}`
-                                      : ""}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          {loadButton(fw, "sm", "flex-none")}
-                        </div>
-                      );
-                    })}
-                  </div>
-                  )}
-
                   <div
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -1415,7 +1772,7 @@ export function FirmwareTab() {
                       <FileUp size={18} />
                     </span>
                     <div className="text-[14px] font-medium">
-                      Community-modded build? Drop a custom .bin
+                      Pick a build from the catalog above, or drop a custom .bin
                     </div>
                     <div className="mt-1 text-[12.5px] text-ink-3">
                       Checked locally: SHA-256, target chip and mover regions.
@@ -1485,6 +1842,11 @@ export function FirmwareTab() {
                         {catalogEntry && (
                           <span className="badge badge-teal !font-sans">
                             From AirReps catalog
+                          </span>
+                        )}
+                        {dualSideData && (
+                          <span className="badge badge-teal !font-sans">
+                            Dual L + R paired
                           </span>
                         )}
                       </div>

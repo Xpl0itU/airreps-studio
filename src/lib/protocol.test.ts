@@ -862,14 +862,14 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(toRes.status).toBe("unsupported");
     await toRace.close();
 
-    // Uncataloged YFY project (e.g. S605).
+    // Uncataloged YFY project (e.g. S999).
     const otherTransport = new DemoTransport("865.10");
     const otherRace = new RaceClient(otherTransport);
     const otherRes = await verifyInstalledFirmware(otherRace, {
-      firmwareVersion: "V310.1.605.12",
+      firmwareVersion: "V310.1.999.12",
     });
     expect(otherRes.status).toBe("unsupported");
-    expect(otherRes.detail).toContain("S605");
+    expect(otherRes.detail).toContain("S999");
     await otherRace.close();
   });
 });

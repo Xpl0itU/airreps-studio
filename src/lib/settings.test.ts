@@ -343,10 +343,10 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     expect(frame[6 + 9]).toBe(2);
   });
 
-  it("saves PEQ custom slots 1..4 to exact FlyCC NVKEYs 0xF27C..0xF27F on agent & peer", async () => {
+  it("saves PEQ custom slots 1..4 to exact AB157x NVKEYs 0xE42C..0xE42F + 0xE402 on agent & peer", async () => {
     const transport = new DemoTransport("865.8");
     const race = new RaceClient(transport);
-    const peq = new PeqController(race);
+    const peq = new PeqController(race, "ab157x");
     const writeSpy = vi.spyOn(race, "writeNvkey");
     const relaySpy = vi.spyOn(race, "relayFrame");
 
@@ -354,11 +354,13 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     expect(await peq.saveCustomSlot(1, bands)).toBe(true);
     expect(await peq.saveCustomSlot(4, bands)).toBe(true);
 
-    expect(writeSpy.mock.calls[0][0]).toBe(CUSTOM_PEQ_COEF_NVKEY_BASE); // 0xF27C
-    expect(writeSpy.mock.calls[1][0]).toBe(CUSTOM_PEQ_COEF_NVKEY_BASE + 3); // 0xF27F
+    const writtenKeys = writeSpy.mock.calls.map((c) => c[0]);
+    expect(writtenKeys).toContain(CUSTOM_PEQ_COEF_NVKEY_BASE); // 0xE42C
+    expect(writtenKeys).toContain(CUSTOM_PEQ_COEF_NVKEY_BASE + 3); // 0xE42F
+    expect(writtenKeys).toContain(0xe402); // AB157x PEQ subset group table
     expect(
-      relaySpy.mock.calls.filter((c) => c[2] === RACE_CMD.NVKEY_WRITE),
-    ).toHaveLength(2);
+      relaySpy.mock.calls.filter((c) => c[2] === RACE_CMD.NVKEY_WRITE).length,
+    ).toBeGreaterThanOrEqual(4);
     await race.close();
   });
 

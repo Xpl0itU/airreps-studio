@@ -14,6 +14,15 @@ import {
   fromHex,
 } from "./race";
 import { crc8Airoha } from "./fota";
+import {
+  DEFAULT_ANC_STATUS_RAW,
+  ENV_DETECT_TYPE_WIND,
+  NVKEY_A2DP_LATENCY,
+  NVKEY_ANC_STATUS,
+  NVKEY_CHIME_VOLUME,
+  STOCK_A2DP_LATENCY_RAW,
+  STOCK_CHIME_VOLUME_RAW,
+} from "./dspControls";
 import { COMMUNITY_FIRMWARES } from "./models";
 
 /** Verified Airoha RACE SPP 128-bit UUID (custom UUID — allowed by Chrome 117+ Web Serial). */
@@ -899,6 +908,9 @@ export class DemoTransport implements ByteTransport {
       this.nvkeys.set(0x3901, enc.encode(defaultName));
       this.settings[36] = 0xff;
     }
+    this.nvkeys.set(NVKEY_A2DP_LATENCY, STOCK_A2DP_LATENCY_RAW.slice());
+    this.nvkeys.set(NVKEY_ANC_STATUS, DEFAULT_ANC_STATUS_RAW.slice());
+    this.nvkeys.set(NVKEY_CHIME_VOLUME, STOCK_CHIME_VOLUME_RAW.slice());
     for (const [k, v] of this.nvkeys) this.peerNvkeys.set(k, v.slice());
 
     const catalogIdByProfile: Partial<Record<DemoFirmwareProfile, string>> = {
@@ -1105,6 +1117,54 @@ export class DemoTransport implements ByteTransport {
       this.emit(
         buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
       );
+      return;
+    }
+
+    if (cmd === RACE_CMD.DSP_REALTIME_ANC) {
+      this.emit(
+        buildRaceFrame(
+          cmd,
+          new Uint8Array([0x00, payload[1] ?? 0x0f, payload[2] ?? 0, payload[3] ?? 0]),
+          RACE_TYPE_RESPONSE,
+        ),
+      );
+      return;
+    }
+
+    if (cmd === RACE_CMD.DSP_REALTIME_LEAKAGE) {
+      this.emit(buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE));
+      if (payload.length >= 2 && payload[1] === 0x01) {
+        setTimeout(() => {
+          if (!this.connected) return;
+          // 15-byte indication: payload[13]=0 (good), payload[14]=0 (good)
+          const ind = new Uint8Array(15);
+          this.emit(buildRaceFrame(cmd, ind, RACE_TYPE_INDICATION));
+        }, 400);
+      }
+      return;
+    }
+
+    if (cmd === RACE_CMD.DSP_REALTIME_ENV_DETECT) {
+      if (payload[0] === ENV_DETECT_TYPE_WIND) {
+        // [status=0, type=2, gainLo=0, gainHi=0]
+        this.emit(
+          buildRaceFrame(
+            cmd,
+            new Uint8Array([0x00, ENV_DETECT_TYPE_WIND, 0x00, 0x00]),
+            RACE_TYPE_RESPONSE,
+          ),
+        );
+      } else {
+        // [status=0, type=3, level=1, ffLo, ffHi (-42.0 dB), fbLo, fbHi (-48.0 dB)]
+        const p = new Uint8Array(7);
+        const dv = new DataView(p.buffer);
+        p[0] = 0x00;
+        p[1] = 0x03;
+        p[2] = 0x01;
+        dv.setInt16(3, -4200, true);
+        dv.setInt16(5, -4800, true);
+        this.emit(buildRaceFrame(cmd, p, RACE_TYPE_RESPONSE));
+      }
       return;
     }
 

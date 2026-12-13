@@ -2,14 +2,19 @@
  * Airoha 10-band Parametric Equalizer (PEQ) engine.
  *
  * Math & binary layout verified directly against FlyCC's `libnative-peq.so`
- * (`band_pass`, `generate_cofe`, `get_cofe_count`) and `PeqStageRealTimeUpdate.java`:
- *   - Peaking EQ: textbook RBJ Audio EQ Cookbook biquads (b0, b1, b2, a1, a2)
+ * (`band_pass`, `generate_cofe`, `get_cofe_count`), `AirohaPeqMgr.java`,
+ * `PeqStageRealTimeUpdate.java`, and real AB157x `865.10` firmware NVKEYs (`0xE410..0xE436`):
+ *   - Peaking / shelf EQ: RBJ Audio EQ Cookbook biquads (b0, b1, b2, a1, a2)
  *   - Fixed-point packing per band (10 int16 shorts):
- *       b0 (Q31), b1 (Q30), b2 (Q31), -a1 (Q30), -a2 (Q31) — each split (hi16, lo16)
+ *       b0 (Q31), b1 (Q30), b2 (Q31), +a1 (Q30), +a2 (Q31) — each split (hi16, lo16)
+ *       (per-band numerator scaling prevents Q31/Q30 clipping on positive boosts,
+ *       with the accumulated scale folded into the Q26 master rescale gain)
  *   - Master rescale gain: Q26 split (hi16, lo16)
  *   - Total shorts per sample rate = 10 * numBands + 3
  *   - Sent live over RACE 0x0E03 (DSP_REALTIME_PEQ) for 44.1 kHz (id=1) & 48 kHz (id=2),
- *     and saved persistently to custom NVKEY 0xF27C + slot (relayed to peer bud).
+ *     and saved persistently to chip-specific NVKEYs on both Agent & Partner:
+ *       - AB157x / AB158x / AB1568_V3: coef `0xE42C..0xE42F`, group table `0xE402` (via `0xE401`)
+ *       - AB1562 / legacy:             coef `0xF27C..0xF27F`, group table `0xF234` (via `0xF233`)
  */
 
 import {
@@ -275,15 +280,27 @@ export function packAirohaCoefShorts(
   };
 
   writeShort(count);
+  let totalNumeratorScale = 1;
   for (const band of active) {
     const bq = designBiquad(band, sampleRate);
-    writeFixed32AsHiLo(toFixed32(bq.b0, 31));
-    writeFixed32AsHiLo(toFixed32(bq.b1, 30));
-    writeFixed32AsHiLo(toFixed32(bq.b2, 31));
-    writeFixed32AsHiLo(toFixed32(-bq.a1, 30));
-    writeFixed32AsHiLo(toFixed32(-bq.a2, 31));
+    // Keep b0, b2 strictly inside Q31 [-1, +1) and b1 strictly inside Q30 [-2, +2),
+    // folding the scale factor into masterGain just like `libnative-peq.so` `generate_cofe`.
+    const scale = Math.max(
+      1,
+      Math.abs(bq.b0) / 0.999999,
+      Math.abs(bq.b1) / 1.999998,
+      Math.abs(bq.b2) / 0.999999,
+    );
+    totalNumeratorScale *= scale;
+    writeFixed32AsHiLo(toFixed32(bq.b0 / scale, 31));
+    writeFixed32AsHiLo(toFixed32(bq.b1 / scale, 30));
+    writeFixed32AsHiLo(toFixed32(bq.b2 / scale, 31));
+    // Verified against libnative-peq.so (`generate_cofe` 0x12a44..0x12ae4) and
+    // AB157x 865.10 stock NVKEYs (0xE410..0xE436): Airoha DSP stores +a1 (Q30) and +a2 (Q31).
+    writeFixed32AsHiLo(toFixed32(bq.a1, 30));
+    writeFixed32AsHiLo(toFixed32(bq.a2, 31));
   }
-  writeFixed32AsHiLo(toFixed32(linearGain, 26));
+  writeFixed32AsHiLo(toFixed32(linearGain * totalNumeratorScale, 26));
   return out;
 }
 
@@ -327,11 +344,194 @@ export function buildRealtimePeqFrame(
   return buildRaceFrame(RACE_CMD.DSP_REALTIME_PEQ, payload);
 }
 
-/** Airoha custom PEQ coefficient NVKEY base (`0xF260 + 28 = 0xF27C`). */
-export const CUSTOM_PEQ_COEF_NVKEY_BASE = 0xf27c;
+/**
+ * Build the persistent NVKEY coefficient payload (`AirohaPeqMgr.genSaveCoefPayload`).
+ * Mirrors `buildRealtimePeqFrame` without the 6-byte RACE header and 1-byte `phaseId`.
+ */
+export function buildSavePeqCoefPayload(
+  bands: EqBand[],
+  masterGainDb?: number,
+): Uint8Array {
+  return buildRealtimePeqFrame(bands, masterGainDb).slice(7);
+}
+
+export type PeqChipFamily = "ab157x" | "ab1562";
+
+export interface PeqNvkeyMap {
+  readonly audioPath: number;
+  readonly groupBase: number;
+  readonly coefBase: number;
+  readonly customCoefBase: number;
+}
+
+/**
+ * AB157x / AB158x / AB1568_V3 PEQ NVKEY map (`AirohaPeqMgr.setChipType` + `MgrPeqData`):
+ *   - `0xE401`: Audio path -> PEQ subset map (`[numPaths u16][pathId u16, subsetNvkey u16]...`)
+ *   - `0xE402`: A2DP PEQ subset group list
+ *   - `0xE410`: Preset coefficient base (`+28` = `0xE42C..0xE42F` for custom slots 1..4)
+ */
+export const PEQ_NVKEY_AB157X: PeqNvkeyMap = {
+  audioPath: 0xe401,
+  groupBase: 0xe402,
+  coefBase: 0xe410,
+  customCoefBase: 0xe42c,
+};
+
+/**
+ * Legacy AB1562 / AB155x PEQ NVKEY map (`AirohaPeqMgr.setChipType` + `MgrPeqData`):
+ *   - `0xF233`: Audio path -> PEQ subset map
+ *   - `0xF234`: A2DP PEQ subset group list
+ *   - `0xF260`: Preset coefficient base (`+28` = `0xF27C..0xF27F` for custom slots 1..4)
+ */
+export const PEQ_NVKEY_AB1562: PeqNvkeyMap = {
+  audioPath: 0xf233,
+  groupBase: 0xf234,
+  coefBase: 0xf260,
+  customCoefBase: 0xf27c,
+};
+
+/** AB157x/AB158x/AB1568 custom PEQ coefficient NVKEY base (`0xE410 + 28 = 0xE42C`). */
+export const CUSTOM_PEQ_COEF_NVKEY_BASE_AB157X = PEQ_NVKEY_AB157X.customCoefBase;
+/** AB1562 custom PEQ coefficient NVKEY base (`0xF260 + 28 = 0xF27C`). */
+export const CUSTOM_PEQ_COEF_NVKEY_BASE_AB1562 = PEQ_NVKEY_AB1562.customCoefBase;
+/** Default custom PEQ coefficient NVKEY base (AB157x: `0xE42C`). */
+export const CUSTOM_PEQ_COEF_NVKEY_BASE = CUSTOM_PEQ_COEF_NVKEY_BASE_AB157X;
+
+/** Classify an Airoha chip/build string into its PEQ NVKEY family (defaults to `"ab157x"`). */
+export function detectPeqChipFamily(
+  chipOrBuildInfo?: string | null,
+): PeqChipFamily {
+  if (!chipOrBuildInfo) return "ab157x";
+  if (/AB15(62|5\d)/i.test(chipOrBuildInfo)) return "ab1562";
+  if (/AB15(7\d|8\d|68|65)/i.test(chipOrBuildInfo)) return "ab157x";
+  return "ab157x";
+}
+
+export function getPeqNvkeyMap(family: PeqChipFamily): PeqNvkeyMap {
+  return family === "ab1562" ? PEQ_NVKEY_AB1562 : PEQ_NVKEY_AB157X;
+}
+
+/**
+ * Parse `NVKEY_AUDIO_PATH` (`0xE401` / `0xF233`) to resolve the A2DP (`audioPathId === 0`)
+ * PEQ group subset NVKEY (`PeqStageReadAudiPath.java`).
+ */
+export function parsePeqAudioPathSubsetKey(
+  raw: Uint8Array | null,
+  fallbackGroupBase: number,
+): number {
+  if (!raw || raw.length < 6) return fallbackGroupBase;
+  const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  const numPaths = dv.getUint16(0, true);
+  for (let i = 0; i < numPaths; i++) {
+    const off = 2 + i * 4;
+    if (off + 4 > raw.length) break;
+    const pathId = dv.getUint16(off, true);
+    const subsetKey = dv.getUint16(off + 2, true);
+    if (pathId === 0 && subsetKey !== 0) {
+      return subsetKey;
+    }
+  }
+  return fallbackGroupBase;
+}
+
+/**
+ * Ensure `targetCoefNvkey` is registered in the PEQ subset group NVKEY (`0xE402` / `0xF234`),
+ * matching `PeqStageReadPeqSubset.java` & `PeqStageUpdatePeqSubset.java`.
+ *
+ * Binary layout:
+ *   `[numSets: u16 LE]` followed by `numSets` entries of:
+ *   `[numPhases: u16 LE]` followed by `numPhases` pairs of `[phaseId: u16 LE, coefNvkey: u16 LE]`
+ */
+export function upsertPeqSubsetNvkey(
+  existing: Uint8Array | null,
+  targetCoefNvkey: number,
+): { bytes: Uint8Array; groupIndex: number; added: boolean } {
+  const keyLo = targetCoefNvkey & 0xff;
+  const keyHi = (targetCoefNvkey >> 8) & 0xff;
+  const isBlank =
+    !existing ||
+    existing.length < 2 ||
+    existing.every((b) => b === 0);
+
+  if (isBlank) {
+    return {
+      bytes: new Uint8Array([0x01, 0x00, 0x01, 0x00, 0x00, 0x00, keyLo, keyHi]),
+      groupIndex: 1,
+      added: true,
+    };
+  }
+
+  const dv = new DataView(
+    existing.buffer,
+    existing.byteOffset,
+    existing.byteLength,
+  );
+  const numSets = dv.getUint16(0, true);
+  let pos = 2;
+  for (let idx = 0; idx < numSets; idx++) {
+    if (pos + 2 > existing.length) break;
+    const numPhases = dv.getUint16(pos, true);
+    pos += 2;
+    for (let p = 0; p < numPhases; p++) {
+      if (pos + 4 > existing.length) break;
+      const coefKey = dv.getUint16(pos + 2, true);
+      if (coefKey === (targetCoefNvkey & 0xffff)) {
+        return {
+          bytes: new Uint8Array(existing),
+          groupIndex: idx + 1,
+          added: false,
+        };
+      }
+      pos += 4;
+    }
+  }
+
+  const next = new Uint8Array(existing.length + 6);
+  next.set(existing, 0);
+  const nextDv = new DataView(next.buffer);
+  nextDv.setUint16(0, numSets + 1, true);
+  next.set([0x01, 0x00, 0x00, 0x00, keyLo, keyHi], existing.length);
+  return {
+    bytes: next,
+    groupIndex: numSets + 1,
+    added: true,
+  };
+}
+
+export interface SaveCustomSlotOptions {
+  /** Override auto-detected chip family (`"ab157x"` -> `0xE42C..0xE42F`, `"ab1562"` -> `0xF27C..0xF27F`). */
+  chipFamily?: PeqChipFamily;
+  /** Also activate the saved custom slot's group index via `0x0900` (default: false). */
+  activate?: boolean;
+  /** Register the custom slot NVKEY in the group subset table (`0xE402` / `0xF234`, default: true). */
+  registerGroup?: boolean;
+}
 
 export class PeqController {
-  constructor(private readonly race: RaceClient) {}
+  private chipFamily: PeqChipFamily | null;
+
+  constructor(
+    private readonly race: RaceClient,
+    chipFamily?: PeqChipFamily,
+  ) {
+    this.chipFamily = chipFamily ?? null;
+  }
+
+  setChipFamily(family: PeqChipFamily): void {
+    this.chipFamily = family;
+  }
+
+  /** Resolve chip family lazily from `race.readChipName()`, defaulting to `"ab157x"`. */
+  async resolveChipFamily(): Promise<PeqChipFamily> {
+    if (this.chipFamily) return this.chipFamily;
+    try {
+      const chip = await this.race.readChipName(1200);
+      this.chipFamily = detectPeqChipFamily(chip);
+    } catch {
+      this.chipFamily = "ab157x";
+    }
+    return this.chipFamily;
+  }
 
   /** Apply a 10-band EQ curve live to the earbuds DSP (instant preview while playing music). */
   async applyRealtime(
@@ -349,22 +549,27 @@ export class PeqController {
   }
 
   /**
-   * Save custom EQ coefficients to flash NVKEY (slot 1..4 → 0xF27C..0xF27F) on both agent & partner.
-   * Offset verified against FlyCC `AirohaPEQControl.java:508` (`offset = catId - 101`)
-   * and `MgrPeqData.setPeqCoefTargetNvKey` (`0xF260 + 28 + offset`).
+   * Save custom EQ coefficients to flash NVKEY (slot 1..4) on both Agent & Partner
+   * and register the slot in the A2DP PEQ subset group NVKEY (`0xE402` on AB157x/AB1568,
+   * `0xF234` on AB1562) so the earbuds persist and expose the custom slot after reboot.
+   *
+   * Verified against FlyCC `AirohaPeqMgr.java`, `MgrPeqData.java`,
+   * `PeqStageSaveCoef.java`, and `PeqStageUpdatePeqSubset.java`.
    */
   async saveCustomSlot(
     slot: number,
     bands: EqBand[],
     masterGainDb?: number,
+    options?: SaveCustomSlotOptions,
   ): Promise<boolean> {
-    if (slot < 1 || slot > 4) {
+    if (!Number.isInteger(slot) || slot < 1 || slot > 4) {
       throw new Error("Custom EQ slot must be 1–4");
     }
-    const nvkey = CUSTOM_PEQ_COEF_NVKEY_BASE + (slot - 1);
-    // NVKEY payload mirrors the real-time block (without phase byte).
-    const rtFrame = buildRealtimePeqFrame(bands, masterGainDb);
-    const coefPayload = rtFrame.slice(7); // drop 6-byte RACE header + 1-byte phaseId
+    const family = options?.chipFamily ?? (await this.resolveChipFamily());
+    const map = getPeqNvkeyMap(family);
+    const nvkey = map.customCoefBase + (slot - 1);
+    const coefPayload = buildSavePeqCoefPayload(bands, masterGainDb);
+
     const ok = await this.race.writeNvkey(nvkey, coefPayload);
     if (!ok) return false;
 
@@ -376,6 +581,46 @@ export class PeqController {
         RACE_CMD.NVKEY_WRITE,
         2000,
       );
+    }
+
+    let groupIndex: number | null = null;
+    if (options?.registerGroup !== false) {
+      let audioPathRaw: Uint8Array | null = null;
+      try {
+        audioPathRaw = await this.race.readNvkey(map.audioPath, 1500);
+      } catch {
+        audioPathRaw = null;
+      }
+      const subsetNvkey = parsePeqAudioPathSubsetKey(
+        audioPathRaw,
+        map.groupBase,
+      );
+
+      let subsetRaw: Uint8Array | null = null;
+      try {
+        subsetRaw = await this.race.readNvkey(subsetNvkey, 1500);
+      } catch {
+        subsetRaw = null;
+      }
+
+      const updated = upsertPeqSubsetNvkey(subsetRaw, nvkey);
+      groupIndex = updated.groupIndex;
+      if (updated.added) {
+        const subsetOk = await this.race.writeNvkey(subsetNvkey, updated.bytes);
+        if (!subsetOk) return false;
+        if (peer) {
+          await this.race.relayFrame(
+            buildWriteNvkeyFrame(subsetNvkey, updated.bytes),
+            peer,
+            RACE_CMD.NVKEY_WRITE,
+            2000,
+          );
+        }
+      }
+    }
+
+    if (options?.activate && groupIndex !== null) {
+      await this.setGroupIndex(groupIndex);
     }
     return true;
   }
@@ -389,5 +634,27 @@ export class PeqController {
       1500,
     );
     return resp.payload.length >= 3 && resp.payload[2] === 0;
+  }
+
+  /** Query active hardware EQ group index (`HOSTAUDIO_MMI_GET_ENUM` module 0). */
+  async getGroupIndex(): Promise<number | null> {
+    const resp = await this.race.request(
+      buildRaceFrame(
+        RACE_CMD.HOSTAUDIO_MMI_GET_ENUM,
+        new Uint8Array([0x00, 0x00]),
+      ),
+      (f) =>
+        f.cmd === RACE_CMD.HOSTAUDIO_MMI_GET_ENUM &&
+        f.type === RACE_TYPE_RESPONSE,
+      1500,
+    );
+    if (
+      resp.payload.length >= 4 &&
+      (resp.payload[0] | (resp.payload[1] << 8)) === 0 &&
+      resp.payload[2] === 0
+    ) {
+      return resp.payload[3];
+    }
+    return null;
   }
 }

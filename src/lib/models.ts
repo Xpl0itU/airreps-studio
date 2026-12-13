@@ -179,7 +179,8 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     chipIcon: "./chips/flycc.png",
     image: "./buds/airpods-4.png",
     iconSvg: "./buds/airpods.svg",
-    status: "beta",
+    yfyProject: "S605",
+    status: "supported",
     capabilities: {
       popup: true,
       serial: true,
@@ -572,6 +573,38 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S865/AB1571AM/V310.1.865.10_fota/V310.1.865.10_fota.bin",
     features: [
       "Untouched FlyCC build",
+      "One-click in-app load",
+      "SHA-256 verified",
+    ],
+  },
+  {
+    id: "s605-605.27-official",
+    modelId: "airpods4-v3-tb",
+    version: "V310.1.605.27.CC (Official Stock)",
+    chip: "AB1571AM_Earbuds",
+    channel: "official",
+    notes:
+      "Untouched official FlyCC/CloudCC release for AirPods 4 V3 TB (S605). Bundled for instant one-click flashing and stock revert.",
+    sha256: "2a5f3630ffd8ab705ace5e21b19a1c0e3cef8d50826a3366cfbd4abbc1201a53",
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00199000,
+        sha256:
+          "2b0bf0f0aca897b95a891007908bf9b2da41d933ad34c0c68748a78710f5653b",
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256:
+          "2f7b8123263d8531f03c0a3aacbcbbdd48a3230a76eca56a428954ee5777dde1",
+      },
+    },
+    bundledUrl: "./firmware/V310.1.605.27_fota.bin",
+    officialUrl:
+      "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S605/AB1571AM/V310.1.605.27_fota/V310.1.605.27_fota.bin",
+    features: [
+      "Untouched FlyCC S605 build",
       "One-click in-app load",
       "SHA-256 verified",
     ],

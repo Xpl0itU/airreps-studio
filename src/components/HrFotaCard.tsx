@@ -9,6 +9,7 @@ import {
   ArrowLeftRight,
   Bluetooth,
   CircleCheck,
+  CloudDownload,
   Copy,
   ExternalLink,
   FileUp,
@@ -23,6 +24,11 @@ import {
   X,
 } from "lucide-react";
 import { errorMessage, useSession } from "../session";
+import {
+  checkBullsuperOfficialOta,
+  downloadOtaBinary,
+  type BullsuperOtaCheckResult,
+} from "../lib/otaClient";
 import {
   detectFotaSideHint,
   parseFotaPackage,
@@ -113,6 +119,16 @@ export function HrFotaCard() {
     loadHrOtaRecovery(),
   );
   const [restoring, setRestoring] = useState(false);
+  const [otaChecking, setOtaChecking] = useState(false);
+  const [otaResult, setOtaResult] = useState<BullsuperOtaCheckResult | null>(
+    null,
+  );
+  const [otaError, setOtaError] = useState<string | null>(null);
+  const [otaDownloading, setOtaDownloading] = useState<{
+    label: string;
+    loaded: number;
+    total: number;
+  } | null>(null);
 
   const raceClientRef = useRef<RaceClient | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -151,6 +167,87 @@ export function HrFotaCard() {
   const serialSupport = checkWebSerialSupport();
   const bleSupport = checkWebBluetoothSupport();
   const otaLookup = getBullSuperOtaLookup(hr.info.otaVersion);
+
+  const checkBullsuperOta = async () => {
+    if (!hr.info.otaVersion || busy || otaChecking) return;
+    setOtaChecking(true);
+    setOtaError(null);
+    try {
+      const res = await checkBullsuperOfficialOta(hr.info.otaVersion);
+      setOtaResult(res);
+    } catch (e) {
+      setOtaError(errorMessage(e));
+    } finally {
+      setOtaChecking(false);
+    }
+  };
+
+  const downloadOfficialBullsuper = async (res: BullsuperOtaCheckResult) => {
+    if (busy || otaDownloading || res.files.length === 0) return;
+    setParseError(null);
+    setFlash({ phase: "idle" });
+    setAck(false);
+    try {
+      const leftFile = res.files.find((f) => f.role === "left");
+      const rightFile = res.files.find((f) => f.role === "right");
+      if (leftFile && rightFile) {
+        setOtaDownloading({ label: "Left bud (.bin)", loaded: 0, total: 0 });
+        const lBytes = await downloadOtaBinary(leftFile.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: "Left bud (.bin)", loaded, total }),
+        );
+        setOtaDownloading({ label: "Right bud (.bin)", loaded: 0, total: 0 });
+        const rBytes = await downloadOtaBinary(rightFile.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: "Right bud (.bin)", loaded, total }),
+        );
+        const [lLoaded, rLoaded] = await Promise.all([
+          parseFile(
+            new File([lBytes], leftFile.filename, {
+              type: "application/octet-stream",
+            }),
+          ),
+          parseFile(
+            new File([rBytes], rightFile.filename, {
+              type: "application/octet-stream",
+            }),
+          ),
+        ]);
+        setMode("dual");
+        setLeftBin(lLoaded);
+        setRightBin(rLoaded);
+        toast({
+          tone: "success",
+          title: "Official BullSuper L + R loaded",
+          body: `Left v${res.leftVersion ?? "?"} · Right v${res.rightVersion ?? "?"} passed SHA-256 verification.`,
+        });
+      } else {
+        const primary = res.files[0];
+        setOtaDownloading({ label: primary.filename, loaded: 0, total: 0 });
+        const bytes = await downloadOtaBinary(primary.proxyPath, (loaded, total) =>
+          setOtaDownloading({ label: primary.filename, loaded, total }),
+        );
+        const loaded = await parseFile(
+          new File([bytes], primary.filename, {
+            type: "application/octet-stream",
+          }),
+        );
+        setMode("unified");
+        setUnifiedBin(loaded);
+        toast({
+          tone: "success",
+          title: "Official BullSuper package loaded",
+          body: `${primary.filename} passed SHA-256 verification.`,
+        });
+      }
+    } catch (e) {
+      toast({
+        tone: "error",
+        title: "BullSuper download failed",
+        body: errorMessage(e),
+      });
+    } finally {
+      setOtaDownloading(null);
+    }
+  };
 
   const parseFile = async (f: File): Promise<LoadedBin> => {
     const bytes = new Uint8Array(await f.arrayBuffer());
@@ -766,36 +863,117 @@ export function HrFotaCard() {
             </div>
           )}
 
-          {/* BullSuper official server lookup helper */}
+          {/* BullSuper official server lookup & 1-click download */}
           {otaLookup && (
             <div className="rounded-xl border border-line bg-well px-3.5 py-3 text-[12px] text-ink-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-medium text-ink">
-                  Official BullSuper OTA lookup
-                </span>
+                <div className="min-w-0">
+                  <span className="font-medium text-ink">
+                    Official BullSuper OTA server
+                  </span>
+                  <div className="mt-0.5 truncate font-mono text-[11px] text-ink-3">
+                    deviceType={otaLookup.deviceType}
+                  </div>
+                </div>
                 <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1 text-[11.5px] text-ink-3 hover:text-ink"
-                    onClick={() => {
-                      void copyText(otaLookup.url);
-                      toast({ tone: "success", title: "BullSuper OTA URL copied" });
-                    }}
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={otaResult ? RefreshCw : CloudDownload}
+                    loading={otaChecking}
+                    disabled={busy || otaChecking || Boolean(otaDownloading)}
+                    onClick={() => void checkBullsuperOta()}
                   >
-                    <Copy size={11} /> Copy URL
-                  </button>
-                  <a
-                    href={otaLookup.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[11.5px] text-teal hover:underline"
-                  >
-                    Open <ExternalLink size={11} />
-                  </a>
+                    {otaChecking
+                      ? "Checking…"
+                      : otaResult
+                        ? "Re-check"
+                        : "Check official update"}
+                  </Button>
                 </div>
               </div>
-              <div className="mt-1 truncate font-mono text-[11px] text-ink-3">
-                deviceType={otaLookup.deviceType}
+
+              {otaError && (
+                <div className="notice notice-bad mt-2.5 text-[12px]">
+                  <TriangleAlert size={14} className="mt-0.5 flex-none" />
+                  <span>{otaError}</span>
+                </div>
+              )}
+
+              {otaResult && (
+                <div className="mt-2.5 border-t border-line pt-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-ink">
+                      {otaResult.files.length > 0
+                        ? "Official firmware found"
+                        : "No official package listed"}
+                    </span>
+                    {(otaResult.leftVersion !== null ||
+                      otaResult.rightVersion !== null) && (
+                      <span className="badge badge-teal font-mono">
+                        L {otaResult.leftVersion ?? "—"} · R{" "}
+                        {otaResult.rightVersion ?? "—"}
+                      </span>
+                    )}
+                  </div>
+                  {otaResult.remark && (
+                    <p className="mt-1 text-ink-3">{otaResult.remark}</p>
+                  )}
+                  {otaResult.files.length > 0 && (
+                    <div className="mt-2">
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        icon={CloudDownload}
+                        loading={Boolean(otaDownloading)}
+                        disabled={busy || Boolean(otaDownloading)}
+                        onClick={() => void downloadOfficialBullsuper(otaResult)}
+                      >
+                        {otaDownloading
+                          ? `Downloading ${otaDownloading.label}${
+                              otaDownloading.total > 0
+                                ? ` ${Math.round((otaDownloading.loaded / otaDownloading.total) * 100)}%`
+                                : "…"
+                            }`
+                          : otaResult.files.length >= 2
+                            ? "Download & load official L + R .bin"
+                            : "Download & load official .bin"}
+                      </Button>
+                    </div>
+                  )}
+                  {otaDownloading && (
+                    <ProgressBar
+                      className="mt-2 !h-1.5"
+                      percent={
+                        otaDownloading.total > 0
+                          ? (otaDownloading.loaded / otaDownloading.total) * 100
+                          : 12
+                      }
+                      animated
+                    />
+                  )}
+                </div>
+              )}
+
+              <div className="mt-2 flex items-center gap-3 border-t border-line/60 pt-2 text-[11px] text-ink-3">
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 hover:text-ink"
+                  onClick={() => {
+                    void copyText(otaLookup.url);
+                    toast({ tone: "success", title: "BullSuper OTA URL copied" });
+                  }}
+                >
+                  <Copy size={11} /> Copy direct URL
+                </button>
+                <a
+                  href={otaLookup.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-teal hover:underline"
+                >
+                  Open raw JSON <ExternalLink size={11} />
+                </a>
               </div>
             </div>
           )}
