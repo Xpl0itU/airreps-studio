@@ -20,6 +20,9 @@ import { MemoryMap, StubCm4Core, UnimplementedExecution } from "./cpu";
 const CORPUS = path.resolve(process.cwd(), "..", "firmware");
 const FW_DIR = path.resolve(process.cwd(), "public", "firmware");
 const loadPkg = (name: string) => new Uint8Array(fs.readFileSync(path.join(FW_DIR, name)));
+/** Shipped ULTRA v1.5.0 packages, preserved under ultra-v150/ when
+ *  upstream v1.9.0 replaced the top-level packages with v1.6.0. */
+const loadPkg150 = (name: string) => new Uint8Array(fs.readFileSync(path.join(FW_DIR, "ultra-v150", name)));
 const rawPath = (pkgName: string) => path.join(CORPUS, `unpacked_${pkgName}.raw`);
 const loadRaw = (pkgName: string) => new Uint8Array(fs.readFileSync(rawPath(pkgName)));
 
@@ -161,7 +164,7 @@ for (const golden of V150) {
   const raw = loadV150Raw(golden.tmpDir);
   describe.skipIf(!raw)(`Layer C — v1.5.0 ULTRA image (${golden.pkgName})`, () => {
     it("loads with all segment digests matching and the v1.5.0 version tag", () => {
-      const img = loadAb157xImage(loadPkg(golden.pkgName), raw!);
+      const img = loadAb157xImage(loadPkg150(golden.pkgName), raw!);
       expect(img.pkg.version).toBe(golden.version);
       expect(img.segments.every((s) => s.shaOk)).toBe(true);
       expect(img.segments[1].actualSha256).toBe(golden.cm4Sha);
@@ -170,7 +173,7 @@ for (const golden of V150) {
     });
 
     it("carries the MagicPairing module at the documented flash region", () => {
-      const img = loadAb157xImage(loadPkg(golden.pkgName), raw!);
+      const img = loadAb157xImage(loadPkg150(golden.pkgName), raw!);
       // Module region is densely populated code (not stock AT handlers / zeros).
       expect(img.mem.isLoaded(golden.mpOriginXip)).toBe(true);
       expect(img.mem.read32(golden.mpOriginXip)).not.toBe(0);
@@ -178,7 +181,7 @@ for (const golden of V150) {
     });
 
     it("hooks the AACP unknown-opcode and AWS RX paths into the module region", () => {
-      const img = loadAb157xImage(loadPkg(golden.pkgName), raw!);
+      const img = loadAb157xImage(loadPkg150(golden.pkgName), raw!);
       for (const site of [golden.aacpHookSite, golden.awsHookSite]) {
         const target = thumb2BranchTarget(img.mem.read32(site), site);
         expect(target).toBeGreaterThanOrEqual(golden.mpOriginXip);
@@ -190,7 +193,7 @@ for (const golden of V150) {
 
 describe("Layer C — loader with a synthetic v1.5.0-shape raw (always runs)", () => {
   it("loads the bundled v1.5.0 ULTRA package layout and exposes the MP region", () => {
-    const pkgData = loadPkg("V310.1.865.10_ultra_fota.bin");
+    const pkgData = loadPkg150("V310.1.865.10_ultra_fota.bin");
     const pkg = parseFotaPackageEmu(pkgData);
     expect(pkg.version).toBe("V310.1.865.10.ULTRA.v1.5.0");
     const raw = new Uint8Array(unpackedSize(pkg));

@@ -367,6 +367,21 @@ catalogue §1: 865 `917cc531…`, 705 `feea187a…`, 605 `e7a3e5a0…`)
 and all three consumers were repointed. CI staging and the custom
 build therefore behave exactly as before the merge.
 
+**Test adaptations (found by the post-merge suite run).** Two
+fork test files pinned the v1.5.0 packages at their old paths:
+`emulator/emulator.test.ts`'s Layer A goldens (version + CM4
+region SHA for both `*_ultra_fota.bin` entries) were refreshed to
+the v1.6.0 packages — the new CM4 SHAs (`1ae97082…` / `746d2689…`)
+were computed independently with the Python oracle unpacker
+before being written into the goldens, and the test's own
+emu-vs-original-parser agreement checks anchor the rest;
+`emulator/ab157x.test.ts`'s v1.5.0 Layer C suites now load the
+preserved packages from `ultra-v150/` (their subject is the
+v1.5.0 generation, unchanged). Both files pass standalone after
+the fix; the remaining full-suite failures were the known
+load-flaky fake-timer tests in `src/lib/protocol.test.ts`,
+which pass standalone (53/53 together with emulator.test.ts).
+
 **CUSTOM.v1 flags.** No claim in the CUSTOM.v1 listing changes
 (it is a v1.5.0-baseline build and says so). Noted for the next
 custom build: the listing should gain Charging Case Sounds (now
