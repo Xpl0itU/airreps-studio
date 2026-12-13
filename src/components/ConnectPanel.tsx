@@ -102,8 +102,13 @@ export function ConnectPanel() {
   } = useSession();
   const { t } = useI18n();
   const [copiedBridge, setCopiedBridge] = useState(false);
+  const isIos =
+    typeof navigator !== "undefined" &&
+    (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
   const busy = connecting !== null;
   const preferBridge = isMacOs && bridgeDetected !== null;
+  const preferBle = !preferBridge && !support.supported && bleSupport.supported;
   const serialDisabled = !support.supported || busy;
   const bleDisabled = !bleSupport.supported || busy;
 
@@ -162,16 +167,30 @@ export function ConnectPanel() {
               size="lg"
               className="studio-connect"
               loading={busy}
-              disabled={preferBridge ? busy : serialDisabled}
-              onClick={() => void connect(preferBridge ? "bridge" : "webserial")}
+              disabled={
+                preferBridge ? busy : preferBle ? bleDisabled : serialDisabled
+              }
+              onClick={() =>
+                void connect(
+                  preferBridge
+                    ? "bridge"
+                    : preferBle
+                      ? "webbluetooth"
+                      : "webserial",
+                )
+              }
             >
               {busy
                 ? connecting === "bridge"
                   ? t("connect.connectingBridge")
-                  : t("common.connecting")
+                  : connecting === "ble"
+                    ? t("connect.connectingBle")
+                    : t("common.connecting")
                 : preferBridge
                   ? t("connect.connectBridge")
-                  : t("connect.connectEarbuds")}
+                  : preferBle
+                    ? t("connect.connectBle")
+                    : t("connect.connectEarbuds")}
             </Button>
             <Button
               icon={HardDriveDownload}
@@ -197,6 +216,11 @@ export function ConnectPanel() {
                 <span className="studio-ready" />
                 {t("connect.readyInBrowser")}
               </span>
+            ) : preferBle ? (
+              <span>
+                <span className="studio-ready" />
+                {t("connect.readyInBleBrowser")}
+              </span>
             ) : (
               <span role="status">
                 {window.isSecureContext
@@ -205,6 +229,29 @@ export function ConnectPanel() {
               </span>
             )}
           </div>
+
+          {isIos && !support.supported && !bleSupport.supported && !connectError && (
+            <div className="notice mt-4" role="status">
+              <Smartphone size={17} className="mt-0.5 flex-none" />
+              <div className="min-w-0 flex-1">
+                <div className="font-medium">{t("connect.iosBluefyTitle")}</div>
+                <p className="mt-0.5 text-[12.5px] text-ink-2">
+                  {t("connect.iosBluefyBody")}
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  <a
+                    href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary btn-sm inline-flex items-center gap-1.5"
+                  >
+                    <Bluetooth size={13} />
+                    {t("connect.iosBluefyCta")}
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
 
           {connectError && (
             <div className="notice notice-bad mt-4" role="alert">

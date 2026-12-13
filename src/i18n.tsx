@@ -99,8 +99,14 @@ const EN = {
   "connect.browseFirmware": "Browse firmware",
   "connect.readyInBrowser":
     "Ready in this browser · Zero installs, connects directly over Bluetooth",
+  "connect.readyInBleBrowser":
+    "Ready over Web Bluetooth (BLE) · Works directly on Android Chrome/Edge and iOS Bluefy (TigerBuilder & Huilian)",
   "connect.unsupportedBrowser":
-    "Open Studio in Chrome or Edge on a computer to connect earbuds. Equalizer and Firmware work in any browser.",
+    "Open Studio in Chrome or Edge on a computer or Android phone (or Bluefy on iOS) to connect earbuds. Equalizer and Firmware work in any browser.",
+  "connect.iosBluefyTitle": "No computer? Try Bluefy on iPhone / iPad",
+  "connect.iosBluefyBody":
+    "Apple Safari blocks Web Bluetooth, so iPhone/iPad browsers can’t talk to earbuds directly. Download the free Bluefy Web BLE Browser from the App Store and open studio.airpodsreplicas.com inside it to connect TigerBuilder or Huilian earbuds over BLE (experimental — desktop Chrome/Edge is still fastest for firmware updates).",
+  "connect.iosBluefyCta": "Get Bluefy on the App Store",
   "connect.couldntConnect": "Couldn’t connect",
   "connect.connectingBle": "Connecting via BLE…",
   "connect.tryBle": "Try Connect via BLE (Beta)",
@@ -1183,8 +1189,14 @@ const ZH: Record<MessageKey, string> = {
   "connect.connectEarbuds": "连接耳机",
   "connect.browseFirmware": "浏览固件库",
   "connect.readyInBrowser": "当前浏览器已就绪 · 零安装，蓝牙直连耳机",
+  "connect.readyInBleBrowser":
+    "已就绪 (Web Bluetooth BLE) · 支持安卓 Chrome/Edge 及 iOS Bluefy 直连（悦虎与慧联）",
   "connect.unsupportedBrowser":
-    "请在电脑端使用 Chrome 或 Edge 打开以连接耳机。均衡器 (EQ) 与固件库支持任意浏览器访问。",
+    "请在电脑或安卓端使用 Chrome / Edge（或 iOS 端使用 Bluefy 浏览器）打开以连接耳机。均衡器 (EQ) 与固件库支持任意浏览器访问。",
+  "connect.iosBluefyTitle": "没有电脑？可在 iPhone / iPad 上尝试 Bluefy",
+  "connect.iosBluefyBody":
+    "苹果 Safari 禁止了 Web Bluetooth，因此 iOS 自带浏览器无法直接连接耳机。你可以在 App Store 下载免费的 Bluefy Web BLE Browser，在其中打开 studio.airpodsreplicas.com 通过 BLE 连接悦虎或慧联耳机（实验性功能，刷写固件仍推荐使用电脑端 Chrome/Edge）。",
+  "connect.iosBluefyCta": "前往 App Store 获取 Bluefy",
   "connect.couldntConnect": "连接失败",
   "connect.connectingBle": "正在通过 BLE 连接…",
   "connect.tryBle": "尝试 BLE 连接 (Beta)",

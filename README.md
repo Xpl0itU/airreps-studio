@@ -53,10 +53,19 @@ Instead of juggling separate, closed-source phone apps (**FlyCC**, **StarFun**, 
 
 ## Quick Start (Users)
 
+### Desktop (Windows, macOS, Linux — fastest & full support)
 1. Pair your earbuds with your computer in Bluetooth settings.
 2. Take both earbuds out of the charging case so left and right stay linked.
 3. Close any companion app (`FlyCC`, `StarFun`, or `BullSuper`) on your phone.
-4. Open **[studio.airpodsreplicas.com](https://studio.airpodsreplicas.com)** in **Google Chrome** or **Microsoft Edge** and click **Connect earbuds**.
+4. Open **[studio.airpodsreplicas.com](https://studio.airpodsreplicas.com)** in **Google Chrome**, **Microsoft Edge**, or **Brave** and click **Connect earbuds**. *(On macOS, use **Connect via macOS Bridge** for Huilian or older AB1562AE models.)*
+
+### Android (Chrome / Edge / Brave — no computer needed)
+1. Open **[studio.airpodsreplicas.com](https://studio.airpodsreplicas.com)** directly in **Chrome**, **Edge**, or **Brave** on Android.
+2. Take both earbuds out of the case (close FlyCC / StarFun first) and tap **Connect via BLE (Beta)**.
+3. **TigerBuilder (Airoha)** supports controls, ANC, 10-band EQ, popup, Pro Live Tuning, and BLE firmware updates *(~15–20 min over BLE vs ~8 min on desktop RFCOMM)*; **Huilian** supports BLE controls/settings. *(HR BullSuper primary AT controls require desktop Classic SPP.)*
+
+### iPhone / iPad (via Bluefy — experimental, no computer needed)
+Apple blocks Web Bluetooth in Safari and all standard iOS browsers. If you don't have a computer, install the free **[Bluefy – Web BLE Browser](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055)** from the App Store, open `studio.airpodsreplicas.com` inside Bluefy, and tap **Connect via BLE (Beta)** *(experimental — keep the screen awake while flashing; desktop Chrome/Edge is still recommended when available)*.
 
 > **Offline tools:** The 10-band Equalizer, Acoustic Sound Check Lab, and Firmware catalog work in any modern browser even without earbuds connected.
 
