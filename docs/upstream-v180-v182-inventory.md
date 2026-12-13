@@ -531,3 +531,135 @@ merged as-is.
 - Upstream's `scripts/magicpairing/` sources: reference side,
   never a build path (unchanged rule).
 - CUSTOM packages and manifest twins: untouched by this merge.
+
+---
+
+# Part IV — Upstream v1.10.0
+
+Range `4cf6c7e` (v1.9.2) → `ddf3fd7` (v1.10.0): 31 files,
++7,291/−119. Host-side and catalog material only — no
+TigerBuilder firmware payloads, no builder changes, nothing
+that touches the source-only decomp programme.
+
+## 14. The five commits at a glance
+
+### `d1de9cd` — EQ import (AutoEQ / Squiglink / EqualizerAPO .txt)
+
+`peq.ts` gains a pure text parser (`decodeEqImport` /
+`decodeAutoEqText`, 128 KB cap, name sanitising) that turns
+AutoEQ/Squiglink/EqualizerAPO exports into the existing
+`EqBand[]` model; `EqTab.tsx` gains the paste/file import UI
+(`autoEq.test.ts`, 150 lines). Imported bands enter the same
+editor state as hand-edited bands and reach the device only
+through the pre-existing save/apply path — **no new device
+traffic**. One behavioural nuance: AutoEQ-format imports land
+with bands disabled by default (`format === "autoeq"`), the
+user enables them in the editor.
+
+### `f6fd009` — one-click pre-flash settings backup & restore
+
+New `settingsBackup.ts` (1,182 lines) + `SettingsBackupCard`
+(rendered in the Firmware tab when a YFY session exists).
+A backup is a JSON file (`airreps-studio-backup-v1`) capturing
+YFY settings, Pro DSP NVKEYs (A2DP latency `0xE440`, ANC
+runtime gain, chime volume — read/written via our existing
+`dspControls.ts` helpers), the Bluetooth name, and the saved
+custom PEQ coefficient slots (`0xE42C..0xE42F` AB157x /
+`0xF27C..0xF27F` AB1562), each PEQ blob structurally validated
+(`isValidAirohaPeqBlob`) before it is stored or restored.
+Restore is settings-only and identity-guarded: it never
+overwrites another unit's hardware identity, and PEQ slots are
+restored only when the chip family matches.
+
+Interaction with our custom firmware: **none adverse, by
+construction.** Backup/restore is orthogonal settings handling
+over the live YFY/RACE session; it is not hooked into any
+catalog entry's flash path. Every entry — community, ULTRA,
+and our Custom source-built packages — flashes through the
+same `flashTwsFota` path as before, and the card is available
+before/after regardless of which entry was chosen. Verified in
+the merged tree: `catalogAll` still unions
+`CUSTOM_FIRMWARE_ENTRIES`, the Custom section renders as
+before, and the custom packages + manifest twins are untouched
+by this merge.
+
+Follow-up noted (not built): our virtual device has no
+end-to-end coverage of the backup/restore flow (upstream's
+`settingsBackup.test.ts` uses transport mocks). The flow reads
+NVKEYs and YFY settings the virtual device already seeds, so
+a device-level test is feasible when wanted.
+
+### `374ffd2` — WebMCP optional agent tools
+
+New `webmcp.ts` (1,659 lines) + tests. App.tsx registers the
+tools in an effect via `registerWebMcpTools`. The surface is
+**strictly opt-in by browser capability**: it feature-detects
+`document.modelContext` / `navigator.modelContext` and is a
+complete no-op when neither exists — no UI, settings, or
+default behaviour changes. When present, it exposes a bounded
+tool set (`airreps_get_device_status`, `airreps_get_dsp_tuning`,
+`airreps_set_controls`, `airreps_set_dsp_tuning`,
+`airreps_apply_eq`, `airreps_sync_bluetooth_name`, …) that
+drives the same session state setters the UI uses.
+
+### `e168583` — Huilian StarFun builds, safety gates, C0 83 dumper
+
+Catalog/host material only; our Huilian stance is unchanged
+(reference-only — `scripts/build_huilian_chimes.py` is
+catalogued, never a build path here).
+
+- **10 packages added** under `public/firmware/`: A10, A6 Pro,
+  A8, H2S Pro, H2S Ultra — each in `stock` and `ultra_chimes`
+  (48 kHz chime) variants (.up containers, SL6801).
+- **Six brick-proof safety gates**, all host-side, enforced in
+  `flashHuilianOta` via `checkHuilianSafetyGates`
+  (`huilianFota.ts`): (1) live partition lock — the on-chip
+  OTAP/PSMP offsets are read back (via the C0 83 dumper) and
+  must match the image's, blocking 2 MB ↔ 1 MB cross-flashes;
+  (2a) strict `product_mode` lock — image-declared mode must
+  equal the device-reported mode (C0 04); (2b) SL6801 chip lock
+  — image chip ID must be the supported SL6801 and must not
+  conflict with the device-reported chip (377H3/H3 Pro units
+  are refused with a pointer to the dumper); (3a) full container
+  CRC integrity — HLKJ boot header + bootloader CRC-16, FIRM &
+  OTAP 48-byte bootstrap CRCs, and all partition CRCs verified
+  before flashing; (3b) StarFun `isVersionDateOk` floor — the
+  device firmware date must exceed the per-model floor
+  (> 220411 A10, > 220408 others). Flash-time enforcement also
+  preserves the device's live EQ2P partition (read via C0 83)
+  across the flash. `fota.ts` additionally gained a Huilian
+  `product_mode` compatibility check in its entry/device
+  matching, mirroring gate 2a at catalog level.
+- **C0 83 dumper**: read-only SPI flash reads using StarFun's
+  20-byte `C0 83` command (`[C0, 83, addr LE32, len LE32, 10
+  zero bytes]`), exposed as `dumpHuilianFirmware` with three
+  modes (partition-table / tone-eq / full-flash) and SHA-256 of
+  the result — the same primitive the partition lock and EQ2P
+  preservation consume.
+- `huilian-fota.test.ts` grows by 416 lines covering the
+  gates and parser; `HuilianFotaCard.tsx` carries the UI.
+
+### `ddf3fd7` — version bump to v1.10.0
+
+`package.json` + macOS bridge version strings only.
+
+## 15. Merge notes (Part IV)
+
+- **Zero conflicts.** The auto-merge took both sides cleanly in
+  every overlapping file (FirmwareTab, EqTab, peq.ts, models.ts,
+  i18n.tsx, App.tsx, protocol.test.ts). Post-merge union was
+  verified by inspection, not assumed: `catalogAll` union and
+  the Custom source-built section intact in FirmwareTab; the
+  EQ import coexists with our PEQ/DSP state in EqTab/peq.ts
+  (the DSP NVKEY helpers upstream's backup module imports live
+  in our `dspControls.ts`, which the merge did not touch);
+  Huilian models added alongside ours in models.ts.
+- **Untouched by the merge** (verified by diff): the custom
+  firmware packages + manifest twins, `src/lib/customFirmware.ts`,
+  `emulator/`, `decomp/`, `scripts/ci/`, `.github/`, and our
+  MagicPairing module.
+- EQ-import device check: imported bands produce no new RACE
+  or NVKEY traffic — they flow through the existing PEQ save
+  path the virtual device already implements. No virtual-device
+  change needed for the import itself (backup/restore coverage
+  is the follow-up noted in §14).
