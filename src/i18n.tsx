@@ -18,6 +18,7 @@ const EN = {
   "common.left": "Left",
   "common.right": "Right",
   "common.case": "Case",
+  "common.headphones": "Headphones",
   "common.center": "Center",
   "common.primary": "Primary",
   "common.partner": "Partner",
@@ -169,6 +170,7 @@ const EN = {
   "hero.lowBattery": "Low · {items}",
   "hero.lrGap": "L/R differ by {gap} pts",
   "hero.bothLinked": "Both buds linked. Changes reach left and right.",
+  "hero.singleUnitConnected": "Single-unit headset connected.",
   "hero.partnerNotLinked":
     "Partner bud not linked. Settings reach the primary bud only; take both buds out.",
   "hero.stopChime": "Stop chime",
@@ -1075,6 +1077,7 @@ const ZH: Record<MessageKey, string> = {
   "common.left": "左耳",
   "common.right": "右耳",
   "common.case": "充电仓",
+  "common.headphones": "耳机",
   "common.center": "中置",
   "common.primary": "主耳",
   "common.partner": "副耳",
@@ -1224,6 +1227,7 @@ const ZH: Record<MessageKey, string> = {
   "hero.lowBattery": "低电量 · {items}",
   "hero.lrGap": "左右耳电量差 {gap}%",
   "hero.bothLinked": "双耳已互联，修改将同步写入左右耳。",
+  "hero.singleUnitConnected": "单机头戴式耳机已连接。",
   "hero.partnerNotLinked":
     "副耳未连接，设置仅作用于主耳，请取出双耳。",
   "hero.stopChime": "停止发声",

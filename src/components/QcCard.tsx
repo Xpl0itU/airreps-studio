@@ -304,19 +304,21 @@ async function renderQcCard(view: DeviceView, when: Date): Promise<HTMLCanvasEle
 
   // Battery row
   const b = view.battery;
-  const cells: Array<[string, number | null]> = b.hasLR
-    ? [
-        ["Left", b.left],
-        ["Right", b.right],
-        ["Case", b.case],
-      ]
-    : [
-        ["Primary", b.primary],
-        ["Partner", b.partner],
-        ["Case", b.case],
-      ];
+  const cells: Array<[string, number | null]> = view.singleUnit
+    ? [["Headphones", b.right ?? b.left ?? b.primary]]
+    : b.hasLR
+      ? [
+          ["Left", b.left],
+          ["Right", b.right],
+          ["Case", b.case],
+        ]
+      : [
+          ["Primary", b.primary],
+          ["Partner", b.partner],
+          ["Case", b.case],
+        ];
   const by = 470;
-  const bw = (colW - 24) / 3;
+  const bw = (colW - 12 * (cells.length - 1)) / cells.length;
   cells.forEach(([label, v], i) => {
     const bx = x0 + i * (bw + 12);
     ctx.fillStyle = "rgba(255,255,255,0.035)";
@@ -382,9 +384,11 @@ async function renderQcCard(view: DeviceView, when: Date): Promise<HTMLCanvasEle
 
 function specsText(view: DeviceView, session: Session): string {
   const b = view.battery;
-  const battery = b.hasLR
-    ? `L ${b.left ?? "—"}% · R ${b.right ?? "—"}% · Case ${b.case ?? "—"}%`
-    : `Primary ${b.primary ?? "—"}% · Partner ${b.partner ?? "—"}%`;
+  const battery = view.singleUnit
+    ? `Headphones ${b.right ?? b.left ?? b.primary ?? "—"}%`
+    : b.hasLR
+      ? `L ${b.left ?? "—"}% · R ${b.right ?? "—"}% · Case ${b.case ?? "—"}%`
+      : `Primary ${b.primary ?? "—"}% · Partner ${b.partner ?? "—"}%`;
   const lines = [
     `**AirReps QC Card · ${view.modelName}**`,
     `> **Chipset:** ${CHIP_THEME[view.family].name} (${view.chipLabel})`,

@@ -91,7 +91,7 @@ export function resolveModel(
     .join(" ");
   if (versionOrCompany) {
     if (
-      /(?:^|[._\s-])(?:H20|H22|H25|H230)(?:$|[._\s-])|\bV?152\.\d+\.(?:20|22|230)\./i.test(
+      /(?:^|[._\s-])(?:H20|H21|H22|H23|H25|H230)(?:$|[._\s-])|\bV?152\.\d+\.(?:20|21|22|23|230)\./i.test(
         versionOrCompany,
       )
     ) {
@@ -115,6 +115,9 @@ export function resolveModel(
     ...(opts?.buildInfo ?? []),
     opts?.fotaModule ?? "",
   ].join(" ");
+  if (/^(?:A2096|A3184)$/i.test(modelNum)) {
+    return SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb") ?? null;
+  }
   if (
     /^A269[89]$|^A2931$|^A304[789]$/i.test(modelNum) &&
     /AB1562/i.test(chipBlob)
