@@ -15,7 +15,8 @@ the candidate's code generation differs from the original toolchain's.
 Usage:
     python3 harness.py [--image PATH] [target ...]
 With no target arguments, all registered targets are built at every
-registered optimisation level. Results are written to decomp/results/.
+registered optimisation level. Results are written to decomp/build/results/
+(generated output, gitignored — never committed).
 """
 import argparse
 import struct
@@ -26,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 BUILD = HERE / "build"
-RESULTS = HERE / "results"
+RESULTS = HERE / "build" / "results"
 DEFAULT_IMAGE = Path.home() / "workspace/airreps/firmware/unpacked_V310.1.865.10_fota.bin.raw"
 
 # unpacked/raw offset 0 == flash 0x08122000 (builder BASE, see

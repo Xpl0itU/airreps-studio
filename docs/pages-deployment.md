@@ -47,32 +47,32 @@ Details worth knowing:
 - **Concurrency.** Deploys are serialised (`concurrency: pages`,
   `cancel-in-progress: false`) so an in-flight deployment always finishes.
 
-## Firmware rebuild in CI (optional, secrets-gated)
+## Firmware verification in CI (optional, secrets-gated)
 
-When the secrets below are configured, the `firmware` job rebuilds the
-ULTRA packages the site serves, using the same pipeline as a local build
-(`scripts/ci/build-ultra-magicpairing.sh`):
+**Changed 2026-12-13 (Task AD):** the `firmware` job no longer rebuilds
+packages. Under the maintainer's source-only rule, no CI step writes
+patch bytes into a firmware image, so the job now *verifies the source
+build* (`scripts/ci/verify-source-firmware.sh`):
 
 1. Downloads the pinned **Arm GNU Toolchain 15.2.Rel1** — the version the
    shipped v1.5.0 binaries were built with — cached between runs. If the
    download fails it falls back to the distro `gcc-arm-none-eabi` and
-   warns (the module still builds; codegen differs from the shipped
-   build).
-2. Decrypts the committed ULTRA packages (`scripts/unpack_tb.py`) and
-   takes their CM4 segments as the patch base.
-3. Compiles the fork's MagicPairing patch — **including the F3/F5 source
-   fixes** — and applies the full patch set
-   (`scripts/magicpairing/build_magicpairing.py patch`).
-4. Repacks the packages (`… repack`), recomputing segment and header
-   SHA-256s, **preserving the upstream version tags**
-   (`V310.1.865.10.ULTRA.v1.5.0` / `V310.1.705.59.ULTRA.v1.5.0` — the tags
-   are upstream's; the run summary states the packages differ by the
-   F3/F5 fixes).
-5. Verifies each rebuilt package end-to-end (header SHA, per-segment
-   SHAs, version) before uploading it.
+   warns (codegen differs from the shipped build; the gates notice).
+2. Stages a firmware corpus (locally the existing corpus; in CI, raws
+   unpacked from the committed packages with the ULTRA oracle's
+   unpacker — oracles in their checking role).
+3. Runs the source build of record (`decomp/tools/build_segment.py`)
+   for both models: stock and ULTRA v1.4.x segments must be
+   byte-identical, ULTRA v1.5.0 (Gate 2) must pass its envelope check.
+4. Runs the native-form oracle checks
+   (`decomp/tools/verify_ultra_native.py`).
 
-The `build` job then drops the rebuilt packages over `public/firmware/`,
-so the deployed Studio serves the fixed builds under the usual filenames.
+The job produces **no packages**; the deployed Studio serves the
+committed `public/firmware/` packages. Wiring the source-built
+packages into the deploy is distribution work and lands separately.
+(The former rebuild pipeline — `build_magicpairing.py patch`/`repack`
+— is preserved as a verification oracle at
+`decomp/tools/verify_magicpairing_oracle.py`.)
 
 ### Secrets
 

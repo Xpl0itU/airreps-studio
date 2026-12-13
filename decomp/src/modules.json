@@ -3,73 +3,73 @@
   "0x081d6d98": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
-   "file": "decompiled/unassigned/081d6d98.c",
+   "file": "src/reference/decompiled/unassigned/081d6d98.c",
    "module": "unassigned"
   },
   "0x081e46cc": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
-   "file": "decompiled/unassigned/081e46cc.c",
+   "file": "src/reference/decompiled/unassigned/081e46cc.c",
    "module": "unassigned"
   },
   "0x0820bc84": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
-   "file": "decompiled/unassigned/0820bc84.c",
+   "file": "src/reference/decompiled/unassigned/0820bc84.c",
    "module": "unassigned"
   },
   "0x0821643c": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
-   "file": "decompiled/unassigned/0821643c.c",
+   "file": "src/reference/decompiled/unassigned/0821643c.c",
    "module": "unassigned"
   },
   "0x08245650": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
-   "file": "decompiled/unassigned/08245650.c",
+   "file": "src/reference/decompiled/unassigned/08245650.c",
    "module": "unassigned"
   },
   "0x08283a08": {
    "attribution": "unassigned",
    "basis": "no direct, caller or locality evidence; address-band cluster file, explicitly unassigned",
-   "file": "decompiled/unassigned/08283a08.c",
+   "file": "src/reference/decompiled/unassigned/08283a08.c",
    "module": "unassigned"
   },
   "0x082ba7fc": {
    "attribution": "evidence",
    "basis": "own literal pool references src/DM2L/LL/LL_ISO.c",
-   "file": "decompiled/bt/dm2l/082ba7fc.c",
+   "file": "src/reference/decompiled/bt/dm2l/082ba7fc.c",
    "module": "bt/dm2l/ll"
   },
   "0x082c5a2c": {
    "attribution": "evidence",
    "basis": "own literal pool references src/DM2L/LM/LM_Security.c",
-   "file": "decompiled/bt/dm2l/082c5a2c.c",
+   "file": "src/reference/decompiled/bt/dm2l/082c5a2c.c",
    "module": "bt/dm2l/lm"
   },
   "0x082eb220": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
-   "file": "decompiled/bt/lc/082eb220.c",
+   "file": "src/reference/decompiled/bt/lc/082eb220.c",
    "module": "bt/lc"
   },
   "0x08313788": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
-   "file": "decompiled/bt/lc/08313788.c",
+   "file": "src/reference/decompiled/bt/lc/08313788.c",
    "module": "bt/lc"
   },
   "0x083138f8": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
-   "file": "decompiled/bt/lc/083138f8.c",
+   "file": "src/reference/decompiled/bt/lc/083138f8.c",
    "module": "bt/lc"
   },
   "0x0832954e": {
    "attribution": "locality",
    "basis": "link-order locality: inside the LC anchor span (LC sub-family anchors interleave, so no sub-family attribution is claimed)",
-   "file": "decompiled/bt/lc/0832954e.c",
+   "file": "src/reference/decompiled/bt/lc/0832954e.c",
    "module": "bt/lc"
   }
  },

@@ -411,10 +411,12 @@ Model-specific shape, vs the 865/705 pattern:
   (cave + 8 sites — our source fixes + local toolchain codegen).
   The 865 `ultra14` byte-exactness gate was re-run after these
   changes: still byte-identical (`46beacca…`).
-- **CI note:** `scripts/ci/build-ultra-magicpairing.sh` still
-  rebuilds only 865/705 (via `build_magicpairing.py patch`, which
-  has no 605 model). A 605 CI step would instead run
-  `scripts/build_airpods4_605_ultra.py` (stock package + shipped
-  ULTRA package as ROFS source) and would need the `cryptography`
-  pip package in the CI image, which the current job does not
-  install. Not changed here — flagged for the maintainer's review.
+- **CI note (superseded by Task AD, 2026-12-13):** the CI firmware
+  job no longer rebuilds packages at all. `scripts/ci/verify-source-firmware.sh`
+  runs the source build's gates (`decomp/tools/build_segment.py`)
+  plus the oracle checks in their checking role and produces no
+  packages; `build_magicpairing.py` and upstream's
+  `build_airpods4_605_ultra.py` are oracles now
+  (`decomp/tools/verify_magicpairing_oracle.py`,
+  `decomp/tools/oracle_upstream/`). The 605 source build itself is
+  named exception E-605 in `decomp/tools/oracle_upstream/README.md`.

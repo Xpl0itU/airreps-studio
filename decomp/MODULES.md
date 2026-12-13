@@ -1,7 +1,7 @@
 # Module map — S865 CM4 app decompilation
 
 Which original module each function in the restructured source tree
-(`src/`, `decompiled/`) is attributed to, on what evidence, and with
+(`src/`, `src/reference/decompiled/`) is attributed to, on what evidence, and with
 what confidence. Produced by the Task Q restructure (2026-12-13);
 the machine-readable form is `src/modules.json`, computed by
 `tools/restructure.py` from the image, so the map is reproducible —
@@ -79,7 +79,7 @@ are census-`known` [grade: known]; the three leaves at
 Files: `scatter_copy.S` (registered, byte-verified), `startup.S`
 (the other four), `scatter_copy.c` (the C candidate — harness
 target; byte-identical at no opt level, kept for the record), and
-the Ghidra view `decompiled/startup/081ca180.c`.
+the Ghidra view `src/reference/decompiled/startup/081ca180.c`.
 
 ### nvdm — `src/nvdm/` (1 function)
 
@@ -160,7 +160,7 @@ src/
                       ll.S, lm.S, dm2l_core.S   (dm2l_command: 0 members yet)
   bt/lc/              lc_082d.S … lc_0836.S (address-band files)
   unassigned/         cluster_<band>.S (address-band files, explicitly unassigned)
-decompiled/
+src/reference/decompiled/
   startup/ nvdm/(—) bt/dm2l/ bt/lc/ unassigned/   (same module split)
 ```
 
@@ -248,8 +248,8 @@ modules (every member is listed in `modules.json`).
 | 0x082D4834 | leaf_push_lsls_push_lsls__082d4834 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D4838 | leaf_push_lsls_push_lsls__082d4838 | locality | bt/dm2l/dm2l_core.S |
 | 0x082D483C | leaf_push_lsls__082d483c | evidence | bt/dm2l/dm2l_core.S |
-| 0x082BA7FC | check_with_log__082ba7fc | evidence | decompiled/bt/dm2l/082ba7fc.c — readable-C view |
-| 0x082C5A2C | byte_opcode_dispatch__082c5a2c | evidence | decompiled/bt/dm2l/082c5a2c.c — readable-C view |
+| 0x082BA7FC | check_with_log__082ba7fc | evidence | src/reference/decompiled/bt/dm2l/082ba7fc.c — readable-C view |
+| 0x082C5A2C | byte_opcode_dispatch__082c5a2c | evidence | src/reference/decompiled/bt/dm2l/082c5a2c.c — readable-C view |
 
 ### bt/lc (per-file summary)
 
@@ -265,21 +265,21 @@ modules (every member is listed in `modules.json`).
 | bt/lc/lc_0834.S | 28 | 0x08340384 – 0x0834FAEE |
 | bt/lc/lc_0835.S | 3 | 0x0835B028 – 0x0835EAB4 |
 | bt/lc/lc_0836.S | 10 | 0x083611D8 – 0x083653DC |
-| decompiled/bt/lc/082eb220.c | 1 | 0x082EB220 – 0x082EB220 |
-| decompiled/bt/lc/08313788.c | 1 | 0x08313788 – 0x08313788 |
-| decompiled/bt/lc/083138f8.c | 1 | 0x083138F8 – 0x083138F8 |
-| decompiled/bt/lc/0832954e.c | 1 | 0x0832954E – 0x0832954E |
+| src/reference/decompiled/bt/lc/082eb220.c | 1 | 0x082EB220 – 0x082EB220 |
+| src/reference/decompiled/bt/lc/08313788.c | 1 | 0x08313788 – 0x08313788 |
+| src/reference/decompiled/bt/lc/083138f8.c | 1 | 0x083138F8 – 0x083138F8 |
+| src/reference/decompiled/bt/lc/0832954e.c | 1 | 0x0832954E – 0x0832954E |
 
 ### unassigned (per-file summary)
 
 | File | Members | Address range |
 |---|---|---|
-| decompiled/unassigned/081d6d98.c | 1 | 0x081D6D98 – 0x081D6D98 |
-| decompiled/unassigned/081e46cc.c | 1 | 0x081E46CC – 0x081E46CC |
-| decompiled/unassigned/0820bc84.c | 1 | 0x0820BC84 – 0x0820BC84 |
-| decompiled/unassigned/0821643c.c | 1 | 0x0821643C – 0x0821643C |
-| decompiled/unassigned/08245650.c | 1 | 0x08245650 – 0x08245650 |
-| decompiled/unassigned/08283a08.c | 1 | 0x08283A08 – 0x08283A08 |
+| src/reference/decompiled/unassigned/081d6d98.c | 1 | 0x081D6D98 – 0x081D6D98 |
+| src/reference/decompiled/unassigned/081e46cc.c | 1 | 0x081E46CC – 0x081E46CC |
+| src/reference/decompiled/unassigned/0820bc84.c | 1 | 0x0820BC84 – 0x0820BC84 |
+| src/reference/decompiled/unassigned/0821643c.c | 1 | 0x0821643C – 0x0821643C |
+| src/reference/decompiled/unassigned/08245650.c | 1 | 0x08245650 – 0x08245650 |
+| src/reference/decompiled/unassigned/08283a08.c | 1 | 0x08283A08 – 0x08283A08 |
 | unassigned/cluster_081c8000.S | 17 | 0x081CAD0C – 0x081CEE8C |
 | unassigned/cluster_081d0000.S | 3 | 0x081D035C – 0x081D4BB8 |
 | unassigned/cluster_081d8000.S | 7 | 0x081DA740 – 0x081DF5CE |

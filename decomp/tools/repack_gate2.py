@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 """Gate R for the M3 segment build (Task W): repackage the Gate-2
 whole-segment CM4 build into a complete FOTA package through the
-existing packer machinery (scripts/ultra/build_ultra.py), and verify
-it end to end.
+oracle packer machinery (decomp/tools/verify_ultra_oracle.py), and
+verify it end to end.
+
+This is a VERIFICATION harness, not a build path (Task AD): the CM4
+segment it packages is the source build of record
+(build/segment/<model>-ultra150/segment.bin — its report must show
+gate2_pass). NVDM/ROFS assembly from source is plan M4 and does not
+exist yet, so — solely to reproduce the shipped slices this harness
+verifies against — it borrows the oracle's NVDM name/version port
+and ROFS port (assets from the shipped ULTRA v1.5.0 package). No
+shipped or deployed package is produced by this file.
 
 Construction: unpack the verified stock CC package, replace the CM4
-segment slice with the Gate-2 segment build
-(build/segment/<model>-ultra150/segment.bin — its report must show
-gate2_pass), apply build_ultra's NVDM name/version port and ROFS port
-(assets from the shipped ULTRA v1.5.0 package), and pack with the
-stock header. DSP0 is carried from stock (= ULTRA's; byte-identical
+segment slice with the Gate-2 segment build, apply the oracle's
+NVDM name/version port and ROFS port, and pack with the stock
+header. DSP0 is carried from stock (= ULTRA's; byte-identical
 in the catalogue).
 
 Verification (all asserted, any failure exits non-zero):
@@ -23,7 +30,7 @@ Verification (all asserted, any failure exits non-zero):
 The output package is a local corpus artifact only; nothing is
 flashed (standing safety rule).
 
-Usage (FOTA keys via the environment, as build_ultra.py):
+Usage (FOTA keys via the environment, as the oracle):
   set -a; . ./fota-keys.env; set +a
   python3 decomp/tools/repack_gate2.py --model 865
   python3 decomp/tools/repack_gate2.py --model 705
@@ -38,9 +45,9 @@ HERE = Path(__file__).resolve().parent
 DECOMP = HERE.parent
 WORK = DECOMP.parent
 CORPUS = Path.home() / "workspace/airreps/firmware"
-sys.path.insert(0, str(WORK / "scripts" / "ultra"))
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(WORK / "scripts"))
-import build_ultra as bu  # noqa: E402
+import verify_ultra_oracle as bu  # noqa: E402
 
 STOCK_PKG = {"865": "V310.1.865.10_fota.bin",
              "705": "V310.1.705.59_fota.bin"}

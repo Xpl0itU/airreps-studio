@@ -50,7 +50,7 @@ functions vs 438 census entries in-slice; 244 exact entry matches,
 | Tier | Before phase 1 | After phase 1 | After Task Y (2026-12-13) |
 |---|---|---|---|
 | Identified / bounded (in census) | ~4–6 k estimate only | 11,196 in ledger | **10,638** (of 11,650 census entries) |
-| Decompiled to readable C | 0 | 12 functions (24 Ghidra exports in `decompiled/`) | **12** |
+| Decompiled to readable C | 0 | 12 functions (24 Ghidra exports in `src/reference/decompiled/`) | **12** |
 | Recompiled **byte-identical** (harness-proven) | 1 | 441 | **999** |
 | Semantically verified only | 1 | 1 (`nvdm_cksum_section`, 320/320 real records) | **1** |
 
@@ -85,7 +85,7 @@ ledger. Smoke-tested: corrupted candidates are correctly not passed.
 - **Module tree**: `src/{startup,nvdm,bt/dm2l,bt/lc,unassigned}/` +
   recovered shared headers in `src/include/` (NVDM/NVKEY/RACE/CCNI/
   MagicPairing layouts + asm equates, each evidence-cited);
-  `decompiled/` split by the same modules. Attribution grades:
+  `src/reference/decompiled/` split by the same modules. Attribution grades:
   known 3, evidence 3, locality 158, unassigned 290 of 454 mapped
   functions — method and full map in `MODULES.md`. Caller evidence
   was measured and rejected as a primary signal (see MODULES.md §1).

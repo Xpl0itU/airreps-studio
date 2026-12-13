@@ -214,6 +214,130 @@ Not proven / not claimed:
   image is the prerequisite for S705 coverage work; the machinery
   above already accepts it unchanged.
 
+## Task AD — the source build of record (2026-12-13)
+
+The maintainer inspected the repo and called out that the ULTRA
+port still ran as hardcoded byte patches (`build_ultra.py`'s
+`patch_code_sites` writing into a raw image, and this build's own
+post-link "delta layer" doing the same for MagicPairing). Task AD
+removes every patch step from the build. The sections above are the
+historical record of Tasks Y/W; where they describe the delta
+layer or `scripts/ultra/build_ultra.py` as a build component, this
+section supersedes them.
+
+**How the v1.5.0 segment is built now** (one paragraph, verifiable
+from `tools/build_segment.py`): the segment is produced by a single
+link. Inputs are the promoted byte-identical source forms, the
+residue (stock bytes for not-yet-promoted spans, generated
+`.incbin` sections), the three code patches as the native source
+forms in `src/ultra/<model>/native/` selected by profile, the
+BT-name rodata from the tree source file `src/ultra/bt_name.S`,
+and the MagicPairing module compiled in-build from its C sources
+(`src/magicpairing/magicpairing.c`, `siv_crypto.c`, `trampoline.S`;
+GCC 15.2.1, layout data in `src/magicpairing/targets.json`) and
+linked standalone at its slot. The module binary enters the
+segment link as a placed `.incbin` section; its symbol table is
+imported with `--just-symbols`; the six branch hooks and three
+pointer sites are generated assembly sections that reference the
+module's symbols by name and are placed at their flash addresses
+by the generated linker script, with the residue carve leaving
+exactly those spans out. Promoted functions fully inside the
+module slot are superseded by the module placement and reported
+(`promoted_superseded_by_module`). The DID legacy vendor byte is
+the tree data definition `src/ultra/did_legacy_vendor.S`, placed
+only under the opt-in `--did-apple-vendor` flag. **No step writes
+bytes into a built image** — the former delta layer is deleted,
+and `build_ultra.py` / `build_magicpairing.py` / upstream's
+builders survive only as oracles (`tools/verify_ultra_oracle.py`,
+`tools/verify_magicpairing_oracle.py`, `tools/oracle_upstream/`)
+that the source build is diffed against. CI
+(`scripts/ci/verify-source-firmware.sh`, Pages workflow) runs this
+build's gates plus the oracle checks in their checking role and
+produces no packages.
+
+**Gate results after the landing** — see the Task AD report for
+the run of record: stock and ULTRA v1.4.x segment builds
+byte-identical (hashes in the Task Y table above); Gate 2
+(ultra150) diff vs shipped v1.5.0 confined to the MagicPairing
+envelope + hook sites, 0 bytes outside; Gate R repackage
+(`tools/repack_gate2.py`, a verification harness — its NVDM/ROFS
+slices are borrowed from the oracle solely to reproduce the
+shipped slices it verifies against; NVDM/ROFS assembly from
+source remains M4) round-trips and boot-verifies as in Task W.
+
+**Named exceptions** (bounded, with unblocks — a silent patch
+layer would be failure; these are neither silent nor a layer):
+
+1. **Hook sites are placed sections, not call-site edits.** The
+   six branch sites' containing functions (AACP dispatch, AACP
+   send, AWS RX, BLE adv-encrypt, init caller, L2CAP info-response
+   caller) and the `bt_gap_get_link_key` dispatch are still
+   unpromoted residue — there is no promoted source file in which
+   to write the ordinary call the native-integration spec §2
+   prescribes. The sites therefore enter the link as generated
+   assembly sections (branch/pointer encodings resolved by the
+   linker from the module's symbols). Unblock: promotion tranches
+   for those seven containing functions to byte-identical tier,
+   then the §2 conversions and trampoline retirement proceed
+   exactly as specced.
+2. **ATCI entries still name `mp_atci_stub`.** Restoring the stock
+   AT+ENVDM/AT+EVIB handlers (the recorded §3 decision) requires
+   the module to vacate the slot their bodies lived in —
+   placement freedom — which moves the module and breaks Gate 2's
+   shipped-envelope confinement by design. The restore is a
+   separate gated step after exception 1, not something to smuggle
+   into this landing. The two pointer sections are, however, now
+   linker-placed source like every other site.
+3. **S605 / Max & AB1562 packs have no source build** — see
+   `tools/oracle_upstream/README.md` (exceptions E-605, E-MAX).
+
+## Task AG — ultra150 defects fixed, full gate list run (2026-12-13)
+
+The first full gate run of the AD build exposed two ultra150
+defects; both are fixed in `tools/build_segment.py`, and exception
+1 above is corrected in one particular:
+
+* **One hook site lives inside a promoted function.** The branch
+  site at 0x0827B5F0 (`bl mp_write_info_rsp_hi`) falls inside
+  `bt_l2cap_signal_handle` (0x0827B32C, promoted byte-PASS) — in
+  the shipped layout that site's 4 bytes are the ONLY
+  stock→ULTRA diff inside the function's span (the stock
+  `bl ext_08281b3c` was replaced in place). A standalone section
+  cannot overlap the host span in one link, so the overlap audit
+  correctly refused it. The build now realises such in-span sites
+  as a **hooked variant of the host source**
+  (`realise_in_span_sites`): the site instruction — located
+  exactly via the assembler's debug line info — is replaced by
+  the branch/pointer to the module symbol in a generated copy of
+  the host file, and the variant is byte-verified at build time
+  against the stock source's sections outside the site ranges.
+  The audit was not weakened; the report records the site as
+  `realised: in-span-variant` with its host section. The other
+  five branch sites' containers are indeed unpromoted residue
+  (exception 1 stands for them).
+* **The binding audit ignored `--just-symbols` imports.** The
+  undefined-symbol scan rejected `mp_aacp_hook_trampoline` (S705
+  surfaced it first; S865 was masked by the defect above): the
+  symbol IS defined in the module ELF, which the segment link
+  imports with `--just-symbols`. The scan now counts the module
+  ELF's defined symbols as definitions.
+
+**Gate results (this run):** stock `cc95be57…` (865) /
+`540a8375…` (705) and ultra `a6e196e5…` / `c6030816…`
+byte-identical, diff 0; ultra150 Gate 2 PASS on both models —
+865: 4,135 diff bytes (4,114 module envelope, 21 at 11 hook
+ranges, 0 outside), built `029b5ef9…`; 705: 4,131 (4,112, 19 at
+9 ranges, 0 outside), built `fc9e61da…` — both matching the
+Task W reference exactly. `--did-apple-vendor` (865): exactly 1
+diff byte outside the envelope at 0x0832938D, as designed.
+`verify_ultra_native.py` 26/26, `--full` 38/38.
+`repack_gate2.py`: packages `f91a24a5…` (865) / `726a3002…`
+(705), round-trip exact, all slices verified. The Task AF custom
+build (`scripts/build_custom_firmware.py`, its oracle imports
+and TS-runner invocation repaired at the AD seam) then produced
+the `.CUSTOM.v1` packages with `auditStatus: verified`:
+865 `91450cd0…`, 705 `3526544b…`.
+
 ## Exact remaining gap list
 
 1. S865 residue 1,384,948 B in 668 chunks; largest gaps are the

@@ -26,7 +26,7 @@ DECOMP = HERE.parent
 TOOLS = Path.home() / "workspace/airreps/decomp-tools"
 GHIDRA = TOOLS / "ghidra_11.4.2_PUBLIC/support/analyzeHeadless"
 PROJ = TOOLS / "tmp/ghidra-proj"
-DECOMPILED = DECOMP / "decompiled"
+DECOMPILED = DECOMP / "src" / "reference" / "decompiled"
 SEGMENT_BIN = DECOMP / "build/app_segment.bin"
 
 

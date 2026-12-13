@@ -8,22 +8,22 @@
 # job (below) can rebuild the ULTRA packages from source.
 #
 # Jobs:
-#   firmware  Rebuilds the two ULTRA FOTA packages from source — including
-#             the fork's MagicPairing patch with the F3/F5 fixes
-#             (scripts/magicpairing) — and uploads them as an artifact.
-#             Needs the FOTA_KEY_HEX / FOTA_IV_HEX repo secrets (below) and
-#             the pinned Arm GCC 15.2 toolchain (the version the shipped
-#             v1.5.0 binaries were built with; build_magicpairing.py warns
-#             on anything else). BEST-EFFORT BY DESIGN: missing secrets or
-#             any failure in this job must never block the deploy — the
-#             build job then serves the committed public/firmware
-#             packages, exactly as upstream does.
+#   firmware  VERIFIES the source firmware build (Task AD): runs the
+#             segment-build gates (decomp/tools/build_segment.py —
+#             stock/ULTRA byte-identical, Gate 2 envelope) and the
+#             native-form oracle checks via
+#             scripts/ci/verify-source-firmware.sh. It produces NO
+#             packages: under the source-only rule no CI step writes
+#             patch bytes into a firmware image, and the deploy serves
+#             the committed public/firmware packages. Needs the
+#             FOTA_KEY_HEX / FOTA_IV_HEX repo secrets (below) and the
+#             pinned Arm GCC 15.2 toolchain. BEST-EFFORT BY DESIGN:
+#             missing secrets or any failure in this job must never
+#             block the deploy.
 #   build     npm ci + tests (non-blocking: two protocol fake-timer tests
 #             are known load-flaky, and a test flake must not stop people
 #             testing the site; failures stay visible in the log) + vite
-#             build with VITE_BASE_PATH=/airreps-studio/, dropping the
-#             rebuilt packages over public/firmware/ first when the
-#             firmware job produced them.
+#             build with VITE_BASE_PATH=/airreps-studio/.
 #   deploy    actions/deploy-pages.
 #
 # Secrets (Settings → Secrets and variables → Actions):
@@ -54,7 +54,7 @@ concurrency:
 
 jobs:
   firmware:
-    name: Rebuild ULTRA firmware (MagicPairing, F3/F5 fixes)
+    name: Verify source firmware build (segment gates + oracle checks)
     runs-on: ubuntu-latest
     outputs:
       rebuilt: ${{ steps.rebuild.outputs.rebuilt }}
@@ -74,10 +74,10 @@ jobs:
         run: |
           if [ -n "$FOTA_KEY_HEX" ] && [ -n "$FOTA_IV_HEX" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
-            echo "### Firmware: rebuilding from source (FOTA secrets present)" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Firmware: verifying the source build (FOTA secrets present)" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::FOTA_KEY_HEX / FOTA_IV_HEX secrets are not set — deploying the committed public/firmware packages instead. Add both secrets (Settings → Secrets and variables → Actions) to enable CI firmware rebuilds."
+            echo "::notice::FOTA_KEY_HEX / FOTA_IV_HEX secrets are not set — skipping source-build verification; deploying the committed public/firmware packages. Add both secrets (Settings → Secrets and variables → Actions) to enable CI firmware verification."
             echo "### Firmware: committed packages (no secrets configured)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -109,28 +109,84 @@ jobs:
           fi
 
       - id: rebuild
-        name: Rebuild + verify ULTRA packages
+        name: Verify source firmware build
         if: steps.secrets_check.outputs.present == 'true'
         env:
           FOTA_KEY_HEX: ${{ secrets.FOTA_KEY_HEX }}
           FOTA_IV_HEX: ${{ secrets.FOTA_IV_HEX }}
           MP_GCC: ${{ steps.toolchain.outputs.MP_GCC }}
-          OUT_DIR: ${{ runner.temp }}/rebuilt-firmware
         run: |
-          ./scripts/ci/build-ultra-magicpairing.sh
-          echo "rebuilt=true" >> "$GITHUB_OUTPUT"
+          ./scripts/ci/verify-source-firmware.sh
+          echo "rebuilt=false" >> "$GITHUB_OUTPUT"
           {
-            echo "### Firmware: rebuilt from source in CI"
-            echo "Both ULTRA packages rebuilt with the fork's MagicPairing patch (F3/F5 fixes included), repacked and SHA-verified by scripts/ci/build-ultra-magicpairing.sh. Version tags preserved (…ULTRA.v1.5.0) — the tag is upstream's; the packages differ from upstream's by the F3/F5 fixes."
+            echo "### Firmware: source build verified in CI"
+            echo "Segment gates passed (stock + ULTRA v1.4.x byte-identical, Gate 2 v1.5.0 envelope clean) and the native-form oracle checks passed, via scripts/ci/verify-source-firmware.sh. The deploy serves the committed public/firmware packages — this job produces no packages."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload rebuilt firmware
-        if: steps.rebuild.outputs.rebuilt == 'true'
-        uses: actions/upload-artifact@v4
+  # Additive witness for OUR custom firmware (public/firmware/custom/):
+  # rebuilds both .CUSTOM.v1 packages from source and checks they are
+  # byte-identical to the committed packages + manifest. Independent of
+  # the deploy chain on purpose — it can never block a deploy.
+  firmware-custom:
+    name: Verify custom firmware packages (rebuild witness)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          name: rebuilt-firmware
-          path: ${{ runner.temp }}/rebuilt-firmware/*.bin
-          if-no-files-found: error
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: secrets_check
+        name: Check FOTA secrets are configured
+        env:
+          FOTA_KEY_HEX: ${{ secrets.FOTA_KEY_HEX }}
+          FOTA_IV_HEX: ${{ secrets.FOTA_IV_HEX }}
+        run: |
+          if [ -n "$FOTA_KEY_HEX" ] && [ -n "$FOTA_IV_HEX" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::FOTA_KEY_HEX / FOTA_IV_HEX secrets are not set — skipping the custom-firmware rebuild witness; the committed public/firmware/custom packages stand."
+          fi
+
+      - name: Cache Arm GNU Toolchain 15.2
+        if: steps.secrets_check.outputs.present == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/arm-gnu-toolchain-15.2
+          key: arm-gnu-toolchain-15.2.rel1-x86_64
+
+      - id: toolchain
+        name: Install Arm GCC 15.2 (apt fallback)
+        if: steps.secrets_check.outputs.present == 'true'
+        run: |
+          TC_DIR="$RUNNER_TEMP/arm-gnu-toolchain-15.2"
+          if [ -x "$TC_DIR/bin/arm-none-eabi-gcc" ]; then
+            echo "MP_GCC=$TC_DIR/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
+          elif curl -fsSL "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz" \
+                 | tar -xJ -C "$TC_DIR" --strip-components=1; then
+            echo "MP_GCC=$TC_DIR/bin/arm-none-eabi-gcc" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Toolchain download failed — falling back to distro gcc-arm-none-eabi (module codegen will differ; the witness will report a hash mismatch rather than hide it)."
+            sudo apt-get update -qq && sudo apt-get install -y -qq gcc-arm-none-eabi
+            echo "MP_GCC=$(command -v arm-none-eabi-gcc)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild custom firmware and compare with committed packages
+        if: steps.secrets_check.outputs.present == 'true'
+        continue-on-error: true
+        env:
+          FOTA_KEY_HEX: ${{ secrets.FOTA_KEY_HEX }}
+          FOTA_IV_HEX: ${{ secrets.FOTA_IV_HEX }}
+          MP_GCC: ${{ steps.toolchain.outputs.MP_GCC }}
+        run: |
+          ./scripts/ci/build-custom-firmware.sh
+          echo "### Custom firmware: rebuild matches the committed packages + manifest" >> "$GITHUB_STEP_SUMMARY"
 
   build:
     name: Build Studio site
@@ -149,20 +205,9 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Use CI-rebuilt firmware (when available)
-        if: needs.firmware.outputs.rebuilt == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: rebuilt-firmware
-          path: public/firmware
-
       - name: Note firmware source
         run: |
-          if [ "${{ needs.firmware.outputs.rebuilt }}" = "true" ]; then
-            echo "### Site firmware: CI-rebuilt ULTRA packages (MagicPairing F3/F5 fixes)" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "### Site firmware: committed public/firmware packages" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo "### Site firmware: committed public/firmware packages (source build verified by the firmware job; it produces no packages)" >> "$GITHUB_STEP_SUMMARY"
 
       - run: npm ci
 

@@ -3009,7 +3009,7 @@
   "confidence": "evidence",
   "evidence": "upstream ULTRA builder records ('volume swipe handler at 0x824fe24') and docs/ultra-delta-catalogue.md \u00a73.3",
   "name": "volume_swipe_prompts",
-  "source": "src/ultra-native/src/865/func_0824fe24.S",
+  "source": "src/ultra/865/stock/func_0824fe24.S",
   "summary": "Volume-swipe click prompts: prompt id by direction/level (stock 0x32/0x33/0x34), shared request via 0x08256AC0; ULTRA adds prompt 0x2E for non-limit up swipes."
  },
  "0x0824ff04": {
@@ -3142,14 +3142,14 @@
   "confidence": "evidence",
   "evidence": "upstream ULTRA builder records (popup fallback sites) and docs/ultra-delta-catalogue.md \u00a73.2; body reads NVKEY 0xFB03, cache byte 0x14207D1D",
   "name": "popup_is_enabled",
-  "source": "src/ultra-native/src/865/func_0825cdb4.S",
+  "source": "src/ultra/865/stock/func_0825cdb4.S",
   "summary": "Popup-enabled getter: gate check, then popup-mode cache (0=ON, 2=conditional via 0x08259D58); 0xFB03-absent fallback is the ULTRA popup site 1."
  },
  "0x0825ce28": {
   "confidence": "evidence",
   "evidence": "upstream ULTRA builder records and docs/ultra-delta-catalogue.md \u00a73.2; shares cache byte 0x14207D1D with popup_is_enabled",
   "name": "popup_mode_is_conditional",
-  "source": "src/ultra-native/src/865/func_0825ce28.S",
+  "source": "src/ultra/865/stock/func_0825ce28.S",
   "summary": "Returns 1 iff the cached popup mode is 2 (conditional); 0xFB03-absent fallback is the ULTRA popup site 2 (cached default only)."
  },
  "0x0825d5ec": {
@@ -3201,7 +3201,7 @@
   "confidence": "evidence",
   "evidence": "upstream ULTRA builder records (0xFC04 gate site) and docs/ultra-delta-catalogue.md \u00a73.1; body reads NVKEY 0xFC04 via 0x081E63E0",
   "name": "apple_mode_gate",
-  "source": "src/ultra-native/src/865/func_08263b0c.S",
+  "source": "src/ultra/865/stock/func_08263b0c.S",
   "summary": "Apple-mode gate getter (NVKEY 0xFC04, cache byte 0x142082F0). In the S865 stock build every path returns 0, so the gate never passes; ULTRA/native form is the constant-true stub."
  },
  "0x08263b64": {

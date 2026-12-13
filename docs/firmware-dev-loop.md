@@ -457,6 +457,41 @@ remains for M5 is the *landing* of these forms in the recompiled
 segment once M3 exists — the forms themselves, and their proofs,
 are done.
 
+**Source-build status (Task AD, 2026-12-13): the landing is done,
+and the patch layer is retired from every build path.** The
+maintainer inspected the repo and widened the rule: ALL changes —
+upstream's, ULTRA's, and our own — must exist as actual source
+code, never as byte patches in any build path. As of this date:
+`decomp/tools/build_segment.py` is the build of record and builds
+the ULTRA v1.5.0 segment entirely from source inputs (promoted
+forms, the native forms — now in `decomp/src/ultra/`, folded in
+from the former `decomp/ultra-native/` tree — the BT-name data
+definition `src/ultra/bt_name.S`, and the MagicPairing module
+compiled from `decomp/src/magicpairing/` and placed, with its
+hook/pointer sections, through the segment link). The DID opt-in
+is a source data definition (`src/ultra/did_legacy_vendor.S` +
+`targets.json`), placed only under `--did-apple-vendor`.
+`build_ultra.py`, `build_magicpairing.py` and upstream's vendored
+builders are demoted to oracles (`decomp/tools/verify_ultra_oracle.py`,
+`decomp/tools/verify_magicpairing_oracle.py`,
+`decomp/tools/oracle_upstream/`) — reference/checking roles only;
+CI (`scripts/ci/verify-source-firmware.sh`) runs the source
+build's gates plus the oracle checks and produces no packages.
+The decomp tree was also cleaned: tracked run-output
+(`decomp/results/`, Ghidra logs, per-flag dumps) is deleted and
+gitignored, and the Ghidra C views are quarantined as reference
+under `decomp/src/reference/decompiled/`. **M5 status: the
+§2.5/§2.1 source landing is complete for S865/S705**, with three
+named exceptions recorded in `decomp/segment-build.md` (hook
+sites are linker-placed sections pending their containing
+functions' promotion; the ATCI restore awaits placement freedom;
+S605 and the Max/AB1562 packs have no source build yet —
+`decomp/tools/oracle_upstream/README.md`, E-605/E-MAX). F3/F5 and
+any-device P1–P6 are ordinary source in
+`decomp/src/magicpairing/magicpairing.c`. Case D3 remains a model
++ spec, **not landed firmware**, and is not counted anywhere as a
+build input.
+
 | Feature | Current form | Source-level form | Class |
 |---|---|---|---|
 | Apple-mode gate unlock (NVKEY 0xFC04 gate function replaced by `movs r0,#1; bx lr`) | 4-byte code patch at a fixed address | A one-line source edit to the decompiled gate function — the cleanest port in the inventory | **Data→code, S** |
@@ -838,7 +873,7 @@ Milestones in dependency order. (Decomp phases 1 and emulator phase
 | M2 | AC6 evaluation experiment: build the semantically-verified C candidates with an Arm Compiler 6 evaluation licence; settle 5-vs-6 + point release | Semantically-verified C set (exists: NVDM checksum + growing) | Whether CM4 production editing is C or stays asm-exact (§1.1) |
 | M3 | **ULTRA-equivalent whole-segment CM4 build**: census-generated link map + residue assembly; a no-op change round-trips byte-identical through build → repack → Gate R, where "identical" means the shipped ULTRA segments (stock segments with the §2.5/§2.1 port layer at no-op as the intermediate check). The patch-layer form of this reproduction already exists and is byte-proven (`scripts/ultra/build_ultra.py`); M3 is its recompiled-source form | M1 (enough of the segment at byte-identical tier), §1.2 assembler | The loop itself; §2.1, §2.5 ports |
 | M4 | NVDM defaults-builder + ROFS assembler folded into the build | M3's segment assembler | §2.5 data ports, §2.6 defaults |
-| M5 | Patch ports land as native source: MagicPairing native (§2.1), ULTRA features (§2.5), F4/F10 with any-device P1–P6 (§2.3), case D3 (§2.4). *(The patch/port layer itself landed 2026-12-13 — `scripts/ultra/build_ultra.py` + `docs/ultra-delta-catalogue.md`; M5 is now only the native-source landing.)* **Starting point (Task R):** the §2.5 code patches' native forms and byte proofs, the data ports' native homes, and the MagicPairing integration checklist are done and live in `decomp/ultra-native/` — M5 executes that checklist and lands those forms; it does not re-derive them | M3 (M4 for data items) | A fork firmware that is *source*, not patches on the ULTRA baseline |
+| M5 | Patch ports land as native source: MagicPairing native (§2.1), ULTRA features (§2.5), F4/F10 with any-device P1–P6 (§2.3), case D3 (§2.4). **Status (Task AD, 2026-12-13): LANDED for S865/S705** — the build of record (`decomp/tools/build_segment.py`) builds the ULTRA segment from source only; the patch builders are oracles (`decomp/tools/verify_ultra_oracle.py`, `verify_magicpairing_oracle.py`, `oracle_upstream/`). Remaining M5 work is the three named exceptions in `decomp/segment-build.md` (call-site conversion pending containing-function promotion; ATCI restore pending placement freedom; S605/Max source builds) and D3, which is still a model + spec, not landed firmware | M3 (M4 for data items) | A fork firmware that is *source*, not patches on the ULTRA baseline |
 | M6 | DSP census (§3.7) → Route E base core → AE tranches (§3.8) | Census tooling (proven); DSP endpoint contract (exists) | Audio bridge Phase 2; DSP-side testing; D1/D2's DSP-adjacent questions if any |
 | M7 | **First original fix shipped through the full loop** — the double-connection fix, developed per §2.7 (or F7, if the tranches land it sooner — whichever reaches a provable fix first) | M1 high-interest tranches, M3, M5's harness extensions | Proof the loop produces original work, not just ports |
 | M8 | DSP asm-exact edit path (assembler decision from the census fingerprint) + first DSP source change through the loop (an ANC-path change judged by the Phase-2 bridge: attenuation + deadline + transient leak, inside the safety caps) | M6, assembler route | DSP modifications with the same discipline as CM4 |

@@ -21,30 +21,45 @@ segment byte-for-byte.
   --baseline stock   residue + promoted stock forms  == stock segment
   --baseline ultra   residue from the shipped ULTRA (v1.4.x) image,
                      with the three §2.5 code patches in their native
-                     source forms (ultra-native/native/<model>/) in
+                     source forms (src/ultra/<model>/native/) in
                      place of the stock forms == ULTRA segment.
                      Everything else ULTRA changed in CM4 (rodata
                      string, version) is still residue in this build;
                      the report says so. MagicPairing (v1.5.0) is not
                      in the v1.4.x baseline and is not claimed here.
-  --baseline ultra150  Gate 2 (Task W): residue + promoted forms from
-                     the STOCK image, the three code patches in native
-                     form, the BT-name rodata port, and the MagicPairing
-                     module compiled from source and placed at its slot
-                     with its branch/pointer sites applied by the proven
-                     encoder (build_magicpairing.apply_patches). The
-                     verdict is the build_ultra.py verify discipline at
-                     whole-segment scale: every diff vs the shipped
-                     ULTRA v1.5.0 segment must fall inside the
-                     characterised MagicPairing envelope (module slot +
-                     hook sites); diffs anywhere else fail the gate.
-                     The report also carries a per-byte provenance
-                     accounting (residue / source / native source /
-                     module / delta sites) that must partition the
-                     segment exactly — zero gaps, zero overlaps.
+  --baseline ultra150  Gate 2 (Task W), source build of record
+                     (Task AD): residue + promoted forms from the
+                     STOCK image, the three code patches as the native
+                     source forms in src/ultra/<model>/native/, the
+                     BT-name rodata as the tree source file
+                     src/ultra/bt_name.S, and the MagicPairing module
+                     compiled from its C sources (src/magicpairing/)
+                     and placed at its slot BY THE LINK — the module
+                     binary is a placed .incbin section, its symbols
+                     are imported with --just-symbols, and the
+                     branch/pointer sites are generated assembly
+                     sections referencing those symbols by name
+                     (placement data: src/magicpairing/targets.json).
+                     No byte is written into a built image anywhere
+                     in this build. The verdict is the oracle verify
+                     discipline at whole-segment scale: every diff vs
+                     the shipped ULTRA v1.5.0 segment must fall inside
+                     the characterised MagicPairing envelope (module
+                     slot + hook sites); diffs anywhere else fail the
+                     gate. The report also carries a per-byte
+                     provenance accounting (residue / source / native
+                     source / module / placed sites) that must
+                     partition the segment exactly — zero gaps, zero
+                     overlaps.
+  --did-apple-vendor   Opt-in, ultra150 only: place the DID legacy
+                     PnP record's corrected vendor byte from
+                     src/ultra/did_legacy_vendor.S (data of record in
+                     targets.json). Off by default (shipped parity);
+                     with it on, Gate 2 is expected to report exactly
+                     that one byte outside the envelope.
 
 Models: 865 uses the full promoted corpus (the ledger's model);
-705 currently has only the four ultra-native functions promoted, so
+705 currently has only the four ULTRA stock-form functions promoted, so
 its build is the same machinery at 4-function coverage — the measured
 gap is the point. Per-model stock differences are never normalised:
 each model builds from its own image, spans and native forms.
@@ -66,14 +81,15 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DECOMP = HERE.parent
 SRC = DECOMP / "src"
 OUT = DECOMP / "build" / "segment"
-CORPUS = Path.home() / "workspace/airreps/firmware"
+CORPUS = Path(os.environ.get(
+    "AIRREPS_FIRMWARE_DIR",
+    str(Path.home() / "workspace/airreps/firmware")))
 
 sys.path.insert(0, str(HERE))
 import pipeline as P  # noqa: E402
@@ -91,7 +107,7 @@ MODELS = {
 APP_BASE = 0x081CA000
 APP_RAW = 0xA8000
 
-# ultra-native native forms: model -> list of
+# ULTRA native forms (src/ultra/<model>/native/): model -> list of
 # (addr, stock_span, native_file, native_section, native_len or None
 #  for whole-span). The gate form is a 4-byte stub at the entry; the
 # rest of its stock span stays residue (verify_ultra_native.py).
@@ -117,7 +133,7 @@ NATIVE = {
          ".text.volume_swipe_prompts__0824c944", None),
     ],
 }
-# S705 stock-form promoted set (ultra-native/src/705/): addr -> span.
+# S705 stock-form promoted set (src/ultra/705/stock/): addr -> span.
 STOCK_705 = {0x0825FD84: 88, 0x082597C8: 124, 0x08259844: 88,
              0x0824C944: 92}
 
@@ -127,6 +143,235 @@ def run(cmd):
     if r.returncode != 0:
         raise SystemExit(f"FAILED: {' '.join(map(str, cmd))}\n{r.stderr}")
     return r.stdout
+
+
+def build_mp_module(model, tcfg, link_order, module_len, mpwork):
+    """Compile the MagicPairing module from its C sources
+    (src/magicpairing/) and link it standalone at its slot.
+    Returns (padded module bytes, module ELF path). The layout
+    (section order, slot size, base) is data of record in
+    src/magicpairing/targets.json — the layout the shipped module
+    was recovered with; the shipped-form oracle
+    (tools/verify_magicpairing_oracle.py) is the reference this
+    build is diffed against, never a build input."""
+    gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
+             / "gcc15/bin/arm-none-eabi-gcc")
+    gcc = os.environ.get("MP_GCC") or (str(gcc15) if gcc15.exists()
+                                       else "arm-none-eabi-gcc")
+    mp_src = SRC / "magicpairing"
+    cflags = ["-mcpu=cortex-m4", "-mthumb", "-Os", "-fno-builtin",
+              "-ffreestanding", "-ffunction-sections",
+              "-fdata-sections", "-Wall", f"-D{tcfg['define']}",
+              f"-I{mp_src}"]
+    objs = []
+    for name in ("magicpairing.c", "siv_crypto.c", "trampoline.S"):
+        obj = mpwork / (name + ".o")
+        run([gcc, *cflags, "-c", str(mp_src / name), "-o", str(obj)])
+        objs.append(obj)
+    order = "\n        ".join(f"*({s})" for s in link_order)
+    base = tcfg["module_base"]
+    script = (f"MEMORY {{ MP_FLASH (rx) : ORIGIN = {base:#x}, "
+              f"LENGTH = {module_len:#x} }}\nSECTIONS {{\n"
+              f"    .text {base:#x} : {{\n        {order}\n"
+              "        *(.rodata*)\n        . = ALIGN(4);\n"
+              "    } > MP_FLASH\n"
+              "    /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes*) "
+              "*(.comment*) *(.note*) }\n}\n")
+    ldfile = mpwork / "module.ld"
+    ldfile.write_text(script)
+    elf = mpwork / "module.elf"
+    # siv_crypto.o first, as in the recovered shipped layout
+    # (the section order in the script pins it regardless).
+    run([gcc, "-T", str(ldfile), str(objs[1]), str(objs[0]),
+         str(objs[2]), "-nostdlib", "-Wl,--build-id=none",
+         "-o", str(elf)])
+    raw = mpwork / "module.raw"
+    objcopy = str(Path(gcc).parent / "arm-none-eabi-objcopy")
+    run([objcopy, "-O", "binary", str(elf), str(raw)])
+    content = raw.read_bytes()
+    if len(content) > module_len:
+        raise SystemExit("MagicPairing module exceeds its slot")
+    return content + b"\xff" * (module_len - len(content)), elf
+
+
+def _section_size(objdump, obj, section):
+    for line in run([objdump, "-h", str(obj)]).splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[1] == section:
+            return int(parts[2], 16)
+    return 0
+
+
+def _section_bytes(objcopy, obj, section, tmp):
+    run([objcopy, "-O", "binary", f"--only-section={section}",
+         str(obj), str(tmp)])
+    return tmp.read_bytes()
+
+
+def _locate_insn_line(src_path, section, off, span, work, tag):
+    """Source line (1-based) of the instruction at section offset
+    `off` in `section` of the assembly source `src_path`, located
+    exactly: the file is compiled once with -g and the assembler's
+    own debug line info (objdump -dl) maps each instruction back to
+    its source line. The instruction must start exactly at `off`
+    and the next instruction (or the section end) must sit exactly
+    at off+span — anything else means the site does not fall on an
+    instruction boundary of the host source and the build stops
+    rather than guessing."""
+    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+    obj = work / f"probe_{tag}.o"
+    run([P.CC, *P.CPU_FLAGS, "-g", "-c", str(src_path), "-o", str(obj)])
+    size = _section_size(objdump, obj, section)
+    entries = []  # (offset, source line) per instruction in section
+    in_sec, pending = False, None
+    marker = re.compile(r"^(.*):(\d+)$")
+    insn = re.compile(r"^\s+([0-9a-f]+):")
+    for line in run([objdump, "-dl", str(obj)]).splitlines():
+        if line.startswith("Disassembly of section "):
+            in_sec = line.split("section ", 1)[1].rstrip(":") == section
+            continue
+        if not in_sec:
+            continue
+        m = marker.match(line)
+        if m and m.group(1).endswith(src_path.name):
+            pending = int(m.group(2))
+            continue
+        m = insn.match(line)
+        if m and pending is not None:
+            entries.append((int(m.group(1), 16), pending))
+            pending = None
+    entries.sort()
+    for i, (o, ln) in enumerate(entries):
+        if o == off:
+            nxt = entries[i + 1][0] if i + 1 < len(entries) else size
+            if nxt != off + span:
+                raise SystemExit(
+                    f"in-span site at {off:#x} in {section} spans "
+                    f"{nxt - off} bytes in the host source, not "
+                    f"{span}; cannot realise it as a source variant")
+            return ln
+    raise SystemExit(f"no instruction at offset {off:#x} in "
+                     f"{section} of {src_path}")
+
+
+def realise_in_span_sites(promoted, carve, work):
+    """Realise branch/pointer sites that fall inside a promoted span.
+
+    Most MagicPairing sites sit in residue and are placed as their
+    own generated sections. A site can also fall inside a promoted
+    function — the shipped v1.5.0 layout is ground truth here: in
+    bt_l2cap_signal_handle (promoted, byte-PASS) the stock
+    `bl ext_08281b3c` at 0x0827B5F0 is exactly the bytes ULTRA
+    replaced with `bl mp_write_info_rsp_hi`, and that is the ONLY
+    stock->ULTRA diff inside the function's span. A standalone
+    section cannot overlap the host span in one link, so for such a
+    site the build generates a hooked variant of the host source
+    file: the same source with the site instruction replaced by the
+    branch/pointer to the module symbol (a call-site edit in the
+    containing function, produced mechanically from the stock
+    source + targets.json). The variant is verified at build time:
+    assembled, its hosted sections must be byte-identical to the
+    stock source's sections outside the site ranges. Every other
+    promoted entry from the same file is remapped to the variant
+    (identical bytes for their sections, proven by the same check
+    over the whole segment gate). Returns the realised carve
+    entries; raises SystemExit on any shape it cannot express."""
+    sites = [c for c in carve
+             if c["cls"] in ("source-hook", "source-pointer")]
+    if not sites:
+        return []
+    carve_ids = {id(c) for c in carve}
+    hosts = [p for p in promoted if id(p) not in carve_ids]
+    by_host = {}
+    realised = []
+    for c in sites:
+        cs, ce = c["addr"], c["addr"] + c["span"]
+        containing = [p for p in hosts
+                      if p["addr"] <= cs and ce <= p["addr"] + p["span"]]
+        partial = [p for p in hosts
+                   if p["addr"] < ce and cs < p["addr"] + p["span"]
+                   and all(p is not q for q in containing)]
+        if partial:
+            raise SystemExit(
+                f"site {cs:#x} partially overlaps promoted span "
+                f"{partial[0]['addr']:#x}+{partial[0]['span']}; the "
+                "source build cannot express a split placement")
+        if not containing:
+            continue
+        host = min(containing, key=lambda p: p["span"])
+        by_host.setdefault(host["file"], []).append((host, c))
+        realised.append(c)
+    if not realised:
+        return []
+    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+    by_file = {}
+    for rel, pairs in by_host.items():
+        by_file.setdefault(rel, []).extend(pairs)
+    for rel, pairs in by_file.items():
+        src_path = (SRC / rel).resolve()
+        if src_path.suffix != ".S":
+            raise SystemExit(
+                f"in-span site host {rel} is not an assembly "
+                "source; the hooked-variant mechanism does not "
+                "apply (promote/edit the C source instead)")
+        lines = src_path.read_text().splitlines()
+        tag = re.sub(r"[^A-Za-z0-9]+", "_", rel)
+        # Verify every hosted section against the stock source
+        # BEFORE editing: record stock section bytes per host.
+        stock_obj = work / f"hooked_{tag}.stock.o"
+        run([P.CC, *P.CPU_FLAGS, "-I", str(work), "-c",
+             str(src_path), "-o", str(stock_obj)])
+        stock_secs = {}
+        for host, _c in pairs:
+            stock_secs[host["section"]] = _section_bytes(
+                P.OBJCOPY, stock_obj, host["section"],
+                work / f"hooked_{tag}.stock.bin")
+        for host, c in sorted(pairs, key=lambda hc: hc[1]["addr"]):
+            ln = _locate_insn_line(src_path, host["section"],
+                                   c["addr"] - host["addr"], c["span"],
+                                   work, tag)
+            orig = lines[ln - 1]
+            indent = orig[:len(orig) - len(orig.lstrip())]
+            if c["cls"] == "source-hook":
+                insn = f"{'bl' if c['is_bl'] else 'b.w'} {c['sym']}"
+            else:
+                insn = f".word {c['sym']}"
+            lines[ln - 1] = (
+                f"{indent}{insn}    @ in-span site {c['addr']:#x}: "
+                f"stock instruction replaced in the ultra150 "
+                f"variant (targets.json); stock form: "
+                f"{orig.strip()}")
+            c["host_section"] = host["section"]
+            c["host_addr"] = host["addr"]
+        variant = work / f"hooked_{tag}.S"
+        variant.write_text("\n".join(lines) + "\n")
+        var_obj = work / f"hooked_{tag}.var.o"
+        run([P.CC, *P.CPU_FLAGS, "-I", str(work), "-c",
+             str(variant), "-o", str(var_obj)])
+        for host, _c in pairs:
+            vb = _section_bytes(P.OBJCOPY, var_obj, host["section"],
+                                work / f"hooked_{tag}.var.bin")
+            ob = stock_secs[host["section"]]
+            if len(vb) != len(ob):
+                raise SystemExit(
+                    f"hooked variant of {rel} changed the size of "
+                    f"{host['section']} ({len(ob)} -> {len(vb)})")
+            allowed = set()
+            for h2, c2 in pairs:
+                if h2["section"] == host["section"]:
+                    o = c2["addr"] - h2["addr"]
+                    allowed.update(range(o, o + c2["span"]))
+            bad = [i for i in range(len(ob))
+                   if ob[i] != vb[i] and i not in allowed]
+            if bad:
+                raise SystemExit(
+                    f"hooked variant of {rel} differs from the "
+                    f"stock source outside the site ranges in "
+                    f"{host['section']} (first at +{bad[0]:#x})")
+        for p in promoted:
+            if p["file"] == rel:
+                p["file"] = str(variant)
+    return realised
 
 
 def promoted_865():
@@ -153,6 +398,9 @@ def main():
     ap.add_argument("--model", choices=["865", "705"], required=True)
     ap.add_argument("--baseline", choices=["stock", "ultra", "ultra150"],
                     default="stock")
+    ap.add_argument("--did-apple-vendor", action="store_true",
+                    help="ultra150 only: place the DID legacy vendor "
+                         "byte from src/ultra/did_legacy_vendor.S")
     args = ap.parse_args()
     cfg = MODELS[args.model]
     seg_len = cfg["seg_len"]
@@ -160,8 +408,9 @@ def main():
     baseline = image[APP_RAW:APP_RAW + seg_len]
     assert len(baseline) == seg_len
     # Gate 2 (ultra150) is assembled from the STOCK image (residue and
-    # promoted forms are stock bytes; the ULTRA delta is applied as a
-    # declared layer) and compared against the shipped v1.5.0 segment.
+    # promoted forms are stock bytes; the ULTRA difference enters only
+    # as placed source/data sections, below) and compared against the
+    # shipped v1.5.0 segment.
     if args.baseline == "ultra150":
         stock_image = (CORPUS / cfg["stock"]).read_bytes()
         residue_seg = stock_image[APP_RAW:APP_RAW + seg_len]
@@ -178,7 +427,7 @@ def main():
         promoted, skipped = promoted_865()
     else:
         promoted = [{"addr": a, "span": s,
-                     "file": f"../ultra-native/src/705/func_{a:08x}.S",
+                     "file": f"ultra/705/stock/func_{a:08x}.S",
                      "section": f".text.func_{a:08x}"}
                     for a, s in sorted(STOCK_705.items())]
 
@@ -189,14 +438,130 @@ def main():
         for addr, stock_span, fname, section, nlen in NATIVE[args.model]:
             span = nlen if nlen is not None else stock_span
             entry = {"addr": addr, "span": span,
-                     "file": f"../ultra-native/native/{args.model}/{fname}",
-                     "section": section}
+                     "file": f"ultra/{args.model}/native/{fname}",
+                     "section": section, "cls": "source-native"}
             if addr in by_addr:
                 by_addr[addr].update(entry)
             else:
                 promoted.append(entry)
             native_files.append(fname)
         promoted.sort(key=lambda p: p["addr"])
+
+    # ULTRA v1.5.0 profile: the MagicPairing module and its sites are
+    # placed by the segment link, from source — nothing is written
+    # into the built image. The module is compiled from its C sources
+    # (src/magicpairing/) and linked standalone at its slot; the
+    # resulting binary enters the segment link as a placed .incbin
+    # section and its symbol table is imported with --just-symbols,
+    # so the branch/pointer sites — generated assembly sections that
+    # reference the module's symbols by name — are resolved by the
+    # linker like every other placed section. The BT-name rodata and
+    # the opt-in DID vendor byte are tree source files placed the
+    # same way. Placement data is src/magicpairing/targets.json.
+    # Named exceptions (segment-build.md, Task AD): hook sites in
+    # residue are placed sections, not call-site edits in their
+    # containing functions — those functions are still unpromoted
+    # residue, so there is no source file to edit yet. A site that
+    # falls inside a promoted span (Task AG: 0x0827B5F0, inside
+    # bt_l2cap_signal_handle) is instead realised as a hooked
+    # variant of the host source — the call-site edit, generated
+    # mechanically and byte-verified at build time (see
+    # realise_in_span_sites). The two ATCI pointer entries still
+    # name mp_atci_stub, because restoring the stock handlers
+    # requires the module to vacate their slot (placement
+    # freedom), which is a separate, gated step.
+    mp_link, mp_sites, superseded = [], [], []
+    module_elf = None
+    if args.baseline == "ultra150":
+        targets = json.loads(
+            (SRC / "magicpairing" / "targets.json").read_text())
+        tcfg = targets["models"][args.model]
+        module_base = tcfg["module_base"]
+        module_len = targets["module_len"]
+        mod_start, mod_end = module_base, module_base + module_len
+        kept2 = []
+        for p in promoted:
+            if mod_start <= p["addr"] \
+                    and p["addr"] + p["span"] <= mod_end:
+                superseded.append(hex(p["addr"]))
+                continue
+            if p["addr"] < mod_end and mod_start < p["addr"] + p["span"]:
+                raise SystemExit("promoted span partially overlaps "
+                                 "the MagicPairing module slot")
+            kept2.append(p)
+        promoted = kept2
+        mpwork = work / "mp-module"
+        mpwork.mkdir(parents=True, exist_ok=True)
+        module_bin, module_elf = build_mp_module(
+            args.model, tcfg, targets["link_order"], module_len, mpwork)
+        (work / "module.bin").write_bytes(module_bin)
+        (work / "module.S").write_text(
+            '    .section .mp_module, "a", %progbits\n'
+            '    .incbin "module.bin"\n')
+        mp_link = [f"--just-symbols={module_elf}"]
+        carve = [{"addr": module_base, "span": module_len,
+                  "file": str(work / "module.S"),
+                  "section": ".mp_module", "cls": "module-c-source"}]
+        for site, sym, is_bl in tcfg["branches"]:
+            sec = f".mp_hook_{site:08x}"
+            carve.append({"addr": site, "span": 4,
+                          "file": str(work / "mp_sites.S"),
+                          "section": sec, "cls": "source-hook",
+                          "sym": sym, "is_bl": is_bl,
+                          "asm": [f'    .section {sec}, "ax", '
+                                  f'%progbits',
+                                  f"    {'bl' if is_bl else 'b.w'} "
+                                  f"{sym}"]})
+        for site, sym in tcfg["pointers"]:
+            sec = f".mp_ptr_{site:08x}"
+            carve.append({"addr": site, "span": 4,
+                          "file": str(work / "mp_sites.S"),
+                          "section": sec, "cls": "source-pointer",
+                          "sym": sym,
+                          "asm": [f'    .section {sec}, "a", '
+                                  f'%progbits',
+                                  f"    .word {sym}"]})
+        # BT-name rodata (tree source file; per-model flash address
+        # from the catalogue §6: 865 0x0831788C, 705 0x0830F7A0).
+        name_addr = {"865": 0x0831788C, "705": 0x0830F7A0}[args.model]
+        if residue_seg[name_addr - APP_BASE:
+                       name_addr - APP_BASE + 12] != b"cc ultimate\0":
+            raise SystemExit("BT-name rodata pre-image is not the "
+                             "stock name")
+        carve.append({"addr": name_addr, "span": 12,
+                      "file": "ultra/bt_name.S",
+                      "section": ".rodata.bt_name", "cls": "source-data"})
+        if args.did_apple_vendor:
+            daddr, dstock, _dnew = tcfg["did_vendor"]
+            if residue_seg[daddr - APP_BASE] != dstock:
+                raise SystemExit("DID vendor pre-image is not the "
+                                 "stock byte")
+            carve.append({"addr": daddr, "span": 1,
+                          "file": "ultra/did_legacy_vendor.S",
+                          "section": ".rodata.did_vendor",
+                          "cls": "source-data"})
+        # Sites that fall inside a promoted span cannot be placed
+        # as standalone sections (one link places each byte once);
+        # they are realised as hooked variants of the host source
+        # (see realise_in_span_sites). The remaining sites are
+        # generated into mp_sites.S here.
+        realised = realise_in_span_sites(promoted, carve, work)
+        realised_ids = {id(c) for c in realised}
+        site_lines = ["    .thumb", "    .syntax unified"]
+        for c in carve:
+            if id(c) not in realised_ids and "asm" in c:
+                site_lines += c["asm"]
+        (work / "mp_sites.S").write_text("\n".join(site_lines) + "\n")
+        promoted += [c for c in carve if id(c) not in realised_ids]
+        promoted.sort(key=lambda p: p["addr"])
+        mp_sites = [{"addr": hex(c["addr"]), "span": c["span"],
+                     "section": c["section"], "class": c["cls"],
+                     "realised": ("in-span-variant"
+                                  if id(c) in realised_ids
+                                  else "placed-section"),
+                     **({"host_section": c["host_section"]}
+                        if "host_section" in c else {})}
+                    for c in carve]
 
     # Overlap audit: the leaf tranche contains overlapping alternate
     # entries (individually byte-verified, e.g. 0x082184F8 contains
@@ -225,7 +590,8 @@ def main():
     for rel in sources:
         src = (SRC / rel).resolve()
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
-        run([P.CC, *P.CPU_FLAGS, "-c", str(src), "-o", str(obj)])
+        run([P.CC, *P.CPU_FLAGS, "-I", str(work), "-c", str(src),
+             "-o", str(obj)])
         objects.append(obj)
     # Actual section sizes win over census spans where they differ
     # (scatter_copy: census 14 B, registered/section 16 B). A larger
@@ -241,7 +607,13 @@ def main():
     for p in promoted:
         actual = sec_size.get(p["section"])
         if actual is None:
-            raise SystemExit(f"section {p['section']} not in objects")
+            # Only .text.* sizes are audited from objdump here; the
+            # placed data/module sections (.mp_*, .rodata.*) have
+            # assembler-fixed sizes, and the byte-compare gate below
+            # is the verdict for them.
+            if p["section"].startswith(".text."):
+                raise SystemExit(f"section {p['section']} not in objects")
+            continue
         if actual != p["span"]:
             span_adjustments.append([hex(p["addr"]), p["span"], actual])
             p["span"] = actual
@@ -256,6 +628,14 @@ def main():
         covered_end = p["addr"] + p["span"]
     promoted = kept
     spans = [(p["addr"], p["addr"] + p["span"]) for p in promoted]
+    if args.baseline == "ultra150":
+        placed_secs = {p["section"] for p in promoted}
+        missing = [s["section"] for s in mp_sites
+                   if s["realised"] == "placed-section"
+                   and s["section"] not in placed_secs]
+        if missing:
+            raise SystemExit(f"placed ULTRA sections were dropped by "
+                             f"the overlap audit: {missing}")
 
     # ---- residue chunks ----------------------------------------------
     chunks = []
@@ -290,6 +670,17 @@ def main():
                 undef.add(parts[1])
             elif len(parts) == 3:
                 defined.add(parts[2])
+    if module_elf is not None:
+        # The MagicPairing module's symbols are definitions for
+        # this link: the ld line below imports them with
+        # --just-symbols=<module ELF>, and the hook/pointer sites
+        # reference them by name. They must count as defined here,
+        # or the binding audit rejects every module symbol
+        # (mp_aacp_hook_trampoline was the first, alphabetically).
+        for line in run([P.NM, str(module_elf)]).splitlines():
+            parts = line.split()
+            if len(parts) == 3:
+                defined.add(parts[2])
     assigns = []
     for sym in sorted(undef - defined):
         m = re.fullmatch(r"(?:ext|fn)_([0-9a-f]{8})", sym) or re.fullmatch(r".*__([0-9a-f]{8})", sym)
@@ -322,68 +713,23 @@ def main():
     elf = work / "segment.elf"
     run([str(P.TC_BIN / "arm-none-eabi-ld"), "-T",
          str(work / "segment.ld"), "-Map", str(work / "link-map.txt"),
-         "-o", str(elf)] + [str(o) for o in objects])
+         "-o", str(elf)] + mp_link + [str(o) for o in objects])
     out_bin = work / "segment.bin"
     run([P.OBJCOPY, "-O", "binary", str(elf), str(out_bin)])
     built = out_bin.read_bytes()
 
-    # ---- Gate 2 delta layer (ultra150 only) ----------------------------
-    # The pre-delta segment is the stock segment with the three code
-    # patches in native form. The MagicPairing module is compiled from
-    # its C source and placed at its slot, its branch/pointer sites are
-    # written by the proven encoder, and the BT-name rodata port is
-    # applied — the same delta build_ultra.py applies, here as a
-    # declared layer of the segment build. Before any site is written,
-    # the bytes under it must still be the stock bytes: the delta layer
-    # never masks a build error underneath it.
-    delta_sites = []  # (flash_addr, len, provenance class)
-    if args.baseline == "ultra150":
-        scripts = DECOMP.parent / "scripts"
-        sys.path.insert(0, str(scripts / "magicpairing"))
-        sys.path.insert(0, str(scripts / "ultra"))
-        gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
-                 / "gcc15/bin/arm-none-eabi-gcc")
-        if gcc15.exists():
-            os.environ["MP_GCC"] = str(gcc15)
-        import build_magicpairing as bmp
-        import build_ultra as bu
-        mcfg = bmp.MODELS[args.model]
-        moff = mcfg["module_base"] - APP_BASE
-        sites = [(s, 4) for s, _, _ in mcfg["branches"]] \
-            + [(a, 4) for a, _ in mcfg["pointers"]] \
-            + [(mcfg["module_base"], bmp.MODULE_LEN)]
-        for addr, ln in sites:
-            off = addr - APP_BASE
-            if built[off:off + ln] != residue_seg[off:off + ln]:
-                raise SystemExit(
-                    f"delta pre-image mismatch at {addr:#x}: segment "
-                    "build does not hold stock bytes under the "
-                    "MagicPairing delta site")
-        with tempfile.TemporaryDirectory() as td:
-            module, symbols = bmp.build_module(args.model, td)
-        built = bmp.apply_patches(built, args.model, module, symbols)
-        delta_sites += [(mcfg["module_base"], bmp.MODULE_LEN,
-                         "module-c-source")]
-        delta_sites += [(s, 4, "delta-branch-hooks")
-                        for s, _, _ in mcfg["branches"]]
-        delta_sites += [(a, 4, "delta-pointers")
-                        for a, _ in mcfg["pointers"]]
-        # BT-name rodata port (build_ultra.patch_bt_name_rodata,
-        # applied to the segment slice).
-        name_off = bu.MODELS[args.model]["name_rodata_raw"] - APP_RAW
-        if built[name_off:name_off + 12] != bu.OLD_NAME + b"\0":
-            raise SystemExit("delta pre-image mismatch at the BT-name "
-                             "rodata slot")
-        seg = bytearray(built)
-        seg[name_off:name_off + 11] = b"AirPods Pro"
-        seg[name_off + 11] = 0
-        built = bytes(seg)
-        delta_sites.append((APP_BASE + name_off, 12, "delta-name-rodata"))
-        out_bin.write_bytes(built)
+    # There is no post-link step. The segment binary above is the
+    # whole build: every non-residue byte in it was placed by the
+    # linker from a compiled source file or a tree data definition
+    # (Task AD — the former post-link "delta layer", which wrote the
+    # module, hook branches, pointers and name bytes into the built
+    # image, is deleted; the oracles in this directory reproduce that
+    # patch form for verification only).
 
     # ---- provenance accounting -----------------------------------------
     # Every byte of the segment is accounted exactly once: residue,
-    # promoted source, native-form source, or a declared delta class.
+    # promoted source, native-form source, or a placed ULTRA class
+    # (module C source / hook / pointer / data section).
     intervals = [(APP_BASE, APP_BASE + seg_len, "residue")]
 
     def overlay(intervals, s, e, cls):
@@ -400,12 +746,10 @@ def main():
         return out
 
     for p in promoted:
-        cls = "source-native" if "ultra-native/native" in p["file"] \
-            else "source"
+        cls = p.get("cls") or ("source-native"
+                               if "/native/" in p["file"] else "source")
         intervals = overlay(intervals, p["addr"], p["addr"] + p["span"],
                             cls)
-    for addr, ln, cls in delta_sites:
-        intervals = overlay(intervals, addr, addr + ln, cls)
     intervals.sort()
     assert intervals[0][0] == APP_BASE \
         and intervals[-1][1] == APP_BASE + seg_len \
@@ -437,14 +781,17 @@ def main():
                 i += 1
     # Gate 2 classification (ultra150): every diff range vs the shipped
     # v1.5.0 segment must fall inside the MagicPairing envelope — the
-    # module slot, or a branch/pointer hook site (build_ultra.py's
+    # module slot, or a branch/pointer hook site (the oracle's
     # verify criterion). Anything outside fails the gate.
     gate2 = None
     if args.baseline == "ultra150":
-        mod = next((a, a + ln) for a, ln, c in delta_sites
-                   if c == "module-c-source")
-        site_offs = [a - APP_BASE for a, ln, c in delta_sites
-                     if c in ("delta-branch-hooks", "delta-pointers")]
+        targets = json.loads(
+            (SRC / "magicpairing" / "targets.json").read_text())
+        tcfg = targets["models"][args.model]
+        mod = (tcfg["module_base"],
+               tcfg["module_base"] + targets["module_len"])
+        site_offs = [s - APP_BASE for s, _, _ in tcfg["branches"]] \
+            + [a - APP_BASE for a, _ in tcfg["pointers"]]
         env_mod_b = env_hook_b = 0
         env_hook_r = 0
         outside = []
@@ -483,6 +830,9 @@ def main():
         "contained_alternate_entries_not_placed": [
             hex(p["addr"]) for p in contained],
         "native_forms_swapped_in": native_files,
+        "placed_ultra_sites": mp_sites,
+        "promoted_superseded_by_module": superseded,
+        "did_apple_vendor": bool(args.did_apple_vendor),
         "span_adjustments_census_to_section": span_adjustments,
         "built_len": len(built),
         "built_sha256": hashlib.sha256(built).hexdigest(),

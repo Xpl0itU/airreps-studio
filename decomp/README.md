@@ -37,12 +37,19 @@ track that means, without exception:
 |---|---|
 | `s865-app-map.md` | Static map of the S865 CM4 app segment: entry, startup/scatter table, identified functions, compiler fingerprint verdict |
 | `MODULES.md` | Module map: which original module each restructured function is attributed to, the evidence and the grade (known/evidence/locality/unassigned) |
-| `harness.py` | Byte-match harness: extract original bytes → compile candidate → compare, writing verdicts to `results/` |
-| `src/` | Candidate reimplementations in a module source tree (`startup/`, `nvdm/`, `bt/dm2l/`, `bt/lc/`, `unassigned/`, shared headers in `include/`); `src/modules.json` is the manifest the pipeline resolves candidates through — see MODULES.md |
+| `harness.py` | Byte-match harness: extract original bytes → compile candidate → compare, writing verdicts to `build/results/` (generated, gitignored) |
+| `src/` | **The source tree of record.** Candidate reimplementations in a module tree (`startup/`, `nvdm/`, `bt/dm2l/`, `bt/lc/`, `unassigned/`, shared headers in `include/`); `src/modules.json` is the manifest the pipeline resolves candidates through — see MODULES.md |
+| `src/ultra/` | The ULTRA delta as native source: per model, `stock/` (byte-verified stock forms) and `native/` (ULTRA forms) of the three code-patch functions, plus `bt_name.S` and `did_legacy_vendor.S` data definitions — see `src/ultra/README.md` |
+| `src/magicpairing/` | The MagicPairing module's C sources (`magicpairing.c`, `siv_crypto.c`, `trampoline.S`, targets header) + `targets.json` placement data consumed by the segment build |
+| `src/data/` | Data ports as build inputs: `nvdm-defaults.json`, `rofs/` (the ULTRA ROFS asset set + manifest) |
+| `src/reference/decompiled/` | Ghidra-exported C views (reference only — not build inputs; the pipeline marks ledger rows from their existence, and `tools/verify_c_cleanup.py` gates the cleaned subset) |
+| `tools/build_segment.py` | **The build of record**: whole-segment CM4 build from source (stock / ULTRA v1.4.x / ULTRA v1.5.0 profiles) — see segment-build.md |
+| `tools/verify_ultra_oracle.py`, `tools/verify_magicpairing_oracle.py`, `tools/oracle_upstream/` | Verification oracles (the former patch builders, demoted 2026-12-13): they reproduce the shipped patch forms so the source build can be diffed against them. **Not build paths** |
 | `tools/restructure.py` | The Task Q migration that built the module tree + manifest from the flat layout (one-shot; refuses to re-run) |
 | `tools/analyze_s865.py` | Capstone analysis of the app segment (reset path, helpers, checksum + CRC identification, boundary scan) |
 | `tools/test_checksum_semantics.py` | Semantic ground-truth test: host-compiled C vs every real NVDM record in the image |
-| `results/` | Per-target harness verdicts (PASS/FAIL + byte diffs) |
+| `ledger.json`, `names.json`, `census-s865.json` | Data of record: promotion ledger, name registry, S865 census. `census-s865.json` is consumed by the pipeline/build tools; do not hand-edit |
+| `build/` | All generated output (segment builds, harness results, staging) — gitignored, never committed. There is no tracked `results/` directory anymore (removed 2026-12-13, Task AD) |
 
 ## Toolchain (as installed 2026-12-12)
 

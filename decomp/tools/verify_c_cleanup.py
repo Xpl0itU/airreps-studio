@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Semantic-equivalence gate for restructured readable-C bodies.
 
-For a decompiled/<...>/<addr>.c whose body was rewritten from the
+For a src/reference/decompiled/<...>/<addr>.c whose body was rewritten from the
 Ghidra export into source-shaped C (Task Q), this tool:
   1. extracts the cleaned function body (the file's post-header
      code, which must be self-contained: no func_0x callees, no
@@ -40,15 +40,15 @@ import pipeline as P  # noqa: E402
 # and 0x082A35E4 (semantic FAIL — the original leaves r0 = arg1+3,
 # which the void-typed rewrite does not reproduce).
 CLEANED = {
-    0x081CA180: "decompiled/startup/081ca180.c",
-    0x081E4488: "decompiled/unassigned/081e4488.c",
-    0x081FAE8C: "decompiled/unassigned/081fae8c.c",
-    0x08235C6C: "decompiled/unassigned/08235c6c.c",
-    0x082423F8: "decompiled/unassigned/082423f8.c",
-    0x0828329A: "decompiled/unassigned/0828329a.c",
-    0x082961D6: "decompiled/unassigned/082961d6.c",
-    0x082D55D0: "decompiled/bt/lc/082d55d0.c",
-    0x0833D9D2: "decompiled/bt/lc/0833d9d2.c",
+    0x081CA180: "src/reference/decompiled/startup/081ca180.c",
+    0x081E4488: "src/reference/decompiled/unassigned/081e4488.c",
+    0x081FAE8C: "src/reference/decompiled/unassigned/081fae8c.c",
+    0x08235C6C: "src/reference/decompiled/unassigned/08235c6c.c",
+    0x082423F8: "src/reference/decompiled/unassigned/082423f8.c",
+    0x0828329A: "src/reference/decompiled/unassigned/0828329a.c",
+    0x082961D6: "src/reference/decompiled/unassigned/082961d6.c",
+    0x082D55D0: "src/reference/decompiled/bt/lc/082d55d0.c",
+    0x0833D9D2: "src/reference/decompiled/bt/lc/0833d9d2.c",
 }
 
 BUILD = DECOMP / "build" / "c-cleanup"

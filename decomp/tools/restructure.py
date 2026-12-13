@@ -48,7 +48,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DECOMP = HERE.parent
 SRC = DECOMP / "src"
-DECOMPILED = DECOMP / "decompiled"
+DECOMPILED = DECOMP / "src" / "reference" / "decompiled"
 IMAGE = Path.home() / "workspace/airreps/firmware/unpacked_V310.1.865.10_fota.bin.raw"
 FLASH_OF_RAW0 = 0x08122000
 APP_BASE = 0x081CA000

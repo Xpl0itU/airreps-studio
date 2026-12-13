@@ -5,7 +5,7 @@ The batch pipeline's object-only path (tools/pipeline.py) cannot
 express functions with external BL calls and literal pools: the
 extracted object section carries unresolved relocations and no VMA.
 This tool is the generalisation of the route Task R proved by hand
-in ultra-native/ (assemble -> link at the real flash VMA with the
+in src/ultra/ (assemble -> link at the real flash VMA with the
 external targets bound by address -> byte-compare over the full
 span, code + pad + literal pool).
 

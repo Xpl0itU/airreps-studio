@@ -3,3 +3,10 @@
 # tools/pipeline.py, tools/tranche_vma.py and tools/build_segment.py.
 build/
 __pycache__/
+
+# Run output — harness verdict dumps, Ghidra logs, per-flag experiment
+# text files. Never committed (Task AD cleanup, 2026-12-13): anything
+# with lasting evidential value is summarised into the docs, and
+# harness.py now writes to build/results/ in any case.
+results/
+*.log

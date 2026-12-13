@@ -50,7 +50,7 @@ DECOMP = HERE.parent
 SRC = DECOMP / "src"
 BUILD = DECOMP / "build" / "pipeline"
 RESULTS = DECOMP / "results"
-DECOMPILED = DECOMP / "decompiled"
+DECOMPILED = DECOMP / "src" / "reference" / "decompiled"
 CENSUS = DECOMP / "census-s865.json"
 LEDGER = DECOMP / "ledger.json"
 SUMMARY = DECOMP / "ledger-summary.md"
@@ -157,7 +157,7 @@ def compile_candidate_vma(src: Path, symbol: str, addr: int, span: int):
     bound by address, and extract this function's section bytes.
     The object-only path cannot express external BL targets or
     literal pools; this is the pipeline form of the route
-    ultra-native/tools/verify_ultra_native.py proved by hand."""
+    tools/verify_ultra_native.py proved by hand."""
     import re as _re
     BUILD.mkdir(parents=True, exist_ok=True)
     obj = BUILD / f"{src.stem}_vma.o"

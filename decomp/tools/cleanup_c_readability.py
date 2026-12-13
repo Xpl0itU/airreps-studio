@@ -2,7 +2,7 @@
 """Readability cleanup for the readable-C sets (rename/comment-only).
 
 Targets:
-  * decomp/decompiled/*.c        — Ghidra exports of the S865 CM4 app
+  * decomp/src/reference/decompiled/**/*.c — Ghidra exports of the S865 CM4 app
   * dsp-emu/ghidra_out/anc_decomp/*.c — Ghidra exports of the DSP0 ANC set
 
 Method (see decomp/STYLE.md): each file gets a STYLE.md header, its
@@ -261,7 +261,7 @@ def process(path, addr_label, name, conf, summary, param_names, kind):
 
 def main():
     results = {"cleaned": 0, "reverted": 0}
-    for f in sorted((DECOMP / "decompiled").glob("*.c")):
+    for f in sorted((DECOMP / "src" / "reference" / "decompiled").rglob("*.c")):
         addr = int(f.stem, 16)
         if addr not in CM4:
             print(f"{f.name}: no table entry — skipped")
