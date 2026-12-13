@@ -199,6 +199,11 @@ completeness.
   conventions with a harness battery comparable to the CM4 module's.
   Until (a) lands, the beta packages' correctness rests on upstream's
   host/static verification plus this catalogue's byte-level accounting.
+  **Addendum (v1.10.1, see §18): upstream has since pulled the two
+  AB1562AE beta builds after a live hardware report — that sentence is
+  now historical for S505/H25, and follow-up (a) gains a second job:
+  reproduce or refute the reported settings-channel loss with the
+  module active.**
 
 ---
 
@@ -663,3 +668,173 @@ catalogued, never a build path here).
   path the virtual device already implements. No virtual-device
   change needed for the import itself (backup/restore coverage
   is the follow-up noted in §14).
+
+---
+
+# Part V — Upstream v1.10.1 + v1.10.2
+
+## 16. The two commits at a glance
+
+### v1.10.1 (`cd70531`) — AB1562AE iCloud beta pull, H23/H21 Max, single-unit UI
+
+| Area | What landed |
+| --- | --- |
+| Catalog data | `src/lib/models.ts` −54: the two AB1562AE `icloud_beta` entries removed (`h25-25.13-icloud-beta`, the S505 Pro 2 V5.2 entry). The package binaries under `public/firmware/` are **not** deleted — only delisted. |
+| Model recognition | H23/H21 (AirPods Max V2 TB, AB1561M): FlyCC OTA URL/worker mapping (`headset_fota_bin/H23` & `H21` in `fota.ts` + `workers/ota-proxy`), A2096/A3184 model-number fallback → `max-v3-tb`, 4 MB dump preset regex gains H21/H23 (`dumper.ts`). |
+| UI/host | `deviceView.ts`: new derived `singleUnit` flag for over-ear headsets; DeviceHero / QcCard / IdentityTab render a single Headphones readout instead of bogus L/R/Case 0% and "Partner bud not linked" warnings. |
+| Tests | `protocol.test.ts` +34 (H23/H21 URL, cross-model guard, dump preset, model resolution), `settings.test.ts` touch-ups. |
+
+### v1.10.2 (`54fb4eb`) — Pro Live Tuning layout, press sensitivity, NVKEY 0xF204, spatial audio
+
+| Area | What landed |
+| --- | --- |
+| Controls UI | `ControlsTab.tsx` reworked (+323/−…): press-sensitivity sliders gain a reset button, flush-on-commit, and toast confirmation with read-back verification; EMP diagram gains a "builtin" state for switch-less firmwares; spatial section gains in-ear guidance copy. |
+| YFY client | `yfy.ts`: `readSettings()` falls back to NVKEY `0xF204` for EMP status when setting 36 is `0xFF`; `setHeadTracking()` now asserts a verified session and polls `readSettings()` (100 ms, 220 ms) until the mode settles. |
+| Components | `ProDspControls.tsx`: Live Tuning card layout only (`min-w-0`, full-width span, chime slider end labels + how-to note). `YfyExtras.tsx`: in-ear sensitivity sliders flush on commit; i18n for "saving…/Reset". |
+| i18n | EMP "built in" captions + notice, press-sensitivity copy corrected (see §17.2), spatial in-ear warnings. |
+| Tests | `settings.test.ts`: new end-to-end test — EMP status from `0xF204` with setting 36 = `0xFF`, spatial settle polling (against upstream's DemoTransport). |
+
+## 17. Reuse review (standing rule, extended)
+
+Each v1.10.x item was read for material that helps our own tracks.
+Dispositions: **adopted** (landed in our code/docs/tests in this
+integration), **noted-only** (recorded, no code change — with the
+reason), **not applicable**.
+
+### 17.1 NVKEY `0xF204` — EMP live status — **adopted**
+
+Semantics extracted from upstream's diff (`YFY_NVKEY.EMP_ENABLE`,
+pre-existing constant; the v1.10.2 read path is new):
+
+- Record: exactly 1 byte, `0x00` = multipoint off, `0x01` = on; any
+  other value or length is ignored by the reader.
+- It is a **status** record, not the switch. The host switch is YFY
+  setting 36 (`EMP_MULTIPOINT`: 1 = on, 2 = off). Where setting 36
+  reads `0xFF` — 865.10 / 705.59, multipoint built in — `empEnabled`
+  is populated from `0xF204` and `empSwitchSupported` stays false;
+  the Controls EMP diagram renders this as the new "builtin" state.
+- **No host write path exists.** `setEmpMultipoint()` writes setting
+  36 only and throws when the switch is not exposed; upstream's own
+  test flips `0xF204` with a raw NVKEY write to simulate a
+  firmware-side change.
+
+Our side before this integration: `src/lib/dspControls.ts` has no
+`0xF204` (correct — it is a YFY-domain record, not a Pro DSP
+control); `dsp-emu/docs/dsp-control-parameters.md` does not cover
+it (also correct scope); the virtual device already seeded
+`0xF204 = [1]` and answers it via the generic NVKEY read — **but**
+it reported setting 36 = `0x01` (switch exposed), diverging from
+the real 865.10 profile upstream documents (DemoTransport seeds
+`settings[36] = 0xFF` for every profile except the oldest 865.8).
+
+Folded in (separate reuse commit):
+
+- `emulator/virtualDevice.ts`: settings[36] `0x01` → `0xFF`, so the
+  v1.10.2 fallback path runs against our device end to end.
+- `emulator/yfySettings.test.ts` (new): EMP fallback both ways via
+  unmodified `YfyDevice`, the `setEmpMultipoint` refusal (proving
+  no host write path), spatial settle polling, press pass-through.
+- `docs/firmware-analysis.md` §6 (NVKEY): the `0xF204` semantics
+  paragraph above, in full.
+
+### 17.2 Reversed press sensitivity — **noted-only (our side has no inversion)**
+
+What was actually inverted upstream: **the UI end-labels, not the
+wire value.** The percent semantics (FlyCC, per upstream's in-code
+comment "verified on Pro 3 V7 TB") are 1% = firmest press,
+100% = lightest press (higher % = more sensitive). The pre-v1.10.2
+ControlsTab labelled the slider "Light" at the minimum end and
+"Firm" at the maximum end — backwards. v1.10.2 swaps the labels to
+"Firm (1%)" / "Light (100%)", corrects the description copy, and
+hardens the UX (reset-to-75%, flush on commit, read-back toast).
+`parseYfySettings` (raw byte) and `setPressSensitivity` (direct
+clamped percent) are byte-identical before and after the release.
+
+Our side, checked: the client code is the shared upstream code and
+inherits the label fix through this merge; `src/lib/dspControls.ts`
+carries no press-sensitivity surface; the virtual device stores
+settings 17/18 as the raw percent (seed `0x4B` = 75 = default) and
+its `0x0F` write path stores the value untransformed. A new test in
+`emulator/yfySettings.test.ts` pins the pass-through at both ends
+(write 1 → reads 1; write 100 → reads 100, device byte identical).
+**No bug on our side; nothing to fix.**
+
+### 17.3 Pro Live Tuning layout & other control changes — **noted-only**
+
+`ProDspControls.tsx` in v1.10.2 is layout only (`min-w-0`,
+`lg:col-span-12`, chime slider end labels, a how-to note) — no
+change to any value, command, or NVKEY our `dspControls.ts`
+implementation or the virtual device mirrors. The one semantic
+nugget, the chime description now documenting NVKEY `0xE084`
+"stock 13/15", matches our existing `STOCK_CHIME_VOLUME_RAW`
+(level 13, max 15). The behavioural control change in this
+release is the spatial settle polling (§17.1's test covers it
+against our device, which applies `0x0F` writes synchronously, so
+the first poll confirms).
+
+### 17.4 AB1562AE iCloud beta pull — **adopted as evidence; follow-ups amended**
+
+Upstream's stated reason (commit body, `cd70531`): a **live
+hardware report showed instability and loss of the YFY
+`0x2100`/`0x0A` settings channel**; both pulled builds (S505 Pro 2
+V5.2 TB and H25 Max V3, the two AB1562AE entries) **shared the
+L2CAP CID `0x0001` signaling wrapper**. The zero-code-edit ULTRA
+Chime & Identity packs for those models remain listed and
+recommended. The AB1561M (H20/H230) and AB1562E/AB1563E
+(S62/S65/S45/S235) beta entries were **not** pulled.
+
+Against our §3 catalogue: the byte-level accounting stands (the
+delta is confined to the appended module + enumerated hooks;
+NVDM/ROFS identical to the sibling packs) — but a byte catalogue
+cannot see a runtime interaction, and upstream's report names
+one: with the module active, the stock YFY settings channel
+(the buds' `0x2100` vendor channel, the very channel Studio's
+controls ride on) is lost on real hardware. That is consistent
+with the module's design surface — its AACP/L2CAP hooks sit on
+the signaling path the settings channel shares — and it is the
+second hardware data point (after the v1.6.0 session rewrite)
+that static + host verification did not catch.
+
+Consequences for our queued Xtensa follow-ups (§3.4):
+
+- Follow-up (a) — dynamic verification in our Xtensa emulator
+  against the S505 .190 image — gains a concrete target: beyond
+  placement/hooks, exercise the **`0x2100` settings read/write
+  path with the module loaded** and check it survives; a pass on
+  placement alone no longer counts as verification of this
+  module family.
+- The pulled builds' binaries remain in `public/firmware/`
+  (upstream delisted the catalog entries only), so the S505 .190
+  image is still available locally for that work.
+- Nothing in our own shipping paths changes: the beta packages
+  were never a build input, and our AB157x module (different
+  design, v1.5.0-lineage framing) is untouched by this report.
+
+### 17.5 H23/H21 Max support & single-unit UI — **noted-only**
+
+Host-side throughout: model recognition (FlyCC URLs, A2096/A3184
+fallback, dump-preset regex) and a derived `singleUnit`
+presentation flag in `deviceView.ts`. Our model/emulator code
+shares none of these paths — the virtual device models AB1571AM
+buds only, and our FOTA/catalog code does not resolve Max
+headsets. The dump-preset change is a separate regex branch
+(AB1561 4 MB family) and does not interact with our boot-region
+preset (AB1571AM 8 MB family). No fold-in; if a Max model ever
+enters our emulator scope, `deviceView.singleUnit` is the
+upstream contract to mirror.
+
+## 18. Merge notes (Part V)
+
+- **Zero conflicts.** None of the 20 upstream files overlaps a
+  fork-only feature file except `src/lib/dumper.ts` (upstream's
+  H21/H23 preset regex; our `BOOT_REGION_*` block auto-merged and
+  was verified present post-merge) — the Custom firmware section
+  + manifest twins, `emulator/`, `decomp/`, `scripts/ci/`,
+  `.github/`, `pages.yml`, our MagicPairing module, the
+  settingsBackup device tests and the boot-region button are all
+  untouched by the merge (diff-verified).
+- Commits on fork main: the 2-parent merge, then the reuse
+  fold-in (§17.1/§17.2 tests + device profile + docs) as a
+  separate commit, then this inventory.
+- New upstream head: `54fb4eb292ce97d45cb8fb5aa8ef6f9fcad2cb2a`
+  (v1.10.2).
