@@ -227,7 +227,7 @@ export async function verifyInstalledFirmware(
       partnerMatchesAgent: null,
       detail: projectCode
         ? `No active-flash SHA-256 catalog entries are available for project ${projectCode}.`
-        : "Could not identify a supported AB1571AM model (S865 / S705) for SHA-256 verification.",
+        : "Could not identify a supported AB1571AM model (S865 / S705 / S605) for SHA-256 verification.",
     };
   }
 
