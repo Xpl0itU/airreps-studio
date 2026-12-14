@@ -105,7 +105,7 @@ Checklist (17 items; statuses in §3–§7):
 | B-1 | CM4 host-init completes on genuine state | GAP — evidence ×2 |
 | B-2 | CM4 steady state characterised | GAP — behind B-1 |
 | B-3 | DSP boot reaches steady state | GAP — evidence (I-1) |
-| B-4 | S705/S605 boot depth at parity with S865 | GAP — work + evidence |
+| B-4 | S705/S605 boot depth at parity with S865 | GAP — **the work half is DONE (Task CI)**: S705 CM4 erased + mapped pinned, S605 DSP boot pinned; the remaining half is evidence (S705/S605 boot-region captures) |
 | B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — behind B-1/B-2 |
 | F-1 | Integrated dual-core run with real CCNI delivery | **PASS (Task CG)** — register model + ROM release + one genuine end-to-end delivery pinned; DSP framework receive plumbing modelled at dispatch level (§6.1 addendum) |
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
@@ -411,18 +411,39 @@ state does not by itself exercise the audio path.
   registry code and format are census-confirmed in its
   image, Task BH; the capture is the same Studio button,
   on an S605 bud). Evidence + work.
-- **S705 CM4**: **no test boots this image at all.** Its
-  census exists (11,493 functions, Task BW) and the loader
-  tests pin its package identity, and the custom build's
-  gate records its erased CLI boot in the manifest — a
-  build artefact, not a test. A boot pin at even the
-  erased depth is missing. Work class (small: the image is
-  the S865 build's sibling; its DSP0 differs from S865's
-  in exactly 7 timestamp bytes, DSP census verdict 5, so
-  DSP results transfer by census proof, not by assumption).
-- **S605 DSP**: the segment is in the corpus and its
-  census coverage exists, but no test has ever booted or
-  driven it. Work class.
+- **S705 CM4**: **RESOLVED in part (Task CI).** Both
+  configurations are now pinned in `emulator/cm4.test.ts`.
+  Erased: reaches main (0x0825DD34), the ungated search(3)
+  faults on 0x1C20B998 (probe at 0x081E5A7A), and the
+  MemManage handler ends in the same poll loop as its
+  siblings (66,919,332 instructions, budget-bound) — full
+  parity. Mapped (the S865-capture boot region; no S705
+  capture exists): the index builds (count=11, six keys),
+  host-init is entered once, and the run reaches the same
+  line-501 calibration assert (deliberate 0xFFFFFFF1 store
+  at instruction 17,240,040) — with two recorded model
+  differences: bring-up performs 584 registry searches
+  (S865: 16, all before the crash), and the handler
+  completes into the poll loop in the UsageFault context
+  instead of parking on its WFI (budget-bound at
+  63,824,061). Remaining for B-4 parity: an S705
+  boot-region capture (evidence, the same Studio button).
+- **S605 DSP**: **RESOLVED in part (Task CI).** The reset
+  boot is pinned in `emulator/xtensa.test.ts`: window
+  exceptions 10/8 and 48 TLB writes (the S865 counts
+  exactly), stopping at instruction 543,319 on the SAME
+  density word 0x824D as S865's boot stop, at XIP
+  0x0804C49A — the Task BG evidence gate, confirmed on the
+  second image. Two findings ride along: the corpus's
+  extracted `dsp0_s605` file was a truncated 0xA8000 prefix
+  of the mover-proven 0xBE000 segment (booting it stopped
+  at 95,077 on a read past its end — a corpus extraction
+  defect; the file has been regenerated from the raw image,
+  prefix-verified, and the test slices the segment from the
+  raw at the proven length); and anc_init is not driven on
+  this segment because its entry address there has not
+  been established — S865's address does not transfer by
+  assumption.
 
 ### 5.4 Virtual host (B-5)
 
@@ -676,10 +697,10 @@ source-built boot region's byte-exactness.
 
 What they do not (V-1 — GAP, work):
 
-- **S705 boot depth**: none (§5.3). The model's DSP
-  transfer is census-proven; its CM4 boot has never run
-  under a pin.
-- **DSP S605 execution**: none (§5.3).
+- **S705 boot depth**: pinned by Task CI (§5.3) — erased
+  and mapped trajectories both run under pins.
+- **DSP S605 execution**: pinned by Task CI (§5.3) — the
+  reset boot runs to the same density-word wall as S865's.
 - **Integrated runs**: the only SoC pins are the
   CM4-trace-invariance check and the synthetic mailbox
   round trip — no genuine dual-core trajectory is pinned,
@@ -792,11 +813,12 @@ limitation; listed once, at the end).
     staleness, the manifest's census line at the next
     build. Small; do it with item 7 so the audio surface
     is truthful when the loop starts.
-11. **[work] Boot parity pins** (B-4/V-1): an S705 CM4
-    boot pin (erased depth at minimum), a DSP S605 boot
-    drive; **[evidence]** the S605 (and S705) boot-region
-    captures for their mapped configurations, same Studio
-    button as S865's.
+11. **[work] Boot parity pins** (B-4/V-1): **DONE
+    (Task CI)** — S705 CM4 erased + mapped pins and the
+    DSP S605 boot pin are in the suites; **[evidence]**
+    the S605 (and S705) boot-region captures for their
+    mapped configurations remain, same Studio button as
+    S865's.
 12. **[work] Bootloader execution** (I-3): run the
     source-built first-stage bootloader from its own
     entry — or record the maintainer's acceptance that

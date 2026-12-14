@@ -22,6 +22,7 @@ import { Ab1571Machine } from "./machine";
 
 const CORPUS = resolve(process.cwd(), "..", "firmware");
 const SEG = resolve(CORPUS, "dsp0_s865_V310.1.865.10.CC.bin");
+const RAW_605_X = resolve(CORPUS, "unpacked_V310.1.605.27_fota.bin.raw");
 const DSO07 = resolve(CORPUS, "dsp0_elf_07_at_0x84d8c.so");
 const haveSeg = existsSync(SEG);
 
@@ -981,6 +982,41 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     expect(deinter.status).toBe("returned");
     expect([0, 1, 2].map((i) => M2.read(D1 + i * 2, 2))).toEqual([0xbbbb, 0xdddd, 0xeeee]);
     expect([0, 1, 2].map((i) => M2.read(D2 + i * 2, 2))).toEqual([0xaaaa, 0xcccc, 0xeeee]);
+  }, 60_000);
+});
+
+describe.skipIf(!existsSync(RAW_605_X))("xtensa S605 DSP0 segment (real image, Task CI)", () => {
+  it("reset boot stops at the same density word 0x824D as S865's boot (pinned, Task CI)", () => {
+    // Task CI (the completeness audit's B-4 gap): this segment had
+    // never been executed. The segment is taken from the raw
+    // package image at its mover-proven length 0xBE000 — the
+    // corpus's extracted dsp0_s605 file is a truncated 0xA8000
+    // prefix of it (verified byte-identical over its length), and
+    // booting that file stops at instruction 95,077 on a scatter
+    // read past its end (XIP 0x080CCAE0 = file 0xB8AE0), a corpus
+    // extraction defect, not a firmware or core event.
+    // With the full segment the boot is the S865 boot's sibling:
+    // window exceptions live (10 overflows / 8 underflows, the
+    // S865 counts exactly), four region-TLB programming passes
+    // (48 writes), and at instruction 543,319 execution reaches
+    // the SAME unidentified density word as S865's stop —
+    // halfword 0x824D (r=8, s=2, t=4) — at this image's address
+    // XIP 0x0804C49A (S865: 0x0804A7D2). Same evidence gate
+    // (Task BG's narrowed pair), different code layout.
+    // anc_init is NOT driven here: its entry address in this
+    // segment has not been established (S865's 0x08065130 does
+    // not transfer by assumption), so no constructed drive is
+    // pinned for it.
+    const raw = new Uint8Array(readFileSync(RAW_605_X));
+    const core = new XtensaCore();
+    core.loadSegment(raw.slice(0, 0xbe000));
+    const res = core.boot(3_000_000);
+    expect(res.status).toBe("fault");
+    expect(res.faultInfo).toContain("0x804c49a");
+    expect(res.instructions).toBe(543_319);
+    expect(core.windowOverflows).toBe(10);
+    expect(core.windowUnderflows).toBe(8);
+    expect(core.tlbWriteLog.length).toBe(48);
   }, 60_000);
 });
 

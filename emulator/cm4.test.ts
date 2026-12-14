@@ -783,6 +783,11 @@ const haveCorpus = existsSync(RAW_865) && existsSync(PKG_865);
 const PKG_605 = resolve(CORPUS, "V310.1.605.27_fota.bin");
 const RAW_605 = resolve(CORPUS, "unpacked_V310.1.605.27_fota.bin.raw");
 const haveCorpus605 = existsSync(RAW_605) && existsSync(PKG_605);
+const PKG_705 = resolve(process.cwd(), "public", "firmware", "V310.1.705.59_fota.bin");
+const RAW_705 = resolve(CORPUS, "unpacked_V310.1.705.59_fota.bin.raw");
+const BUILT_705 = resolve(process.cwd(), "decomp", "build", "bootregion", "bootregion.bin");
+const haveCorpus705 = existsSync(RAW_705) && existsSync(PKG_705);
+const haveMapped705 = haveCorpus705 && existsSync(BUILT_705);
 
 describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
   it("CRC-8 leaf verifies against the independent reference", () => {
@@ -1150,6 +1155,120 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     expect(m.faultEvents[0].pc).toBe(0x081e5aba);
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
+    expect(m.core.pc).toBe(0x081cbc7e);
+  }, 300_000);
+});
+
+describe.skipIf(!haveCorpus705)("real firmware (S705 stock CC)", () => {
+  it("boot reaches main() with no faults", () => {
+    const pkg = new Uint8Array(readFileSync(PKG_705));
+    const raw = new Uint8Array(readFileSync(RAW_705));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    const MAIN = 0x0825dd34; // S705 census (Task BW)
+    let steps = 0;
+    while (m.core.pc !== MAIN && steps < 5_000_000) {
+      m.core.step();
+      steps++;
+      if (m.core.halted) break;
+    }
+    expect(m.core.pc).toBe(MAIN);
+    expect(m.faultEvents.length).toBe(0);
+  });
+
+  it("furthest point, erased (pinned, Task CI): registry search faults over the erased boot region; MemManage handler ends in its poll loop — the siblings' end state", () => {
+    // Task CI (the completeness audit's B-4 gap): this image had
+    // never been booted in the emulator. The erased trajectory is
+    // the siblings' shape exactly: build_index over the all-0xFF
+    // table leaves the descriptor unbuilt, the ungated search(3)
+    // (entry 0x081E5A60, derived: the faulting probe load sits at
+    // +0x1A, the same offset as both siblings) walks out of
+    // bounds and its probe at 0x081E5A7A reads 0x1C20B998 — a
+    // MemManage fault — and the handler ends in the same status
+    // poll loop (0x081CBC7C) until the budget ends. No new wall,
+    // no divergence: parity with S865/S605 erased.
+    const pkg = new Uint8Array(readFileSync(PKG_705));
+    const raw = new Uint8Array(readFileSync(RAW_705));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.boot();
+    while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
+    expect(m.core.lockup).toBeFalsy();
+    expect(m.core.instructions).toBe(66_919_332);
+    expect(m.core.cycles).toBe(120_000_002);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.faultEvents[0].info).toContain("0x1c20b998");
+    expect(m.faultEvents[0].pc).toBe(0x081e5a7a);
+    expect(m.core.halted).toBeNull();
+    expect(m.core.ipsr).toBe(5);
+    expect(m.core.pc).toBe(0x081cbc7c);
+  }, 300_000);
+});
+
+describe.skipIf(!haveMapped705)("real firmware (S705 stock CC, mapped boot region)", () => {
+  it("furthest point, mapped (pinned, Task CI): index builds, host-init reached, the calibration assert's deliberate crash; handler ends in the poll loop in the UsageFault context", () => {
+    // The mapped configuration uses the source-built boot region
+    // from the S865 capture (decomp/build/bootregion): the
+    // registry describes the flash layout all three AB1571AM
+    // models share, and no S705 capture exists. Trajectory: the
+    // index builds (built=1, count=11, six registered keys — the
+    // S865 shape; the descriptor's index pointer is this image's
+    // own sysram address 0x1420B9A0), search(3) is found, and
+    // bring-up performs 584 registry searches in total before
+    // the wall (the S865 mapped run performs 16 — a genuine
+    // model difference in bring-up volume, all 584 before the
+    // crash, none after). Host-init is entered once and arms
+    // log level 4. The wall is the siblings' wall: the factory
+    // calibration chain's line-501 assert on the blank security
+    // registers — the single fault event is the handler's
+    // deliberate store to 0xFFFFFFF1 (at 0x082640DA, entered at
+    // instruction 17,240,040). One end-state difference from
+    // S865's mapped run, recorded not smoothed over: where the
+    // S865 handler parks on its WFI at 9.9M instructions, this
+    // image's handler completes into the status poll loop
+    // (0x081CBC7C) in the UsageFault context (ipsr 6) and the
+    // run is budget-bound. Same wall, same fault signature;
+    // the handler's tail differs between the images.
+    const pkg = new Uint8Array(readFileSync(PKG_705));
+    const raw = new Uint8Array(readFileSync(RAW_705));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    m.setBootRegion(new Uint8Array(readFileSync(BUILT_705)));
+    m.boot();
+    m.addBreak(0x081e5a60, 4096); // registry search entries
+    m.addBreak(0x04000120, 4); // sysram host-init entry
+    m.addBreak(0x082640da, 4); // the assert handler's deliberate crash store
+    while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
+    expect(m.core.lockup).toBeFalsy();
+    // Index built over the mapped registry.
+    expect(m.read(0x04024694, 4).value).toBe(1);
+    expect(m.read(0x04024698, 4).value).toBe(11);
+    expect(m.read(0x0402469c, 4).value).toBe(0x1420b9a0);
+    expect(m.read(0x040246a4, 4).value).toBe(6);
+    // search(3) ran 584 times; the first two are the
+    // get_base/get_size pair (callers offset -8 from S865's,
+    // the image shift).
+    const searches = m.breakHits.filter((h) => h.pc === 0x081e5a60);
+    expect(searches.length).toBe(584);
+    expect(searches[0].instructions).toBe(3_374_937);
+    expect(searches[0].regs[0]).toBe(3);
+    expect(searches[0].regs[14]).toBe(0x081e5bfb);
+    expect(searches[1].instructions).toBe(3_374_984);
+    expect(searches[1].regs[14]).toBe(0x081e5c23);
+    // Host-init entered once; log level armed to 4.
+    expect(m.breakCount(0x04000120)).toBe(1);
+    expect(m.read(0x0428fcdc, 1).value).toBe(4);
+    // The single fault is the assert handler's deliberate crash.
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.faultEvents[0].info).toContain("0xfffffff1");
+    const crash = m.breakHits.filter((h) => h.pc === 0x082640da);
+    expect(crash.length).toBe(1);
+    expect(crash[0].instructions).toBe(17_240_040);
+    // Budget-bound in the poll loop, UsageFault context.
+    expect(m.core.instructions).toBe(63_824_061);
+    expect(m.core.halted).toBeNull();
+    expect(m.core.ipsr).toBe(6);
     expect(m.core.pc).toBe(0x081cbc7e);
   }, 300_000);
 });
