@@ -49,11 +49,22 @@ export interface VirtualTbOptions {
    * dump pass the stock segment (or a captured live area) here.
    */
   nvdmArea?: Uint8Array;
+  /**
+   * Seed for NVDM area 0 (flash phys [0x7F0000, 0x800000), exactly
+   * 0x10000 bytes) — the registry-id-7 area the state-restore loader
+   * reads (AB15/20F5, AB15/20F6), captured alongside area 1 by the
+   * evidence button since Task CT. Mirrors {@link nvdmArea}.
+   */
+  nvdmArea0?: Uint8Array;
 }
 
 /** Flash phys base / length of the writable NVDM area ("area 1"). */
 export const NVDM_AREA_BASE = 0x00408000;
 export const NVDM_AREA_LENGTH = 0x00020000;
+
+/** Flash phys base / length of NVDM area 0 (registry id 7). */
+export const NVDM_AREA0_BASE = 0x007f0000;
+export const NVDM_AREA0_LENGTH = 0x00010000;
 
 export class VirtualTbDevice implements ByteTransport {
   readonly kind = "demo" as const;
@@ -121,6 +132,14 @@ export class VirtualTbDevice implements ByteTransport {
       // STORAGE_READ_PAGE dump of the range returns them verbatim.
       for (let off = 0; off < NVDM_AREA_LENGTH; off += SECTOR) {
         this.sector(0, NVDM_AREA_BASE + off).set(opts.nvdmArea.subarray(off, off + SECTOR));
+      }
+    }
+    if (opts.nvdmArea0) {
+      if (opts.nvdmArea0.length !== NVDM_AREA0_LENGTH) {
+        throw new Error(`NVDM area 0 seed must be exactly 0x10000 bytes, got 0x${opts.nvdmArea0.length.toString(16)}`);
+      }
+      for (let off = 0; off < NVDM_AREA0_LENGTH; off += SECTOR) {
+        this.sector(0, NVDM_AREA0_BASE + off).set(opts.nvdmArea0.subarray(off, off + SECTOR));
       }
     }
     const entry = COMMUNITY_FIRMWARES.find((f) => f.id === (opts.catalogEntryId ?? "s865-865.10-official"));

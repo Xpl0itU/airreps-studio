@@ -52,6 +52,19 @@ export const NVDM_AREA_START_ADDR = 0x00408000;
 export const NVDM_AREA_LENGTH = 0x00020000;
 export const NVDM_AREA_FILE_NAME = "flash-nvdm-area_0x408000-0x428000.bin";
 
+/**
+ * The second NVDM area ("area 0", registry id 7): flash phys
+ * [0x7F0000, 0x800000). The 2026-12-14 evidence capture proved this
+ * is the area the runtime actually churns — and the one the
+ * state-restore loader reads: AB15/20F5 and AB15/20F6 live here, not
+ * in area 1 (docs/evidence-arrival-report.md). Like area 1 it is
+ * main-array flash, reached by the same `STORAGE_READ_PAGE` reads.
+ * Since Task CT the evidence bundle carries both areas.
+ */
+export const NVDM_AREA0_START_ADDR = 0x007f0000;
+export const NVDM_AREA0_LENGTH = 0x00010000;
+export const NVDM_AREA0_FILE_NAME = "flash-nvdm-area0_0x7F0000-0x800000.bin";
+
 /** Preset-shaped descriptor for the dedicated NVDM-area dump button. */
 export const NVDM_AREA_PRESET: DumpPreset = {
   id: "nvdm-area",
@@ -317,6 +330,29 @@ export async function dumpNvdmArea(
 }
 
 /**
+ * The area-0 counterpart of {@link dumpNvdmArea} (Task CT): reads
+ * exactly flash phys [0x7F0000, 0x800000) — 256 single-page
+ * `STORAGE_READ_PAGE` requests, first at address 0x7F0000, last
+ * covering 0x7FFF00–0x7FFFFF — and nothing else. The 0x0403 request
+ * carries the absolute flash address (uint32 LE), so no page
+ * numbering changes at the 0x7F0000 boundary; the pre-existing
+ * "nvdm-config" preset already reads across this range
+ * ([0x7E0000, 0x800000)) through the same route. Read-only. The
+ * result is exactly `NVDM_AREA0_LENGTH` bytes, carried in the
+ * evidence bundle under `NVDM_AREA0_FILE_NAME`.
+ */
+export async function dumpNvdmArea0(
+  race: RaceClient,
+  options: {
+    storageType?: number;
+    signal?: AbortSignal;
+    onProgress: (p: DumpProgress) => void;
+  },
+): Promise<Uint8Array> {
+  return dumpFlashRegion(race, NVDM_AREA0_START_ADDR, NVDM_AREA0_LENGTH, options);
+}
+
+/**
  * The SPI flash part's security registers: three 256-byte OTP pages
  * (768 bytes total) in a space separate from the main array. Host-init's
  * factory calibration chain reads them on the device through the Read
@@ -340,11 +376,11 @@ export const EVIDENCE_BUNDLE_FILE_NAME = "airreps-emulator-evidence.zip";
 /** Preset-shaped descriptor for the dedicated evidence-bundle button. */
 export const EVIDENCE_PRESET: DumpPreset = {
   id: "emulator-evidence",
-  label: "Dump emulator evidence (NVDM area + security registers)",
+  label: "Dump emulator evidence (NVDM areas + security registers)",
   description:
-    "One .zip bundle: the live NVDM area + a manifest with the reported firmware identity; the security registers have no host route (see manifest)",
+    "One .zip bundle: both live NVDM areas + a manifest with the reported firmware identity; the security registers have no host route (see manifest)",
   startAddr: NVDM_AREA_START_ADDR,
-  length: NVDM_AREA_LENGTH,
+  length: NVDM_AREA_LENGTH + NVDM_AREA0_LENGTH,
 };
 
 /** Firmware variant, classified from the reported version string. */
@@ -411,6 +447,14 @@ export interface EvidenceManifest {
   };
   legs: {
     nvdmArea: EvidenceNvdmLeg;
+    /**
+     * Area 0 ([0x7F0000, 0x800000)) — present in every bundle
+     * produced since Task CT. Optional in the type because bundles
+     * produced before Task CT carry area 1 only and remain valid:
+     * a reader must treat a missing leg as "not captured", never
+     * as an error.
+     */
+    nvdmArea0?: EvidenceNvdmLeg;
     securityRegisters: EvidenceSecurityRegisterLeg;
   };
 }
@@ -421,6 +465,8 @@ export interface EvidenceBundleResult {
   fileName: string;
   manifest: EvidenceManifest;
   nvdmArea: Uint8Array;
+  /** NVDM area 0 ([0x7F0000, 0x800000)); always captured (Task CT). */
+  nvdmArea0: Uint8Array;
   /** The register bytes when a route obtained them, otherwise null. */
   securityRegisters: Uint8Array | null;
 }
@@ -521,13 +567,17 @@ async function readReportedFirmwareVersion(
  *   2. Security registers: attempted through every viable host route
  *      — currently none (see {@link SECURITY_REGISTER_ROUTES}); the
  *      manifest records the no-route verdict precisely.
- *   3. NVDM area: the live area via {@link dumpNvdmArea} (read-only
- *      0x0403 page reads). This leg must succeed — its failure fails
+ *   3. NVDM areas: BOTH live areas — area 1 via {@link dumpNvdmArea}
+ *      and area 0 via {@link dumpNvdmArea0} (Task CT; area 0 is
+ *      where the state-restore records 20F5/20F6 live) — read-only
+ *      0x0403 page reads. Both legs must succeed — a failure fails
  *      the whole dump, exactly like the button it supersedes.
+ *      Bundles produced before Task CT carry area 1 only; the
+ *      manifest's `nvdmArea0` leg is absent there, not failed.
  *
  * The download is ONE bundle ({@link EVIDENCE_BUNDLE_FILE_NAME}, a
- * stored ZIP written by src/lib/zipStore.ts): the NVDM area under its
- * Task BT file name, the register bytes under
+ * stored ZIP written by src/lib/zipStore.ts): the NVDM areas under
+ * their file names, the register bytes under
  * {@link SECURITY_REGISTERS_FILE_NAME} when obtained, and
  * `manifest.json`. A partial bundle — NVDM + the honest no-route
  * manifest record — is the expected outcome today, not an error.
@@ -548,9 +598,30 @@ export async function dumpEmulatorEvidence(
 
   const regAttempt = await attemptSecurityRegisterRead(race);
 
+  // Progress is reported across both NVDM legs as one read:
+  // area 1's 512 pages, then area 0's 256 pages.
+  const totalPages = (NVDM_AREA_LENGTH + NVDM_AREA0_LENGTH) / 256;
+  const legProgress =
+    (pageOffset: number) =>
+    (p: DumpProgress): void => {
+      const pagesRead = pageOffset + p.pagesRead;
+      options.onProgress({
+        pagesRead,
+        pagesTotal: totalPages,
+        bytesRead: pagesRead * 256,
+        bytesTotal: totalPages * 256,
+        percent: Math.round((pagesRead / totalPages) * 100),
+        etaSeconds: p.etaSeconds,
+      });
+    };
+
   const nvdmArea = await dumpNvdmArea(race, {
     signal: options.signal,
-    onProgress: options.onProgress,
+    onProgress: legProgress(0),
+  });
+  const nvdmArea0 = await dumpNvdmArea0(race, {
+    signal: options.signal,
+    onProgress: legProgress(NVDM_AREA_LENGTH / 256),
   });
 
   const manifest: EvidenceManifest = {
@@ -570,6 +641,13 @@ export async function dumpEmulatorEvidence(
         startAddr: NVDM_AREA_START_ADDR,
         length: nvdmArea.length,
         sha256: await sha256Hex(nvdmArea),
+      },
+      nvdmArea0: {
+        status: "ok",
+        file: NVDM_AREA0_FILE_NAME,
+        startAddr: NVDM_AREA0_START_ADDR,
+        length: nvdmArea0.length,
+        sha256: await sha256Hex(nvdmArea0),
       },
       securityRegisters: regAttempt
         ? {
@@ -591,7 +669,10 @@ export async function dumpEmulatorEvidence(
     },
   };
 
-  const entries = [{ name: NVDM_AREA_FILE_NAME, data: nvdmArea }];
+  const entries = [
+    { name: NVDM_AREA_FILE_NAME, data: nvdmArea },
+    { name: NVDM_AREA0_FILE_NAME, data: nvdmArea0 },
+  ];
   if (regAttempt) {
     entries.push({ name: SECURITY_REGISTERS_FILE_NAME, data: regAttempt.bytes });
   }
@@ -605,6 +686,7 @@ export async function dumpEmulatorEvidence(
     fileName: EVIDENCE_BUNDLE_FILE_NAME,
     manifest,
     nvdmArea,
+    nvdmArea0,
     securityRegisters: regAttempt?.bytes ?? null,
   };
 }

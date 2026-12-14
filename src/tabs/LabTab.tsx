@@ -466,11 +466,13 @@ export function BootRegionDumpButton({
 /**
  * Dedicated one-click dump of BOTH inputs the firmware emulator
  * needs for a genuine-state boot, as a single bundle: the writable
- * NVDM area (flash phys [0x408000, 0x428000), the live records a FOTA
- * package only templates) plus the flash part's security registers.
+ * NVDM areas (flash phys [0x408000, 0x428000) — the live records a
+ * FOTA package only templates — and, since Task CT, [0x7F0000,
+ * 0x800000), where the state-restore records live) plus the flash
+ * part's security registers.
  * One click (via {@link dumpEmulatorEvidence}) records the connected
  * firmware's reported identity — stock, ULTRA or custom; the read
- * path is identical on all of them — dumps the NVDM area, attempts
+ * path is identical on all of them — dumps both NVDM areas, attempts
  * the register read through every viable host route (currently none:
  * Task BO/CJ proved the registers have no host route on stock or
  * ULTRA, so the bundle's manifest records that verdict instead of

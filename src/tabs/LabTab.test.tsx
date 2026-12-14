@@ -39,7 +39,7 @@ describe("EmulatorEvidenceDumpButton (Lab tab)", () => {
     );
     expect(html).toContain("<button");
     expect(html).toContain("Dump emulator evidence (NVDM area + security registers)");
-    expect(html).toContain("One .zip bundle: the live NVDM area (0x408000–0x427FFF)");
+    expect(html).toContain("One .zip bundle: both live NVDM areas (0x408000–0x427FFF and 0x7F0000–0x7FFFFF)");
     expect(html).toContain("stock, ULTRA or custom");
     expect(html).toContain("can&#x27;t be read over the host link");
     expect(html).not.toContain("disabled");

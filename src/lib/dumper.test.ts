@@ -41,12 +41,16 @@ import {
   NVDM_AREA_FILE_NAME,
   NVDM_AREA_LENGTH,
   NVDM_AREA_START_ADDR,
+  NVDM_AREA0_FILE_NAME,
+  NVDM_AREA0_LENGTH,
+  NVDM_AREA0_START_ADDR,
   SECURITY_REGISTERS_FILE_NAME,
   classifyFirmwareVariant,
   dumpBootRegion,
   dumpEmulatorEvidence,
   dumpFlashRegion,
   dumpNvdmArea,
+  dumpNvdmArea0,
   type DumpProgress,
   type EvidenceManifest,
 } from "./dumper";
@@ -319,6 +323,12 @@ function nvdmAreaPattern(): Uint8Array {
   return out;
 }
 
+function nvdmArea0Pattern(): Uint8Array {
+  const out = new Uint8Array(NVDM_AREA0_LENGTH);
+  for (let a = 0; a < out.length; a++) out[a] = patternByte(NVDM_AREA0_START_ADDR + a);
+  return out;
+}
+
 describe("dumpNvdmArea — the Lab tab NVDM-area button's handler", () => {
   it(
     "reads exactly [0x408000, 0x428000) with read commands only, returning the seeded bytes verbatim",
@@ -423,6 +433,21 @@ describe("dumpNvdmArea — the Lab tab NVDM-area button's handler", () => {
   it("rejects a wrong-length NVDM seed on the virtual device", () => {
     expect(() => new VirtualTbDevice({ nvdmArea: new Uint8Array(0x1000) })).toThrow(/0x20000/);
   });
+
+  it("dumpNvdmArea0 round-trips the virtual device's seeded area 0 at [0x7F0000, 0x800000)", async () => {
+    const seed0 = nvdmArea0Pattern();
+    const device = new VirtualTbDevice({ nvdmArea0: seed0 });
+    expect(device.readFlash(0, NVDM_AREA0_START_ADDR, NVDM_AREA0_LENGTH)).toEqual(seed0);
+    const race = new RaceClient(device);
+    const out = await dumpNvdmArea0(race, { onProgress: () => {} });
+    expect(out.length).toBe(NVDM_AREA0_LENGTH);
+    expect(out).toEqual(seed0);
+    await race.close();
+  }, 120_000);
+
+  it("rejects a wrong-length NVDM area 0 seed on the virtual device", () => {
+    expect(() => new VirtualTbDevice({ nvdmArea0: new Uint8Array(0x1000) })).toThrow(/0x10000/);
+  });
 });
 
 describe("dumpFlashRegion — 0x0403 response wire layout", () => {
@@ -463,10 +488,11 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 
 describe("dumpEmulatorEvidence — the Lab tab evidence-bundle button's handler", () => {
   it(
-    "produces one bundle: seeded NVDM area byte-faithful + a manifest with the stock identity and the honest no-route register leg",
+    "produces one bundle: both seeded NVDM areas byte-faithful + a manifest with the stock identity and the honest no-route register leg",
     async () => {
       const seed = nvdmAreaPattern();
-      const device = new VirtualTbDevice({ nvdmArea: seed });
+      const seed0 = nvdmArea0Pattern();
+      const device = new VirtualTbDevice({ nvdmArea: seed, nvdmArea0: seed0 });
       const tap = new TapTransport(device);
       const race = new RaceClient(tap);
       const progress: DumpProgress[] = [];
@@ -477,28 +503,46 @@ describe("dumpEmulatorEvidence — the Lab tab evidence-bundle button's handler"
       expect(result.fileName).toBe(EVIDENCE_BUNDLE_FILE_NAME);
       expect(result.securityRegisters).toBeNull();
       expect(result.nvdmArea).toEqual(seed);
+      expect(result.nvdmArea0).toEqual(seed0);
 
       // Read-only on the wire: the identity read (NVKEY_READ of FC06)
-      // and the NVDM area's page reads — nothing else, in particular
+      // and both NVDM areas' page reads — nothing else, in particular
       // no program or erase command.
       const parser = new RaceStreamParser();
       const frames = tap.tx.flatMap((chunk) => parser.feed(chunk));
       const cmds = frames.map((f) => f.cmd);
       expect(cmds.filter((c) => c === RACE_CMD.NVKEY_READ).length).toBe(1);
-      expect(cmds.filter((c) => c === RACE_CMD.STORAGE_PAGE_READ).length).toBe(
-        NVDM_AREA_LENGTH / 256,
-      );
+      const pageFrames = frames.filter((c) => c.cmd === RACE_CMD.STORAGE_PAGE_READ);
+      expect(pageFrames.length).toBe((NVDM_AREA_LENGTH + NVDM_AREA0_LENGTH) / 256);
       for (const c of cmds) {
         expect([RACE_CMD.NVKEY_READ, RACE_CMD.STORAGE_PAGE_READ]).toContain(c);
       }
       const idFrame = frames.find((f) => f.cmd === RACE_CMD.NVKEY_READ)!;
       expect(idFrame.payload[0] | (idFrame.payload[1] << 8)).toBe(0xfc06);
 
-      // The bundle itself: exactly the NVDM entry (under its Task BT
-      // name, byte-faithful) and the manifest — no register entry.
+      // The page reads cover exactly the two areas, in order, with
+      // absolute addresses: area 1 [0x408000, 0x428000) first, then
+      // area 0 [0x7F0000, 0x800000) — the 0x0403 request carries the
+      // uint32 address, so nothing is renumbered at the boundary.
+      const addrs = pageFrames.map((f) =>
+        new DataView(f.payload.buffer, f.payload.byteOffset).getUint32(2, true),
+      );
+      const expectedAddrs = [
+        ...Array.from({ length: NVDM_AREA_LENGTH / 256 }, (_, i) => NVDM_AREA_START_ADDR + i * 256),
+        ...Array.from({ length: NVDM_AREA0_LENGTH / 256 }, (_, i) => NVDM_AREA0_START_ADDR + i * 256),
+      ];
+      expect(addrs).toEqual(expectedAddrs);
+
+      // The bundle itself: exactly the two NVDM entries (under their
+      // file names, byte-faithful) and the manifest — no register entry.
       const entries = readZip(result.bundle);
-      expect([...entries.keys()]).toEqual([NVDM_AREA_FILE_NAME, EVIDENCE_MANIFEST_FILE_NAME]);
+      expect([...entries.keys()]).toEqual([
+        NVDM_AREA_FILE_NAME,
+        NVDM_AREA0_FILE_NAME,
+        EVIDENCE_MANIFEST_FILE_NAME,
+      ]);
       expect(entries.get(NVDM_AREA_FILE_NAME)).toEqual(seed);
+      expect(entries.get(NVDM_AREA0_FILE_NAME)).toEqual(seed0);
 
       const manifest = JSON.parse(
         new TextDecoder().decode(entries.get(EVIDENCE_MANIFEST_FILE_NAME)!),
@@ -513,6 +557,13 @@ describe("dumpEmulatorEvidence — the Lab tab evidence-bundle button's handler"
       expect(manifest.legs.nvdmArea.startAddr).toBe(NVDM_AREA_START_ADDR);
       expect(manifest.legs.nvdmArea.length).toBe(NVDM_AREA_LENGTH);
       expect(manifest.legs.nvdmArea.sha256).toBe(await sha256Hex(seed));
+      expect(manifest.legs.nvdmArea0).toEqual({
+        status: "ok",
+        file: NVDM_AREA0_FILE_NAME,
+        startAddr: NVDM_AREA0_START_ADDR,
+        length: NVDM_AREA0_LENGTH,
+        sha256: await sha256Hex(seed0),
+      });
       // The register leg: the precise no-route record, not an error
       // and not fabricated bytes.
       expect(manifest.legs.securityRegisters.status).toBe("no-host-route");
