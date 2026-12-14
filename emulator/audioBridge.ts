@@ -112,11 +112,12 @@ export interface AncProcessor {
  * ISA bit 18, so the firmware's window spill/fill handlers run
  * and anc_init's registration subtree no longer overwrites its
  * own live window), but the per-frame process entry does not yet
- * run end-to-end — stream_init dies in the hw_vivid portable
- * layer's library-not-loaded fatal (the DSP middleware's
- * parameter registration for
- * hw_vivid_pt_default_function_parameter, performed by the stream
- * framework's library-load sequence at stream-open, is missing);
+ * run end-to-end — the hw_vivid module load now completes and
+ * stream_init runs into the loaded module, stopping at the
+ * unimplemented FP step instruction maddn.s at XIP 0x0805D946
+ * (its semantics are published in no reachable source and every
+ * corpus site leaves its result dead; see the Task CC record in
+ * dsp-emu/docs/xtensa-execution.md);
  * and the process entry itself (driven with a constructed ctx)
  * stops at the unidentified MAC-dialect word 0x601514 at XIP
  * 0x0806764A. All are pinned by tests in emulator/xtensa.test.ts
@@ -129,7 +130,7 @@ export class FirmwareAncProcessor implements AncProcessor {
   readonly name = "firmware-dsp (per-frame process blocked: MAC-dialect kernel word at XIP 0x0806764A)";
   process(_frame: FrameSet): AncFrameResult {
     throw new Error(
-      "ANC firmware per-frame path not yet reachable: the DSP boots on the live Xtensa core and anc_init completes there, but stream_init dies in the firmware's library-not-loaded fatal (the hw_vivid_pt parameter registration a stream-open library-load performs is missing), and the process entry stops at the unidentified MAC-dialect word 0x601514 at XIP 0x0806764A (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
+      "ANC firmware per-frame path not yet reachable: the DSP boots on the live Xtensa core and anc_init completes there, the hw_vivid module load completes and stream_init runs into the loaded module, stopping at the unimplemented FP step instruction maddn.s at XIP 0x0805D946, and the process entry stops at the unidentified MAC-dialect word 0x601514 at XIP 0x0806764A (dsp-emu/docs/xtensa-execution.md). No modelled substitute is used for the firmware filter path.",
     );
   }
 }

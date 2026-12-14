@@ -23,22 +23,25 @@ emulator/audioBridge.ts.
 - **Phase 1**: bridge + WAV loader + frame mapping + measurements +
   deadline accounting, all test-ready.
 - **Tranche 8 (current)**: the Xtensa core executes the DSP firmware
-  (timing-model.md §5): the reset boot reaches the RTOS steady
-  state, the stream registration table and the per-frame process
-  entry (file `0x53608`) are located, and anc_init / stream_init run
-  on the booted core via `XtensaCore.callLive` — but both stop at
-  localised unimplemented points (an undecoded instruction at RAM
-  `0x0427AE38`; an unidentified density encoding at RAM
-  `0x0468CE78`, also inside the process entry's first callee), so
-  the process entry is not yet reachable.
+  (timing-model.md §5): the reset boot stops fail-loud at
+  instruction 399,892 on the narrowed density-group word at XIP
+  0x0804A7D2, anc_init completes on the booted core, the PISPLIT
+  vivid module load completes (exports installed), and stream_init
+  runs into the loaded module, stopping at the unimplemented FP
+  step instruction maddn.s at XIP 0x0805D946; the per-frame process
+  entry (file `0x53608`), driven with a labelled constructed ctx,
+  stops at the unidentified MAC-dialect word 0x601514 at XIP
+  0x0806764A, so the process entry does not yet run end-to-end.
   `FirmwareAncProcessor` therefore still throws a precise status
   error naming those blockers, and no modelled substitute is
   silently swapped in for the real firmware path.
-- **Next**: resolve the unidentified density encoding (vendor TIE
-  documentation or a hardware differential) and drive a stream-open
-  (or a labelled constructed ctx) so `FirmwareAncProcessor.process`
-  can call the real process entry per frame — the bridge,
-  measurements and deadline accounting do not change.
+- **Next**: the remaining blockers are evidence-class (maddn.s and
+  the MAC dialect need a hardware differential, the vendor TIE/FP
+  reference, or a symbolised build — see the Task CC record) plus a
+  genuine stream-open sequence to build the process entry's true
+  ctx, so `FirmwareAncProcessor.process` can call the real process
+  entry per frame — the bridge, measurements and deadline
+  accounting do not change.
 
 ## Transient test set
 

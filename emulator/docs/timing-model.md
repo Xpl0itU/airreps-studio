@@ -142,8 +142,10 @@ Stated plainly, so benchmark results are never over-trusted:
      because no wait on the boot path is rate-gated and the rate
      is shared with the DSP endpoint's model; correcting it is a
      deliberate future re-pinning. A third base, 0xA2130C00,
-     appears in the images but is not characterised by any wait
-     service or trajectory read, so it is NOT modelled.
+     appears in the images; the completeness audit's mapped-boot
+     MMIO log shows the boot reading +0x04/+0x14/+0x20/+0x24 of
+     that page, but no wait service characterises a contract
+     for it, so it remains NOT modelled (Task CF correction).
    - **Engine block at 0xA21E0000, busy bit +0x38 bit 0** — the
      block's driver configures it and writes 1 to +0x38 to start an
      operation; the shared register-wait (flash 0x081D0BFC, selector
@@ -358,11 +360,13 @@ Stated plainly, so benchmark results are never over-trusted:
   external-register file with an access log, and the
   0xA0000000–0xB0000000 MMIO window (store-and-return + log; the
   0xA2130218 word is a free-running timer, rate MODELLED as
-  microseconds at core clock). **The stock DSP reset boot now runs
-  from image offset 0 through TLB programming, scatter copy and
-  RTOS start into the scheduler steady state** (still running, zero
-  faults, at a 12M-instruction budget; phase 1 stopped at
-  instruction 966 on the reset path's WITLB). The stream-function
+  microseconds at core clock). **The stock DSP reset boot runs
+  from image offset 0 through TLB programming and scatter copy,
+  and since the Task BF PS_WOE correction stops fail-loud at
+  instruction 399,892 on the unidentified density-group word at
+  XIP 0x0804A7D2** (the earlier "RTOS steady state at 12M, zero
+  faults" pin depended on the PS_WOE defect and is superseded;
+  phase 1 stopped at instruction 966 on the reset path's WITLB). The stream-function
   table at 0x045451F0 turns out to be initialised image data copied
   by the boot itself; streams are created on demand, not at boot.
   `XtensaCore.callLive` invokes entry points on the booted core;
