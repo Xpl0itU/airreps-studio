@@ -1100,3 +1100,111 @@ fold-in.
   a separate commit.
 - New upstream head: `4b97dacd2a19423319fd7e0a341a434f423fab85`
   (v1.10.3).
+
+---
+
+# Part VII — Upstream v1.10.4
+
+Scope: upstream range `4b97dac` (v1.10.3, last integrated) →
+`e25f36b`. Upstream commits: `9bfea91` (v1.10.4), `e25f36b`
+(CodeRabbit chore). Merged into fork main as `5aaf6aa` under the
+standing rule (always merge and adapt upstream changes to our
+format), at the maintainer's direct request. Range totals:
+6 files, +110 / −9. No `public/firmware/` changes: no packages
+added, modified, or removed; no protocol, dumper, or NVKEY
+changes.
+
+## 23. The two commits at a glance
+
+### v1.10.4 (`9bfea91`) — primary BLE Connect on mobile browsers + mobile guide
+
+| Area | What landed |
+| --- | --- |
+| Connect UX | `ConnectPanel.tsx`: when Web Serial is unsupported but Web Bluetooth is supported, the primary Connect button now routes to BLE (`preferBle`) with the BLE label/ready copy; iOS detection (incl. iPad "MacIntel + touch") shows a Bluefy guidance notice when neither transport exists on iOS. Rides the pre-existing `webbluetooth` connect kind — `session.tsx` and the transport layer are untouched. |
+| Copy | `i18n.tsx`: new keys `connect.readyInBleBrowser`, `connect.iosBluefyTitle/Body/Cta` (EN + ZH); `connect.unsupportedBrowser` reworded to cover Android/Bluefy. `README.md`: per-platform Quick Start (desktop / Android Chrome / iOS Bluefy), noting BLE FOTA ≈15–20 min vs ≈8 min on desktop RFCOMM. |
+| Version | `package.json` → 1.10.4; macOS bridge `BRIDGE_VERSION` 1.10.2 → "1.10.4" (the bridge constant had lagged the app version by one release; now aligned). |
+
+### `e25f36b` — CodeRabbit PR review configuration
+
+`.coderabbit.yaml` only (33 lines): upstream's hosted PR-review
+automation config. Inert in the fork (we do not run CodeRabbit;
+fork work lands by direct push, no PRs). Kept as merged — it is
+part of upstream's tree and costs nothing.
+
+## 24. Reuse review (standing rule, extended)
+
+### 24.1 Primary BLE connect — **adopted via the merge; adapted to the emulator toggle**
+
+Host-UX only: no wire-format, command, or settings change rides
+with it — the BLE-primary button calls the same
+`connect("webbluetooth")` the Beta button already used, so the
+virtual device, the DSP-control surface, and every emulator
+track see the identical session surface as before. The one
+adaptation is ours (§25): upstream's `preferBle` is gated on
+`!emulatorOn` so the virtual device keeps precedence over the
+new BLE preference, exactly as it already took precedence over
+bridge/serial in the label and readiness lines (the session
+layer's `selectConnectKind` would override the kind anyway;
+the gate keeps the button's label/disabled logic honest).
+
+Practical note for our own testing: the Android-Chrome path
+upstream describes is the same no-computer route the
+maintainer's phone uses — Studio on Android Chrome can now be
+the primary connect surface there, with the Lab evidence dump
+(Task CJ) one tab away once connected.
+
+### 24.2 Everything else — **noted-only**
+
+- The README's BLE FOTA timing figures (~15–20 min BLE vs
+  ~8 min desktop RFCOMM) are upstream's; recorded here as the
+  expectation to set when flashing from a phone, not a measured
+  figure of ours.
+- `.coderabbit.yaml`: no fork action (§23).
+- Nothing in this range touches the firmware images, the
+  storage/dumper surface, NVKEY semantics, or the YFY channel —
+  so there is no material for the emulator, decomp, DSP, or
+  MagicPairing tracks to fold in, and no catalogue entries to
+  add (no packages shipped).
+
+## 25. Merge notes (Part VII)
+
+- Conflicts: one file, `src/components/ConnectPanel.tsx`,
+  two hunks — both union cases against our emulator toggle:
+  (1) the disabled-state definitions (ours: `serialDisabled`
+  accounts for `emulatorOn`; upstream adds `preferBle`) —
+  resolved as both, with `preferBle` gated on `!emulatorOn`
+  (§24.1); (2) the primary button's label ternary (ours: the
+  "Connect virtual earbuds" branch; upstream: the BLE
+  connecting/label branches) — resolved as the full union,
+  emulator label first, then bridge, then BLE, then serial.
+  All other upstream files auto-merged (`package.json`,
+  `i18n.tsx`, `README.md`, `AirRepsBridge.swift`,
+  `.coderabbit.yaml`).
+- Diff-verified untouched by the merge (delta vs pre-merge
+  main is exactly the 6 upstream files): the emulator tree,
+  the Custom firmware section + manifest twins,
+  `scripts/build_custom_firmware.py` + `scripts/ci/`,
+  `.github/workflows/pages.yml`, the source-only `decomp/`
+  tree, the boot-region sources, the Lab-tab evidence dump
+  button + `src/lib/dumper*` + `zipStore`, and the dumper
+  wire-format tests. Our MagicPairing module tree
+  (`decomp/src/magicpairing/**`) verified byte-identical
+  before/after the merge (tree hash
+  `d81ede8fed97339e…` both sides) — no rename-detection
+  carry-over. The maintainer's personal name appears nowhere
+  in the merged delta.
+- Verification (scoped per the process rule; the full suite
+  runs once, centrally, at integration): `tsc -b` clean;
+  targeted suites — dumper + zipStore + LabTab + i18n +
+  session **30/30** (i18n parity confirms our Lab evidence
+  keys and upstream's new connect keys coexist EN+ZH);
+  `scripts/ci/build-custom-firmware.sh` exit 0 — "check OK:
+  rebuild matches the committed packages + manifest" for all
+  three models from the stock-only corpus.
+- Other tracks' uncommitted work in this tree (a CM4 decoder
+  differential in `emulator/cm4.ts` + `emulator/tools/`) was
+  not touched, staged, or committed by this merge.
+- Commits on fork main: the 2-parent merge (`5aaf6aa`), then
+  this inventory as a separate commit.
+- New upstream head: `e25f36bf4f12ee06aa18b9af12597724eca3acd1`
+  (v1.10.4 + CodeRabbit chore).
