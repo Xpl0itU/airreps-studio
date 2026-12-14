@@ -235,7 +235,9 @@ method). On the booted core:
   calls the preloader's get_handle (RAM 0x0427F230), then
   pisplit_load (XIP 0x0803FFF0), and blocks on the
   semaphore; the preloader's completion function (XIP
-  0x080402C4) then invokes the stored callback
+  0x08040324 — Task BZ correction: the 0x080402C4 address
+  cited here is a byte inside a region-iteration helper,
+  fn 0x080402B4) then invokes the stored callback
   `hw_vivid_pt_load_library_callback` (XIP 0x080679C0),
   which obtains `p_export_parameters` from the loaded
   module's own entry points (handle+0x3C/+0x44) and copies
@@ -260,6 +262,90 @@ method). On the booted core:
   task completes the load — either lets the callback install
   the module's own exports and stream_init proceed.
   Furthest points pinned by test.
+- **Task BZ — the load completes; the async engine is a
+  descriptor queue, and the 0x046829E8 word is characterised
+  (not settled).** The pisplit segment workers (XIP
+  0x080407C8 / 0x080409A0, called by the ELF loader
+  0x080404E0 inside pisplit_load) copy nothing themselves:
+  they **enqueue three copy descriptors** into a HAL work
+  queue (object at RAM 0x04545F40, records at 0x04545F60,
+  stride 0x20: {src, dst, len | flags<<24, completion,
+  type, sub, 0, ctx}) via the enqueue fn (RAM 0x0427C334),
+  which also registers the queue's dispatcher fn (RAM
+  0x0427C190) with the HAL registry at 0x04545E50. The
+  records for DSO #00: text 0x0806E90C -> 0x04691FA0 len
+  0x897C (type 3); data 0x08077288 -> 0x0456E4CC len
+  0x5778 (type 3); and a 0x140-byte prepared block
+  0x04547A5C -> 0x04573C44 (type 2) — the last dst is
+  exactly PH1's end (the module's parameter/default area
+  the loader prepared). On hardware an asynchronous engine
+  executes the descriptors (no CPU copy routine for them
+  exists anywhere in the image — proven by the Task BX
+  state, where the entire synchronous path leaves the
+  regions zero); the **dispatcher** then invokes each
+  record's completion callback (XIP 0x08040324) in turn.
+  The completion counts the three per-record counters
+  (ctx = handle+0x78/+0x90/+0x9C blocks); the last sets
+  handle status 5 -> 7, runs the finaliser (XIP
+  0x080403D4) and calls the module callback, which obtains
+  the exports via get_export (XIP 0x0804019C) from the
+  module's own entry (handle+0x44) and **gives
+  library_load's semaphore** (RAM 0x04277A80; waiter count
+  1 -> 0). **Drive (pinned by test):** from the Task BX
+  fault state, the harness executes the three descriptors
+  exactly as queued (the firmware's own src/dst/len, read
+  from queue memory — the one step performed in the
+  engine's place) and then runs the firmware's own
+  dispatcher three times: one completion per dispatch, the
+  callback on the third. The copies are byte-exact against
+  the ELF (PH0/PH1, 0 mismatches); handle status reaches
+  7; **export[0..6] = 0x04692A00, 0x04693D68, 0x04694588,
+  0x04694210, 0x046929F8, 0x046948A8, 0x04698B20** (IRAM
+  bias 0x04691FA0 + vaddrs A60/1DC8/25E8/2270/A58/2908/
+  6B80) replace the stub. library_load's blocked frame
+  cannot resume under callLive (its documented design);
+  its wake-up is observable in the semaphore state.
+  **stream_init from the completed load** (register state
+  restored to the pre-library_load call boundary — the
+  semaphore fault froze a half-completed context switch
+  whose window ring holds a half-restored frame, a
+  callLive abandoned-context artefact, not firmware
+  state): **78,580 instructions**, 18 calls into the
+  loaded module (slot 0 answered by export[0] from
+  0x08067370), the parameter block at 0x04573C44 consumed,
+  the work-buffer guard installed (0x0456C9DC :=
+  0x04563020) — then a hardware-register configuration
+  fn (XIP 0x0805D92C) reads a peripheral block at
+  **0xC9010000 / 0xC9010400**, an MMIO window this core
+  does not model. That read is stream_init's new furthest
+  point: a peripheral-model gap, not a firmware-state
+  gap. The process entry re-driven from the loaded state
+  still stops fail-loud at 0x601514 (265 instructions
+  with a zeroed constructed ctx) — unchanged blocker.
+  **The word at RAM 0x046829E8 (0x0B74A0):** the kernel
+  function at 0x046829C8 is the RTOS port's task-switch
+  trace hook — called from the context-switch path just
+  after pxCurrentTCB is updated; it loads the incoming
+  task's name bytes (here "DTM_TASK", from the TCB at
+  +56) and calls a timestamped trace recorder (RAM
+  0x046820AC; GPT-counter ring buffer, disabled in this
+  state). The word sits between two stock FP encodings
+  (round.s before, moveqz.s after) in the FP-compare
+  row's one remaining unallocated slot (op1=0xB, op2=0;
+  movra occupies op2=14 of the same row) — a **vendor
+  TIE op** by the same posture as movra: Capstone 6 and
+  Ghidra's Sleigh both lack the encoding, and the census
+  coverage walker left the function's tail "opaque" at
+  exactly this word. Fields r=7, s=4, t=10. At the only
+  dynamically reached site all FP registers and branch
+  registers are zero and the op's register results are
+  **dead** (a7/f7 are never consumed before the hook
+  returns), so no semantics can be pinned from this site;
+  per the Task BG standard it is **not implemented** and
+  the core keeps failing loud on it. Settling observation
+  (unchanged in kind): a hardware differential — or a
+  symbolised build / the vendor TIE reference — at a
+  site where the op's result is observably consumed.
 - The per-frame **process entry** (0x08067608), driven via
   `callLive` with a deterministically constructed ctx (labelled as
   such: buffer bases at ctx+76/80/84 pointed at scratch RAM, shared

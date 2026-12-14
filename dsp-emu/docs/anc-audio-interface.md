@@ -34,7 +34,7 @@ as constants to hard-code from this document.
 | Mic-enum → device descriptor | `0x46590` | Names itself `anc_get_device_by_mic_enum` in its error path | PROVEN |
 | Per-device ANC parameter setters (×4 wrappers) | `0x2B0D8`, `0x2B0FC`, `0x2B120`, `0x2B148` | Reference `hal_audio_device_set_anc` name string | PROVEN (role) |
 
-### 1.2 Per-frame processing entry — **LOCATED (tranche 8); execution blocked at two localised points**
+### 1.2 Per-frame processing entry — **LOCATED (tranche 8); the vivid load is COMPLETE (Task BZ); execution blocked at the kernel MAC word and one unmodelled peripheral window**
 
 The dynamic step proposed in the previous pass has now been taken —
 the image boots under the Route E Xtensa core
@@ -173,7 +173,9 @@ registration structure was found in the image. Current state:
   allocator XIP `0x0803FE58`, prepares the load, status 5 =
   load in flight), then blocks on the semaphore. (4) The
   preloader's asynchronous copy/completion engine finishes
-  the load; the completion function (XIP `0x080402C4`) sets
+  the load; the completion function (XIP `0x08040324` —
+  Task BZ correction: `0x080402C4` is a byte inside a
+  region-iteration helper, fn `0x080402B4`) sets
   status 7 and invokes the stored callback
   **`hw_vivid_pt_load_library_callback`** (XIP `0x080679C0`),
   which obtains `p_export_parameters` by calling the loaded
@@ -211,7 +213,64 @@ registration structure was found in the image. Current state:
   work-buffer guard. stream_init's state is otherwise
   unchanged (1,711 instructions to the same fatal), and the
   process entry's state is unchanged (228 instructions to
-  the MAC word `0x601514` at `0x0806764A`, below). The process entry's first callee
+  the MAC word `0x601514` at `0x0806764A`, below).
+* **[COMPLETED — Task BZ] The asynchronous engine is a
+  descriptor queue; the load now completes in the
+  emulator (pinned by test).** The pisplit segment workers
+  (XIP `0x080407C8` / `0x080409A0`, called by the ELF
+  loader `0x080404E0`) copy nothing themselves: they
+  enqueue three copy descriptors into a HAL work queue
+  (object RAM `0x04545F40`, records at `0x04545F60`,
+  stride 0x20: {src, dst, len | flags<<24, completion,
+  type, sub, 0, ctx}) via the enqueue fn (RAM
+  `0x0427C334`), which also registers the queue's
+  dispatcher fn (RAM `0x0427C190`) with the HAL registry
+  at `0x04545E50`. DSO #00's records: text
+  `0x0806E90C -> 0x04691FA0` len `0x897C` (type 3); data
+  `0x08077288 -> 0x0456E4CC` len `0x5778` (type 3); a
+  0x140-byte prepared block `0x04547A5C -> 0x04573C44`
+  (type 2) whose dst is exactly PH1's end — the module's
+  parameter/default area. On hardware an asynchronous
+  engine executes the descriptors (no CPU copy routine
+  for them exists in the image — the Task BX state, where
+  the whole synchronous path leaves the regions zero, is
+  the proof); the dispatcher then invokes each record's
+  completion (XIP `0x08040324`) in turn; the completion
+  counts the three per-record counters, the last sets
+  status 5 -> 7, and the callback obtains the exports
+  via get_export (XIP `0x0804019C`) from the module's own
+  entry (handle+0x44) and gives library_load's semaphore
+  (RAM `0x04277A80`; waiter count 1 -> 0). **Drive:** from
+  the Task BX fault state the harness executes the three
+  descriptors exactly as queued (the firmware's own
+  src/dst/len read from queue memory — the one step
+  performed in the engine's place; no bytes invented) and
+  runs the firmware's own dispatcher three times (one
+  completion per dispatch, callback on the third).
+  Result: copies byte-exact against the ELF (0
+  mismatches), status 7, **export[0..6] = `0x04692A00,
+  0x04693D68, 0x04694588, 0x04694210, 0x046929F8,
+  0x046948A8, 0x04698B20`** (IRAM bias + vaddrs
+  A60/1DC8/25E8/2270/A58/2908/6B80). library_load's
+  blocked frame cannot resume under callLive (documented
+  design); its wake-up is the semaphore state above.
+  **stream_init from the completed load: 78,580
+  instructions** — slot 0 answered by the module's
+  export[0], 18 calls into the loaded module, the
+  parameter block at `0x04573C44` consumed, the
+  work-buffer guard installed (`0x0456C9DC :=
+  0x04563020`) — ending at a hardware-register
+  configuration fn (XIP `0x0805D92C`) that reads a
+  peripheral block at **`0xC9010000` / `0xC9010400`**, an
+  MMIO window the Xtensa core does not model: the new
+  furthest point is a peripheral-model gap, not a
+  firmware-state gap. The word at `0x046829E8` is
+  characterised but not settled (the RTOS task-switch
+  trace hook; a vendor TIE op in the FP-compare row's
+  op2=0 slot whose register results are dead at the only
+  dynamically reached site — full account in
+  xtensa-execution.md, Task BZ); it is not on this
+  drive's path and remains unimplemented, fail-loud. The process entry's first callee
   `0x04684B30` (the r=4 getter) executes end-to-end, and the
   process entry itself, driven with a deterministically
   constructed ctx (labelled as such), runs 228 instructions
@@ -243,9 +302,10 @@ the entry's MAC kernel can execute, and (b) a real stream-open
 sequence supplies the framework state the getters read — whose
 first missing piece, the hw_vivid_pt library load behind
 `hw_vivid_pt_default_function_parameter`, Task BX mapped and
-drove up to the preloader's asynchronous completion (above),
-without which the stream's own init fatals in its slot-0 call
-(the constructed ctx only proves the entry's prologue path). The audio
+Task BZ completed (above); stream_init now runs through the
+module's parameter phase to an unmodelled peripheral window
+at 0xC9010000, which is the next gap on that path (the
+constructed ctx only proves the entry's prologue path). The audio
 bridge (`emulator/audioBridge.ts`) therefore still fails honestly
 for the firmware processor instead of substituting the lab model.
 
@@ -522,12 +582,18 @@ not from this image.
    stream_init's slot 0 depends on. **Task BX resolution:** that
    step is the PISPLIT load of the hw_vivid_pt module (DSO #00,
    embedded at file `0x5A80C`) via the stream descriptor's load
-   callback (`0x08067AE0`) — the full path is mapped and driven
-   up to the preloader's asynchronous completion in §1.2; what
-   remains open is that completion (the word at RAM
-   `0x046829E8`, or a task-switching drive), after which the
-   load callback installs the module's exports and stream_init
-   can reach the port-assignment code this item needs.
+   callback (`0x08067AE0`) — **CLOSED (Task BZ)**: the
+   asynchronous engine is a descriptor queue (§1.2); the load
+   completes in the emulator, the callback installs the
+   module's exports, and stream_init runs 78,580 instructions
+   through the module's parameter phase, installs its
+   work-buffer guard, and stops at a hardware-register fn
+   (XIP `0x0805D92C`) reading the unmodelled peripheral block
+   at `0xC9010000`/`0xC9010400`. What remains open for this
+   item is a census-proven model of that peripheral window
+   (the CM4 programme's peripheral-model standard applies),
+   after which stream_init can reach the port-assignment
+   code this item needs.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
@@ -555,7 +621,20 @@ not from this image.
    function at RAM `0x046829C8`) — a new member of this item's
    family, in RTOS kernel code rather than the DSP image
    proper; Task BG's boot differential reached the same
-   address. Full account in §1.2. Still open: r=5 (strong [+2] zero-extending
+   address. Full account in §1.2. **Task BZ characterisation of
+   the `0x046829E8` word (`0x0B74A0`):** it sits in the RTOS
+   port's task-switch trace hook (fn at RAM `0x046829C8`),
+   between two stock FP encodings, in the FP-compare row's one
+   remaining unallocated slot (op1=0xB, op2=0 — the row where
+   movra occupies op2=14): a vendor TIE op whose register
+   results are dead at the only dynamically reached site (all
+   FP/branch registers zero; a7/f7 never consumed), so no
+   semantics is pinned and it stays unimplemented, fail-loud,
+   per the Task BG standard; the load drive does not need it
+   (the completion path runs through the descriptor queue's
+   dispatcher, §1.2). Settling it needs a hardware differential
+   or the vendor TIE reference at a site where its result is
+   consumed. Still open: r=5 (strong [+2] zero-extending
    hypothesis, undynamised), r=8 (register-op class; the
    load/store reading is refuted at the strongest site), r=9
    (register-op class; load/store readings excluded), and the

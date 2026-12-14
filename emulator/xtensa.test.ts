@@ -717,6 +717,154 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     expect(M.read(0x045451f0 + 7 * 4, 4)).toBe(0x0803f820);
   }, 120_000);
 
+  it("vivid library load completes: queue descriptors + dispatcher fire the callback and install the exports (Task BZ)", () => {
+    const { core, bytes } = segCore();
+    core.boot(3_000_000);
+    const M = core.memory;
+    const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
+    expect(r1.status).toBe("returned");
+    expect(r1.returnValue).toBe(6);
+    expect(core.callLive(0x0803fd50, [], { maxInstructions: 20_000_000 }).returnValue).toBe(0);
+    expect(core.callLive(0x08059574, [], { maxInstructions: 20_000_000 }).status).toBe("returned");
+    // Register-state snapshot at a coherent call boundary (before
+    // library_load). The semaphore-wait fault below freezes a
+    // half-completed RTOS context switch whose window ring holds a
+    // half-restored frame (its spill victim's a1 is ~0); that is
+    // callLive abandoned-context residue, not firmware state, so
+    // the post-load drives restore this snapshot and run against
+    // the completed MEMORY state only.
+    const snap = {
+      ar: new Uint32Array(core.arPhys), fr: new Uint32Array(core.fr), br: new Uint8Array(core.br),
+      sr: new Uint32Array(core.sr), ur: new Uint32Array(core.ur), pc: core.pc,
+      loopArmed: core.loopArmed, loopFallNext: core.loopFallNext,
+    };
+    const STATE = 0x0456dc80;
+    const insL = core.instructions;
+    const rl = core.callLive(0x08067ae0, [], { maxInstructions: 100_000_000 });
+    expect(rl.status).toBe("fault");
+    expect(rl.instructions - insL).toBe(10396);
+    expect(core.lastFault?.pc).toBe(0x046829e8);
+    const H = M.read(STATE + 8, 4);
+    expect(M.read(H + 0x64, 4)).toBe(5); // load in flight
+    // ---- The asynchronous engine, characterised (Task BZ): the
+    // pisplit segment workers do not copy anything themselves.
+    // They enqueue three copy descriptors into a HAL work queue
+    // (object at RAM 0x04545F40, records at 0x04545F60, stride
+    // 0x20: {src, dst, len|flags<<24, completion, type, sub, 0,
+    // ctx}) via the enqueue fn (RAM 0x0427C334), which also
+    // registers the queue's dispatcher fn (RAM 0x0427C190) with
+    // the HAL registry at 0x04545E50. On hardware an asynchronous
+    // engine executes the descriptors; the dispatcher then walks
+    // the queue and invokes each record's completion callback
+    // (XIP 0x08040324 — Task BX's cited 0x080402C4 is a region
+    // helper inside fn 0x080402B4, not the completion). The
+    // completion counts the three per-record counters (ctx =
+    // handle+0x78/+0x90/+0x9C blocks); the last one sets the
+    // handle status 5 -> 7 and calls the module callback.
+    const QB = 0x04545f60;
+    const recs: { src: number; dst: number; lenWord: number; cb: number; type: number; ctx: number }[] = [];
+    for (let i = 0; i < 3; i++) {
+      const b = QB + i * 0x20;
+      recs.push({
+        src: M.read(b, 4), dst: M.read(b + 4, 4), lenWord: M.read(b + 8, 4),
+        cb: M.read(b + 12, 4), type: M.read(b + 16, 4), ctx: M.read(b + 28, 4),
+      });
+    }
+    expect(recs[0]).toEqual({ src: 0x0806e90c, dst: 0x04691fa0, lenWord: 0x0000897c, cb: 0x08040324, type: 3, ctx: H + 0x78 });
+    expect(recs[1]).toEqual({ src: 0x08077288, dst: 0x0456e4cc, lenWord: 0x01005778, cb: 0x08040324, type: 3, ctx: H + 0x90 });
+    expect(recs[2]).toEqual({ src: 0x04547a5c, dst: 0x04573c44, lenWord: 0x02000140, cb: 0x08040324, type: 2, ctx: H + 0x9c });
+    // ---- Execute the descriptors exactly as queued (the one
+    // step the harness performs in the engine's place: the bytes
+    // moved are the firmware's own, to the firmware's own
+    // addresses, in the firmware's own lengths — no CPU copy
+    // routine for them exists anywhere in the image, which the
+    // Task BX state proves: the whole synchronous path left the
+    // regions zero). rec2's dst is exactly PH1's end: it installs
+    // the 0x140-byte prepared block the loader built at
+    // 0x04547A5C (the module's parameter/default area).
+    for (const r of recs) {
+      const len = r.lenWord & 0xffffff;
+      for (let o = 0; o < len; o += 4) M.write(r.dst + o, 4, M.read(r.src + o, 4));
+    }
+    // The copies are byte-exact against DSO #00's ELF segments.
+    const elfBase = 0x5a80c;
+    const ph0 = M.readBytes(0x04691fa0, 0x8979);
+    for (let i = 0; i < ph0.length; i++) expect(ph0[i]).toBe(bytes[elfBase + 0x100 + i]);
+    const ph1 = M.readBytes(0x0456e4cc, 0x5778);
+    for (let i = 0; i < ph1.length; i++) expect(ph1[i]).toBe(bytes[elfBase + 0x8a7c + i]);
+    // The module's entry points (handle+0x3C = ELF entry 0x384,
+    // handle+0x44 = vaddr 0x320) now hold real code.
+    expect(M.read(M.read(H + 0x3c, 4), 4)).toBe(0x31004136);
+    expect(M.read(M.read(H + 0x44, 4), 4)).toBe(0x81008136);
+    // ---- Run the firmware's own dispatcher. Each invocation
+    // dispatches exactly one record's completion in this state;
+    // the third fires the module callback, which obtains the
+    // exports from the module's own entry (via get_export,
+    // XIP 0x0804019C) and gives library_load's semaphore
+    // (RAM 0x04277A80; the semaphore's waiter count drops 1 -> 0 —
+    // the blocked callLive frame itself cannot resume, by
+    // callLive's documented design).
+    const SEM = M.read(STATE + 4, 4);
+    expect(M.read(SEM + 0x24, 4)).toBe(1);
+    const countCalls = (from: number, target: number) =>
+      core.callLog.slice(from).filter((c) => c.target === target).length;
+    for (let i = 0; i < 3; i++) {
+      const base = core.callLog.length;
+      core.callLive(0x0427c190, [0x04545f40], { maxInstructions: 20_000_000 });
+      expect(countCalls(base, 0x08040324)).toBe(1); // one completion per dispatch
+      expect(countCalls(base, 0x080679c0)).toBe(i === 2 ? 1 : 0); // callback on the last
+      expect(M.read(H + 0x64, 4)).toBe(i === 2 ? 7 : 5);
+    }
+    expect(M.read(SEM + 0x24, 4)).toBe(0); // waiter woken by the callback's give
+    // Exports installed: the module's own IRAM pointers replace
+    // the not-loaded stub in all seven slots (IRAM bias
+    // 0x04691FA0 + ELF vaddrs A60/1DC8/25E8/2270/A58/2908/6B80).
+    expect([0, 1, 2, 3, 4, 5, 6].map((i) => M.read(0x045451f0 + i * 4, 4)))
+      .toEqual([0x04692a00, 0x04693d68, 0x04694588, 0x04694210, 0x046929f8, 0x046948a8, 0x04698b20]);
+    // ---- stream_init from the completed load (register snapshot
+    // restored; memory carries the load). Slot 0 is now answered
+    // by the module's export[0]: stream_init runs 78,580
+    // instructions (Task BX: 1,711 to the stub's fatal), makes 18
+    // calls into the loaded module, consumes the parameter block
+    // installed at 0x04573C44, and installs its full-adapt work
+    // buffer guard (0x0456C9DC := 0x04563020). It then reaches a
+    // hardware-register configuration fn (XIP 0x0805D92C) that
+    // reads/writes a peripheral block at 0xC9010000/0xC9010400 —
+    // an MMIO window the Xtensa core does not model; that read
+    // is the new furthest point (a peripheral-model gap, not a
+    // firmware-state gap).
+    core.arPhys.set(snap.ar); core.fr.set(snap.fr); core.br.set(snap.br);
+    core.sr.set(snap.sr); core.ur.set(snap.ur); core.pc = snap.pc;
+    core.loopArmed = snap.loopArmed; core.loopFallNext = snap.loopFallNext;
+    const insS = core.instructions;
+    const callBase = core.callLog.length;
+    const rs = core.callLive(0x08067368, [], { maxInstructions: 20_000_000 });
+    expect(rs.status).toBe("fault");
+    expect(rs.instructions - insS).toBe(78580);
+    expect(String(rs.faultInfo)).toContain("0xc9010000");
+    const myCalls = core.callLog.slice(callBase);
+    const intoModule = myCalls.filter((c) => c.target >= 0x04691fa0 && c.target < 0x0469a920);
+    expect(intoModule.length).toBe(18);
+    expect(intoModule[0].target).toBe(0x04692a00); // export[0] answers slot 0
+    expect(intoModule[0].from).toBe(0x08067370);
+    expect(M.read(0x0456c9dc, 4)).toBe(0x04563020); // work-buffer guard installed
+    // ---- The process kernel (XIP 0x08067608) from the loaded
+    // state, with the same labelled constructed-ctx discipline as
+    // the earlier pin (zeroed scratch ctx; the kernel's real ctx
+    // is built by stream_init's framework, which has not run):
+    // it still stops fail-loud at the unidentified TIE MAC word
+    // 0x601514 — a separate blocker, not guessed here.
+    const KCTX = 0x04561000;
+    for (let o = 0; o < 0x200; o += 4) M.write(KCTX + o, 4, 0);
+    const insK = core.instructions;
+    const rk = core.callLive(0x08067608, [KCTX], { maxInstructions: 5_000_000 });
+    expect(rk.status).toBe("fault");
+    expect(rk.instructions - insK).toBe(265); // zeroed ctx; the 228 pin in the ANC describe uses a differently primed ctx
+    expect(core.lastFault?.pc).toBe(0x0806764a);
+    expect(core.lastFault?.mnemonic).toBe("unknown");
+    expect(M.read(0x0806764a, 4) & 0xffffff).toBe(0x601514);
+  }, 120_000);
+
   it("density-group proofs on the real image: setter (r=6), strtol battery (r=2 + LOOP), interleave/deinterleave (r=3/r=7)", () => {
     const { core } = segCore();
     core.boot(3_000_000);
