@@ -1337,6 +1337,250 @@ scratch result about the wall's composition, not a
 genuine furthest point. The genuine furthest point
 remains the line-501 park at instruction 9,935,675.
 
+## Task BP — more decoder defects behind the wall; the genuine pin moves
+
+The post-wall survey below began as exploration and immediately
+produced class-(b) evidence: four further decoder defect groups,
+all on instructions the firmware executes constantly, all proven
+against assembler ground truth (and, for the QADD family,
+Unicorn). All four are fixed in `emulator/cm4.ts` with regression
+tests in `emulator/cm4.test.ts`.
+
+1. **Branch encodings eaten by the MOVW/MOVT and bitfield
+   templates.** exec32's MOVW/MOVT dispatch matched on hw0 alone;
+   a BL/B.W whose imm10 matches the MOV patterns (hw0[7:4] =
+   0100/1100 with hw0[9:8] = 10) executed as a MOVW/MOVT into r15,
+   whose write the step logic then discarded — the branch
+   silently never happened. The discriminator is hw1[15]:
+   MOVW/MOVT carry imm3 at hw1[14:12], so bit 15 is a template 0
+   for them, while every B.W/BL encoding has hw1[15] = 1
+   (assembler: movw F241 2534 / movt F2C1 2534 vs bl F000 F804 /
+   b.w F000 B802). The F300 bitfield block (SSAT/USAT/SBFX/BFI/
+   UBFX) carries the same template bit and got the same gate.
+   Proof from the boot itself (ring-buffer trace): at
+   instruction 9,917,376 the vfprintf core fetched `bl memchr`
+   at flash 0x083082C6 (F6C2 FF6B; true target 0x081CB1A0) and
+   the next executed instruction was the fall-through — memchr
+   never ran (see the survey for what that did to the
+   formatter).
+2. **The MOVW/MOVT immediate's i bit was read from hw1[15]**
+   (a template 0) instead of hw0[10], so every MOVW/MOVT whose
+   imm16 has bit 11 set decoded with that bit cleared
+   (assembler: movw r0,#0x800 = F640 0000; the pre-fix core
+   produced 0). The DP-immediate block already read i from
+   hw0[10]; the MOVW/MOVT block was the odd one out.
+3. **The FA page's parallel add/subtract group was
+   misdispatched.** No instruction in the core ever set APSR GE
+   except the xPSR load path, and the page's sub-dispatch
+   conflated the parallel group with the QADD/REV/SEL/CLZ rows:
+   UADD8 executed as QDSUB, SADD16 as REVSH, SASX as SEL, and
+   the SUB8/SUB16/SAX rows threw UndefinedInstruction. The
+   parallel group is now implemented (rows 8/9/A/C/D/E =
+   ADD8/ADD16/ASX/SUB8/SUB16/SAX; variant in hw1[6:4] = S/SQ/
+   SH/U/UQ/UH; hw1[7] = 0 discriminates against QADD-32, REV,
+   SEL and CLZ, which all carry hw1[7:4] in 8..B), with GE set
+   per lane by the plain and halving forms and Q set by any
+   clamped saturating lane. The memchr bench below is the
+   in-firmware witness: its word-at-a-time path (n ≥ 16) is
+   exactly the UADD8/SEL idiom.
+4. **The QADD family was wrong three ways.** The op map had
+   QDADD and QSUB swapped (hw1[7:4] 9 = QDADD, A = QSUB); the
+   operand fields are the reverse of the page's other rows —
+   the syntax's first operand sits in hw1[3:0], the second in
+   hw0[3:0] (assembler: qsub r0,r1,r2 = FA82 F0A1; Unicorn:
+   r1=10, r2=3 → 7, and QDADD doubles the *second* operand:
+   r1=1, r2=2 → 5); and satAdd/satSub computed their bounds
+   with `(1 << 31)`, which is −2³¹ in JS, inverting max/min so
+   every 32-bit saturating op returned 0x7FFFFFFF regardless
+   of operands. Bounds now use 2**(bits−1).
+
+**The genuine pin moved — the swallowed branch was on the
+genuine path.** The first divergent instruction is at
+1,422,395: the `bls.w` at flash 0x08261BD8 in main's registry
+loop (F240 8085, after `cmp r4, #15`) executed pre-fix as
+MOVW r0, #0x85 on every iteration, so the loop's back-edge
+never fired and the loop exited by its fall-through path
+instead. With the branch honoured the trajectory is: chain
+entry 9,777,843 (+299), reader-4 entry 9,882,214, assert
+entry 9,925,169, fault event at cycle 21,645,207, park at
+**instruction 9,936,039 (cycle 21,668,516)** — the same
+line-501 assert, the same deliberate crash (exc 6 at
+0xFFFFFFF1), the same WFI at 0x082676D0 in ipsr 6, 9 channel
+sends, host-init count 1, log-level byte 4, registry
+searches unchanged (first hits 1,421,852 / 1,421,899; the
+divergence is after them). `bootregion.test.ts` is re-pinned
+with this reason recorded inline. The i-bit and QADD fixes
+provably do not move the genuine trajectory (bit-identical
+counts before/after: no i-bit MOVW/MOVT result and no QADD-32
+result feeds this trajectory's control flow before the
+wall), and the erased-configuration pins in cm4.test.ts are
+unchanged (that path never reaches main's loop).
+
+**Milestone correction.** The Phase-3 instrument's
+host-init entry breakpoint (0x04000120) fires exactly once
+in the genuine boot, at instruction 9,925,467 with LR
+0x040002B3 — *after* the assert entry: it is the fatal
+handler re-dispatching host-init on a fresh stack, not a
+bring-up entry. It never fires during bring-up in either
+configuration, and under synthetic state (below) its count
+is 0 because the handler path differs. The log-level byte's
+pinned value 4 is likewise a crash-path artefact of the
+same window; during bring-up it reads 1.
+
+**Regression coverage.** cm4.test.ts gains a Task BP block:
+the two far-BL template collisions (MOVT-pattern F2C0 F87E,
+F300-page F300 F87E), the genuine F240 8085 taken/not-taken
+(the not-taken run also proves no register is written),
+genuine MOVW/MOVT/BFI/SBFX still executing, the i-bit case
+(F640 0000), UADD8/USUB8/SADD8 result+GE, SEL-after-UADD8,
+SADD16≠REVSH, SASX≠SEL, QADD8 saturation with Q set and GE
+preserved, SHADD8, UQADD16, UHADD16 (both GE cases), and
+QDADD/QSUB in Unicorn-verified operand order. A corpus test
+runs the genuine memchr (flash 0x081CB1A0) over the
+formatter's character table (0x0833883C): ('#',5)→base,
+('X',5)→NULL, (' ',5)→base+4, (0,5)→NULL, (0,6)→base+5,
+('g',16)→base+12 (the word path), (0xFF,5)→NULL — all pass
+on the fixed core; the n=16 case returned base+4 pre-fix.
+
+## Task BP survey — post-wall boot under synthetic factory state (EXPLORATORY)
+
+Everything in this section was measured under
+`useSyntheticFactoryState()` (Task BO's labelled fill). It
+is exploration: none of it is evidence about genuine
+hardware behaviour, and no pin is based on it.
+
+**The pre-fix trajectory was a decoder artefact, and the
+earlier scratch result is superseded.** On the pre-fix core
+the synthetic boot "ran the full 120M-cycle budget" (the
+Task BO addendum's scratch result) because the formatter
+never returned: with the `bl memchr` swallowed (defect 1),
+the vfprintf core's specifier loop read its table pointer
+as a permanent "found" and walked the format pointer
+byte-by-byte past the end of the "%X" string, through the
+rodata and the whole XIP window — 5,179,474 bytes at ~13
+instructions each — until a read from unmapped 0x08800000
+raised a BusFault at cycle 140,833,302 and the handler
+parked the core at instruction 77,306,442 (ipsr 5). That
+walk was the emulator's defect, not firmware behaviour.
+
+**Post-fix trajectory (the survey proper).** The wall is
+reached inside the first budget step (the 500M and 2G steps
+were never needed): the core parks at instruction
+**9,996,503** (fault event at cycle 21,774,219). Sequence:
+the pre-wall trajectory is bit-identical to the genuine
+boot through the init chain (entry 9,777,843); the checked
+storage readers now pass — the run's only two checked-
+wrapper calls are offset 0x33 (3 bytes, instruction
+9,820,799) and offset 0x1A3 (1 byte, 9,882,224 — reader 4,
+the genuine wall, passes because the synthetic byte is not
+0xFF). Channel sends 10 and 11 fire at 9,910,851 and
+9,914,247 (both from LR 0x081D15AF, the same caller as seven
+of the first nine). At 9,917,311 the format shim is called
+with format "%X" and argument 0x2000 — and now completes
+(memchr works; the formatted text is the hex key "2000").
+Immediately after, a **verify step** (flash 0x081D4CD8,
+called from 0x081D54F5 at 9,917,594) looks the key up and
+asserts fatally when the lookup fails: the module assert
+stub (0x081D0F54) is entered at 9,964,097 and the common
+reporter at 9,985,658 — line 501 and the same module
+strings (0x0600411D / 0x060040ED) as the calibration assert,
+because the stub is the module's single assert site. The
+handler crashes by design (exc 6 at 0xFFFFFFF1) and parks
+in the same WFI at 0x082676D0, ipsr 6.
+
+**The verify, characterised.** The verify function reads an
+item through the NVDM module's by-name search (worker
+0x81E7B60, "[nvdm] search_data_item_by_name"): group
+"AB15", item name = the key formatted %X ("2000"), and
+requires the item to exist with size 6 (its success path
+then calls the sibling accessor 0x81E63E0). The item
+**exists in the image**: the stock NVDM segment holds 320
+AB15 records (serials 1–320, one per name), and "2000" is
+serial 222, a complete 6-byte record (data
+`01 FF 00 00 68 10`) at segment offset 0x9FD0. But the
+search never reaches the flash layer from this call path:
+it consults a RAM-side area table (context at 0x14230368;
+the area count [ctx+4] = 2 is written once, at instruction
+2,683,112 during NVDM init, and never changes — watchpoint-
+proven), its per-area flash find (0x81E6504) is not entered
+from this call, and a bench of the lookup shim at
+instruction ~9.906M returns −4 (not found) for *every* key
+tried — 3901, F202, F203, E10A, 2000, FC06, E1E0 — at
+identical cost (14,719 instructions). No write-side shim of
+this layer is called anywhere in the boot, so nothing
+stages the item between init and the verify.
+
+**Classification: not a missing model; not proven genuine
+behaviour.** No modelled interface is implicated — the
+failing lookup is served (and refused) entirely inside the
+firmware's own RAM structures, which its own init fully
+built; that rules out class (b). Two candidate mechanisms
+remain, and corpus evidence cannot separate them: (i) an
+earlier chain step, driven by genuine factory data, gates
+or stages this verify's item — in which case the wall is a
+class-(c) synthetic-state artefact in effect; (ii) the
+verify expects first-boot/factory provisioning state that
+an update image's NVDM does not carry — the same
+missing-input family as the security registers, one layer
+up. The settling observation is the same as the genuine
+wall's: run this survey with a genuine security-register
+capture loaded; if the verify still parks, identify the
+verify caller's gating condition (the chain step at
+0x081D54F5 and the search's stack-arg contract) from a
+symbolised build or a hardware trace.
+
+**The survey's four questions, answered.**
+- *Does host-init complete under synthetic state?* No. It
+  passes the calibration readers and parks ~82K
+  instructions later on the factory-item verify. What marks
+  completion (chain return / task exit / a state flag) is
+  still unidentified — it lies past this wall.
+- *Does the firmware reach a steady state?* Not reached:
+  no RTOS idle, no timer-only activity; the trajectory ends
+  in the assert handler's WFI park (ipsr 6), distinguishable
+  from an idle-task WFI (thread mode, ipsr 0).
+- *Phase-3 counts?* Suspects stay 0/0/0 throughout, as
+  expected without a host. Channel sends reach **11**
+  (9 pre-wall + the 2 above) and never move again.
+- *Is there a point where the boot waits for external
+  input?* Not reached. The virtual-host boundary is still
+  ahead, behind both the genuine security registers and
+  this verify.
+
+## The road to a running stack (Task BP, ordered)
+
+1. **[genuine-path] Capture the security registers.** 768
+   bytes of factory state via an external SPI read of the
+   physical part (Task BO proved no host route exists).
+   Loaded into the machine's store, the genuine boot
+   proceeds on genuine state past the line-501 wall.
+2. **[genuine-path] Settle the AB15/"2000" verify.** With
+   genuine factory state loaded, re-run: if the verify
+   passes, mechanism (i) held and the road continues; if it
+   still parks, the missing piece is provisioning state or
+   a load step, to be characterised via the verify caller's
+   chain and the by-name search's contract. The item's
+   bytes already exist in the image — the gap is state,
+   not content.
+3. **[genuine-path] Complete host-init.** The remaining
+   chain steps run to the init task's end; identify the
+   completion marker (chain return, task exit, or a state
+   flag) as it is passed.
+4. **[genuine-path] Steady state, then a virtual host.**
+   Characterise the RTOS idle (task set, timer cadence),
+   then Phase 2/3: a virtual host for the connection
+   lifecycle, where the Phase-3 suspects' first hits become
+   the double-connection reproduction evidence.
+5. **[exploration-only] Nothing past the verify is known
+   under synthetic state**, and no deeper synthetic probing
+   is planned: hand-staging the item would manufacture the
+   very state under study. The survey method stays
+   genuine-inputs-or-labelled-fill.
+6. **[noted, not blocking] USAD8 (0xFB77) remains
+   unimplemented** and fails loud (UndefinedInstruction);
+   no observed trajectory on either core configuration
+   executes it.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -1404,7 +1648,9 @@ it as the factory-config reader's verdict on the blank
 security-register space — the pins are unchanged), the single
 fault event at address 0xFFFFFFF1 (the assert handler's
 deliberate crash store), and the furthest-point pin (halted
-in WFI at 9,935,675 instructions, pc 0x082676D0, ipsr 6).
+in WFI at 9,936,039 instructions, pc 0x082676D0, ipsr 6 —
+re-pinned by Task BP after the swallowed-`bls.w` decoder
+fix; see the Task BP section above).
 cm4.test.ts also pins the Task BL S605 placement and boot:
 the loaded S605 image serves the Reset_Handler's first word
 at 0x081CA000 and the real 0xD005 halfword at CM4+0x3B0

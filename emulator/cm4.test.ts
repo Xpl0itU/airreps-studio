@@ -426,6 +426,160 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
   });
 });
 
+describe("cm4 decoder: branch/template collisions + FA-page parallel group (Task BP)", () => {
+  // All 32-bit encodings below are arm-none-eabi-as output for the named
+  // instruction (r0, r1, r2 forms unless noted), not hand-derived bits.
+  const plant = (mem: Map<number, number>, addr: number, bytes: number[]) => bytes.forEach((b, i) => mem.set(addr + i, b));
+
+  it("BL whose hw0 matches the MOVT template still branches", () => {
+    // bl +0x2C0100 encodes as F2C0 F87E: hw0 & 0xFBF0 == 0xF2C0 (the MOVT
+    // template). MOVW/MOVT carry imm3 at hw1[14:12], so hw1[15] is a
+    // template 0 for them; every B.W/BL has hw1[15]=1. The pre-fix core
+    // dispatched on hw0 alone and executed this BL as a MOVT into r8,
+    // falling through.
+    const { core, mem } = makeCore([...W32(0xf2c0, 0xf87e), ...W(0x20ee), ...W(0x4770)]);
+    plant(mem, 0x2c1100, [...W(0x2042), ...W(0xe7fe)]); // target: movs r0,#0x42 ; b .
+    core.run({ maxCycles: 100 });
+    expect(core.r[0]).toBe(0x42);
+  });
+
+  it("BL whose hw0 is in the F300 bitfield page still branches", () => {
+    // bl +0x300100 encodes as F300 F87E (hw1[15]=1); the pre-fix core
+    // routed it into the SSAT/USAT/bitfield block, whose templates all
+    // carry hw1[15]=0.
+    const { core, mem } = makeCore([...W32(0xf300, 0xf87e), ...W(0x20ee), ...W(0x4770)]);
+    plant(mem, 0x301100, [...W(0x2042), ...W(0xe7fe)]); // target: movs r0,#0x42 ; b .
+    core.run({ maxCycles: 100 });
+    expect(core.r[0]).toBe(0x42);
+  });
+
+  it("the genuine bls.w F240 8085 (main's registry loop) honours its condition", () => {
+    // The exact encoding at flash 0x08261BD8: cmp r4,#15 ; bls.w +0x10A.
+    // hw0 & 0xFBF0 == 0xF240 (the MOVW template): the pre-fix core ran it
+    // as MOVW r0, #0x85 every iteration and never took the loop branch.
+    const taken = makeCore([...W(0x2402), ...W(0x2c0f), ...W32(0xf240, 0x8085), ...W(0x21ee), ...W(0x4770)]);
+    plant(taken.mem, 0x1112, [...W(0x2142), ...W(0xe7fe)]); // target (insn at 0x1004, T3 offset +0x10A): movs r1,#0x42 ; b .
+    taken.core.run({ maxCycles: 100 });
+    expect(taken.core.r[1]).toBe(0x42);
+
+    const skipped = makeCore([...W(0x2414), ...W(0x2c0f), ...W32(0xf240, 0x8085), ...W(0x21ee), ...W(0x4770)]);
+    skipped.core.r[0] = 0xdeadbeef;
+    skipped.core.run({ maxCycles: 100 });
+    expect(skipped.core.r[1]).toBe(0xee); // fell through
+    expect(skipped.core.r[0]).toBe(0xdeadbeef); // and wrote no register
+  });
+
+  it("genuine MOVW/MOVT (hw1 bit15 = 0) still execute, with the i bit from hw0[10]", () => {
+    const { core } = makeCore([...W32(0xf242, 0x5034), ...W32(0xf6ca, 0x30cd), ...W(0x4770)]);
+    core.run({ maxCycles: 100 });
+    expect(core.r[0]).toBe(0xabcd2534); // movw r0,#0x2534 ; movt r0,#0xABCD
+    // movw r0, #0x800 = F640 0000: the immediate's bit 11 lives at
+    // hw0[10]; reading it from hw1[15] (a template 0) decoded this as 0.
+    const iBit = makeCore([...W32(0xf640, 0x0000), ...W(0x4770)]);
+    iBit.core.run({ maxCycles: 100 });
+    expect(iBit.core.r[0]).toBe(0x800);
+  });
+
+  it("genuine BFI/SBFX (F300 page, hw1 bit15 = 0) still execute", () => {
+    const bfi = makeCore([...W32(0xf361, 0x100b), ...W(0x4770)]); // bfi r0, r1, #4, #8
+    bfi.core.r[0] = 0; bfi.core.r[1] = 0xab;
+    bfi.core.run({ maxCycles: 100 });
+    expect(bfi.core.r[0]).toBe(0xab0);
+    const sbfx = makeCore([...W32(0xf341, 0x1007), ...W(0x4770)]); // sbfx r0, r1, #4, #8
+    sbfx.core.r[1] = 0xf80;
+    sbfx.core.run({ maxCycles: 100 });
+    expect(sbfx.core.r[0]).toBe(0xfffffff8);
+  });
+
+  const runPair = (enc: [number, number], r1: number, r2: number) => {
+    const { core } = makeCore([...W32(enc[0], enc[1]), ...W(0x4770)]);
+    core.r[1] = r1; core.r[2] = r2;
+    core.run({ maxCycles: 50 });
+    return core;
+  };
+
+  it("UADD8/USUB8 compute per-byte lanes and set GE per lane", () => {
+    const a = runPair([0xfa81, 0xf042], 0xff028001, 0x02030401); // uadd8 r0, r1, r2
+    expect(a.r[0]).toBe(0x01058402);
+    expect(a.ge).toBe(0b1000); // only the top lane carries
+    const s = runPair([0xfac1, 0xf042], 0x02030401, 0x01020304); // usub8 r0, r1, r2
+    expect(s.r[0]).toBe(0x010101fd);
+    expect(s.ge).toBe(0b1110); // only the bottom lane borrows
+  });
+
+  it("SADD8 sets GE from the signed lane result", () => {
+    const c = runPair([0xfa81, 0xf002], 0x000000fe, 0x00000001); // sadd8: -2 + 1 = -1 in lane 0
+    expect(c.r[0]).toBe(0x000000ff);
+    expect(c.ge).toBe(0b1110);
+  });
+
+  it("SEL after UADD8 picks bytes by GE (the memchr word-path idiom)", () => {
+    const { core } = makeCore([...W32(0xfa81, 0xf342), ...W32(0xfaa4, 0xf085), ...W(0x4770)]);
+    core.r[1] = 0xff028001; core.r[2] = 0x02030401; // uadd8 r3, r1, r2 -> GE = 0b1000
+    core.r[4] = 0xaaaaaaaa; core.r[5] = 0xbbbbbbbb; // sel r0, r4, r5
+    core.run({ maxCycles: 50 });
+    expect(core.r[3]).toBe(0x01058402);
+    expect(core.r[0]).toBe(0xaabbbbbb); // only the top byte comes from r4
+  });
+
+  it("SADD16 is not REVSH and SASX is not SEL", () => {
+    const a = runPair([0xfa91, 0xf002], 0x00010002, 0x00010001); // sadd16 r0, r1, r2
+    expect(a.r[0]).toBe(0x00020003);
+    expect(a.ge).toBe(0b1111);
+    const x = runPair([0xfaa1, 0xf002], 0x00020003, 0x00040005); // sasx: lo = 3-4, hi = 2+5
+    expect(x.r[0]).toBe(0x0007ffff);
+    expect(x.ge).toBe(0b1100);
+  });
+
+  it("QADD8 saturates, sets Q, and leaves GE unchanged", () => {
+    const { core } = makeCore([...W32(0xfa81, 0xf342), ...W32(0xfa81, 0xf012), ...W(0x4770)]);
+    core.r[1] = 0xff028001; core.r[2] = 0x02030401; // uadd8 r3, r1, r2 -> GE = 0b1000
+    core.step();
+    core.r[1] = 0x7f7f7f7f; core.r[2] = 0x01010101; // qadd8 r0, r1, r2
+    core.step();
+    expect(core.r[0]).toBe(0x7f7f7f7f);
+    expect(core.q).toBe(true);
+    expect(core.ge).toBe(0b1000);
+  });
+
+  it("SHADD8 halves the signed lane sums and sets GE from the unhalved sum", () => {
+    const c = runPair([0xfa81, 0xf022], 0x02040608, 0x01020304); // shadd8 r0, r1, r2
+    expect(c.r[0]).toBe(0x01030406);
+    expect(c.ge).toBe(0b1111);
+  });
+
+  it("UQADD16 saturates the overflowing halfword and sets Q", () => {
+    const c = runPair([0xfa91, 0xf052], 0xffff0001, 0x00010002); // uqadd16 r0, r1, r2
+    expect(c.r[0]).toBe(0xffff0003);
+    expect(c.q).toBe(true);
+  });
+
+  it("UHADD16 averages and sets GE pairs on carry", () => {
+    const a = runPair([0xfa91, 0xf062], 0x00030005, 0x00010003); // uhadd16 r0, r1, r2
+    expect(a.r[0]).toBe(0x00020004);
+    expect(a.ge).toBe(0);
+    const b = runPair([0xfa91, 0xf062], 0xffff0000, 0xffff0000);
+    expect(b.r[0]).toBe(0xffff0000);
+    expect(b.ge).toBe(0b1100);
+  });
+
+  it("QDADD doubles the second operand; QSUB subtracts in syntax order (map and field order were both wrong)", () => {
+    // Unicorn ground truth: qdadd r1=1, r2=2 -> 5 (1 + 2*2);
+    // qsub r1=10, r2=3 -> 7. The QADD family encodes its first operand
+    // in hw1[3:0] and its second in hw0[3:0] — the reverse of the
+    // parallel rows — and hw1[7:4] 9/A are QDADD/QSUB (the previous
+    // map had them swapped).
+    const d = runPair([0xfa82, 0xf091], 1, 2); // qdadd r0, r1, r2
+    expect(d.r[0]).toBe(5);
+    const dSat = runPair([0xfa82, 0xf091], 0x40000000, 0x40000000);
+    expect(dSat.r[0]).toBe(0x7fffffff); // sat(0x40000000 + sat(2*0x40000000))
+    const s = runPair([0xfa82, 0xf0a1], 10, 3); // qsub r0, r1, r2
+    expect(s.r[0]).toBe(7);
+    const sSat = runPair([0xfa82, 0xf0a1], 0x80000000, 0x00000001);
+    expect(sSat.r[0]).toBe(0x80000000); // sat(-2^31 - 1)
+  });
+});
+
 describe("aes128 (harness-boundary substitute)", () => {
   it("matches the FIPS-197 vector", () => {
     const key = Uint8Array.from({ length: 16 }, (_, i) => i);
@@ -461,6 +615,33 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
   it("scatter_copy leaf copies byte-exactly", () => {
     const raw = new Uint8Array(readFileSync(RAW_865));
     expect(benchScatterCopy(raw).verified).toBe(true);
+  });
+
+  it("memchr (flash 0x081CB1A0) over the formatter's tables, incl. the word path (Task BP)", () => {
+    // The vfprintf core classifies format bytes with memchr over the
+    // character table at flash 0x0833883C ("#-0+ \0hlL\0efgEFG\0+-\0xX\0...").
+    // Two decoder defects once broke it in-boot: a BL into memchr whose
+    // hw0 matched the MOVT template never branched, and UADD8 (the
+    // word-at-a-time scan's compare step) executed as QDSUB. These cases
+    // pin both paths against the genuine function on the genuine table.
+    const pkg = new Uint8Array(readFileSync(PKG_865));
+    const raw = new Uint8Array(readFileSync(RAW_865));
+    const m = new Ab1571Machine();
+    m.loadImage(pkg, raw);
+    const T = 0x0833883c, MEMCHR = 0x081cb1a0;
+    const cases: Array<[number, number, number]> = [
+      [0x23, 5, T],       // '#' -> first table byte
+      [0x58, 5, 0],       // 'X' is past the n=5 window -> NULL
+      [0x20, 5, T + 4],   // ' ' -> table + 4
+      [0x00, 5, 0],       // NUL at index 5 is outside n=5 -> NULL
+      [0x00, 6, T + 5],   // ... and inside n=6 -> table + 5
+      [0x67, 16, T + 12], // 'g', n=16 -> the word-at-a-time path (UADD8/SEL)
+      [0xff, 5, 0],       // absent byte -> NULL
+    ];
+    for (const [ch, n, expectVal] of cases) {
+      const r = m.core.callFunction(MEMCHR, [T, ch, n], { sp: 0x04030000, maxCycles: 100000 });
+      expect(r.r0).toBe(expectVal);
+    }
   });
 
   it("verified loader accepts the stock package and rejects a corrupted segment", () => {

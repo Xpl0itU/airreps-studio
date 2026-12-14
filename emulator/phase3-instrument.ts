@@ -98,6 +98,26 @@
  * functions as they are characterised, and the suspects'
  * first hits become the reproduction evidence.
  *
+ * STATE (2026-12-14, Task BP): the genuine furthest point
+ * was RE-PINNED to instruction 9,936,039 (cycle 21,668,516)
+ * after a decoder fix: the core had executed the `bls.w`
+ * at flash 0x08261BD8 in main's registry loop (F240 8085,
+ * whose hw0 matches the MOVW template) as a MOVW into r0,
+ * so the loop back-edge never fired. The wall itself is
+ * unchanged (same line-501 assert, entered at instruction
+ * 9,925,169; same crash park). Milestone correction: this
+ * instrument's host_init_entry hit (0x04000120, count 1)
+ * fires at instruction 9,925,467 with LR 0x040002B3 — it
+ * is the fatal-assert handler RE-DISPATCHING host-init on
+ * a fresh stack, not a bring-up entry; the milestone never
+ * fires during bring-up in either the genuine or the
+ * synthetic-factory-state configuration. The Task BP
+ * synthetic-state survey (EXPLORATORY, docs/fault-
+ * model.md) passes the calibration readers, reaches 11
+ * channel sends, and parks on a second line-501 assert
+ * (the AB15/"2000" factory-item verify) at instruction
+ * 9,996,503; suspects remain 0 throughout.
+ *
  * Usage: node phase3-instrument.mjs [budgetCycles]
  * (bundle with esbuild like the other emulator tools).
  */

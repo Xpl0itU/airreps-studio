@@ -257,16 +257,26 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // registers (opcode 0x48; register 2, byte 0xA3) — a
     // factory-programmed space the corpus does not hold, so
     // the modelled part is blank and the byte is genuinely
-    // 0xFF. The assert is entered at instruction 9,924,870;
+    // 0xFF. The assert is entered at instruction 9,925,169;
     // the handler deliberately crashes (store to 0xFFFFFFF1
     // — the single fault event) and the core parks in the
     // handler's WFI at flash 0x082676D0 in the UsageFault
-    // context (ipsr 6) at instruction 9,935,675 — long before
+    // context (ipsr 6) at instruction 9,936,039 — long before
     // the 120M-cycle budget, so the count is exact. See
     // docs/fault-model.md (Task BN addendum).
+    // RE-PINNED by Task BP (was 9,935,675 / assert entry
+    // 9,924,870): the decoder ate the `bls.w` at flash
+    // 0x08261BD8 in main's registry loop (F240 8085 matches
+    // the MOVW template in hw0) as a MOVW into r0, so the
+    // loop's back-edge never fired; with the branch honoured
+    // the loop iterates as written and the same wall is
+    // reached 364 instructions later (cycle 21,668,516).
+    // Every qualitative pin is unchanged: same assert, same
+    // fault event, same park address/context, host-init
+    // entry count 1, log-level byte 4.
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBe("wfi");
-    expect(m.core.instructions).toBe(9_935_675);
+    expect(m.core.instructions).toBe(9_936_039);
     expect(m.core.pc).toBe(0x082676d0);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);

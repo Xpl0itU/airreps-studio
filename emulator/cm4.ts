@@ -748,9 +748,27 @@ export class Cm4Core {
     const rn = hw0 & 0xf, rd = (hw1 >> 8) & 0xf, rm = hw1 & 0xf;
     const sBit = (hw0 >> 4) & 1;
 
-    // MOVW / MOVT
-    if ((hw0 & 0xfbf0) === 0xf240 || (hw0 & 0xfbf0) === 0xf2c0) {
-      const imm16 = (((hw0 & 0xf) << 12) | (((hw1 >> 15) & 1) << 11) | (((hw1 >> 12) & 7) << 8) | (hw1 & 0xff)) >>> 0;
+    // MOVW / MOVT. The hw1[15]=0 gate is load-bearing: MOVW/MOVT
+    // hw1 carries imm3 at [14:12], so bit 15 is a template 0, while
+    // every B.W/BL encoding in the 0xF000 group has hw1[15]=1.
+    // Without the gate this block — dispatched first — ate branch
+    // encodings whose imm10 happens to match the MOV patterns
+    // (hw0[7:4] = 0100/1100 with hw0[9:8] = 10): the formatter's
+    // `bl memchr` at flash 0x083082C6 (F6C2 FF6B) executed as a
+    // MOVT to r15 whose write stepInner then discarded, so the
+    // call silently never happened and the caller looped on the
+    // "found" pointer it had passed in (Task BP; the post-wall
+    // survey's 5 MB format walk). Assembler ground truth: movw
+    // F241 2534 / movt F2C1 2534 (hw1[15]=0) vs bl F000 F804 /
+    // b.w F000 B802 / beq.w F000 8000 (hw1[15]=1).
+    if (((hw0 & 0xfbf0) === 0xf240 || (hw0 & 0xfbf0) === 0xf2c0) && (hw1 & 0x8000) === 0) {
+      // imm16 = imm4:i:imm3:imm8 with i at hw0[10] (assembler ground
+      // truth: movw r0,#0x800 = F640 0000; movt r0,#0xABCD = F6CA
+      // 30CD). This block previously read i from hw1[15] — a template
+      // 0 — so every MOVW/MOVT whose immediate has bit 11 set decoded
+      // with that bit cleared (Task BP; the DP-immediate block below
+      // already reads i from hw0[10]).
+      const imm16 = (((hw0 & 0xf) << 12) | (((hw0 >> 10) & 1) << 11) | (((hw1 >> 12) & 7) << 8) | (hw1 & 0xff)) >>> 0;
       if ((hw0 & 0xfbf0) === 0xf240) this.setReg(rd, imm16);
       else this.setReg(rd, ((this.getReg(rd) & 0xffff) | (imm16 << 16)) >>> 0);
       this.cycles += 1; return;
@@ -846,7 +864,13 @@ export class Cm4Core {
     // poll at 0xA2020404 — Task AH3). The 0xF3xx encodings that are
     // NOT bitfield ops (MRS 0xF3EF, MSR 0xF38x, barriers/hints
     // 0xF3AF/0xF3BF) stay with the branch block, which handles them.
-    if ((hw0 & 0xff00) === 0xf300 && hw0 !== 0xf3ef && (hw0 & 0xfff0) !== 0xf380 && hw0 !== 0xf3bf && hw0 !== 0xf3af) {
+    // The hw1[15]=0 gate is the same MOVW/MOVT collision class
+    // (Task BP): every encoding in this group carries its shift
+    // imm3 at hw1[14:12], so bit 15 is a template 0, and a B.W/BL
+    // with hw0 in 0xF3xx (hw1[15]=1) must fall through to the
+    // branch block instead of being read as a bitfield op. The
+    // excluded MRS/MSR/barrier encodings fall through either way.
+    if ((hw0 & 0xff00) === 0xf300 && (hw1 & 0x8000) === 0 && hw0 !== 0xf3ef && (hw0 & 0xfff0) !== 0xf380 && hw0 !== 0xf3bf && hw0 !== 0xf3af) {
       // Discriminator is hw0[7:4] (assembler ground truth): SSAT =
       // 0x0|shiftType, USAT = 0x8|shiftType, SBFX = 0x4, BFI/BFC =
       // 0x6, UBFX = 0xC. The previous (hw0>>6)&3 grouping conflated
@@ -1013,28 +1037,107 @@ export class Cm4Core {
           this.setReg(rd, res); if (sBit) this.logicFlags(res, carry);
           this.cycles += 1; return;
         }
-        if (sub === 0x8) { // QADD/QSUB/QDADD/QDSUB by hw1[7:4]
-          const qop = (hw1 >> 4) & 0xf, a = this.getReg(rn), b = this.getReg(rm);
+        if ((hw1 & 0x80) === 0 && (sub === 0x8 || sub === 0x9 || sub === 0xa || sub === 0xc || sub === 0xd || sub === 0xe)) {
+          // Parallel addition/subtraction (assembler ground
+          // truth): row hw0[7:4] selects 8=ADD8, 9=ADD16, A=ASX,
+          // C=SUB8, D=SUB16, E=SAX; hw1[6:4] selects 0=S, 1=SQ,
+          // 2=SH, 4=U, 5=UQ, 6=UH. hw1[7]=0 is the discriminator
+          // against this page's other occupants of the same rows
+          // — QADD-32 (row 8), REV family (row 9), SEL (row A),
+          // CLZ (row B) all carry hw1[7:4] in 8..B. Before this
+          // branch existed, ADD8/SUB8 encodings fell into the
+          // QADD branch's else (UADD8 FA85 F547 ran as QDSUB, so
+          // memchr's word-at-a-time path "found" its byte four
+          // lanes early — Task BP), ADD16 ran as REVSH, and ASX
+          // ran as SEL. Plain and halving forms set APSR.GE per
+          // lane (signed: unhalved result >= 0; unsigned add:
+          // carry out; unsigned sub: no borrow); saturating
+          // forms leave GE unchanged and set Q on any clamped
+          // lane. ASX: low = Rn.lo - Rm.hi, high = Rn.hi + Rm.lo;
+          // SAX swaps the two operations.
+          const mod = (hw1 >> 4) & 0x7;
+          if (mod === 3 || mod === 7) throw new UndefinedInstruction(pc0, hw0, hw1);
+          const unsignedOp = (mod & 4) !== 0, variant = mod & 3; // 0 plain, 1 saturating, 2 halving
+          const a = this.getReg(rn), b = this.getReg(rm);
+          type Lane = { av: number; bv: number; width: number; subOp: boolean; gePos: number[] };
+          const byteOf = (v: number, i: number) => (v >>> (i * 8)) & 0xff;
+          const halfOf = (v: number, i: number) => (v >>> (i * 16)) & 0xffff;
+          const lanes: Lane[] = [];
+          if (sub === 0x8 || sub === 0xc) {
+            for (let i = 0; i < 4; i++) lanes.push({ av: byteOf(a, i), bv: byteOf(b, i), width: 8, subOp: sub === 0xc, gePos: [i] });
+          } else if (sub === 0x9 || sub === 0xd) {
+            for (let i = 0; i < 2; i++) lanes.push({ av: halfOf(a, i), bv: halfOf(b, i), width: 16, subOp: sub === 0xd, gePos: [2 * i, 2 * i + 1] });
+          } else if (sub === 0xa) { // ASX
+            lanes.push({ av: halfOf(a, 0), bv: halfOf(b, 1), width: 16, subOp: true, gePos: [0, 1] });
+            lanes.push({ av: halfOf(a, 1), bv: halfOf(b, 0), width: 16, subOp: false, gePos: [2, 3] });
+          } else { // SAX
+            lanes.push({ av: halfOf(a, 0), bv: halfOf(b, 1), width: 16, subOp: false, gePos: [0, 1] });
+            lanes.push({ av: halfOf(a, 1), bv: halfOf(b, 0), width: 16, subOp: true, gePos: [2, 3] });
+          }
+          let res = 0, geMask = 0, anySat = false;
+          for (const ln of lanes) {
+            const mask = ln.width === 8 ? 0xff : 0xffff, signBit = ln.width === 8 ? 0x80 : 0x8000;
+            const sext = (v: number) => ((v & signBit) !== 0 ? v - (mask + 1) : v);
+            let laneRes: number, laneGe = 0;
+            if (unsignedOp) {
+              const full = ln.subOp ? ln.av - ln.bv : ln.av + ln.bv;
+              laneGe = ln.subOp ? (ln.av >= ln.bv ? 1 : 0) : (full > mask ? 1 : 0);
+              if (variant === 1) {
+                let v = full;
+                if (v < 0) { v = 0; anySat = true; } else if (v > mask) { v = mask; anySat = true; }
+                laneRes = v;
+              } else if (variant === 2) {
+                laneRes = ln.subOp ? ((full & ((mask << 1) | 1)) >>> 1) : ((ln.av + ln.bv) >>> 1);
+              } else laneRes = full & mask;
+            } else {
+              const full = ln.subOp ? sext(ln.av) - sext(ln.bv) : sext(ln.av) + sext(ln.bv);
+              laneGe = full >= 0 ? 1 : 0;
+              if (variant === 1) {
+                const max = signBit - 1, min = -signBit;
+                let v = full;
+                if (v > max) { v = max; anySat = true; } else if (v < min) { v = min; anySat = true; }
+                laneRes = v & mask;
+              } else if (variant === 2) {
+                laneRes = (full >> 1) & mask;
+              } else laneRes = full & mask;
+            }
+            res |= (laneRes & mask) << (ln.gePos[0] * 8);
+            if (variant !== 1 && laneGe) for (const p of ln.gePos) geMask |= 1 << p;
+          }
+          if (variant === 1) { if (anySat) this.q = true; }
+          else this.ge = geMask;
+          this.setReg(rd, res >>> 0); this.cycles += 1; return;
+        }
+        if (sub === 0x8) { // QADD/QDADD/QSUB/QDSUB by hw1[7:4] = 8/9/A/B (assembler ground truth;
+          // the previous map had 9 and A swapped — QDADD ran as QSUB and vice versa).
+          // Field order is the reverse of this page's other rows: the
+          // syntax's first operand sits in hw1[3:0] and the second in
+          // hw0[3:0] (assembler: qsub r0,r1,r2 = FA82 F0A1; Unicorn:
+          // r1=10, r2=3 -> 7, and QDADD doubles the second operand:
+          // r1=1, r2=2 -> 5). a = first operand, b = second.
+          const qop = (hw1 >> 4) & 0xf, a = this.getReg(rm), b = this.getReg(rn);
           let res: number;
           if (qop === 8) res = satAdd(a, b, 32, this);
-          else if (qop === 9) res = satSub(a, b, 32, this);
-          else if (qop === 0xa) res = satAdd(a, satAdd(b, b, 32, this), 32, this);
-          else res = satSub(a, satAdd(b, b, 32, this), 32, this);
+          else if (qop === 9) res = satAdd(a, satAdd(b, b, 32, this), 32, this);
+          else if (qop === 0xa) res = satSub(a, b, 32, this);
+          else if (qop === 0xb) res = satSub(a, satAdd(b, b, 32, this), 32, this);
+          else throw new UndefinedInstruction(pc0, hw0, hw1);
           this.setReg(rd, res); this.cycles += 1; return;
         }
-        if (sub === 0x9) { // REV/REV16/RBIT/REVSH by hw1[7:4]
+        if (sub === 0x9) { // REV/REV16/RBIT/REVSH by hw1[7:4] = 8/9/A/B
           const sop = (hw1 >> 4) & 0xf, b = this.getReg(rm);
           let res: number;
           if (sop === 8) res = byteReverse(b);
           else if (sop === 9) res = (((b & 0xff) << 8) | ((b & 0xff00) << 16) | ((b >> 8) & 0xff) | ((b >> 16) & 0xff00)) >>> 0;
           else if (sop === 0xa) { res = 0; for (let i = 0; i < 32; i++) if (b & (1 << i)) res |= 1 << (31 - i); res >>>= 0; }
-          else { const lh = (((b & 0xff) << 8) | ((b >> 8) & 0xff)) >>> 0; res = ((lh << 16) >> 16) >>> 0; }
+          else if (sop === 0xb) { const lh = (((b & 0xff) << 8) | ((b >> 8) & 0xff)) >>> 0; res = ((lh << 16) >> 16) >>> 0; }
+          else throw new UndefinedInstruction(pc0, hw0, hw1);
           this.setReg(rd, res); this.cycles += 1; return;
         }
-        if (sub === 0xb) { // CLZ
+        if (sub === 0xb && ((hw1 >> 4) & 0xf) === 0x8) { // CLZ (hw1[7:4]=1000; other row-B encodings are unallocated)
           this.setReg(rd, Math.clz32(this.getReg(rm))); this.cycles += 1; return;
         }
-        if (sub === 0xa) { // SEL (fixed hw1[15:12]=1111 like the rest of this block)
+        if (sub === 0xa && ((hw1 >> 4) & 0xf) === 0x8) { // SEL (hw1[7:4]=1000; row A with hw1[7]=0 is ASX, handled above)
           let res = 0;
           const a = this.getReg(rn), b = this.getReg(rm);
           for (let i = 0; i < 4; i++) {
@@ -1435,17 +1538,18 @@ export function byteReverse(b: number): number {
 
 export function satAdd(a: number, b: number, bits: number, core: Cm4Core): number {
   const res = (a | 0) + (b | 0);
-  const max = (1 << (bits - 1)) - 1, min = -(1 << (bits - 1));
+  // Bounds via 2** (doubles): (1 << 31) is -2^31 in JS, which once made
+  // max = -2^31 - 1 and min = +2^31 here, so every 32-bit saturating op
+  // "saturated" to 0x7FFFFFFF regardless of operands (Task BP).
+  const max = 2 ** (bits - 1) - 1, min = -(2 ** (bits - 1));
   if (res > max) { core.q = true; return max >>> 0; }
   if (res < min) { core.q = true; return min >>> 0; }
   return res >>> 0;
 }
 export function satSub(a: number, b: number, bits: number, core: Cm4Core): number {
-  return satAdd(a, (-b) >>> 0, bits, core) === 0 && false ? 0 : (() => {
-    const res = (a | 0) - (b | 0);
-    const max = (1 << (bits - 1)) - 1, min = -(1 << (bits - 1));
-    if (res > max) { core.q = true; return max >>> 0; }
-    if (res < min) { core.q = true; return min >>> 0; }
-    return res >>> 0;
-  })();
+  const res = (a | 0) - (b | 0);
+  const max = 2 ** (bits - 1) - 1, min = -(2 ** (bits - 1));
+  if (res > max) { core.q = true; return max >>> 0; }
+  if (res < min) { core.q = true; return min >>> 0; }
+  return res >>> 0;
 }
