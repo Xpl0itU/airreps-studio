@@ -890,7 +890,14 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // the core stays in the exception context's poll loop
     // (flash 0x081CBC7C) until the budget ends, so the count
     // is the budget-bound total, not a halt point.
-    expect(m.core.instructions).toBe(11_204_134);
+    // RE-PINNED by Task CH (was 11,204,134): the GPT counters
+    // now run at their firmware-proven 32.768 kHz rate instead
+    // of microseconds at the core clock, so the window's cycles
+    // buy ~534K more delay-spin instructions before this point
+    // and correspondingly fewer poll-loop iterations inside
+    // the same 20M-cycle window; the qualitative pins below
+    // (one fault, no assert, engine polling) are unchanged.
+    expect(m.core.instructions).toBe(10_670_200);
     expect(m.core.halted).toBeNull();
     const eng = m.mmioLog.get(0xa21e0038);
     expect(eng && eng.count).toBeGreaterThan(200);
@@ -959,7 +966,17 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     m.addBreak(0x08267e20, 4);
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(67_454_134);
+    // RE-PINNED by Task CH (was 67,454,134, pc 0x081CBC80):
+    // with the GPT counters at their proven 32.768 kHz rate
+    // the pre-fault delays spin ~30.5x more polls per tick
+    // (GPT block-0 reads over the run: 15,265 -> 464,337),
+    // consuming more of the 120M-cycle budget before the
+    // handler's poll loop, so fewer loop iterations fit and
+    // the budget cuts the loop at a different phase. The
+    // trajectory is otherwise identical: same single fault,
+    // no assert, same event sequence and arguments (verified
+    // by the Task CH trajectory probe).
+    expect(m.core.instructions).toBe(66_920_200);
     expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b608");
@@ -969,7 +986,7 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // see the narrative above).
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x081cbc80);
+    expect(m.core.pc).toBe(0x081cbc8a);
     // The level-4 arming landed (host init ran): table byte = 4.
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);
@@ -1013,6 +1030,13 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // instructions too late; under AH4 the send succeeded long
     // before, and init runs because bring-up completed, not
     // because anything crashed.
+    // RE-PINNED by Task CH: with the GPT counters at their
+    // proven 32.768 kHz rate, bring-up's GPT-mediated delays
+    // spin ~1.96M more instructions before the search, moving
+    // all four indices by the same +1,964,385; the inter-event
+    // deltas (+182 / +222 / +532 from the search) are
+    // instruction-identical, because no GPT wait sits between
+    // these four events — the shift is entirely upstream.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
@@ -1026,19 +1050,19 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     while (m.core.cycles < 10_000_000 && m.breakCount(0x081d0528) < 1) m.runCycles(100_000);
     const search = m.breakHits.find((h) => h.pc === 0x081e5a68);
     expect(search).toBeDefined();
-    expect(search!.instructions).toBe(1_428_164);
+    expect(search!.instructions).toBe(3_392_549);
     expect(search!.regs[0]).toBe(3);
     expect(search!.regs[14]).toBe(0x081e5c03);
     const tramp = m.breakHits.find((h) => h.pc === 0x04000240);
     expect(tramp).toBeDefined();
-    expect(tramp!.instructions).toBe(1_428_346);
+    expect(tramp!.instructions).toBe(3_392_731);
     const init = m.breakHits.find((h) => h.pc === 0x04000120);
     expect(init).toBeDefined();
-    expect(init!.instructions).toBe(1_428_386);
+    expect(init!.instructions).toBe(3_392_771);
     expect(init!.regs[14]).toBe(0x040002b3);
     const arm = m.breakHits.find((h) => h.pc === 0x081d0528);
     expect(arm).toBeDefined();
-    expect(arm!.instructions).toBe(1_428_696);
+    expect(arm!.instructions).toBe(3_393_081);
     expect(arm!.regs[14]).toBe(0x04000145);
     expect(m.breakCount(0x08267e20)).toBe(0);
   }, 60_000);
@@ -1113,8 +1137,14 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     m.boot();
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(67_455_108);
-    expect(m.core.cycles).toBe(120_000_001);
+    // RE-PINNED by Task CH (was 67,455,108 instructions /
+    // 120,000,001 cycles): the GPT rate correction (32.768
+    // kHz proven rate) spends more of the budget in pre-fault
+    // delay spins and cuts the handler poll loop at a
+    // different cycle phase; same fault, same end pc/ipsr —
+    // parity with the S865 re-pin in the test above.
+    expect(m.core.instructions).toBe(66_921_262);
+    expect(m.core.cycles).toBe(120_000_002);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b460");
     expect(m.faultEvents[0].pc).toBe(0x081e5aba);

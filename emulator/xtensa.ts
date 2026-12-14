@@ -506,9 +506,13 @@ export class XtensaCore implements EmulatorCore {
    * delay loop polls the word at 0xA2130218 through a getter
    * (entry; memw; l32i.n a2,[a2,24]; retw with a2 = 0xA2130200),
    * looping while (now - start) <= duration — so that word is a
-   * free-running timer counter. Its rate is UNKNOWN; modelled as
-   * microseconds at the core clock (cycles / (clockHz/1e6)), which
-   * makes delay durations behave as microsecond delays. Every other
+   * free-running timer counter. Its rate is FIRMWARE-PROVEN to be
+   * 32.768 kHz: it is the same GPT block whose CM4-side wait
+   * services convert millisecond arguments with arg × 32768/1000
+   * (peripherals.ts model 1, Task CH), so this endpoint models
+   * ticks = cycles × 32768 / clockHz against the DSP's own cycle
+   * base (it previously ran microseconds at the core clock,
+   * ≈12.7× fast at 416 MHz). Every other
    * address stores and reads back; accesses are logged in mmioLog
    * (capped) so unmodelled side effects stay visible rather than
    * silently succeeding. A poll on a status bit this model never
@@ -573,7 +577,7 @@ export class XtensaCore implements EmulatorCore {
       read(addr: number, size: 1 | 2 | 4): number {
         let v: number;
         if (addr === 0xa2130218) {
-          v = Math.floor(core.cycles / Math.max(1, core.clockHz / 1_000_000)) >>> 0;
+          v = Math.floor((core.cycles * 32_768) / Math.max(1, core.clockHz)) >>> 0;
         } else {
           v = core.timerMmioStore.get(addr & ~3) ?? 0;
           if (size < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * size)) - 1);

@@ -124,6 +124,15 @@
  *     cycle budget ends — the furthest-point pins below are
  *     the budget-bound totals, re-pinned with reasons inline.
  *     See docs/fault-model.md (Task BR addendum).
+ *   - Task CH: the GPT counters now run at their
+ *     firmware-proven 32.768 kHz rate (peripherals.ts model
+ *     1) instead of microseconds at the core clock. The
+ *     trajectory is unchanged — same assert, fault, search /
+ *     send / host-init counts and NVDM directory — but every
+ *     GPT-mediated delay spins ~30.5x more polls, so the
+ *     instruction indices and the budget-bound total are
+ *     re-pinned with reasons inline (assert entry now at
+ *     17,253,287; total 63,824,827).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -207,10 +216,15 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // executions in bring-up reach the same searches five
     // instructions later; the searches themselves are
     // unchanged in count, key and callers).
-    expect(searches[0].instructions).toBe(1_421_857);
+    // RE-PINNED by Task CH (searches now at 3,386,517 /
+    // 3,386,564): the GPT counters run at their proven
+    // 32.768 kHz rate, so bring-up's GPT-mediated delays spin
+    // ~1.96M more instructions before the first search; the
+    // searches are unchanged in count, key and callers.
+    expect(searches[0].instructions).toBe(3_386_517);
     expect(searches[0].regs[0]).toBe(3);
     expect(searches[0].regs[14]).toBe(0x081e5c03);
-    expect(searches[1].instructions).toBe(1_421_904);
+    expect(searches[1].instructions).toBe(3_386_564);
     expect(searches[1].regs[14]).toBe(0x081e5c2b);
     // The storage probe completed (Task BK): the descriptor's
     // limit word holds the matched geometry's total (0x800000),
@@ -325,10 +339,23 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // instructions, pc 0x081CBC80, ipsr 6. Same assert, same
     // single fault event, host-init entry count 1, log-level
     // byte 4. See docs/fault-model.md (Task BR addendum).
+    // RE-PINNED by Task CH (GPT counters at their proven
+    // 32.768 kHz rate; was 66,135,342 / pc 0x081CBC80): the
+    // same line-501 assert is now entered at instruction
+    // 17,253,287 (+9,444,195 — the storage/NVDM path's
+    // GPT-mediated waits spin ~30.5x more polls per tick;
+    // GPT block-0 reads over the run: 65,985 -> 2,010,567,
+    // at ~4.9 instructions per poll), and the budget-bound
+    // total falls to 63,824,827 because those spins consume
+    // cycles the handler poll loop previously used, cutting
+    // the loop at pc 0x081CBC86. Every qualitative pin is
+    // unchanged: same assert (count 1), same single fault
+    // event, 16 recorded searches, 9 sends, host-init entry
+    // count 1, log-level byte 4, the full NVDM directory.
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBeNull();
-    expect(m.core.instructions).toBe(66_135_342);
-    expect(m.core.pc).toBe(0x081cbc80);
+    expect(m.core.instructions).toBe(63_824_827);
+    expect(m.core.pc).toBe(0x081cbc86);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].exc).toBe(6);

@@ -32,7 +32,10 @@
  * template area itself, and the run's first assert is the next
  * wall: the line-501-triple assert from the AB15 verify (LR
  * 0x081D4D0D) at instruction 11,604,474, recorded in the Task BU
- * addendum in docs/fault-model.md. The genuine NVDM capture
+ * addendum in docs/fault-model.md. (Task CH re-pinned the wall
+ * to 21,048,669 when the GPT counters moved to their proven
+ * 32.768 kHz rate; the delta is entirely in the shared boot
+ * prefix — see NEXT_WALL_INSTRUCTION.) The genuine NVDM capture
  * remains on the genuine path (road-to-stack item 3): it is no
  * longer the append's blocker, and together with the genuine
  * security registers it settles what the genuine trajectory does
@@ -66,7 +69,7 @@ const ASSERT_ENTRY = 0x08267e20;
 const VERIFY_OK = 0x081e63e0; // AB15 verify success accessor (Task BR)
 const WRITE_ENTRY = 0x081e7454; // by-name write entry (Task BS)
 const WRITE_ENGINE = 0x081e6ec0; // NVDM write engine (Task BS)
-const NEXT_WALL_INSTRUCTION = 11_604_474; // post-BU wall (verify assert)
+const NEXT_WALL_INSTRUCTION = 21_048_669; // post-BU wall (verify assert); re-pinned by Task CH from 11,604,474 (GPT counters at their proven 32.768 kHz rate — the whole +9,444,195 delta sits in the boot prefix shared with the genuine mapped trajectory, whose own assert moved by the identical delta; the persistence tail past it is instruction-identical)
 const NEXT_WALL_LR = 0x081d4d0d; // inside the AB15 verify (Task BT/BN)
 
 function stockNvdmSegment(): Uint8Array {
@@ -138,7 +141,7 @@ describe.skipIf(!haveAll)("NVDM area capture payoff (Task BT)", () => {
       m.addBreak(VERIFY_OK, 64);
       m.addBreak(WRITE_ENTRY, 16);
       m.addBreak(WRITE_ENGINE, 16);
-      while (!m.core.halted && m.core.instructions < 12_000_000) {
+      while (!m.core.halted && m.core.instructions < 30_000_000) {
         m.runCycles(2_000_000);
         if (m.breakCount(ASSERT_ENTRY) > 0) break;
       }

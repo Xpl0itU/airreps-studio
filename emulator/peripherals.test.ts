@@ -12,11 +12,19 @@ const HZ = 208_000_000;
 const cyclesPerMicro = HZ / 1_000_000;
 
 describe("Cm4Peripherals", () => {
-  it("GPT counter advances monotonically in microseconds at the core clock", () => {
+  it("GPT counter advances at the firmware-proven 32.768 kHz rate (Task CH)", () => {
+    // The wait services convert millisecond arguments with
+    // arg × 32768/1000, proving the counters' tick domain is
+    // 32.768 kHz; the model previously ran microseconds at the
+    // core clock (≈30.5× fast) and was corrected by Task CH.
+    // One tick = HZ/32768 ≈ 6347.66 cycles at 208 MHz.
     const p = new Cm4Peripherals(() => HZ);
     expect(p.read(GPT_COUNTER_ADDR, 0)).toBe(0);
-    expect(p.read(GPT_COUNTER_ADDR, cyclesPerMicro)).toBe(1);
-    expect(p.read(GPT_COUNTER_ADDR, cyclesPerMicro * 1500)).toBe(1500);
+    expect(p.read(GPT_COUNTER_ADDR, 6347)).toBe(0);
+    expect(p.read(GPT_COUNTER_ADDR, 6348)).toBe(1);
+    expect(p.read(GPT_COUNTER_ADDR, HZ / 2)).toBe(16384);
+    expect(p.read(GPT_COUNTER_ADDR, HZ)).toBe(32768);
+    expect(p.read(GPT_COUNTER_ADDR, HZ * 1500)).toBe(32768 * 1500);
     // Unmodelled addresses fall through to the machine's generic MMIO.
     expect(p.read(0xa2130200, 0)).toBeNull();
     expect(p.read(0xa21e0000, 0)).toBeNull();
@@ -30,8 +38,8 @@ describe("Cm4Peripherals", () => {
     // advance once) parked the boot.
     const p = new Cm4Peripherals(() => HZ);
     expect(p.read(GPT2_COUNTER_ADDR, 0)).toBe(0);
-    expect(p.read(GPT2_COUNTER_ADDR, cyclesPerMicro)).toBe(1);
-    expect(p.read(GPT2_COUNTER_ADDR, cyclesPerMicro * 42)).toBe(42);
+    expect(p.read(GPT2_COUNTER_ADDR, 6348)).toBe(1);
+    expect(p.read(GPT2_COUNTER_ADDR, HZ * 42)).toBe(32768 * 42);
     // The block's control/period registers stay store-and-return.
     expect(p.read(0xa2130400, 0)).toBeNull();
     expect(p.write(0xa2130400, 4, 0x301, 0)).toBe(false);

@@ -118,11 +118,14 @@ Stated plainly, so benchmark results are never over-trusted:
    - **GPT counter at 0xA2130218** — a getter in the RAM segment
      (`ldr r0,[r0,#24]; bx lr` with r0 = 0xA2130200) proves it is the
      free-running time source the firmware's wait loops compare
-     against (FIRMWARE-PROVEN as a time source). Its rate is UNKNOWN
-     (a conversion helper scales by 32768/1000, consistent with a
-     millisecond-domain counter, but the read path applies no
-     scaling); MODELLED as microseconds at the core clock, the same
-     choice as the DSP endpoint's model of this register.
+     against (FIRMWARE-PROVEN as a time source). Its rate is
+     FIRMWARE-PROVEN to be 32.768 kHz (the wait services' own
+     conversion helpers scale millisecond arguments by
+     32768/1000 — see the second-GPT bullet) and is MODELLED at
+     that rate since Task CH: ticks = core cycles × 32768 /
+     core clock Hz, the same formula on the DSP endpoint's model
+     of this register (against its own cycle base). It previously
+     ran as microseconds at the core clock (≈30.5× fast).
    - **Second GPT block counter at 0xA2130418** (Task AZ) — the
      sibling block at 0xA2130400 runs the same contract: the host
      stack has one wait service per block (sysram 0x040009BC for
@@ -137,11 +140,24 @@ Stated plainly, so benchmark results are never over-trusted:
      be 32.768 kHz — block 1's service converts its millisecond
      argument to ticks with the helper at sysram 0x040009F0
      (arg × 32768/1000, in float), the same scaling as block 0's
-     conversion helper — so the modelled rate (microseconds at the
-     core clock) is a known ≈30.5×-fast approximation, kept
-     because no wait on the boot path is rate-gated and the rate
-     is shared with the DSP endpoint's model; correcting it is a
-     deliberate future re-pinning. A third base, 0xA2130C00,
+     conversion helper. The modelled rate was microseconds at
+     the core clock (a known ≈30.5×-fast approximation) until
+     Task CH implemented the proven rate and re-pinned: the
+     approximation was safe on the boot path — no boot wait is
+     rate-gated, verified again under the corrected rate (every
+     wait still exits on its success poll; delay and wait
+     service entry counts are unchanged on all pinned
+     trajectories) — but it compressed every firmware delay
+     the wait services mediate by 30.5×, which would have
+     corrupted any timed lifecycle measurement (Phase 3's
+     phenomenon is itself a ~1 s timed disconnect). The
+     residual approximation is now only the cycle base's: the
+     counters derive from the cores' modelled cycle counts
+     (TRM-table costs on the CM4; per-class estimates on the
+     DSP) at their stated clocks, and the two cores keep
+     separate cycle bases, so a GPT value read on one core is
+     not cycle-synchronised with the other core's. A third
+     base, 0xA2130C00,
      appears in the images; the completeness audit's mapped-boot
      MMIO log shows the boot reading +0x04/+0x14/+0x20/+0x24 of
      that page, but no wait service characterises a contract
@@ -318,11 +334,18 @@ Stated plainly, so benchmark results are never over-trusted:
    (RAM 0x040005B0/0x040005F4) whose exit half flags sections
    longer than 70 counter units — never approached on this path.
    The GPT counters' unit domain is 32.768 kHz (Task AZ, see
-   the second-GPT bullet above); the modelled rate stays
-   microseconds at the core clock, and no wait on this path
-   times out under it, so the rate does not gate any current
-   wall — the waits exit on their success polls, exactly as
-   the code specifies.
+   the second-GPT bullet above) and the model implements
+   that rate since Task CH; under it the waits' 10000-unit
+   timeout is ≈305 ms of modelled time (it was 10 ms under
+   the old microsecond rate), still far above the modelled
+   10 µs completion, and the re-pinned boots confirm no wait
+   on this path times out under the corrected rate either —
+   the waits exit on their success polls, exactly as the
+   code specifies, so the rate never gated any boot wall.
+   (The AH3-era measurements above were taken under the old
+   rate and stand as recorded; the retry-loop conclusion —
+   the loop can only exit via the credit check, never via
+   timing — is rate-independent.)
 7. **DVFS**: if the firmware changes the core clock at runtime, one
    wall-clock number cannot describe a long run. The emulator reports
    cycles; conversion is per-benchmark at a stated clock.
@@ -359,12 +382,17 @@ Stated plainly, so benchmark results are never over-trusted:
   as an honest idle halt, RER/WER as a stored-and-read-back
   external-register file with an access log, and the
   0xA0000000–0xB0000000 MMIO window (store-and-return + log; the
-  0xA2130218 word is a free-running timer, rate MODELLED as
-  microseconds at core clock). **The stock DSP reset boot runs
+  0xA2130218 word is the GPT free-running counter, rate
+  FIRMWARE-PROVEN 32.768 kHz — the same block as §4 — modelled
+  at that rate against the DSP cycle base since Task CH). **The stock DSP reset boot runs
   from image offset 0 through TLB programming and scatter copy,
-  and since the Task BF PS_WOE correction stops fail-loud at
-  instruction 399,892 on the unidentified density-group word at
-  XIP 0x0804A7D2** (the earlier "RTOS steady state at 12M, zero
+  and since the Task BF PS_WOE correction stops fail-loud on
+  the unidentified density-group word at
+  XIP 0x0804A7D2** (at instruction 399,892 under the old
+  timer rate; 463,036 since Task CH put the shared GPT
+  counter on its proven 32.768 kHz rate — the boot path's
+  delay loop spins ~30.5× more polls before the same fault;
+  the earlier "RTOS steady state at 12M, zero
   faults" pin depended on the PS_WOE defect and is superseded;
   phase 1 stopped at instruction 966 on the reset path's WITLB). The stream-function
   table at 0x045451F0 turns out to be initialised image data copied

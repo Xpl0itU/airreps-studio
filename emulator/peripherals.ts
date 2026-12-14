@@ -30,15 +30,24 @@
  *    converts its millisecond argument to ticks with the
  *    helper at sysram 0x040009F0 (arg × 32768 / 1000, in
  *    float), the same 32768/1000 scaling as block 0's
- *    conversion helper (flash 0x08343218). The modelled rate
- *    nevertheless stays microseconds at the core clock
- *    (≈30.5× fast): no wait on the boot path is rate-gated —
- *    the register-waits exit on their success polls and the
- *    delays exit on elapsed ticks at any rate — and the choice
- *    is shared with the DSP endpoint's model of this register
- *    (xtensa.ts); correcting the rate is a deliberate future
- *    re-pinning, not a boot blocker. Monotonic advance is the
- *    property the firmware's timeouts depend on. A third base,
+ *    conversion helper (flash 0x08343218). The counters are
+ *    therefore modelled AT that proven rate (Task CH):
+ *    ticks = core cycles × 32768 / core clock Hz. The model
+ *    previously ran them as microseconds at the core clock
+ *    (≈30.5× fast at 208 MHz); that approximation was safe on
+ *    the boot path — no boot wait is rate-gated: the
+ *    register-waits exit on their success polls and the
+ *    delays exit on elapsed ticks at any rate — but it
+ *    compressed every firmware delay the wait services
+ *    mediate by 30.5×, which would corrupt any timed
+ *    lifecycle measurement (the Phase-3 phenomenon under
+ *    reproduction is itself a ~1 s timed disconnect), so
+ *    the rate is now implemented and the boot pins re-pinned
+ *    (see docs/timing-model.md §4 and the Task CH notes in
+ *    docs/fault-model.md). The DSP endpoint's model of this
+ *    same register (xtensa.ts) applies the same rate against
+ *    its own core clock. Monotonic advance is the property
+ *    the firmware's timeouts depend on. A third base,
  *    0xA2130C00, appears in the images (with a +0x18 literal in
  *    the flash app) but no wait service or trajectory read
  *    characterises it, so it is NOT modelled.
@@ -348,6 +357,12 @@
 
 export const GPT_BLOCK_BASE = 0xa2130200;
 export const GPT_COUNTER_ADDR = 0xa2130218;
+/**
+ * The GPT counters' tick rate (model 1, Task CH): FIRMWARE-PROVEN
+ * 32.768 kHz — the wait services convert millisecond arguments
+ * with arg × 32768/1000 (see the model-1 header above).
+ */
+export const GPT_RATE_HZ = 32_768;
 /** Counter of the second GPT block (model 1, Task AZ). */
 export const GPT2_COUNTER_ADDR = 0xa2130418;
 export const ENGINE_BLOCK_BASE = 0xa21e0000;
@@ -574,10 +589,20 @@ export class Cm4Peripherals {
 
   constructor(private readonly clockHz: () => number) {}
 
-  /** Free-running GPT counter value for a core cycle count (model 1). */
+  /**
+   * Free-running GPT counter value for a core cycle count
+   * (model 1): ticks at the firmware-proven 32.768 kHz rate
+   * (GPT_RATE_HZ) against the core's cycle base — one tick
+   * per clockHz/32768 cycles (≈6347.66 cycles at 208 MHz).
+   * The cycle base itself is the core's modelled cycle count
+   * (cm4.ts: TRM-table cycle costs at the stated clock), so
+   * the residual approximation is the cycle model's, not a
+   * rate factor. Products stay exact in double precision for
+   * any realistic run length (cycles × 32768 « 2^53).
+   */
   gptCounter(cycles: number): number {
-    const hz = this.clockHz();
-    return Math.floor(cycles / Math.max(1, hz / 1_000_000)) >>> 0;
+    const hz = Math.max(1, this.clockHz());
+    return Math.floor((cycles * GPT_RATE_HZ) / hz) >>> 0;
   }
 
   /**

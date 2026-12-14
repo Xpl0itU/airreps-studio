@@ -118,6 +118,21 @@
  * (the AB15/"2000" factory-item verify) at instruction
  * 9,996,503; suspects remain 0 throughout.
  *
+ * STATE (2026-12-14, Task CH): the GPT counters now run at
+ * their firmware-proven 32.768 kHz rate (peripherals.ts
+ * model 1), superseding the BP/BR-era indices above: the
+ * genuine mapped trajectory (Task BR's shape) reaches the
+ * line-501 assert at instruction 17,253,287 and is
+ * budget-bound at 63,824,827 instructions in the handler
+ * poll loop; the synthetic trajectory's verify-assert wall
+ * sits at 21,048,669 (nvdmDump.test.ts). Suspects remain 0
+ * throughout — no connection lifecycle exists yet. The
+ * rate correction is the precondition for trusting any
+ * timed measurement this instrument will make: the
+ * phenomenon under reproduction is a ~1 s timed
+ * disconnect, and the old microsecond-rate model would
+ * have compressed it 30.5x.
+ *
  * Usage: node phase3-instrument.mjs [budgetCycles]
  * (bundle with esbuild like the other emulator tools).
  */

@@ -452,9 +452,17 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     // state" because the chain leading here destroyed its own
     // window first. Full evidence: dsp-emu/docs/xtensa-execution.md
     // (Task BF section).
+    // RE-PINNED by Task CH (was 399,892): the GPT counter this
+    // endpoint shares with the CM4 machine now runs at its
+    // firmware-proven 32.768 kHz rate instead of microseconds at
+    // the core clock, so the boot path's delay loop (polling
+    // 0xA2130218 through its getter) spins ~30.5x more polls per
+    // tick before this point and the same fault is reached
+    // 63,144 instructions later. The fault, its address and the
+    // window/TLB pins below are unchanged.
     expect(res.status).toBe("fault");
     expect(res.faultInfo).toContain("0x804a7d2");
-    expect(res.instructions).toBe(399_892);
+    expect(res.instructions).toBe(463_036);
     expect(core.windowOverflows).toBe(10);
     expect(core.windowUnderflows).toBe(8);
     // Region TLB: 8 regions x I/D sides per programming pass, four
@@ -847,6 +855,14 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     core.loopArmed = snap.loopArmed; core.loopFallNext = snap.loopFallNext;
     const insS = core.instructions;
     const callBase = core.callLog.length;
+    // Task CH: with the GPT counter at its proven 32.768 kHz
+    // rate the boot's delay polls log ~30x more timer reads and
+    // saturate the core's 4096-entry mmioLog during the boot
+    // itself, so the log is cleared here to keep the getter-read
+    // assertion below about this drive (the reads themselves
+    // are proven by the run reaching maddn.s at the pinned
+    // instruction count).
+    core.mmioLog.length = 0;
     const mmioBase = core.mmioLog.length;
     const rs = core.callLive(0x08067368, [], { maxInstructions: 20_000_000 });
     expect(rs.status).toBe("fault");

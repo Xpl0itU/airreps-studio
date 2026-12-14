@@ -2339,6 +2339,10 @@ encodings unchanged), and the watchpoint/breakpoint
 debug tooling (scatter-copy watch hits; the search entry's, the
 trampoline's, the init entry's and the arming call's instruction,
 return address and arguments, pinning the AH4 ordering).
+(The AH4 furthest-point total above was re-pinned once more
+by Task CH — 66,920,200 instructions, budget cutting the
+poll loop at pc 0x081CBC8A — for the GPT rate correction;
+see the Task CH addendum.)
 peripherals.test.ts pins the four AH4 peripheral contracts
 (engine +0x0C completion status, CKSYS switch bits, subsystem
 ready status, upload completion status), the Task AZ operation-
@@ -2366,13 +2370,14 @@ the second GPT block's counter advancing under model 1.
 Escalation and lockup remain exercised by the fault-injection
 tests; the stock boot no longer reaches them.
 bootregion.test.ts pins the Task AU mapped configuration as
-advanced by Tasks AZ, BI, BK, BM, BN and BR: setBootRegion length validation,
+advanced by Tasks AZ, BI, BK, BM, BN, BR and CH: setBootRegion length validation,
 erased-by-default reads vs mapped registry reads (slot 3 base
 0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
 the boot acceptance — descriptor built=1 / count=11 /
 registered keys 6, the first two search(3) hits at insns
-1,421,857 and 1,421,904 (sixteen searches in total; +5 by
-Task BR), nine channel
+3,386,517 and 3,386,564 (sixteen searches in total; +5 by
+Task BR, then re-pinned by Task CH for the GPT rate
+correction), nine channel
 sends, host-init entered once with log-level byte 4, the
 storage probe's completion (descriptor limit 0x800000, ops and
 context populated, gate state byte 0, ID cell EF 60 17),
@@ -2381,14 +2386,16 @@ placed it in the NVDM segment scan; Task BN characterised
 it as the factory-config reader's verdict on the blank
 security-register space; Task BR moved its entry to
 instruction 7,809,092 — the scan now reads the real
-segment — with the qualitative pins unchanged), all 320
+segment — and Task CH moved it to 17,253,287 for the GPT
+rate correction, with the qualitative pins unchanged), all 320
 area-1 directory entries carrying marker 0xFC (Task BR),
 the single
 fault event at address 0xFFFFFFF1 (the assert handler's
 deliberate crash store), and the furthest-point pin
-(budget-bound at 66,135,342 instructions in the
-UsageFault-context poll loop, pc 0x081CBC80, ipsr 6 —
-re-pinned by Task BR; the former WFI park was the core's
+(budget-bound at 63,824,827 instructions in the
+UsageFault-context poll loop, pc 0x081CBC86, ipsr 6 —
+re-pinned by Task BR, then by Task CH for the GPT rate
+correction; the former WFI park was the core's
 ITTTE misdecode, see the Task BR addendum).
 cm4.test.ts also pins the Task BL S605 placement and boot:
 the loaded S605 image serves the Reset_Handler's first word
@@ -2396,8 +2403,9 @@ at 0x081CA000 and the real 0xD005 halfword at CM4+0x3B0
 (not the DSP0 bytes the pre-fix base served there), the
 boot reaches main (0x0825FE90) with no faults, and the
 erased-configuration furthest point is pinned as
-re-pinned by Task BR (67,455,108 instructions, cycle
-120,000,001, the search probe fault on 0x1C20B460 at
+re-pinned by Task BR and then Task CH (66,921,262
+instructions, cycle
+120,000,002, the search probe fault on 0x1C20B460 at
 0x081E5ABA, budget-bound in the handler-context poll
 loop at pc 0x081CBC7E, ipsr 5 — the former WFI park was
 the same ITTTE misdecode as on S865).
@@ -2407,3 +2415,107 @@ all 0xFF, syntheticFactoryState flag clear), the
 deterministic labelled fill and flag when deliberately
 enabled, and fill determinism across machines. No boot
 runs under synthetic state in any test.
+
+## Task CH — GPT counters at their proven 32.768 kHz rate; the re-pin (2026-12-14)
+
+**The change (two sites, one formula).** The GPT counters'
+unit domain was firmware-proven to be 32.768 kHz in Task AZ
+(the wait services convert millisecond arguments with
+arg × 32768/1000 — sysram 0x040009F0 for block 1, flash
+0x08343218 for block 0), but both models ran the counters
+as microseconds at the core clock (≈30.5× fast at the CM4's
+208 MHz; ≈12.7× at the DSP's 416 MHz in tick-per-cycle
+terms, the same 30.5× in modelled time). Task CH implements
+the proven rate in both places: `Cm4Peripherals.gptCounter`
+(peripherals.ts model 1, both blocks) and the Xtensa
+endpoint's 0xA2130218 word (xtensa.ts) now compute
+ticks = core cycles × 32768 / core clock Hz
+(`GPT_RATE_HZ = 32768`). One tick is ≈6347.66 CM4 cycles.
+The counters still derive from each core's own modelled
+cycle count — the residual approximation is the cycle
+model's (CM4: TRM-table costs; DSP: per-class estimates),
+plus the two cores' bases not being cycle-synchronised
+with each other; there is no longer a rate factor anywhere.
+Products stay exact in double precision at any realistic
+run length.
+
+**Why now.** The approximation was safe on the boot path
+(no boot wait is rate-gated — re-verified below), but it
+compressed every firmware delay the wait services mediate
+by 30.5×. The Phase-3 phenomenon under reproduction is
+itself a ~1 s timed disconnect; drawing any timing
+conclusion from a model whose delay domain is 30.5× off
+would be unsound (completeness audit F-2 / gap item 4).
+
+**The no-rate-gated-wait premise, re-verified.** A
+trajectory probe (breakpoint fingerprints: pc, r0, lr of
+every search / send / host-init / assert hit, fault
+events, service entry counts, GPT read counts) ran the
+erased S865, mapped S865 and erased S605 boots before and
+after the change. The event sequences are identical —
+same order, same arguments, same counts (searches 1 / 584
+/ 1 total entries with the first 16 recorded in the mapped
+test, sends 9, asserts 0 / 1 / 0, host-init entries 1,
+shared delay-loop entries 33 / 48 / 33, register-wait
+entries 34), same single fault per run, same end contexts.
+Every wait still exits on its success poll: the
+register-wait's 10000-unit timeout is now ≈305 ms of
+modelled time (was 10 ms), still far above the modelled
+10 µs completion it polls for. What moved is only where
+the cycle budgets land: GPT-mediated delays now spin
+~30.5× more polls per tick (GPT block-0 reads over the
+full runs: erased 15,265 → 464,337; mapped 65,985 →
+2,010,567), so instruction indices after the first delay
+shift and the budget-bound totals fall (more cycles are
+spent in delay spins, fewer remain for the end-state poll
+loops). The AH4 ordering test's inter-event deltas
+(search → trampoline → init → arming: +182 / +222 / +532)
+are instruction-identical — no GPT wait sits between those
+events; the whole shift is upstream in bring-up. On the
+synthetic trajectory (nvdmDump.test.ts) the wall moved by
+exactly the genuine mapped assert's delta (+9,444,195),
+putting the entire delta in the shared boot prefix and
+leaving the persistence tail instruction-identical.
+
+**Re-pinned pins (before → after, all for this reason).**
+
+| Pin | Before | After |
+|---|---|---|
+| Mapped: search(3) hits [0] / [1] | 1,421,857 / 1,421,904 | 3,386,517 / 3,386,564 |
+| Mapped: line-501 assert entry | 7,809,092 | 17,253,287 |
+| Mapped: budget-bound total / end pc | 66,135,342 / 0x081CBC80 | 63,824,827 / 0x081CBC86 |
+| Erased S865: AH4 window (20M cycles) total | 11,204,134 | 10,670,200 |
+| Erased S865: ordering search / tramp / init / arm | 1,428,164 / 1,428,346 / 1,428,386 / 1,428,696 | 3,392,549 / 3,392,731 / 3,392,771 / 3,393,081 |
+| Erased S865: budget-bound total / end pc | 67,454,134 / 0x081CBC80 | 66,920,200 / 0x081CBC8A |
+| Erased S605: budget-bound total / cycles | 67,455,108 / 120,000,001 | 66,921,262 / 120,000,002 (end pc 0x081CBC7E unchanged) |
+| Synthetic (nvdmDump): verify-assert wall | 11,604,474 | 21,048,669 (loop cap raised 12M → 30M instructions) |
+| DSP boot: density-word fault index | 399,892 | 463,036 (fault, window 10/8 and TLB 48 pins unchanged) |
+| GPT value at 120M CM4 cycles | 576,923 (µs) | 18,904 ticks (= 120M × 32768 / 208 MHz, exact) |
+
+**One observability side effect.** The DSP endpoint's
+mmioLog caps at 4096 entries; the boot's delay polls now
+log ~30× more timer reads (4,088 of the 4096 entries after
+the boot alone are 0xA2130218 reads), so the log saturates
+during any long DSP run. The Task BZ test now clears the
+log before its stream_init drive so its AFE-read assertion
+keeps its meaning; the reads themselves are unaffected
+(the drive still reaches maddn.s at exactly 78,586
+instructions). Whether timer reads should be logged at all
+is left as a follow-up question, not changed here.
+
+**Residual timing approximations (with bounds).** (1) The
+cycle bases: CM4 cycle counts are TRM-table exact for the
+modelled core (timing-model §4 items 1–5 keep their
+bounds); DSP cycle costs are per-class engineering
+estimates, so DSP-side GPT values are as approximate as
+the DSP cycle model — relative comparisons hold, absolute
+deadline claims near the margin do not. (2) The two cores'
+cycle bases advance independently (the SoC pumps the DSP
+in quanta), so a GPT value is exact only against its own
+core's cycles; cross-core wall-clock alignment is bounded
+by the pump quantum, not by the counter. (3) DVFS
+operating points remain UNKNOWN (PUBLIC-DOC maxima
+208/416 MHz); the counters scale with whatever clock the
+machine is configured with, and a firmware clock switch
+mid-run (the machine's clockHz is a live callback) moves
+the tick rate with it, as on hardware.

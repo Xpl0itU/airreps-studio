@@ -108,7 +108,7 @@ Checklist (17 items; statuses in §3–§7):
 | B-4 | S705/S605 boot depth at parity with S865 | GAP — work + evidence |
 | B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — behind B-1/B-2 |
 | F-1 | Integrated dual-core run with real CCNI delivery | GAP — work |
-| F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item |
+| F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
 | V-1 | Pins cover every claimed behaviour at claimed depth | GAP — work |
 | V-2 | Decoder differentials on both cores | DSP PASS; CM4 GAP — work |
@@ -502,7 +502,7 @@ in the suite. Until then, D3 cannot run even after the
 boot blockers clear — this item and B-1/B-2 are jointly
 the double-connection gate.
 
-### 6.2 Timing model (F-2) — ACCEPTED in part, one work item
+### 6.2 Timing model (F-2) — ACCEPTED in part, one work item (GPT rate — DONE, Task CH)
 
 Argued acceptances (each rests on the structure of the
 consuming code, not on convenience):
@@ -551,7 +551,24 @@ The one timing item that is **not** accepted:
   the delay domain into the lifecycle phase would poison
   exactly the measurements that phase makes. **Work item:
   correct the counters to 32.768 kHz and re-pin, before
-  any Phase-3 timing conclusion is drawn.** (DVFS
+  any Phase-3 timing conclusion is drawn.** **RESOLVED by
+  Task CH (2026-12-14):** both endpoints now compute
+  ticks = core cycles × 32768 / clock Hz (`gptCounter` in
+  peripherals.ts; the timer word in xtensa.ts), and every
+  affected pin was re-pinned with its reason recorded
+  (bootregion.test.ts, cm4.test.ts, nvdmDump.test.ts,
+  xtensa.test.ts; full table in the Task CH addendum to
+  docs/fault-model.md). The no-rate-gated-wait premise was
+  re-verified under the corrected rate: on all pinned
+  trajectories the event sequences, arguments, service
+  entry counts and end states are identical; only
+  instruction indices and budget-bound totals moved, each
+  delta accounted by delay-spin polls (GPT block-0 reads
+  over the mapped run: 65,985 → 2,010,567). The residual
+  timing approximation is the cycle base itself (modelled
+  per-core cycle counts at stated clocks; the two cores'
+  bases are not cycle-synchronised), not a rate factor.
+  (DVFS
   operating points for both cores remain UNKNOWN —
   PUBLIC-DOC maxima 208/416 MHz; the emulator reports
   cycles and converts per benchmark at a stated clock,
@@ -664,7 +681,10 @@ limitation; listed once, at the end).
    rate** (F-2) + re-pin. Small, deliberate, and a
    precondition for trusting any timed-lifecycle
    measurement — the bug under reproduction is a ~1 s
-   timed disconnect.
+   timed disconnect. **DONE (Task CH, 2026-12-14):** rate
+   implemented on both cores, all affected pins re-pinned
+   with reasons, no-rate-gated-wait premise re-verified —
+   see §6.2's resolution note.
 5. **[work] The virtual host itself** (B-5): Phase 2's
    host model against the completed stack, Phase-3
    instrument armed — the reproduction attempt proper.
