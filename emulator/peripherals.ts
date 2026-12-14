@@ -47,10 +47,16 @@
  *    docs/fault-model.md). The DSP endpoint's model of this
  *    same register (xtensa.ts) applies the same rate against
  *    its own core clock. Monotonic advance is the property
- *    the firmware's timeouts depend on. A third base,
- *    0xA2130C00, appears in the images (with a +0x18 literal in
- *    the flash app) but no wait service or trajectory read
- *    characterises it, so it is NOT modelled.
+ *    the firmware's timeouts depend on. Task CM's triage
+ *    generalised the counter overlay to every channel page
+ *    the setup helper can address (0xA2130000 + ch*0x100 +
+ *    0x18, ch 0..4; the helper at sysram 0x04000AC4 computes
+ *    exactly that base) and modelled the common status page
+ *    0xA2130C00: +0x20/+0x24 are hardware-owned status words
+ *    the setup helper polls until the channel bit reads clear
+ *    and never writes, so they read 0 (no expiry source is
+ *    modelled yet) and firmware writes cannot latch them;
+ *    +0x04/+0x14 ack/mask words stay store-and-return.
  *
  * 2) Engine block at 0xA21E0000, status/control register at +0x38.
  *    FIRMWARE-PROVEN contract for bit 0 of +0x38: the block's driver (RAM
@@ -419,6 +425,104 @@
  *    first CM4-visible signal is the channel-8 DSP-up event
  *    this model delivers (the channel-8 callback at flash
  *    0x081D014C sets the flag byte at 0x14209798).
+
+ *
+ * 9) Commit/status block at 0xA2080000, register +0x74 (Task CM).
+ *    FIRMWARE-PROVEN contract: every configuration write in the
+ *    flash cluster 0x081DE0A4..0x081DF0DC is followed by the
+ *    commit helper 0x081DE118, which read-modify-writes bit 0
+ *    of +0x74 and then polls bit 8 until it reads clear (wait
+ *    helper 0x081DE0A4, bounded retries then a log). The pinned
+ *    mapped boot performs 62 such commit triples; bit 8 is
+ *    never set by a firmware write that is not a read-back of
+ *    the same word, so it is the block's busy status. MODELLED:
+ *    a write raising bit 0 posts bit 8 for 10 µs, then clears
+ *    it; bit 8 is masked out of the stored word so the commit
+ *    helper's read-modify-write cannot latch it. All other
+ *    registers/bits are store-and-return (configuration and
+ *    read-back; the +0x98 halfword table and +0x04/+0x94 reads
+ *    are read-only hardware state reading 0 today — see the
+ *    completeness audit §4.2).
+ *
+ * 10) Interrupt status/set/clear block at 0xA21F0000 (Task CM).
+ *    FIRMWARE-PROVEN exact contract from the sysram helpers
+ *    0x04000B54 (set) and 0x04000BBC (clear), wrapped by
+ *    0x04000C24/0x04000C36 (irq 1 and >63 rejected): status
+ *    banks +0x100 (irq 0..31) and +0x110 (irq 32..63); writing
+ *    a bit to +0x104/+0x114 sets it in the status bank,
+ *    writing it to +0x108/+0x118 clears it; both helpers verify
+ *    by reading the status bank back and return -1 on mismatch,
+ *    so store-and-return fails every set. MODELLED exactly
+ *    (no latency: the verify read follows immediately). The
+ *    DSP-side pending banks at +0x200/+0x210 with clear masks
+ *    at +0x208/+0x218 (DSP fn file 0xF9C: read pending, write
+ *    a ~(1<<ch)-shaped mask, re-read) are modelled as
+ *    pending &= written mask; nothing posts pending bits yet,
+ *    so they read 0 until interrupt delivery exists.
+ *
+ * 11) Power handshake registers 0xA2240044 / 0xA224004C
+ *    (Task CM). FIRMWARE-PROVEN contract from the power
+ *    function 0x081E1200: write 1, poll until the register
+ *    reads 0x101; write the saved value back, poll until it
+ *    reads 0. Both polls are unbounded, so store-and-return
+ *    spins forever on the first arm. MODELLED as a
+ *    request/acknowledge pair with the usual 10 µs latency:
+ *    writing 1 posts 0x101, writing any other value posts 0.
+ *    Which physical domain each register gates is not asserted.
+ *
+ * 12) Channel block at 0xA00C0000, status +0x80 / result +0x84
+ *    (Task CM). FIRMWARE-PROVEN shape from 0x081D7010
+ *    (channel <= 7): program +0x04/+0x0C/+0x7C, poll +0x80
+ *    until non-zero (unbounded), result is +0x84 >> 3. The
+ *    register shape (+0x74/78/7C/80/84) matches the
+ *    0xA0010000/0xA00A0000 family. MODELLED with the settle
+ *    mechanism of models 5/6: any write in +0x00..+0xFF posts
+ *    +0x80 bit 0 after 10 µs; +0x84 stays store-and-return
+ *    (reads 0: no result source is provable from the code).
+ *
+ * 13) Busy-bit block at 0xA0020000, register +0x04 bit 4
+ *    (Task CM). FIRMWARE-PROVEN: 0x081DA838 starts an
+ *    operation (0x08266730) and polls +0x04 bit 4 clear
+ *    (unbounded); the bit is set by firmware (0x0826684C ORs
+ *    0x10), so hardware must clear it — store-and-return spins
+ *    whenever the setter ran. MODELLED like model 4: a write
+ *    raising bit 4 self-clears after 10 µs; other bits stored.
+ *    The block's data registers (+0x1040, +0x10C0..+0x10F0,
+ *    +0x1200) are read-only hardware state reading 0 today.
+ *
+ * 14) Interrupt-status bases 0xA0010000 / 0xA00A0000 and the
+ *    identity/status registers of 0xA2050000 (Task CM).
+ *    FIRMWARE-PROVEN read-only state: the dispatchers
+ *    0x081CC8E0/0x081CC874 read the status word at each base
+ *    and dispatch per set bit (ack via channel registers /
+ *    +0x78); no firmware writes the base word, and with no
+ *    interrupt source modelled it reads 0 — now hardware-owned
+ *    in the model so a stray write cannot fabricate a pending
+ *    interrupt. 0xA2050028/0xA2050038 are identity registers:
+ *    RAM2 0x14200124 compares them against 0x0DE517AB /
+ *    0x0F1FAA4E, so the expected values are provable from the
+ *    code and are modelled as those constants; +0x04 bit 0 is
+ *    a status input (RAM2 0x1420015C's ack sequence runs only
+ *    when it reads set) and reads 0 until a source exists.
+ *
+ * 15) CCNI symmetry completion (Task CM): the DSP-side send
+ *    function (DSP file 0x17840) proves the mirror contract
+ *    model 8 had only modelled from the CM4 side — it tests
+ *    the busy/pending word 0xA221000C, stages the payload in
+ *    the RX window, and read-modify-writes the doorbell
+ *    0xA2210004. A write there now posts the pending bits in
+ *    0xA221000C and pends IRQ 19, exactly as ccniPostFromDsp
+ *    does, and reads return 0 (write-is-the-event, as on the
+ *    CM4 side). Symmetrically, a 0->1 transition in the
+ *    CM4-side in-service word 0xA2200000 retires pending bits
+ *    in 0xA220000C (the DSP receive scan, DSP file 0x1F35C,
+ *    acks through the peer block; INFERRED by symmetry with
+ *    the proven DSP-side handshake, labelled as such). In the
+ *    integrated SoC the DSP core's whole 0xA0000000 window is
+ *    routed to this machine (dspCore.ts), so these registers
+ *    are the same cells from both cores — before Task CM the
+ *    DSP side rang a private shadow store and DSP-initiated
+ *    sends silently vanished.
  */
 
 export const GPT_BLOCK_BASE = 0xa2130200;
@@ -542,6 +646,29 @@ export const CCNI_RX_BASE = 0x0428fc9c;
 export const CCNI_REG_BASE = 0x0428fcdc;
 /** The CM4 interrupt the CCNI receive dispatcher is registered on (model 8). */
 export const CCNI_IRQ = 19;
+/** GPT channel-page base (model 1, Task CM): channel ch page = base + ch*0x100. */
+export const GPT_CHANNEL_BASE = 0xa2130000;
+/** GPT common status page (model 1, Task CM): +0x20/+0x24 hardware-owned. */
+export const GPT_STATUS_PAGE = 0xa2130c00;
+/** Commit/status register of the 0xA2080000 block (model 9, Task CM). */
+export const A208_COMMIT_ADDR = 0xa2080074;
+/** Modelled A208 busy latency: 10 µs of modelled time. */
+export const A208_BUSY_MICROS = 10;
+/** Interrupt status/set/clear block (model 10, Task CM). */
+export const A21F_BLOCK_BASE = 0xa21f0000;
+/** Power handshake registers (model 11, Task CM). */
+export const A224_HANDSHAKE_ADDRS = [0xa2240044, 0xa224004c] as const;
+/** Modelled A224 handshake latency: 10 µs of modelled time. */
+export const A224_POST_MICROS = 10;
+/** Channel block with settle status +0x80 (model 12, Task CM). */
+export const A00C_BLOCK_BASE = 0xa00c0000;
+/** Busy-bit register of the 0xA0020000 block (model 13, Task CM). */
+export const A002_BUSY_ADDR = 0xa0020004;
+/** Interrupt-status bases, hardware-owned zero (model 14, Task CM). */
+export const IRQ_STATUS_BASES = [0xa0010000, 0xa00a0000] as const;
+/** Identity registers of 0xA2050000 and their code-proven values (model 14). */
+export const A205_ID_ADDRS = [0xa2050028, 0xa2050038] as const;
+export const A205_ID_VALUES = [0x0de517ab, 0x0f1faa4e] as const;
 
 /**
  * The machine-side services the CCNI model needs (model 8):
@@ -703,7 +830,21 @@ export class Cm4Peripherals {
    * Task BM); never set outside that completion point.
    */
   private opPendingAction: OpPendingAction | null = null;
-  /** Settle-status models (5 and 6); lastWrite = -1 until first write. */
+  /** Stored bits of 0xA2080074 outside hardware-owned bit 8 (model 9). */
+  private a208Stored = 0;
+  /** Cycle the A208 busy bit was posted, or -1 when idle (model 9). */
+  private a208BusySince = -1;
+  /** Stored bits of 0xA0020004 outside busy bit 4 (model 13). */
+  private a002Stored = 0;
+  /** Cycle the A002 busy bit was raised, or -1 when idle (model 13). */
+  private a002BusySince = -1;
+  /** A21F status banks +0x100/+0x110 (model 10). */
+  private readonly a21fStatus = new Uint32Array(2);
+  /** A21F DSP-side pending banks +0x200/+0x210 (model 10). */
+  private readonly a21fDspPending = new Uint32Array(2);
+  /** A224 handshake state per register (model 11). */
+  private readonly a224State = new Map<number, { current: number; target: number; changeAt: number }>();
+  /** Settle-status models (5, 6 and 12); lastWrite = -1 until first write. */
   private readonly settleModels: SettleModel[] = [
     ...SUBSYS_BLOCK_BASES.map((base) => ({
       base, span: 0x100, statusAddr: (base + SUBSYS_STATUS_OFFSET) >>> 0,
@@ -712,6 +853,11 @@ export class Cm4Peripherals {
     {
       base: UPLOAD_BLOCK_BASE, span: 0x1000, statusAddr: (UPLOAD_BLOCK_BASE + UPLOAD_STATUS_OFFSET) >>> 0,
       bit: UPLOAD_DONE_BIT, micros: UPLOAD_DONE_MICROS, lastWrite: -1,
+    },
+    {
+      // Model 12 (Task CM): channel block status +0x80 bit 0.
+      base: A00C_BLOCK_BASE, span: 0x100, statusAddr: (A00C_BLOCK_BASE + 0x80) >>> 0,
+      bit: 0, micros: BLOCK_READY_MICROS, lastWrite: -1,
     },
   ];
 
@@ -762,6 +908,11 @@ export class Cm4Peripherals {
         this.cksysSwitchStored = (this.cksysSwitchStored & ~(1 << bit)) >>> 0;
       }
     }
+  }
+
+  /** Elapsed modelled microseconds since `since` (models 9/11/13). */
+  private elapsedMicros(since: number, cycles: number): number {
+    return (cycles - since) / Math.max(1, this.clockHz() / 1_000_000);
   }
 
   /**
@@ -1010,12 +1161,16 @@ export class Cm4Peripherals {
       // the in-service clear mechanism, both in the store.
       return slice(this.ccniDspWords[(aligned - CCNI_DSP_BASE) >>> 2]);
     }
-    if (aligned === GPT_COUNTER_ADDR || aligned === GPT2_COUNTER_ADDR) return this.gptCounter(cycles);
+    if (
+      aligned >= GPT_CHANNEL_BASE && aligned < GPT_CHANNEL_BASE + 0x500 &&
+      (aligned & 0xff) === 0x18
+    ) return slice(this.gptCounter(cycles));
+    if (aligned === GPT_STATUS_PAGE + 0x20 || aligned === GPT_STATUS_PAGE + 0x24) return 0;
     if (aligned === CKSYS_SWITCH_ADDR) {
       this.updateCksys(cycles);
       let v = this.cksysSwitchStored;
       for (const bit of CKSYS_SWITCH_BITS) if (this.cksysBusySince[bit] >= 0) v |= 1 << bit;
-      return v >>> 0;
+      return slice(v);
     }
     for (const sm of this.settleModels) {
       if (aligned === sm.statusAddr) {
@@ -1024,19 +1179,48 @@ export class Cm4Peripherals {
         // last write; 0 before the block has ever been written.
         if (sm.lastWrite < 0) return 0;
         const elapsedMicros = (cycles - sm.lastWrite) / Math.max(1, this.clockHz() / 1_000_000);
-        return elapsedMicros >= sm.micros ? 1 << sm.bit : 0;
+        return slice(elapsedMicros >= sm.micros ? 1 << sm.bit : 0);
       }
     }
     if (aligned === ENGINE_STATUS_ADDR) {
       this.updateEngine(cycles);
       let v = this.engineStatusStored;
       if (this.engineBusySinceCycle >= 0) v |= 1;
-      return v >>> 0;
+      return slice(v);
     }
     if (aligned === ENGINE_CMD_STATUS_ADDR) {
       this.updateEngine(cycles);
-      return this.engineCmdStatus >>> 0;
+      return slice(this.engineCmdStatus);
     }
+    if (aligned === A208_COMMIT_ADDR) {
+      // Model 9: bit 8 is the block's busy status, posted for
+      // A208_BUSY_MICROS after a commit write raises bit 0.
+      let v = this.a208Stored;
+      if (this.a208BusySince >= 0 && this.elapsedMicros(this.a208BusySince, cycles) < A208_BUSY_MICROS) v |= 1 << 8;
+      return slice(v);
+    }
+    if (aligned === A002_BUSY_ADDR) {
+      // Model 13: bit 4 self-clears after the modelled latency.
+      let v = this.a002Stored;
+      if (this.a002BusySince >= 0 && this.elapsedMicros(this.a002BusySince, cycles) < ENGINE_BUSY_MICROS) v |= 1 << 4;
+      return slice(v);
+    }
+    if (aligned === A21F_BLOCK_BASE + 0x100) return slice(this.a21fStatus[0]);
+    if (aligned === A21F_BLOCK_BASE + 0x110) return slice(this.a21fStatus[1]);
+    if (aligned === A21F_BLOCK_BASE + 0x200) return slice(this.a21fDspPending[0]);
+    if (aligned === A21F_BLOCK_BASE + 0x210) return slice(this.a21fDspPending[1]);
+    if ((A224_HANDSHAKE_ADDRS as readonly number[]).includes(aligned)) {
+      // Model 11: the posted value follows the last write after
+      // A224_POST_MICROS (1 -> 0x101, anything else -> 0).
+      const st = this.a224State.get(aligned);
+      if (!st) return 0;
+      if (st.changeAt >= 0 && cycles >= st.changeAt) { st.current = st.target; st.changeAt = -1; }
+      return slice(st.current);
+    }
+    if ((IRQ_STATUS_BASES as readonly number[]).includes(aligned)) return 0;
+    if (aligned === A205_ID_ADDRS[0]) return slice(A205_ID_VALUES[0]);
+    if (aligned === A205_ID_ADDRS[1]) return slice(A205_ID_VALUES[1]);
+    if (aligned === 0xa2050004) return 0;
     return null;
   }
 
@@ -1046,6 +1230,32 @@ export class Cm4Peripherals {
    */
   write(addr: number, size: 1 | 2 | 4, value: number, cycles: number): boolean {
     const aligned = (addr & ~3) >>> 0;
+    if (size < 4) {
+      // Sub-word writes to modelled word registers splice into
+      // the addressed lane (Task CM): the previous behaviour —
+      // not claiming the write, so the machine's generic store
+      // clobbered the whole word with the bare sub-word value
+      // and the model read shadowed it — silently lost the
+      // write and corrupted sibling bytes. Merge against the
+      // register's current read value and re-enter as a word
+      // write so each model's contract applies uniformly.
+      const modelledWord =
+        aligned === ENGINE_STATUS_ADDR || aligned === ENGINE_CMD_STATUS_ADDR ||
+        aligned === CKSYS_SWITCH_ADDR || aligned === A208_COMMIT_ADDR ||
+        aligned === A002_BUSY_ADDR ||
+        (A224_HANDSHAKE_ADDRS as readonly number[]).includes(aligned) ||
+        aligned === OP_BLOCK_BASE + OP_CTRL_OFFSET ||
+        aligned === OP_BLOCK_BASE + OP_STATUS2_OFFSET ||
+        aligned === OP_BLOCK_BASE + OP_CTRL_STATUS_OFFSET ||
+        aligned === OP_BLOCK_BASE + OP_TXLEN_OFFSET ||
+        aligned === OP_BLOCK_BASE + OP_RXLEN_OFFSET ||
+        (aligned >= A21F_BLOCK_BASE + 0x100 && aligned < A21F_BLOCK_BASE + 0x120) ||
+        (aligned >= A21F_BLOCK_BASE + 0x200 && aligned < A21F_BLOCK_BASE + 0x220);
+      if (modelledWord) {
+        const current = this.read(aligned, cycles, 4) ?? 0;
+        return this.write(aligned, 4, spliceWord(current, addr, size, value), cycles);
+      }
+    }
     if (addr >= OP_BLOCK_BASE + OP_WINDOW_OFFSET && addr + size <= OP_BLOCK_BASE + OP_WINDOW_OFFSET + OP_WINDOW_SIZE) {
       // Operation block data window (model 7, Task BK): the
       // transfer function stages its transmit stream here with
@@ -1156,7 +1366,14 @@ export class Cm4Peripherals {
       const merged = size === 4 ? value >>> 0 : spliceWord(this.ccniCm4Words[idx], addr, size, value);
       if (idx === 1) this.ccniRing(merged);
       else if (idx === 3) { /* busy word: hardware-owned, writes ignored */ }
-      else this.ccniCm4Words[idx] = merged;
+      else if (idx === 0) {
+        // In-service word (model 15, Task CM): a 0->1 transition
+        // retires the channel's pending/busy bit, symmetric to
+        // the proven DSP-side handshake.
+        const newlySet = (merged & ~this.ccniCm4Words[0]) >>> 0;
+        this.ccniCm4Words[0] = merged;
+        this.ccniCm4Words[3] = (this.ccniCm4Words[3] & ~newlySet) >>> 0;
+      } else this.ccniCm4Words[idx] = merged;
       return true;
     }
     if (aligned >= CCNI_DSP_BASE && aligned < CCNI_DSP_BASE + 0x10) {
@@ -1170,9 +1387,82 @@ export class Cm4Peripherals {
         const newlySet = (merged & ~this.ccniDspWords[0]) >>> 0;
         this.ccniDspWords[0] = merged;
         this.ccniDspWords[3] = (this.ccniDspWords[3] & ~newlySet) >>> 0;
+      } else if (idx === 1) {
+        // Doorbell (model 15, Task CM): the DSP send function
+        // (DSP file 0x17840) rings here after staging the RX
+        // payload; posting the pending bits + IRQ 19 is exactly
+        // ccniPostFromDsp's effect. Reads return 0.
+        this.ccniDspWords[3] = (this.ccniDspWords[3] | merged) >>> 0;
+        this.ccniLink?.pendIrq();
+      } else if (idx === 3) {
+        // Pending word: hardware-owned (model 15). The DSP send
+        // function only reads it as its busy check; a firmware
+        // write must not fabricate or retire a pend.
       } else {
         this.ccniDspWords[idx] = merged;
       }
+      return true;
+    }
+    if (
+      (aligned >= GPT_CHANNEL_BASE && aligned < GPT_CHANNEL_BASE + 0x500 && (aligned & 0xff) === 0x18) ||
+      aligned === GPT_STATUS_PAGE + 0x20 || aligned === GPT_STATUS_PAGE + 0x24 ||
+      (IRQ_STATUS_BASES as readonly number[]).includes(aligned) ||
+      aligned === A205_ID_ADDRS[0] || aligned === A205_ID_ADDRS[1] || aligned === 0xa2050004
+    ) {
+      // Hardware-owned read-only registers (models 1/14):
+      // writes are claimed and ignored so firmware cannot latch
+      // a fabricated counter/status/identity value.
+      return true;
+    }
+    if (aligned === A208_COMMIT_ADDR && size === 4) {
+      // Model 9: raising bit 0 starts the commit; bit 8 is
+      // hardware-owned and masked out of the stored word.
+      this.a208Stored = (value & ~(1 << 8)) >>> 0;
+      // Every commit write re-triggers, even though bit 0 stays
+      // set in the stored word between commits (the helper
+      // read-modify-writes it each time).
+      if ((value & 1) !== 0) this.a208BusySince = cycles;
+      else if ((value & 1) === 0) this.a208BusySince = -1;
+      return true;
+    }
+    if (aligned === A002_BUSY_ADDR && size === 4) {
+      // Model 13: raising bit 4 starts the operation; hardware
+      // clears it after the modelled latency.
+      const was = (this.a002Stored >>> 4) & 1;
+      this.a002Stored = (value & ~(1 << 4)) >>> 0;
+      if (((value >>> 4) & 1) !== 0 && was === 0) this.a002BusySince = cycles;
+      else if (((value >>> 4) & 1) === 0) this.a002BusySince = -1;
+      return true;
+    }
+    if (aligned >= A21F_BLOCK_BASE + 0x100 && aligned < A21F_BLOCK_BASE + 0x120 && size === 4) {
+      // Model 10: status banks are read-only; +0x104/+0x114 set,
+      // +0x108/+0x118 clear, verified by the helpers' read-back.
+      const bank = aligned >= A21F_BLOCK_BASE + 0x110 ? 1 : 0;
+      const off = aligned - (A21F_BLOCK_BASE + bank * 0x10);
+      if (off === 0x104) this.a21fStatus[bank] = (this.a21fStatus[bank] | value) >>> 0;
+      else if (off === 0x108) this.a21fStatus[bank] = (this.a21fStatus[bank] & ~value) >>> 0;
+      return true;
+    }
+    if (aligned >= A21F_BLOCK_BASE + 0x200 && aligned < A21F_BLOCK_BASE + 0x220 && size === 4) {
+      // Model 10, DSP side: pending banks read-only; the clear
+      // registers take a keep-mask (pending &= written value).
+      const bank = aligned >= A21F_BLOCK_BASE + 0x210 ? 1 : 0;
+      const off = aligned - (A21F_BLOCK_BASE + bank * 0x10);
+      if (off === 0x208) this.a21fDspPending[bank] = (this.a21fDspPending[bank] & value) >>> 0;
+      return true;
+    }
+    if ((A224_HANDSHAKE_ADDRS as readonly number[]).includes(aligned) && size === 4) {
+      // Model 11: write 1 -> posts 0x101; write the saved value
+      // back -> posts 0; both after A224_POST_MICROS.
+      const perMicro = Math.max(1, this.clockHz() / 1_000_000);
+      const prev = this.a224State.get(aligned);
+      let current = prev?.current ?? 0;
+      if (prev && prev.changeAt >= 0 && cycles >= prev.changeAt) current = prev.target;
+      this.a224State.set(aligned, {
+        current,
+        target: value === 1 ? 0x101 : 0,
+        changeAt: cycles + A224_POST_MICROS * perMicro,
+      });
       return true;
     }
     return false;

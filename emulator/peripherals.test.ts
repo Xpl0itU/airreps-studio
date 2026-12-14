@@ -73,9 +73,9 @@ describe("Cm4Peripherals", () => {
     expect(p.read(ENGINE_STATUS_ADDR, t0)).toBe(0x31);
     // After completion only bit 0 changes.
     expect(p.read(ENGINE_STATUS_ADDR, t0 + 20 * cyclesPerMicro)).toBe(0x30);
-    // Sub-word writes are not claimed by the model (none are observed
+    // Sub-word writes splice lanes (Task CM) by the model (none are observed
     // at this register in the boot trace).
-    expect(p.write(ENGINE_STATUS_ADDR, 1, 1, t0)).toBe(false);
+    expect(p.write(ENGINE_STATUS_ADDR, 1, 1, t0)).toBe(true);
   });
 
   it("engine command/status (+0x0C): command reads back until completion posts status 1", () => {
@@ -104,8 +104,8 @@ describe("Cm4Peripherals", () => {
     expect(p.read(ENGINE_CMD_STATUS_ADDR, t0 + 900 * cyclesPerMicro)).toBe(1);
     expect(p.write(ENGINE_CMD_STATUS_ADDR, 4, 0x00010101, t0 + 1000 * cyclesPerMicro)).toBe(true);
     expect(p.read(ENGINE_CMD_STATUS_ADDR, t0 + 1000 * cyclesPerMicro)).toBe(0x00010101);
-    // Sub-word writes are not claimed (none observed at this register).
-    expect(p.write(ENGINE_CMD_STATUS_ADDR, 2, 1, t0)).toBe(false);
+    // Sub-word writes splice lanes (Task CM) (none observed at this register).
+    expect(p.write(ENGINE_CMD_STATUS_ADDR, 2, 1, t0)).toBe(true);
   });
 
   it("CKSYS clock-switch bits (+0x250): set bits self-clear after the modelled latency, independently per domain", () => {
@@ -133,8 +133,8 @@ describe("Cm4Peripherals", () => {
     p.write(CKSYS_SWITCH_ADDR, 4, 0x10000, t0 + 6000 * cyclesPerMicro); // domain C (bit 16)
     p.write(CKSYS_SWITCH_ADDR, 4, 0x0, t0 + 6001 * cyclesPerMicro);
     expect(p.read(CKSYS_SWITCH_ADDR, t0 + 6002 * cyclesPerMicro)).toBe(0);
-    // Sub-word writes are not claimed (the switch functions use words).
-    expect(p.write(CKSYS_SWITCH_ADDR, 1, 1, t0)).toBe(false);
+    // Sub-word writes splice lanes (Task CM) (the switch functions use words).
+    expect(p.write(CKSYS_SWITCH_ADDR, 1, 1, t0)).toBe(true);
   });
 
   it("subsystem block ready status (+0x28 bit 5): not ready until configured and settled; writes restart the settle", () => {
@@ -245,10 +245,10 @@ describe("Cm4Peripherals", () => {
     const p2 = new Cm4Peripherals(() => HZ);
     expect(p2.write(stat2, 4, 0x1ff, t0)).toBe(true);
     expect(p2.read(stat2, t0)).toBe(0x0ff);
-    // Sub-word writes are not claimed (none are observed at
+    // Sub-word writes splice lanes (Task CM) (none are observed at
     // either register in any image).
-    expect(p.write(ctrl, 1, 1, t0)).toBe(false);
-    expect(p.write(stat2, 2, 1, t0)).toBe(false);
+    expect(p.write(ctrl, 1, 1, t0)).toBe(true);
+    expect(p.write(stat2, 2, 1, t0)).toBe(true);
   });
 
   it("operation block (+0x00): the posted-result bit 1 follows the commit write and clears on the release write", () => {
@@ -290,8 +290,8 @@ describe("Cm4Peripherals", () => {
     // cleared bits 28/2/4, as stop's does); bits 0/1 were
     // never stored.
     expect(after).toBe(0x00000008);
-    // Sub-word writes are not claimed (none observed).
-    expect(p.write(ctrl0, 1, 1, t0)).toBe(false);
+    // Sub-word writes splice lanes (Task CM) (none observed).
+    expect(p.write(ctrl0, 1, 1, t0)).toBe(true);
   });
 
   it("operation block: a request withdrawn before the latency never posts", () => {

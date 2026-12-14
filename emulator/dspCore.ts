@@ -204,6 +204,23 @@ export class DspEndpoint implements EmulatorCore {
     // addresses the same machine RAM2 cells the CM4 writes.
     mem.addExternal(CCNI_SHARED_WINDOW_BASE, CCNI_SHARED_WINDOW_SIZE, windowMem);
     mem.addExternal(CCNI_STAGING_WINDOW_BASE, CCNI_STAGING_WINDOW_SIZE, windowMem);
+    // Shared peripheral aperture (Task CM): the DSP core's whole
+    // 0xA0000000-0xB0000000 window routes to the machine's bus,
+    // registered BEFORE the XtensaCore constructor installs its
+    // standalone private store for the same range (external
+    // ranges are searched in registration order, first match
+    // wins). Before this, DSP accesses to the CCNI blocks (and
+    // every other A-family both cores touch: A202/A203/A211/
+    // A213/A21F...) landed in a private shadow store — a
+    // DSP-initiated CCNI send (DSP file 0x17840: busy-check
+    // 0xA221000C, doorbell 0xA2210004) read busy=0 forever and
+    // rang a shadow doorbell, silently vanishing instead of
+    // delivering. Now both cores address the same modelled
+    // registers (peripherals.ts models 1-15) and the same
+    // generic store, with the machine's first-touch log
+    // recording DSP touches too. Standalone DSP drives (no SoC)
+    // keep the core-local store.
+    mem.addExternal(0xa0000000, 0x10000000, windowMem);
     this.xtensa = new XtensaCore(this.clockHz, mem);
     this.xtensa.loadSegment(segment);
     this.xtensaBooted = false;

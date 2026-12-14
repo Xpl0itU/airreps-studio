@@ -105,16 +105,18 @@ Stated plainly, so benchmark results are never over-trusted:
 5. **Interrupt latency and exception timing** use the ARM-documented
    stacking numbers; FPU lazy stacking on real silicon adds variance we
    do not model (the core stacks eagerly).
-6. **Peripherals are functional stubs, not timing models** (SysTick and
-   NVIC are cycle-stepped because RTOS timing depends on them; UART,
-   timers, crypto engines, the BT radio and the DSP are not
-   cycle-modelled). Code that busy-polls a peripheral status bit will
-   either proceed immediately (stub returns ready) or be reported as a
-   spin by the emulator's stall detector — either way it is flagged, not
-   silently mistimed. Two exceptions were promoted to functional models
-   in Task AH because the stock boot's progress depends on their
-   *behaviour*, with the contract taken from the firmware code itself
-   (implementation and full evidence in `emulator/peripherals.ts`):
+6. **Peripherals are functional models, not timing models** (SysTick
+   and NVIC are cycle-stepped because RTOS timing depends on them;
+   completion latencies below are MODELLED at 10 µs where the code
+   proves the contract but not the duration). Every register family
+   the firmware reaches or references has been triaged (Task CM,
+   docs/emulator-completeness-audit.md §4): contract families are
+   modelled below (models 1–15 in `emulator/peripherals.ts`, full
+   evidence in its header), store-only families use the lane-accurate
+   generic store, and read-only hardware inputs read 0 (or a
+   code-proven constant) with the risk recorded — a future poll on an
+   unmodelled bit spins visibly in the first-touch MMIO log rather
+   than silently succeeding. The models:
    - **GPT counter at 0xA2130218** — a getter in the RAM segment
      (`ldr r0,[r0,#24]; bx lr` with r0 = 0xA2130200) proves it is the
      free-running time source the firmware's wait loops compare
@@ -156,12 +158,16 @@ Stated plainly, so benchmark results are never over-trusted:
      (TRM-table costs on the CM4; per-class estimates on the
      DSP) at their stated clocks, and the two cores keep
      separate cycle bases, so a GPT value read on one core is
-     not cycle-synchronised with the other core's. A third
-     base, 0xA2130C00,
-     appears in the images; the completeness audit's mapped-boot
-     MMIO log shows the boot reading +0x04/+0x14/+0x20/+0x24 of
-     that page, but no wait service characterises a contract
-     for it, so it remains NOT modelled (Task CF correction).
+     not cycle-synchronised with the other core's. Task CM
+     generalised the counter overlay to every channel page
+     (0xA2130000 + ch*0x100 + 0x18, ch 0..4 — the setup helper
+     at sysram 0x04000AC4 computes exactly that base; the DSP
+     image's 0xA2130418 read previously returned a frozen 0)
+     and modelled the common status page 0xA2130C00:
+     +0x20/+0x24 are hardware-owned status words the setup
+     helper polls until the channel bit reads clear, reading
+     0 until a GPT expiry source exists; +0x04/+0x14 ack/mask
+     words store-and-return.
    - **Engine block at 0xA21E0000, busy bit +0x38 bit 0** — the
      block's driver configures it and writes 1 to +0x38 to start an
      operation; the shared register-wait (flash 0x081D0BFC, selector
@@ -312,6 +318,33 @@ Stated plainly, so benchmark results are never over-trusted:
      array); the modelled part starts blank (all 0xFF), so
      the command is modelled but its data is not — see
      docs/fault-model.md, Task BN addendum.
+
+   - **MMIO triage models 9–15 + DWT + DSP windows** (Task CM) —
+     A208 commit busy bit (+0x74 bit 8, posted 10 µs per commit
+     write); A21F interrupt status/set/clear banks (exact
+     W1S/W1C, verified by the helpers' read-back) and DSP
+     pending banks; A224 power handshake (+0x44/+0x4C:
+     write 1 → 0x101, write saved → 0, 10 µs); A00C settle
+     status (+0x80); A002 busy bit (+0x04 bit 4 self-clears);
+     A001/A00A interrupt-status bases hardware-owned 0 and
+     A205 identity registers at their code-proven constants;
+     CCNI symmetry (DSP doorbell 0xA2210004 posts pending +
+     IRQ 19; in-service retires pending both ways) with the
+     DSP core's whole 0xA0000000 aperture routed to the
+     machine in the SoC (previously a private shadow store —
+     DSP-initiated sends silently vanished). The DWT block
+     0xE0001000 is mapped (CTRL NUMCOMP=4 MODELLED, CYCCNT
+     counts core cycles, comparators store-and-return; it
+     previously BusFaulted). On the DSP, 0xC0000000 and the
+     C900/C902–C905 sibling instances are bounded
+     store-and-return windows (the C000 +0x11F8 == 241 status
+     poll and the C000 counter rates are named gaps, not
+     invented values), the rest of C-space faults on read and
+     write, and both cores keep non-saturating first-touch
+     MMIO summaries. Generic MMIO/PPB/cache sub-word accesses
+     are lane-accurate (previously clobbering/full-word).
+     Full family register: docs/emulator-completeness-audit.md
+     §4.2/§4.3.
 
    **Wait characterisation on the BT bring-up path (Task AH4).**
    The register-wait (flash 0x081D0BFC) takes its timeout in

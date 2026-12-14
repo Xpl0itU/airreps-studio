@@ -1182,7 +1182,11 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // trajectory is otherwise identical: same single fault,
     // no assert, same event sequence and arguments (verified
     // by the Task CH trajectory probe).
-    expect(m.core.instructions).toBe(66_920_200);
+    // RE-PINNED by Task CM (was 66,920,200): the A208 commit
+    // busy bit (model 9) now posts for the modelled 10 µs, so
+    // the commit helper's poll spins instead of exiting on a
+    // stored 0; qualitative pins unchanged.
+    expect(m.core.instructions).toBe(66_920_260);
     expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b608");
@@ -1192,7 +1196,7 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // see the narrative above).
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x081cbc8a);
+    expect(m.core.pc).toBe(0x081cbc86);
     // The level-4 arming landed (host init ran): table byte = 4.
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);
@@ -1349,8 +1353,8 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     // delay spins and cuts the handler poll loop at a
     // different cycle phase; same fault, same end pc/ipsr —
     // parity with the S865 re-pin in the test above.
-    expect(m.core.instructions).toBe(66_921_262);
-    expect(m.core.cycles).toBe(120_000_002);
+    expect(m.core.instructions).toBe(66_921_324); // Task CM re-pin (model 9 poll spins), was 66,921,262
+    expect(m.core.cycles).toBe(120_000_004);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b460");
     expect(m.faultEvents[0].pc).toBe(0x081e5aba);
@@ -1396,14 +1400,14 @@ describe.skipIf(!haveCorpus705)("real firmware (S705 stock CC)", () => {
     m.boot();
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(66_919_332);
-    expect(m.core.cycles).toBe(120_000_002);
+    expect(m.core.instructions).toBe(66_919_392); // Task CM re-pin (model 9 poll spins), was 66,919,332
+    expect(m.core.cycles).toBe(120_000_000);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b998");
     expect(m.faultEvents[0].pc).toBe(0x081e5a7a);
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x081cbc7c);
+    expect(m.core.pc).toBe(0x081cbc8a);
   }, 300_000);
 });
 
@@ -1465,12 +1469,15 @@ describe.skipIf(!haveMapped705)("real firmware (S705 stock CC, mapped boot regio
     expect(m.faultEvents[0].info).toContain("0xfffffff1");
     const crash = m.breakHits.filter((h) => h.pc === 0x082640da);
     expect(crash.length).toBe(1);
-    expect(crash[0].instructions).toBe(17_240_040);
+    // RE-PINNED by Task CM (was 17,240,040): model 9's A208
+    // busy-bit posting makes each of the ~62 commit polls spin
+    // for the modelled 10 µs instead of exiting on stored 0.
+    expect(crash[0].instructions).toBe(17_294_982);
     // Budget-bound in the poll loop, UsageFault context.
-    expect(m.core.instructions).toBe(63_824_061);
+    expect(m.core.instructions).toBe(63_813_143); // Task CM re-pin, was 63,824,061
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(6);
-    expect(m.core.pc).toBe(0x081cbc7e);
+    expect(m.core.pc).toBe(0x081cbc80);
   }, 300_000);
 });
 

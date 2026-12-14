@@ -15,10 +15,16 @@ prove stays unmodelled and fails loud.
 ### 1.1 Census [PROVEN]
 
 239 L32R references to `0xC901xxxx` literals in the DSP main
-image (Ghidra's L32R dump, `ghidra_out/l32r.txt`), naming **111
+image at Ghidra scope (`ghidra_out/l32r.txt`), naming **111
 distinct register addresses** at offsets `0x0000`–`0x1638`, in
-41 Ghidra-attributed functions; the remaining references sit in
-extents Ghidra did not bound, all inside the audio module area
+41 Ghidra-attributed functions. At the audit's class-1 extent
+scope the same walk counts **367 references / 177 registers**
+(Task CM re-derivation; the offset range is unchanged, max
+`0x1638`, so the modelled span covers both bases, and the
+no-unbounded-poll claim of §1.3 was re-checked at the larger
+scope: the additional loop-contained accesses are bounded
+uploads/getters). The remaining references sit in extents
+Ghidra did not bound, all inside the audio module area
 (file `0x4A059`–`0x50525`). The S605 DSP0 image carries the same
 literal family over the same offset range. **All eleven corpus
 DSOs contain zero `0xC901xxxx` literals** (aligned scan): the
@@ -145,3 +151,59 @@ the census numbers in `dsp-emu/census/CENSUS.md`; the
 census tool is `dsp-emu/tools/maddn_census.ts`. The
 model in §1.5 is unaffected and stream_init's dynamic
 reach is unchanged.
+
+## 2. MMIO triage: C-space windows, shared A-aperture, GPT channels (Task CM)
+
+The full family register is `docs/emulator-completeness-audit.md`
+§4.3; this section records the DSP-side model changes.
+
+- **`0xC0000000` is a genuine register block**, not pool
+  artefacts or an alias: 491 L32R refs / 210 registers, offsets
+  `0x0`–`0x1590`, and reset programs region 6 identity so the
+  addresses are physical. Setter-programmed control
+  (`+0x0`–`+0xFFF`), read-only status/counters
+  (`+0x1000`–`+0x15FF`; counter clusters `+0x1130`–`+0x1170`,
+  `+0x1230`–`+0x1270` read in pairs for rate math), and one
+  bounded contract site: fn file `0x24F34` polls `+0x11F8`'s
+  low field == 241 (≤1000 tries with delays, then a register
+  dump and assert). Modelled store-and-return over
+  `0xC0000000`–`0xC0002000`; the poll and counter values are
+  **named gaps, not invented** — stored 0 spins the poll's
+  bound and takes the assert path visibly. The ≥`+0x2000`
+  population (stride-`0x900` values passed in pairs to fn XIP
+  `0x0805DF80`) is unsettled and stays unmapped.
+- **Sibling instances `0xC9000000`, `0xC9020000`–`0xC9050000`**
+  are the same block type as C901/A001 (C900 carries the
+  `+0x74` channel-enable shape; selector fn file `0x271A4`
+  returns the C902/C903/C904 bases by argument, callers deref
+  computed offsets). Mapped store-and-return `+0x0`–`+0x1FFF`
+  each, mirroring C901; accesses past the span fault loud.
+  Settling observation: caller census of the selector for
+  dereferenced offsets.
+- **Fail-loud guards**: the rest of `0xC0000000`–`0xC0010000`
+  and `0xC9000000`–`0xC9100000` faults on write as well as
+  read, closing the sparse store's write-first silent page
+  allocation for C-space.
+- **Shared A-aperture**: in the integrated SoC the DSP core's
+  `0xA0000000`–`0xB0000000` window routes to the machine's bus
+  (`emulator/dspCore.ts` registers it before the core's
+  standalone store), so CCNI/A202/A203/A211/A213/A21F accesses
+  hit the same modelled registers from both cores. Before
+  this, a DSP-initiated CCNI send (file `0x17840`) rang a
+  private shadow doorbell and silently vanished; the DSP
+  doorbell `0xA2210004` is now modelled (peripherals.ts
+  model 15). Standalone DSP drives keep the core-local store.
+- **GPT channel counters**: every `0xA2130x18` (x = 0..4)
+  runs at the proven 32.768 kHz rate on the DSP side too;
+  `0xA2130418` previously read a frozen 0. Counter/status
+  writes cannot latch fabricated values.
+- **First-touch summary**: `mmioSummary()` beside the capped
+  chronological `mmioLog` (which GPT delay polls saturate
+  during boot), so first touches of new families are never
+  silently dropped.
+- **`0xA2070000` verdict**: STORE-ONLY both banks (direct
+  config writes `+0x100`, masked-field setter `+0x200` via
+  RAM `0x04280868`); no polls anywhere in 72 refs. Current
+  default correct given RMW read-back; decoding `0x04280868`
+  on the booted core is the cheap settling observation for
+  the setter inference.

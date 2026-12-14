@@ -2713,3 +2713,62 @@ every stream (SMLALD's one site per census is the
 data-table word the audit already classified). The
 empirical record is now a proven property of the decoder
 over the census streams, which is what I-2/V-2 asked for.
+
+## Task CM — MMIO triage; lane-accuracy + shadow-aperture defects; the re-pin (2026-12-14)
+
+The completeness audit's P-1/P-2 risk register is closed:
+every reached/referenced MMIO family on both cores is
+classified CONTRACT / STORE-ONLY / READ-ONLY HW STATE with
+owner evidence in `docs/emulator-completeness-audit.md`
+§4.2/§4.3. Contracts modelled: peripheral models 9–15
+(A208 commit busy bit, A21F status/set/clear, A224 power
+handshake, A00C settle status, A002 busy bit, A001/A00A
+status bases + A205 identity constants, CCNI symmetry),
+GPT channel counters + common status page, the DWT block,
+and the DSP C-space windows (`0xC0000000`, C900/C902–C905
+siblings) with fail-loud guards on the rest of C-space.
+
+Three execution defects were found and fixed:
+
+1. **Sub-word MMIO clobber.** Generic MMIO/PPB/cache writes
+   stored the bare sub-word value at the aligned key (wiping
+   sibling bytes) and sub-word reads returned the whole word
+   unshifted. Reached sites (`0xA2030C50` byte toggle,
+   `0xA212056A` byte strobe, GPT channel-page byte RMW,
+   engine/A004 byte config) survived only because sibling
+   bytes were 0 at that point. All paths are now
+   lane-accurate, including modelled registers (sub-word
+   writes splice and re-enter the model's contract).
+2. **DWT unmapped.** `0xE0001000` BusFaulted; the audit's
+   "generic PPB store" claim was wrong. The watchpoint
+   setter (`0x081CECDC`, gates on CTRL>>28 NUMCOMP) and
+   crash-dump path now run against a mapped DWT
+   (NUMCOMP=4 MODELLED, CYCCNT counts, comparators store).
+3. **DSP shadow aperture.** In the SoC the DSP core's whole
+   `0xA0000000` window was a private store: CCNI doorbell/
+   busy and every shared A-family diverged from the CM4
+   machine, so a DSP-initiated CCNI send (DSP file `0x17840`)
+   silently vanished. The aperture now routes to the
+   machine's bus and the DSP doorbell is modelled (model
+   15). Related: DSP `0xA2130418` read a frozen 0 (all GPT
+   channel counters now run), the DSP chronological
+   `mmioLog` saturated and dropped first touches (a
+   non-saturating first-touch summary now sits beside it),
+   and write-first C-space accesses silently allocated
+   sparse pages (guards now fault both ways).
+
+**Re-pin (explained, qualitative pins unchanged).** Model 9
+posts the A208 commit busy bit (`+0x74` bit 8) for the
+modelled 10 µs, so each of the 62 mapped-boot commit polls
+spins instead of exiting on a stored 0 (+0x74 reads over the
+run: ~197 → 1,477). Mapped S865: assert entry 17,253,287 →
+17,307,263; budget-bound total 63,824,827 → 63,814,595, end
+pc `0x081CBC86` → `0x081CBC84` (spins consume cycles the
+handler poll loop previously used). Mapped S705 crash entry
+17,240,040 → 17,294,982; total 63,824,061 → 63,813,143, end
+pc `0x081CBC7E` → `0x081CBC80`. Erased totals move by
++60/+62/+60 instructions (S865/S605/S705) with end-pc phase
+shifts in the same handler poll loop. Same asserts, same
+single fault events, same search/send/host-init counts,
+same NVDM directory — only poll-spin counts moved, exactly
+as the modelled contract predicts.

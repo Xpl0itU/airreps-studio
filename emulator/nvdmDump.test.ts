@@ -69,7 +69,7 @@ const ASSERT_ENTRY = 0x08267e20;
 const VERIFY_OK = 0x081e63e0; // AB15 verify success accessor (Task BR)
 const WRITE_ENTRY = 0x081e7454; // by-name write entry (Task BS)
 const WRITE_ENGINE = 0x081e6ec0; // NVDM write engine (Task BS)
-const NEXT_WALL_INSTRUCTION = 21_048_669; // post-BU wall (verify assert); re-pinned by Task CH from 11,604,474 (GPT counters at their proven 32.768 kHz rate — the whole +9,444,195 delta sits in the boot prefix shared with the genuine mapped trajectory, whose own assert moved by the identical delta; the persistence tail past it is instruction-identical)
+const NEXT_WALL_INSTRUCTION = 21_102_645; // post-BU wall (verify assert); re-pinned by Task CH from 11,604,474 (GPT rate) and by Task CM from 21,048,669 (+53,976 — model 9 A208 commit-poll spins, the identical delta the genuine mapped assert moved; persistence tail instruction-identical)
 const NEXT_WALL_LR = 0x081d4d0d; // inside the AB15 verify (Task BT/BN)
 
 function stockNvdmSegment(): Uint8Array {

@@ -434,7 +434,12 @@ export class Ab1571Machine implements Bus {
     if (phys >= 0x04000000 && phys < 0x04030000) return R_SYSRAM;
     if (phys >= RAM2_PHYS && phys < RAM2_PHYS + RAM2_SIZE) return R_RAM2;
     if (phys >= DSP_SYSRAM_PHYS && phys < DSP_SYSRAM_PHYS + DSP_SYSRAM_SIZE) return R_DSP;
-    if (addr >= 0xe000e000 && addr < 0xe000f000) return R_PPB;
+    // PPB span including DWT (0xE0001000), FPB and ITM: Task CM
+    // found the DWT watchpoint setter (flash 0x081CECDC) and the
+    // crash-dump path (0x082681EC) referencing 0xE0001000, which
+    // previously fell through to unmapped and BusFaulted — the
+    // audit's "handled as generic PPB store" was wrong.
+    if (addr >= 0xe0001000 && addr < 0xe000f000) return R_PPB;
     if (addr >= 0xe0180000 && addr < 0xe01a0000) return R_CACHECTL;
     if ((addr >= 0x40000000 && addr < 0x60000000) || (addr >= 0xa0000000 && addr < 0xb0000000)) return R_MMIO;
     return R_UNMAPPED;
@@ -599,6 +604,37 @@ export class Ab1571Machine implements Bus {
     if (size === 4) { buf[off + 2] = (v >> 16) & 0xff; buf[off + 3] = (v >> 24) & 0xff; }
   }
 
+  /**
+   * Lane-accurate stored-word read (Task CM): a sub-word read
+   * returns the addressed bytes of the stored word, shifted and
+   * masked. The previous generic path returned the whole word
+   * for any size, so an LDRB could observe bits above its width.
+   */
+  private storedRead(addr: number, size: 1 | 2 | 4): number {
+    const word = this.mmioStore.get((addr & ~3) >>> 0) ?? 0;
+    if (size === 4) return word >>> 0;
+    return (word >>> (8 * (addr & 3))) & (size === 1 ? 0xff : 0xffff);
+  }
+
+  /**
+   * Lane-accurate stored-word write (Task CM): a sub-word write
+   * splices into the addressed lane and preserves sibling
+   * bytes. The previous generic path stored the bare sub-word
+   * value at the aligned key, wiping the rest of the word —
+   * reached sites (0xA2030C50 byte toggle, 0xA212056A byte,
+   * GPT channel-page byte RMW) happened to touch words whose
+   * other bytes were 0, but any byte/halfword RMW on a
+   * configured register would silently corrupt it.
+   */
+  private storedWrite(addr: number, size: 1 | 2 | 4, value: number): void {
+    const key = (addr & ~3) >>> 0;
+    if (size === 4) { this.mmioStore.set(key, value >>> 0); return; }
+    const shift = 8 * (addr & 3);
+    const mask = ((size === 1 ? 0xff : 0xffff) << shift) >>> 0;
+    const old = this.mmioStore.get(key) ?? 0;
+    this.mmioStore.set(key, ((old & ~mask) | ((value << shift) & mask)) >>> 0);
+  }
+
   private logMmio(addr: number, size: number, write: boolean): void {
     const key = (addr & ~3) >>> 0;
     const e = this.mmioLog.get(key);
@@ -640,12 +676,12 @@ export class Ab1571Machine implements Bus {
       case R_SYSRAM: { const v = this.ramRead(this.sysram, (addr & 0x0fffffff) - SYSRAM_BASE, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
       case R_RAM2: { const v = this.ramRead(this.ram2, (addr & 0x0fffffff) - RAM2_PHYS, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
       case R_DSP: { const v = this.ramRead(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
-      case R_PPB: { const v = this.ppbRead(addr, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
-      case R_CACHECTL: { const v = this.mmioStore.get((addr & ~3) >>> 0) ?? 0; if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_PPB: { this.logMmio(addr, size, false); const v = this.ppbRead(addr, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
+      case R_CACHECTL: { this.logMmio(addr, size, false); const v = this.storedRead(addr, size); if (watched) this.noteAccess(addr, size, false, v); return { value: v, wait: 0 }; }
       case R_MMIO: {
         this.logMmio(addr, size, false);
         const modelled = this.peripherals.read(addr, this.core.cycles, size);
-        const v = modelled ?? (this.mmioStore.get((addr & ~3) >>> 0) ?? 0);
+        const v = modelled ?? this.storedRead(addr, size);
         if (watched) this.noteAccess(addr, size, false, v);
         return { value: v, wait: 1 };
       }
@@ -668,12 +704,12 @@ export class Ab1571Machine implements Bus {
         this.ramWrite(this.dspRam, (addr & 0x0fffffff) - DSP_SYSRAM_PHYS, size, value);
         if (this.dspEvents.length < 10000) this.dspEvents.push({ cycle: this.core.cycles, addr, value });
         return { wait: 0 };
-      case R_PPB: this.ppbWrite(addr, size, value); return { wait: 0 };
-      case R_CACHECTL: this.mmioStore.set((addr & ~3) >>> 0, value >>> 0); return { wait: 0 };
+      case R_PPB: this.logMmio(addr, size, true); this.ppbWrite(addr, size, value); return { wait: 0 };
+      case R_CACHECTL: this.logMmio(addr, size, true); this.storedWrite(addr, size, value); return { wait: 0 };
       case R_MMIO:
         this.logMmio(addr, size, true);
         if (!this.peripherals.write(addr, size, value, this.core.cycles)) {
-          this.mmioStore.set((addr & ~3) >>> 0, value >>> 0);
+          this.storedWrite(addr, size, value);
         }
         return { wait: 1 };
       default:
@@ -684,7 +720,27 @@ export class Ab1571Machine implements Bus {
   // ---- PPB: SCB / NVIC / SysTick -------------------------------------------
 
   private ppbRead(addr: number, size: 1 | 2 | 4): number {
-    void size;
+    if (addr >= 0xe0001000 && addr < 0xe0002000) {
+      // DWT (Task CM): CTRL (+0x00) reports NUMCOMP=4 in bits
+      // [31:28] — the watchpoint setter (flash 0x081CECA8)
+      // reads CTRL>>28 and gates comparator programming on it;
+      // CYCCNT (+0x04) counts core cycles; COMP/MASK/FUNCTION
+      // and the rest store-and-return. The exact comparator
+      // count is MODELLED (4 is the common M4 configuration and
+      // the setter's table use is within it); what is proven is
+      // that the block exists and CTRL's top nibble is nonzero.
+      const aligned = (addr & ~3) >>> 0;
+      let word: number;
+      if (aligned === 0xe0001000) word = ((this.mmioStore.get(aligned) ?? 0) & 0x0fffffff) | 0x40000000;
+      else if (aligned === 0xe0001004) word = this.core.cycles >>> 0;
+      else word = this.mmioStore.get(aligned) ?? 0;
+      if (size === 4) return word >>> 0;
+      return (word >>> (8 * (addr & 3))) & (size === 1 ? 0xff : 0xffff);
+    }
+    if (size < 4 && !(addr >= 0xe000e400 && addr < 0xe000e4f0)) {
+      const word = this.ppbRead((addr & ~3) >>> 0, 4);
+      return (word >>> (8 * (addr & 3))) & (size === 1 ? 0xff : 0xffff);
+    }
     if (addr === 0xe000e010) return (this.systickCtrl | (this.systickCountFlag ? 1 << 16 : 0)) >>> 0;
     if (addr === 0xe000e014) return this.systickLoad;
     if (addr === 0xe000e018) { const v = this.systickVal; this.systickCountFlag = false; return v; }
@@ -706,10 +762,32 @@ export class Ab1571Machine implements Bus {
     if (addr === 0xe000ed2c) return this.hfsr;
     if (addr === 0xe000ed34) return this.mmfar;
     if (addr === 0xe000ed38) return this.bfar;
-    return this.mmioStore.get(addr) ?? 0;
+    return this.storedRead(addr, size);
   }
 
   private ppbWrite(addr: number, size: 1 | 2 | 4, value: number): void {
+    if (addr >= 0xe0001000 && addr < 0xe0002000) {
+      // DWT (Task CM): store-and-return, lane-accurate; CTRL's
+      // NUMCOMP nibble is hardware-owned and masked on read.
+      this.storedWrite(addr, size, value);
+      return;
+    }
+    if (size < 4 && !(addr >= 0xe000e400 && addr < 0xe000e4f0)) {
+      // Sub-word PPB writes (Task CM): set/clear and W1C
+      // registers take the shifted lane as their operand;
+      // plain registers merge against the current word.
+      const aligned = (addr & ~3) >>> 0;
+      const operand = (value << (8 * (addr & 3))) >>> 0;
+      const w1cOrSetClear =
+        (aligned >= 0xe000e100 && aligned < 0xe000e2a0) ||
+        aligned === 0xe000ed28 || aligned === 0xe000ed2c;
+      if (w1cOrSetClear) { this.ppbWrite(aligned, 4, operand); return; }
+      const current = this.ppbRead(aligned, 4);
+      const shift = 8 * (addr & 3);
+      const mask = ((size === 1 ? 0xff : 0xffff) << shift) >>> 0;
+      this.ppbWrite(aligned, 4, ((current & ~mask) | (operand & mask)) >>> 0);
+      return;
+    }
     if (addr === 0xe000e010) { this.systickCtrl = value & 0x7; if (value & 1) this.systickVal = this.systickLoad; return; }
     if (addr === 0xe000e014) { this.systickLoad = value & 0xffffff; return; }
     if (addr === 0xe000e018) { this.systickVal = 0; this.systickCountFlag = false; return; }
@@ -719,8 +797,7 @@ export class Ab1571Machine implements Bus {
     if (addr >= 0xe000e280 && addr < 0xe000e2a0) { const i = (addr - 0xe000e280) / 4; this.nvicPending[i] = (this.nvicPending[i] & ~value) >>> 0; return; }
     if (addr >= 0xe000e400 && addr < 0xe000e4f0) {
       const i = addr - 0xe000e400;
-      if (size === 1) this.nvicPrio[i] = value & 0xff;
-      else for (let k = 0; k < 4; k++) this.nvicPrio[i + k] = (value >> (8 * k)) & 0xff;
+      for (let k = 0; k < size; k++) this.nvicPrio[i + k] = (value >> (8 * k)) & 0xff;
       return;
     }
     if (addr === 0xe000ed04) { // ICSR: PENDST/PENDSV set+clear bits
@@ -739,7 +816,7 @@ export class Ab1571Machine implements Bus {
     if (addr === 0xe000ed24) { this.shcsr = value; return; }
     if (addr === 0xe000ed28) { this.cfsr &= ~value; return; }
     if (addr === 0xe000ed2c) { this.hfsr &= ~value; return; }
-    this.mmioStore.set(addr, value >>> 0);
+    this.storedWrite(addr, size, value);
   }
 
   /** Priority of a system exception from SHPR bytes in mmioStore (default 0). */

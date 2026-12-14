@@ -354,8 +354,20 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // count 1, log-level byte 4, the full NVDM directory.
     expect(m.core.lockup).toBeFalsy();
     expect(m.core.halted).toBeNull();
-    expect(m.core.instructions).toBe(63_824_827);
-    expect(m.core.pc).toBe(0x081cbc86);
+    // RE-PINNED by Task CM (was 63,824,827 / pc 0x081CBC86;
+    // assert entry 17,253,287 -> 17,307,263): model 9 posts
+    // the A208 commit busy bit (+0x74 bit 8) for the modelled
+    // 10 µs, so each of the 62 commit polls spins (~1,477
+    // reads of +0x74 over the run vs ~197 stored-0 exits)
+    // instead of exiting immediately. The spins consume cycles
+    // the handler poll loop previously used, so the
+    // budget-bound total falls and cuts the loop at
+    // pc 0x081CBC84. Every qualitative pin is unchanged: same
+    // assert (count 1), same single fault event, 16 searches,
+    // 9 sends, host-init entry 1, log-level byte 4, full NVDM
+    // directory.
+    expect(m.core.instructions).toBe(63_814_595);
+    expect(m.core.pc).toBe(0x081cbc84);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].exc).toBe(6);

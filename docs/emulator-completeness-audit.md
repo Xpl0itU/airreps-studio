@@ -99,8 +99,8 @@ Checklist (17 items; statuses in §3–§7):
 | I-1 | DSP instruction coverage vs census streams | GAP — evidence |
 | I-2 | CM4 instruction coverage vs census streams | **PASS (Task CL)** — decoder differential over all streams; unimplemented set enumerated, zero credible sites (§3.2) |
 | I-3 | Boot-region code executes on the core | GAP — work |
-| P-1 | CM4 MMIO: referenced families modelled or argued | GAP — work |
-| P-2 | DSP MMIO: referenced families modelled or argued | GAP — work |
+| P-1 | CM4 MMIO: referenced families modelled or argued | **PASS (Task CM)** — every reached/referenced family classified CONTRACT / STORE-ONLY / READ-ONLY HW STATE (§4.2); contracts modelled (models 9–14, DWT), read-only inputs argued with settling observations |
+| P-2 | DSP MMIO: referenced families modelled or argued | **PASS (Task CM)** — C000 classified and bounded, sibling windows mapped, A-aperture shared with the machine, CCNI symmetry modelled (§4.3); named gaps: C000 +0x11F8 poll, counter rates |
 | P-3 | Flash device: every firmware-issued command modelled | **PASS** |
 | B-1 | CM4 host-init completes on genuine state | GAP — evidence ×2 |
 | B-2 | CM4 steady state characterised | GAP — behind B-1 |
@@ -114,13 +114,11 @@ Checklist (17 items; statuses in §3–§7):
 | V-2 | Decoder differentials on both cores | **PASS (Task CL)** — DSP §3.1, CM4 §3.2 |
 | V-3 | Status surfaces state current blockers truthfully | **FAIL** — §1 defect |
 
-Headline count: **4 of 17 items pass outright** (P-3, F-1
-since Task CG, and I-2/V-2 since Task CL), one is half-pass
-(F-2's argued subset), one fails (V-3), and the remaining 11
-are gaps — four primarily closable by work, four primarily
-by evidence (named external observations), one mixed (B-4),
-and two blocked behind other gaps (B-2, B-5). §8 orders
-them by what they block.
+Headline count: **6 of 17 items pass outright** (P-3, F-1
+since Task CG, I-2/V-2 since Task CL, P-1/P-2 since Task
+CM), one is half-pass (F-2's argued subset), one fails
+(V-3), and the remaining 9 are gaps. §8 orders them by what
+they block.
 
 ## 3. Dimension 1 — instruction coverage
 
@@ -305,96 +303,175 @@ erased boots and the synthetic-state exploration run, and
 the Xtensa core's MMIO access log over the DSP boot +
 `anc_init` drive.
 
-### 4.1 Modelled set (both cores)
+### 4.1 Modelled set (both cores) — updated Task CM
 
-CM4 models 1–7 (`emulator/peripherals.ts`, contracts in
-`emulator/docs/timing-model.md` §4): GPT blocks
-`0xA2130200/0xA2130400`; engine `0xA21E0000` (busy bit +
-completion status); CKSYS `0xA2020000` switch bits;
-subsystem family `0xA0040000/0xA0050000/0xA0060000` ready
-status (referenced via the flash table at `0x0830C24C`, not
-literal pools); upload block `0xA2110000` settle status;
-operation block `0xA0070000` (request/acknowledge contract,
-byte-accurate SPI window, and the modelled flash device —
-P-3). DSP: the `0xA2130218` GPT counter word; the AFE window
-`0xC9010000–0xC9012000` (store-and-return, census-proven to
-have no completion contract — Task CB); RER/WER as a
-stored-and-read-back external register file. Everything
-else in the MMIO bands is store-and-return with a
-first-touch/access log — visible, never silently timed.
+CM4 models 1–15 (`emulator/peripherals.ts`, contracts in
+`emulator/docs/timing-model.md` §4): GPT channel counters
+`0xA2130x18` (x = 0..4) + common status page; engine
+`0xA21E0000`; CKSYS `0xA2020000` switch bits; subsystem family
+`0xA0040000/0xA0050000/0xA0060000` ready status; upload block
+`0xA2110000` settle status; operation block `0xA0070000`
+(request/acknowledge, SPI window, modelled flash — P-3);
+CCNI `0xA2200000/0xA2210000` including the DSP-side doorbell
+(model 15); A208 commit busy bit (model 9); A21F
+status/set/clear banks (model 10); A224 power handshake
+(model 11); A00C settle status (model 12); A002 busy bit
+(model 13); A001/A00A interrupt-status bases and A205
+identity/status registers (model 14). The DWT block
+`0xE0001000` is mapped in the machine (CTRL NUMCOMP,
+CYCCNT, comparator store-and-return). DSP: GPT channel
+counters; store-and-return windows `0xC9010000` (AFE),
+`0xC0000000` (+0x0..+0x1FFF), and the sibling instances
+`0xC9000000/0xC9020000–0xC9050000` (+0x0..+0x1FFF each),
+with the rest of C-space fail-loud on read and write;
+RER/WER stored-and-read-back. In the integrated SoC the DSP
+core's whole `0xA0000000` aperture routes to the machine's
+bus, so both cores address the same modelled registers and
+generic store (before Task CM the DSP side had a private
+shadow store and DSP-initiated CCNI sends silently vanished).
+Generic MMIO/PPB/cache accesses are lane-accurate (Task CM
+fixed sub-word clobber/full-word reads), and both cores keep
+a non-saturating first-touch MMIO summary.
 
-**P-3 — PASS.** The modelled flash answers every command
-the firmware issues (RDID, RDSR, RDSR2, WREN/WRDI, Page
-Program with NOR semantics and page wrap, Sector/Block/Chip
-Erase, Read Security Register) at the firmware-proven
-execution point (the finalise commit posting, Task BM).
-The Program/Erase Security Register commands exist in the
-chip-info table but provably have no issuer anywhere in the
-image (Task BO's dispatch census: exactly one caller, flag
-hardcoded to the read path) — correctly unmodelled.
+**P-3 — PASS.** (Unchanged from the original audit.) The
+modelled flash answers every command the firmware issues
+(RDID, RDSR, RDSR2, WREN/WRDI, Page Program with NOR
+semantics and page wrap, Sector/Block/Chip Erase, Read
+Security Register) at the firmware-proven execution point
+(the finalise commit posting, Task BM). The Program/Erase
+Security Register commands exist in the chip-info table but
+provably have no issuer anywhere in the image — correctly
+unmodelled.
 
-### 4.2 CM4 reached-but-unmodelled (P-1) — GAP, work class
+### 4.2 CM4 MMIO triage (P-1) — PASS (Task CM)
 
-Families the pinned boots *touch* that have no functional
-model (access counts from this audit's mapped-boot log;
-all currently store-and-return):
+Method re-derived: first-touch/access census over the pinned
+mapped boots (S865/S705/S605: the same 23 families, 244
+unmodelled aligned registers before this task; counts below
+are S865 mapped, pre-assert genuine trajectory, synthetic
+run byte-identical for these families) plus literal-pool /
+MOVW-MOVT censuses over the S865 census extents (11,650
+functions reproduced) and the sysram/RAM2/boot-region images,
+with owner-function disassembly per family. Classes:
+**CONTRACT** (poll/handshake — modelled), **STORE-ONLY**
+(write/read-back of own values — generic store proven
+sufficient), **READ-ONLY HW STATE** (hardware-produced value
+read as 0 or a code-proven constant today; risk + settling
+observation named). Mixed families are split by subrange so
+every row carries exactly one class.
 
-| Family | Boot traffic | Shape |
-|---|---|---|
-| `0xA2080000` | ~400 accesses; `+0x74` read 197× | A 0x40-stride configuration table written at bring-up + a repeatedly read status-ish word at `+0x74` |
-| `0xA2030000` | ~140 accesses, nearly all reads | `+0xBxx` 0x10-stride table reads (descriptor-like) |
-| `0xA2130C00` page | reads at `+0x04/+0x14/+0x20/+0x24` | The third GPT-family base: referenced ×8 in pools and **read by the boot**, contradicting timing-model §4's "no trajectory read" (see §1) |
-| `0xA2130300` page | ~14 accesses | The GPT family's configuration page — only the two counter words (`+0x218/+0x418`) carry a model; this page is store-and-return |
-| `0xA2220000` | ~45 reads | `+0x300`-stride table reads |
-| `0xA2040000`, `0xA2050000` | 86 reads / 2 reads | Uncharacterised |
-| `0xA2090000`, `0xA20A0000`, `0xA20B0000`, `0xA20C0000`, `0xA2010000`, `0xA2120000`, `0xA2200000`, `0xA2210000` | 1–17 accesses each | `0xA220/0xA221` are the CCNI blocks — see F-1; the rest are bring-up configuration writes/reads |
-| `0xA2110000` beyond model 6 | ~35 registers touched (the upload stream ports `+0x330/+0x334` carry ≈1,470 accesses each) | Only the `+0x9E4` settle bit is modelled; the upload data path itself is store-and-return — sufficient today because the boot's consumer is the modelled op block, not this block's output |
+Headline defects found and fixed: (1) generic MMIO/PPB/cache
+sub-word accesses clobbered sibling bytes on write and
+returned the whole word on read — reached sites
+(`0xA2030C50`, `0xA212056A`, GPT page byte RMW) survived only
+because sibling bytes were 0; now lane-accurate everywhere,
+including modelled registers. (2) DWT `0xE0001000` was
+unmapped and BusFaulted (this audit's "generic PPB store"
+was wrong); the watchpoint setter `0x081CECDC` and
+crash-dump path `0x082681EC` now run against a mapped DWT.
+(3) The DSP shadow aperture (see §4.1/§4.3). No pinned
+trajectory depended on an unmodelled contract beyond the
+idle-zero readings below; the A208/GPT-status polls were
+satisfied by stored 0 and are now modelled contracts. The
+A208 model's busy-bit posting re-pinned the boot totals
+(assert entry +53,976 instructions from commit-poll spins;
+qualitative pins unchanged — see fault-model.md Task CM
+addendum).
 
-None of these gates the boot today: every poll the boot
-runs against them is satisfied by stored values within a
-bounded count (the 197 reads of `0xA2080074` terminate).
-They are a *risk register*, not a wall list: a later
-trajectory (connection lifecycle, audio bring-up) may poll
-a bit in one of them expecting hardware to set it, and will
-then spin visibly in the access log — the model's design
-intent — at which point the block gets its census-proven
-contract the way models 1–7 did. The gap, for gate
-purposes: **the reached set has never been enumerated
-against the referenced set before this audit**, and the
-referenced-but-unreached families (from the census:
-`0xA0010000` ×12 refs, `0xA0020000` ×36, `0xA00A0000`,
-`0xA00C0000` ×9, `0xA00D0000` ×12, `0xA203`'s and
-`0xA208`'s full register spans, `0xA21F0000`, `0xA2230000`,
-`0xA2240000`, the PPB/DWT span at `0xE0001000` ×194 —
-handled as generic PPB store) have no triage record. The
-work is the triage: for each family, name its owner
-function(s) and whether any contract beyond store-and-
-return is provable — most will close as argued
-store-and-return; the exercise is what converts "no known
-problem" into "checked".
+| Family / subrange | Class | Evidence (owners, traffic, trajectory point) | Disposition |
+|---|---|---|---|
+| `0xA2080000` +0x74 bit 8 | CONTRACT | 389 accesses (238r/151w), insn 3.51M–10.56M; commit helper `0x081DE118` RMW-sets bit 0, wait `0x081DE0A4` polls bit 8 clear; 62 commit triples (the audit's "read 197×" is 62× read/write/poll, not a spin) | Model 9: bit 8 posted 10 µs per commit, masked from store |
+| `0xA2080000` config | STORE-ONLY | Cluster `0x081DE0A4–0x081DF0DC`; channel words +0x40..+0x4C, mode +0x00, bulk init `0x081DEB70`; reads are read-back/dump | Generic store proven sufficient |
+| `0xA2080000` +0x04/+0x94/+0x98 | READ-ONLY HW STATE | Getter `0x081DE294`, status-ish +0x94, halfword table +0x98 (`0x081DEAC0`); read-before-write as 0 | Reads 0; settling: hardware register dump or a trajectory consuming nonzero table data |
+| `0xA2030000` pin inputs +0xB30/+0xB60 | READ-ONLY HW STATE | 141 accesses (93r/48w); sysram pin helper `0x04000C48` op 0 reads input bit; +0xB30 23×, +0xB60 25×, never written | All pins read 0; needs a named pin-state input surface before button/charger/case trajectories — accepted limitation |
+| `0xA2030000` pin config +0xBxx, +0xC50 | STORE-ONLY | Helper ops 1/2 RMW-set config bits; +0xC50 byte toggle in `0x081E1900/0x081E1160` | Generic store; byte site now lane-accurate |
+| `0xA2220000` pin input +0x300 | READ-ONLY HW STATE | 45 accesses (31r/14w); same pin helper, pins 0x80–0xD0 banks; +0x300 read 8× never written | Pins read 0; same input-surface limitation |
+| `0xA2220000` +0x200/+0x204, pin config | STORE-ONLY | Sysram field setters `0x0400111C–62`, RAM2 getters `0x14200252–74` read back stored fields | Generic store proven sufficient |
+| `0xA2130x00` channel pages | STORE-ONLY (config) + CONTRACT (counters) | Setup `0x04000AC4` base `0xA2130000+(ch<<8)`; ch3 page 14 accesses in one burst; counters +0x18 each channel | Model 1 generalised to ch 0..4 counters; config generic |
+| `0xA2130C00` +0x20/+0x24 | CONTRACT | Setup polls channel bit clear in both (unbounded), never writes them; +0x04/+0x14 RMW-clear ack/mask | Status hardware-owned 0 (no expiry source yet); ack/mask store-and-return. Settling: GPT expiry/IRQ modelling must post these bits |
+| `0xA2040000` | STORE-ONLY | 86 accesses (46r/40w); RAM2 calibration `0x142007D6` field-programs +0x200/+0x204, toggles +0x08 bit 24 around measurement call | Store sufficient; outcome driven by measurement return. +0x200 bit 0 is a candidate hardware "done" flag — if hardware sets it, re-entry skips calibration where the model re-runs it |
+| `0xA2050000` +0x04, +0x28/+0x38 | READ-ONLY HW STATE | 2 reads of +0x04 (insn 3.04M/3.06M); RAM2 `0x1420015C` ack sequence only if bit 0 set; `0x14200124` compares IDs to `0x0DE517AB`/`0x0F1FAA4E` | Model 14: IDs modelled as the code-proven constants; +0x04 reads 0 until a source exists |
+| `0xA2090000` | STORE-ONLY | Reset writes +0x00/+0x04/+0x84/+0x0C (unlock)/+0x30; +0x04>>16 read back as clock divisor `0x081CFB86`; +0xD4 mailbox poll `!=0x12345678` satisfied by 0 | Generic store proven sufficient |
+| `0xA20A0000` +0x414 etc. | READ-ONLY HW STATE | 1 read +0x414 & 7 merged into A208 config (`0x081DEC90`); refs +0x200/+0x444/+0x720/+0x730 | Strap/version bits read 0; settling: hardware dump |
+| `0xA20B0000`/`0xA20C0000` | STORE-ONLY | 7w/9w one burst insn 3.06M; leaf setters `0x081E1CE4–0x081E1D84`; static owners `0x0829815C`, `0x081CE970` cluster | No reads; generic store sufficient |
+| `0xA2010000` | STORE-ONLY | 1 write +0xA00 (`0x081D6E80`); static +0x08=3 | Generic store sufficient |
+| `0xA2120000` | STORE-ONLY | 9w/8 addrs; strobe writers `0x081CC568/0x081CC5F4`, sysram twins; no reads anywhere | Generic store; byte strobe now lane-accurate |
+| `0xA2110000` beyond model 6 | STORE-ONLY | Upload ports +0x330/+0x334 ≈1,469w each; other reads are own-write echo or log-only (+0x808); static span wider (power fn `0x081E1200` cluster) | Generic store proven for boot; power cluster is next-trajectory risk, A224 half now modelled |
+| `0xA0040000` remainder (+0x20 etc.) | STORE-ONLY | 21 regs; commit helper writes +0x04 3,932×; handler poll loop reads +0x20/+0x28 pair (model 5 status); +0x20 written once (0) | Config generic; status modelled (model 5). A005/A006 same family via table, unreached |
+| `0xA0070000` +0x04 bit 0 | READ-ONLY HW STATE | 410 reads, always 0; start helper conditions one committed bit on it; bootloader manages the flag | Reads 0, conditional not taken; settling: bootloader-state capture |
+| `0xA2020000` remainder | STORE-ONLY | 15 regs, 214r/144w; CKSYS config RMW (+0x230/+0x270/+0x404…), +0x260 poll satisfied by stored 0 | Model 4 covers switch bits; remainder generic |
+| `0xA21E0000` remainder | STORE-ONLY | 12 regs; engine config + byte writes +0x14; dump reads | Models 2/3 cover contract; remainder generic, lane-accurate |
+| `0xE0180000`/`0xE0190000` cache/MPU control | STORE-ONLY | 39 regs; region programming read back as stored addresses (e.g. `0x08408000`); writes `0x081D02F6`, reads `0x081D027A` | Generic store lane-accurate + first-touch logged; no poll on hardware state found |
+| PPB `0xE000E000` SCB/NVIC/SysTick | CONTRACT (modelled) | 21 regs reached; exact-register dispatch in machine | Modelled; sub-word lane-accurate; logged |
+| DWT `0xE0001000` | CONTRACT (modelled) | Setter `0x081CECDC` gates on CTRL>>28 NUMCOMP; crash dump reads COMP/FUNCTION | Mapped: NUMCOMP=4 modelled, CYCCNT counts, comparators store |
+| `0xA21F0000` | CONTRACT | Unreached; sysram set/clear helpers verify by status read-back (store-and-return fails every set) | Model 10 exact W1S/W1C + DSP pending banks |
+| `0xA2240000` +0x44/+0x4C | CONTRACT | Unreached; power fn `0x081E1200` write-1/poll-0x101, write-saved/poll-0, unbounded | Model 11 handshake |
+| `0xA00C0000` +0x80/+0x84 | CONTRACT | Unreached; `0x081D7010` polls +0x80 nonzero unbounded, result +0x84>>3 | Model 12 settle status; result reads 0 (no provable source) |
+| `0xA0020000` +0x04 bit 4 | CONTRACT | Unreached in app (bootloader refs ×17); `0x081DA838` polls bit 4 clear unbounded, firmware sets it | Model 13 busy bit |
+| `0xA0020000` data +0x1040/+0x10C0.. | READ-ONLY HW STATE | Read into structs by config cluster `0x082667F0–0x08266914` | Reads 0; settling: drive the driver / hardware dump |
+| `0xA0010000`/`0xA00A0000` status base | READ-ONLY HW STATE | Dispatchers `0x081CC8E0/0x081CC874` dispatch per set bit; ack via channel regs/+0x78 | Model 14 hardware-owned 0 until an interrupt source exists |
+| `0xA001/A00A` config +0x74 etc. | STORE-ONLY | Init/channel-enable writes, RMW field setters | Generic store sufficient |
+| `0xA00D0000` | STORE-ONLY | RMW field setters `0x081FD31C/32C`, config/log cluster; no polls | Generic store sufficient |
+| `0xA2230000` | STORE-ONLY | Write-only config (CCNI registration, context save/restore); no poll/read-before-write | Generic store sufficient |
+| `0xA2060000` | STORE-ONLY | 11 refs, cluster `0x081CE440–0x081CE67C`: +0x18 field [24:16] RMW compare/increment vs RAM threshold, +0x14 field set; boundary doc names `0xA2060014` dcxo_pwr_ctrl | Read-back of own fields; generic store sufficient. Initial field value on hardware unknown — no poll depends on it |
+| `0xA20F0000`/`0xA20F1000` | STORE-ONLY | 2 refs, owner `0x081F3CF4`: table bases indexed load/store by argument | Data-window shape; generic store sufficient |
+| `0xA2070000` (CM4 refs) | STORE-ONLY | DSP-owned block (see §4.3); CM4 literal refs only | Shared aperture: same cells both cores |
+| Erased-boot wild read `0x54200000` | — (not a family) | 1 read at insn 3.39M in erased-registry search | Generic MMIO aperture returns 0; recorded as aperture risk: the 0x40000000–0x60000000 / 0xA0000000–0xB0000000 decode is wider than the referenced set, so wild accesses read 0 instead of faulting. Narrowing needs a referenced-set bound proof — future work, not a trajectory dependence today |
 
-### 4.3 DSP referenced-but-unmodelled (P-2) — GAP, work class
+### 4.3 DSP MMIO triage (P-2) — PASS (Task CM)
 
-The DSP boot's reached set is small and fully explained:
-`0xA2130200/+0x208/+0x218` (GPT), `0xA2110104–0x110`
-(clock/power reads), one byte write at `0xA2030C51`; the
-stream drives add the AFE window. The referenced set is
-much larger (L32R census, this audit): `0xA2070000` —
-**72 references to 48 distinct registers**, the largest
-unmodelled DSP block; `0xA0010000` ×21; `0xA2020000` ×5
-(CKSYS from the DSP side); `0xA2030000` ×8; `0xA2110000`
-×13; `0xA21F0000`/`0xA2200000`/`0xA2210000`/`0xA2220000`/
-`0xA2230000` (the CCNI neighbourhood, §6.1); and the audio
-neighbourhood bases `0xC9000000` ×9 and `0xC9020000`,
-`0xC9030000`, `0xC9040000`, `0xC9050600` ×1 each — sibling
-bases **outside** the modelled AFE span, in memory the
-core leaves unmapped, so a dereference would bus-fault
-fail-loud (none has been reached). A further family of
-`0xC0000000`+small-offset literals (491 refs) is
-unclassified — plausibly a region alias or constant pool
-artefacts; no trajectory has reached one. Same triage work
-as P-1, plus one classification pass over the `0xC000xxxx`
-family.
+Method re-derived: L32R walk over class-1 census extents
+(3,945 extents, 85,183 insns) reproducing the audit counts
+exactly (13,976 L32R; A207 72/48, A001 21/12, A202 5/5,
+A203 8/4, A211 13/10, A21F 4/4, A220 2/1, A221 3/2, A222
+1/1, A223 4/2, C900 9/8, C902–C905 1 each, C000 491/210;
+C901 367/177 at this scope vs 239/111 at Ghidra scope),
+register-provenance trace + owner disassembly, reached set
+from the pinned DSP boot / anc_init / stream drives.
+Class-1 counts are a floor (class-1+3 is larger); computed-
+address accesses are census-invisible; DSO literals exist
+for A001/A202/A211/A21F/A220/A221/A222 (module-side use not
+separately triaged — same registers, same classes).
+
+Headline defects found and fixed: (1) `0xC000xxxx` is a
+genuine register block (491 refs; region-6 identity mapping
+proves physical addresses), previously unmapped — now a
+bounded store-and-return window with named contract gaps.
+(2) The DSP `0xA0000000` aperture was a private shadow
+store: CCNI doorbell/busy and every shared A-family
+diverged from the CM4 machine — now routed to the machine
+in the SoC, with the DSP doorbell modelled (model 15).
+(3) `0xA2130418` read a frozen 0 on the DSP — all GPT
+channel counters now run. (4) The 4096-entry chronological
+`mmioLog` saturated on GPT polls and dropped later first
+touches — a non-saturating first-touch summary now sits
+beside it. (5) Write-first accesses to unmapped C-space
+silently allocated sparse pages — guard ranges now fault
+both ways.
+
+| Family / subrange | Class | Evidence | Disposition |
+|---|---|---|---|
+| `0xA2070000` +0x100 bank | STORE-ONLY | 72 refs/48 regs; fn file `0x29280` blind config writes (ANC OMIX switch path), sole +0x110 read is log-only; no polls | Generic store correct; config has no audible effect (control-flow only, as C901) |
+| `0xA2070000` +0x200 bank | STORE-ONLY | All accesses via RAM helper `0x04280868` masked-field setter shape; no reads/polls | Store correct given RMW read-back. Settling: decode `0x04280868` on booted core to close the setter inference |
+| `0xA0010000` (+A00A sibling) +0x00 | READ-ONLY HW STATE | Init file `0x17678`, ISR-like `0x17718` dispatches on bits 2/3; config writes elsewhere | Model 14 zero status (shared cells); pending events unrepresentable until a source exists |
+| `0xA2020000` DSP side | STORE-ONLY | Fn file `0x270DC` clock-switch writes + delay, no poll; dump reads | Shared with CM4 model 4 cells now |
+| `0xA2030000` DSP side | STORE-ONLY | IRQ-enable RMW-OR +0xB20/+0xB80 (file `0x17AD4`), +0xC51 byte reached in boot | Shared cells; enable masks store |
+| `0xA2110000` +0x104–0x110/+0x7F0/+0x7F4 | READ-ONLY HW STATE | Idle/power fn file `0x13F0`, log reads reached in boot; +0x7F0=0 takes convergent path | Reads 0; settling: hardware dump / power-state drive |
+| `0xA2110000` +0x810/+0xCBC/+0x1030 | STORE-ONLY | Power-state command codes 147/150/151/153 around WAITI; no poll | Generic store; WAITI idle honest |
+| `0xA21F0000` DSP pending | CONTRACT | Fn file `0xF9C` pending/clear/re-read loop | Model 10 pending banks; reads 0 until interrupt delivery posts bits |
+| `0xA2200000`/`0xA2210000` CCNI | CONTRACT | Send file `0x17840`, RX scan `0x1F35C`, getter `0x177D0` | Models 8/15, shared cells; DSP sends deliver, busy/pending real |
+| `0xA2220000` +0x320 | STORE-ONLY | Third IRQ-mask bank, RMW-OR ch 128–147 | Shared cells; generic store |
+| `0xA2230000` DSP side | STORE-ONLY | Idle/power writes +0x1C/+0x10 around WAITI | Generic store sufficient |
+| `0xA2120B04` | READ-ONLY HW STATE | 1 ref, bit-test branch file `0x2DE88` | Reads 0; settling: drive owner |
+| `0xA213xxxx` DSP side | CONTRACT (counters) / STORE-ONLY (config) | 31 refs; +0x218/+0x418 counters, config banks | All channel counters run at proven rate |
+| `0xC9010000` AFE | STORE-ONLY | 367 refs/177 regs class-1; setter RMW dominant; loop-contained reads in larger set are bounded uploads/getters, no unbounded poll found at either scope | Store-and-return span adequate (max offset 0x1638); census basis corrected in dsp-emu/docs/peripheral-model.md |
+| `0xC9000000` | STORE-ONLY + READ-ONLY counters | 9 refs/8 regs; +0x74 enable shape as A001, counter pair +0xA2C/+0xA30 subtracted | Window mapped store-and-return; counters read 0 — settling: hardware dump |
+| `0xC902/C903/C9040000` | STORE-ONLY (presumed instance bases) | Selector file `0x271A4` returns base by arg; callers deref computed offsets | Windows mapped +0x0..+0x1FFF mirroring C901; settling: caller census for dereferenced offsets — accesses past span fault loud |
+| `0xC9050600` | READ-ONLY HW STATE | 1 read passed to log call | Window mapped; reads 0 |
+| `0xC0000000` +0x0–0xFFF | STORE-ONLY + READ-ONLY status | 246 refs; setter-programmed control, status reads +0x10/+0x40–48/+0x80 | Window mapped store-and-return; status reads 0 |
+| `0xC0000000` +0x1000–0x15FF counters | READ-ONLY HW STATE | 227 refs; counter clusters +0x1130–0x1170/+0x1230–0x1270 read in pairs, subtracted/divided (rate math); dump fn reads wholesale | Counters read 0 (no elapsed time); settling: hardware/UART dump for rates |
+| `0xC00011F8` status poll | CONTRACT (gap named) | Fn file `0x24F34` polls low field == 241, ≤1000 tries + delay, then dump + assert | Not modelled (no provable trigger/value source): stored 0 spins the bound and takes the assert path visibly. Settling: stream/ANC drive reaching it, or hardware dump of the 241 state |
+| `0xC0000000` ≥+0x2000 | Unclassified — fail-loud | 18 refs; stride-0x900 values passed in pairs to fn XIP `0x0805DF80`, coefficient-table-shaped or Q-constants | Deliberately unmapped, guard faults both ways. Settling: argument-use census of `0x0805DF80` |
 
 ## 5. Dimension 3 — boot completeness
 
@@ -870,11 +947,13 @@ limitation; listed once, at the end).
    tool, six streams, defect fixes with synthetic pins,
    unimplemented set enumerated with zero credible sites
    — see §3.2's resolution note.
-9. **[work] MMIO triage** (P-1/P-2): owner + contract
-   classification for every referenced family not yet
-   modelled, on both cores, including the DSP
-   `0xC000xxxx` family classification and the sibling
-   audio bases `0xC900/0xC902–0xC905`.
+9. **[work] MMIO triage** (P-1/P-2): **DONE (Task CM,
+   2026-12-14)** — owner + contract classification for every
+   reached/referenced family on both cores (§4.2/§4.3),
+   models 9–15 + DWT + C-space windows landed, lane-accuracy
+   and DSP shadow-aperture defects fixed. Residual named
+   gaps are read-only inputs and the C000 +0x11F8 poll, each
+   with its settling observation in §4.
 10. **[work] Status-surface corrections** (V-3, the §1
     defect): `audioBridge.ts`'s blocker text,
     `audio-bridge.md`'s phase status, timing-model §5/§4
@@ -894,7 +973,7 @@ limitation; listed once, at the end).
 
 ### Accepted limitations (argued in §6.2 / §4)
 
-- Modelled 10 µs completion latencies (models 2–7) —
+- Modelled 10 µs completion latencies (models 2–15) —
   outcome-independent within any plausible range.
 - Flash cache/prefetch unmodelled — value-transparent;
   cycle counts for cache-thrashing code read low.
@@ -904,9 +983,11 @@ limitation; listed once, at the end).
 - DSP per-class cycle costs — for deltas and deadline
   accounting, never as hardware timing.
 - Store-and-return for triaged MMIO families with no
-  provable contract (once item 9 lands) — the access log
-  keeps any future dependence visible and fail-loud in
-  effect (a spin shows; nothing silently succeeds).
+  provable contract (item 9, Task CM) — the first-touch
+  access logs keep any future dependence visible (a spin
+  shows; nothing silently succeeds), and read-only hardware
+  inputs (GPIO pins, straps, counters) read 0 until a named
+  input surface or hardware dump supplies them.
 - The AB1562 stage-1 region-TLB gap (`emulator/
   xtensa.ts` via Task BA): the same Xtensa core cannot
   yet model stateful region translation, so a full

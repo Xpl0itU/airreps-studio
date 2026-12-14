@@ -496,6 +496,7 @@ export class XtensaCore implements EmulatorCore {
     this.memory.mapZero(0x06000000, 0x200000);
     this.installTimerMmio();
     this.installAudioMmio();
+    this.installCMmio();
     this.reset();
   }
 
@@ -519,14 +520,47 @@ export class XtensaCore implements EmulatorCore {
    * sets will spin and show up as a hot PC in the boot trace.
    */
   mmioLog: { write: boolean; addr: number; value: number }[] = [];
+  /**
+   * First-touch MMIO summary (Task CM): one entry per aligned
+   * register ever touched, in first-touch order, with access
+   * count — the CM4 machine's shape. The chronological mmioLog
+   * above caps at 4096 and the boot's GPT delay polls saturate
+   * it, after which first touches of new families were silently
+   * dropped; this summary never saturates, so unmodelled
+   * dependence stays visible for the whole trajectory.
+   */
+  mmioFirstTouch = new Map<number, { addr: number; count: number; write: boolean; firstInstruction: number }>();
+  mmioFirstTouchOrder: number[] = [];
   private timerMmioStore = new Map<number, number>();
+
+  /** Record one MMIO access in both logs (Task CM). */
+  private logMmioAccess(write: boolean, addr: number, value: number): void {
+    if (this.mmioLog.length < 4096) this.mmioLog.push({ write, addr, value });
+    const key = (addr & ~3) >>> 0;
+    const e = this.mmioFirstTouch.get(key);
+    if (e) e.count++;
+    else {
+      this.mmioFirstTouch.set(key, { addr: key, count: 1, write, firstInstruction: this.instructions });
+      this.mmioFirstTouchOrder.push(key);
+    }
+  }
+
+  /** First-touch MMIO summary in first-touch order (Task CM). */
+  mmioSummary(): { addr: number; count: number; write: boolean }[] {
+    return this.mmioFirstTouchOrder.map((a) => {
+      const e = this.mmioFirstTouch.get(a)!;
+      return { addr: a, count: e.count, write: e.write };
+    });
+  }
 
   /**
    * Audio hardware register window 0xC9010000-0xC9012000 (MODELLED,
    * store-and-return with an access log — the same class as the
    * 0xA0000000 window above). Census (Task CB; full account in
    * dsp-emu/docs/peripheral-model.md): 239 L32R references to
-   * 0xC901xxxx literals in the DSP main image (81 Ghidra-attributed
+   * 0xC901xxxx literals in the DSP main image at Ghidra scope
+   * (367 refs / 177 registers at the audit's class-1 extent
+   * scope, Task CM; 81 Ghidra-attributed
    * functions plus unattributed gaps), spanning offsets
    * 0x0000-0x1638 in clusters (two mirrored interface banks at
    * +0x000/+0x400, global controls at +0x900, a coefficient/table
@@ -554,11 +588,11 @@ export class XtensaCore implements EmulatorCore {
       read(addr: number, size: 1 | 2 | 4): number {
         let v = core.audioMmioStore.get(addr & ~3) ?? 0;
         if (size < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * size)) - 1);
-        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: false, addr, value: v });
+        core.logMmioAccess(false, addr, v);
         return v;
       },
       write(addr: number, size: 1 | 2 | 4, value: number): void {
-        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: true, addr, value });
+        core.logMmioAccess(true, addr, value);
         const base = addr & ~3;
         if (size === 4) core.audioMmioStore.set(base, value >>> 0);
         else {
@@ -571,23 +605,112 @@ export class XtensaCore implements EmulatorCore {
     });
   }
 
+  /**
+   * C-space register windows (Task CM triage): the census
+   * proved 0xC0000000 is a genuine, heavily used register
+   * block (491 L32R refs, 210 registers, offsets 0x0-0x1590;
+   * reset programs region 6 identity, so these are physical
+   * addresses — not pool artefacts or an alias), and
+   * 0xC9000000 / 0xC9020000-0xC9050000 are sibling instances
+   * of the C901 audio-interface block type (selector fn file
+   * 0x271A4 returns the C902/C903/C904 bases by argument;
+   * C900 carries the same +0x74 channel-enable shape as
+   * 0xA0010000). All were previously unmapped, so any
+   * trajectory reaching one bus-faulted. They are now
+   * store-and-return over bounded spans (0x2000, mirroring
+   * C901; C000's referenced offsets end at 0x1590), which is
+   * the proven class for their setter-programmed control
+   * fields. Named contract gaps inside C000 stay visible, not
+   * invented: the bounded status poll at +0x11F8 (low field
+   * == 241, 1000 tries then assert, fn file 0x24F34) will
+   * spin its full bound and take the assert path on the
+   * stored 0, and the counter cluster +0x1130-0x1170 /
+   * +0x1230-0x1270 reads 0 (rate computations see no elapsed
+   * time). The unsettled C000 >= 0x2000 population (stride-
+   * 0x900 coefficient-table-shaped values) and the rest of
+   * C-space remain fail-loud: guard ranges fault on read AND
+   * write, closing the sparse store's write-first silent
+   * allocation for this space.
+   */
+  private cMmioStore = new Map<number, number>();
+
+  private installCMmio(): void {
+    const core = this;
+    const storeWindow = (base: number, size: number): void => {
+      this.memory.addExternal(base, size, {
+        read(addr: number, sz: 1 | 2 | 4): number {
+          let v = core.cMmioStore.get(addr & ~3) ?? 0;
+          if (sz < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * sz)) - 1);
+          core.logMmioAccess(false, addr, v);
+          return v;
+        },
+        write(addr: number, sz: 1 | 2 | 4, value: number): void {
+          core.logMmioAccess(true, addr, value);
+          const b = addr & ~3;
+          if (sz === 4) core.cMmioStore.set(b, value >>> 0);
+          else {
+            const old = core.cMmioStore.get(b) ?? 0;
+            const shift = 8 * (addr & 3);
+            const mask = ((1 << (8 * sz)) - 1) << shift;
+            core.cMmioStore.set(b, ((old & ~mask) | ((value << shift) & mask)) >>> 0);
+          }
+        },
+      });
+    };
+    storeWindow(0xc0000000, 0x2000);
+    for (const base of [0xc9000000, 0xc9020000, 0xc9030000, 0xc9040000, 0xc9050000]) {
+      storeWindow(base, 0x2000);
+    }
+    // Fail-loud guards for the rest of the two C regions: the
+    // mapped windows above are registered first and win the
+    // external-range search; everything else in 0xC0000000-
+    // 0xC0010000 / 0xC9000000-0xC9100000 faults on write too,
+    // instead of the sparse store silently allocating a page.
+    const guard = (base: number, size: number): void => {
+      this.memory.addExternal(base, size, {
+        read(addr: number): number {
+          throw new XtensaFault("bus", 0, `Xtensa read from unmapped C-space address 0x${addr.toString(16)}`, addr);
+        },
+        write(addr: number): void {
+          throw new XtensaFault("bus", 0, `Xtensa write to unmapped C-space address 0x${addr.toString(16)}`, addr);
+        },
+      });
+    };
+    guard(0xc0000000, 0x10000);
+    guard(0xc9000000, 0x100000);
+  }
+
   private installTimerMmio(): void {
     const core = this;
     this.memory.addExternal(0xa0000000, 0x10000000, {
       read(addr: number, size: 1 | 2 | 4): number {
         let v: number;
-        if (addr === 0xa2130218) {
+        if (
+          addr >= 0xa2130000 && addr < 0xa2130500 && ((addr & ~3) & 0xff) === 0x18
+        ) {
+          // Every GPT channel counter (Task CM generalised the
+          // single modelled word 0xA2130218: the DSP image also
+          // reads 0xA2130418, which previously read a frozen 0,
+          // and the CM4 setup helper addresses channels by
+          // 0xA2130000 + ch*0x100). Same proven 32.768 kHz rate.
           v = Math.floor((core.cycles * 32_768) / Math.max(1, core.clockHz)) >>> 0;
+          if (size < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * size)) - 1);
+        } else if (addr === 0xa2130c20 || addr === 0xa2130c24) {
+          v = 0; // GPT common status: hardware-owned, no expiry source yet
         } else {
           v = core.timerMmioStore.get(addr & ~3) ?? 0;
           if (size < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * size)) - 1);
         }
-        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: false, addr, value: v });
+        core.logMmioAccess(false, addr, v);
         return v;
       },
       write(addr: number, size: 1 | 2 | 4, value: number): void {
-        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: true, addr, value });
+        core.logMmioAccess(true, addr, value);
         const base = addr & ~3;
+        if (
+          (addr >= 0xa2130000 && addr < 0xa2130500 && ((addr & ~3) & 0xff) === 0x18) ||
+          addr === 0xa2130c20 || addr === 0xa2130c24
+        ) return; // hardware-owned counter/status: writes cannot latch
         if (size === 4) core.timerMmioStore.set(base, value >>> 0);
         else {
           const old = core.timerMmioStore.get(base) ?? 0;
@@ -753,8 +876,11 @@ export class XtensaCore implements EmulatorCore {
     this.windowUnderflows = 0;
     this.waitiLevel = null;
     this.mmioLog = [];
+    this.mmioFirstTouch = new Map();
+    this.mmioFirstTouchOrder = [];
     this.timerMmioStore = new Map();
     this.audioMmioStore = new Map();
+    this.cMmioStore = new Map();
   }
 
   status(): CoreStatus {
