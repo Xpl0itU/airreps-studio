@@ -1,0 +1,5763 @@
+{
+ "0x081fa448": {
+  "address": "0x081fa448",
+  "symbol": "func_081fa448",
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x81fa454"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x81fa454": "memory content at 0x142318b6 (pokeable)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x81fa454[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa454[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa454[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081fa540": {
+  "address": "0x081fa540",
+  "symbol": "func_081fa540",
+  "blocks_total": 9,
+  "baseline_uncovered": [
+   "0x81fa58e"
+  ],
+  "uncovered_after": [
+   "0x81fa58e"
+  ],
+  "gating": {
+   "0x81fa58e": "memory content at 0x142318b7 (pokeable); memory content at 0x142318b8 (pokeable); callee return (target 0x8295e70, site 0x81fa576); memory content at 0x142318b6 (pokeable)"
+  },
+  "coverage_runs": 344,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x81fa58e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8295e70": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa58e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8295e70": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa58e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8295e70": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081faf9c": {
+  "address": "0x081faf9c",
+  "symbol": "func_081faf9c",
+  "blocks_total": 8,
+  "baseline_uncovered": [
+   "0x81fafb6"
+  ],
+  "uncovered_after": [
+   "0x81fafb6"
+  ],
+  "gating": {
+   "0x81fafb6": "memory content at 0x142313d8 (pokeable); memory content at 0x142313e8 (pokeable); unknown provenance"
+  },
+  "coverage_runs": 285,
+  "contributing": 0,
+  "diff_runs": 32,
+  "diff_compared": 10,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x81fafb6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fafb6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fafb6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081fe83c": {
+  "address": "0x081fe83c",
+  "symbol": "func_081fe83c",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x81fe860"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x81fe860": "flags set outside analysed span; memory content at 0x14231eec (pokeable); callee return (target 0x829552c, site 0x81fe858)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x81fe860[0]",
+    "by_key": {},
+    "by_target": {
+     "0x829552c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fe860[1]",
+    "by_key": {},
+    "by_target": {
+     "0x829552c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fe860[2]",
+    "by_key": {},
+    "by_target": {
+     "0x829552c": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081ff1cc": {
+  "address": "0x081ff1cc",
+  "symbol": "func_081ff1cc",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x81ff1e8"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x81ff1e8": "callee return (target 0x821f59c, site 0x81ff1d0)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x81ff1e8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x821f59c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff1e8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x821f59c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff1e8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x821f59c": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081ff2b0": {
+  "address": "0x081ff2b0",
+  "symbol": "func_081ff2b0",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x81ff2ce"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x81ff2ce": "callee return (target 0x81fed7c, site 0x81ff2b6)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x81ff2ce[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff2ce[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff2ce[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fed7c": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0820cb74": {
+  "address": "0x0820cb74",
+  "symbol": "func_0820cb74",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x820cb82"
+  ],
+  "uncovered_after": [
+   "0x820cb82"
+  ],
+  "gating": {
+   "0x820cb82": "argument r1"
+  },
+  "coverage_runs": 282,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x820cb82[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x820cb82[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x820cb82[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08211064": {
+  "address": "0x08211064",
+  "symbol": "func_08211064",
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x8211080",
+   "0x8211082",
+   "0x8211086",
+   "0x8211088",
+   "0x82110d0",
+   "0x82110d4"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8211080": "callee return (target 0x8212ec4, site 0x821106c); argument r0",
+   "0x8211082": "callee return (target 0x8212ec4, site 0x821106c); argument r0; argument r1",
+   "0x8211086": "callee return (target 0x8212ec4, site 0x821106c); argument r0; argument r1; callee return (target 0x820ec64, site 0x8211078)",
+   "0x8211088": "callee return (target 0x8212ec4, site 0x821106c); argument r0; argument r1; callee return (target 0x820ec64, site 0x8211078)",
+   "0x82110d0": "callee return (target 0x8212ec4, site 0x821106c); argument r0; argument r1; callee return (target 0x820ec64, site 0x8211078)",
+   "0x82110d4": "callee return (target 0x8212ec4, site 0x821106c); argument r0; argument r1"
+  },
+  "coverage_runs": 285,
+  "contributing": 4,
+  "diff_runs": 18,
+  "diff_compared": 18,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8211080[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211080[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211080[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211082[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211082[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211082[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211086[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 1,
+     "0x820ec64": 14
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211086[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 4294967295,
+     "0x820ec64": 15
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211086[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 2,
+     "0x820ec64": 13
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211088[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 1,
+     "0x820ec64": 14
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211088[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 4294967295,
+     "0x820ec64": 15
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8211088[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 2,
+     "0x820ec64": 13
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82110d0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 1,
+     "0x820ec64": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82110d0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 4294967295,
+     "0x820ec64": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82110d0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 2,
+     "0x820ec64": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82110d4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82110d4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82110d4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8212ec4": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082173c8": {
+  "address": "0x082173c8",
+  "symbol": "func_082173c8",
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x8217428"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8217428": "callee return (target 0x82186b8, site 0x82173d6)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8217428[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82186b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8217428[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82186b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8217428[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82186b8": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08219dd4": {
+  "address": "0x08219dd4",
+  "symbol": "func_08219dd4",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x8219de4",
+   "0x8219dec",
+   "0x8219df0",
+   "0x8219df4"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8219de4": "callee return (target 0x82174a8, site 0x8219dda)",
+   "0x8219dec": "callee return (target 0x82174a8, site 0x8219dda); callee return (target 0x8218d80, site 0x8219de4)",
+   "0x8219df0": "callee return (target 0x82174a8, site 0x8219dda); callee return (target 0x8218d80, site 0x8219de4)",
+   "0x8219df4": "callee return (target 0x82174a8, site 0x8219dda); callee return (target 0x8218d80, site 0x8219de4)"
+  },
+  "coverage_runs": 49,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8219de4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219de4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219de4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219dec[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 1,
+     "0x8218d80": 68
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219dec[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 4294967295,
+     "0x8218d80": 69
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219dec[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 2,
+     "0x8218d80": 67
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219df0[0]",
+    "by_key": {
+     "0x8218d80@0": 70
+    },
+    "by_target": {
+     "0x82174a8": 1,
+     "0x8218d80": 68
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219df0[1]",
+    "by_key": {
+     "0x8218d80@0": 71
+    },
+    "by_target": {
+     "0x82174a8": 4294967295,
+     "0x8218d80": 69
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219df0[2]",
+    "by_key": {
+     "0x8218d80@0": 69
+    },
+    "by_target": {
+     "0x82174a8": 2,
+     "0x8218d80": 67
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219df4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 1,
+     "0x8218d80": 68
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219df4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 4294967295,
+     "0x8218d80": 69
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8219df4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82174a8": 2,
+     "0x8218d80": 67
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0821e0f4": {
+  "address": "0x0821e0f4",
+  "symbol": "func_0821e0f4",
+  "blocks_total": 11,
+  "baseline_uncovered": [
+   "0x821e124"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x821e124": "argument r0; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x820e4ae, site 0x821e11e)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x821e124[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820e4ae": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821e124[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820e4ae": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821e124[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820e4ae": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0821ff74": {
+  "address": "0x0821ff74",
+  "symbol": "func_0821ff74",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x821ff8c"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x821ff8c": "callee return (target 0x82980e0, site 0x821ff86)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x821ff8c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82980e0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821ff8c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82980e0": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821ff8c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82980e0": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08265300": {
+  "address": "0x08265300",
+  "symbol": "func_08265300",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x826531c"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x826531c": "callee return (target 0x81e63e0, site 0x8265316)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x826531c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81e63e0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x826531c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81e63e0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x826531c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81e63e0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0826bbec": {
+  "address": "0x0826bbec",
+  "symbol": "func_0826bbec",
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x826bc38"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x826bc38": "callee return (target 0x829728c, site 0x826bbfe)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x826bc38[0]",
+    "by_key": {},
+    "by_target": {
+     "0x829728c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x826bc38[1]",
+    "by_key": {},
+    "by_target": {
+     "0x829728c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x826bc38[2]",
+    "by_key": {},
+    "by_target": {
+     "0x829728c": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0826c5e0": {
+  "address": "0x0826c5e0",
+  "symbol": "func_0826c5e0",
+  "blocks_total": 9,
+  "baseline_uncovered": [
+   "0x826c60c",
+   "0x826c63a",
+   "0x826c63c"
+  ],
+  "uncovered_after": [
+   "0x826c63a",
+   "0x826c63c"
+  ],
+  "gating": {
+   "0x826c60c": "memory content at 0x1424142c (pokeable)",
+   "0x826c63a": "memory content at 0x1424142c (pokeable); argument r1",
+   "0x826c63c": "memory content at 0x1424142c (pokeable); argument r1"
+  },
+  "coverage_runs": 500,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 5,
+  "frame_delta": 1048,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x826c60c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c60c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c60c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c63a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c63a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c63a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c63c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c63c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x826c63c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08270a28": {
+  "address": "0x08270a28",
+  "symbol": "func_08270a28",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x8270a3e"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8270a3e": "argument r1; callee return (target 0x82828f4, site 0x8270a36)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8270a3e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8270a3e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8270a3e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82828f4": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08271234": {
+  "address": "0x08271234",
+  "symbol": "func_08271234",
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x8271264"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8271264": "argument r0; callee return (target 0x82829f0, site 0x827125c)"
+  },
+  "coverage_runs": 9,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8271264[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82829f0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271264[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82829f0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271264[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82829f0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827167c": {
+  "address": "0x0827167c",
+  "symbol": "func_0827167c",
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x8271690",
+   "0x82716a6",
+   "0x82716ac",
+   "0x82716b6",
+   "0x82716c2",
+   "0x82716e2"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8271690": "memory content at 0x14241548 (pokeable); memory content at 0x14241648 (pokeable)",
+   "0x82716a6": "memory content at 0x14241548 (pokeable); memory content at 0x14241648 (pokeable); memory content at 0x1424163c (pokeable)",
+   "0x82716ac": "memory content at 0x14241548 (pokeable); memory content at 0x14241648 (pokeable); memory content at 0x1424163c (pokeable); memory content at 0x14241674 (pokeable)",
+   "0x82716b6": "memory content at 0x14241548 (pokeable); memory content at 0x14241648 (pokeable); memory content at 0x1424163c (pokeable); memory content at 0x14241674 (pokeable)",
+   "0x82716c2": "memory content at 0x14241548 (pokeable); memory content at 0x14241648 (pokeable); memory content at 0x1424163c (pokeable); memory content at 0x14241640 (pokeable)",
+   "0x82716e2": "memory content at 0x14241548 (pokeable); memory content at 0x14241648 (pokeable); memory content at 0x1424163c (pokeable); memory content at 0x14241674 (pokeable)"
+  },
+  "coverage_runs": 28,
+  "contributing": 2,
+  "diff_runs": 48,
+  "diff_compared": 10,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8271690[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271690[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271690[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716a6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716a6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716a6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716ac[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716ac[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716ac[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716b6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716b6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716b6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716c2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716c2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716c2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716e2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716e2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82716e2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082717c8": {
+  "address": "0x082717c8",
+  "symbol": "func_082717c8",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x82717ec",
+   "0x8271804",
+   "0x827182a",
+   "0x8271832"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x82717ec": "memory content at 0x1424142c (pokeable)",
+   "0x8271804": "memory content at 0x1424142c (pokeable); callee return (target 0x8297290, site 0x82717fc)",
+   "0x827182a": "memory content at 0x1424142c (pokeable); callee return (target 0x8297290, site 0x82717fc)",
+   "0x8271832": "memory content at 0x1424142c (pokeable); callee return (target 0x8297290, site 0x82717fc)"
+  },
+  "coverage_runs": 49,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x82717ec[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82717ec[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82717ec[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271804[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271804[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271804[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827182a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827182a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827182a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271832[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271832[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271832[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8297290": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08272104": {
+  "address": "0x08272104",
+  "symbol": "func_08272104",
+  "blocks_total": 3,
+  "baseline_uncovered": [
+   "0x8272116"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8272116": "callee return (target 0x8234638, site 0x827210c)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8272116[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8234638": 67108853
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272116[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8234638": 67108854
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272116[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8234638": 67108852
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08273b50": {
+  "address": "0x08273b50",
+  "symbol": "func_08273b50",
+  "blocks_total": 3,
+  "baseline_uncovered": [
+   "0x8273b70"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8273b70": "callee return (target 0x8281ef2, site 0x8273b68)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8273b70[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b70[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b70[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08274bc8": {
+  "address": "0x08274bc8",
+  "symbol": "func_08274bc8",
+  "blocks_total": 8,
+  "baseline_uncovered": [
+   "0x8274c08"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8274c08": "memory content at 0x14241674 (pokeable); argument r0; memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 4,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8274c08[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8274c08[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8274c08[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082750e0": {
+  "address": "0x082750e0",
+  "symbol": "func_082750e0",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x8275106"
+  ],
+  "uncovered_after": [
+   "0x8275106"
+  ],
+  "gating": {
+   "0x8275106": "memory content at 0x142416cc (pokeable); memory content at 0x142416d4 (pokeable)"
+  },
+  "coverage_runs": 281,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8275106[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275106[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275106[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827539c": {
+  "address": "0x0827539c",
+  "symbol": "func_0827539c",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x82753b0",
+   "0x82753b8"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x82753b0": "memory content at 0x1424142c (pokeable)",
+   "0x82753b8": "memory content at 0x1424142c (pokeable); callee return (target 0x8282c98, site 0x82753b2)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x82753b0[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82753b0[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82753b0[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82753b8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82753b8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82753b8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08275c34": {
+  "address": "0x08275c34",
+  "symbol": "func_08275c34",
+  "blocks_total": 11,
+  "baseline_uncovered": [
+   "0x8275c72",
+   "0x8275c76",
+   "0x8275c7e"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8275c72": "memory content at 0x142416cc (pokeable); memory content (seeded, address not constant)",
+   "0x8275c76": "memory content at 0x142416cc (pokeable); memory content (seeded, address not constant)",
+   "0x8275c7e": "memory content at 0x142416cc (pokeable); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 9,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8275c72[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c72[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c72[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c76[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c76[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c76[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c7e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c7e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8275c7e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08275c98": {
+  "address": "0x08275c98",
+  "symbol": "func_08275c98",
+  "blocks_total": 8,
+  "baseline_uncovered": [
+   "0x8275cd4",
+   "0x8275cdc",
+   "0x8275cee"
+  ],
+  "uncovered_after": [
+   "0x8275cee"
+  ],
+  "gating": {
+   "0x8275cd4": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce)",
+   "0x8275cdc": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce); callee return (target 0x8295434, site 0x8275cd6)",
+   "0x8275cee": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 288,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8275cd4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cd4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cd4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cdc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 1,
+     "0x82953fc": 0,
+     "0x8295434": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cdc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 4294967295,
+     "0x82953fc": 0,
+     "0x8295434": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cdc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 2,
+     "0x82953fc": 0,
+     "0x8295434": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cee[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 1,
+     "0x82953fc": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cee[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 4294967295,
+     "0x82953fc": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275cee[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x8274f34": 2,
+     "0x82953fc": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08277440": {
+  "address": "0x08277440",
+  "symbol": "func_08277440",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x827745e",
+   "0x8277462",
+   "0x827746a"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x827745e": "argument r0; callee return (target 0x8275274, site 0x8277456)",
+   "0x8277462": "argument r0; callee return (target 0x8275274, site 0x8277456); argument r1",
+   "0x827746a": "argument r0; callee return (target 0x8275274, site 0x8277456); argument r1; memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 17,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x827745e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827745e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827745e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277462[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277462[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277462[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827746a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827746a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827746a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08277490": {
+  "address": "0x08277490",
+  "symbol": "func_08277490",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x82774fe"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x82774fe": "argument r0; callee return (target 0x8275274, site 0x82774f6)"
+  },
+  "coverage_runs": 17,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 7,
+  "frame_delta": 1048,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x82774fe[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82774fe[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82774fe[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082776ec": {
+  "address": "0x082776ec",
+  "symbol": "func_082776ec",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x827771a"
+  ],
+  "uncovered_after": [
+   "0x827771a"
+  ],
+  "gating": {
+   "0x827771a": "argument r1; callee return (target 0x8275274, site 0x8277710)"
+  },
+  "coverage_runs": 281,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x827771a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827771a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827771a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8275274": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08279140": {
+  "address": "0x08279140",
+  "symbol": "func_08279140",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x8279168",
+   "0x8279172",
+   "0x827917a",
+   "0x827917e"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8279168": "callee return (target 0x82822e4, site 0x827914e)",
+   "0x8279172": "callee return (target 0x82822e4, site 0x827914e)",
+   "0x827917a": "callee return (target 0x82822e4, site 0x827914e); memory content (seeded, address not constant)",
+   "0x827917e": "callee return (target 0x82822e4, site 0x827914e); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8279168[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8279168[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8279168[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8279172[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8279172[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8279172[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827917a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827917a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827917a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827917e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827917e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827917e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827cd28": {
+  "address": "0x0827cd28",
+  "symbol": "func_0827cd28",
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x827cd66"
+  ],
+  "uncovered_after": [
+   "0x827cd66"
+  ],
+  "gating": {
+   "0x827cd66": "argument r0; callee return (target 0x82752bc, site 0x827cd40); memory content (seeded, address not constant); constant-folded condition"
+  },
+  "coverage_runs": 274,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x827cd66[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827cd66[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827cd66[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08281af0": {
+  "address": "0x08281af0",
+  "symbol": "func_08281af0",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x8281b10"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8281b10": "callee return (target 0x82822e4, site 0x8281b00); argument r0; callee return (target 0x82836ac, site 0x8281b0a)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8281b10[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 0,
+     "0x82836ac": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8281b10[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 0,
+     "0x82836ac": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8281b10[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82822e4": 0,
+     "0x82836ac": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08282b50": {
+  "address": "0x08282b50",
+  "symbol": "func_08282b50",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x8282b98"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8282b98": "callee return (target 0x8281ef2, site 0x8282b5a)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8282b98[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282b98[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282b98[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08282cb4": {
+  "address": "0x08282cb4",
+  "symbol": "func_08282cb4",
+  "blocks_total": 9,
+  "baseline_uncovered": [
+   "0x8282cdc",
+   "0x8282d04",
+   "0x8282d10",
+   "0x8282d1a"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8282cdc": "callee return (target 0x8282c98, site 0x8282cc0); callee return (target 0x82828f4, site 0x8282cd4)",
+   "0x8282d04": "callee return (target 0x8282c98, site 0x8282cc0); callee return (target 0x82828f4, site 0x8282cd4); callee return (target 0x8281ef2, site 0x8282cfa)",
+   "0x8282d10": "callee return (target 0x8282c98, site 0x8282cc0); callee return (target 0x82828f4, site 0x8282cd4); callee return (target 0x8281ef2, site 0x8282cfa)",
+   "0x8282d1a": "callee return (target 0x8282c98, site 0x8282cc0); callee return (target 0x82828f4, site 0x8282cd4); callee return (target 0x8281ef2, site 0x8282cfa)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8282cdc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282cdc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282cdc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d04[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 1,
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d04[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 4294967295,
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d04[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 2,
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d10[0]",
+    "by_key": {
+     "0x8281ef2@0": 337909946
+    },
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 1,
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d10[1]",
+    "by_key": {
+     "0x8281ef2@0": 337909947
+    },
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 4294967295,
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d10[2]",
+    "by_key": {
+     "0x8281ef2@0": 337909945
+    },
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 2,
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d1a[0]",
+    "by_key": {
+     "0x8281ef2@0": 337909946
+    },
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 1,
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d1a[1]",
+    "by_key": {
+     "0x8281ef2@0": 337909947
+    },
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 4294967295,
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8282d1a[2]",
+    "by_key": {
+     "0x8281ef2@0": 337909945
+    },
+    "by_target": {
+     "0x8282c98": 0,
+     "0x82828f4": 2,
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0828dad4": {
+  "address": "0x0828dad4",
+  "symbol": "func_0828dad4",
+  "blocks_total": 10,
+  "baseline_uncovered": [
+   "0x828db26"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x828db26": "argument r1; memory content (seeded, address not constant); callee return (target 0x828f2d0, site 0x828db0c)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x828db26[0]",
+    "by_key": {},
+    "by_target": {
+     "0x828f2d0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828db26[1]",
+    "by_key": {},
+    "by_target": {
+     "0x828f2d0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828db26[2]",
+    "by_key": {},
+    "by_target": {
+     "0x828f2d0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0828dbe8": {
+  "address": "0x0828dbe8",
+  "symbol": "func_0828dbe8",
+  "blocks_total": 8,
+  "baseline_uncovered": [
+   "0x828dbfc",
+   "0x828dc18",
+   "0x828dc22",
+   "0x828dc28",
+   "0x828dc30"
+  ],
+  "uncovered_after": [
+   "0x828dbfc",
+   "0x828dc18",
+   "0x828dc22",
+   "0x828dc28",
+   "0x828dc30"
+  ],
+  "gating": {
+   "0x828dbfc": "memory content (seeded, address not constant)",
+   "0x828dc18": "memory content (seeded, address not constant)",
+   "0x828dc22": "memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a)",
+   "0x828dc28": "memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a)",
+   "0x828dc30": "memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a)"
+  },
+  "coverage_runs": 457,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x828dbfc[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x828dbfc[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x828dbfc[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc18[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc18[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc18[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc22[0]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc22[1]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc22[2]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc28[0]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc28[1]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc28[2]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc30[0]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc30[1]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828dc30[2]",
+    "by_key": {},
+    "by_target": {
+     "0x828f65c": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0829271c": {
+  "address": "0x0829271c",
+  "symbol": "func_0829271c",
+  "blocks_total": 9,
+  "baseline_uncovered": [
+   "0x829273c"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x829273c": "argument r0; callee return (target 0x82914ac, site 0x8292734)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x829273c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82914ac": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829273c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82914ac": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829273c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82914ac": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08295454": {
+  "address": "0x08295454",
+  "symbol": "func_08295454",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x8295460"
+  ],
+  "uncovered_after": [
+   "0x8295460"
+  ],
+  "gating": {
+   "0x8295460": "argument r0; memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 283,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295460[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295460[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295460[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082954dc": {
+  "address": "0x082954dc",
+  "symbol": "func_082954dc",
+  "blocks_total": 4,
+  "baseline_uncovered": [
+   "0x8295504"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8295504": "argument r0"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295504[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295504[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295504[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082956ac": {
+  "address": "0x082956ac",
+  "symbol": "func_082956ac",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x82956f0"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x82956f0": "memory content (seeded, address not constant); callee return (target 0x8282898, site 0x82956e6)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x82956f0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82956f0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82956f0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0829572c": {
+  "address": "0x0829572c",
+  "symbol": "func_0829572c",
+  "blocks_total": 16,
+  "baseline_uncovered": [
+   "0x829574a",
+   "0x829575a",
+   "0x8295766",
+   "0x829576a",
+   "0x829576c",
+   "0x8295770",
+   "0x8295776",
+   "0x8295788"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x829574a": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable)",
+   "0x829575a": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable)",
+   "0x8295766": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable)",
+   "0x829576a": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable)",
+   "0x829576c": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable); argument r2",
+   "0x8295770": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable); argument r2",
+   "0x8295776": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable); argument r2; memory content at 0x1424194c (pokeable)",
+   "0x8295788": "memory content (seeded, address not constant); memory content at 0x14241945 (pokeable); memory content at 0x14241944 (pokeable); argument r2; memory content at 0x1424194c (pokeable)"
+  },
+  "coverage_runs": 148,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x829574a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829574a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829574a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829575a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829575a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829575a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295766[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295766[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295766[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829576a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829576a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829576a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829576c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829576c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829576c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295770[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295770[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295770[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295776[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295776[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295776[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295788[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295788[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295788[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0829598c": {
+  "address": "0x0829598c",
+  "symbol": "func_0829598c",
+  "blocks_total": 13,
+  "baseline_uncovered": [
+   "0x82959de"
+  ],
+  "uncovered_after": [
+   "0x82959de"
+  ],
+  "gating": {
+   "0x82959de": "flags set outside analysed span; memory content (seeded, address not constant); argument r1"
+  },
+  "coverage_runs": 442,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 8,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x82959de[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82959de[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82959de[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08295d64": {
+  "address": "0x08295d64",
+  "symbol": "func_08295d64",
+  "blocks_total": 10,
+  "baseline_uncovered": [
+   "0x8295d84",
+   "0x8295d88",
+   "0x8295da6",
+   "0x8295db4",
+   "0x8295dba",
+   "0x8295dc4",
+   "0x8295dca"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8295d84": "callee return (target 0x8282898, site 0x8295d7e)",
+   "0x8295d88": "callee return (target 0x8282898, site 0x8295d7e); memory content at 0x14241944 (pokeable)",
+   "0x8295da6": "callee return (target 0x8282898, site 0x8295d7e); memory content at 0x14241944 (pokeable); memory content at 0x14241945 (pokeable)",
+   "0x8295db4": "callee return (target 0x8282898, site 0x8295d7e); memory content at 0x14241944 (pokeable); memory content at 0x14241945 (pokeable); callee return (target 0x82966b8, site 0x8295dac)",
+   "0x8295dba": "callee return (target 0x8282898, site 0x8295d7e); memory content at 0x14241944 (pokeable); memory content at 0x14241945 (pokeable); callee return (target 0x82966b8, site 0x8295dac)",
+   "0x8295dc4": "callee return (target 0x8282898, site 0x8295d7e); memory content at 0x14241944 (pokeable); memory content at 0x14241945 (pokeable); callee return (target 0x82966b8, site 0x8295dac)",
+   "0x8295dca": "callee return (target 0x8282898, site 0x8295d7e); memory content at 0x14241944 (pokeable); memory content at 0x14241945 (pokeable); callee return (target 0x82966b8, site 0x8295dac)"
+  },
+  "coverage_runs": 27,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295d84[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d84[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d84[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d88[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d88[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d88[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295da6[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295da6[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295da6[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295db4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295db4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295db4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dba[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dba[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dba[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dc4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dc4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dc4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dca[0]",
+    "by_key": {
+     "0x82966b8@0": 67108857
+    },
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dca[1]",
+    "by_key": {
+     "0x82966b8@0": 67108858
+    },
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295dca[2]",
+    "by_key": {
+     "0x82966b8@0": 67108856
+    },
+    "by_target": {
+     "0x8282898": 0,
+     "0x82966b8": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08295e70": {
+  "address": "0x08295e70",
+  "symbol": "func_08295e70",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x8295e9c"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8295e9c": "argument r0; callee return (target 0x8282898, site 0x8295e94)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295e9c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295e9c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295e9c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08296754": {
+  "address": "0x08296754",
+  "symbol": "func_08296754",
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x829677c"
+  ],
+  "uncovered_after": [
+   "0x829677c"
+  ],
+  "gating": {
+   "0x829677c": "constant-folded condition; memory content at 0x832e324 (pokeable)"
+  },
+  "coverage_runs": 299,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x829677c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829677c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829677c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08279fc0": {
+  "address": "0x08279fc0",
+  "symbol": "func_08279fc0",
+  "phaseA_runs": 328,
+  "phaseA_uncovered": [],
+  "blocks_total": 7,
+  "baseline_uncovered": [],
+  "uncovered_after": [],
+  "gating": {},
+  "coverage_runs": 0,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08295ff8": {
+  "address": "0x08295ff8",
+  "symbol": "func_08295ff8",
+  "phaseA_runs": 328,
+  "phaseA_uncovered": [
+   "0x829600a"
+  ],
+  "blocks_total": 3,
+  "baseline_uncovered": [
+   "0x829600a"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x829600a": "callee return (target 0x8281ef2, site 0x8296002)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x829600a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829600a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829600a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ }
+}

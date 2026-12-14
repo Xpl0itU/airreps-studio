@@ -152,3 +152,175 @@ MODULES.md was re-rendered from the current `src/modules.json` as
 part of this landing: 1012 mapped functions/views — known 3,
 evidence 26, locality 249, unassigned 734 (the Task Q-era counts,
 454 mapped, were stale).
+
+
+## Task CA addendum — coverage recovery (2026-12-14)
+
+AR's follow-up #1 (callee-return-steered coverage cases), #3
+(coverage-runner robustness) executed. Tooling:
+`cwork/tools/steer_recovery.py` (worker) + `steer_driver.py`
+(subprocess-per-function driver) + `stage_recovery_ca.py`
+(landing). Machine record: `cwork/adjudication-recovery-ca.json`;
+staged list `cwork/staged-recovery-ca.json`; AR baseline
+uncovered sets in `cwork/baseline-uncovered-ca.json` (from
+`recovery-results.json`).
+
+### Method
+
+The steered runner is an `ae2._run_vma` twin whose code hook, on a
+call exit, writes a planned value into r0 before resuming at LR.
+Two soundness rules for plans, both learned from manufactured
+divergences during this task and verified by exit-log forensics:
+
+- A plan is a model of callee behaviour, so a steered value may
+  depend only on the callee target and that target's occurrence
+  count — never on the global exit index. (An index-cycled plan
+  produced a false FAIL on 0x08295ff8: original and candidate
+  legitimately differ in exit sequence — the original tail-branches
+  to a continuation the candidate's epilogue absorbs.)
+- Steering applies at call exits: a bl/blx exit, or any transfer
+  to a target in the function's callee set (the original's bl/blx
+  targets). GCC -Os compiles a candidate's final
+  `return ext_T(...)` to a tail branch while the original makes
+  the same call with bl; both forms must receive the same return
+  value (false FAILs on 0x0826bbec and 0x082954dc before this
+  rule). A tail transfer outside the callee set is a shared
+  continuation, never steered.
+
+Directed plans come from a register-provenance analysis
+(call-site / argument / memory-load / const tags) over a shortest
+CFG path to each uncovered block, proposing steering values,
+argument overrides, or initial-memory pokes; a hill-climbing pass
+then searches combinations of per-proposal candidates (Phases
+B/C rotate one candidate index across all proposals together,
+which cannot express conjunctions). Promotion discipline is
+unchanged: full block coverage of the original (AR 328-case set ∪
+steered runs) AND differential agreement under steering on every
+contributing case plus identity/random plan sets (≥6 compared),
+compared on the AAPCS-observable state; verify_band's
+frame-address caveat is recognised with a constant-delta test.
+
+### Segfault diagnosis (follow-up #3)
+
+The coverage runner segfaulted inside Unicorn 2.1.4 on
+0x08279fc0 / 0x08295ff8. Root cause, isolated to a single case
+(0x08279fc0 case 68 of the recovery set): the function's seeded
+paths store through a NULL-derived pointer (r2=0 → the callee
+argument struct pointer is 0 → `strh r7, [r4, #-2]` writes at
+0xFFFFFFFE), so the runner's demand-mapping hook maps the page at
+0xFFFFF000 — the last page of the 32-bit space, whose end wraps —
+and Unicorn handles that edge inconsistently, corrupting native
+state; the process then segfaults in a later `emu_start`,
+sometimes many cases later (which is why the crash looked
+nondeterministic). Fix, in the steered runner only (no existing
+check weakened): the demand hook refuses pages ≥ 0xFFFFF000 and
+the access faults like any other declined mapping, ending the
+run as a non-completing case; on hardware that range is system
+space, never RAM, so the guard is also the more faithful model.
+With the guard, both functions' full 328-case sets run to
+completion in one process (case 68 ×20 repetitions included).
+
+### Outcome
+
+- **33 of the 45 coverage downgrades recovered** to C-semantic
+  (35 staged files incl. the segfault pair). 12 stay asm on
+  coverage alone — every one of the 12 has a *passing* steered
+  differential; no genuine steered FAIL exists in the final
+  record (the two apparent FAILs were the plan artifacts above).
+- **Both segfault functions recovered.** 0x08279fc0: the guarded
+  328-case set alone covers all 7 blocks. 0x08295ff8: the guarded
+  set leaves only 0x829600a (the callee-returns-0 error path);
+  steering ext_08281ef2 → 0 covers it.
+- Frame-address caveat: 0x08277490 recovered with the caveat
+  (7 cases, constant delta 0x418); 0x0826c5e0's steered
+  differential is likewise caveat-clean (delta 0x418) but two
+  blocks remain unexercised, so it stays asm on coverage.
+- The 12 remaining, per function (blocks still unexercised;
+  gating from the provenance analysis): 0x081fa540 (0x81fa58e —
+  three struct bytes at 0x142318b6..b8 AND a callee return in
+  conjunction; hill-climb did not find the combination),
+  0x081faf9c (0x81fafb6 — two memory bytes + one
+  unknown-provenance branch), 0x0820cb74 (0x820cb82 — argument
+  r1 in a combination the directed values did not satisfy),
+  0x0826c5e0 (0x826c63a, 0x826c63c — memory word at 0x1424142c
+  + argument r1), 0x082750e0 (0x8275106 — two memory words),
+  0x08275c98 (0x8275cee — three callee returns + a seeded-memory
+  load at a non-constant address), 0x082776ec (0x827771a —
+  argument r1 + callee return), 0x0827cd28 (0x827cd66 —
+  argument r0 + callee return + seeded load), 0x0828dbe8 (five
+  blocks — a seeded-memory list walk: the blocks sit behind
+  next-pointers read from seeded RAM at non-constant addresses;
+  this is the valid-object seed family of AR follow-up #2, not
+  steering), 0x08295454 (0x8295460 — argument r0 + seeded load),
+  0x0829598c (0x82959de — flags provenance leaves the analysed
+  span + seeded load + argument r1), 0x08296754 (0x829677c —
+  constant-folded condition + memory word at 0x832e324).
+  Steering tried for each: per-block directed plans (all
+  proposals on the path, 3 candidate rotations), constant /
+  per-target / per-occurrence generic plans, identity over the
+  base families, and the hill-climbing combination search —
+  exact plan sets and run counts are in the machine record.
+
+### Programme totals after Task CA
+
+| | AE2 close | after Tranche 2 | after Task CA |
+|---|---|---|---|
+| C-byte | 150 | 150 | 150 |
+| C-semantic | 16 | 123 | **158** |
+| proven asm | 3 | 58 | **23** |
+| unattempted | 830 | 668 | 668 |
+
+MODULES.md was re-rendered as a check: no change (its counts
+derive from src/modules.json, which this task does not touch).
+
+### Per-function record
+
+| address | blocks | verdict | still uncovered | diff compared | notes |
+|---|---|---|---|---|---|
+| 0x081fa448 | 6 | recovered C-semantic | — | 15 |  |
+| 0x081fa540 | 9 | stays asm: coverage incomplete | 0x81fa58e | 14 |  |
+| 0x081faf9c | 8 | stays asm: coverage incomplete | 0x81fafb6 | 10 |  |
+| 0x081fe83c | 5 | recovered C-semantic | — | 15 |  |
+| 0x081ff1cc | 4 | recovered C-semantic | — | 14 |  |
+| 0x081ff2b0 | 4 | recovered C-semantic | — | 15 |  |
+| 0x0820cb74 | 4 | stays asm: coverage incomplete | 0x820cb82 | 14 |  |
+| 0x08211064 | 14 | recovered C-semantic | — | 18 |  |
+| 0x082173c8 | 6 | recovered C-semantic | — | 15 |  |
+| 0x08219dd4 | 7 | recovered C-semantic | — | 17 |  |
+| 0x0821e0f4 | 11 | recovered C-semantic | — | 15 |  |
+| 0x0821ff74 | 4 | recovered C-semantic | — | 15 |  |
+| 0x08265300 | 4 | recovered C-semantic | — | 15 |  |
+| 0x0826bbec | 6 | recovered C-semantic | — | 15 |  |
+| 0x0826c5e0 | 9 | stays asm: coverage incomplete | 0x826c63a, 0x826c63c | 15 |  |
+| 0x08270a28 | 7 | recovered C-semantic | — | 15 |  |
+| 0x08271234 | 6 | recovered C-semantic | — | 15 |  |
+| 0x0827167c | 14 | recovered C-semantic | — | 10 |  |
+| 0x082717c8 | 7 | recovered C-semantic | — | 16 |  |
+| 0x08272104 | 3 | recovered C-semantic | — | 15 |  |
+| 0x08273b50 | 3 | recovered C-semantic | — | 15 |  |
+| 0x08274bc8 | 8 | recovered C-semantic | — | 15 |  |
+| 0x082750e0 | 4 | stays asm: coverage incomplete | 0x8275106 | 14 |  |
+| 0x0827539c | 4 | recovered C-semantic | — | 15 |  |
+| 0x08275c34 | 11 | recovered C-semantic | — | 15 |  |
+| 0x08275c98 | 8 | stays asm: coverage incomplete | 0x8275cee | 16 |  |
+| 0x08277440 | 7 | recovered C-semantic | — | 15 |  |
+| 0x08277490 | 5 | recovered C-semantic | — | 15 | frame-address caveat (delta 0x418, 7 cases) |
+| 0x082776ec | 5 | stays asm: coverage incomplete | 0x827771a | 14 |  |
+| 0x08279140 | 7 | recovered C-semantic | — | 15 |  |
+| 0x08279fc0 | 7 | recovered C-semantic | — | 14 | segfault pair: guarded 328-case set left nothing uncovered |
+| 0x0827cd28 | 14 | stays asm: coverage incomplete | 0x827cd66 | 14 |  |
+| 0x08281af0 | 7 | recovered C-semantic | — | 15 |  |
+| 0x08282b50 | 7 | recovered C-semantic | — | 15 |  |
+| 0x08282cb4 | 9 | recovered C-semantic | — | 15 |  |
+| 0x0828dad4 | 10 | recovered C-semantic | — | 15 |  |
+| 0x0828dbe8 | 8 | stays asm: coverage incomplete | 0x828dbfc, 0x828dc18, 0x828dc22, 0x828dc28, 0x828dc30 | 14 |  |
+| 0x0829271c | 9 | recovered C-semantic | — | 15 |  |
+| 0x08295454 | 5 | stays asm: coverage incomplete | 0x8295460 | 14 |  |
+| 0x082954dc | 4 | recovered C-semantic | — | 15 |  |
+| 0x082956ac | 5 | recovered C-semantic | — | 15 |  |
+| 0x0829572c | 16 | recovered C-semantic | — | 17 |  |
+| 0x0829598c | 13 | stays asm: coverage incomplete | 0x82959de | 8 |  |
+| 0x08295d64 | 10 | recovered C-semantic | — | 17 |  |
+| 0x08295e70 | 5 | recovered C-semantic | — | 15 |  |
+| 0x08295ff8 | 3 | recovered C-semantic | — | 15 | segfault pair: guarded 328-case set left ['0x829600a'] uncovered |
+| 0x08296754 | 6 | stays asm: coverage incomplete | 0x829677c | 14 |  |

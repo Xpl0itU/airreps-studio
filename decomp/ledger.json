@@ -27865,11 +27865,13 @@
    "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fa454",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fa448__081fa448.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (6/6 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 6/6 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x081fa474": {
@@ -27936,10 +27938,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fa58e",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fa58e [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 344 coverage runs; blocks still unexercised: 0x81fa58e; gating: 0x81fa58e: memory content at 0x142318b7 (pokeable); memory content at 0x142318b8 (pokeable); callee return (target 0x8295e70, site 0x81fa576); memory content at 0x142318b6 (pokeable).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x81fa58e"
+     ],
+     "gating": {
+      "0x81fa58e": "memory content at 0x142318b7 (pokeable); memory content at 0x142318b8 (pokeable); callee return (target 0x8295e70, site 0x81fa576); memory content at 0x142318b6 (pokeable)"
+     },
+     "coverage_runs": 344,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x081fa5c8": {
@@ -28257,10 +28271,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fafb6",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fafb6 [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 285 coverage runs; blocks still unexercised: 0x81fafb6; gating: 0x81fafb6: memory content at 0x142313d8 (pokeable); memory content at 0x142313e8 (pokeable); unknown provenance.] The steered differential itself agrees (10 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x81fafb6"
+     ],
+     "gating": {
+      "0x81fafb6": "memory content at 0x142313d8 (pokeable); memory content at 0x142313e8 (pokeable); unknown provenance"
+     },
+     "coverage_runs": 285,
+     "diff_compared": 10,
+     "diff_fail": null
+    }
    }
   },
   "0x081fafec": {
@@ -31547,11 +31573,13 @@
    "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81fe860",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081fe83c__081fe83c.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (5/5 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 5/5 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x081fe888": {
@@ -31966,11 +31994,13 @@
    "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81ff1e8",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081ff1cc__081ff1cc.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (4/4 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 14 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 4/4 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x081ff1f4": {
@@ -32029,11 +32059,13 @@
    "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x81ff2ce",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081ff2b0__081ff2b0.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (4/4 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 4/4 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x081ff2dc": {
@@ -38445,10 +38477,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x820cb82",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x820cb82 [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 282 coverage runs; blocks still unexercised: 0x820cb82; gating: 0x820cb82: argument r1.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x820cb82"
+     ],
+     "gating": {
+      "0x820cb82": "argument r1"
+     },
+     "coverage_runs": 282,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x0820cbac": {
@@ -40804,11 +40848,13 @@
    "source": "src/unassigned/cluster_08210000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 6/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8211080, 0x8211082, 0x8211086, 0x8211088, 0x82110d0, 0x82110d4",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08211064__08211064.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (14/14 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 18 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 14/14 blocks over the AR 328-case set + 285 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x082110e0": {
@@ -43931,11 +43977,13 @@
    "source": "src/unassigned/cluster_08210000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8217428",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082173c8__082173c8.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (6/6 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 6/6 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08217438": {
@@ -45321,11 +45369,13 @@
    "source": "src/unassigned/cluster_08218000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 4/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8219de4, 0x8219dec, 0x8219df0, 0x8219df4",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08219dd4__08219dd4.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 49 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08219dfc": {
@@ -47016,11 +47066,13 @@
    "source": "src/unassigned/cluster_08218000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/11 basic blocks unexercised by the coverage case set; uncovered blocks: 0x821e124",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821e0f4__0821e0f4.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (11/11 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 11/11 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0821e15c": {
@@ -48539,11 +48591,13 @@
    "source": "src/unassigned/cluster_08218000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x821ff8c",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821ff74__0821ff74.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (4/4 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 4/4 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0821ffc4": {
@@ -82615,11 +82669,13 @@
    "source": "src/unassigned/cluster_08260000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826531c",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08265300__08265300.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (4/4 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 4/4 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08265340": {
@@ -85729,11 +85785,13 @@
    "source": "src/unassigned/cluster_08268000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826bc38",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0826bbec__0826bbec.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (6/6 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 6/6 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0826bc54": {
@@ -85952,10 +86010,25 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826c60c, 0x826c63a, 0x826c63c",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x826c60c, 0x826c63a, 0x826c63c [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 9 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 500 coverage runs; blocks still unexercised: 0x826c63a, 0x826c63c; gating: 0x826c63a: memory content at 0x1424142c (pokeable); argument r1; 0x826c63c: memory content at 0x1424142c (pokeable); argument r1.] The steered differential itself agrees (15 compared cases), modulo the frame-address caveat (constant r0 stack-address delta 0x418, 5 cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x826c63a",
+      "0x826c63c"
+     ],
+     "gating": {
+      "0x826c60c": "memory content at 0x1424142c (pokeable)",
+      "0x826c63a": "memory content at 0x1424142c (pokeable); argument r1",
+      "0x826c63c": "memory content at 0x1424142c (pokeable); argument r1"
+     },
+     "coverage_runs": 500,
+     "diff_compared": 15,
+     "diff_fail": null
+    }
    }
   },
   "0x0826c668": {
@@ -88004,11 +88077,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8270a3e",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_rho_update_request__08270a28.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08270a78": {
@@ -88222,11 +88297,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8271264",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08271234__08271234.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (6/6 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 6/6 blocks over the AR 328-case set + 9 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0827127c": {
@@ -88366,11 +88443,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 6/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8271690, 0x82716a6, 0x82716ac, 0x82716b6, 0x82716c2, 0x82716e2",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_le_connection_destroy__0827167c.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (14/14 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 10 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 14/14 blocks over the AR 328-case set + 28 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x082716fc": {
@@ -88418,11 +88497,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 4/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82717ec, 0x8271804, 0x827182a, 0x8271832",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082717c8__082717c8.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 49 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0827185c": {
@@ -88768,11 +88849,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8272116",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08272104__08272104.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (3/3 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 3/3 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0827212c": {
@@ -89289,11 +89372,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8273b70",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_le_adv_set_param__08273b50.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (3/3 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 3/3 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08273bcc": {
@@ -89628,11 +89713,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8274c08",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08274bc8__08274bc8.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (8/8 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 8/8 blocks over the AR 328-case set + 4 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08274c3c": {
@@ -90012,10 +90099,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275106",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275106 [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 281 coverage runs; blocks still unexercised: 0x8275106; gating: 0x8275106: memory content at 0x142416cc (pokeable); memory content at 0x142416d4 (pokeable).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x8275106"
+     ],
+     "gating": {
+      "0x8275106": "memory content at 0x142416cc (pokeable); memory content at 0x142416d4 (pokeable)"
+     },
+     "coverage_runs": 281,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x0827512c": {
@@ -90270,11 +90369,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 2/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82753b0, 0x82753b8",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827539c__0827539c.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (4/4 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 4/4 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x082753e4": {
@@ -90536,11 +90637,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/11 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275c72, 0x8275c76, 0x8275c7e",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08275c34__08275c34.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (11/11 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 11/11 blocks over the AR 328-case set + 9 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08275c98": {
@@ -90572,10 +90675,24 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275cd4, 0x8275cdc, 0x8275cee",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8275cd4, 0x8275cdc, 0x8275cee [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 9 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 288 coverage runs; blocks still unexercised: 0x8275cee; gating: 0x8275cee: callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce); memory content (seeded, address not constant).] The steered differential itself agrees (16 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x8275cee"
+     ],
+     "gating": {
+      "0x8275cd4": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce)",
+      "0x8275cdc": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce); callee return (target 0x8295434, site 0x8275cd6)",
+      "0x8275cee": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce); memory content (seeded, address not constant)"
+     },
+     "coverage_runs": 288,
+     "diff_compared": 16,
+     "diff_fail": null
+    }
    }
   },
   "0x08275d14": {
@@ -91338,11 +91455,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827745e, 0x8277462, 0x827746a",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277440__08277440.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 17 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08277480": {
@@ -91387,11 +91506,13 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82774fe",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277490__08277490.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (5/5 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal). Frame-address caveat (as in Task AR's adjudication category): in 7 compared cases the only divergence is r0 holding the function's own frame address (stack window) echoed through the callee abstraction, with a constant orig-cand delta of 0x418 (frame-layout difference); r4-r11, SP and all non-stack memory identical in those cases too.",
+    "coverage": "basic-block coverage 5/5 blocks over the AR 328-case set + 17 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08277510": {
@@ -91484,10 +91605,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827771a",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827771a [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 281 coverage runs; blocks still unexercised: 0x827771a; gating: 0x827771a: argument r1; callee return (target 0x8275274, site 0x8277710).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x827771a"
+     ],
+     "gating": {
+      "0x827771a": "argument r1; callee return (target 0x8275274, site 0x8277710)"
+     },
+     "coverage_runs": 281,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x08277764": {
@@ -92711,11 +92844,13 @@
    "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 4/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8279168, 0x8279172, 0x827917a, 0x827917e",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/cm_rho_buffer_alloc__08279140.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x082791a8": {
@@ -93346,11 +93481,13 @@
    "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS re-verified at 128 cases, but basic-block coverage could not be completed \u2014 the coverage runner segfaults inside Unicorn while executing the ORIGINAL over the coverage case set (engine fault on this function's wild-pointer paths, reproduced in isolation), so no coverage figure can be stated and the coverage discipline keeps it asm",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08279fc0__08279fc0.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 14 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 0 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0827a028": {
@@ -95020,10 +95157,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827cd66",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x827cd66 [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 274 coverage runs; blocks still unexercised: 0x827cd66; gating: 0x827cd66: argument r0; callee return (target 0x82752bc, site 0x827cd40); memory content (seeded, address not constant); constant-folded condition.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x827cd66"
+     ],
+     "gating": {
+      "0x827cd66": "argument r0; callee return (target 0x82752bc, site 0x827cd40); memory content (seeded, address not constant); constant-folded condition"
+     },
+     "coverage_runs": 274,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x0827cdac": {
@@ -96814,11 +96963,13 @@
    "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8281b10",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_allocate_packet_with_node__08281af0.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08281b34": {
@@ -97576,11 +97727,13 @@
    "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8282b98",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08282b50__08282b50.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (7/7 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 7/7 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08282bac": {
@@ -97668,11 +97821,13 @@
    "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 4/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8282cdc, 0x8282d04, 0x8282d10, 0x8282d1a",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_timer_start__08282cb4.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (9/9 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 9/9 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08282d38": {
@@ -104589,11 +104744,13 @@
    "source": "src/unassigned/cluster_08288000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/10 basic blocks unexercised by the coverage case set; uncovered blocks: 0x828db26",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828dad4__0828dad4.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (10/10 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 10/10 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0828db40": {
@@ -104644,10 +104801,30 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 5/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x828dbfc, 0x828dc18, 0x828dc22, 0x828dc28, 0x828dc30",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 5/8 basic blocks unexercised by the coverage case set; uncovered blocks: 0x828dbfc, 0x828dc18, 0x828dc22, 0x828dc28, 0x828dc30 [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 15 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 457 coverage runs; blocks still unexercised: 0x828dbfc, 0x828dc18, 0x828dc22, 0x828dc28, 0x828dc30; gating: 0x828dbfc: memory content (seeded, address not constant); 0x828dc18: memory content (seeded, address not constant); 0x828dc22: memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a); 0x828dc28: memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a); 0x828dc30: memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x828dbfc",
+      "0x828dc18",
+      "0x828dc22",
+      "0x828dc28",
+      "0x828dc30"
+     ],
+     "gating": {
+      "0x828dbfc": "memory content (seeded, address not constant)",
+      "0x828dc18": "memory content (seeded, address not constant)",
+      "0x828dc22": "memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a)",
+      "0x828dc28": "memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a)",
+      "0x828dc30": "memory content (seeded, address not constant); callee return (target 0x828f65c, site 0x828dc1a)"
+     },
+     "coverage_runs": 457,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x0828dc48": {
@@ -107122,11 +107299,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829273c",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/rho_data_forward__0829271c.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (9/9 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 9/9 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08292984": {
@@ -108246,10 +108425,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295460",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295460 [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 283 coverage runs; blocks still unexercised: 0x8295460; gating: 0x8295460: argument r0; memory content (seeded, address not constant).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x8295460"
+     ],
+     "gating": {
+      "0x8295460": "argument r0; memory content (seeded, address not constant)"
+     },
+     "coverage_runs": 283,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x0829548c": {
@@ -108323,11 +108514,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295504",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_partner_state_update__082954dc.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (4/4 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 4/4 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0829552c": {
@@ -108406,11 +108599,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82956f0",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_channel_find__082956ac.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (5/5 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 5/5 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x0829572c": {
@@ -108430,11 +108625,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 8/16 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829574a, 0x829575a, 0x8295766, 0x829576a, 0x829576c, 0x8295770, 0x8295776, 0x8295788 The pipeline (leaf) check reported an r0 divergence (case 1: orig 0, cand 0x03FFFFFA); under the VMA runner the same case families agree on r0 in every case (diagnose_band), i.e. the pipeline model's memory layout, not the candidate, drives that divergence. Adjudicated on the VMA check at 128 cases with block coverage.",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0829572c__0829572c.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (16/16 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 16/16 blocks over the AR 328-case set + 148 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08295798": {
@@ -108507,10 +108704,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/13 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82959de",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/13 basic blocks unexercised by the coverage case set; uncovered blocks: 0x82959de [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 442 coverage runs; blocks still unexercised: 0x82959de; gating: 0x82959de: flags set outside analysed span; memory content (seeded, address not constant); argument r1.] The steered differential itself agrees (8 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x82959de"
+     ],
+     "gating": {
+      "0x82959de": "flags set outside analysed span; memory content (seeded, address not constant); argument r1"
+     },
+     "coverage_runs": 442,
+     "diff_compared": 8,
+     "diff_fail": null
+    }
    }
   },
   "0x08295a08": {
@@ -108656,11 +108865,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 7/10 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295d84, 0x8295d88, 0x8295da6, 0x8295db4, 0x8295dba, 0x8295dc4, 0x8295dca",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_partner_state_query__08295d64.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (10/10 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 10/10 blocks over the AR 328-case set + 27 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08295e68": {
@@ -108699,11 +108910,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x8295e9c",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_channel_lookup__08295e70.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (5/5 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 5/5 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08295eb0": {
@@ -108793,11 +109006,13 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS re-verified at 128 cases, but basic-block coverage could not be completed \u2014 the coverage runner segfaults inside Unicorn while executing the ORIGINAL over the coverage case set (engine fault on this function's wild-pointer paths, reproduced in isolation), so no coverage figure can be stated and the coverage discipline keeps it asm",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08295ff8__08295ff8.c",
+    "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (3/3 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
+    "coverage": "basic-block coverage 3/3 blocks over the AR 328-case set + 1 steered coverage runs (Task CA)",
+    "by": "Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json"
    }
   },
   "0x08296038": {
@@ -109692,10 +109907,22 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829677c",
-    "by": "Task AR",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-band2.json"
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set; uncovered blocks: 0x829677c [Task CA recovery (2026-12-14): re-adjudicated with callee-return steering \u2014 3 directed plans (per uncovered block, from register-provenance analysis) + constant/per-target/occurrence steering over 299 coverage runs; blocks still unexercised: 0x829677c; gating: 0x829677c: constant-folded condition; memory content at 0x832e324 (pokeable).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
+    "by": "Task AR + Task CA",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/adjudication-recovery-ca.json",
+    "ca_recovery": {
+     "verdict": "stays asm: coverage incomplete",
+     "uncovered_after": [
+      "0x829677c"
+     ],
+     "gating": {
+      "0x829677c": "constant-folded condition; memory content at 0x832e324 (pokeable)"
+     },
+     "coverage_runs": 299,
+     "diff_compared": 14,
+     "diff_fail": null
+    }
    }
   },
   "0x0829679c": {
