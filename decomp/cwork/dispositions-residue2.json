@@ -1,0 +1,400 @@
+{
+ "0x081f99ae": {
+  "recheck_vma": true
+ },
+ "0x08217088": {
+  "recheck_vma": true
+ },
+ "0x082186b0": {
+  "recheck_vma": true
+ },
+ "0x08277978": {
+  "recheck_vma": true
+ },
+ "0x082c076a": {
+  "recheck_vma": true
+ },
+ "0x08362888": {
+  "recheck_vma": true
+ },
+ "0x081e479c": {
+  "recheck_vma": true
+ },
+ "0x082336dc": {
+  "recheck_vma": true
+ },
+ "0x08258f30": {
+  "recheck_vma": true
+ },
+ "0x083046e8": {
+  "recheck_vma": true
+ },
+ "0x08318dcc": {
+  "recheck_vma": true
+ },
+ "0x08334fea": {
+  "recheck_vma": true
+ },
+ "0x0831b23e": {
+  "recheck_vma": true
+ },
+ "0x081cc1ca": {
+  "recheck_vma": true
+ },
+ "0x0820265c": {
+  "recheck_vma": true
+ },
+ "0x0823fcb2": {
+  "recheck_vma": true
+ },
+ "0x0824ea74": {
+  "recheck_vma": true
+ },
+ "0x08260404": {
+  "recheck_vma": true
+ },
+ "0x08281b4c": {
+  "recheck_vma": true
+ },
+ "0x082d3aa4": {
+  "recheck_vma": true
+ },
+ "0x08347d26": {
+  "recheck_vma": true
+ },
+ "0x081ece56": {
+  "recheck_vma": true
+ },
+ "0x082786d0": {
+  "recheck_vma": true
+ },
+ "0x082832ec": {
+  "recheck_vma": true
+ },
+ "0x08283310": {
+  "recheck_vma": true
+ },
+ "0x082914ac": {
+  "recheck_vma": true
+ },
+ "0x082cf6ec": {
+  "recheck_vma": true
+ },
+ "0x082e6e00": {
+  "recheck_vma": true
+ },
+ "0x08342928": {
+  "recheck_vma": true
+ },
+ "0x0834aa1a": {
+  "recheck_vma": true
+ },
+ "0x08362d34": {
+  "recheck_vma": true
+ },
+ "0x08365890": {
+  "recheck_vma": true
+ },
+ "0x081dbb10": {
+  "recheck_vma": true
+ },
+ "0x081e998a": {
+  "recheck_vma": true
+ },
+ "0x082331d8": {
+  "recheck_vma": true
+ },
+ "0x0831bbaa": {
+  "recheck_vma": true
+ },
+ "0x0834312a": {
+  "recheck_vma": true
+ },
+ "0x081e309c": {
+  "recheck_vma": true
+ },
+ "0x081e30ac": {
+  "recheck_vma": true
+ },
+ "0x08221a30": {
+  "recheck_vma": true
+ },
+ "0x08235d06": {
+  "recheck_vma": true
+ },
+ "0x0823d970": {
+  "recheck_vma": true
+ },
+ "0x082786e0": {
+  "recheck_vma": true
+ },
+ "0x082817f4": {
+  "recheck_vma": true
+ },
+ "0x08287cb0": {
+  "recheck_vma": true
+ },
+ "0x0828b2e4": {
+  "recheck_vma": true
+ },
+ "0x0828e73a": {
+  "recheck_vma": true
+ },
+ "0x082abd52": {
+  "recheck_vma": true
+ },
+ "0x082d7c08": {
+  "recheck_vma": true
+ },
+ "0x083431a0": {
+  "recheck_vma": true
+ },
+ "0x0834328e": {
+  "recheck_vma": true
+ },
+ "0x08235cc0": {
+  "recheck_vma": true
+ },
+ "0x08235ce2": {
+  "recheck_vma": true
+ },
+ "0x08235cf4": {
+  "recheck_vma": true
+ },
+ "0x082798b4": {
+  "recheck_vma": true
+ },
+ "0x08279e8c": {
+  "recheck_vma": true
+ },
+ "0x0827c834": {
+  "recheck_vma": true
+ },
+ "0x08305330": {
+  "form": "asm",
+  "proof_extra": "Deviation adjudicated: VFP-d0-as-constant-0 model REJECTED on proof grounds (see reason).",
+  "reason": "CX adjudication override of the verify_band PASS (the fn_08303ab0 artefact class): the original's behaviour is defined over the VFP register d0 on entry (vmov.w r0, r1, d0; vmov.w r2, s0; bic.w r3, r1, #0x80000000; vmov.w d0, r2, r3) \u2014 it returns the entry s0 in r0 and clears the sign bit of s1 in d0. The candidate models s0/s1 as constant-0 locals, returns 0 unconditionally and touches no FP state; it is correct only when d0 == 0 on entry. The VMA runner starts both sides with VFP state zeroed and does not compare VFP registers, so its PASS is a model artefact, and the pipeline-model differential FAILed (case 0: r1 differs). Stays asm; a faithful candidate needs an FP-register-aware signature/model."
+ },
+ "0x0834faee": {
+  "recheck_vma": true
+ },
+ "0x083653dc": {
+  "recheck_vma": true
+ },
+ "0x081cb170": {
+  "recheck_vma": true
+ },
+ "0x081cd3d0": {
+  "recheck_vma": true
+ },
+ "0x081da740": {
+  "recheck_vma": true
+ },
+ "0x081fb320": {
+  "recheck_vma": true
+ },
+ "0x08244428": {
+  "recheck_vma": true
+ },
+ "0x082454c8": {
+  "recheck_vma": true
+ },
+ "0x08281a86": {
+  "recheck_vma": true
+ },
+ "0x0828e7c0": {
+  "recheck_vma": true
+ },
+ "0x082b4748": {
+  "recheck_vma": true
+ },
+ "0x082c376c": {
+  "recheck_vma": true
+ },
+ "0x0834aa88": {
+  "recheck_vma": true
+ },
+ "0x08364974": {
+  "recheck_vma": true
+ },
+ "0x081da7c6": {
+  "recheck_vma": true
+ },
+ "0x081da7dc": {
+  "recheck_vma": true
+ },
+ "0x081fb2ec": {
+  "recheck_vma": true
+ },
+ "0x082111b0": {
+  "recheck_vma": true
+ },
+ "0x08231964": {
+  "recheck_vma": true
+ },
+ "0x0827946c": {
+  "recheck_vma": true
+ },
+ "0x082a8124": {
+  "recheck_vma": true
+ },
+ "0x082cc06c": {
+  "recheck_vma": true
+ },
+ "0x082e8ab2": {
+  "recheck_vma": true
+ },
+ "0x082e8ac8": {
+  "recheck_vma": true
+ },
+ "0x082ec7dc": {
+  "recheck_vma": true
+ },
+ "0x083611d8": {
+  "recheck_vma": true
+ },
+ "0x0836121a": {
+  "recheck_vma": true
+ },
+ "0x08361230": {
+  "recheck_vma": true
+ },
+ "0x081cee8c": {
+  "recheck_vma": true
+ },
+ "0x081e30bc": {
+  "recheck_vma": true
+ },
+ "0x081fb374": {
+  "recheck_vma": true
+ },
+ "0x0820c1fc": {
+  "recheck_vma": true
+ },
+ "0x0820e492": {
+  "recheck_vma": true
+ },
+ "0x08235ca8": {
+  "recheck_vma": true
+ },
+ "0x08281a08": {
+  "recheck_vma": true
+ },
+ "0x08282d90": {
+  "recheck_vma": true
+ },
+ "0x082832d0": {
+  "recheck_vma": true
+ },
+ "0x0828dcac": {
+  "recheck_vma": true
+ },
+ "0x082d259e": {
+  "recheck_vma": true
+ },
+ "0x081cc1e6": {
+  "recheck_vma": true
+ },
+ "0x081e4800": {
+  "recheck_vma": true
+ },
+ "0x081fb3e8": {
+  "recheck_vma": true
+ },
+ "0x081fc7fc": {
+  "recheck_vma": true
+ },
+ "0x0820c214": {
+  "recheck_vma": true
+ },
+ "0x08279c94": {
+  "recheck_vma": true
+ },
+ "0x08291984": {
+  "recheck_vma": true
+ },
+ "0x082b5f34": {
+  "recheck_vma": true
+ },
+ "0x082d2604": {
+  "recheck_vma": true
+ },
+ "0x082d2f80": {
+  "recheck_vma": true
+ },
+ "0x082d3114": {
+  "recheck_vma": true
+ },
+ "0x082d32a0": {
+  "recheck_vma": true
+ },
+ "0x082e4706": {
+  "recheck_vma": true
+ },
+ "0x08302b78": {
+  "recheck_vma": true
+ },
+ "0x083063e4": {
+  "recheck_vma": true
+ },
+ "0x08308b80": {
+  "recheck_vma": true
+ },
+ "0x08345ca0": {
+  "recheck_vma": true
+ },
+ "0x0835bec2": {
+  "recheck_vma": true
+ },
+ "0x081cd37e": {
+  "recheck_vma": true
+ },
+ "0x08221a10": {
+  "recheck_vma": true
+ },
+ "0x0822e704": {
+  "recheck_vma": true
+ },
+ "0x08275ff8": {
+  "recheck_vma": true
+ },
+ "0x08281aa8": {
+  "recheck_vma": true
+ },
+ "0x08295434": {
+  "recheck_vma": true
+ },
+ "0x08297764": {
+  "recheck_vma": true
+ },
+ "0x082b02d4": {
+  "recheck_vma": true
+ },
+ "0x082b7c30": {
+  "recheck_vma": true
+ },
+ "0x082d5d0c": {
+  "recheck_vma": true
+ },
+ "0x083056a8": {
+  "recheck_vma": true
+ },
+ "0x081ecc76": {
+  "recheck_vma": true
+ },
+ "0x081f6c78": {
+  "recheck_vma": true
+ },
+ "0x081fb302": {
+  "recheck_vma": true
+ },
+ "0x0825b8f8": {
+  "recheck_vma": true
+ },
+ "0x082ed6ae": {
+  "recheck_vma": true
+ },
+ "0x082ee9d8": {
+  "recheck_vma": true
+ }
+}
