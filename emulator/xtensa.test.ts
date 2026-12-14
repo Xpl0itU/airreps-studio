@@ -403,48 +403,74 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     expect(st.faultInfo ?? "").not.toContain("witlb");
   });
 
-  it.skipIf(!havePkg)("the stock CM4 boot trace is identical with the DSP core attached", () => {
+  it.skipIf(!havePkg)("the stock CM4 boot trace matches the solo run until the first CCNI completion, then diverges by the modelled drain (Task DF)", () => {
     const pkg = new Uint8Array(readFileSync(PKG));
     const raw = new Uint8Array(readFileSync(RAW));
     const soc = new Ab1571Soc();
     soc.loadImage(pkg, raw);
     soc.boot();
-    const rep = soc.run(70_000_000);
     const solo = new Ab1571Machine();
     solo.loadImage(pkg, raw);
     solo.boot();
-    // The solo run must use the SoC's own 1024-cycle quantum chunking:
-    // runCycles stops at the first step past each chunk boundary, so a
-    // different chunk size stops at a different point of the (now
-    // long-running, timing-sensitive) boot and the traces diverge by
-    // boundary effects alone. While the boot died at the old peripheral
-    // wall both runs stopped at the same fault and any chunking matched;
-    // since the wall fell (Task AH) the chunking has to match for the
-    // bit-identical comparison to mean "the DSP changed nothing".
-    // Task BE: the loop must also stop on `halted` — since the
-    // peripheral wall fell (AH4/AZ) the erased boot ends in the
-    // fault handler's WFI park (halted, NOT lockup), and runCycles
-    // returns instantly on a halted core, so the previous condition
-    // spun forever without the cycle count ever advancing (a
-    // synchronous loop vitest's timeout cannot interrupt). The
-    // assertions below are unchanged: the solo core stops at the
-    // same halted state soc.run reports.
+    // Task DF verdict (bisect: this test PASSED at 67a0412 and
+    // FAILED at efc2041 (Task CW) with exactly today's totals;
+    // every later commit, DD's included, is exonerated): the old
+    // bit-identical premise is wrong for the current architecture,
+    // and both sides behave as modelled. The mechanism:
+    //  - CW's model 5b posts the A004 block's +0x20 completion, so
+    //    the erased boot's MemManage handler no longer parks in
+    //    its +0x20 poll; it cycles its full body and reaches its
+    //    CCNI completion check. (Pre-CW both runs parked there,
+    //    identically, before any cross-core state was read.)
+    //  - At CM4 instruction 6,135,539 (identical in both runs)
+    //    RAM2 code at 0x14201E82 writes 0x100 to the CCNI block
+    //    doorbell 0xA2200004 — the firmware's own channel-8 send;
+    //    model 8 sets busy bit 8 in the +0x0C word.
+    //  - Solo, no consumer ever retires the send: +0x0C reads
+    //    0x100 at every poll, forever. In the SoC, run()'s
+    //    drainCcniDoorbells delivers the message to the DSP
+    //    endpoint and ccniCompleteFromDsp(8) clears the bit at
+    //    the first quantum boundary after the write.
+    //  - First CM4-visible divergence: instruction 11,815,453,
+    //    `ldr r3, [r3, #12]` at RAM2 0x14201DEC (r3 = 0xA2200000)
+    //    reads +0x0C: solo 0x100, SoC 0x0. The send-completion
+    //    check downstream (branch at flash 0x08268170) then takes
+    //    opposite directions and the trajectories separate.
+    // The correct invariant is therefore: bit-identical traces
+    // UP TO that read, the busy word in its two modelled states
+    // at the divergence boundary, and each run's own pinned
+    // totals afterwards. The DSP release is a boot-ROM step
+    // (Task CG, romRelease), so dspReleased holds as before.
+    // Both runs are stepped in the SoC's own 1024-cycle quanta:
+    // runCycles stops at the first step past each chunk boundary,
+    // so mismatched chunking would diverge by boundary effects
+    // alone (the Task AH/BE notes this test used to carry).
+    const BOUNDARY_QUANTA = 24_837; // cycles 25,461,104; the diverging read is in the next quantum
+    for (let q = 0; q < BOUNDARY_QUANTA; q++) {
+      soc.run(1024);
+      solo.runCycles(1024);
+      expect(soc.machine.core.instructions).toBe(solo.core.instructions);
+      expect(soc.machine.core.cycles).toBe(solo.core.cycles);
+      expect(soc.machine.core.pc).toBe(solo.core.pc);
+    }
+    expect(solo.core.instructions).toBe(11_815_406);
+    expect(solo.core.cycles).toBe(25_461_104);
+    // The one cross-core state difference, in its modelled form:
+    // the channel-8 send is still busy solo, retired in the SoC.
+    expect(solo.peripherals.ccniBusyWord).toBe(0x100);
+    expect(soc.machine.peripherals.ccniBusyWord).toBe(0x0);
+    expect(solo.read(0xa220000c, 4).value).toBe(0x100);
+    expect(soc.machine.read(0xa220000c, 4).value).toBe(0x0);
+    // Completion: both runs spend the rest of the 70M-cycle
+    // budget on their own side of the divergence (neither halts;
+    // both end on budget).
+    const rep = soc.run(70_000_000 - 25_461_104);
     while (!solo.core.lockup && !solo.core.halted && solo.core.cycles < 70_000_000) solo.runCycles(1024);
-    expect(rep.cm4.instructions).toBe(solo.core.instructions);
-    expect(rep.cm4.cycles).toBe(solo.core.cycles);
-    expect(rep.cm4.pc).toBe(solo.core.pc);
-    // RE-PINNED by Task CG (was false, "stock boot never releases
-    // the DSP"): the DSP release is a boot-ROM step, not a CM4
-    // firmware action — the boundary census found no CM4-side
-    // release doorbell (dsp-emu/docs/cm4-dsp-boundary-cm4side.md
-    // §2/§5) — so the SoC now performs it at boot (romRelease)
-    // and the DSP is released in every firmware-driven run. The
-    // CM4 trace above is nevertheless bit-identical to the solo
-    // run: in this (erased) configuration the CCNI init that
-    // would enable IRQ 19 is never reached before the boot's
-    // wall, so the posted channel-8 DSP-up event is never
-    // delivered and the running DSP shares no window the erased
-    // boot reads. See docs/ccni-model.md.
+    expect(rep.reason).toBe("budget");
+    expect(rep.cm4.instructions).toBe(26_883_574);
+    expect(rep.cm4.pc).toBe(0x0826934c);
+    expect(solo.core.instructions).toBe(33_935_759);
+    expect(solo.core.pc).toBe(0x081e50a0);
     expect(rep.dspReleased).toBe(true);
   }, 120_000);
 });
