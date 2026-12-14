@@ -6,7 +6,7 @@
  * header for the evidence); these tests pin the modelled behaviour.
  */
 import { describe, it, expect } from "vitest";
-import { Cm4Peripherals, GPT_COUNTER_ADDR, GPT2_COUNTER_ADDR, ENGINE_STATUS_ADDR, ENGINE_CMD_STATUS_ADDR, CKSYS_SWITCH_ADDR, SUBSYS_BLOCK_BASES, SUBSYS_STATUS_OFFSET, SUBSYS_READY_BIT, UPLOAD_BLOCK_BASE, UPLOAD_STATUS_OFFSET, UPLOAD_DONE_BIT, OP_BLOCK_BASE, OP_CTRL_STATUS_OFFSET, OP_STATUS2_OFFSET, OP_CTRL_OFFSET, OP_CTRL_DONE_BIT, OP_REQUEST_MASK, OP_ACK_MASK, OP_DONE_BIT, OP_READY_BIT } from "./peripherals";
+import { Cm4Peripherals, GPT_COUNTER_ADDR, GPT2_COUNTER_ADDR, ENGINE_STATUS_ADDR, ENGINE_CMD_STATUS_ADDR, CKSYS_SWITCH_ADDR, SUBSYS_BLOCK_BASES, SUBSYS_STATUS_OFFSET, SUBSYS_READY_BIT, SUBSYS_DONE_OFFSET, SUBSYS_KIND1_DONE_BIT, SUBSYS_KIND2_DONE_BIT, SUBSYS_ARM_OFFSET, SUBSYS_KIND1_ARM_BIT, UPLOAD_BLOCK_BASE, UPLOAD_STATUS_OFFSET, UPLOAD_DONE_BIT, OP_BLOCK_BASE, OP_CTRL_STATUS_OFFSET, OP_STATUS2_OFFSET, OP_CTRL_OFFSET, OP_CTRL_DONE_BIT, OP_REQUEST_MASK, OP_ACK_MASK, OP_DONE_BIT, OP_READY_BIT } from "./peripherals";
 
 const HZ = 208_000_000;
 const cyclesPerMicro = HZ / 1_000_000;
@@ -164,6 +164,60 @@ describe("Cm4Peripherals", () => {
     expect(p.read(status(b0), t0 + 30 * cyclesPerMicro)).toBe(1 << SUBSYS_READY_BIT);
     expect(p.write(b0 + 0x400, 4, 1, t0 + 31 * cyclesPerMicro)).toBe(false);
     expect(p.read(status(b0), t0 + 32 * cyclesPerMicro)).toBe(1 << SUBSYS_READY_BIT);
+  });
+
+  it("subsystem completion register (+0x20): the armed kind's bit posts after the span settles and latches (Task CW)", () => {
+    // Task CW: the completion waiter (flash 0x081CBC74) polls
+    // +0x20 for the pending kind recorded in RAM2 0x1420904F —
+    // kind 1 (armed by the profile at 0x081CC1E6, whose +0x48
+    // write ORs in bit 8 unconditionally) wants bit 16; kind 2
+    // (armed by the profile at 0x081CC1D4's byte write of 1 to
+    // +0x20) wants bit 0; the profile at 0x081CC200 disarms
+    // with a byte write of 0. No firmware writes either bit.
+    const p = new Cm4Peripherals(() => HZ);
+    const [b0, b1] = SUBSYS_BLOCK_BASES;
+    const done = (base: number) => (base + SUBSYS_DONE_OFFSET) >>> 0;
+    const t0 = 6_000_000;
+    // Nothing armed: reads 0 however long the block sits.
+    expect(p.read(done(b0), t0)).toBe(0);
+    // Arm kind 1 the way the profile does, then stream traffic
+    // through +0x04: the completion posts only once the span
+    // has been quiet for the modelled latency.
+    expect(p.write(b0 + SUBSYS_ARM_OFFSET, 4, 0x177, t0)).toBe(false);
+    expect(p.read(done(b0), t0 + 9 * cyclesPerMicro)).toBe(0);
+    expect(p.read(done(b0), t0 + 10 * cyclesPerMicro)).toBe(1 << SUBSYS_KIND1_DONE_BIT);
+    // Traffic under the same arm (the dispatcher's +0x04 byte
+    // stream) restarts the settle but cannot unpost the latch.
+    p.write(b0 + 0x04, 4, 0x41, t0 + 200 * cyclesPerMicro);
+    expect(p.read(done(b0), t0 + 205 * cyclesPerMicro)).toBe(1 << SUBSYS_KIND1_DONE_BIT);
+    // The latch holds across later span writes (a new burst
+    // under the same arm does not unpost the completion).
+    p.write(b0 + 0x04, 4, 0x42, t0 + 300 * cyclesPerMicro);
+    expect(p.read(done(b0), t0 + 301 * cyclesPerMicro)).toBe(1 << SUBSYS_KIND1_DONE_BIT);
+    // Block 1 was never armed.
+    expect(p.read(done(b1), t0 + 400 * cyclesPerMicro)).toBe(0);
+    // The reconfigure teardown's reset (word 0 to +0x20)
+    // disarms and clears the latch; +0x20 writes are claimed.
+    expect(p.write(done(b0), 4, 0, t0 + 500 * cyclesPerMicro)).toBe(true);
+    expect(p.read(done(b0), t0 + 600 * cyclesPerMicro)).toBe(0);
+    // Arm kind 2 with the profile's byte write of 1 to +0x20:
+    // the control byte is stored but the hardware-owned bit 0
+    // reads back only once the completion posts.
+    expect(p.write(done(b0), 1, 1, t0 + 700 * cyclesPerMicro)).toBe(true);
+    expect(p.read(done(b0), t0 + 709 * cyclesPerMicro)).toBe(0);
+    expect(p.read(done(b0), t0 + 710 * cyclesPerMicro)).toBe(1 << SUBSYS_KIND2_DONE_BIT);
+    // The diagnostic acknowledge (byte 3 write of 1) is stored
+    // in its lane and carries no arm event; the latch holds.
+    expect(p.write(done(b0) + 3, 1, 1, t0 + 800 * cyclesPerMicro)).toBe(true);
+    expect(p.read(done(b0), t0 + 900 * cyclesPerMicro)).toBe((1 << 24) | (1 << SUBSYS_KIND2_DONE_BIT));
+    // Disarm with the profile's byte write of 0: latch clears,
+    // the stored acknowledge byte remains.
+    expect(p.write(done(b0), 1, 0, t0 + 1000 * cyclesPerMicro)).toBe(true);
+    expect(p.read(done(b0), t0 + 1100 * cyclesPerMicro)).toBe(1 << 24);
+    // A +0x48 write without bit 8 arms nothing.
+    p.write(b0 + SUBSYS_ARM_OFFSET, 4, 0x12, t0 + 1200 * cyclesPerMicro);
+    expect(1 << SUBSYS_KIND1_ARM_BIT).toBe(0x100);
+    expect(p.read(done(b0), t0 + 1300 * cyclesPerMicro)).toBe(1 << 24);
   });
 
   it("upload block completion status (+0x9E4 bit 9): posted after the programming sequence settles", () => {

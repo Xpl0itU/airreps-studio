@@ -156,6 +156,61 @@
  *    is exercised by the boot so far, but the model covers all
  *    three table entries since the helper and contract are shared.
  *
+ * 5b) The same blocks' completion register +0x20 (Task CW,
+ *    settling the wait Task CU pinned). FIRMWARE-PROVEN contract,
+ *    read off the module that owns the block table (flash
+ *    0x0830C24C; the whole family lives at flash
+ *    0x081CB310–0x081CC3C0 plus its callers): a per-index state
+ *    byte in RAM2 (0x1420904F) records which operation kind is
+ *    pending for the block — three profile functions set it,
+ *    each after programming the block, gated on the sibling
+ *    gate byte (0x14209056) being nonzero: 0x081CBA94 programs
+ *    the profile at 0x081CC1E6 (+0x24 = b | a<<8, +0x48 =
+ *    c | 0x100 — the 0x100 bit is ORed in unconditionally —
+ *    byte +0x18 = 3, byte +0x0E |= 1) and sets the state to 1;
+ *    0x081CBA58 programs the profile at 0x081CC1D4 (+0x48 = 0,
+ *    byte +0x20 = 1, byte +0x19 = 3, byte +0x0F = 3) and sets
+ *    the state to 2; 0x081CBAD0 programs the profile at
+ *    0x081CC200 (+0x24 = 0, +0x48 = 0, byte +0x20 = 0) and
+ *    clears the state to 0. The completion waiter at
+ *    0x081CBC74 (entered from the reconfigure function
+ *    0x081CBCDC before it touches the block) polls +0x20 with
+ *    no timeout: state 1 waits for bit 16, state 2 for bit 0
+ *    (the shift counts in the loop are 15 and 31 — Task CU's
+ *    addendum says "bit 31" for state 2; the encoding
+ *    0x07D2 is LSL #31, which tests bit 0), and +0x28 bit 6
+ *    is an abort exit (a standalone reader at 0x081CC39C
+ *    extracts the same bit; nothing in any trajectory posts
+ *    it, so it is not modelled — it reads 0, as under model
+ *    5). A diagnostic reader (flash 0x081E31F4) tests the
+ *    same two +0x20 bits (16 and 0) as "operation complete"
+ *    and acknowledges through a byte write to +0x23
+ *    (0x081CC3B0). No firmware writes the completion bits:
+ *    the only +0x20 writes in the image are the reset helper's
+ *    span zeroing (0x081CC358, word 0), the two profile byte
+ *    writes above (byte 0: 1 arms kind 2, 0 disarms) and the
+ *    diagnostic byte-3 acknowledge — the register's write
+ *    side is control, its read side is the block's posted
+ *    status, the same split as model 7's +0x44. MODELLED:
+ *    a word write to +0x48 with bit 8 set arms kind 1; a
+ *    write covering +0x20 byte 0 arms kind 2 when the byte's
+ *    bit 0 is 1 and disarms (clearing any posted completion)
+ *    when it is 0; arming clears the previous latch. While a
+ *    kind is armed, the completion bit posts once
+ *    SUBSYS_DONE_MICROS have elapsed since the last write to
+ *    the block's span (model 5's settle timestamp) and then
+ *    latches until a disarm or a new arm. The read of +0x20
+ *    returns the stored control bits with the two
+ *    hardware-owned positions (bits 16 and 0) masked out,
+ *    overlaid with the posted completion. The latency is
+ *    MODELLED, same discipline as model 5. In the genuine
+ *    boot, kind 1 is armed during bring-up (the +0x48 write
+ *    of 0x177 at instruction ~3.06M) and the byte stream the
+ *    dispatcher commits through +0x04 (6,819 calls) is the
+ *    operation's traffic; the wait at instruction
+ *    207,570,885 is the reconfigure function waiting for that
+ *    operation's completion.
+ *
  * 6) Upload/control block at 0xA2110000. FIRMWARE-PROVEN behaviour:
  *    a boot function (flash 0x081E1A40..0x081E1B30) programs this
  *    block by writing configuration registers (+0x338..+0x3C0),
@@ -554,6 +609,20 @@ export const SUBSYS_STATUS_OFFSET = 0x28;
 export const SUBSYS_READY_BIT = 5;
 /** Modelled block-ready settle latency: 10 µs of modelled time. */
 export const BLOCK_READY_MICROS = 10;
+/** Offset of the family completion register within each block (model 5b, Task CW). */
+export const SUBSYS_DONE_OFFSET = 0x20;
+/** Completion bit of +0x20 for a pending kind-1 operation (model 5b). */
+export const SUBSYS_KIND1_DONE_BIT = 16;
+/** Completion bit of +0x20 for a pending kind-2 operation (model 5b). */
+export const SUBSYS_KIND2_DONE_BIT = 0;
+/** Hardware-owned bits of +0x20 (never stored from a firmware write; model 5b). */
+export const SUBSYS_DONE_HW_MASK = (1 << SUBSYS_KIND1_DONE_BIT) | (1 << SUBSYS_KIND2_DONE_BIT);
+/** Offset of the register whose bit 8 arms a kind-1 operation (model 5b). */
+export const SUBSYS_ARM_OFFSET = 0x48;
+/** The kind-1 arm bit of +0x48: ORed in unconditionally by the profile at 0x081CC1E6. */
+export const SUBSYS_KIND1_ARM_BIT = 8;
+/** Modelled operation-completion latency: 10 µs of modelled time (model 5b). */
+export const SUBSYS_DONE_MICROS = 10;
 /** Base of the upload/control block (model 6). */
 export const UPLOAD_BLOCK_BASE = 0xa2110000;
 /** Offset of the upload block's status register (model 6). */
@@ -860,8 +929,31 @@ export class Cm4Peripherals {
       bit: 0, micros: BLOCK_READY_MICROS, lastWrite: -1,
     },
   ];
+  /** Firmware control bits of each subsystem block's +0x20 (model 5b); the hardware-owned completion positions are masked out at read. */
+  private readonly subsysStored20 = new Uint32Array(SUBSYS_BLOCK_BASES.length);
+  /** Pending operation kind per subsystem block: 0 = none, 1 or 2 (model 5b). */
+  private readonly subsysArmed = new Uint8Array(SUBSYS_BLOCK_BASES.length);
+  /** Latched posted completion bits of +0x20 per subsystem block (model 5b). */
+  private readonly subsysPosted = new Uint32Array(SUBSYS_BLOCK_BASES.length);
 
   constructor(private readonly clockHz: () => number) {}
+
+  /**
+   * Apply the subsystem completion transition (model 5b): while an
+   * operation kind is armed for a block, its +0x20 completion bit
+   * posts once SUBSYS_DONE_MICROS have elapsed since the block's
+   * last span write (model 5's settle timestamp) and latches until
+   * a disarm or a new arm clears it (in write()).
+   */
+  private updateSubsysDone(idx: number, cycles: number): void {
+    if (this.subsysArmed[idx] === 0 || this.subsysPosted[idx] !== 0) return;
+    const sm = this.settleModels.find((s) => s.base === SUBSYS_BLOCK_BASES[idx]);
+    if (!sm || sm.lastWrite < 0) return;
+    const elapsedMicros = (cycles - sm.lastWrite) / Math.max(1, this.clockHz() / 1_000_000);
+    if (elapsedMicros >= SUBSYS_DONE_MICROS) {
+      this.subsysPosted[idx] = 1 << (this.subsysArmed[idx] === 1 ? SUBSYS_KIND1_DONE_BIT : SUBSYS_KIND2_DONE_BIT);
+    }
+  }
 
   /**
    * Free-running GPT counter value for a core cycle count
@@ -1172,6 +1264,16 @@ export class Cm4Peripherals {
       for (const bit of CKSYS_SWITCH_BITS) if (this.cksysBusySince[bit] >= 0) v |= 1 << bit;
       return slice(v);
     }
+    for (let i = 0; i < SUBSYS_BLOCK_BASES.length; i++) {
+      if (aligned === (SUBSYS_BLOCK_BASES[i] + SUBSYS_DONE_OFFSET)) {
+        // Subsystem completion register +0x20 (model 5b): the
+        // stored control bits with the hardware-owned completion
+        // positions masked out, overlaid with the posted
+        // completion of the armed operation kind.
+        this.updateSubsysDone(i, cycles);
+        return slice((this.subsysStored20[i] & ~SUBSYS_DONE_HW_MASK) | this.subsysPosted[i]);
+      }
+    }
     for (const sm of this.settleModels) {
       if (aligned === sm.statusAddr) {
         // Settle status (models 5 and 6): the ready/done bit reads
@@ -1328,6 +1430,42 @@ export class Cm4Peripherals {
     // firmware reads back (e.g. read-modify-write of +0x0E).
     for (const sm of this.settleModels) {
       if (aligned >= sm.base && aligned < sm.base + sm.span) sm.lastWrite = cycles;
+    }
+    // Subsystem completion model (5b): the arm/disarm events are
+    // writes within the same spans, observed here after the
+    // settle timestamps above have taken the write into account.
+    for (let i = 0; i < SUBSYS_BLOCK_BASES.length; i++) {
+      const base = SUBSYS_BLOCK_BASES[i];
+      if (aligned < base || aligned >= base + 0x100) continue;
+      if (aligned === base + SUBSYS_DONE_OFFSET) {
+        // A write covering the +0x20 word: merge the written
+        // lanes into the control store, and read the arm/disarm
+        // event off byte 0 when the write covers it — the kind-1
+        // profile's byte-3 acknowledge and other lane writes
+        // carry no arm event. Claimed: the read side of +0x20
+        // is the model's (stored control | posted completion),
+        // so the generic store must not shadow it.
+        let merged = this.subsysStored20[i];
+        for (let b = 0; b < size; b++) {
+          const shift = 8 * (addr + b - aligned);
+          merged = (merged & ~(0xff << shift)) | (((value >>> (8 * b)) & 0xff) << shift);
+        }
+        this.subsysStored20[i] = merged >>> 0;
+        if (addr <= base + SUBSYS_DONE_OFFSET && base + SUBSYS_DONE_OFFSET < addr + size) {
+          const byte0 = (value >>> (8 * (base + SUBSYS_DONE_OFFSET - addr))) & 0xff;
+          // A fresh arm or a disarm both retire the previous
+          // operation's latched completion.
+          this.subsysPosted[i] = 0;
+          this.subsysArmed[i] = byte0 & 1 ? 2 : 0;
+        }
+        return true;
+      }
+      if (aligned === (base + SUBSYS_ARM_OFFSET) && size === 4 && (value & (1 << SUBSYS_KIND1_ARM_BIT)) !== 0) {
+        // The kind-1 profile's +0x48 write: bit 8 is ORed in
+        // unconditionally there and set by no other writer.
+        this.subsysArmed[i] = 1;
+        this.subsysPosted[i] = 0;
+      }
     }
     if (aligned === ENGINE_STATUS_ADDR && size === 4) {
       this.engineStatusStored = value >>> 0;

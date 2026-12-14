@@ -464,6 +464,16 @@ export class Ab1571Machine implements Bus {
     // previously fell through to unmapped and BusFaulted — the
     // audit's "handled as generic PPB store" was wrong.
     if (addr >= 0xe0001000 && addr < 0xe000f000) return R_PPB;
+    // Vendor PPB words at 0xE0101000/+0x04 (Task CW): the one
+    // referencing function in the image (flash 0x081E5678, a
+    // diagnostic dump) reads both words and passes the values
+    // only to its log calls — no branch, no store, no writer
+    // anywhere in the app or boot-region images. READ-ONLY HW
+    // STATE, read as 0 (the values carry nothing any code acts
+    // on; same disposition as the GPT status-page words). Only
+    // these two words are mapped; the rest of the vendor page
+    // stays unmapped, as no site references it.
+    if (addr >= 0xe0101000 && addr < 0xe0101008) return R_PPB;
     if (addr >= 0xe0180000 && addr < 0xe01a0000) return R_CACHECTL;
     if ((addr >= 0x40000000 && addr < 0x60000000) || (addr >= 0xa0000000 && addr < 0xb0000000)) return R_MMIO;
     return R_UNMAPPED;
@@ -806,6 +816,7 @@ export class Ab1571Machine implements Bus {
       const i = addr - 0xe000e400;
       return (this.nvicPrio[i] | (this.nvicPrio[i + 1] << 8) | (this.nvicPrio[i + 2] << 16) | (this.nvicPrio[i + 3] << 24)) >>> 0;
     }
+    if (addr === 0xe0101000 || addr === 0xe0101004) return 0; // vendor PPB state words: log-only readers (Task CW)
     if (addr === 0xe000ed00) return 0x410fc241; // CPUID: Cortex-M4 r0p1 (ARM public doc)
     if (addr === 0xe000ed04) { // ICSR
       return ((this.systickPending ? 1 << 26 : 0) | (this.pendsvPending ? 1 << 28 : 0) | (this.core.ipsr & 0x1ff)) >>> 0;

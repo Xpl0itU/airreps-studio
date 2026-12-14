@@ -3103,3 +3103,231 @@ addendum also refines Task CS's wording above: the
 "thread-mode poll" is this wait — quiescent only in
 the sense that the firmware, on hardware, would be
 woken out of it by the subsystem it is waiting on.
+
+## Task CW — the +0x20 completion contract derived and modelled (model 5b); both waits complete; the run ends in the firmware's deliberate fatal, one wall further (2026-12-14)
+
+Task CU left the subsystem completion wait as the boot's
+terminal state and named the settling work: derive the
++0x20 contract from the dispatcher's callers. Done —
+every claim below is read off the S865 image's own code
+(flash VA = 0x08122000 + file offset in the raw image);
+nothing is hand-posted in the shipped model.
+
+**Correction to the Task CU addendum.** The waiter's
+state-2 completion bit is +0x20 bit **0**, not bit 31:
+the poll loads +0x20 and shifts LSL #31 (instruction
+0x07D2 at 0x081CBC88), which tests bit 0. State 1 shifts
+LSL #15, testing bit 16, as CU recorded.
+
+**The waiter's full contract.** Waiter 0x081CBC74(idx):
+r3 = block table[idx] (table at flash 0x0830C24C =
+{0xA0040000, 0xA0050000, 0xA0060000}). The loop polls
++0x28 bit 6 (LSL #25; the abort exit — nothing in any
+trajectory posts it, and no model posts it) and the
+per-index wait-state byte at RAM2 0x1420904F[idx]:
+state 1 → +0x20 bit 16, state 2 → +0x20 bit 0. The
+wait-state byte is written ONLY by the three profile
+setters below, so the completion kind is chosen by
+whichever profile the firmware armed last.
+
+**What the dispatcher moves.** Dispatcher
+0x081CB774(idx, value): when the gate-state byte (RAM2
+0x14209056[idx]) is 1 it tail-calls commit helper
+0x081CC1CA(block, value), which polls +0x28 bit 5
+(model 5's contract) and writes the value to block
++0x04; wrapper 0x081CB794 commits a whole buffer
+byte-by-byte through it. +0x04 is a byte-stream data
+port (boot stream: 0x05, 0x5D, 0x10, 0x00, 0x41, 0x0F,
+0xFF, …) — the "transfer" the completion belongs to is
+the profile-guided byte stream the firmware clocks
+into the block, and completion is per-profile, not
+per-byte: the commit helper never touches +0x20.
+
+**The arm encodings (the contract).** Three profile
+setters, all gated on the gate byte ≠ 0, all writing
+the wait-state array 0x1420904F:
+- 0x081CBA94 → profile 0x081CC1E6 writes +0x24 =
+  b | a<<8 and **+0x48 = c | 0x100 — bit 8 of the +0x48
+  word is ORed in unconditionally** (boot value
+  0x177); byte +0x18 = 3, byte +0x0E |= 1. Then
+  wait-state := **1** (kind 1, completion bit 16).
+- 0x081CBA58 → profile 0x081CC1D4 writes +0x48 = 0,
+  **byte +0x20 = 1** (bit 0 of the control word), byte
+  +0x19 = 3, byte +0x0F = 3. Then wait-state := **2**
+  (kind 2, completion bit 0).
+- 0x081CBAD0 → profile 0x081CC200 writes +0x24 = 0,
+  +0x48 = 0, **byte +0x20 = 0**. Then wait-state := 0
+  (no wait).
+So the firmware arms completion in the block's own
+registers: kind 1 by the bit-8 marker in the +0x48
+configuration word, kind 2 by bit 0 of the +0x20
+control word itself; writing byte +0x20 = 0 (profile
+200) or the reset helper's zeroing word (0x081CC358)
+disarms. The only other +0x20 writer in the image is
+the diagnostic ack 0x081CC3B0 (byte 3 = 1). Readers:
+the waiter, and diagnostic query 0x081E31F4, which
+tests bits 16 OR 0 as "operation complete" and acks
+via the byte-3 write — the same two bits, confirming
+the pair is the block's completion status, full stop.
+Start function 0x081CB884(idx, ptr, word2) requires
+gate == 1, records the descriptor at RAM2 0x14208FC4
++ idx*8, sets gate := 2 and profile-state
+(0x14209052[idx]) := 1, and programs the block
+(+0x50/+0x51 = 1, +0x14 = 0x01010801, byte +0x0C = 1,
+byte +0x0D = 3, channel bytes from tables 0x0830C238
+and 0x0830C241).
+
+**Model 5b (as shipped in peripherals.ts).** Per block:
+the +0x20 word's hardware-owned bits are bits 16 and
+0; the read returns (guest-stored & ~mask) | posted.
+Writes to +0x48 with bit 8 set arm kind 1; a write
+covering byte 0 of +0x20 treats the byte's bit 0 as
+the control bit itself: byte value 1 arms kind 2,
+byte value 0 disarms (profiles 1D4/200 and the reset
+zeroing all land there). An armed kind's bit posts
+once ≥10 µs of modelled time has passed since the
+block's last span write — model 5's settle timestamp,
+the same evidentiary basis as the +0x28 bit-5 rule —
+and stays latched until a disarm or re-arm. The model
+claims the arm/post/disarm semantics and nothing about
+real hardware timing; 10 µs is the settle convention,
+not a measured subsystem latency.
+
+**The 0xE0101000 census.** Exactly one literal pool in
+the S865 app image (0x081E57A8) and one referencing
+instruction (0x081E56DE), inside diagnostic function
+0x081E5678, which reads the words at 0xE0101000 and
+0xE0101004 (and 0xA2240214) and passes each only to log
+function 0x8309260 — no branch, no store, no other
+consumer; no writer anywhere in the app image or the
+boot-region image. Classification: READ-ONLY HW STATE
+(both words). They are now routed to the PPB read path
+and return 0 — the same disposition as the GPT
+status-page words. (Literal pools naming 0xE0102000
+exist at six sites but no PC-relative load references
+any of them; not modelled, never reached.)
+
+**The genuine boot on the model** (run-C configuration,
+1,100M-cycle budget, stop at first fault; counts
+identical across repeated runs). Dispatcher 6,819
+calls, commit helper 1,955,967 entries, sends plateau
+105,532 (reached at cycle ~430M). The waiter is
+entered twice and returns both times: instruction
+207,570,885 (index 0, from init 0x081E3284 via open
+0x081CBCDC) and 502,390,082 (index 0 again, from the
+periodic service pass at 0x081E356C). Open runs 3×,
+start 2× (indices 0 and 2), init 2×; the diagnostic
+function runs once (207,641,892) and reads the
+0xE0101000 words without fault. Between ~208M and
+~502M instructions the core rests in the sysram
+timer-wait at 0x04000A66 — `ldr r2, [r0, #24]; loop:
+cmp elapsed, r1; ldr r3, [r0, #24]; subs; b loop` —
+spinning until a counter advances; the service pass
+emerging from it at 502,390,070 is the wait returning
+on the modelled clocks, not an interrupt: the shared
+IRQ trampoline at 0x04000529 is entered **zero** times
+in the whole run, and the channel task at 0x08232228
+never runs. So: the masked permanent freeze is gone
+and the boot is live, but a true RTOS idle (interrupts
+taken, scheduler visibly cycling tasks) is NOT yet
+demonstrated.
+
+**The new furthest point — the firmware's deliberate
+fatal.** At instruction 502,092,767 the periodic loop
+at 0x081D9340 calls the state-checked transfer wrapper
+0x08267E20 from 0x081D93BE with (r0 = 0x0600DB16,
+r1 = 0x0600DAD5, r2 = 0x40C). The wrapper first calls
+check 0x81E4F7A, which returns 0 only if the query
+behind veneer 0x8309770 (target sysram 0x040019F8,
+argument 0) returns exactly 4; it does not. The
+wrapper then takes the firmware's fatal idiom (twin
+wrapper 0x08267DD4 records type 1; a third instance of
+the idiom's `mvn r3, #14` sits at 0x0834292C, outside
+the CM4 app flow): mask interrupts, set the state bit
+via 0x81E55F2, store the record {2, 0x0600DB16,
+0x0600DAD5, 0x40C} at RAM 0x14240558, set SCB_CCR
+UNALIGN_TRP (the path sets it itself, at 0xE000ED14),
+and store through 0xFFFFFFF1 (= ~14). The run's only
+fault follows: UsageFault, "Unaligned 32-bit write at
+0xfffffff1 (UNALIGN_TRP set)", cycle 1,075,968,801 —
+after which the core sits in the fatal handler's own
+sysram wait (ipsr 6, pc in 0x04000A66–0x04000A76).
+This is not an emulator surface: the address is
+manufactured by the firmware, and the record it leaves
+is the firmware's own account of why. What would
+settle the wall behind it: what the sysram query at
+0x040019F8 reads and which agent advances it to 4 —
+on the CCNI link-state pattern (peripherals.ts model
+8), a shared-RAM state word advanced by another core
+is the standing hypothesis, to be proven by censusing
+that sysram function and its data, or by a hardware
+trace. It is characterised here, not modelled; no
+state is hand-posted.
+
+**D3 status.** The Phase-3 suspects and every
+AWS/RHOS/GAP lifecycle entry remain at 0 on the full
+trajectory. The lifecycle is no longer blocked by the
+completion wait; it is blocked one level further on,
+at the fatal path in the periodic service loop, before
+any connectable idle exists. Suspect movement remains
+the gate for the lifecycle task proper.
+
+**Side effect on the Task CR pins (runs A/B).** Model
+5b also moves the post-assert tail of the evidence
+runs A and B: their pinned total instruction count at
+the runUntil chunk boundary changes from 19,235,390
+to 18,691,749 (both runs, still bit-identical to each
+other). Mechanism, verified by bisecting peripherals.ts
+and instrumenting the +0x20 read path: block 0 is
+armed (kind 1) during the early bring-up that precedes
+the calibration assert, and the assert path itself
+reads +0x20 twice (cycles 34,950,683 and 34,961,881)
+in the diagnostic-query pattern — under the old
+STORE-ONLY read it saw 0 ("not complete"); under
+model 5b the first read returns the posted bit 16,
+the path re-arms the block (+0x48) and the second
+read returns 0. The assert entry (instruction
+16,098,515), the line-501 argument and the
+security-register read sequence are unchanged; only
+the handler tail after the modelled status read
+moved. The two pins are re-set to the modelled value
+in evidenceBoot.test.ts with this explanation.
+
+**Side effect on cm4.test.ts (stock boots).** The
+same read pair (cycles 7,585,969 / 7,597,307, first
+read returning the posted bit 16) is on the stock
+boots' bring-up path. One pin re-set cleanly: the
+AH4 wall-crossing total (10,670,200 → 9,332,535;
+its qualitative pins — one fault, no assert, engine
+polling — all pass; the pin also subsumes the +60
+pristine drift CR/CS flagged, noted in its comment).
+The four furthest-point tests (S865 AH4, S605 BL,
+S705 CI erased and mapped) are NOT re-pinned by
+Task CW, deliberately: their totals move (to
+58,767,918 / 58,769,816 / 58,765,790 / 56,103,860)
+AND their end state changes qualitatively. In those
+boots the MemManage handler's own end path polls the
+same +0x20 completion; pre-5b it never completed and
+the handler appeared parked in the waiter loop
+(end pc 0x081CBC86/80). With the completion
+modelled, the poll completes and the handler runs
+its full cyclic body indefinitely — measured on the
+S865 erased boot over 600M cycles: ipsr 5
+throughout, the single registry fault unchanged, no
+fatal-wrapper entry, and a steady period of ~100M
+cycles (~49.66M instructions) cycling sysram, RAM2-
+alias code (0x14201Dxx), the state-query region
+(0x040019FE) and the flash service functions. The
+budget-end pc in those tests is therefore a phase of
+a cycle, not a park, and their names/narratives
+("handler ends in its poll loop") need a dedicated
+re-characterisation pass; Task CW leaves the four
+tests at their Task CM pins, failing on the totals,
+rather than pin a phase it has not characterised
+per model. The remaining cm4 failure in the CW
+verification run — the AH4 conditional-breakpoint
+ordering test — is pre-existing pin drift,
+bit-identical with and without model 5b (received
+3,395,013 against a 3,393,081 pin on the pristine
+tree too); it is the re-pin investigation Task
+CR/CS already owed, and Task CW leaves it untouched.

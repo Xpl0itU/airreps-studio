@@ -102,11 +102,11 @@ Checklist (17 items; statuses in §3–§7):
 | P-1 | CM4 MMIO: referenced families modelled or argued | **PASS (Task CM)** — every reached/referenced family classified CONTRACT / STORE-ONLY / READ-ONLY HW STATE (§4.2); contracts modelled (models 9–14, DWT), read-only inputs argued with settling observations |
 | P-2 | DSP MMIO: referenced families modelled or argued | **PASS (Task CM)** — C000 classified and bounded, sibling windows mapped, A-aperture shared with the machine, CCNI symmetry modelled (§4.3); named gaps: C000 +0x11F8 poll, counter rates |
 | P-3 | Flash device: every firmware-issued command modelled | **PASS** |
-| B-1 | CM4 host-init completes on genuine state | GAP — **one evidence item only: the exact 0x1A3 byte (external-only)**. Everything else is proven (Tasks CR+CS, 2026-12-14): genuine NVDM areas 0+1 + the CK reconstruction; host-init completes, all nine state restores load, and the run settles quiescent (304,186,361 insns) with the single labelled property byte 0x1A3 := 0x00 standing in for the genuine value |
-| B-2 | CM4 steady state characterised | GAP — characterised modulo the same byte (Task CS): channel sends plateau at 105,532 and the core settles in a thread-mode poll (pc 0x081CBC86, ipsr 0) well inside the 600M-cycle budget; the characterisation inherits run C's labelled 0x1A3 stand-in |
+| B-1 | CM4 host-init completes on genuine state | GAP — **one evidence item only: the exact 0x1A3 byte (external-only)**. Everything else is proven (Tasks CR+CS, 2026-12-14): genuine NVDM areas 0+1 + the CK reconstruction; host-init completes, all nine state restores load, and the run proceeds well past host-init (Task CW: both subsystem waits complete on the modelled contract) with the single labelled property byte 0x1A3 := 0x00 standing in for the genuine value |
+| B-2 | CM4 steady state characterised | GAP — characterised modulo the same byte, and one wall further (Tasks CS + CW, 2026-12-14): the "thread-mode poll" CS saw was the subsystem completion wait; with its contract modelled (model 5b) both waits complete, subsystem init finishes (indices 0 and 2), sends plateau at 105,532, and the core rests in a sysram timer-wait (0x04000A66) from which a periodic service pass emerges — then takes the firmware's deliberate fatal (state-checked transfer, record at 0x14240558, trap at cycle 1,075,968,801). No interrupt is taken in the whole run, so a true RTOS idle is not yet demonstrated; the characterisation inherits run C's labelled 0x1A3 stand-in |
 | B-3 | DSP boot reaches steady state | GAP — evidence (I-1) |
 | B-4 | S705/S605 boot depth at parity with S865 | GAP — **the work half is DONE (Task CI)**: S705 CM4 erased + mapped pinned, S605 DSP boot pinned; the remaining half is evidence (S705/S605 boot-region captures) |
-| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Task CU, 2026-12-14)**: blocked below the lifecycle at the subsystem-0 completion wait (+0x20 contract unmodelled; §5.4) |
+| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Tasks CU + CW, 2026-12-14)**: the completion wait is settled (model 5b; both waits complete), but the lifecycle is still blocked below any connection — now at the firmware's deliberate fatal in the periodic service loop (the state-checked transfer whose engine-state query never returns 4; §5.4). Suspects never moved |
 | F-1 | Integrated dual-core run with real CCNI delivery | **PASS (Task CG)** — register model + ROM release + one genuine end-to-end delivery pinned; DSP framework receive plumbing modelled at dispatch level (§6.1 addendum) |
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
@@ -397,13 +397,14 @@ addendum).
 | `0xA2010000` | STORE-ONLY | 1 write +0xA00 (`0x081D6E80`); static +0x08=3 | Generic store sufficient |
 | `0xA2120000` | STORE-ONLY | 9w/8 addrs; strobe writers `0x081CC568/0x081CC5F4`, sysram twins; no reads anywhere | Generic store; byte strobe now lane-accurate |
 | `0xA2110000` beyond model 6 | STORE-ONLY | Upload ports +0x330/+0x334 ≈1,469w each; other reads are own-write echo or log-only (+0x808); static span wider (power fn `0x081E1200` cluster) | Generic store proven for boot; power cluster is next-trajectory risk, A224 half now modelled |
-| `0xA0040000` remainder (+0x20 etc.) | STORE-ONLY | 21 regs; commit helper writes +0x04 3,932×; handler poll loop reads +0x20/+0x28 pair (model 5 status); +0x20 written once (0) | Config generic; status modelled (model 5). A005/A006 same family via table, unreached |
+| `0xA0040000` remainder (+0x20 etc.) | STORE-ONLY, except +0x20's completion bits: CONTRACT (model 5b) | 21 regs; commit helper writes +0x04 3,932×; handler poll loop reads +0x20/+0x28 pair (model 5 status) | Config generic; status modelled (model 5); +0x20 completion modelled (model 5b, Task CW): bits 16/0 are hardware-owned — kind 1 armed by bit 8 of the +0x48 word, kind 2 by byte +0x20 = 1, disarmed by byte +0x20 = 0 / the reset zeroing; an armed kind's bit posts after the span settles. A005/A006 same family via table (A006 reached by Task CW's boot) |
 | `0xA0070000` +0x04 bit 0 | READ-ONLY HW STATE | 410 reads, always 0; start helper conditions one committed bit on it; bootloader manages the flag | Reads 0, conditional not taken; settling: bootloader-state capture |
 | `0xA2020000` remainder | STORE-ONLY | 15 regs, 214r/144w; CKSYS config RMW (+0x230/+0x270/+0x404…), +0x260 poll satisfied by stored 0 | Model 4 covers switch bits; remainder generic |
 | `0xA21E0000` remainder | STORE-ONLY | 12 regs; engine config + byte writes +0x14; dump reads | Models 2/3 cover contract; remainder generic, lane-accurate |
 | `0xE0180000`/`0xE0190000` cache/MPU control | STORE-ONLY | 39 regs; region programming read back as stored addresses (e.g. `0x08408000`); writes `0x081D02F6`, reads `0x081D027A` | Generic store lane-accurate + first-touch logged; no poll on hardware state found |
 | PPB `0xE000E000` SCB/NVIC/SysTick | CONTRACT (modelled) | 21 regs reached; exact-register dispatch in machine | Modelled; sub-word lane-accurate; logged |
 | DWT `0xE0001000` | CONTRACT (modelled) | Setter `0x081CECDC` gates on CTRL>>28 NUMCOMP; crash dump reads COMP/FUNCTION | Mapped: NUMCOMP=4 modelled, CYCCNT counts, comparators store |
+| Vendor PPB `0xE0101000`/`0xE0101004` | READ-ONLY HW STATE | Exactly one referencing instruction in the S865 app image (`0x081E56DE`, diagnostic fn `0x081E5678`), log-only consumer; no writer in the app or boot-region images (Task CW census) | Routed to the PPB read path, reads 0 — same disposition as the GPT status-page words |
 | `0xA21F0000` | CONTRACT | Unreached; sysram set/clear helpers verify by status read-back (store-and-return fails every set) | Model 10 exact W1S/W1C + DSP pending banks |
 | `0xA2240000` +0x44/+0x4C | CONTRACT | Unreached; power fn `0x081E1200` write-1/poll-0x101, write-saved/poll-0, unbounded | Model 11 handshake |
 | `0xA00C0000` +0x80/+0x84 | CONTRACT | Unreached; `0x081D7010` polls +0x80 nonzero unbounded, result +0x84>>3 | Model 12 settle status; result reads 0 (no provable source) |
@@ -631,6 +632,45 @@ off the dispatcher's callers, or a hardware trace of
 +0x20 across a subsystem transfer. Pins:
 `emulator/d3Lifecycle.test.ts`; full record in the
 Task CU addendum to `emulator/docs/fault-model.md`.
+
+**Attempt (Task CW, 2026-12-14): the completion wait
+is settled; the block moved one level further, to the
+firmware's own fatal.** The +0x20 contract was derived
+from the callers (one correction to CU's record: the
+state-2 completion bit is bit **0**, not bit 31): the
+waiter's kind is chosen by the last profile setter —
+kind 1 (bit 16) is armed by bit 8 of the +0x48
+configuration word, set unconditionally by profile
+0x081CC1E6; kind 2 (bit 0) by byte +0x20 = 1 (profile
+0x081CC1D4); byte +0x20 = 0 or the reset zeroing
+disarms. Model 5b implements exactly that (arm on the
+firmware's own writes, post after the span settles,
+latch until disarm). On the genuine boot both waits
+now complete with no hand-posted bits: subsystem init
+finishes for indices 0 and 2, the diagnostic function
+reads the vendor-PPB words at 0xE0101000/0xE0101004
+(censused: one log-only reader, no writer — READ-ONLY
+HW STATE, now routed, read 0), and the machine runs
+~296M instructions past the old freeze into a sysram
+timer-wait from which a periodic service pass emerges
+at instruction 502,390,070 and completes a second
+full subsystem wait. Two honest limits: no interrupt
+is taken anywhere in the run (the shared IRQ
+trampoline is never entered), so a true RTOS idle is
+not yet demonstrated; and the trajectory ends in the
+firmware's deliberate fatal — the state-checked
+transfer wrapper at 0x08267E20 finds the engine-state
+query behind sysram veneer 0x8309770 (target
+0x040019F8, argument 0) not returning 4, records
+{2, 0x0600DB16, 0x0600DAD5, 0x40C} at 0x14240558, and
+traps through 0xFFFFFFF1 (the run's only fault,
+UsageFault at cycle 1,075,968,801). What backs that
+query is the next wall — characterised, not modelled.
+Suspects and every lifecycle entry remain at 0 on the
+full trajectory; the synthetic identity material is
+still never reached. Pins:
+`emulator/d3Lifecycle.test.ts`; full record in the
+Task CW addendum to `emulator/docs/fault-model.md`.
 
 ## 6. Dimension 4 — behavioural fidelity
 

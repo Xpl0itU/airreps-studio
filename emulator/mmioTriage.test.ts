@@ -187,6 +187,16 @@ describe("Task CM machine lane accuracy + DWT", () => {
     m.write(0xe0001000, 4, 0xffffffff);
     expect(m.read(0xe0001000, 4).value).toBe(0x4fffffff);
   });
+
+  it("vendor PPB state words at 0xE0101000/0xE0101004 read 0 (Task CW)", () => {
+    // Census (Task CW): exactly one referencing instruction in the S865
+    // app image (0x081E56DE, diagnostic fn 0x081E5678) reads both words
+    // and passes them only to a log call; no writer anywhere. READ-ONLY
+    // HW STATE, read 0 — same disposition as the GPT status-page words.
+    const m = new Ab1571Machine();
+    expect(m.read(0xe0101000, 4).value).toBe(0);
+    expect(m.read(0xe0101004, 4).value).toBe(0);
+  });
 });
 
 describe("Task CM DSP windows + sharing", () => {

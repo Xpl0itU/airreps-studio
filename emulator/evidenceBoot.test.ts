@@ -366,7 +366,15 @@ describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
       expect(hits[0].instructions).toBe(16_098_515);
       expect(hits[0].regs[2]).toBe(501);
       expect(hits[0].regs[14]).toBe(0x081d1f13); // inside reader 4 (0x081D1EE0)
-      expect(m.core.instructions).toBe(19_235_390);
+      // 18,691,749 since Task CW (was 19,235,390): model 5b's
+      // +0x20 completion read is on this path — block 0 is
+      // armed (kind 1) in the early bring-up, and the assert
+      // path's diagnostic-pattern +0x20 reads now return the
+      // posted bit 16 instead of the old STORE-ONLY 0, which
+      // changes the handler tail after the assert entry. The
+      // entry, line and register reads above are unchanged;
+      // mechanism in the Task CW addendum (fault-model.md).
+      expect(m.core.instructions).toBe(18_691_749);
       // The chain was entered and the loader was not.
       expect(m.breakCount(CHAIN_ENTRY)).toBe(1);
       expect(m.breakCount(LOADER_ENTRY)).toBe(0);
@@ -401,7 +409,9 @@ describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
       const hits = m.breakHits.filter((h) => h.pc === ASSERT_ENTRY);
       expect(hits.length).toBe(1);
       expect(hits[0].instructions).toBe(16_098_515);
-      expect(m.core.instructions).toBe(19_235_390);
+      // Bit-identical to run A, including the Task CW tail
+      // (see run A's pin: 18,691,749 since model 5b).
+      expect(m.core.instructions).toBe(18_691_749);
       expect(regReads.map((r) => [r.reg, r.off])).toEqual([[0, 0x08], [0, 0x33], [0, 0x34], [0, 0x35], [1, 0xa3]]);
       expect(m.syntheticFactoryState).toBe(false);
     },
@@ -409,7 +419,7 @@ describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
   );
 
   it(
-    "run C: + the 0x1A3 property byte — chain and loader complete; sends plateau, no fault (Task CS)",
+    "run C: + the 0x1A3 property byte — chain and loader complete; sends plateau, no fault (Tasks CS + CW)",
     async () => {
       const { area1, area0 } = evidenceAreas();
       const regs = reconstructSecurityRegisters(genuineItems(parseNvdmArea(area1)));
@@ -445,13 +455,23 @@ describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
       // alias-addressed argument 0x0000012C (the boot region's
       // zero word; the byte there is 0x00) scanned the array's
       // full length. With the alias serving the same bytes as
-      // the XIP form, the measure returns at once, the sends
-      // climb six past the old stop and plateau at 105,532, and
-      // the trajectory settles into the thread-mode poll at
-      // 0x081CBC7E (ipsr 0, no fault) for the rest of the budget.
+      // the XIP form, the measure returns at once and the sends
+      // climb six past the old stop and plateau at 105,532.
+      // Task CW: the trajectory no longer settles into the
+      // subsystem completion wait at 0x081CBC74 either — model
+      // 5b (the +0x20 completion contract derived from the
+      // dispatcher's callers) lets the wait complete, subsystem
+      // init finishes for indices 0 and 2, and at this budget
+      // the core rests in the sysram timer-wait loop at
+      // 0x04000A66 (ipsr 0, no fault), far past the old freeze
+      // point of 207,570,885 instructions. The trajectory's
+      // eventual end (the firmware's deliberate fatal at cycle
+      // 1,075,968,801) is beyond this budget and is pinned in
+      // d3Lifecycle.test.ts.
       expect(m.faultEvents.length).toBe(0);
-      expect(m.core.instructions).toBe(304_186_361);
-      expect(m.core.pc).toBe(0x081cbc86);
+      expect(m.core.instructions).toBeGreaterThan(250_000_000);
+      expect(m.core.pc).toBeGreaterThanOrEqual(0x04000a00);
+      expect(m.core.pc).toBeLessThan(0x04000b00);
       expect(m.core.ipsr).toBe(0);
       expect(m.syntheticFactoryState).toBe(false);
     },

@@ -1,60 +1,56 @@
 /**
- * D3 attempt (Task CU) — the virtual-host connection lifecycle,
- * attempted from the genuine boot's quiescent state (Task CR/CS
- * run C configuration: genuine NVDM areas 0+1, the CK
- * reconstruction, the one labelled invented byte 0x1A3 := 0x00).
+ * D3 attempt (Tasks CU + CW) — the virtual-host connection
+ * lifecycle, attempted from the genuine boot (Task CR/CS run C
+ * configuration: genuine NVDM areas 0+1, the CK reconstruction,
+ * the one labelled invented byte 0x1A3 := 0x00).
  *
- * Verdict: the lifecycle is blocked BEFORE any connection can
- * exist, at a named platform cause — not at pairing or
- * authentication, so the evidence's synthetic-redacted identity
- * material (paired-host tables, AB15/FC20) is never reached and
- * no conclusion in this file rests on it:
+ * Task CU's verdict was a non-returning subsystem completion
+ * wait. Task CW derived the wait's contract from the
+ * dispatcher's callers and modelled it (model 5b in
+ * emulator/peripherals.ts; census + derivation in the Task CW
+ * addendum of emulator/docs/fault-model.md). The picture now:
  *
- *   - The boot's last runtime act is a subsystem-block-0
- *     (0xA0040000) transfer issued through the dispatcher at
- *     0x081CB774 (6,819 calls over the boot): a 0x800-byte
- *     buffer at 0x0428F2D4, entered once into the completion
- *     wait at 0x081CBC74 (instruction 207,570,885). The wait
- *     polls, with no timeout: the per-index state byte in RAM2
- *     (0x1420904F, reads 1) selects the completion bit — state
- *     1 wants bit 16 of the block's +0x20 register, state 2
- *     bit 31, and +0x28 bit 6 is the abort exit. Model 5
- *     (emulator/peripherals.ts) posts only +0x28 bit 5 (the
- *     commit-ready flag, reads 0x20 here); +0x20 is STORE-ONLY
- *     (audit §4.2's own row names this poll loop), so the bit
- *     never sets and the wait never returns.
- *   - The wait runs at BASEPRI 0x10. The only enabled IRQs are
- *     14/17/18/19 (the CCNI IRQ 19 among them), at priority
- *     bytes 0x70/0xA0/0xF0/0x50 — all masked at that BASEPRI.
- *     So while the wait stands, no exception is taken, the
- *     RTOS never reschedules, the channel sends stay frozen
- *     at their 105,532 plateau, and nothing writes the AWS
- *     global (0x1424193C) or the RHOS context (0x142318B0)
- *     after instruction 20M. The three Phase-3 suspects and
- *     every AWS/RHOS/GAP event entry stay at 0 — there is no
- *     running stack left for a host to connect to.
- *   - The counterfactual test below (labelled, scratch-grade:
- *     it posts the unmodelled bit by hand) shows the blocker
- *     is a family, not a bit: the first wait returns, the
- *     firmware issues a second subsystem wait (waiter count
- *     2), and the run then takes a BusFault on a read of the
- *     unmapped vendor-PPB address 0xE0101000, ending in the
- *     handler (ipsr 5) with the suspects still at 0.
- *
- * What would settle it: the subsystem family's completion
- * contract for +0x20 (which operation posts which bit, on
- * what event) read off the firmware's callers the way model
- * 5's +0x28 contract was — or a hardware trace of +0x20
- * across a subsystem transfer. Until then D3 cannot run, and
- * this file makes no claim about the suspects' behaviour or
- * the double-connection bug: suspect movement remains the
- * gate for that later task.
+ *   - Both subsystem waits COMPLETE on the modelled contract —
+ *     no hand-posted bits anywhere. Subsystem init runs for
+ *     index 0 (waiter entered at instruction 207,570,885) and
+ *     index 2, the diagnostic function reads the vendor-PPB
+ *     words at 0xE0101000/0xE0101004 (now routed, read 0), and
+ *     the machine runs ~296M instructions past the old freeze
+ *     into a timer-driven wait loop in sysram (0x04000A66:
+ *     spin until a counter at [r0+24] advances) from which a
+ *     periodic service pass emerges at instruction
+ *     502,390,070 and completes a second full subsystem wait.
+ *   - It is NOT yet a connectable idle. No interrupt is taken
+ *     in the entire run (the shared IRQ trampoline at
+ *     0x04000529 is never entered), the channel task at
+ *     0x08232228 never runs, and the trajectory ends ~1.5M
+ *     instructions after the service pass begins, in the
+ *     firmware's own deliberate fatal: the state-checked
+ *     transfer wrapper at 0x08267E20 finds the engine-state
+ *     query behind sysram veneer 0x8309770 (target sysram
+ *     0x040019F8, argument 0) not returning 4, records
+ *     {2, 0x0600DB16, 0x0600DAD5, 0x40C} at 0x14240558, sets
+ *     SCB_CCR UNALIGN_TRP and stores through 0xFFFFFFF1 —
+ *     the run's only fault (UsageFault, cycle 1,075,968,801),
+ *     after which the core sits in the fatal handler's wait
+ *     (ipsr 6). What backs that query — on the CCNI
+ *     link-state pattern, a state word another agent advances
+ *     — is the next wall, and it is characterised, not
+ *     modelled: nothing is hand-posted.
+ *   - The lifecycle surface still never moves: the three
+ *     Phase-3 suspects and every AWS/RHOS/GAP event entry
+ *     stay at 0. D3 remains blocked, one level further on —
+ *     at the fatal path, not at pairing or authentication —
+ *     so the evidence's synthetic-redacted identity material
+ *     is still never reached and no conclusion here rests on
+ *     it. Suspect movement remains the gate for the lifecycle
+ *     task proper.
  *
  * The evidence lives outside the repo and is read read-only.
  * Skip-if-absent: needs the evidence, the corpus (package +
  * raw) and the source-built boot region, as in
- * evidenceBoot.test.ts. Full record: the Task CU addendum in
- * emulator/docs/fault-model.md and audit §5.4.
+ * evidenceBoot.test.ts. Full record: the Task CU and Task CW
+ * addenda in emulator/docs/fault-model.md and audit §5.4.
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -78,10 +74,17 @@ const haveAll = existsSync(RAW_865) && existsSync(PKG_865) && existsSync(BUILT) 
 
 const SEND = 0x081d10bc;
 const DISPATCHER = 0x081cb774;
+const COMMIT = 0x081cc1ca;
 const WAITER = 0x081cbc74;
-const WAIT_LOOP_LO = 0x081cbc7c;
-const WAIT_LOOP_HI = 0x081cbc90;
-const SUBSYS0 = 0xa0040000;
+const OPEN = 0x081cbcdc;
+const START = 0x081cb884;
+const INIT = 0x081e3284;
+const DIAG = 0x081e5678;
+const FATAL2 = 0x08267e20;
+const IRQ_TRAMP = 0x04000529;
+const SYSRAM_WAIT_LO = 0x04000a66;
+const SYSRAM_WAIT_HI = 0x04000a76;
+const CRASH_RECORD = 0x14240558;
 const LIFECYCLE_ENTRIES: Record<string, number> = {
   rhos_retry_check: 0x081fa390,
   rhos_schedule: 0x081fa608,
@@ -122,111 +125,95 @@ function bootedMachine(): Ab1571Machine {
   return m;
 }
 
-async function runUntil(m: Ab1571Machine, maxCycles: number): Promise<void> {
+async function runUntil(m: Ab1571Machine, maxCycles: number, stopOnFault = false): Promise<void> {
   while (!m.core.halted && m.core.cycles < maxCycles) {
     m.runCycles(10_000_000);
+    if (stopOnFault && m.faultEvents.length > 0) break;
     await new Promise((r) => setTimeout(r, 0));
   }
 }
 
-describe.skipIf(!haveAll)("D3 attempt (Task CU)", () => {
+describe.skipIf(!haveAll)("D3 attempt (Tasks CU + CW)", () => {
   it(
-    "the quiescent state is a non-returning subsystem completion wait; the lifecycle surface never moves",
+    "both subsystem waits complete on the modelled contract; the run ends in the firmware's deliberate fatal, lifecycle still silent",
     async () => {
       const m = bootedMachine();
       m.addBreak(SEND, 200_000);
       m.addBreak(DISPATCHER, 20_000);
+      m.addBreak(COMMIT, 2_000_000);
       m.addBreak(WAITER, 64);
+      m.addBreak(OPEN, 64);
+      m.addBreak(START, 64);
+      m.addBreak(INIT, 64);
+      m.addBreak(DIAG, 64);
+      m.addBreak(FATAL2, 64);
+      m.addBreak(IRQ_TRAMP, 64);
       for (const pc of Object.values(LIFECYCLE_ENTRIES)) m.addBreak(pc, 512);
-      m.addWatch(0x1424193c, 0x14241950, { writes: true, limit: 4096 }); // AWS global
-      m.addWatch(0x142318b0, 0x142318f0, { writes: true, limit: 4096 }); // RHOS context
-      await runUntil(m, 600_000_000);
+      await runUntil(m, 1_100_000_000, true);
 
-      // Same trajectory as run C, then the wait.
-      expect(m.core.instructions).toBe(304_186_361);
-      expect(m.faultEvents.length).toBe(0);
+      // The boot's subsystem traffic, same as before the waits.
       expect(m.breakCount(SEND)).toBe(105_532);
       expect(m.breakCount(DISPATCHER)).toBe(6_819);
-      // The wait was entered exactly once, for subsystem 0's
-      // 0x800-byte transfer on the buffer at 0x0428F2D4.
+      expect(m.breakCount(COMMIT)).toBe(1_955_967);
+      // Both waits entered AND returned on model 5b: init for
+      // index 0, init for index 2 (no wait — its wait-state was
+      // 0), then the periodic service pass re-opening index 0.
       const waits = m.breakHits.filter((h) => h.pc === WAITER);
-      expect(waits.length).toBe(1);
+      expect(waits.length).toBe(2);
       expect(waits[0].instructions).toBe(207_570_885);
       expect(waits[0].regs[0]).toBe(0);
       expect(waits[0].regs[1]).toBe(0x0428f2d4);
       expect(waits[0].regs[2]).toBe(0x800);
-      expect(waits[0].regs[3]).toBe(0x0830c24c);
       expect(waits[0].regs[14]).toBe(0x081cbcfb);
-      // Still inside it at budget end: state byte 1 selected,
-      // +0x28 shows model 5's ready bit only, +0x20 unposted.
-      expect(m.core.pc).toBeGreaterThanOrEqual(WAIT_LOOP_LO);
-      expect(m.core.pc).toBeLessThan(WAIT_LOOP_HI);
-      expect(m.core.ipsr).toBe(0);
-      expect(m.read(0x1420904f, 1).value).toBe(1);
-      expect(m.read(0x14209056, 1).value).toBe(1);
-      expect(m.read(SUBSYS0 + 0x28, 4).value).toBe(0x20);
-      expect(m.read(SUBSYS0 + 0x20, 4).value).toBe(0);
-      // BASEPRI 0x10 in the wait masks the whole enabled set.
-      expect(m.core.primask).toBe(0);
-      expect(m.core.basepri).toBe(0x10);
-      const vtor = m.read(0xe000ed08, 4).value;
-      expect(vtor).toBe(0x04000000);
-      const enabled: number[] = [];
-      for (let w = 0; w < 8; w++) {
-        const en = m.read(0xe000e100 + w * 4, 4).value >>> 0;
-        for (let b = 0; b < 32; b++) if (en & (1 << b)) enabled.push(w * 32 + b);
-      }
-      expect(enabled).toEqual([14, 17, 18, 19]);
-      const prio: Record<number, number> = { 14: 0x70, 17: 0xa0, 18: 0xf0, 19: 0x50 };
-      for (const n of enabled) {
-        // IPR is word-served by the PPB path; extract the byte.
-        const word = m.read(0xe000e400 + (n & ~3), 4).value >>> 0;
-        expect((word >>> (8 * (n & 3))) & 0xff).toBe(prio[n]);
-        expect(m.read(vtor + 4 * (16 + n), 4).value).toBe(0x04000529);
-      }
-      // The lifecycle surface: nothing entered, nothing written late.
-      for (const pc of Object.values(LIFECYCLE_ENTRIES)) expect(m.breakCount(pc)).toBe(0);
-      expect(m.watchHits.length).toBeGreaterThan(0);
-      expect(Math.max(...m.watchHits.map((h) => h.instructions))).toBeLessThanOrEqual(20_000_000);
-
-      // Time alone changes nothing: 100M further cycles, sampled
-      // every 1M — the core never leaves the wait, no exception
-      // is taken, every count stays frozen.
-      for (let i = 0; i < 100; i++) {
-        m.runCycles(1_000_000);
-        expect(m.core.pc).toBeGreaterThanOrEqual(WAIT_LOOP_LO);
-        expect(m.core.pc).toBeLessThan(WAIT_LOOP_HI);
-        expect(m.core.ipsr).toBe(0);
-      }
-      expect(m.breakCount(SEND)).toBe(105_532);
-      expect(m.breakCount(WAITER)).toBe(1);
+      expect(waits[1].instructions).toBe(502_390_082);
+      expect(waits[1].regs[0]).toBe(0);
+      expect(waits[1].regs[14]).toBe(0x081cbcfb);
+      expect(m.breakCount(OPEN)).toBe(3);
+      expect(m.breakCount(START)).toBe(2);
+      expect(m.breakCount(INIT)).toBe(2);
+      expect(m.breakCount(DIAG)).toBe(1);
+      // No interrupt is taken anywhere in the run.
+      expect(m.breakCount(IRQ_TRAMP)).toBe(0);
+      // The state-checked transfer's fatal wrapper fired once,
+      // from the periodic loop at 0x081D93BE, and left its
+      // record; the run's only fault is its deliberate trap.
+      const fatals = m.breakHits.filter((h) => h.pc === FATAL2);
+      expect(fatals.length).toBe(1);
+      expect(fatals[0].instructions).toBe(502_092_767);
+      expect(fatals[0].regs[0]).toBe(0x0600db16);
+      expect(fatals[0].regs[1]).toBe(0x0600dad5);
+      expect(fatals[0].regs[2]).toBe(0x40c);
+      expect(fatals[0].regs[14]).toBe(0x081d93c3);
+      expect([0, 4, 8, 12].map((o) => m.read(CRASH_RECORD + o, 4).value)).toEqual([
+        2, 0x0600db16, 0x0600dad5, 0x40c,
+      ]);
+      expect(m.faultEvents.length).toBe(1);
+      expect(m.faultEvents[0].exc).toBe(6);
+      expect(m.faultEvents[0].addr).toBe(0xfffffff1);
+      expect(m.faultEvents[0].cycle).toBe(1_075_968_801);
+      expect(m.faultEvents[0].info).toContain("Unaligned 32-bit write at 0xfffffff1");
+      // The core rests in the fatal handler's sysram wait.
+      expect(m.core.ipsr).toBe(6);
+      expect(m.core.pc).toBeGreaterThanOrEqual(SYSRAM_WAIT_LO);
+      expect(m.core.pc).toBeLessThan(SYSRAM_WAIT_HI);
+      // The lifecycle surface never moved.
       for (const pc of Object.values(LIFECYCLE_ENTRIES)) expect(m.breakCount(pc)).toBe(0);
     },
     900_000,
   );
 
   it(
-    "counterfactual (labelled): posting the unmodelled +0x20 bit releases wait 1 — a second wait and an unmapped 0xE0101000 read stand behind it",
+    "the 0xE0101000 vendor-PPB words are served read-0: the diagnostic pass runs fault-free (Task CW)",
     async () => {
       const m = bootedMachine();
-      m.addBreak(SEND, 200_000);
-      m.addBreak(WAITER, 64);
-      for (const pc of Object.values(LIFECYCLE_ENTRIES)) m.addBreak(pc, 512);
-      await runUntil(m, 600_000_000);
-      expect(m.breakCount(WAITER)).toBe(1);
-      // Scratch-grade hand post of the hardware-owned bit; this
-      // is an exploration probe, not a model change.
-      m.write(SUBSYS0 + 0x20, 4, 0x00010000);
-      await runUntil(m, 900_000_000);
-      // The first wait returned and a second was issued; the
-      // run then faulted on the unmapped vendor-PPB read and
-      // ended in the BusFault handler. Suspects still silent.
-      expect(m.breakCount(WAITER)).toBe(2);
-      expect(m.breakCount(SEND)).toBe(105_532);
-      for (const pc of Object.values(LIFECYCLE_ENTRIES)) expect(m.breakCount(pc)).toBe(0);
-      expect(m.faultEvents.length).toBe(1);
-      expect(m.faultEvents[0].info).toContain("0xe0101000");
-      expect(m.core.ipsr).toBe(5);
+      m.addBreak(DIAG, 64);
+      await runUntil(m, 500_000_000);
+      // The diagnostic function (the image's only reader of the
+      // two words) ran once, past both reads, with no fault.
+      expect(m.breakCount(DIAG)).toBe(1);
+      expect(m.faultEvents.length).toBe(0);
+      expect(m.read(0xe0101000, 4).value).toBe(0);
+      expect(m.read(0xe0101004, 4).value).toBe(0);
     },
     900_000,
   );

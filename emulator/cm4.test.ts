@@ -1103,7 +1103,16 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // and correspondingly fewer poll-loop iterations inside
     // the same 20M-cycle window; the qualitative pins below
     // (one fault, no assert, engine polling) are unchanged.
-    expect(m.core.instructions).toBe(10_670_200);
+    // RE-PINNED by Task CW (was 10,670,200; the pristine tree
+    // already drifted +60 to 10,670,260 — the CR/CS-flagged
+    // AH4 drift, cause still owed): model 5b's +0x20
+    // completion read is on this path — block 0 is armed
+    // (kind 1) in the early bring-up and the diagnostic-
+    // pattern +0x20 reads at cycles 7,585,969 / 7,597,307
+    // now return the posted bit 16 instead of the old
+    // STORE-ONLY 0, rerouting the bring-up; qualitative
+    // pins unchanged.
+    expect(m.core.instructions).toBe(9_332_535);
     expect(m.core.halted).toBeNull();
     const eng = m.mmioLog.get(0xa21e0038);
     expect(eng && eng.count).toBeGreaterThan(200);
