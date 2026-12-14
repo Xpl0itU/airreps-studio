@@ -3842,3 +3842,284 @@ bring-up window's commit polls spin there too, and
 CW's re-pin of that test (9,332,535) subsumes it.
 Disposition: re-pin the arm index to 3,395,013 with
 the mechanism stated in the test; no code change.
+
+## Task DB — D1's two items closed without new hardware evidence: the first exception bounded to a fault-class source outside both images, and the 0x1A3 byte proven inert (2026-12-14)
+
+The maintainer ruled he will not obtain either of D1's
+two remaining items from real hardware. Both were closed
+from what already exists. All pins live in
+`emulator/d1Closure.test.ts`. Work tree head at start:
+0bf163a (Task CX's ad70958 landed during the task; no DB
+measurement moved — the genuine trajectory reproduced
+bit-identically throughout).
+
+### WS2 — 0x1A3: verdict (ii), provably inert in the D1 configuration
+
+CK established the byte must be ≠ 0xFF and that its
+nibbles shade two RAM fields. The full consumer census:
+
+- Reader 4 (0x081D1EE0, wrapper 0x081D4DA8) reads the
+  byte once. On 0xFF it logs, calls the assert stub
+  0x081D0F54 and applies two FIXED parameter values
+  (param 12 ← (1, 31, 20); param 14 ← (3, 5, 0); sink
+  0x081D1588). On any other value it stores the high
+  nibble to RAM **0x1420994E** and the low nibble to RAM
+  **0x14209954** (the state byte, latched on itself at
+  entry), passes both nibbles once as arguments to the
+  log call 0x8309260, applies the same two fixed values,
+  and returns the state byte.
+- **0x1420994E has no reader.** Literal census over the
+  loaded XIP image, the sysram load image, the boot
+  region and the raw DSP0 segment: the address occurs
+  exactly once (reader 4's pool, 0x081D1F58). A
+  base+offset census over all 281 literal bases in
+  [0x14208000, 0x14209958] (48-instruction windows)
+  finds the only access is reader 4's own store. No
+  MOVW/MOVT encodes either field's half anywhere in the
+  image. The neighbouring bases are cleared: 0x14209950
+  is a word cell read [base, #0] only (log-level
+  machinery); 0x14209958 is the parameter-table base,
+  accessed at index*12 + {0, 4, 8} upward and at
+  +0x9C…+0x150 — reaching the fields would need negative
+  offsets, and none exist.
+- **0x14209954's only other reader is reader 16**
+  (0x081D5808, pool 0x081D5864) — and CK's gating
+  description is corrected by the disassembly: reader 16
+  issues its wrapper read of the security record at
+  offset **0x11D** (5 bytes) FIRST, unconditionally; an
+  invalid record returns it before any apply. Only if
+  the record is valid does it load the state byte, and
+  only the apply of param **0x102** (← record byte 4
+  >> 2) is gated on state byte > 1; the applies of
+  0x106 (← byte 4 & 3) and 0x116 (← byte 2) run
+  whenever the record is valid. In the D1 configuration
+  0x11D is blank (it is not one of the raw-record
+  offsets {0x14, 0x19, 0x33, 0x1A3}; it reads back
+  0xFF), so reader 16 exits before the gate is tested:
+  the low nibble has no effect at all here, not even a
+  read-count difference. Reader 6 (0x081D4EFC) also
+  reads the 0x1A3 byte directly, log-only.
+
+The discriminating experiment (run-C configuration,
+regs[0x1A3] = v, v ∈ {0x00, 0x01, 0x02, 0x10, 0x21,
+0xF1, 0xF2, 0xFE} — low nibble ∈ {0, 1, 2, 14, 15},
+high ∈ {0, 1, 2, 15}, both gate-boundary pairs
+0x01/0x02 and 0xF1/0xF2 included): at instruction
+25,000,000 (past the chain and the loader's full reader
+sweep), the field cells hold exactly (v >> 4, v & 0xF);
+the security-register read sequence is identical for
+every v (289 reads; 0x1A3 read at instructions
+16,057,675 by reader 6 and 17,446,374 by reader 4; the
+0x11D record read 10 times); and the byte-exact diff of
+five windows (sysram [0x04000000, 0x04030000), both RAM
+aliases [0x04200000, 0x042C0000) and [0x14200000,
+0x142C0000), NVDM areas 1 and 0 via XIP) against the
+0x00 run is confined to the two field cells themselves
+— no log-ring byte, no parameter-table byte, no NVDM
+byte differs. Long representatives 0x02 and 0xF2 run to
+the fatal and reproduce the 0x00 pins exactly: sends
+105,532; total 503,927,597 instructions; the deliberate
+UsageFault at cycle 1,075,968,801; crash record
+{2, 0x0600DB16, 0x0600DAD5, 0x40C} at 0x14240558.
+
+**Verdict: (ii) provably inert** — for every one of the
+255 non-0xFF candidates, the byte's entire observable
+effect in the D1 configuration is the contents of its
+own two field cells. The boundary of the proof, named
+for the audit: if a register image ever presented a
+*valid* 0x11D record, reader 16's gate would make the
+low nibble (≤ 1 vs ≥ 2) choose whether param 0x102 is
+applied from that record during the loader sweep —
+readers 14/15 apply 0x102 from records 0x10D/0x11A in
+the same sweep (chain order 14, 15, 16), so even there
+the influence is bounded to that one apply. The high
+nibble has no consumer on any configuration. The
+0x1A3 := 0x00 stand-in is therefore no longer an
+unknown in the run-C trajectory: any value gives the
+same trajectory.
+
+### WS1(b) — the DUMMYEND fault dissected: our corpus gap, eliminated as a candidate
+
+The binary search at 0x081E5A68 searches a sorted index
+over the boot-region table (descriptor in sysram at
+0x04024694: count at +4, index base at +8 → 0x1420B610).
+lo = 0, hi = count − 1; the loop test is UNSIGNED
+(cmp/bhi); mid = lo + ((hi − lo) >> 1); the probe is
+`ldr.w r7, [r6, r4, lsl #3]` at 0x081E5A82. Its caller
+chain in both configurations is identical: build_index
+(0x081E5AC8) runs at instruction 1,065,954 from the
+registry init routine at 0x08261B58; that routine later
+calls the lookup wrapper 0x081E5BF8 (call site
+0x08261B98, key 3; not-found would funnel at line 223).
+
+Measured probe-for-probe (watchpoint census on the
+index; function-entry breakpoints are not reliable for
+intra-chain entries in this core — the BL-site and
+return-landing breaks plus the watch are the evidence):
+
+- **Erased table (the AH4 configuration — no boot
+  region):** build_index counts **85** (the scan is
+  bounded by the table window [0, 0xFF0) = 85 × 0x30;
+  no DUMMYEND is found). The search probes idx 42, 20,
+  9, 4, 1, 0 — every key 0xFFFFFFFF > 3, so hi = mid − 1
+  each time — then hi underflows to −1 ≡ 0xFFFFFFFF,
+  the unsigned loop test passes, mid = 0x7FFFFFFF, and
+  the probe address wraps to index-base − 8 =
+  **0x1C20B608**: MemManage fault (exc 5) at the probe
+  instruction, cycle 6,938,006 in the current model set
+  (AH4 recorded cycle 2,616,361 under the model set of
+  its day; call site, key, fault pc and address are
+  identical). Prologue entry at instruction 3,392,719,
+  host-init at 3,392,771 (ipsr 5).
+- **Genuine table:** build_index counts **11** (records
+  in order {0, 8, 1, 3, 4, 6, 7, 15, 9, 10, 16},
+  DUMMYEND terminator at record 11, offset 0x210; the
+  source-built bootregion.bin and the evidence bud's
+  dump agree byte-for-byte over [0, 0x14000)). The same
+  wrapper(3) call probes idx 5 (key 7) then idx 2
+  (key 3 — found, record pointer 0x08000090) at
+  instructions 3,386,529/3,386,541. Seven searches run
+  over the whole genuine trajectory (2 × key 3, 2 ×
+  key 7, 3 × a not-found key in {11..14} via the
+  tolerant wrapper) — all terminate correctly.
+
+The deciding datum is the table itself. Divergence
+requires every probe down to mid 0 to find key > sought
+(only then does hi underflow); the genuine table's
+sorted minimum key is 0, which no unsigned sought key
+is below, so the collapse is **unreachable for any
+sought key on any intact table**. The fault branch is
+taken only when the boot region reads back erased —
+an unprogrammed or bricked part, or an emulator
+configuration missing the region. The region is in no
+FOTA package (it lies below the first mover destination
+0x14000); AH4's configuration lacked it because the
+corpus did, a gap since remedied by the maintainer's
+capture. CZ's ranked candidate 1 therefore loses its
+only trajectory evidence: the AH4 fault was ours, not
+the firmware's. This does not prove a real boot raises
+no other early fault; it eliminates this instance.
+
+### WS1(c) — dump forensics: the firmware persists no fatal history
+
+Over the full 8 MB evidence dump: the fatal-record
+pattern {2, arg1, arg2, 0x40C} occurs **0** times;
+0x0600DB16 occurs exactly once, as the in-image literal
+at XIP 0x081D941C (the funnel call site); 0x0600DAD5
+occurs 0 times (it is computed, arg1 − 0x41). No
+"fatal"/"FATAL" strings; assert/exception/crash strings
+occur only inside firmware string regions, none inside
+either NVDM area. Both NVDM areas were parsed and
+inventoried (area 0: 138 records, 137 live; area 1:
+317, all live; every item in group AB15) — all are
+configuration/calibration/state items; no item is a
+log, crash record, boot counter or exception history.
+The crash record at RAM 0x14240558 has exactly five
+literal references in the entire image: four in the
+flash fatal-wrapper cluster (0x08267E1C/70/B4,
+0x08268438) and one in the RAM-resident sibling writer
+at 0x083428F8 (a type-3 record {3, a0, a1, a2,
+0x060C29F6}, same deliberate trap store through
+0xFFFFFFF1). Both writers are RAM-only; nothing reads
+the record back and nothing writes it to flash. The
+bud's retained state is therefore silent about its
+boot history by construction — and the state word
+itself lives in RAM and is not in the dump.
+
+### WS1(a) — the integrated run: what the DSP's presence does and does not change
+
+The genuine configuration was run on the integrated
+SoC (Ab1571Soc, DSP co-running, CCNI as modelled since
+Task CG) for the first time. Two runs, because the
+first exposed a modelling artefact that had to be
+isolated:
+
+**Run A — soc.boot() as shipped (ROM release + the
+channel-8 DSP-up post).** The boot's first exception
+arrives: IRQ 19's ISR (0x081D0074) is entered once, at
+instruction 3,488,847 (ipsr 35). Its dispatcher
+delivers the channel-8 message (r0 = 0x02010008) to the
+registered callback at **0x081D014C — which is a fatal
+stub**: it stores 1 to the flag byte at 0x14209798 and
+tail-calls the fatal funnel with (0x06003314,
+0x060032DC, line 82). The funnel is entered at
+instruction 3,488,943 (lr 0x081D00A5); its deliberate
+UsageFault then runs the common prologue (3,491,196,
+ipsr 6) and host-init (3,491,248), and setter A writes
+(0, 4) at 3,492,449 — the same prologue-driven pattern
+as every other trajectory, triggered here by our own
+modelled event. CG's reading of 0x081D014C as the
+benign channel-8 callback ("sets the flag byte") read
+only the stub's first half; the full six instructions
+are flag + funnel. A DSP→CM4 channel-8 message is
+fatal-by-design in this firmware — the evidence bud
+boots with its DSP up, so the real DSP never sends
+one. The post is the model's invention, and the
+firmware's verdict on it is the funnel. The DSP core
+in the co-run stops at instruction 462,343 on an
+unidentified density encoding at 0x0804A7D2 (pc
+0x0804A7D4) — a new instance of the I-1 wall: the
+doorbell deliveries during bring-up route it there
+693 instructions before the standalone r=8 stop.
+
+**Run B — ROM release without the post (the honest
+integrated configuration).** The trajectories are
+instruction-identical to CM4-only run C through the
+first completion wait (waiter entered once at
+207,570,885; funnel 0x081D92F8 entered at 208,060,035).
+There the co-run diverges, through the CCNI completion
+path alone: the DSP endpoint's doorbell completions
+retire the funnel's sends at pace (plateau reached at
+~218M instructions; final count **105,543**, eleven
+more than the CM4-only 105,532), and once the funnel's
+registration writes link-state 1, the SoC's modelled
+DSP-side writer advances word 1 to **2**. The funnel's
+link wait is satisfied; it returns. The second waiter
+entry (CM4-only: 502,390,082), the health check
+(0x081E4F7A — never entered) and the deliberate fatal
+**never happen**. The boot idles in its periodic
+service-pass loop for the full 620,618,788 instructions
+observed (1.3B cycles): zero fault events, zero funnel
+entries, zero prologue entries, zero NMI entries,
+host-init never entered, word 0 = 1 throughout. The
+CM4-only run's fatal wall (Task CW) is thus itself an
+artefact — of the uncompleted CCNI link, not of the
+firmware.
+
+**What the co-run does not change:** the missing event
+is still missing. No prologue entry, no fault, no NMI
+occurs on either integrated run before the (avoided)
+health check; the one exception run A adds is the
+model's own post, which the firmware treats as fatal
+precisely because real hardware never raises it in
+that form. CY/CZ's conclusion survives the integrated
+machine: host-init is exclusively fault-prologue-driven
+and does not run on any non-faulting trajectory.
+
+### The amended, bounded form of D1's remainder
+
+Both of D1's evidence items are now closed — 20F5/20F6
+by Task CR, the 0x1A3 byte by WS2 above — and the
+genuine boot's end state is characterised on the
+integrated machine (run B). What remains is not
+evidence and not an unknown inside the trajectory: it
+is one event the modelled machine never produces. The
+evidence now bounds it tightly. It must be a
+**fault-class exception** (only the fault wrappers
+reach the prologue — CZ's census; an IRQ would enter
+through its own vector and the trampoline bypasses the
+prologue by construction). It is **not** the DUMMYEND
+search fault (WS1(b): unreachable on an intact table).
+It is **not** a CCNI event (WS1(a): the only modelled
+one is fatal-by-design). It fires during **early
+bring-up** on a real bud — before the point where our
+trajectories settle — from a source outside both
+firmware images: a real peripheral whose model here is
+store-only or absent, answering differently enough on
+hardware to fault where the model does not. Naming a
+specific peripheral would be guessing; the class is
+what the evidence supports. D1 is **not claimed**: its
+definition requires host-init to complete and the RTOS
+steady state to be reached, and on every honest
+trajectory host-init does not run at all. The audit's
+B-1/B-2/B-5 rows are updated to this bounded form.
