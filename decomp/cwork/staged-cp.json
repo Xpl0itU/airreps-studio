@@ -1,0 +1,23 @@
+{
+ "0x081fa540": "src/unassigned/fn_081fa540__081fa540.c",
+ "0x081faf9c": "src/unassigned/fn_081faf9c__081faf9c.c",
+ "0x081ff3cc": "src/unassigned/fn_081ff3cc__081ff3cc.c",
+ "0x0820cb74": "src/unassigned/fn_0820cb74__0820cb74.c",
+ "0x0826c5e0": "src/unassigned/fn_0826c5e0__0826c5e0.c",
+ "0x0827127c": "src/unassigned/gap_le_conn_param_proc__0827127c.c",
+ "0x082728c4": "src/unassigned/bt_gap_le_read_remote_used_features_proc__082728c4.c",
+ "0x08272bdc": "src/unassigned/fn_08272bdc__08272bdc.c",
+ "0x08273a44": "src/unassigned/fn_08273a44__08273a44.c",
+ "0x082750e0": "src/unassigned/gap_le_current_conn_clear__082750e0.c",
+ "0x082754a0": "src/unassigned/fn_082754a0__082754a0.c",
+ "0x08275d80": "src/unassigned/gap_conn_handle_map__08275d80.c",
+ "0x082776ec": "src/unassigned/fn_082776ec__082776ec.c",
+ "0x0827ce58": "src/unassigned/bt_l2cap_rho_update_context__0827ce58.c",
+ "0x08288c94": "src/unassigned/fn_08288c94__08288c94.c",
+ "0x0828d568": "src/unassigned/bt_hsp_rho_update_context__0828d568.c",
+ "0x0828db40": "src/unassigned/fn_0828db40__0828db40.c",
+ "0x0828dbe8": "src/unassigned/fn_0828dbe8__0828dbe8.c",
+ "0x08295454": "src/unassigned/bt_aws_mce_free_channel__08295454.c",
+ "0x08295eb0": "src/unassigned/fn_08295eb0__08295eb0.c",
+ "0x08296754": "src/unassigned/callback_table_dispatch__08296754.c"
+}

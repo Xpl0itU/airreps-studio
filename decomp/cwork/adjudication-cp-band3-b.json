@@ -1,0 +1,4633 @@
+{
+ "0x08275d80": {
+  "address": "0x08275d80",
+  "symbol": "func_08275d80",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 23,
+  "baseline_uncovered": [
+   "0x8275db0",
+   "0x8275db6",
+   "0x8275dc6"
+  ],
+  "uncovered_after": [
+   "0x8275db0",
+   "0x8275db6",
+   "0x8275dc6"
+  ],
+  "gating": {
+   "0x8275db0": "callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant)",
+   "0x8275db6": "callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant)",
+   "0x8275dc6": "callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant)"
+  },
+  "solver": {
+   "0x8275db0": "combination space exhausted (70 cap not reached); diverging edge at 0x8275daa",
+   "0x8275db6": "combination space exhausted (70 cap not reached); diverging edge at 0x8275db0",
+   "0x8275dc6": "combination space exhausted (70 cap not reached); diverging edge at 0x8275db0"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337908796)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424143c := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14241518 := 0x3000c020",
+      "fields": {
+       "0x18c": 4,
+       "0x174": 4,
+       "0x1ca": 2,
+       "0x180": 4
+      }
+     },
+     {
+      "root": "('call', 136793848, 136797602)",
+      "head": "0x3000c1f0",
+      "bind": "callee 0x8274ef8 returns 0x3000c1f0",
+      "fields": {
+       "0x7": 1,
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('call', 136794740, 136797580)",
+      "head": "0x3000c230",
+      "bind": "callee 0x8275274 returns 0x3000c230",
+      "fields": {
+       "0x19": 1,
+       "0x2c": 4,
+       "0x14": 2,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337908796)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424143c := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14241518 := 0x3000c020",
+      "fields": {
+       "0x18c": 4,
+       "0x174": 4,
+       "0x1ca": 2,
+       "0x180": 4
+      }
+     },
+     {
+      "root": "('call', 136793848, 136797602)",
+      "head": "0x3000c1f0",
+      "bind": "callee 0x8274ef8 returns 0x3000c1f0",
+      "fields": {
+       "0x7": 1,
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('call', 136794740, 136797580)",
+      "head": "0x3000c230",
+      "bind": "callee 0x8275274 returns 0x3000c230",
+      "fields": {
+       "0x19": 1,
+       "0x2c": 4,
+       "0x14": 2,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337908796)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424143c := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14241518 := 0x3000c020",
+      "fields": {
+       "0x18c": 4,
+       "0x174": 4,
+       "0x1ca": 2,
+       "0x180": 4
+      }
+     },
+     {
+      "root": "('call', 136793848, 136797602)",
+      "head": "0x3000c1f0",
+      "bind": "callee 0x8274ef8 returns 0x3000c1f0",
+      "fields": {
+       "0x7": 1,
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('call', 136794740, 136797580)",
+      "head": "0x3000c230",
+      "bind": "callee 0x8275274 returns 0x3000c230",
+      "fields": {
+       "0x19": 1,
+       "0x2c": 4,
+       "0x14": 2,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337908796)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424143c := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14241518 := 0x3000c020",
+      "fields": {
+       "0x18c": 4,
+       "0x174": 4,
+       "0x1ca": 2,
+       "0x180": 4
+      }
+     },
+     {
+      "root": "('call', 136793848, 136797602)",
+      "head": "0x3000c1f0",
+      "bind": "callee 0x8274ef8 returns 0x3000c1f0",
+      "fields": {
+       "0x7": 1,
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('call', 136794740, 136797580)",
+      "head": "0x3000c230",
+      "bind": "callee 0x8275274 returns 0x3000c230",
+      "fields": {
+       "0x19": 1,
+       "0x2c": 4,
+       "0x14": 2,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337908796)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424143c := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14241518 := 0x3000c020",
+      "fields": {
+       "0x18c": 4,
+       "0x174": 4,
+       "0x1ca": 2,
+       "0x180": 4
+      }
+     },
+     {
+      "root": "('call', 136793848, 136797602)",
+      "head": "0x3000c1f0",
+      "bind": "callee 0x8274ef8 returns 0x3000c1f0",
+      "fields": {
+       "0x7": 1,
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('call', 136794740, 136797580)",
+      "head": "0x3000c230",
+      "bind": "callee 0x8275274 returns 0x3000c230",
+      "fields": {
+       "0x19": 1,
+       "0x2c": 4,
+       "0x14": 2,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337908796)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424143c := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14241518 := 0x3000c020",
+      "fields": {
+       "0x18c": 4,
+       "0x174": 4,
+       "0x1ca": 2,
+       "0x180": 4
+      }
+     },
+     {
+      "root": "('call', 136793848, 136797602)",
+      "head": "0x3000c1f0",
+      "bind": "callee 0x8274ef8 returns 0x3000c1f0",
+      "fields": {
+       "0x7": 1,
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('call', 136794740, 136797580)",
+      "head": "0x3000c230",
+      "bind": "callee 0x8275274 returns 0x3000c230",
+      "fields": {
+       "0x19": 1,
+       "0x2c": 4,
+       "0x14": 2,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 184,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x0827801c": {
+  "address": "0x0827801c",
+  "symbol": "func_0827801c",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 15,
+  "baseline_uncovered": [
+   "0x8278058",
+   "0x8278084",
+   "0x82780c8",
+   "0x82780e6"
+  ],
+  "uncovered_after": [
+   "0x8278058",
+   "0x8278084",
+   "0x82780c8",
+   "0x82780e6"
+  ],
+  "gating": {
+   "0x8278058": "argument r1",
+   "0x8278084": "argument r1; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable)",
+   "0x82780c8": "argument r1; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable); callee return (target 0x8295434, site 0x82780be); memory content (seeded, address not constant)",
+   "0x82780e6": "argument r1; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable)"
+  },
+  "solver": {
+   "0x8278058": "edge 0x8278038: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x8278084": "edge 0x8278038: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x827807c: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82780c8": "edge 0x8278038: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8278098: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82780e6": "edge 0x8278038: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8278098: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82780de: comparison against a non-constant register (reg-reg) \u2014 not directly solvable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x18c": 4,
+       "0x1bc": 4,
+       "0x190": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c1c0",
+      "bind": "arg r0 := 0x3000c1c0",
+      "fields": {
+       "0x14": 2,
+       "0x21": 1,
+       "0x4": 4,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x18c": 4,
+       "0x1bc": 4,
+       "0x190": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c1c0",
+      "bind": "arg r0 := 0x3000c1c0",
+      "fields": {
+       "0x14": 2,
+       "0x21": 1,
+       "0x4": 4,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x18c": 4,
+       "0x1bc": 4,
+       "0x190": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c1c0",
+      "bind": "arg r0 := 0x3000c1c0",
+      "fields": {
+       "0x14": 2,
+       "0x21": 1,
+       "0x4": 4,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x18c": 4,
+       "0x1bc": 4,
+       "0x190": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c1c0",
+      "bind": "arg r0 := 0x3000c1c0",
+      "fields": {
+       "0x14": 2,
+       "0x21": 1,
+       "0x4": 4,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x18c": 4,
+       "0x1bc": 4,
+       "0x190": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c1c0",
+      "bind": "arg r0 := 0x3000c1c0",
+      "fields": {
+       "0x14": 2,
+       "0x21": 1,
+       "0x4": 4,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x18c": 4,
+       "0x1bc": 4,
+       "0x190": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c1c0",
+      "bind": "arg r0 := 0x3000c1c0",
+      "fields": {
+       "0x14": 2,
+       "0x21": 1,
+       "0x4": 4,
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x0827928c": {
+  "address": "0x0827928c",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x0827a5f0": {
+  "address": "0x0827a5f0",
+  "symbol": "func_0827a5f0",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 23,
+  "baseline_uncovered": [
+   "0x827a728"
+  ],
+  "uncovered_after": [
+   "0x827a728"
+  ],
+  "gating": {
+   "0x827a728": "memory content at 0x832cabc (pokeable); constant-folded condition; memory content at 0x142414b8 (pokeable); memory content (seeded, address not constant)"
+  },
+  "solver": {
+   "0x827a728": "edge 0x827a616: field of fixed address 0x832cabc (read-only range); provenance ptr not steerable; edge 0x827a63e: provenance unk not steerable; edge 0x827a71a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337908920)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142414b8 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c040",
+      "bind": "arg r0 := 0x3000c040",
+      "fields": {
+       "0x1c": 2
+      }
+     },
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c060",
+      "bind": "arg r2 := 0x3000c060",
+      "fields": {
+       "0x14": 2,
+       "0xc": 4,
+       "0x1c": 2,
+       "0x1e": 1,
+       "0x16": 2,
+       "0x18": 2,
+       "0x10": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337908920)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142414b8 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c040",
+      "bind": "arg r0 := 0x3000c040",
+      "fields": {
+       "0x1c": 2
+      }
+     },
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c060",
+      "bind": "arg r2 := 0x3000c060",
+      "fields": {
+       "0x14": 2,
+       "0xc": 4,
+       "0x1c": 2,
+       "0x1e": 1,
+       "0x16": 2,
+       "0x18": 2,
+       "0x10": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337908920)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142414b8 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c040",
+      "bind": "arg r0 := 0x3000c040",
+      "fields": {
+       "0x1c": 2
+      }
+     },
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c060",
+      "bind": "arg r2 := 0x3000c060",
+      "fields": {
+       "0x14": 2,
+       "0xc": 4,
+       "0x1c": 2,
+       "0x1e": 1,
+       "0x16": 2,
+       "0x18": 2,
+       "0x10": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337908920)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142414b8 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c040",
+      "bind": "arg r0 := 0x3000c040",
+      "fields": {
+       "0x1c": 2
+      }
+     },
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c060",
+      "bind": "arg r2 := 0x3000c060",
+      "fields": {
+       "0x14": 2,
+       "0xc": 4,
+       "0x1c": 2,
+       "0x1e": 1,
+       "0x16": 2,
+       "0x18": 2,
+       "0x10": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337908920)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142414b8 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c040",
+      "bind": "arg r0 := 0x3000c040",
+      "fields": {
+       "0x1c": 2
+      }
+     },
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c060",
+      "bind": "arg r2 := 0x3000c060",
+      "fields": {
+       "0x14": 2,
+       "0xc": 4,
+       "0x1c": 2,
+       "0x1e": 1,
+       "0x16": 2,
+       "0x18": 2,
+       "0x10": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337908920)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142414b8 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c040",
+      "bind": "arg r0 := 0x3000c040",
+      "fields": {
+       "0x1c": 2
+      }
+     },
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c060",
+      "bind": "arg r2 := 0x3000c060",
+      "fields": {
+       "0x14": 2,
+       "0xc": 4,
+       "0x1c": 2,
+       "0x1e": 1,
+       "0x16": 2,
+       "0x18": 2,
+       "0x10": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 13,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x0827a8a0": {
+  "address": "0x0827a8a0",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x0827ce58": {
+  "address": "0x0827ce58",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x0827e8c8": {
+  "address": "0x0827e8c8",
+  "symbol": "func_0827e8c8",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 31,
+  "baseline_uncovered": [
+   "0x827e9e0"
+  ],
+  "uncovered_after": [
+   "0x827e9e0"
+  ],
+  "gating": {
+   "0x827e9e0": "callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant)"
+  },
+  "solver": {
+   "0x827e9e0": "combination search hit the run budget; last divergence at 0x827e9cc"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x34": 4,
+       "0x2c": 4,
+       "0x20": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c0c0",
+      "bind": "arg r1 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x34": 4,
+       "0x2c": 4,
+       "0x20": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c0c0",
+      "bind": "arg r1 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x34": 4,
+       "0x2c": 4,
+       "0x20": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c0c0",
+      "bind": "arg r1 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x34": 4,
+       "0x2c": 4,
+       "0x20": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c0c0",
+      "bind": "arg r1 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x34": 4,
+       "0x2c": 4,
+       "0x20": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c0c0",
+      "bind": "arg r1 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241518 := 0x3000c000",
+      "fields": {
+       "0x34": 4,
+       "0x2c": 4,
+       "0x20": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c0c0",
+      "bind": "arg r1 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 254,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x082822e4": {
+  "address": "0x082822e4",
+  "symbol": "func_082822e4",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 28,
+  "baseline_uncovered": [
+   "0x8282366",
+   "0x8282378",
+   "0x828238c",
+   "0x8282396",
+   "0x82823a4",
+   "0x82823b2",
+   "0x82823d0",
+   "0x82823e6",
+   "0x82823fe",
+   "0x8282414",
+   "0x828241c",
+   "0x8282432",
+   "0x8282440",
+   "0x8282452",
+   "0x8282460",
+   "0x828246e",
+   "0x828247a"
+  ],
+  "uncovered_after": [
+   "0x8282366",
+   "0x8282378",
+   "0x828238c",
+   "0x8282396",
+   "0x82823a4",
+   "0x82823b2",
+   "0x82823d0",
+   "0x82823e6",
+   "0x82823fe",
+   "0x8282414",
+   "0x828241c",
+   "0x8282432",
+   "0x8282440",
+   "0x8282452",
+   "0x8282460",
+   "0x828246e",
+   "0x828247a"
+  ],
+  "gating": {
+   "0x8282366": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
+   "0x8282378": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
+   "0x828238c": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; memory content at 0x142418b9 (pokeable)",
+   "0x8282396": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x82823a4": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x82823b2": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x82823d0": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x82823e6": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x82823fe": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x8282414": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x828241c": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x8282432": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
+   "0x8282440": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
+   "0x8282452": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
+   "0x8282460": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
+   "0x828246e": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+   "0x828247a": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)"
+  },
+  "solver": {
+   "0x8282366": "edge 0x82822e4: provenance unk not steerable",
+   "0x8282378": "edge 0x82822e4: provenance unk not steerable",
+   "0x828238c": "edge 0x82822e4: provenance unk not steerable",
+   "0x8282396": "edge 0x82822e4: provenance unk not steerable",
+   "0x82823a4": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82823b2": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82823d0": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82823e6": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823d0: provenance unk not steerable",
+   "0x82823fe": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x8282414": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable",
+   "0x828241c": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable",
+   "0x8282432": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable",
+   "0x8282440": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable",
+   "0x8282452": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable",
+   "0x8282460": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable",
+   "0x828246e": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x828247a": "edge 0x82822e4: provenance unk not steerable; edge 0x8282396: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823b2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82823fe: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909492)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142416f4 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909500)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x142416fc := 0x3000c020",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909928)",
+      "head": "0x3000c0a0",
+      "bind": "global slot 0x142418a8 := 0x3000c0a0",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909945)",
+      "head": "0x3000c0c0",
+      "bind": "global slot 0x142418b9 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c0e0",
+      "bind": "arg r0 := 0x3000c0e0",
+      "fields": {
+       "0x4": 4,
+       "0xc": 4,
+       "0x5": 4
+      }
+     }
+    ],
+    "instances": 8,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909492)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142416f4 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909500)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x142416fc := 0x3000c020",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909928)",
+      "head": "0x3000c0a0",
+      "bind": "global slot 0x142418a8 := 0x3000c0a0",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909945)",
+      "head": "0x3000c0c0",
+      "bind": "global slot 0x142418b9 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c0e0",
+      "bind": "arg r0 := 0x3000c0e0",
+      "fields": {
+       "0x4": 4,
+       "0xc": 4,
+       "0x5": 4
+      }
+     }
+    ],
+    "instances": 8,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909492)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142416f4 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909500)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x142416fc := 0x3000c020",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909928)",
+      "head": "0x3000c0a0",
+      "bind": "global slot 0x142418a8 := 0x3000c0a0",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909945)",
+      "head": "0x3000c0c0",
+      "bind": "global slot 0x142418b9 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c0e0",
+      "bind": "arg r0 := 0x3000c0e0",
+      "fields": {
+       "0x4": 4,
+       "0xc": 4,
+       "0x5": 4
+      }
+     }
+    ],
+    "instances": 8,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909492)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142416f4 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909500)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x142416fc := 0x3000c020",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909928)",
+      "head": "0x3000c0a0",
+      "bind": "global slot 0x142418a8 := 0x3000c0a0",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909945)",
+      "head": "0x3000c0c0",
+      "bind": "global slot 0x142418b9 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c0e0",
+      "bind": "arg r0 := 0x3000c0e0",
+      "fields": {
+       "0x4": 4,
+       "0xc": 4,
+       "0x5": 4
+      }
+     }
+    ],
+    "instances": 8,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909492)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142416f4 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909500)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x142416fc := 0x3000c020",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909928)",
+      "head": "0x3000c0a0",
+      "bind": "global slot 0x142418a8 := 0x3000c0a0",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909945)",
+      "head": "0x3000c0c0",
+      "bind": "global slot 0x142418b9 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c0e0",
+      "bind": "arg r0 := 0x3000c0e0",
+      "fields": {
+       "0x4": 4,
+       "0xc": 4,
+       "0x5": 4
+      }
+     }
+    ],
+    "instances": 8,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909492)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x142416f4 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909500)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x142416fc := 0x3000c020",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909928)",
+      "head": "0x3000c0a0",
+      "bind": "global slot 0x142418a8 := 0x3000c0a0",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('addr', 337909945)",
+      "head": "0x3000c0c0",
+      "bind": "global slot 0x142418b9 := 0x3000c0c0",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c0e0",
+      "bind": "arg r0 := 0x3000c0e0",
+      "fields": {
+       "0x4": 4,
+       "0xc": 4,
+       "0x5": 4
+      }
+     }
+    ],
+    "instances": 8,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08288c94": {
+  "address": "0x08288c94",
+  "symbol": "func_08288c94",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x8288cb0",
+   "0x8288cea"
+  ],
+  "uncovered_after": [
+   "0x8288cea"
+  ],
+  "gating": {
+   "0x8288cb0": "argument r0; memory content (seeded, address not constant)",
+   "0x8288cea": "argument r0; memory content (seeded, address not constant); constant-folded condition"
+  },
+  "solver": {
+   "0x8288cb0": "solved as a unit: 0x8288c94 opt3; 0x8288ca0 opt0",
+   "0x8288cea": "edge 0x8288ce0: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x1c": 1,
+       "0x58": 1,
+       "0x44": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136875248)",
+      "head": "0x3000c060",
+      "bind": "callee 0x827bcec returns 0x3000c060",
+      "fields": {
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x1c": 1,
+       "0x58": 1,
+       "0x44": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136875248)",
+      "head": "0x3000c060",
+      "bind": "callee 0x827bcec returns 0x3000c060",
+      "fields": {
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x1c": 1,
+       "0x58": 1,
+       "0x44": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136875248)",
+      "head": "0x3000c060",
+      "bind": "callee 0x827bcec returns 0x3000c060",
+      "fields": {
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x1c": 1,
+       "0x58": 1,
+       "0x44": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136875248)",
+      "head": "0x3000c060",
+      "bind": "callee 0x827bcec returns 0x3000c060",
+      "fields": {
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x1c": 1,
+       "0x58": 1,
+       "0x44": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136875248)",
+      "head": "0x3000c060",
+      "bind": "callee 0x827bcec returns 0x3000c060",
+      "fields": {
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x1c": 1,
+       "0x58": 1,
+       "0x44": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136875248)",
+      "head": "0x3000c060",
+      "bind": "callee 0x827bcec returns 0x3000c060",
+      "fields": {
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 119,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x0828d568": {
+  "address": "0x0828d568",
+  "symbol": "func_0828d568",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 17,
+  "baseline_uncovered": [
+   "0x828d59c",
+   "0x828d5dc",
+   "0x828d624"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x828d59c": "argument r1; argument r3; callee return (target 0x8285900, site 0x828d594)",
+   "0x828d5dc": "argument r1; argument r3; callee return (target 0x82828f4, site 0x828d5d2); argument r2",
+   "0x828d624": "argument r1; argument r3; callee return (target 0x82828f4, site 0x828d5d2)"
+  },
+  "solver": {
+   "0x828d59c": "solved as a unit: 0x828d568 opt0; 0x828d580 opt0; 0x828d590 opt0",
+   "0x828d5dc": "solved as a unit: 0x828d568 opt0; 0x828d580 opt0; 0x828d5c8 opt0; 0x828d5cc opt0; 0x828d5da opt0",
+   "0x828d624": "solved as a unit: 0x828d568 opt0; 0x828d580 opt0; 0x828d5c8 opt0; 0x828d5cc opt0"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c000",
+      "bind": "arg r2 := 0x3000c000",
+      "fields": {
+       "0x7": 4
+      }
+     },
+     {
+      "root": "('call', 136849652, 136893906)",
+      "head": "0x3000c020",
+      "bind": "callee 0x82828f4 returns 0x3000c020",
+      "fields": {
+       "0x30": 4,
+       "0x2c": 2
+      }
+     },
+     {
+      "root": "('call', 136861952, 136893844)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8285900 returns 0x3000c060",
+      "fields": {
+       "0x30": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c000",
+      "bind": "arg r2 := 0x3000c000",
+      "fields": {
+       "0x7": 4
+      }
+     },
+     {
+      "root": "('call', 136849652, 136893906)",
+      "head": "0x3000c020",
+      "bind": "callee 0x82828f4 returns 0x3000c020",
+      "fields": {
+       "0x30": 4,
+       "0x2c": 2
+      }
+     },
+     {
+      "root": "('call', 136861952, 136893844)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8285900 returns 0x3000c060",
+      "fields": {
+       "0x30": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c000",
+      "bind": "arg r2 := 0x3000c000",
+      "fields": {
+       "0x7": 4
+      }
+     },
+     {
+      "root": "('call', 136849652, 136893906)",
+      "head": "0x3000c020",
+      "bind": "callee 0x82828f4 returns 0x3000c020",
+      "fields": {
+       "0x30": 4,
+       "0x2c": 2
+      }
+     },
+     {
+      "root": "('call', 136861952, 136893844)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8285900 returns 0x3000c060",
+      "fields": {
+       "0x30": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c000",
+      "bind": "arg r2 := 0x3000c000",
+      "fields": {
+       "0x7": 4
+      }
+     },
+     {
+      "root": "('call', 136849652, 136893906)",
+      "head": "0x3000c020",
+      "bind": "callee 0x82828f4 returns 0x3000c020",
+      "fields": {
+       "0x30": 4,
+       "0x2c": 2
+      }
+     },
+     {
+      "root": "('call', 136861952, 136893844)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8285900 returns 0x3000c060",
+      "fields": {
+       "0x30": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c000",
+      "bind": "arg r2 := 0x3000c000",
+      "fields": {
+       "0x7": 4
+      }
+     },
+     {
+      "root": "('call', 136849652, 136893906)",
+      "head": "0x3000c020",
+      "bind": "callee 0x82828f4 returns 0x3000c020",
+      "fields": {
+       "0x30": 4,
+       "0x2c": 2
+      }
+     },
+     {
+      "root": "('call', 136861952, 136893844)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8285900 returns 0x3000c060",
+      "fields": {
+       "0x30": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 2)",
+      "head": "0x3000c000",
+      "bind": "arg r2 := 0x3000c000",
+      "fields": {
+       "0x7": 4
+      }
+     },
+     {
+      "root": "('call', 136849652, 136893906)",
+      "head": "0x3000c020",
+      "bind": "callee 0x82828f4 returns 0x3000c020",
+      "fields": {
+       "0x30": 4,
+       "0x2c": 2
+      }
+     },
+     {
+      "root": "('call', 136861952, 136893844)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8285900 returns 0x3000c060",
+      "fields": {
+       "0x30": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 30,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic"
+ },
+ "0x0828db40": {
+  "address": "0x0828db40",
+  "symbol": "func_0828db40",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 12,
+  "baseline_uncovered": [
+   "0x828dba2",
+   "0x828dba6",
+   "0x828dbbe",
+   "0x828dbc8",
+   "0x828dbce"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x828dba2": "callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant)",
+   "0x828dba6": "callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant)",
+   "0x828dbbe": "callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant)",
+   "0x828dbc8": "callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); callee return (target 0x828f63c, site 0x828dbc0)",
+   "0x828dbce": "callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); callee return (target 0x828f63c, site 0x828dbc0)"
+  },
+  "solver": {
+   "0x828dba2": "solved as a unit: 0x828db40 opt0; 0x828db9a opt0",
+   "0x828dba6": "solved as a unit: 0x828db40 opt0; 0x828db9a opt0; 0x828dba2 opt0",
+   "0x828dbbe": "solved as a unit: 0x828db40 opt0; 0x828db9a opt0; 0x828dba2 opt0; 0x828dba6 opt0",
+   "0x828dbc8": "solved as a unit: 0x828db40 opt0; 0x828db9a opt0; 0x828dba2 opt0; 0x828dba6 opt0; 0x828dbbe opt0",
+   "0x828dbce": "solved as a unit: 0x828db40 opt0; 0x828db9a opt0; 0x828dba2 opt0; 0x828dba6 opt0; 0x828dbbe opt0"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x9d": 1,
+       "0x9c": 1,
+       "0x24": 4,
+       "0x8c": 2,
+       "0x9f": 1,
+       "0x2d": 1
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x9d": 1,
+       "0x9c": 1,
+       "0x24": 4,
+       "0x8c": 2,
+       "0x9f": 1,
+       "0x2d": 1
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x9d": 1,
+       "0x9c": 1,
+       "0x24": 4,
+       "0x8c": 2,
+       "0x9f": 1,
+       "0x2d": 1
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x9d": 1,
+       "0x9c": 1,
+       "0x24": 4,
+       "0x8c": 2,
+       "0x9f": 1,
+       "0x2d": 1
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x9d": 1,
+       "0x9c": 1,
+       "0x24": 4,
+       "0x8c": 2,
+       "0x9f": 1,
+       "0x2d": 1
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x9d": 1,
+       "0x9c": 1,
+       "0x24": 4,
+       "0x8c": 2,
+       "0x9f": 1,
+       "0x2d": 1
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 34,
+  "contributing": 3,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic"
+ },
+ "0x082914c8": {
+  "address": "0x082914c8",
+  "symbol": "func_082914c8",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 25,
+  "baseline_uncovered": [
+   "0x829151e",
+   "0x8291526",
+   "0x8291528",
+   "0x8291530",
+   "0x8291538",
+   "0x829153c",
+   "0x8291540",
+   "0x829154c",
+   "0x8291550",
+   "0x8291564",
+   "0x8291596",
+   "0x829159e",
+   "0x82915a8",
+   "0x82915bc",
+   "0x82915c6"
+  ],
+  "uncovered_after": [
+   "0x8291530",
+   "0x8291538",
+   "0x829153c",
+   "0x8291540",
+   "0x829154c",
+   "0x8291550",
+   "0x8291564",
+   "0x8291596",
+   "0x829159e",
+   "0x82915a8",
+   "0x82915bc",
+   "0x82915c6"
+  ],
+  "gating": {
+   "0x829151e": "memory content (seeded, address not constant)",
+   "0x8291526": "memory content (seeded, address not constant)",
+   "0x8291528": "memory content (seeded, address not constant)",
+   "0x8291530": "memory content (seeded, address not constant)",
+   "0x8291538": "memory content (seeded, address not constant)",
+   "0x829153c": "memory content (seeded, address not constant)",
+   "0x8291540": "memory content (seeded, address not constant)",
+   "0x829154c": "memory content (seeded, address not constant)",
+   "0x8291550": "memory content (seeded, address not constant)",
+   "0x8291564": "memory content (seeded, address not constant)",
+   "0x8291596": "memory content (seeded, address not constant)",
+   "0x829159e": "memory content (seeded, address not constant)",
+   "0x82915a8": "memory content (seeded, address not constant)",
+   "0x82915bc": "memory content (seeded, address not constant); callee return (target 0x8291a60, site 0x82915a0)",
+   "0x82915c6": "memory content (seeded, address not constant)"
+  },
+  "solver": {
+   "0x829151e": "solved as a unit: 0x82914c8 opt0; 0x82914f6 opt0; 0x8291508 opt0",
+   "0x8291526": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x8291528": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x8291530": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x8291538": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable",
+   "0x829153c": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable",
+   "0x8291540": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable",
+   "0x829154c": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291540: provenance unk not steerable",
+   "0x8291550": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable",
+   "0x8291564": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291550: provenance unk not steerable",
+   "0x8291596": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291540: provenance unk not steerable; edge 0x829154c: provenance unk not steerable",
+   "0x829159e": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291540: provenance unk not steerable; edge 0x829154c: provenance unk not steerable; edge 0x8291596: provenance unk not steerable",
+   "0x82915a8": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291540: provenance unk not steerable; edge 0x829154c: provenance unk not steerable; edge 0x8291596: provenance unk not steerable",
+   "0x82915bc": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291540: provenance unk not steerable; edge 0x829154c: provenance unk not steerable; edge 0x8291596: provenance unk not steerable",
+   "0x82915c6": "edge 0x829151e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8291530: provenance unk not steerable; edge 0x829153c: provenance unk not steerable; edge 0x8291540: provenance unk not steerable; edge 0x829154c: provenance unk not steerable; edge 0x8291596: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x0": 1,
+       "0x4": 4,
+       "0x8": 4
+      }
+     },
+     {
+      "root": "('call', 136821996, 136910184)",
+      "head": "0x3000c090",
+      "bind": "callee 0x827bcec returns 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x0": 1,
+       "0x4": 4,
+       "0x8": 4
+      }
+     },
+     {
+      "root": "('call', 136821996, 136910184)",
+      "head": "0x3000c090",
+      "bind": "callee 0x827bcec returns 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x0": 1,
+       "0x4": 4,
+       "0x8": 4
+      }
+     },
+     {
+      "root": "('call', 136821996, 136910184)",
+      "head": "0x3000c090",
+      "bind": "callee 0x827bcec returns 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x0": 1,
+       "0x4": 4,
+       "0x8": 4
+      }
+     },
+     {
+      "root": "('call', 136821996, 136910184)",
+      "head": "0x3000c090",
+      "bind": "callee 0x827bcec returns 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x0": 1,
+       "0x4": 4,
+       "0x8": 4
+      }
+     },
+     {
+      "root": "('call', 136821996, 136910184)",
+      "head": "0x3000c090",
+      "bind": "callee 0x827bcec returns 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x0": 1,
+       "0x4": 4,
+       "0x8": 4
+      }
+     },
+     {
+      "root": "('call', 136821996, 136910184)",
+      "head": "0x3000c090",
+      "bind": "callee 0x827bcec returns 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 116,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08291f68": {
+  "address": "0x08291f68",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x08293718": {
+  "address": "0x08293718",
+  "symbol": "func_08293718",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 16,
+  "baseline_uncovered": [
+   "0x82937bc",
+   "0x82937de",
+   "0x8293836"
+  ],
+  "uncovered_after": [
+   "0x82937bc",
+   "0x82937de",
+   "0x8293836"
+  ],
+  "gating": {
+   "0x82937bc": "argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition; memory content (seeded, address not constant)",
+   "0x82937de": "argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition",
+   "0x8293836": "argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition"
+  },
+  "solver": {
+   "0x82937bc": "edge 0x8293772: provenance unk not steerable",
+   "0x82937de": "edge 0x8293772: provenance unk not steerable",
+   "0x8293836": "edge 0x8293772: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1,
+       "0x43": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x2": 2,
+       "0x4": 1,
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136918874)",
+      "head": "0x3000c070",
+      "bind": "callee 0x827bcec returns 0x3000c070",
+      "fields": {
+       "0x3": 1,
+       "0x4": 1,
+       "0x5": 1,
+       "0x6": 1,
+       "0x7": 1,
+       "0x8": 1,
+       "0x9": 1,
+       "0xd": 1,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1,
+       "0x43": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x2": 2,
+       "0x4": 1,
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136918874)",
+      "head": "0x3000c070",
+      "bind": "callee 0x827bcec returns 0x3000c070",
+      "fields": {
+       "0x3": 1,
+       "0x4": 1,
+       "0x5": 1,
+       "0x6": 1,
+       "0x7": 1,
+       "0x8": 1,
+       "0x9": 1,
+       "0xd": 1,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1,
+       "0x43": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x2": 2,
+       "0x4": 1,
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136918874)",
+      "head": "0x3000c070",
+      "bind": "callee 0x827bcec returns 0x3000c070",
+      "fields": {
+       "0x3": 1,
+       "0x4": 1,
+       "0x5": 1,
+       "0x6": 1,
+       "0x7": 1,
+       "0x8": 1,
+       "0x9": 1,
+       "0xd": 1,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1,
+       "0x43": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x2": 2,
+       "0x4": 1,
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136918874)",
+      "head": "0x3000c070",
+      "bind": "callee 0x827bcec returns 0x3000c070",
+      "fields": {
+       "0x3": 1,
+       "0x4": 1,
+       "0x5": 1,
+       "0x6": 1,
+       "0x7": 1,
+       "0x8": 1,
+       "0x9": 1,
+       "0xd": 1,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1,
+       "0x43": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x2": 2,
+       "0x4": 1,
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136918874)",
+      "head": "0x3000c070",
+      "bind": "callee 0x827bcec returns 0x3000c070",
+      "fields": {
+       "0x3": 1,
+       "0x4": 1,
+       "0x5": 1,
+       "0x6": 1,
+       "0x7": 1,
+       "0x8": 1,
+       "0x9": 1,
+       "0xd": 1,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x42": 1,
+       "0x43": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c050",
+      "bind": "arg r1 := 0x3000c050",
+      "fields": {
+       "0x2": 2,
+       "0x4": 1,
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('call', 136821996, 136918874)",
+      "head": "0x3000c070",
+      "bind": "callee 0x827bcec returns 0x3000c070",
+      "fields": {
+       "0x3": 1,
+       "0x4": 1,
+       "0x5": 1,
+       "0x6": 1,
+       "0x7": 1,
+       "0x8": 1,
+       "0x9": 1,
+       "0xd": 1,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 13,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08295798": {
+  "address": "0x08295798",
+  "symbol": "func_08295798",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 36,
+  "baseline_uncovered": [
+   "0x82957fa",
+   "0x8295846",
+   "0x8295878",
+   "0x8295880",
+   "0x8295882",
+   "0x8295888",
+   "0x829588a",
+   "0x82958ae",
+   "0x82958b4",
+   "0x82958be",
+   "0x82958c8",
+   "0x82958dc",
+   "0x82958ea",
+   "0x82958f6",
+   "0x82958fe",
+   "0x829590c",
+   "0x8295914",
+   "0x8295924",
+   "0x8295928",
+   "0x829594c",
+   "0x8295950"
+  ],
+  "uncovered_after": [
+   "0x8295878",
+   "0x8295880",
+   "0x8295882",
+   "0x8295888",
+   "0x82958ae",
+   "0x82958b4",
+   "0x82958f6",
+   "0x8295914",
+   "0x8295924",
+   "0x8295928",
+   "0x829594c"
+  ],
+  "gating": {
+   "0x82957fa": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant)",
+   "0x8295846": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant)",
+   "0x8295878": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant)",
+   "0x8295880": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x826bbac, site 0x8295878)",
+   "0x8295882": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant)",
+   "0x8295888": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant)",
+   "0x829588a": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c)",
+   "0x82958ae": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958b4": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958be": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958c8": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958dc": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958ea": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958f6": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x82958fe": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x829590c": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; callee return (target 0x8279fc0, site 0x8295904)",
+   "0x8295914": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; callee return (target 0x8279fc0, site 0x8295904)",
+   "0x8295924": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x8295928": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x829594c": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+   "0x8295950": "argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance"
+  },
+  "solver": {
+   "0x82957fa": "solved as a unit: 0x8295798 opt0; 0x82957be opt0; 0x82957ca opt0; 0x82957f0 opt0; 0x82957f6 opt0",
+   "0x8295846": "solved as a unit: 0x8295798 opt0; 0x82957be opt0; 0x82957ca opt0; 0x82957f0 opt0",
+   "0x8295878": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable",
+   "0x8295880": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable",
+   "0x8295882": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable",
+   "0x8295888": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable",
+   "0x829588a": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable",
+   "0x82958ae": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment",
+   "0x82958b4": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958ae: no satisfying assignment",
+   "0x82958be": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment",
+   "0x82958c8": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment",
+   "0x82958dc": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment",
+   "0x82958ea": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable",
+   "0x82958f6": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable; edge 0x82958ea: provenance unk not steerable",
+   "0x82958fe": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable",
+   "0x829590c": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable",
+   "0x8295914": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable",
+   "0x8295924": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment",
+   "0x8295928": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment",
+   "0x829594c": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable",
+   "0x8295950": "edge 0x8295804: provenance unk not steerable; edge 0x829584a: provenance unk not steerable; edge 0x829588a: no satisfying assignment; edge 0x82958dc: provenance unk not steerable; edge 0x82958ea: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4,
+       "0xf": 1,
+       "0x8": 2
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c040",
+      "bind": "arg r1 := 0x3000c040",
+      "fields": {
+       "0x0": 1,
+       "0x2": 2,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136846064, 136927324)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8281af0 returns 0x3000c060",
+      "fields": {
+       "0x9": 1,
+       "0xb": 1,
+       "0xa": 1,
+       "0xc": 1
+      }
+     },
+     {
+      "root": "('call', 136930096, 136927542)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8296330 returns 0x3000c080",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1,
+       "0x2": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4,
+       "0xf": 1,
+       "0x8": 2
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c040",
+      "bind": "arg r1 := 0x3000c040",
+      "fields": {
+       "0x0": 1,
+       "0x2": 2,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136846064, 136927324)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8281af0 returns 0x3000c060",
+      "fields": {
+       "0x9": 1,
+       "0xb": 1,
+       "0xa": 1,
+       "0xc": 1
+      }
+     },
+     {
+      "root": "('call', 136930096, 136927542)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8296330 returns 0x3000c080",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1,
+       "0x2": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4,
+       "0xf": 1,
+       "0x8": 2
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c040",
+      "bind": "arg r1 := 0x3000c040",
+      "fields": {
+       "0x0": 1,
+       "0x2": 2,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136846064, 136927324)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8281af0 returns 0x3000c060",
+      "fields": {
+       "0x9": 1,
+       "0xb": 1,
+       "0xa": 1,
+       "0xc": 1
+      }
+     },
+     {
+      "root": "('call', 136930096, 136927542)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8296330 returns 0x3000c080",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1,
+       "0x2": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4,
+       "0xf": 1,
+       "0x8": 2
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c040",
+      "bind": "arg r1 := 0x3000c040",
+      "fields": {
+       "0x0": 1,
+       "0x2": 2,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136846064, 136927324)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8281af0 returns 0x3000c060",
+      "fields": {
+       "0x9": 1,
+       "0xb": 1,
+       "0xa": 1,
+       "0xc": 1
+      }
+     },
+     {
+      "root": "('call', 136930096, 136927542)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8296330 returns 0x3000c080",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1,
+       "0x2": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4,
+       "0xf": 1,
+       "0x8": 2
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c040",
+      "bind": "arg r1 := 0x3000c040",
+      "fields": {
+       "0x0": 1,
+       "0x2": 2,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136846064, 136927324)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8281af0 returns 0x3000c060",
+      "fields": {
+       "0x9": 1,
+       "0xb": 1,
+       "0xa": 1,
+       "0xc": 1
+      }
+     },
+     {
+      "root": "('call', 136930096, 136927542)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8296330 returns 0x3000c080",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1,
+       "0x2": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4,
+       "0xf": 1,
+       "0x8": 2
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c040",
+      "bind": "arg r1 := 0x3000c040",
+      "fields": {
+       "0x0": 1,
+       "0x2": 2,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136846064, 136927324)",
+      "head": "0x3000c060",
+      "bind": "callee 0x8281af0 returns 0x3000c060",
+      "fields": {
+       "0x9": 1,
+       "0xb": 1,
+       "0xa": 1,
+       "0xc": 1
+      }
+     },
+     {
+      "root": "('call', 136930096, 136927542)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8296330 returns 0x3000c080",
+      "fields": {
+       "0x0": 1,
+       "0x1": 1,
+       "0x2": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 118,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08295c10": {
+  "address": "0x08295c10",
+  "symbol": "func_08295c10",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 23,
+  "baseline_uncovered": [
+   "0x8295cd2",
+   "0x8295cee",
+   "0x8295d16",
+   "0x8295d30"
+  ],
+  "uncovered_after": [
+   "0x8295cd2",
+   "0x8295cee",
+   "0x8295d16",
+   "0x8295d30"
+  ],
+  "gating": {
+   "0x8295cd2": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295cee": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295d16": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295d30": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance"
+  },
+  "solver": {
+   "0x8295cd2": "edge 0x8295ccc: no satisfying assignment",
+   "0x8295cee": "edge 0x8295ccc: no satisfying assignment; edge 0x8295cde: no satisfying assignment",
+   "0x8295d16": "edge 0x8295cb0: no satisfying assignment",
+   "0x8295d30": "edge 0x8295d28: no satisfying assignment"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x0": 4,
+       "0x8": 1,
+       "0x9": 1,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c040",
+      "bind": "global slot 0x14241950 := 0x3000c040",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c060",
+      "bind": "arg r0 := 0x3000c060",
+      "fields": {
+       "0x18": 1,
+       "0x14": 2
+      }
+     },
+     {
+      "root": "('call', 136847090, 136928294)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8281ef2 returns 0x3000c080",
+      "fields": {
+       "0xc": 1,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x0": 4,
+       "0x8": 1,
+       "0x9": 1,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c040",
+      "bind": "global slot 0x14241950 := 0x3000c040",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c060",
+      "bind": "arg r0 := 0x3000c060",
+      "fields": {
+       "0x18": 1,
+       "0x14": 2
+      }
+     },
+     {
+      "root": "('call', 136847090, 136928294)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8281ef2 returns 0x3000c080",
+      "fields": {
+       "0xc": 1,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x0": 4,
+       "0x8": 1,
+       "0x9": 1,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c040",
+      "bind": "global slot 0x14241950 := 0x3000c040",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c060",
+      "bind": "arg r0 := 0x3000c060",
+      "fields": {
+       "0x18": 1,
+       "0x14": 2
+      }
+     },
+     {
+      "root": "('call', 136847090, 136928294)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8281ef2 returns 0x3000c080",
+      "fields": {
+       "0xc": 1,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x0": 4,
+       "0x8": 1,
+       "0x9": 1,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c040",
+      "bind": "global slot 0x14241950 := 0x3000c040",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c060",
+      "bind": "arg r0 := 0x3000c060",
+      "fields": {
+       "0x18": 1,
+       "0x14": 2
+      }
+     },
+     {
+      "root": "('call', 136847090, 136928294)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8281ef2 returns 0x3000c080",
+      "fields": {
+       "0xc": 1,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x0": 4,
+       "0x8": 1,
+       "0x9": 1,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c040",
+      "bind": "global slot 0x14241950 := 0x3000c040",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c060",
+      "bind": "arg r0 := 0x3000c060",
+      "fields": {
+       "0x18": 1,
+       "0x14": 2
+      }
+     },
+     {
+      "root": "('call', 136847090, 136928294)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8281ef2 returns 0x3000c080",
+      "fields": {
+       "0xc": 1,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x0": 4,
+       "0x8": 1,
+       "0x9": 1,
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c040",
+      "bind": "global slot 0x14241950 := 0x3000c040",
+      "fields": {
+       "0x0": 4
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c060",
+      "bind": "arg r0 := 0x3000c060",
+      "fields": {
+       "0x18": 1,
+       "0x14": 2
+      }
+     },
+     {
+      "root": "('call', 136847090, 136928294)",
+      "head": "0x3000c080",
+      "bind": "callee 0x8281ef2 returns 0x3000c080",
+      "fields": {
+       "0xc": 1,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 5,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08295eb0": {
+  "address": "0x08295eb0",
+  "symbol": "func_08295eb0",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 10,
+  "baseline_uncovered": [
+   "0x8295ec8"
+  ],
+  "uncovered_after": [
+   "0x8295ec8"
+  ],
+  "gating": {
+   "0x8295ec8": "memory content at 0x1424194c (pokeable)"
+  },
+  "solver": {
+   "0x8295ec8": "edge 0x8295eb0: comparison against a non-constant register (reg-reg) \u2014 not directly solvable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910076)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x1424193c := 0x3000c000",
+      "fields": {
+       "0x8": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0xc": 1,
+       "0x4": 4
+      }
+     }
+    ],
+    "instances": 3,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08296038": {
+  "address": "0x08296038",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x082966b8": {
+  "address": "0x082966b8",
+  "symbol": "func_082966b8",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 11,
+  "baseline_uncovered": [
+   "0x829670e",
+   "0x829673c"
+  ],
+  "uncovered_after": [
+   "0x829670e",
+   "0x829673c"
+  ],
+  "gating": {
+   "0x829670e": "constant-folded condition",
+   "0x829673c": "constant-folded condition; unknown provenance"
+  },
+  "solver": {
+   "0x829670e": "edge 0x82966d2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x829670a: provenance unk not steerable",
+   "0x829673c": "edge 0x82966d2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x8296712: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241950 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241950 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241950 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241950 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241950 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337910096)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14241950 := 0x3000c000",
+      "fields": {
+       "0x0": 4
+      }
+     }
+    ],
+    "instances": 1,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x082ca248": {
+  "address": "0x082ca248",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x082ca914": {
+  "address": "0x082ca914",
+  "error": "exit 1: rkspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1251, in <module>\n    main()\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1098, in main\n    solve_block(u, True)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 1047, in solve_block\n    plan, ov, pk = assemble(edges, chosen, seed_ctx)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cp_recovery.py\", line 870, in assemble\n    opts = edge[\"options\"]\n           ~~~~^^^^^^^^^^^\nKeyError: 'options'\n"
+ },
+ "0x082dabdc": {
+  "address": "0x082dabdc",
+  "symbol": "func_082dabdc",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 39,
+  "baseline_uncovered": [
+   "0x82dacf4"
+  ],
+  "uncovered_after": [
+   "0x82dacf4"
+  ],
+  "gating": {
+   "0x82dacf4": "flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; memory content (seeded, address not constant); memory content at 0x14245cbe (pokeable)"
+  },
+  "solver": {
+   "0x82dacf4": "edge 0x82dabdc: flags set outside analysed span; edge 0x82dac52: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82dac7c: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82dac9e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82dacb8: comparison against a non-constant register (reg-reg) \u2014 not directly solvable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245cb0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0xe": 1,
+       "0xc": 1,
+       "0x11": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0x4": 4,
+       "0xf7": 1,
+       "0xc": 4,
+       "0x0": 1,
+       "0x62": 1,
+       "0x58": 4,
+       "0x164": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245cb0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0xe": 1,
+       "0xc": 1,
+       "0x11": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0x4": 4,
+       "0xf7": 1,
+       "0xc": 4,
+       "0x0": 1,
+       "0x62": 1,
+       "0x58": 4,
+       "0x164": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245cb0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0xe": 1,
+       "0xc": 1,
+       "0x11": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0x4": 4,
+       "0xf7": 1,
+       "0xc": 4,
+       "0x0": 1,
+       "0x62": 1,
+       "0x58": 4,
+       "0x164": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245cb0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0xe": 1,
+       "0xc": 1,
+       "0x11": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0x4": 4,
+       "0xf7": 1,
+       "0xc": 4,
+       "0x0": 1,
+       "0x62": 1,
+       "0x58": 4,
+       "0x164": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245cb0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0xe": 1,
+       "0xc": 1,
+       "0x11": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0x4": 4,
+       "0xf7": 1,
+       "0xc": 4,
+       "0x0": 1,
+       "0x62": 1,
+       "0x58": 4,
+       "0x164": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245cb0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0xe": 1,
+       "0xc": 1,
+       "0x11": 1,
+       "0x10": 1
+      }
+     },
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c020",
+      "bind": "arg r0 := 0x3000c020",
+      "fields": {
+       "0x4": 4,
+       "0xf7": 1,
+       "0xc": 4,
+       "0x0": 1,
+       "0x62": 1,
+       "0x58": 4,
+       "0x164": 4
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x082db0b4": {
+  "address": "0x082db0b4",
+  "symbol": "func_082db0b4",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 61,
+  "baseline_uncovered": [
+   "0x82db188",
+   "0x82db3e4",
+   "0x82db3f4",
+   "0x82db3f8",
+   "0x82db40a",
+   "0x82db41e",
+   "0x82db436",
+   "0x82db486",
+   "0x82db4b4",
+   "0x82db4de",
+   "0x82db4f0",
+   "0x82db4fc"
+  ],
+  "uncovered_after": [
+   "0x82db188",
+   "0x82db3e4",
+   "0x82db3f4",
+   "0x82db3f8",
+   "0x82db40a",
+   "0x82db41e",
+   "0x82db436",
+   "0x82db486",
+   "0x82db4b4",
+   "0x82db4de",
+   "0x82db4f0",
+   "0x82db4fc"
+  ],
+  "gating": {
+   "0x82db188": "memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable)",
+   "0x82db3e4": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable)",
+   "0x82db3f4": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
+   "0x82db3f8": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
+   "0x82db40a": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
+   "0x82db41e": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
+   "0x82db436": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant)",
+   "0x82db486": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
+   "0x82db4b4": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable)",
+   "0x82db4de": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable)",
+   "0x82db4f0": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8)",
+   "0x82db4fc": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8)"
+  },
+  "solver": {
+   "0x82db188": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db0da: provenance ptr not steerable; provenance unk not steerable; field of unseedable root ('addr', 67263384); edge 0x82db130: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db144: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db14a: provenance ptr not steerable; provenance unk not steerable; field of unseedable root ('addr', 67263384); edge 0x82db182: provenance unk not steerable",
+   "0x82db3e4": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d8: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range)",
+   "0x82db3f4": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d8: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range)",
+   "0x82db3f8": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d8: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range)",
+   "0x82db40a": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d8: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3f8: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82db41e": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d8: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3f8: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82db40a: provenance unk not steerable",
+   "0x82db436": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db426: provenance unk not steerable; edge 0x82db42c: provenance unk not steerable; field of unseedable root ('addr', 67263384); provenance ptr not steerable",
+   "0x82db486": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d8: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3f8: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82db4b4": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db426: provenance unk not steerable; edge 0x82db42c: provenance unk not steerable; field of unseedable root ('addr', 67263384); provenance ptr not steerable; edge 0x82db446: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+   "0x82db4de": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db426: provenance unk not steerable; edge 0x82db42c: provenance unk not steerable; field of unseedable root ('addr', 67263384); provenance ptr not steerable; edge 0x82db446: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82db4d8: provenance unk not steerable",
+   "0x82db4f0": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db426: provenance unk not steerable; edge 0x82db42c: provenance unk not steerable; field of unseedable root ('addr', 67263384); provenance ptr not steerable; edge 0x82db446: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82db4d8: provenance unk not steerable",
+   "0x82db4fc": "edge 0x82db0b4: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db3d4: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db426: provenance unk not steerable; edge 0x82db42c: provenance unk not steerable; field of unseedable root ('addr', 67263384); provenance ptr not steerable; edge 0x82db446: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82db4d8: provenance unk not steerable"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337677192)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14208b88 := 0x3000c000",
+      "fields": {
+       "0x24": 2,
+       "0x26": 2
+      }
+     },
+     {
+      "root": "('addr', 337677360)",
+      "head": "0x3000c030",
+      "bind": "global slot 0x14208c30 := 0x3000c030",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c050",
+      "bind": "global slot 0x14245c59 := 0x3000c050",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927322)",
+      "head": "0x3000c070",
+      "bind": "global slot 0x14245c9a := 0x3000c070",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927323)",
+      "head": "0x3000c090",
+      "bind": "global slot 0x14245c9b := 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c0b0",
+      "bind": "global slot 0x14245cb0 := 0x3000c0b0",
+      "fields": {
+       "0xb": 1
+      }
+     },
+     {
+      "root": "('call', 137401968, 137212900)",
+      "head": "0x3000c0d0",
+      "bind": "callee 0x8309670 returns 0x3000c0d0",
+      "fields": {
+       "0xc": 1,
+       "0xe": 2,
+       "0x0": 2,
+       "0xb": 1
+      }
+     }
+    ],
+    "instances": 7,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337677192)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14208b88 := 0x3000c000",
+      "fields": {
+       "0x24": 2,
+       "0x26": 2
+      }
+     },
+     {
+      "root": "('addr', 337677360)",
+      "head": "0x3000c030",
+      "bind": "global slot 0x14208c30 := 0x3000c030",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c050",
+      "bind": "global slot 0x14245c59 := 0x3000c050",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927322)",
+      "head": "0x3000c070",
+      "bind": "global slot 0x14245c9a := 0x3000c070",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927323)",
+      "head": "0x3000c090",
+      "bind": "global slot 0x14245c9b := 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c0b0",
+      "bind": "global slot 0x14245cb0 := 0x3000c0b0",
+      "fields": {
+       "0xb": 1
+      }
+     },
+     {
+      "root": "('call', 137401968, 137212900)",
+      "head": "0x3000c0d0",
+      "bind": "callee 0x8309670 returns 0x3000c0d0",
+      "fields": {
+       "0xc": 1,
+       "0xe": 2,
+       "0x0": 2,
+       "0xb": 1
+      }
+     }
+    ],
+    "instances": 7,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337677192)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14208b88 := 0x3000c000",
+      "fields": {
+       "0x24": 2,
+       "0x26": 2
+      }
+     },
+     {
+      "root": "('addr', 337677360)",
+      "head": "0x3000c030",
+      "bind": "global slot 0x14208c30 := 0x3000c030",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c050",
+      "bind": "global slot 0x14245c59 := 0x3000c050",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927322)",
+      "head": "0x3000c070",
+      "bind": "global slot 0x14245c9a := 0x3000c070",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927323)",
+      "head": "0x3000c090",
+      "bind": "global slot 0x14245c9b := 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c0b0",
+      "bind": "global slot 0x14245cb0 := 0x3000c0b0",
+      "fields": {
+       "0xb": 1
+      }
+     },
+     {
+      "root": "('call', 137401968, 137212900)",
+      "head": "0x3000c0d0",
+      "bind": "callee 0x8309670 returns 0x3000c0d0",
+      "fields": {
+       "0xc": 1,
+       "0xe": 2,
+       "0x0": 2,
+       "0xb": 1
+      }
+     }
+    ],
+    "instances": 7,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337677192)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14208b88 := 0x3000c000",
+      "fields": {
+       "0x24": 2,
+       "0x26": 2
+      }
+     },
+     {
+      "root": "('addr', 337677360)",
+      "head": "0x3000c030",
+      "bind": "global slot 0x14208c30 := 0x3000c030",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c050",
+      "bind": "global slot 0x14245c59 := 0x3000c050",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927322)",
+      "head": "0x3000c070",
+      "bind": "global slot 0x14245c9a := 0x3000c070",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927323)",
+      "head": "0x3000c090",
+      "bind": "global slot 0x14245c9b := 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c0b0",
+      "bind": "global slot 0x14245cb0 := 0x3000c0b0",
+      "fields": {
+       "0xb": 1
+      }
+     },
+     {
+      "root": "('call', 137401968, 137212900)",
+      "head": "0x3000c0d0",
+      "bind": "callee 0x8309670 returns 0x3000c0d0",
+      "fields": {
+       "0xc": 1,
+       "0xe": 2,
+       "0x0": 2,
+       "0xb": 1
+      }
+     }
+    ],
+    "instances": 7,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337677192)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14208b88 := 0x3000c000",
+      "fields": {
+       "0x24": 2,
+       "0x26": 2
+      }
+     },
+     {
+      "root": "('addr', 337677360)",
+      "head": "0x3000c030",
+      "bind": "global slot 0x14208c30 := 0x3000c030",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c050",
+      "bind": "global slot 0x14245c59 := 0x3000c050",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927322)",
+      "head": "0x3000c070",
+      "bind": "global slot 0x14245c9a := 0x3000c070",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927323)",
+      "head": "0x3000c090",
+      "bind": "global slot 0x14245c9b := 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c0b0",
+      "bind": "global slot 0x14245cb0 := 0x3000c0b0",
+      "fields": {
+       "0xb": 1
+      }
+     },
+     {
+      "root": "('call', 137401968, 137212900)",
+      "head": "0x3000c0d0",
+      "bind": "callee 0x8309670 returns 0x3000c0d0",
+      "fields": {
+       "0xc": 1,
+       "0xe": 2,
+       "0x0": 2,
+       "0xb": 1
+      }
+     }
+    ],
+    "instances": 7,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337677192)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14208b88 := 0x3000c000",
+      "fields": {
+       "0x24": 2,
+       "0x26": 2
+      }
+     },
+     {
+      "root": "('addr', 337677360)",
+      "head": "0x3000c030",
+      "bind": "global slot 0x14208c30 := 0x3000c030",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c050",
+      "bind": "global slot 0x14245c59 := 0x3000c050",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927322)",
+      "head": "0x3000c070",
+      "bind": "global slot 0x14245c9a := 0x3000c070",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927323)",
+      "head": "0x3000c090",
+      "bind": "global slot 0x14245c9b := 0x3000c090",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927344)",
+      "head": "0x3000c0b0",
+      "bind": "global slot 0x14245cb0 := 0x3000c0b0",
+      "fields": {
+       "0xb": 1
+      }
+     },
+     {
+      "root": "('call', 137401968, 137212900)",
+      "head": "0x3000c0d0",
+      "bind": "callee 0x8309670 returns 0x3000c0d0",
+      "fields": {
+       "0xc": 1,
+       "0xe": 2,
+       "0x0": 2,
+       "0xb": 1
+      }
+     }
+    ],
+    "instances": 7,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x082db53c": {
+  "address": "0x082db53c",
+  "symbol": "func_082db53c",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 41,
+  "baseline_uncovered": [
+   "0x82db75e",
+   "0x82db8ea"
+  ],
+  "uncovered_after": [
+   "0x82db75e",
+   "0x82db8ea"
+  ],
+  "gating": {
+   "0x82db75e": "memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); callee return (target 0x830a370, site 0x82db756)",
+   "0x82db8ea": "memory content at 0x402447c (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x8309d30, site 0x82db8e2)"
+  },
+  "solver": {
+   "0x82db75e": "edge 0x82db53c: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db6ac: field of unseedable root ('addr', 67263384); provenance ptr not steerable; provenance unk not steerable; edge 0x82db6ee: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db722: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable",
+   "0x82db8ea": "edge 0x82db53c: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db868: field of unseedable root ('addr', 67263384); provenance ptr not steerable; provenance unk not steerable; edge 0x82db88e: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db8c4: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range)"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245c59 := 0x3000c000",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927320)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14245c98 := 0x3000c020",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 137405296, 137213782)",
+      "head": "0x3000c040",
+      "bind": "callee 0x830a370 returns 0x3000c040",
+      "fields": {
+       "0x0": 2,
+       "0x10": 2,
+       "0xe": 2,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245c59 := 0x3000c000",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927320)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14245c98 := 0x3000c020",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 137405296, 137213782)",
+      "head": "0x3000c040",
+      "bind": "callee 0x830a370 returns 0x3000c040",
+      "fields": {
+       "0x0": 2,
+       "0x10": 2,
+       "0xe": 2,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245c59 := 0x3000c000",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927320)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14245c98 := 0x3000c020",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 137405296, 137213782)",
+      "head": "0x3000c040",
+      "bind": "callee 0x830a370 returns 0x3000c040",
+      "fields": {
+       "0x0": 2,
+       "0x10": 2,
+       "0xe": 2,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245c59 := 0x3000c000",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927320)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14245c98 := 0x3000c020",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 137405296, 137213782)",
+      "head": "0x3000c040",
+      "bind": "callee 0x830a370 returns 0x3000c040",
+      "fields": {
+       "0x0": 2,
+       "0x10": 2,
+       "0xe": 2,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245c59 := 0x3000c000",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927320)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14245c98 := 0x3000c020",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 137405296, 137213782)",
+      "head": "0x3000c040",
+      "bind": "callee 0x830a370 returns 0x3000c040",
+      "fields": {
+       "0x0": 2,
+       "0x10": 2,
+       "0xe": 2,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337927257)",
+      "head": "0x3000c000",
+      "bind": "global slot 0x14245c59 := 0x3000c000",
+      "fields": {
+       "0x0": 1
+      }
+     },
+     {
+      "root": "('addr', 337927320)",
+      "head": "0x3000c020",
+      "bind": "global slot 0x14245c98 := 0x3000c020",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 137405296, 137213782)",
+      "head": "0x3000c040",
+      "bind": "callee 0x830a370 returns 0x3000c040",
+      "fields": {
+       "0x0": 2,
+       "0x10": 2,
+       "0xe": 2,
+       "0xd": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ }
+}

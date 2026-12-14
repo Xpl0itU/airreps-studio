@@ -1,0 +1,6 @@
+{
+ "0x08296754": {
+  "address": "0x08296754",
+  "error": "exit 1: e(rec)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/steer_recovery.py\", line 792, in build_candidate\n    obj = cprobe.compile_obj(cfg, src, opt, f\"ca_{symbol}_{cname}\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cprobe.py\", line 103, in compile_obj\n    run(cmd)\n  File \"/home/hatch/workspace/airreps/work/decomp/cwork/tools/cprobe.py\", line 93, in run\n    raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1]\nRuntimeError: compilation terminated.\n"
+ }
+}

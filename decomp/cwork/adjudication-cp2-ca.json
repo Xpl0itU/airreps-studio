@@ -1,0 +1,832 @@
+{
+ "0x08275c98": {
+  "address": "0x08275c98",
+  "symbol": "func_08275c98",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 8,
+  "baseline_uncovered": [
+   "0x8275cee"
+  ],
+  "uncovered_after": [
+   "0x8275cee"
+  ],
+  "gating": {
+   "0x8275cee": "callee return (target 0x8281ef2, site 0x8275caa); callee return (target 0x8274f34, site 0x8275cc0); callee return (target 0x82953fc, site 0x8275cce); memory content (seeded, address not constant)"
+  },
+  "solver": {
+   "0x8275cee": "combination space exhausted (90 cap not reached); diverging edge at 0x8275ce4"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x14241518",
+      "bind": "global object in place at 0x14241518",
+      "fields": {
+       "0x170": 4,
+       "0x1c1": 1
+      }
+     },
+     {
+      "root": "('call', 136793908, 136797376)",
+      "head": "0x3000c000",
+      "bind": "callee 0x8274f34 returns 0x3000c000",
+      "fields": {
+       "0x14": 2,
+       "0x19": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x14241518",
+      "bind": "global object in place at 0x14241518",
+      "fields": {
+       "0x170": 4,
+       "0x1c1": 1
+      }
+     },
+     {
+      "root": "('call', 136793908, 136797376)",
+      "head": "0x3000c000",
+      "bind": "callee 0x8274f34 returns 0x3000c000",
+      "fields": {
+       "0x14": 2,
+       "0x19": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x14241518",
+      "bind": "global object in place at 0x14241518",
+      "fields": {
+       "0x170": 4,
+       "0x1c1": 1
+      }
+     },
+     {
+      "root": "('call', 136793908, 136797376)",
+      "head": "0x3000c000",
+      "bind": "callee 0x8274f34 returns 0x3000c000",
+      "fields": {
+       "0x14": 2,
+       "0x19": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x14241518",
+      "bind": "global object in place at 0x14241518",
+      "fields": {
+       "0x170": 4,
+       "0x1c1": 1
+      }
+     },
+     {
+      "root": "('call', 136793908, 136797376)",
+      "head": "0x3000c000",
+      "bind": "callee 0x8274f34 returns 0x3000c000",
+      "fields": {
+       "0x14": 2,
+       "0x19": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x14241518",
+      "bind": "global object in place at 0x14241518",
+      "fields": {
+       "0x170": 4,
+       "0x1c1": 1
+      }
+     },
+     {
+      "root": "('call', 136793908, 136797376)",
+      "head": "0x3000c000",
+      "bind": "callee 0x8274f34 returns 0x3000c000",
+      "fields": {
+       "0x14": 2,
+       "0x19": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909016)",
+      "head": "0x14241518",
+      "bind": "global object in place at 0x14241518",
+      "fields": {
+       "0x170": 4,
+       "0x1c1": 1
+      }
+     },
+     {
+      "root": "('call', 136793908, 136797376)",
+      "head": "0x3000c000",
+      "bind": "callee 0x8274f34 returns 0x3000c000",
+      "fields": {
+       "0x14": 2,
+       "0x19": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 378,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x082776ec": {
+  "address": "0x082776ec",
+  "symbol": "func_082776ec",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x827771a"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x827771a": "argument r1; callee return (target 0x8275274, site 0x8277710)"
+  },
+  "solver": {
+   "0x827771a": "solved as a unit: 0x82776ec opt0; 0x827770e opt1"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x16": 2
+      }
+     },
+     {
+      "root": "('call', 136794740, 136804112)",
+      "head": "0x3000c020",
+      "bind": "callee 0x8275274 returns 0x3000c020",
+      "fields": {
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x16": 2
+      }
+     },
+     {
+      "root": "('call', 136794740, 136804112)",
+      "head": "0x3000c020",
+      "bind": "callee 0x8275274 returns 0x3000c020",
+      "fields": {
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x16": 2
+      }
+     },
+     {
+      "root": "('call', 136794740, 136804112)",
+      "head": "0x3000c020",
+      "bind": "callee 0x8275274 returns 0x3000c020",
+      "fields": {
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x16": 2
+      }
+     },
+     {
+      "root": "('call', 136794740, 136804112)",
+      "head": "0x3000c020",
+      "bind": "callee 0x8275274 returns 0x3000c020",
+      "fields": {
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x16": 2
+      }
+     },
+     {
+      "root": "('call', 136794740, 136804112)",
+      "head": "0x3000c020",
+      "bind": "callee 0x8275274 returns 0x3000c020",
+      "fields": {
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0x16": 2
+      }
+     },
+     {
+      "root": "('call', 136794740, 136804112)",
+      "head": "0x3000c020",
+      "bind": "callee 0x8275274 returns 0x3000c020",
+      "fields": {
+       "0x16": 2
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 28,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 1,
+  "frame_delta": 1048,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic"
+ },
+ "0x0827cd28": {
+  "address": "0x0827cd28",
+  "symbol": "func_0827cd28",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x827cd66"
+  ],
+  "uncovered_after": [
+   "0x827cd66"
+  ],
+  "gating": {
+   "0x827cd66": "argument r0; callee return (target 0x82752bc, site 0x827cd40); memory content (seeded, address not constant); constant-folded condition"
+  },
+  "solver": {
+   "0x827cd66": "combination search hit the run budget; last divergence at 0x827cd62"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909000)",
+      "head": "0x14241508",
+      "bind": "global object in place at 0x14241508",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 136794812, 136826176)",
+      "head": "0x3000c000",
+      "bind": "callee 0x82752bc returns 0x3000c000",
+      "fields": {
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136815384, 136826238)",
+      "head": "0x3000c040",
+      "bind": "callee 0x827a318 returns 0x3000c040",
+      "fields": {
+       "0x2": 2,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909000)",
+      "head": "0x14241508",
+      "bind": "global object in place at 0x14241508",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 136794812, 136826176)",
+      "head": "0x3000c000",
+      "bind": "callee 0x82752bc returns 0x3000c000",
+      "fields": {
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136815384, 136826238)",
+      "head": "0x3000c040",
+      "bind": "callee 0x827a318 returns 0x3000c040",
+      "fields": {
+       "0x2": 2,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909000)",
+      "head": "0x14241508",
+      "bind": "global object in place at 0x14241508",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 136794812, 136826176)",
+      "head": "0x3000c000",
+      "bind": "callee 0x82752bc returns 0x3000c000",
+      "fields": {
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136815384, 136826238)",
+      "head": "0x3000c040",
+      "bind": "callee 0x827a318 returns 0x3000c040",
+      "fields": {
+       "0x2": 2,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909000)",
+      "head": "0x14241508",
+      "bind": "global object in place at 0x14241508",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 136794812, 136826176)",
+      "head": "0x3000c000",
+      "bind": "callee 0x82752bc returns 0x3000c000",
+      "fields": {
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136815384, 136826238)",
+      "head": "0x3000c040",
+      "bind": "callee 0x827a318 returns 0x3000c040",
+      "fields": {
+       "0x2": 2,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('addr', 337909000)",
+      "head": "0x14241508",
+      "bind": "global object in place at 0x14241508",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 136794812, 136826176)",
+      "head": "0x3000c000",
+      "bind": "callee 0x82752bc returns 0x3000c000",
+      "fields": {
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136815384, 136826238)",
+      "head": "0x3000c040",
+      "bind": "callee 0x827a318 returns 0x3000c040",
+      "fields": {
+       "0x2": 2,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('addr', 337909000)",
+      "head": "0x14241508",
+      "bind": "global object in place at 0x14241508",
+      "fields": {
+       "0x0": 2
+      }
+     },
+     {
+      "root": "('call', 136794812, 136826176)",
+      "head": "0x3000c000",
+      "bind": "callee 0x82752bc returns 0x3000c000",
+      "fields": {
+       "0x4": 4
+      }
+     },
+     {
+      "root": "('call', 136815384, 136826238)",
+      "head": "0x3000c040",
+      "bind": "callee 0x827a318 returns 0x3000c040",
+      "fields": {
+       "0x2": 2,
+       "0x0": 1
+      }
+     }
+    ],
+    "instances": 4,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 716,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x0829598c": {
+  "address": "0x0829598c",
+  "symbol": "func_0829598c",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 13,
+  "baseline_uncovered": [
+   "0x82959de"
+  ],
+  "uncovered_after": [
+   "0x82959de"
+  ],
+  "gating": {
+   "0x82959de": "flags set outside analysed span; memory content (seeded, address not constant); argument r1"
+  },
+  "solver": {
+   "0x82959de": "combination search hit the run budget; last divergence at 0x82959d8"
+  },
+  "seeds": [
+   {
+    "chain_len": 2,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0x10": 1,
+       "0x11": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c020",
+      "bind": "arg r1 := 0x3000c020",
+      "fields": {
+       "0x2": 1,
+       "0x3": 1,
+       "0x0": 1,
+       "0x1": 1,
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 2,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0x10": 1,
+       "0x11": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c020",
+      "bind": "arg r1 := 0x3000c020",
+      "fields": {
+       "0x2": 1,
+       "0x3": 1,
+       "0x0": 1,
+       "0x1": 1,
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0x10": 1,
+       "0x11": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c020",
+      "bind": "arg r1 := 0x3000c020",
+      "fields": {
+       "0x2": 1,
+       "0x3": 1,
+       "0x0": 1,
+       "0x1": 1,
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 3,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0x10": 1,
+       "0x11": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c020",
+      "bind": "arg r1 := 0x3000c020",
+      "fields": {
+       "0x2": 1,
+       "0x3": 1,
+       "0x0": 1,
+       "0x1": 1,
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "zero",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0x10": 1,
+       "0x11": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c020",
+      "bind": "arg r1 := 0x3000c020",
+      "fields": {
+       "0x2": 1,
+       "0x3": 1,
+       "0x0": 1,
+       "0x1": 1,
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   },
+   {
+    "chain_len": 1,
+    "fill": "seq",
+    "nodes": [
+     {
+      "root": "('arg', 0)",
+      "head": "0x3000c000",
+      "bind": "arg r0 := 0x3000c000",
+      "fields": {
+       "0xf": 1,
+       "0x10": 1,
+       "0x11": 1
+      }
+     },
+     {
+      "root": "('arg', 1)",
+      "head": "0x3000c020",
+      "bind": "arg r1 := 0x3000c020",
+      "fields": {
+       "0x2": 1,
+       "0x3": 1,
+       "0x0": 1,
+       "0x1": 1,
+       "0x4": 1
+      }
+     }
+    ],
+    "instances": 2,
+    "field_values": {}
+   }
+  ],
+  "coverage_runs": 114,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 8,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ },
+ "0x08296754": {
+  "address": "0x08296754",
+  "symbol": "func_08296754",
+  "machinery": [
+   "valid-object seeds",
+   "combination-aware directed search"
+  ],
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x829677c"
+  ],
+  "uncovered_after": [
+   "0x829677c"
+  ],
+  "gating": {
+   "0x829677c": "constant-folded condition; memory content at 0x832e324 (pokeable)"
+  },
+  "solver": {
+   "0x829677c": "edge 0x8296776: reg-reg comparison solved by fixing one side"
+  },
+  "seeds": [],
+  "coverage_runs": 90,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete"
+ }
+}
