@@ -930,6 +930,13 @@ export function FirmwareTab() {
         dualSideData && yfy.info.peer
           ? await (async () => {
               const agentSide = await yfy.race.getAudioChannel(1500);
+              if (!agentSide) {
+                // Never guess: writing the left image to the right bud (or the
+                // reverse) is not recoverable from the app.
+                throw new Error(
+                  "Could not tell whether the connected earbud is left or right. Nothing was written. Reconnect and try again.",
+                );
+              }
               const agentBytes =
                 agentSide === "right" ? dualSideData.right : dualSideData.left;
               const partnerBytes =
@@ -942,13 +949,8 @@ export function FirmwareTab() {
                 {
                   signal: ctrl.signal,
                   onProgress: flashOpts.onProgress,
-                  agentLabel: agentSide ? `${agentSide} bud` : "primary bud",
-                  partnerLabel:
-                    agentSide === "right"
-                      ? "left bud"
-                      : agentSide === "left"
-                        ? "right bud"
-                        : "partner bud",
+                  agentLabel: `${agentSide} bud`,
+                  partnerLabel: agentSide === "right" ? "left bud" : "right bud",
                 },
               );
             })()

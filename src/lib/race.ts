@@ -633,7 +633,10 @@ export class RaceClient {
         timeoutMs,
       );
       if (resp.payload.length >= 2 && resp.payload[0] === 0) {
-        return resp.payload[1] === 1 ? "right" : "left";
+        // Only 0 and 1 are defined. Anything else falls through to the NVKEY
+        // probe instead of being reported as "left".
+        if (resp.payload[1] === 1) return "right";
+        if (resp.payload[1] === 0) return "left";
       }
     } catch {
       // Try AB1562 NVKEY 0xF2B5 below

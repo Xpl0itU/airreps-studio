@@ -865,3 +865,32 @@ describe("AB157x vs AB1562 PEQ persistence & biquad sign convention", () => {
     await race.close();
   });
 });
+
+describe("RaceClient.getAudioChannel side detection", () => {
+  it("reports left/right only for the defined values 0 and 1", async () => {
+    for (const [value, expected] of [[0, "left"], [1, "right"]] as const) {
+      const transport = new MockRaceTransport();
+      const race = new RaceClient(transport);
+      transport.customHandler = (f, emit) => {
+        if (f.cmd !== RACE_CMD.GET_AUDIO_CHANNEL) return false;
+        emit(buildRaceFrame(f.cmd, new Uint8Array([0, value]), RACE_TYPE_RESPONSE));
+        return true;
+      };
+      expect(await race.getAudioChannel(50)).toBe(expected);
+      await race.close();
+    }
+  });
+
+  it("returns null instead of guessing left for an undefined channel value", async () => {
+    const transport = new MockRaceTransport();
+    const race = new RaceClient(transport);
+    transport.customHandler = (f, emit) => {
+      if (f.cmd !== RACE_CMD.GET_AUDIO_CHANNEL) return false;
+      emit(buildRaceFrame(f.cmd, new Uint8Array([0, 7]), RACE_TYPE_RESPONSE));
+      return true;
+    };
+    // No 0xF2B5 record on this mock, so the NVKEY fallback cannot decide either.
+    expect(await race.getAudioChannel(50)).toBeNull();
+    await race.close();
+  });
+});
