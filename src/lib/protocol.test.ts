@@ -32,6 +32,8 @@ import {
   YfyDevice,
   buildSetSettingFrame,
   parseYfySettings,
+  parseYfyCheckDevice,
+  parseYfyStatusEvent,
 } from "./yfy";
 import {
   CURATED_PRESETS,
@@ -186,6 +188,66 @@ describe("YFY device controller & safety gates", () => {
       /compatibility gate/i,
     );
     await race.close();
+  });
+});
+
+describe("865.10 YFY handler shapes (decoded from the S865 firmware)", () => {
+  // CHECK_DEVICE response built at 0x081f9c98: [09, FB08, AD, 63, 63, 21, case, 1B|20|80, 00, ...].
+  const CHECK_86510 = fromHex("09 94 ad 63 63 21 01 bb 00 54 58 4c 00");
+  // GET_SETTINGS response built at 0x081f9d7c (39 bytes). Hard-coded: [4]=2, [5]=1, [12..15]=1,
+  // [21]=0, [24]=[25]=0, [27..29]=FF, [31]=[32]=FF, [35]=[36]=FF, [37]=[38]=0.
+  const GET_86510 = fromHex(
+    "0a 01 00 00 02 01 02 02 01 02 30 00 01 01 01 01 01 4b 4b 11 03 00 01 01 00 00 00 ff ff ff 00 ff ff 01 10 ff ff 00 00",
+  );
+
+  it("reports no EMP capability, new protocol and in-ear detection on 865.10", () => {
+    const caps = parseYfyCheckDevice(CHECK_86510)!;
+    expect(caps.projectId).toBe(0x94);
+    expect(caps.useNewProtocol).toBe(true);
+    expect(caps.emp).toBe(false); // flags2 bit 2 is never set by this build
+    expect(caps.inEarDetection).toBe(true);
+    expect(caps.fiveTap).toBe(false);
+    expect(caps.pressSensitivity).toBe(true);
+    expect(caps.pressTiming).toBe(true);
+    expect(caps.windSensitivity).toBe(true);
+    expect(caps.flyccPopup).toBe(true);
+  });
+
+  it("parses the real 39-byte 865.10 settings array at FlyCC offsets", () => {
+    expect(GET_86510.length).toBe(39);
+    const caps = parseYfyCheckDevice(CHECK_86510)!;
+    const s = parseYfySettings(GET_86510, caps)!;
+    expect(s.headTrackingSupported).toBe(true);
+    expect(s.headTracking).toBe("fixed"); // byte 20 = 3
+    expect(s.eqPresetCount).toBe(3);
+    expect(s.eqPresetIndex).toBe(0);
+    expect(s.empSwitchSupported).toBe(false); // byte 36 = 0xFF
+    expect(s.empEnabled).toBeNull();
+    expect(s.empModeSupported).toBe(false); // byte 21 = 0 but CHECK_DEVICE flags2 bit 2 = 0
+    expect(s.pressSensitivityL).toBe(75);
+    expect(s.pressSensitivityR).toBe(75);
+    expect(s.pressSpeed).toBe(1);
+    expect(s.holdDuration).toBe(1);
+    expect(s.inEarSensitivitySupported).toBe(false);
+    expect(s.leftRightAdaptSupported).toBe(false);
+    expect(s.adaptiveAncSupported).toBe(false);
+    expect(s.vividTransparencySupported).toBe(false);
+    expect(s.digitalCrownSupported).toBe(false);
+    expect(s.ancButtonSupported).toBe(false);
+    expect(s.maxColorSupported).toBe(false);
+    expect(s.conversationAwarenessSupported).toBe(true);
+    expect(s.conversationAwareness).toBe(true);
+    expect(s.headGesturesSupported).toBe(true);
+    expect(s.headGestures).toBe(true);
+    expect(s.touchWhileWornSupported).toBe(true);
+    expect(s.caseChimeSupported).toBe(true);
+    expect(s.fiveTapSupported).toBe(false);
+  });
+
+  it("does not turn a head-tracking wear push into an ANC / game / EMP patch", () => {
+    expect(parseYfyStatusEvent(fromHex("0d 03 11"))).toBeNull();
+    expect(parseYfyStatusEvent(fromHex("0d 09 01"))).toEqual({ empEnabled: true });
+    expect(parseYfyStatusEvent(fromHex("0d 08 03"))).toEqual({ ancMode: "transparency" });
   });
 });
 

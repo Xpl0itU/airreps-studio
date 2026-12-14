@@ -22,6 +22,9 @@ import {
   encodeA2dpLatency,
   encodeAncStatusNvkey,
   encodeChimeVolume,
+  isAb157xA2dpLatencyLayout,
+  isAb157xAncStatusLayout,
+  isAb157xChimeVolumeLayout,
   isValidA2dpLatencyMs,
   parseA2dpLatency,
   parseAncRuntimeGain,
@@ -30,6 +33,7 @@ import {
   parseEnvironmentDetectionPayload,
   parseLeakageDetectionResult,
   parseWindInfoPayload,
+  promptGainDbForPercent,
   readA2dpLatency,
   readAncRuntimeGain,
   readChimeVolume,
@@ -62,6 +66,7 @@ import {
   type RaceFrame,
   RaceStreamParser,
   buildRaceFrame,
+  fromHex,
 } from "./race";
 
 /** Programmable mock RACE transport for Agent + Partner NVKEY & live DSP tests. */
@@ -435,6 +440,117 @@ describe("Global Chime / Voice Prompt Volume (NVKEY 0xE084)", () => {
       transport.agentNvkeys.get(NVKEY_CHIME_VOLUME),
     );
 
+    await race.close();
+  });
+});
+
+describe("865.10 NVDM-verified prompt volume, latency and ANC gain guards", () => {
+  // Exact records parsed from the 865.10 NVDM region (AB15 group, status 0xFC).
+  const NVDM_E084 = fromHex("10 0d 0f 00 00 07 0d 14 1b 21 28 2f 35 3c 43 49 50 57 5d 64");
+  const NVDM_E440 = fromHex("00 8c 00 8c 00 64 00 8c 00 f0 00 f0 00 f0 00 f0 00 be 00 90 01");
+  const NVDM_E1E0 = fromHex("00 01 00 00 00 00 00 00 00 00 00 00");
+
+  it("matches the stock constants byte-for-byte with the 865.10 NVDM records", () => {
+    expect(STOCK_CHIME_VOLUME_RAW).toEqual(NVDM_E084);
+    expect(STOCK_A2DP_LATENCY_RAW).toEqual(NVDM_E440);
+    expect(DEFAULT_ANC_STATUS_RAW).toEqual(NVDM_E1E0);
+    expect(isAb157xChimeVolumeLayout(NVDM_E084)).toBe(true);
+    expect(isAb157xA2dpLatencyLayout(NVDM_E440)).toBe(true);
+    expect(isAb157xAncStatusLayout(NVDM_E1E0)).toBe(true);
+  });
+
+  it("decodes 0xE084 like the firmware: byte0 = levels, byte1 = prompt level, bytes 4.. = percent", () => {
+    const stock = parseChimeVolume(NVDM_E084);
+    expect(stock.level).toBe(13);
+    expect(stock.maxLevel).toBe(15);
+    expect(stock.percent).toBe(87);
+    expect(stock.approxGainDb).toBe(-20.5);
+    expect(parseChimeVolume(encodeChimeVolume(NVDM_E084, 0)).approxGainDb).toBe(-58.5);
+    expect(parseChimeVolume(encodeChimeVolume(NVDM_E084, 6)).approxGainDb).toBe(-40.5);
+    expect(promptGainDbForPercent(100)).toBe(-15.5);
+
+    // A record with its own 8-level curve clamps to level 7 and keeps its length.
+    const eightLevels = fromHex("08 05 07 00 00 0e 1c 2b 39 47 55 64");
+    expect(parseChimeVolume(eightLevels).maxLevel).toBe(7);
+    const enc = encodeChimeVolume(eightLevels, 12);
+    expect(enc.length).toBe(eightLevels.length);
+    expect(enc[1]).toBe(7);
+  });
+
+  it("rejects foreign 0xE084 layouts and writes nothing", async () => {
+    expect(isAb157xChimeVolumeLayout(fromHex("00 0d 0f 00"))).toBe(false);
+    expect(isAb157xChimeVolumeLayout(fromHex("10 10 0f 00 00 07"))).toBe(false);
+    expect(isAb157xChimeVolumeLayout(fromHex("04 01 00 00 64 32 10 00"))).toBe(false);
+
+    for (const foreign of [new Uint8Array(0), fromHex("02 05 01")]) {
+      const transport = new MockRaceTransport();
+      transport.agentNvkeys.set(NVKEY_CHIME_VOLUME, foreign);
+      const race = new RaceClient(transport);
+      const writeSpy = vi.spyOn(race, "writeNvkey");
+      await expect(setChimeVolume(race, PEER, 4)).rejects.toThrow(/nothing was written/);
+      await expect(readChimeVolume(race)).rejects.toThrow();
+      expect(writeSpy).not.toHaveBeenCalled();
+      await race.close();
+    }
+  });
+
+  it("finds the partner itself when the session peer is null, so both buds get the new level", async () => {
+    const transport = new MockRaceTransport();
+    const race = new RaceClient(transport);
+    const updated = await setChimeVolume(race, null, 3);
+    expect(updated.level).toBe(3);
+    expect(updated.partnerSynced).toBe(true);
+    expect(transport.partnerNvkeys.get(NVKEY_CHIME_VOLUME)?.[1]).toBe(3);
+    expect(transport.agentNvkeys.get(NVKEY_CHIME_VOLUME)?.[1]).toBe(3);
+    // Only byte 1 changed on either bud.
+    expect(transport.partnerNvkeys.get(NVKEY_CHIME_VOLUME)?.slice(2)).toEqual(NVDM_E084.slice(2));
+
+    transport.peerConnected = false;
+    const single = await setChimeVolume(race, null, 2);
+    expect(single.level).toBe(2);
+    expect(single.partnerSynced).toBe(false);
+    await race.close();
+  });
+
+  it("refuses A2DP latency writes over a missing or foreign 0xE440 record", async () => {
+    expect(isAb157xA2dpLatencyLayout(NVDM_E440.slice(0, 9))).toBe(false);
+    const zeroed = new Uint8Array(NVDM_E440);
+    zeroed[5] = 0;
+    zeroed[6] = 0;
+    expect(isAb157xA2dpLatencyLayout(zeroed)).toBe(false);
+
+    for (const foreign of [new Uint8Array(0), NVDM_E440.slice(0, 12)]) {
+      const transport = new MockRaceTransport();
+      transport.agentNvkeys.set(NVKEY_A2DP_LATENCY, foreign);
+      const race = new RaceClient(transport);
+      const writeSpy = vi.spyOn(race, "writeNvkey");
+      await expect(writeA2dpLatency(race, PEER, { normalMs: 120 })).rejects.toThrow(/nothing was written/);
+      expect(writeSpy).not.toHaveBeenCalled();
+      await race.close();
+    }
+
+    // A short base keeps its own length when encoded (no 865.10 padding appended).
+    expect(encodeA2dpLatency(NVDM_E440.slice(0, 9), { normalMs: 120 }).length).toBe(9);
+    // Writes over the genuine record report partner sync.
+    const transport = new MockRaceTransport();
+    const race = new RaceClient(transport);
+    const ok = await writeA2dpLatency(race, PEER, { gameMs: 80 });
+    expect(ok.gameMs).toBe(80);
+    expect(ok.partnerSynced).toBe(true);
+    await race.close();
+  });
+
+  it("refuses to persist ANC gain over a non-AB157x 0xE1E0 record and sends nothing live", async () => {
+    const transport = new MockRaceTransport();
+    transport.agentNvkeys.set(NVKEY_ANC_STATUS, fromHex("01 02 03 04 05 06 07 08"));
+    const race = new RaceClient(transport);
+    const writeSpy = vi.spyOn(race, "writeNvkey");
+    transport.txFrames.length = 0;
+    await expect(
+      setAncRuntimeGain(race, PEER, { ancGainDb: 1, persist: true }),
+    ).rejects.toThrow(/nothing was changed/);
+    expect(writeSpy).not.toHaveBeenCalled();
+    expect(transport.txFrames.some((f) => f.cmd === RACE_CMD.DSP_REALTIME_ANC)).toBe(false);
     await race.close();
   });
 });
