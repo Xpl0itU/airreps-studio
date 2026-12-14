@@ -1430,9 +1430,18 @@ export class Cm4Core {
       }
       this.cycles += 1 + imm8; return;
     }
-    // VLDR / VSTR
+    // VLDR / VSTR. The direction is the L bit, hw0 bit 4 — NOT
+    // hw0 bit 8, which is the P bit and reads 1 in both directions
+    // for the immediate-offset form, so reading it as the direction
+    // executed every VSTR as a VLDR (nothing stored; the source
+    // register loaded with the slot's stale contents). An
+    // image-wide encoding census discriminates unanimously (259
+    // VLDR with bit 4 = 1, 75 VSTR with bit 4 = 0, bit 8 = 1 in
+    // all 334). The boot victim was the NVDM write engine's
+    // `vstr s17, [sp]`, whose length slot kept the previous
+    // write's 19 over the slice's 10 (Task BU).
     if ((hw0 & 0xff00) === 0xed00) {
-      const isLoad = (hw0 >> 8) & 1;
+      const isLoad = (hw0 >> 4) & 1;
       const rn = hw0 & 0xf;
       const u = (hw0 >> 7) & 1;
       const imm = (hw1 & 0xff) * 4;

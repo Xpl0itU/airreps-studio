@@ -315,6 +315,92 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     expect(cmp.core.fpscrZ).toBe(true);
   });
 
+  it("BU: VLDR/VSTR direction is hw0 bit 4 (the L bit), not bit 8", () => {
+    // The 0xEDxx branch read the load/store direction from hw0
+    // bit 8 — the P bit, which is 1 in both directions for the
+    // immediate-offset form — so every VSTR executed as a VLDR:
+    // it stored nothing and loaded the addressed slot's stale
+    // contents INTO its source register. An image-wide encoding
+    // census discriminates unanimously: all 259 VLDR encodings
+    // have hw0 bit 4 = 1, all 75 VSTR encodings have it 0, and
+    // bit 8 is 1 in every one of the 334. The boot victim is the
+    // NVDM write engine's `vstr s17, [sp]` (flash 0x081E71F0,
+    // the exact bytes below): it stores the group/name slice
+    // length (10) as the slice write's length argument, but the
+    // misdecode loaded the previous write's length (19) into
+    // s17 instead, so the write programmed 19 bytes and every
+    // appended record failed the engine's read-back checksum.
+    const bits = new DataView(new ArrayBuffer(4));
+    const setBits = (core: Cm4Core, i: number, v: number) => {
+      bits.setUint32(0, v >>> 0); core.s[i] = bits.getFloat32(0);
+    };
+    const getBits = (core: Cm4Core, i: number): number => {
+      bits.setFloat32(0, core.s[i]); return bits.getUint32(0) >>> 0;
+    };
+    const wordAt = (mem: Map<number, number>, a: number): number =>
+      ((mem.get(a) ?? 0) | ((mem.get(a + 1) ?? 0) << 8) |
+        ((mem.get(a + 2) ?? 0) << 16) | ((mem.get(a + 3) ?? 0) << 24)) >>> 0;
+
+    // vstr s17, [sp] (EDCD 8A00 — the engine's own instruction):
+    // stores s17 and leaves the register alone, overwriting the
+    // stale 19 the slot held.
+    const st = makeCore([...W32(0xedcd, 0x8a00), ...W(0x4770)]);
+    st.mem.set(0x9000, 19);
+    setBits(st.core, 17, 10);
+    st.core.step();
+    expect(wordAt(st.mem, 0x9000)).toBe(10);
+    expect(getBits(st.core, 17)).toBe(10);
+
+    // vstr s16, [sp] (ED8D 8A00 — the engine's other vstr, an
+    // even destination holding a pointer's bits).
+    const st16 = makeCore([...W32(0xed8d, 0x8a00), ...W(0x4770)]);
+    setBits(st16.core, 16, 0x0830ea10);
+    st16.core.step();
+    expect(wordAt(st16.mem, 0x9000)).toBe(0x0830ea10);
+    expect(getBits(st16.core, 16)).toBe(0x0830ea10);
+
+    // vldr s17, [sp] (EDDD 8A00): loads, and does not store.
+    const ld = makeCore([...W32(0xeddd, 0x8a00), ...W(0x4770)]);
+    ld.mem.set(0x9000, 0x78); ld.mem.set(0x9001, 0x56);
+    ld.mem.set(0x9002, 0x34); ld.mem.set(0x9003, 0x12);
+    setBits(ld.core, 17, 0);
+    ld.core.step();
+    expect(getBits(ld.core, 17)).toBe(0x12345678);
+    expect(wordAt(ld.mem, 0x9000)).toBe(0x12345678);
+
+    // The double forms share the direction bit: vstr d8, [sp]
+    // (ED8D 8B00) stores both halves; vldr d9, [sp] (ED9D 8B00)
+    // loads them back.
+    const dbl = makeCore([
+      ...W32(0xed8d, 0x8b00),   // vstr d8, [sp]
+      ...W32(0xed9d, 0x9b00),   // vldr d9, [sp]
+      ...W(0x4770),
+    ]);
+    setBits(dbl.core, 16, 0xaabbccdd); setBits(dbl.core, 17, 0x11223344);
+    dbl.core.step();
+    expect(wordAt(dbl.mem, 0x9000)).toBe(0xaabbccdd);
+    expect(wordAt(dbl.mem, 0x9004)).toBe(0x11223344);
+    setBits(dbl.core, 18, 0); setBits(dbl.core, 19, 0);
+    dbl.core.step();
+    expect(getBits(dbl.core, 18)).toBe(0xaabbccdd);
+    expect(getBits(dbl.core, 19)).toBe(0x11223344);
+
+    // The engine's failure shape in miniature: a stale length in
+    // the argument slot, the real length moved into s17 and
+    // stored over it — the slot must end up holding 10.
+    const eng = makeCore([
+      ...W(0x9000),             // str r0, [sp]
+      ...W32(0xee08, 0x3a90),   // vmov s17, r3
+      ...W32(0xedcd, 0x8a00),   // vstr s17, [sp]
+      ...W(0x9a00),             // ldr r2, [sp]
+      ...W(0x4770),
+    ]);
+    eng.core.r[0] = 19; eng.core.r[3] = 10;
+    const res = eng.core.run({ maxCycles: 100 });
+    expect(res).toBe("returned");
+    expect(eng.core.r[2]).toBe(10);
+  });
+
   it("AH3: SXTH.W (Rn=1111) is not stolen by the shift-by-register group", () => {
     // FA0F FC84 (sxth.w ip, r4) used to execute as lsl.w ip, pc, r4,
     // leaving ip = the instruction's own address; the next table load

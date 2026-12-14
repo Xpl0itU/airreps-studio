@@ -15,27 +15,31 @@
  *     by the package's own segment — NVDM init builds the by-name
  *     directory in full from the loaded area (320 entries, marker
  *     0xFC), the AB15/"2000" verify passes (its success accessor
- *     runs), host-init's factory-config persistence enters the
- *     by-name write entry and the NVDM write engine against the
- *     loaded area, and the run reaches the Task BS wall at the
- *     pinned instruction (9,665,632, reporter LR 0x081E85DB).
+ *     runs), and host-init's factory-config persistence saves all
+ *     three of its items through the by-name write entry and the
+ *     NVDM write engine against the loaded area, each append
+ *     verifying and committing.
  *   - Any byte dropped, shifted or transformed anywhere in the
  *     dumper → file → load path would move or break that
  *     trajectory; the pin is the fidelity proof.
  *
- * What this does NOT claim: that the persistence write completes.
- * Task BS classified the wall as the missing live NVDM area; the
- * Task BT addendum in docs/fault-model.md records the refinement
- * this work established — with the area loaded, the append's
- * commit byte still cannot land (the failure is intrinsic to the
- * write engine's CRC-repair path once entered, for every
- * constructible area: template, once-saved and twice-saved live
- * forms included), so the genuine capture remains necessary but
- * is no longer sufficient on its own; it settles the genuine
- * path together with the genuine security registers, which
- * precede it. This test is a scratch-verified payoff of the
- * capture/load path, NOT a pinned boot state: no genuine pin,
- * gate, or the custom-firmware build uses setNvdmArea.
+ * The trajectory's end changed with Task BU: the wall this test
+ * originally pinned (the write engine's commit assert at
+ * 9,665,632) was an emulator defect — the CM4 core decoded every
+ * VSTR as a VLDR, corrupting the engine's slice-length argument
+ * — not the genuine-state wall Task BS/BT took it for. With the
+ * core fixed, the persistence writes complete against the
+ * template area itself, and the run's first assert is the next
+ * wall: the line-501-triple assert from the AB15 verify (LR
+ * 0x081D4D0D) at instruction 11,604,474, recorded in the Task BU
+ * addendum in docs/fault-model.md. The genuine NVDM capture
+ * remains on the genuine path (road-to-stack item 3): it is no
+ * longer the append's blocker, and together with the genuine
+ * security registers it settles what the genuine trajectory does
+ * at and past that verify. This test is a scratch-verified
+ * payoff of the capture/load path, NOT a pinned boot state: no
+ * genuine pin, gate, or the custom-firmware build uses
+ * setNvdmArea.
  *
  * Skip-if-absent: needs the corpus (package + raw) and the
  * source-built boot region (decomp/tools/bootregion_build.py).
@@ -62,8 +66,8 @@ const ASSERT_ENTRY = 0x08267e20;
 const VERIFY_OK = 0x081e63e0; // AB15 verify success accessor (Task BR)
 const WRITE_ENTRY = 0x081e7454; // by-name write entry (Task BS)
 const WRITE_ENGINE = 0x081e6ec0; // NVDM write engine (Task BS)
-const BS_WALL_INSTRUCTION = 9_665_632; // Task BS synthetic-run wall
-const BS_WALL_LR = 0x081e85db; // checked-op stage 2 reporter return
+const NEXT_WALL_INSTRUCTION = 11_604_474; // post-BU wall (verify assert)
+const NEXT_WALL_LR = 0x081d4d0d; // inside the AB15 verify (Task BT/BN)
 
 function stockNvdmSegment(): Uint8Array {
   const pkg = new Uint8Array(readFileSync(PKG_865));
@@ -107,7 +111,7 @@ describe.skipIf(!haveAll)("NVDM area capture payoff (Task BT)", () => {
   });
 
   it(
-    "dumper bytes → machine store → the boot consumes the loaded area (BS trajectory, byte-faithful)",
+    "dumper bytes → machine store → the boot consumes the loaded area (post-BU trajectory, byte-faithful)",
     async () => {
       const seg = stockNvdmSegment();
       // The capture: the virtual device presents its seeded segment;
@@ -147,19 +151,21 @@ describe.skipIf(!haveAll)("NVDM area capture payoff (Task BT)", () => {
       // The AB15/"2000" verify passed against the loaded area (its
       // success accessor ran — Task BR's marker)…
       expect(m.breakCount(VERIFY_OK)).toBeGreaterThan(0);
-      // …and host-init's persistence reached the by-name write
-      // entry and the write engine, against the loaded area.
-      expect(m.breakCount(WRITE_ENTRY)).toBe(1);
-      expect(m.breakCount(WRITE_ENGINE)).toBe(1);
-      // The trajectory is the Task BS synthetic trajectory exactly:
-      // one assert, at the pinned instruction, from the checked-op
-      // stage 2 reporter — the capture→load path is byte-faithful.
-      // (The wall itself is the genuine-state wall; see the file
-      // header and the Task BT addendum in docs/fault-model.md.)
+      // …and host-init's persistence saved all three of its items
+      // through the by-name write entry and the write engine,
+      // against the loaded area (Task BU: the appends verify and
+      // commit; the former BS wall was an emulator VSTR defect).
+      expect(m.breakCount(WRITE_ENTRY)).toBe(3);
+      expect(m.breakCount(WRITE_ENGINE)).toBe(3);
+      // The trajectory is the post-BU synthetic trajectory exactly:
+      // one assert, at the pinned instruction, from the AB15
+      // verify — the capture→load path is byte-faithful. (The wall
+      // itself is the next dissection; see the file header and the
+      // Task BU addendum in docs/fault-model.md.)
       const hits = m.breakHits.filter((h) => h.pc === ASSERT_ENTRY);
       expect(hits.length).toBe(1);
-      expect(hits[0].instructions).toBe(BS_WALL_INSTRUCTION);
-      expect(hits[0].regs[14]).toBe(BS_WALL_LR);
+      expect(hits[0].instructions).toBe(NEXT_WALL_INSTRUCTION);
+      expect(hits[0].regs[14]).toBe(NEXT_WALL_LR);
     },
     300_000,
   );

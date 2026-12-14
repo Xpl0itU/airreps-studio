@@ -1576,26 +1576,37 @@ symbolised build or a hardware trace.
    on the genuine path regardless.
 3. **[genuine-path] Capture the live NVDM area.**
    [Capture path shipped by Task BT — the dumper
-   button, the device seed, and `setNvdmArea()`; its
-   premise is refined by the Task BT addendum below:
-   the commit failure is invariant across every
-   constructible area, so the capture is necessary but
-   no longer expected to be sufficient alone.] The
-   post-verify wall (Task BS addendum below) is the NVDM
-   write engine's commit step for the "AB15" item, and
-   its geometry derives from the writable area's live
-   contents, which the FOTA segment only templates.
+   button, the device seed, and `setNvdmArea()`. Its
+   premise is superseded by the Task BU addendum below:
+   the post-verify wall was never the area. The write
+   engine's commit failure was an emulator defect — the
+   CM4 core decoded every VSTR as a VLDR, corrupting
+   the append's slice-length argument — and with the
+   core fixed, host-init's persistence appends verify
+   and commit against the FOTA template area itself.
+   The capture is therefore no longer the append's
+   blocker, and BS's "(b), missing live area"
+   classification is withdrawn.] The capture remains
+   necessary for the genuine path, with a narrowed
+   question: the synthetic trajectory's next wall is a
+   line-501-triple assert from the AB15 verify at
+   instruction 11,604,474, after the saves complete —
+   whether the genuine area carries whatever that
+   verify looks for is exactly what the capture (with
+   item 1's registers, which precede it) settles.
+   Sufficiency is restored in the following sense: no
+   known mechanism now stands between the genuine
+   inputs and the persistence stage — the append's
+   geometry is area-independent and its checksums
+   agree — so the genuine pair (registers + area) is
+   expected to carry the genuine boot through
+   host-init's saves; what it meets at the verify
+   afterwards is the next dissection either way.
    0x20000 bytes at phys 0x408000 from a provisioned
    bud — main-array, so the Studio dumper's RACE 0x0403
    read takes it without the SPI session item 1 needs.
    Loaded in place of the template segment, the genuine
-   boot proceeds on genuine area state. (The wall is
-   not a synthetic-fill artefact: a different invented
-   fill reproduces it bit-for-bit, and it is not an
-   emulator defect: every modelled link in its chain
-   verified faithful. It stands behind item 1 on the
-   genuine path regardless — the persistence caller
-   runs after the factory-config chain.)
+   boot proceeds on genuine area state.
 4. **[genuine-path] Complete host-init.** The remaining
    chain steps run to the init task's end; identify the
    completion marker (chain return, task exit, or a state
@@ -1605,16 +1616,19 @@ symbolised build or a hardware trace.
    then Phase 2/3: a virtual host for the connection
    lifecycle, where the Phase-3 suspects' first hits become
    the double-connection reproduction evidence.
-6. **[exploration-only] Past the verify, one wall is
-   dissected** (Task BS: the write engine's commit step,
-   item 3 above) and one is surveyed (a scratch bypass
-   of the commit byte continues ~37M instructions to a
-   MemManage read at 0x800000 — the first address past
-   the modelled part — with no steady state and the
-   suspects still at 0). No deeper synthetic probing is
-   planned beyond naming such walls: hand-staging state
-   would manufacture the very thing under study. The
-   survey method stays genuine-inputs-or-labelled-fill.
+6. **[exploration-only] Past the verify, the surveyed
+   walls have moved twice**: Task BS's commit-step wall
+   dissolved under Task BU (an emulator VSTR defect, not
+   a wall at all — item 3 above), and BS's scratch-bypass
+   survey point (a MemManage read at 0x800000) is
+   superseded by BU's faithful-path survey: the three
+   persistence saves complete and the run ends at the
+   AB15 verify's line-501 assert (instruction
+   11,604,474) with the suspects still at 0. No deeper
+   synthetic probing is planned beyond naming such
+   walls: hand-staging state would manufacture the very
+   thing under study. The survey method stays
+   genuine-inputs-or-labelled-fill.
 7. **[noted, not blocking] USAD8 (0xFB77) remains
    unimplemented** and fails loud (UndefinedInstruction);
    no observed trajectory on either core configuration
@@ -2086,6 +2100,107 @@ never reach this save in this form. Item 3's capture
 is shipped and remains on the genuine path; its
 premise is narrowed, not closed.
 
+**Addendum (Task BU, 2026-12-14) — the CRC-repair path
+was entered on every append because the CM4 core decoded
+every VSTR as a VLDR: the write engine's slice-length
+argument was corrupted before the append began.
+Classification (a), an emulator defect in the VFP
+load/store direction bit; fixed in the core, with the
+append now verifying and committing on the template
+area itself. BS's (b) classification and BT's refinement
+are superseded — both dissected a trajectory the defect
+had already poisoned. The BT capture/load path stands
+(byte-faithful, re-pinned below); the genuine NVDM
+capture stays on the genuine path, no longer as the
+append's blocker.** The three-way byte diff the BT
+addendum named as a settling observation was taken at
+the engine's first checksum compare (flash 0x081E726E),
+snapshotting the source buffers, the read-back buffers
+and the flash store's record at once. The read-back is
+byte-faithful everywhere: the 20-byte header, the
+group/name slice and the 0x30 data bytes all match the
+store exactly, and the bounded-read / operation-block
+path is exonerated at every length the engine uses. The
+divergence is on the WRITE side, one level up: the
+append's third write programmed **19 bytes** for the
+group/name slice whose serialised length is 10 (header
+bytes +6/+7: 5 + 5), so the data slice landed 9 bytes
+late in the record while the read-back checksummer —
+which derives its slice boundaries from the header —
+read the data window 9 bytes early: the source checksum
+(0x1E37, over header + 10 + 48) and the stored-record
+checksum (0xB75B, over the shifted window) differ on
+every append by construction. The 19 came from the
+write's length argument itself. The engine keeps the
+slice length in s17 (`vmov s17` at flash 0x081E7160,
+bits = 10, proven by the source checksum's own value: a
+19-byte slice yields 0x14FE, not the observed 0x1E37)
+and stores it as the write's stack argument with
+`vstr s17, [sp]` (flash 0x081E71F0, bytes EDCD 8A00).
+The core's 0xEDxx branch read the load/store direction
+from hw0 bit 8 — the P bit, which is 1 in both
+directions for the immediate-offset form — so the VSTR
+executed as a VLDR: it stored nothing, and it loaded
+s17 with the argument slot's stale contents, the
+previous write's length, 19. An image-wide encoding
+census settles the bit: all 259 VLDR encodings in the
+CM4 image have hw0 bit 4 = 1, all 75 VSTR encodings
+have it 0, and bit 8 is 1 in every one of the 334 — the
+L bit is hw0 bit 4. The same misdecode bent a second
+value on the same path: the engine's `vstr s16, [sp]`
+(flash 0x081E7138) loaded the name pointer's slot with
+the group pointer, so the pre-fix record's name slice
+read "AB15" twice; the faithful slice is group "AB15",
+name "2001". And BS's commit geometry was the defect's
+third shadow: the finalise program's target is computed
+from the running offset minus the DECLARED lengths, so
+the 9-byte overrun aimed it at header +9 (the length
+halfword's high byte, 0x00 — the byte BS dissected);
+with faithful lengths the same computation lands on
+header +0, the record's state byte, where 0xFC
+(committed, the success path's value) programs cleanly
+over the 0xFE (tentative) the header write left, and
+the mismatch path's 0xF8 is the invalid marker for the
+same byte. The repair path is a torn-write finaliser
+that genuine appends never enter; nothing about it is
+unlandable once the record is where the header says it
+is. **Fix:** `execVfp`'s VLDR/VSTR branch now reads the
+direction from hw0 bit 4 (single and double forms
+share it), with synthetic regressions in cm4.test.ts
+(the engine's exact EDCD 8A00 bytes, the even-register
+ED8D 8A00, the load direction, the double pair, and the
+stale-slot sequence in miniature). **Boot proof
+(synthetic state, labelled exploration):** all three of
+host-init's persistence saves now run the write entry
+and the engine (3 entries each, items "2001", "2021",
+"2000"), every append's three checksums agree (source =
+read-back = stored trailer), every record commits
+(0xFC over 0xFE) with its predecessor marked 0xF8, and
+no repair path is entered. The trajectory's first
+assert is now at instruction **11,604,474**: BN's
+line-501 triple (file 0x0600411D, message 0x060040ED)
+entered from the AB15 verify (LR 0x081D4D0D — the same
+return address BT recorded for its erased-area verify
+failure), followed by the deliberate crash (UsageFault
+at 0xFFFFFFF1) and the handler-context poll park (pc
+0x081CBC84, ipsr 6) through a 700M-cycle budget;
+Phase-3 suspects stay 0/0/0, no steady state. What input
+that verify verdicts on — a further item the template
+area lacks, or the next genuine-state gate — is the
+next dissection, not settled here. The survey was run
+twice with bit-identical results. **Pins:** the erased
+and mapped boot pins do NOT move (cm4.test.ts and
+bootregion.test.ts green unchanged — both trajectories
+end before the persistence path); the one pin that
+moves is nvdmDump.test.ts's trajectory pin, re-pinned
+to the new end state (3 write entries, assert at
+11,604,474, LR 0x081D4D0D) — its byte-fidelity claim is
+unchanged and now covers the longer trajectory.
+`build_custom_firmware.py --check` passes under the
+fixed core (packages and manifest unchanged; the erased
+CLI boot traces the manifest records are the
+pre-persistence trajectory and do not move).
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -2100,7 +2215,11 @@ write — plus the calloc CMN→BHI sequence taken and not taken),
 the Task
 AH4 VFP destination-bit regressions (synthetic: VCVT both
 directions at both destination parities, even-destination VDIV,
-odd-destination VMUL/VADD, odd-destination VCMP), a boot that
+odd-destination VMUL/VADD, odd-destination VCMP), the Task
+BU VLDR/VSTR direction regressions (synthetic: the direction
+is hw0 bit 4, not the P bit — VSTR single and double store
+and leave their source register, VLDR loads, and the write
+engine's stale-length-slot sequence in miniature), a boot that
 passes the former peripheral wall and crosses BT-stack bring-up
 (no assert entry, one fault event, engine in use), the pinned
 AH4 furthest point as re-pinned by Task AZ and again by
