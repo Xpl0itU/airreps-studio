@@ -1554,18 +1554,11 @@ boot_08004d98:
  * boot_08004db0 — flash 0x08004db0 (phys 0x04db0), 2 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_08004db0, "ax", %progbits
-    .global boot_08004db0
-    .type boot_08004db0, %function
-boot_08004db0:
-    .byte 0x70, 0x47  /* 0x08004db0: bx lr */
-    .size boot_08004db0, . - boot_08004db0
-
-/*
- * boot_08004db2 — flash 0x08004db2 (phys 0x04db2), 238 bytes, non-leaf, calls 8.
- * Tier asm-bytes (see file header).
- * Bytes settled by the corrected re-capture: phys 0x04dff = 0xfd (first-capture choice 0x00 was wrong)
- */
+    /* boot_08004db0 (0x08004db0): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_08004db0.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_08004db2, "ax", %progbits
     .global boot_08004db2
     .type boot_08004db2, %function

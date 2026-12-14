@@ -110,6 +110,8 @@ boot_080084f0:
  * boot_08008524 — flash 0x08008524 (phys 0x08524), 40 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08008524 (0x08008524): C-semantic source at boot_08008524.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08008524, "ax", %progbits
     .global boot_08008524
     .type boot_08008524, %function
@@ -233,37 +235,11 @@ boot_08008564:
  * boot_08008624 — flash 0x08008624 (phys 0x08624), 52 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_08008624, "ax", %progbits
-    .global boot_08008624
-    .type boot_08008624, %function
-boot_08008624:
-    .byte 0x68, 0xb1  /* 0x08008624: cbz r0, #0x8008642 */
-    .byte 0x08, 0x4b  /* 0x08008626: ldr r3, [pc, #0x20] */
-    .byte 0x1b, 0x68  /* 0x08008628: ldr r3, [r3] */
-    .byte 0x03, 0x60  /* 0x0800862a: str r3, [r0] */
-    .byte 0x07, 0x4b  /* 0x0800862c: ldr r3, [pc, #0x1c] */
-    .byte 0x1b, 0x68  /* 0x0800862e: ldr r3, [r3] */
-    .byte 0x43, 0x60  /* 0x08008630: str r3, [r0, #4] */
-    .byte 0x07, 0x4b  /* 0x08008632: ldr r3, [pc, #0x1c] */
-    .byte 0x1b, 0x68  /* 0x08008634: ldr r3, [r3] */
-    .byte 0x83, 0x60  /* 0x08008636: str r3, [r0, #8] */
-    .byte 0x06, 0x4b  /* 0x08008638: ldr r3, [pc, #0x18] */
-    .byte 0x1b, 0x68  /* 0x0800863a: ldr r3, [r3] */
-    .byte 0xc3, 0x60  /* 0x0800863c: str r3, [r0, #0xc] */
-    .byte 0x00, 0x20  /* 0x0800863e: movs r0, #0 */
-    .byte 0x70, 0x47  /* 0x08008640: bx lr */
-    .byte 0x4f, 0xf0, 0xff, 0x30  /* 0x08008642: mov.w r0, #-1 */
-    .byte 0x70, 0x47  /* 0x08008646: bx lr */
-    .word 0xa00210c0  /* literal pool */
-    .word 0xa00210d0  /* literal pool */
-    .word 0xa00210e0  /* literal pool */
-    .word 0xa00210f0  /* literal pool */
-    .size boot_08008624, . - boot_08008624
-
-/*
- * boot_08008658 — flash 0x08008658 (phys 0x08658), 92 bytes, non-leaf, calls 2.
- * Tier asm-bytes (see file header).
- */
+    /* boot_08008624 (0x08008624): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_08008624.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_08008658, "ax", %progbits
     .global boot_08008658
     .type boot_08008658, %function
@@ -585,6 +561,8 @@ boot_08008880:
  * boot_08008938 — flash 0x08008938 (phys 0x08938), 40 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08008938 (0x08008938): C-semantic source at boot_08008938.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08008938, "ax", %progbits
     .global boot_08008938
     .type boot_08008938, %function
@@ -611,6 +589,8 @@ boot_08008938:
  * boot_08008960 — flash 0x08008960 (phys 0x08960), 16 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08008960 (0x08008960): C-semantic source at boot_08008960.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08008960, "ax", %progbits
     .global boot_08008960
     .type boot_08008960, %function
@@ -817,20 +797,13 @@ boot_08008a2a:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x08aff = 0x47 (first-capture choice 0x00 was wrong)
  */
-    .section .text.func_08008af8, "ax", %progbits
-    .global boot_08008af8
-    .type boot_08008af8, %function
-boot_08008af8:
-    .byte 0x00, 0x28  /* 0x08008af8: cmp r0, #0 */
-    .byte 0xb8, 0xbf  /* 0x08008afa: it lt */
-    .byte 0x40, 0x42  /* 0x08008afc: rsbs r0, r0, #0 */
-    .byte 0x70, 0x47  /* 0x08008afe: bx lr */ /* byte settled by the corrected re-capture: 0x47 */
-    .size boot_08008af8, . - boot_08008af8
-
-/*
- * boot_08008b00 — flash 0x08008b00 (phys 0x08b00), 28 bytes, leaf.
- * Tier asm-bytes (see file header).
- */
+    /* boot_08008af8 (0x08008af8): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_08008af8.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
+    /* boot_08008b00 (0x08008b00): C-semantic source at boot_08008b00.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08008b00, "ax", %progbits
     .global boot_08008b00
     .type boot_08008b00, %function
@@ -886,23 +859,11 @@ boot_08008b28:
  * boot_08008b38 — flash 0x08008b38 (phys 0x08b38), 16 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_08008b38, "ax", %progbits
-    .global boot_08008b38
-    .type boot_08008b38, %function
-boot_08008b38:
-    .byte 0x02, 0x44  /* 0x08008b38: add r2, r0 */
-    .byte 0x03, 0x46  /* 0x08008b3a: mov r3, r0 */
-    .byte 0x93, 0x42  /* 0x08008b3c: cmp r3, r2 */
-    .byte 0x00, 0xd1  /* 0x08008b3e: bne #0x8008b42 */
-    .byte 0x70, 0x47  /* 0x08008b40: bx lr */
-    .byte 0x03, 0xf8, 0x01, 0x1b  /* 0x08008b42: strb r1, [r3], #1 */
-    .byte 0xf9, 0xe7  /* 0x08008b46: b #0x8008b3c */
-    .size boot_08008b38, . - boot_08008b38
-
-/*
- * boot_08008b48 — flash 0x08008b48 (phys 0x08b48), 124 bytes, leaf.
- * Tier asm-bytes (see file header).
- */
+    /* boot_08008b38 (0x08008b38): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_08008b38.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_08008b48, "ax", %progbits
     .global boot_08008b48
     .type boot_08008b48, %function

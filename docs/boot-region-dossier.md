@@ -831,3 +831,92 @@ instruction-level .S → C, §9's "what remains of this
 region's decompilation") is **satisfied**; the ledger
 records this (`promotion_gate`). The tranche itself is
 queued, not done — the tier stays asm-bytes until it runs.
+
+### 9.2 C promotion, tranche 1 (Task BY, 2026-12-14)
+
+The tranche §9.1 queued has run. Scope was set the way the CM4
+programme set it — leaves and small functions first — with one
+refinement: the census's 149 entries are not all callable units.
+A CFG-closure pass over the extents (recursive descent with
+literal-pool skipping and manual IT-predication tracking) found
+**46 independently callable units** in the leaf/small band; the
+other 103 are mid-routine fragments (fall-through or
+conditional-branch continuations), 7 entry-flag consumers and 1
+boundary-IT consumer (entered with live flags from a preceding
+fragment), an indirect-jump trampoline, entries into the shared
+soft-float body, and closed non-leaves beyond the tranche's
+64-byte boundary. Every one of the 149 now carries a
+`c_conversion` record in the ledger stating its outcome or its
+exclusion reason.
+
+Tool: `decomp/tools/bootregion_probe.py` — the cprobe ladder
+(GCC 13.2.1 / GCC 15.2.1 / LLVM-ET 19.1.5 × −Os/−O2/−O1/−O0)
+plus a Unicorn seeded differential generalised from the CM4
+pipeline (pages mapped on demand at any absolute address, so
+MMIO/RAM accesses execute; final r0–r12 + sp + all touched
+memory compared; INCONCLUSIVE never a pass). One tooling bug
+was found and fixed on the way: the differential originally
+placed the original code at a 0-mod-4 address, which shifts
+`Align(PC, 4)` for functions living at 2 mod 4 and made their
+literal-pool loads read two bytes off (a false FAIL on
+0x08003f3e, whose transcription was exact). The original now
+runs at the real VMA's alignment parity. Full per-function
+records: `decomp/cwork/results-bootregion-by.json`.
+
+Results over the 46 attempted:
+
+- **9 C-byte** — 0x08004db0, 0x08008624, 0x08008af8,
+  0x08008b38, 0x0800a348, 0x0800a4ac, 0x0800a7e0, 0x0800b7b8,
+  0x0800b808. All nine byte-pass at gcc13 −Os. These are
+  compiled by the build: `decomp/src/boot/cbuild.json` records
+  compiler/optimisation/census size per function,
+  `bootregion_build.py` compiles and links their sections at
+  their VMAs (asserting the compiled size), and their .byte
+  bodies were removed from the band files.
+- **12 C-semantic** — 0x08003174, 0x08003230, 0x0800326e,
+  0x080032d4, 0x08003f3e, 0x08005e48, 0x08008524, 0x08008938,
+  0x08008960, 0x08008b00, 0x0800a5c4, 0x0800b818. Sources land
+  in `decomp/src/boot/`; the .byte bodies stay as the build
+  input (the same relationship as the CM4 programme's semantic
+  tier). Caveat on 0x0800326e: the seeded families never
+  exercise its base-16 hex-digit branch.
+- **25 stay asm** — 23 attempted and failed a proof, 2 deferred
+  at boundaries (0x08005e64, the 632-byte soft-float routine —
+  the float blob is the promotion unit, not this function;
+  0x0800a644, the 280-byte 22-case dispatch). The dominant
+  failure class in this SDK vintage is not mistranslation: most
+  failures are AAPCS-exact C whose exit state differs in one
+  scratch register the original happens to leave a temp in
+  (the strict model compares the full register file and whole
+  touched pages, stack push residue included). Two are
+  INCONCLUSIVE by construction (an indirect call through a
+  firmware context pointer; a busy-wait on device status bits
+  the runner does not model). Each reason is recorded per
+  function in the ledger. One correction to earlier notes:
+  0x0800a360 is not a plain memcpy — its first argument is an
+  offset into the 0xA0070800 data window.
+
+Per-compiler byte rates for the tranche (functions with a byte
+pass at any optimisation level, of 44 probed): GCC 13.2.1
+9/44, GCC 15.2.1 9/44 (the same nine), LLVM-ET 19.1.5 4/44.
+The two GCCs agree everywhere in this band; LLVM-ET diverges
+on the small idioms (BASEPRI/abs forms) where GCC matches.
+
+Gates after integration: `bootregion_build.py --verify`
+**PASS** — the build, with the nine C-compiled sections linked
+in, is byte-identical to the re-capture and to the
+reconstruction; the no-dependency grep is clean (the capture
+is named only by the sanctioned `--verify` comparison and the
+intake/retirement tools, never by a build or test path); the
+emulator bootregion tests pass 3/3 on the rebuilt region.
+
+What the next boot-region tranche takes: (1) a call-stubbing
+differential runner for non-leaves (the CM4 band runner is the
+model) — it unlocks the 8 attempted non-leaves and then the 31
+larger closed non-leaves; (2) 0x0800a644 with per-case
+pool-target extraction; (3) the soft-float blob (0x08005e64 +
+0x080065f4 + 0x08006834 + the shared-body entries) as one
+float-library unit; (4) the fragment families only as whole
+parent extents. The register-residue asm records are accepted
+at this tier — they are the strict model working as designed,
+not mistranslations.

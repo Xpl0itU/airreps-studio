@@ -19,7 +19,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003044": {
    "address": 134230084,
@@ -39,7 +46,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003048": {
    "address": 134230088,
@@ -57,7 +71,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "indirect-jump trampoline (orr r0, r0, #1; bx r0): transfers control to a runtime address with no return path; not expressible in C",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800304e": {
    "address": 134230094,
@@ -75,7 +96,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003110": {
    "address": 134230288,
@@ -93,7 +121,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "The original's push {r4, lr} writes entry-register residue to the stack that a call-free C candidate never writes - verified as the only differing writes; the strict model compares whole pages.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003174": {
    "address": 134230388,
@@ -110,8 +145,16 @@
    "name": "boot_08003174",
    "caller_count": 5,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08003174.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080031a0": {
    "address": 134230432,
@@ -129,7 +172,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080031b0": {
    "address": 134230448,
@@ -147,7 +197,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080031fc": {
    "address": 134230524,
@@ -405,7 +462,14 @@
      "value": 70,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Semantic INCONCLUSIVE: the function calls indirectly through a firmware context pointer (struct at 0x040093B0, callback at +4); seeded inputs cannot produce a callable target, so no comparable cases complete.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003230": {
    "address": 134230576,
@@ -422,8 +486,16 @@
    "name": "boot_08003230",
    "caller_count": 2,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08003230.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800326c": {
    "address": 134230636,
@@ -441,7 +513,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800326e": {
    "address": 134230638,
@@ -458,8 +537,16 @@
    "name": "boot_0800326e",
    "caller_count": 0,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800326e.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical Caveat: the seeded families never exercise the base-16 hex-digit branch (the 0x0400619C table path); every other path compared identical.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080032d4": {
    "address": 134230740,
@@ -476,8 +563,16 @@
    "name": "boot_080032d4",
    "caller_count": 3,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_080032d4.c",
+    "proof": "semantic PASS (gcc13@-Os): 8 seeded input cases (16 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080032fc": {
    "address": 134230780,
@@ -1512,7 +1607,14 @@
      "value": 8,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003720": {
    "address": 134231840,
@@ -3524,7 +3626,14 @@
      "value": 14,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003f3e": {
    "address": 134233918,
@@ -3541,8 +3650,16 @@
    "name": "boot_08003f3e",
    "caller_count": 0,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08003f3e.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003fc4": {
    "address": 134234052,
@@ -3560,7 +3677,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Functionally exact (14 of 24 seeded cases matched before the divergence); the original keeps the table base in r1 for the whole search, GCC uses r1 as a temp despite register pinning.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08003ff4": {
    "address": 134234100,
@@ -3818,7 +3942,14 @@
      "value": 124,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Functionally exact; the original's exit r1 is its walking table pointer, not reproducible under register pinning.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800402c": {
    "address": 134234156,
@@ -3839,7 +3970,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800406c": {
    "address": 134234220,
@@ -3860,7 +3998,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080040a4": {
    "address": 134234276,
@@ -4121,7 +4266,14 @@
      "value": 189,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004104": {
    "address": 134234372,
@@ -4141,7 +4293,14 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "GCC and LLVM-ET if-convert the `x ? 0xff : 0` ternary to a single-arm IT block that relies on r0 already holding 0; the original materialises both arms (ite + two movs). Opaque-value barriers changed the code length instead of reproducing the ite pair.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004114": {
    "address": 134234388,
@@ -5136,7 +5295,14 @@
      "value": 70,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080045e0": {
    "address": 134235616,
@@ -5820,7 +5986,14 @@
      "value": 28,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080048c0": {
    "address": 134236352,
@@ -6080,7 +6253,14 @@
      "value": 36,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004930": {
    "address": 134236464,
@@ -6100,7 +6280,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder (the original reuses its pushed argument slots as the callee's output pair - a stack-frame layout no C frame reproduces). The tranche's differential pipeline is leaf-only; non-leaf semantic proof needs a call-stubbing runner (the CM4 programme's band runner is the model).",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800495a": {
    "address": 134236506,
@@ -6120,7 +6307,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080049b0": {
    "address": 134236592,
@@ -6158,7 +6352,14 @@
      "value": 4,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004a00": {
    "address": 134236672,
@@ -6179,7 +6380,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder (overlapping stack scratch - a byte buffer at sp+7 overlapping the word at sp+8). Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004a3e": {
    "address": 134236734,
@@ -6197,7 +6405,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004a44": {
    "address": 134236740,
@@ -6217,7 +6432,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004a9c": {
    "address": 134236828,
@@ -6721,7 +6943,14 @@
      "value": 70,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004c54": {
    "address": 134237268,
@@ -6741,7 +6970,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004c88": {
    "address": 134237320,
@@ -6761,7 +6997,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004ce0": {
    "address": 134237408,
@@ -7024,7 +7267,14 @@
      "value": 247,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004d80": {
    "address": 134237568,
@@ -7044,7 +7294,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004d98": {
    "address": 134237592,
@@ -7064,7 +7321,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004db0": {
    "address": 134237616,
@@ -7081,8 +7345,16 @@
    "name": "boot_08004db0",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_08004db0.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1, llvm-et@-O0)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004db2": {
    "address": 134237618,
@@ -7340,7 +7612,14 @@
      "value": 253,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004ea0": {
    "address": 134237856,
@@ -7602,7 +7881,14 @@
      "value": 240,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08004fe8": {
    "address": 134238184,
@@ -8089,7 +8375,14 @@
      "value": 252,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005118": {
    "address": 134238488,
@@ -8111,7 +8404,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005170": {
    "address": 134238576,
@@ -8133,7 +8433,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080051ec": {
    "address": 134238700,
@@ -8393,7 +8700,14 @@
      "value": 145,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder (stack-built message plus a deliberate hang after the 61st failed call). Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800521e": {
    "address": 134238750,
@@ -8661,7 +8975,14 @@
      "value": 240,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800533c": {
    "address": 134239036,
@@ -8684,7 +9005,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080053bc": {
    "address": 134239164,
@@ -9217,7 +9545,14 @@
      "value": 32,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005564": {
    "address": 134239588,
@@ -9481,7 +9816,14 @@
      "value": 15,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005658": {
    "address": 134239832,
@@ -9728,7 +10070,14 @@
      "value": 36,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005780": {
    "address": 134240128,
@@ -10207,7 +10556,14 @@
      "value": 241,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005954": {
    "address": 134240596,
@@ -10228,7 +10584,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005984": {
    "address": 134240644,
@@ -10974,7 +11337,14 @@
      "value": 34,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005ce8": {
    "address": 134241512,
@@ -11236,7 +11606,14 @@
      "value": 3,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005d64": {
    "address": 134241636,
@@ -11257,7 +11634,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005d96": {
    "address": 134241686,
@@ -11278,7 +11662,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005dc6": {
    "address": 134241734,
@@ -11541,7 +11932,14 @@
      "value": 224,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005e48": {
    "address": 134241864,
@@ -11558,8 +11956,16 @@
    "name": "boot_08005e48",
    "caller_count": 2,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08005e48.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08005e64": {
    "address": 134241892,
@@ -11577,7 +11983,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Not attempted: 632-byte soft-float double routine (the shared add/sub/compare body the equality entry fragments at 0x08005e58/0x08005e60 fall into). A C double expression compiles to a libcall to this very routine; the promotion unit is the whole soft-float blob, queued as a float-library tranche with 0x080065f4/0x08006834 and the shared-body entries.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080060dc": {
    "address": 134242524,
@@ -11595,7 +12008,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080060e6": {
    "address": 134242534,
@@ -11613,7 +12033,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: presets non-AAPCS registers (r4 = 0x432, r5) and tail-branches into the shared body; the promotion unit is the whole float blob",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08006106": {
    "address": 134242566,
@@ -11631,7 +12058,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: sign fixup in r5/r0 then tail-branches into the shared body; the promotion unit is the whole float blob",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08006152": {
    "address": 134242642,
@@ -11649,7 +12083,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: presets non-AAPCS registers (r4 = 0x380, r5) and tail-branches into the shared body; the promotion unit is the whole float blob",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800616c": {
    "address": 134242668,
@@ -11667,7 +12108,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: presets r5 and tail-branches into the shared body; the promotion unit is the whole float blob",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800617c": {
    "address": 134242684,
@@ -11685,7 +12133,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080061d0": {
    "address": 134242768,
@@ -11705,7 +12160,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080063ac": {
    "address": 134243244,
@@ -11723,7 +12185,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08006424": {
    "address": 134243364,
@@ -11743,7 +12212,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08006592": {
    "address": 134243730,
@@ -11761,7 +12237,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080065f4": {
    "address": 134243828,
@@ -12018,7 +12501,14 @@
      "value": 245,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "soft-float library routine (576-byte shared float blob entry); deferred to a float-library tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08006834": {
    "address": 134244404,
@@ -12036,7 +12526,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "soft-float library routine over float bit patterns; the exact operation is not identifiable from this entry's code alone \u2014 deferred to a float-library tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080068b0": {
    "address": 134244528,
@@ -12056,7 +12553,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080068e0": {
    "address": 134244576,
@@ -12074,7 +12578,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08006ba8": {
    "address": 134245288,
@@ -17406,7 +17917,14 @@
      "value": 244,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080084b4": {
    "address": 134251700,
@@ -17424,7 +17942,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080084b6": {
    "address": 134251702,
@@ -17442,7 +17967,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080084f0": {
    "address": 134251760,
@@ -17460,7 +17992,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Functionally exact C (return value and memory match); the original's exit r2 is its end pointer, and two register-pinning rounds moved the single-register divergence between r0 and r2 without closing it.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008524": {
    "address": 134251812,
@@ -17477,8 +18016,16 @@
    "name": "boot_08008524",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08008524.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800854c": {
    "address": 134251852,
@@ -17498,7 +18045,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008564": {
    "address": 134251876,
@@ -17520,7 +18074,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008624": {
    "address": 134252068,
@@ -17537,8 +18098,16 @@
    "name": "boot_08008624",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_08008624.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008658": {
    "address": 134252120,
@@ -17559,7 +18128,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080086b4": {
    "address": 134252212,
@@ -17818,7 +18394,14 @@
      "value": 251,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x080087e0": {
    "address": 134252512,
@@ -18077,7 +18660,14 @@
      "value": 10,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008880": {
    "address": 134252672,
@@ -18324,7 +18914,14 @@
      "value": 70,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008938": {
    "address": 134252856,
@@ -18341,8 +18938,16 @@
    "name": "boot_08008938",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08008938.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008960": {
    "address": 134252896,
@@ -18359,8 +18964,16 @@
    "name": "boot_08008960",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08008960.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008970": {
    "address": 134252912,
@@ -18380,7 +18993,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008a28": {
    "address": 134253096,
@@ -18398,7 +19018,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008a2a": {
    "address": 134253098,
@@ -18418,7 +19045,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008af8": {
    "address": 134253304,
@@ -18437,7 +19071,7 @@
    "uncertain_bytes": [
     35583
    ],
-   "tier": "asm-bytes",
+   "tier": "C-byte",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -18677,7 +19311,15 @@
      "value": 71,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_08008af8.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008b00": {
    "address": 134253312,
@@ -18694,8 +19336,16 @@
    "name": "boot_08008b00",
    "caller_count": 2,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_08008b00.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008b1c": {
    "address": 134253340,
@@ -18713,7 +19363,14 @@
    "caller_count": 9,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008b28": {
    "address": 134253352,
@@ -18731,7 +19388,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "GCC splits the byte temp and the destination copy across r5/r4 where the original uses r4 with a writeback store; the extra saved register changes stack residue under the strict full-register/full-page model.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008b38": {
    "address": 134253368,
@@ -18748,8 +19412,16 @@
    "name": "boot_08008b38",
    "caller_count": 14,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_08008b38.c",
+    "proof": "byte-identical (gcc13@-Os, gcc15@-Os)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008b48": {
    "address": 134253384,
@@ -18767,7 +19439,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "The original's byte temps sit in r3 (first string) and r2 (second); GCC's allocator swaps them or spills one to r5 with an extra push across rounds. AAPCS-visible behaviour (return value, memory) matches.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008bc4": {
    "address": 134253508,
@@ -18785,7 +19464,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008bc6": {
    "address": 134253510,
@@ -18803,7 +19489,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008c08": {
    "address": 134253576,
@@ -18821,7 +19514,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008c80": {
    "address": 134253696,
@@ -18839,7 +19539,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "extent is a 6-byte entry stub (push; lsls; b 0x080085d2) followed by a data table (CFG walk from the entry reaches 5% of the extent); not a self-contained routine",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008d3c": {
    "address": 134253884,
@@ -18857,7 +19564,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "extent contains bytes that do not decode as Thumb in the entry flow (data embedded in the extent); not promotable as a unit this tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x08008e62": {
    "address": 134254178,
@@ -19099,7 +19813,14 @@
      "value": 0,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "extent contains bytes that do not decode as Thumb in the entry flow (data embedded in the extent); not promotable as a unit this tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a30a": {
    "address": 134259466,
@@ -19117,7 +19838,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Semantic INCONCLUSIVE: the table walk terminates on a zero first-word entry, which the seeded input families never produce (0 comparable cases).",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a348": {
    "address": 134259528,
@@ -19134,8 +19862,16 @@
    "name": "boot_0800a348",
    "caller_count": 8,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_0800a348.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a360": {
    "address": 134259552,
@@ -19153,7 +19889,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Not a plain memcpy: the first argument is an offset into the 0xA0070800 data window (the function adds 0xA0070800). Three alignment paths assemble words from bytes/halfwords through a stack buffer whose stale bytes land in the final partial word, and the exit registers are path-dependent.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a3d0": {
    "address": 134259664,
@@ -19189,7 +19932,14 @@
      "value": 160,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a400": {
    "address": 134259712,
@@ -19207,7 +19957,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a40c": {
    "address": 134259724,
@@ -19228,7 +19985,14 @@
    "caller_count": 5,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a47c": {
    "address": 134259836,
@@ -19248,7 +20012,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder (polling loop over a device struct with a stack flag byte). Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a4ac": {
    "address": 134259884,
@@ -19265,8 +20036,16 @@
    "name": "boot_0800a4ac",
    "caller_count": 2,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_0800a4ac.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a4b4": {
    "address": 134259892,
@@ -19284,7 +20063,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Functionally exact; the original's exit r2 is the running interval product, not reproducible under register pinning.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a4fa": {
    "address": 134259962,
@@ -19545,7 +20331,14 @@
      "value": 104,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a5c4": {
    "address": 134260164,
@@ -19564,7 +20357,7 @@
    "uncertain_bytes": [
     42495
    ],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -19804,7 +20597,15 @@
      "value": 243,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800a5c4.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a60c": {
    "address": 134260236,
@@ -19822,7 +20623,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Functionally exact; the original's exit r2 is whichever compared constant was materialised last (path-dependent), not reproducible in C.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a644": {
    "address": 134260292,
@@ -19840,7 +20648,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Not attempted: 280-byte, 22-case TBB dispatch of register-field getters at 0xA2020000/0xA2220000 plus a byte-table default - beyond this tranche's size boundary; the next tranche takes it with per-case pool-target extraction.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a75c": {
    "address": 134260572,
@@ -19858,7 +20673,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "The original's exit r3 carries (arg & 0x38), uxtb(arg), or the clock-block base depending on the path taken; GCC narrows a pinned mirror variable to the bits the C code observably uses, so the residue is not reproducible.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a7e0": {
    "address": 134260704,
@@ -19875,8 +20697,16 @@
    "name": "boot_0800a7e0",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_0800a7e0.c",
+    "proof": "byte-identical (gcc13@-Os, gcc15@-Os)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a874": {
    "address": 134260852,
@@ -19898,7 +20728,14 @@
    "caller_count": 1,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800a8bc": {
    "address": 134260924,
@@ -20816,7 +21653,14 @@
      "value": 240,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800ac48": {
    "address": 134261832,
@@ -20836,7 +21680,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800ac70": {
    "address": 134261872,
@@ -20854,7 +21705,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800ac72": {
    "address": 134261874,
@@ -20877,7 +21735,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800acf8": {
    "address": 134262008,
@@ -21647,7 +22512,14 @@
      "value": 53,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800afac": {
    "address": 134262700,
@@ -21669,7 +22541,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800aff8": {
    "address": 134262776,
@@ -21918,7 +22797,14 @@
      "value": 67,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b0f8": {
    "address": 134263032,
@@ -22182,7 +23068,14 @@
      "value": 67,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b16c": {
    "address": 134263148,
@@ -23164,7 +24057,14 @@
      "value": 248,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b5e8": {
    "address": 134264296,
@@ -23422,7 +24322,14 @@
      "value": 213,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Semantic INCONCLUSIVE: the function busy-waits on device-block status bits (the 0xA0070000 block; emulator peripheral model 7). The differential runner has no peripheral model, so neither side returns.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b634": {
    "address": 134264372,
@@ -23440,7 +24347,14 @@
    "caller_count": 8,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "AAPCS-equivalent C candidates leave r1 holding the block's +0 word; the original leaves the +4 word there (its load destination). The load's destination register is not reproducible in C.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b650": {
    "address": 134264400,
@@ -23461,7 +24375,14 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b684": {
    "address": 134264452,
@@ -23479,7 +24400,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b686": {
    "address": 134264454,
@@ -23499,7 +24427,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b6bc": {
    "address": 134264508,
@@ -23517,7 +24452,14 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b6be": {
    "address": 134264510,
@@ -23773,7 +24715,14 @@
      "value": 231,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b7b8": {
    "address": 134264760,
@@ -23790,8 +24739,16 @@
    "name": "boot_0800b7b8",
    "caller_count": 9,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_0800b7b8.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b7c8": {
    "address": 134264776,
@@ -24037,7 +24994,14 @@
      "value": 191,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b808": {
    "address": 134264840,
@@ -24054,8 +25018,16 @@
    "name": "boot_0800b808",
    "caller_count": 8,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-byte",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/boot/boot_0800b808.c",
+    "proof": "byte-identical (gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1)",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b818": {
    "address": 134264856,
@@ -24072,8 +25044,16 @@
    "name": "boot_0800b818",
    "caller_count": 7,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "tier": "C-semantic",
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800b818.c",
+    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b84c": {
    "address": 134264908,
@@ -24091,7 +25071,14 @@
    "caller_count": 6,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b84e": {
    "address": 134264910,
@@ -24113,7 +25100,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b8c0": {
    "address": 134265024,
@@ -24131,7 +25125,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b8d4": {
    "address": 134265044,
@@ -24378,7 +25379,14 @@
      "value": 189,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags \u2014 not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800b910": {
    "address": 134265104,
@@ -24626,7 +25634,14 @@
      "value": 248,
      "candidate_set_contained": false
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800ba4c": {
    "address": 134265420,
@@ -24644,7 +25659,14 @@
    "caller_count": 4,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800ba4e": {
    "address": 134265422,
@@ -24665,7 +25687,14 @@
    "caller_count": 0,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800bab4": {
    "address": 134265524,
@@ -24924,7 +25953,14 @@
      "value": 70,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800bb28": {
    "address": 134265640,
@@ -25952,7 +26988,14 @@
      "value": 98,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800c008": {
    "address": 134266888,
@@ -25978,7 +27021,14 @@
    "caller_count": 2,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800c0e0": {
    "address": 134267104,
@@ -26235,7 +27285,14 @@
      "value": 96,
      "candidate_set_contained": true
     }
-   ]
+   ],
+   "c_conversion": {
+    "form": "asm",
+    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   },
   "0x0800c140": {
    "address": 134267200,
@@ -26253,7 +27310,14 @@
    "caller_count": 3,
    "uncertain_bytes": [],
    "tier": "asm-bytes",
-   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)"
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+    "by": "Task BY",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-bootregion-by.json"
+   }
   }
  },
  "generated_by": "tools/bootregion_gen.py",
@@ -26300,5 +27364,15 @@
   "first_capture_choices_right": 6,
   "candidate_set_analysis": "83 of 109 true bytes fell inside their recorded candidate sets; 26 fell outside, and no proven recovery was wrong (211/211 confirmed). The 26 misses have two root causes, both in the candidate-set generators, neither in a recovery proof. (1) 25 misses are decode-resync sets (bootregion_recover.py channel 4): the survivor test anchored on a lattice decoded with the hole byte = 0x00 (a 16-bit decode) and required the post-hole decode to re-align with that lattice at the next boundary, plus a branch-target-in-that-lattice filter. Every candidate >= 0xE8 \u2014 i.e. every value making the halfword at hole-1 a 32-bit Thumb-2 prefix (hw1 >= 0xE800) \u2014 shifts the boundary by 2 and was systematically rejected: all 25 true bytes are byte #1 or byte #3 of a 32-bit instruction (sub.w, str.w, ldr.w, bl, bne.w, bfc, strd...), and every affected set caps at 0xE5..0xE7. The sets were labelled decode-consistent survivors; they were not the full decode-consistent superset. (2) 1 miss is the hand-narrowed pool set at 0x0A3FF ({0x14, 0x40, 0xA2}): the true byte is 0xA0 \u2014 the pool word is 0xA0070800, an address in the 0xA007xxxx MMIO block (loaded by the ldr at phys 0x0A3DE); the hand list simply missed the 0xA0 address space the firmware also uses. Corroboration that the re-capture, not the sets, is right at these 26 bytes: the capture agrees with the reconstruction at all 81,600 non-hole bytes and with all 211 proven bytes, its registry is byte-identical, and the 26 true bytes decode into coherent wide instructions whose BL/B.W targets land on census function starts or valid true-lattice starts."
  },
- "promotion_gate": "SATISFIED (2026-12-13): the corrected re-capture retired all 109 first-capture-uncertain bytes \u2014 211/211 proven bytes confirmed, 83/109 candidate sets contained the true byte, 26 outside for the two generator flaws recorded in the recapture analysis (no proven recovery was wrong). Every byte of the region is now capture-exact, so the instruction-level promotion tranche (asm-bytes -> instruction-level .S -> C) is unblocked. The tranche itself is QUEUED, not done: tier remains asm-bytes until it runs."
+ "promotion_gate": "SATISFIED (2026-12-13): the corrected re-capture retired all 109 first-capture-uncertain bytes \u2014 211/211 proven bytes confirmed, 83/109 candidate sets contained the true byte, 26 outside for the two generator flaws recorded in the recapture analysis (no proven recovery was wrong). Every byte of the region is now capture-exact, so the instruction-level promotion tranche (asm-bytes -> instruction-level .S -> C) is unblocked. The tranche itself is QUEUED, not done: tier remains asm-bytes until it runs.",
+ "c_promotion_tranche_1": {
+  "by": "Task BY",
+  "date": "2026-12-14",
+  "attempted": 46,
+  "c_byte": 9,
+  "c_semantic": 12,
+  "remain_asm": 128,
+  "results": "decomp/cwork/results-bootregion-by.json",
+  "note": "Leaves and small functions first, scoped by CFG closure: 46 of 149 census entries are independently callable units in this band; the other 103 are fragments, entry-flag/boundary-IT consumers, the indirect-jump trampoline, or beyond the tranche's size boundary, each with its reason in its c_conversion record. C-byte functions are compiled by the build (src/boot/cbuild.json); C-semantic sources land alongside with the .byte body kept as the build input."
+ }
 }

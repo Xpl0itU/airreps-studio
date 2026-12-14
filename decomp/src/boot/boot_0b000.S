@@ -769,22 +769,11 @@ boot_0800b6be:
  * boot_0800b7b8 — flash 0x0800b7b8 (phys 0x0b7b8), 16 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_0800b7b8, "ax", %progbits
-    .global boot_0800b7b8
-    .type boot_0800b7b8, %function
-boot_0800b7b8:
-    .byte 0x80, 0xf3, 0x11, 0x88  /* 0x0800b7b8: msr basepri, r0 */
-    .byte 0xbf, 0xf3, 0x5f, 0x8f  /* 0x0800b7bc: dmb sy */
-    .byte 0xbf, 0xf3, 0x6f, 0x8f  /* 0x0800b7c0: isb sy */
-    .byte 0x00, 0x20  /* 0x0800b7c4: movs r0, #0 */
-    .byte 0x70, 0x47  /* 0x0800b7c6: bx lr */
-    .size boot_0800b7b8, . - boot_0800b7b8
-
-/*
- * boot_0800b7c8 — flash 0x0800b7c8 (phys 0x0b7c8), 64 bytes, non-leaf, calls 4.
- * Tier asm-bytes (see file header).
- * Bytes settled by the corrected re-capture: phys 0x0b7ff = 0xbf (first-capture choice 0x00 was wrong)
- */
+    /* boot_0800b7b8 (0x0800b7b8): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_0800b7b8.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_0800b7c8, "ax", %progbits
     .global boot_0800b7c8
     .type boot_0800b7c8, %function
@@ -818,21 +807,13 @@ boot_0800b7c8:
  * boot_0800b808 — flash 0x0800b808 (phys 0x0b808), 16 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_0800b808, "ax", %progbits
-    .global boot_0800b808
-    .type boot_0800b808, %function
-boot_0800b808:
-    .byte 0x80, 0xf3, 0x11, 0x88  /* 0x0800b808: msr basepri, r0 */
-    .byte 0xbf, 0xf3, 0x5f, 0x8f  /* 0x0800b80c: dmb sy */
-    .byte 0xbf, 0xf3, 0x6f, 0x8f  /* 0x0800b810: isb sy */
-    .byte 0x00, 0x20  /* 0x0800b814: movs r0, #0 */
-    .byte 0x70, 0x47  /* 0x0800b816: bx lr */
-    .size boot_0800b808, . - boot_0800b808
-
-/*
- * boot_0800b818 — flash 0x0800b818 (phys 0x0b818), 52 bytes, leaf.
- * Tier asm-bytes (see file header).
- */
+    /* boot_0800b808 (0x0800b808): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_0800b808.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
+    /* boot_0800b818 (0x0800b818): C-semantic source at boot_0800b818.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_0800b818, "ax", %progbits
     .global boot_0800b818
     .type boot_0800b818, %function

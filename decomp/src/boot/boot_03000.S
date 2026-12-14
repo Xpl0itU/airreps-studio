@@ -251,6 +251,8 @@ boot_08003110:
  * boot_08003174 — flash 0x08003174 (phys 0x03174), 44 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08003174 (0x08003174): C-semantic source at boot_08003174.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08003174, "ax", %progbits
     .global boot_08003174
     .type boot_08003174, %function
@@ -366,6 +368,8 @@ boot_080031fc:
  * boot_08003230 — flash 0x08003230 (phys 0x03230), 60 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08003230 (0x08003230): C-semantic source at boot_08003230.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08003230, "ax", %progbits
     .global boot_08003230
     .type boot_08003230, %function
@@ -414,6 +418,8 @@ boot_0800326c:
  * boot_0800326e — flash 0x0800326e (phys 0x0326e), 102 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_0800326e (0x0800326e): C-semantic source at boot_0800326e.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_0800326e, "ax", %progbits
     .global boot_0800326e
     .type boot_0800326e, %function
@@ -467,6 +473,8 @@ boot_0800326e:
  * boot_080032d4 — flash 0x080032d4 (phys 0x032d4), 40 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_080032d4 (0x080032d4): C-semantic source at boot_080032d4.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_080032d4, "ax", %progbits
     .global boot_080032d4
     .type boot_080032d4, %function
@@ -1600,6 +1608,8 @@ boot_08003720:
  * boot_08003f3e — flash 0x08003f3e (phys 0x03f3e), 134 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08003f3e (0x08003f3e): C-semantic source at boot_08003f3e.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08003f3e, "ax", %progbits
     .global boot_08003f3e
     .type boot_08003f3e, %function

@@ -9,7 +9,12 @@ Builds flash phys [0, 0x14000) from checked-in source only:
     fields zero; then the DUMMYEND terminator slot);
   * the code extent by assembling decomp/src/boot/boot_*.S with
     the pinned Arm GNU toolchain and linking every section at
-    its VMA with a generated linker script;
+    its VMA with a generated linker script; functions promoted
+    to C at tier C-byte (decomp/src/boot/cbuild.json, Task BY)
+    are compiled from their .c sources with the recorded
+    compiler/optimisation instead — their band-file bodies were
+    removed, and the build asserts each compiled section's size
+    against the census size recorded in cbuild.json;
   * the erased extents as 0xFF fill —
   all composed per decomp/src/boot/extents.json.
 
@@ -92,11 +97,30 @@ def emit_registry(asset):
     return bytes(out)
 
 
+CBUILD_CPU_FLAGS = ["-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft",
+                    "-ffreestanding", "-nostdlib", "-fno-builtin"]
+
+
+def cbuild_compiler(name):
+    """Resolve a cbuild.json compiler name to its cc path, the way
+    tools/bootregion_probe.py resolves its ladder."""
+    if name == "gcc13":
+        return tc_bin() / "arm-none-eabi-gcc"
+    if name == "gcc15":
+        return (Path.home() / "workspace/airreps/mp-build/toolchains"
+                / "gcc15/bin/arm-none-eabi-gcc")
+    if name == "llvm-et":
+        return (Path.home() / "workspace/airreps/decomp-tools"
+                / "llvm-et-arm-19.1.5/bin/clang")
+    raise SystemExit(f"cbuild.json: unknown compiler {name!r}")
+
+
 def build_code_extent(workdir):
     tc = tc_bin()
     gcc = tc / "arm-none-eabi-gcc"
     ld = tc / "arm-none-eabi-ld"
     objcopy = tc / "arm-none-eabi-objcopy"
+    objdump = tc / "arm-none-eabi-objdump"
     objs = []
     sections = []  # (name, vma)
     import re
@@ -114,6 +138,42 @@ def build_code_extent(workdir):
             else:
                 continue
             sections.append((name, vma))
+    # Functions promoted to C at tier C-byte (Task BY): compile the
+    # recorded sources; each contributes its .text.func_<vma>
+    # section, which must not also exist in the band files, and
+    # whose size must equal the census size in cbuild.json (the
+    # byte proof compared the full section against the extent).
+    cbuild_path = SRC / "boot" / "cbuild.json"
+    if cbuild_path.exists():
+        cbuild = json.loads(cbuild_path.read_text())
+        seen = {name for name, _ in sections}
+        for entry in cbuild["functions"]:
+            cc = cbuild_compiler(entry["compiler"])
+            src = SRC / "boot" / entry["file"]
+            obj = workdir / (src.stem + ".c.o")
+            run([cc, *CBUILD_CPU_FLAGS, entry["opt"], "-c", src,
+                 "-o", obj])
+            objs.append(obj)
+            name = f".text.func_{entry['symbol'][len('boot_'):]}"
+            if name in seen:
+                raise SystemExit(
+                    f"cbuild: section {name} also present in a band "
+                    "file; the .byte body must be removed when a "
+                    "function is promoted to C-byte")
+            seen.add(name)
+            vma = int(entry["symbol"][len("boot_"):], 16)
+            sections.append((name, vma))
+            out = run([objdump, "-h", obj])
+            m = re.search(rf"^\s*\d+\s+{re.escape(name)}\s+"
+                          r"([0-9a-f]+)\s", out, re.M)
+            if not m:
+                raise SystemExit(f"cbuild: {obj} has no section {name}")
+            if int(m.group(1), 16) != entry["size"]:
+                raise SystemExit(
+                    f"cbuild: {name} compiled to "
+                    f"{int(m.group(1), 16)} bytes, census size is "
+                    f"{entry['size']} — the C-byte proof does not "
+                    "transfer to this build")
     lines = ["SECTIONS", "{"]
     for name, vma in sorted(sections, key=lambda t: t[1]):
         lines.append(f"  {name} 0x{vma:08x} : {{ *({name}) }}")

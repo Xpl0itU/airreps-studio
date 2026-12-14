@@ -1448,6 +1448,8 @@ boot_08005dc6:
  * boot_08005e48 — flash 0x08005e48 (phys 0x05e48), 28 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08005e48 (0x08005e48): C-semantic source at boot_08005e48.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_08005e48, "ax", %progbits
     .global boot_08005e48
     .type boot_08005e48, %function

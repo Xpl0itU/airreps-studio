@@ -1,0 +1,68 @@
+{
+ "comment": "C-compiled boot-region functions (Task BY, 2026-12-14). Each entry names a C source in this directory whose .text.func_<vma> section tools/bootregion_build.py compiles with the recorded compiler and optimisation and links at the function's VMA, in place of the former .byte body in the band files. Every entry is tier C-byte: the compiled section is byte-identical to the original extent (proof: decomp/cwork/results-bootregion-by.json; the build asserts the linked section size equals the recorded census size). Compilers resolve the way decomp/tools/bootregion_probe.py resolves them: gcc13 = the pinned Arm GNU 13.2 toolchain (AIRREPS_TC13_BIN or the local decomp-tools copy), gcc15 = the mp-build GCC 15.2.1, llvm-et = LLVM Embedded Toolchain 19.1.5.",
+ "functions": [
+  {
+   "file": "boot_08004db0.c",
+   "symbol": "boot_08004db0",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 2
+  },
+  {
+   "file": "boot_08008624.c",
+   "symbol": "boot_08008624",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 52
+  },
+  {
+   "file": "boot_08008af8.c",
+   "symbol": "boot_08008af8",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 8
+  },
+  {
+   "file": "boot_08008b38.c",
+   "symbol": "boot_08008b38",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 16
+  },
+  {
+   "file": "boot_0800a348.c",
+   "symbol": "boot_0800a348",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 24
+  },
+  {
+   "file": "boot_0800a4ac.c",
+   "symbol": "boot_0800a4ac",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 8
+  },
+  {
+   "file": "boot_0800a7e0.c",
+   "symbol": "boot_0800a7e0",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 148
+  },
+  {
+   "file": "boot_0800b7b8.c",
+   "symbol": "boot_0800b7b8",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 16
+  },
+  {
+   "file": "boot_0800b808.c",
+   "symbol": "boot_0800b808",
+   "compiler": "gcc13",
+   "opt": "-Os",
+   "size": 16
+  }
+ ]
+}

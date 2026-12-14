@@ -71,24 +71,11 @@ boot_0800a30a:
  * boot_0800a348 — flash 0x0800a348 (phys 0x0a348), 24 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_0800a348, "ax", %progbits
-    .global boot_0800a348
-    .type boot_0800a348, %function
-boot_0800a348:
-    .byte 0xef, 0xf3, 0x12, 0x80  /* 0x0800a348: mrs r0, basepri_max */
-    .byte 0x10, 0x28  /* 0x0800a34c: cmp r0, #0x10 */
-    .byte 0x06, 0xd0  /* 0x0800a34e: beq #0x800a35e */
-    .byte 0x10, 0x23  /* 0x0800a350: movs r3, #0x10 */
-    .byte 0x83, 0xf3, 0x11, 0x88  /* 0x0800a352: msr basepri, r3 */
-    .byte 0xbf, 0xf3, 0x5f, 0x8f  /* 0x0800a356: dmb sy */
-    .byte 0xbf, 0xf3, 0x6f, 0x8f  /* 0x0800a35a: isb sy */
-    .byte 0x70, 0x47  /* 0x0800a35e: bx lr */
-    .size boot_0800a348, . - boot_0800a348
-
-/*
- * boot_0800a360 — flash 0x0800a360 (phys 0x0a360), 112 bytes, leaf.
- * Tier asm-bytes (see file header).
- */
+    /* boot_0800a348 (0x0800a348): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_0800a348.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_0800a360, "ax", %progbits
     .global boot_0800a360
     .type boot_0800a360, %function
@@ -265,19 +252,11 @@ boot_0800a47c:
  * boot_0800a4ac — flash 0x0800a4ac (phys 0x0a4ac), 8 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_0800a4ac, "ax", %progbits
-    .global boot_0800a4ac
-    .type boot_0800a4ac, %function
-boot_0800a4ac:
-    .byte 0x20, 0xf0, 0x00, 0x60  /* 0x0800a4ac: bic r0, r0, #0x8000000 */
-    .byte 0x00, 0xba  /* 0x0800a4b0: rev r0, r0 */
-    .byte 0x70, 0x47  /* 0x0800a4b2: bx lr */
-    .size boot_0800a4ac, . - boot_0800a4ac
-
-/*
- * boot_0800a4b4 — flash 0x0800a4b4 (phys 0x0a4b4), 70 bytes, leaf.
- * Tier asm-bytes (see file header).
- */
+    /* boot_0800a4ac (0x0800a4ac): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_0800a4ac.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_0800a4b4, "ax", %progbits
     .global boot_0800a4b4
     .type boot_0800a4b4, %function
@@ -399,6 +378,8 @@ boot_0800a4fa:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x0a5ff = 0xf3 (first-capture choice 0x00 was wrong)
  */
+    /* boot_0800a5c4 (0x0800a5c4): C-semantic source at boot_0800a5c4.c (Task BY);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a5c4, "ax", %progbits
     .global boot_0800a5c4
     .type boot_0800a5c4, %function
@@ -641,66 +622,11 @@ boot_0800a75c:
  * boot_0800a7e0 — flash 0x0800a7e0 (phys 0x0a7e0), 148 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    .section .text.func_0800a7e0, "ax", %progbits
-    .global boot_0800a7e0
-    .type boot_0800a7e0, %function
-boot_0800a7e0:
-    .byte 0xc3, 0xb2  /* 0x0800a7e0: uxtb r3, r0 */
-    .byte 0x00, 0xf0, 0x07, 0x00  /* 0x0800a7e2: and r0, r0, #7 */
-    .byte 0x02, 0x28  /* 0x0800a7e6: cmp r0, #2 */
-    .byte 0x20, 0xd1  /* 0x0800a7e8: bne #0x800a82c */
-    .byte 0x21, 0x4a  /* 0x0800a7ea: ldr r2, [pc, #0x84] */
-    .byte 0xd2, 0xf8, 0x80, 0x12  /* 0x0800a7ec: ldr.w r1, [r2, #0x280] */
-    .byte 0x03, 0xf0, 0x38, 0x03  /* 0x0800a7f0: and r3, r3, #0x38 */
-    .byte 0x41, 0xf4, 0x80, 0x71  /* 0x0800a7f4: orr r1, r1, #0x100 */
-    .byte 0x10, 0x2b  /* 0x0800a7f8: cmp r3, #0x10 */
-    .byte 0xc2, 0xf8, 0x80, 0x12  /* 0x0800a7fa: str.w r1, [r2, #0x280] */
-    .byte 0x07, 0xd1  /* 0x0800a7fe: bne #0x800a810 */
-    .byte 0xd2, 0xf8, 0x88, 0x32  /* 0x0800a800: ldr.w r3, [r2, #0x288] */
-    .byte 0x43, 0xf0, 0x01, 0x03  /* 0x0800a804: orr r3, r3, #1 */
-    .byte 0xc2, 0xf8, 0x88, 0x32  /* 0x0800a808: str.w r3, [r2, #0x288] */
-    .byte 0x00, 0x20  /* 0x0800a80c: movs r0, #0 */
-    .byte 0x70, 0x47  /* 0x0800a80e: bx lr */
-    .byte 0x18, 0x2b  /* 0x0800a810: cmp r3, #0x18 */
-    .byte 0x04, 0xd1  /* 0x0800a812: bne #0x800a81e */
-    .byte 0xd2, 0xf8, 0x88, 0x32  /* 0x0800a814: ldr.w r3, [r2, #0x288] */
-    .byte 0x43, 0xf4, 0x80, 0x73  /* 0x0800a818: orr r3, r3, #0x100 */
-    .byte 0xf4, 0xe7  /* 0x0800a81c: b #0x800a808 */
-    .byte 0x28, 0x2b  /* 0x0800a81e: cmp r3, #0x28 */
-    .byte 0xf4, 0xd1  /* 0x0800a820: bne #0x800a80c */
-    .byte 0xd2, 0xf8, 0x88, 0x32  /* 0x0800a822: ldr.w r3, [r2, #0x288] */
-    .byte 0x43, 0xf4, 0x80, 0x33  /* 0x0800a826: orr r3, r3, #0x10000 */
-    .byte 0xed, 0xe7  /* 0x0800a82a: b #0x800a808 */
-    .byte 0x05, 0x28  /* 0x0800a82c: cmp r0, #5 */
-    .byte 0xed, 0xd1  /* 0x0800a82e: bne #0x800a80c */
-    .byte 0x0f, 0x4a  /* 0x0800a830: ldr r2, [pc, #0x3c] */
-    .byte 0xd2, 0xf8, 0x80, 0x12  /* 0x0800a832: ldr.w r1, [r2, #0x280] */
-    .byte 0x03, 0xf0, 0x38, 0x03  /* 0x0800a836: and r3, r3, #0x38 */
-    .byte 0x41, 0xf0, 0x01, 0x01  /* 0x0800a83a: orr r1, r1, #1 */
-    .byte 0x10, 0x2b  /* 0x0800a83e: cmp r3, #0x10 */
-    .byte 0xc2, 0xf8, 0x80, 0x12  /* 0x0800a840: str.w r1, [r2, #0x280] */
-    .byte 0x06, 0xd1  /* 0x0800a844: bne #0x800a854 */
-    .byte 0xd2, 0xf8, 0x84, 0x32  /* 0x0800a846: ldr.w r3, [r2, #0x284] */
-    .byte 0x43, 0xf0, 0x01, 0x03  /* 0x0800a84a: orr r3, r3, #1 */
-    .byte 0xc2, 0xf8, 0x84, 0x32  /* 0x0800a84e: str.w r3, [r2, #0x284] */
-    .byte 0xdb, 0xe7  /* 0x0800a852: b #0x800a80c */
-    .byte 0x18, 0x2b  /* 0x0800a854: cmp r3, #0x18 */
-    .byte 0x04, 0xd1  /* 0x0800a856: bne #0x800a862 */
-    .byte 0xd2, 0xf8, 0x84, 0x32  /* 0x0800a858: ldr.w r3, [r2, #0x284] */
-    .byte 0x43, 0xf4, 0x80, 0x73  /* 0x0800a85c: orr r3, r3, #0x100 */
-    .byte 0xf5, 0xe7  /* 0x0800a860: b #0x800a84e */
-    .byte 0x28, 0x2b  /* 0x0800a862: cmp r3, #0x28 */
-    .byte 0xd2, 0xd1  /* 0x0800a864: bne #0x800a80c */
-    .byte 0xd2, 0xf8, 0x84, 0x32  /* 0x0800a866: ldr.w r3, [r2, #0x284] */
-    .byte 0x43, 0xf4, 0x80, 0x33  /* 0x0800a86a: orr r3, r3, #0x10000 */
-    .byte 0xee, 0xe7  /* 0x0800a86e: b #0x800a84e */
-    .word 0xa2020000  /* literal pool */
-    .size boot_0800a7e0, . - boot_0800a7e0
-
-/*
- * boot_0800a874 — flash 0x0800a874 (phys 0x0a874), 72 bytes, non-leaf, calls 3.
- * Tier asm-bytes (see file header).
- */
+    /* boot_0800a7e0 (0x0800a7e0): promoted to C, tier C-byte (Task BY,
+     * 2026-12-14). The body is compiled from boot_0800a7e0.c per
+     * cbuild.json (gcc13 -Os, byte-identical) and linked at
+     * this VMA by tools/bootregion_build.py; the former .byte
+     * body was removed so the C source is the only form. */
     .section .text.func_0800a874, "ax", %progbits
     .global boot_0800a874
     .type boot_0800a874, %function
