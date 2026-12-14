@@ -1574,25 +1574,42 @@ symbolised build or a hardware trace.
    security registers (item 1) remain the only
    genuine-evidence blocker, and they precede the verify
    on the genuine path regardless.
-3. **[genuine-path] Complete host-init.** The remaining
+3. **[genuine-path] Capture the live NVDM area.** The
+   post-verify wall (Task BS addendum below) is the NVDM
+   write engine's commit step for the "AB15" item, and
+   its geometry derives from the writable area's live
+   contents, which the FOTA segment only templates.
+   0x20000 bytes at phys 0x408000 from a provisioned
+   bud — main-array, so the Studio dumper's RACE 0x0403
+   read takes it without the SPI session item 1 needs.
+   Loaded in place of the template segment, the genuine
+   boot proceeds on genuine area state. (The wall is
+   not a synthetic-fill artefact: a different invented
+   fill reproduces it bit-for-bit, and it is not an
+   emulator defect: every modelled link in its chain
+   verified faithful. It stands behind item 1 on the
+   genuine path regardless — the persistence caller
+   runs after the factory-config chain.)
+4. **[genuine-path] Complete host-init.** The remaining
    chain steps run to the init task's end; identify the
    completion marker (chain return, task exit, or a state
    flag) as it is passed.
-4. **[genuine-path] Steady state, then a virtual host.**
+5. **[genuine-path] Steady state, then a virtual host.**
    Characterise the RTOS idle (task set, timer cadence),
    then Phase 2/3: a virtual host for the connection
    lifecycle, where the Phase-3 suspects' first hits become
    the double-connection reproduction evidence.
-5. **[exploration-only] Nothing past the verify is known
-   under synthetic state**, and no deeper synthetic probing
-   is planned: hand-staging the item would manufacture the
-   very state under study. The survey method stays
-   genuine-inputs-or-labelled-fill. (Task BR update: the
-   verify now passes under synthetic state — see the Task
-   BR addendum below; what follows it there is recorded
-   in that addendum as exploration, and the standing
-   rule is unchanged.)
-6. **[noted, not blocking] USAD8 (0xFB77) remains
+6. **[exploration-only] Past the verify, one wall is
+   dissected** (Task BS: the write engine's commit step,
+   item 3 above) and one is surveyed (a scratch bypass
+   of the commit byte continues ~37M instructions to a
+   MemManage read at 0x800000 — the first address past
+   the modelled part — with no steady state and the
+   suspects still at 0). No deeper synthetic probing is
+   planned beyond naming such walls: hand-staging state
+   would manufacture the very thing under study. The
+   survey method stays genuine-inputs-or-labelled-fill.
+7. **[noted, not blocking] USAD8 (0xFB77) remains
    unimplemented** and fails loud (UndefinedInstruction);
    no observed trajectory on either core configuration
    executes it.
@@ -1852,6 +1869,124 @@ run then ends in the same exception-context poll loop
 through a 600M-cycle budget; Phase-3 suspects stay
 0/0/0; no steady state is reached. One assert, one
 fault event (the deliberate 0xFFFFFFF1 store).
+
+**Addendum (Task BS, 2026-12-14) — the post-verify
+wall dissected: the same line-452 assert site as Task
+BM's, reached from the NVDM write engine's commit step;
+classification (b), a second genuine-state need — the
+live NVDM area. No code change; no genuine pin moves.**
+The reporter arguments are identical to BM's instance
+(file 0x0601B203, message 0x0601B1CD, line 452), and the
+only call site in the image loading that triple is the
+checked-op stage 2 (flash 0x081E6004) — so this is not
+a second line-452 site: it is BM's assert reached from
+a new caller, the call chain being the NVDM module's
+by-name write entry (0x081E7454: search core first, the
+write engine 0x081E6EC0 on a hit) maintaining the
+"AB15" item (the engine's name argument at 0x0830EA10
+reads "AB15" in the image's own rodata). Host-init's
+factory-config persistence saves the item through it.
+The engine appends a new record for the item into area
+1 unit 13's free tail (the stock segment's last item
+ends at unit offset 0x91E; the append lands at
+0x91F..0x977 in five checked writes through the
+validated-header writer 0x081E858C), reads it back,
+checksums both forms, and — on the checksum mismatch
+the synthetic run takes (source CRC 0x1E37 over the
+serialised slices vs 0xB75B over the stored record,
+first compare at flash 0x081E726E) — finalises the
+record by programming its commit byte: the state byte
+at record-header offset 9 (data offset 0x91C), value
+0xF8 (a code constant: 0xF8 when the engine's flag
+register is 0, else 0xFC; trace at flash 0x081E72C6).
+That final 1-byte checked write (entry 0x081E9326 from
+flash 0x081E85D6, hence the reporter's LR 0x081E85DB)
+is the one that fails: the byte it must program was
+already programmed to 0x00 earlier in the same append —
+it is the high byte of the record header's length
+halfword (0x0030, the config slice's length, stored at
+header offset 8) covered by the append's second write
+(19 bytes at data 0x914). The checked op's Page
+Program leaves it 0x00 (NOR semantics), its verify
+poll (RAM2 0x1420138C) reads 0x00 ≠ 0xF8, the op
+returns −6 (stage 2's cbz at insn 9,633,324), stage 2
+logs and tail-branches to the reporter at insn
+9,665,632 — BR's pin, reproduced exactly.
+
+**Why not (a), an emulator defect.** Every modelled
+link in the chain was checked against the firmware's
+own behaviour: the read-back the engine verifies
+against is byte-identical to the flash store's record
+(first 20 read-back bytes match exactly; the append's
+writes land exactly on the erased tail — before/after
+snapshots of unit 13 agree); the program semantics are
+the hardware NOR rule, enforced by the firmware's own
+verify poll (firmware code, running identically here
+and on silicon); the failing byte's prior value was
+written by the firmware itself, from a RAM structure
+the firmware built. No modelled interface misbehaves;
+there is nothing to fix.
+
+**Why not (c), an artefact of the invented bytes.**
+The assert's condition reads no synthetic-derived
+value: the commit byte is a code constant, the byte it
+must overwrite is the high byte of a fixed-format
+length (0x30 — for the program to succeed that byte
+would need every 0xF8 bit set, i.e. a ≥0xF800-byte
+config slice inside a 0x59-byte record in a 4 KiB unit,
+excluded by the code's own ranges), and both are
+produced by firmware code from the loaded area's
+contents. Proven by counterfactual: a synthetic run
+with a completely different invented fill (different
+string, different period) reproduces the trajectory
+bit-for-bit — same reporter instruction (9,665,632),
+same arguments, same 11 sends. The register contents
+are irrelevant to this wall beyond their non-blankness,
+which is precisely the genuine property.
+
+**Classification (b): the missing input is the live
+NVDM area.** Every remaining input to the failing
+condition is a function of the writable NVDM area's
+contents (area 1, phys 0x408000..0x428000): the write
+engine's entry reads the existing item's geometry
+(descriptor via 0x081E8B04, item counts via 0x081CB184
+— 5 and 5 against the template) and derives the append
+offset, the record layout and the commit byte's
+position from them. The FOTA segment ships a template
+area (unit 13's stock AB15 item ends at 0x91E, tail
+erased); a provisioned bud's area holds the item in
+its factory-written live form, and the engine's
+append/verify/commit geometry is built around that
+form. The firmware's own creation path for the state
+is this same write engine, driven by the same
+persistence caller — it ran here, against the
+template; there is no separate default-fill or
+migration for area 1 (init's scan found the template
+well-formed — 14 data + 18 free units — and built the
+directory without repair). The genuine-evidence list
+therefore gains a second member: **a capture of the
+live NVDM area (phys 0x408000, 0x20000 bytes) from a
+provisioned bud** — unlike the security registers this
+one is in the main array, so the Studio dumper's RACE
+0x0403 read can take it in an ordinary session.
+Loaded into the machine's store in place of the
+template segment, it settles whether the genuine flow
+carries host-init past this wall.
+
+**Scratch survey past the wall (EXPLORATION ONLY).**
+With the commit byte's target restored to erased in
+scratch just before its program (no code touched; the
+program then lands 0xF8 and the engine completes —
+one further writer call, no second engine entry), the
+synthetic boot continues ~37M instructions past the
+wall with no further assert, then takes a MemManage
+fault on a read at address 0x800000 (cycle 96,120,480)
+and ends in the handler-context poll loop (pc
+0x081CBC7E, ipsr 5) through a 600M-cycle budget.
+Sends stay 11, suspects stay 0/0/0, no steady state.
+The 0x800000 read — the first address past the
+modelled 8 MiB part — is the next exploration wall;
+it is recorded here, not dissected, and pins nothing.
 
 **Custom-firmware gate.** `build_custom_firmware.py
 --check` passes (package hashes match the committed
