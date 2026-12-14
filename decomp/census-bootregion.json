@@ -6,8 +6,8 @@
    "raw_offset": 12288,
    "image": "bootregion reconstruction (S865)"
   },
-  "function_count_total": 149,
-  "leaf_count": 75,
+  "function_count_total": 150,
+  "leaf_count": 76,
   "uncertain_bytes_total": 109,
   "uncertain_bytes_in_code": 103,
   "data_extents": [
@@ -2198,7 +2198,25 @@
   },
   {
    "address": 134259962,
-   "size": 202,
+   "size": 42,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "bl-target"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_0800a4fa",
+   "caller_count": 2,
+   "uncertain_bytes": [
+    42239
+   ]
+  },
+  {
+   "address": 134260004,
+   "size": 160,
    "leaf": false,
    "calls": [
     134259962
@@ -2210,11 +2228,9 @@
    "confidence": "bounded",
    "pointer_refs": 0,
    "has_literal_pool": true,
-   "name": "boot_0800a4fa",
-   "caller_count": 2,
-   "uncertain_bytes": [
-    42239
-   ]
+   "name": "boot_0800a524",
+   "caller_count": 0,
+   "uncertain_bytes": []
   },
   {
    "address": 134260164,

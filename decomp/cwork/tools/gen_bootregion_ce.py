@@ -46,13 +46,18 @@ def postprocess(src: str, addr: int) -> str:
     """Rename the generated function to the boot symbol and add
     the section attribute the boot probe/build expect."""
     name = f"boot_{addr:08x}"
-    pat = re.compile(r"uint32_t " + name + r"\((uint32_t a0)")
+    pat = re.compile(r"(uint32_t|uint64_t) " + name +
+                     r"\((uint32_t a0)")
     src, n = pat.subn(
         f'__attribute__((section(".text.func_{addr:08x}"), used))\n'
-        f"uint32_t {name}(\\1", src, count=1)
+        f"\\1 {name}(\\2", src, count=1)
     if n == 0:
         raise gen_band.Unsupported("signature rename failed")
     return src
+
+
+# Entries returning a 64-bit value in r1:r0 (double soft-float).
+RETURN_PAIR = {0x08005E64}
 
 
 def main():
@@ -61,6 +66,7 @@ def main():
                     help="comma-separated hex addresses")
     ap.add_argument("--out-dir", default="cwork/boot-ce")
     ap.add_argument("--manifest", default="boot-ce-manifest.json")
+    ap.add_argument("--task", default="CE")
     args = ap.parse_args()
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
     led = json.loads((DECOMP / "ledger-bootregion.json").read_text())["functions"]
@@ -90,9 +96,12 @@ def main():
         common = {"address": f"0x{addr:08x}", "symbol": name,
                   "size": size, "leaf": False,
                   "callees": [f"0x{t:08x}" for t in callees],
-                  "returns_value": not gen_band.r0_dead_at_exits(fn)}
+                  "returns_value": not gen_band.r0_dead_at_exits(fn),
+                  # Task CN: 64-bit return (r1:r0) must be gated
+                  # for the double soft-float entry.
+                  "returns_pair": addr in RETURN_PAIR}
         header = (f"/*\n * {name} — boot region, flash 0x{addr:08X}, "
-                  f"{size} bytes.\n * GENERATED candidate (Task CE, "
+                  f"{size} bytes.\n * GENERATED candidate (Task {args.task}, "
                   f"gen_bootregion_ce.py / gen_band.py BACKEND backend:\n"
                   f" * register-file simulation) from the original:\n"
                   f"{dis}\n * Proof decides: this file converts "
@@ -102,12 +111,12 @@ def main():
         # SIM backend (always attempted)
         try:
             sim = gen_band.Sim(fn)
-            body, helpers = sim.render(name)
+            body, helpers = sim.render(name, addr in RETURN_PAIR)
             extdecls = "".join(
                 f"uint32_t ext_{t:08x}(uint32_t, uint32_t, uint32_t, "
                 f"uint32_t);\n" for t in sorted(fn.ext_calls))
             src = header.replace("BACKEND", "sim") + extdecls + \
-                (gen_band.HELPERS if helpers else "") + body
+                helpers + body
             src = postprocess(src, addr)
             fname = f"{name}__{addr:08x}.c"
             (sim_dir / fname).write_text(src)

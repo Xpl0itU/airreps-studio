@@ -1,0 +1,3962 @@
+{
+ "task": "CN",
+ "date": "2026-12-14",
+ "tool": "decomp/tools/bootregion_probe.py (call-stubbing runner + directed cases/pokes/callee-writes, Task CN) + decomp/cwork/tools/gen_bootregion_ce.py",
+ "runner_validation": {
+  "note": "All 32 previously proven functions re-probed through the extended runner (gcc13): 9/9 C-byte, 22/23 C-semantic PASS outright; 0x0800a644 generic leaf check FAILs on caller-saved r3 (not AAPCS-gated in its dedicated proof) and its dedicated driver passes 227 cases 22/22+default. No refutations.",
+  "summary": {
+   "C-semantic": 22,
+   "C-byte": 9,
+   "asm": 1,
+   "total": 32
+  },
+  "results": [
+   {
+    "address": "0x08003174",
+    "symbol": "boot_08003174",
+    "size": 44,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 52,
+       "class": "length differs (orig 44 vs cand 52)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 52,
+       "class": "length differs (orig 44 vs cand 52)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 56,
+       "class": "length differs (orig 44 vs cand 56)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 92,
+       "class": "length differs (orig 44 vs cand 92)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x080032d4",
+    "symbol": "boot_080032d4",
+    "size": 40,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 40,
+       "class": "encoding-class (4/40 bytes differ)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 48,
+       "class": "length differs (orig 40 vs cand 48)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 48,
+       "class": "length differs (orig 40 vs cand 48)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 92,
+       "class": "length differs (orig 40 vs cand 92)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "8 seeded input cases (16 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08003f3e",
+    "symbol": "boot_08003f3e",
+    "size": 134,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 134 vs cand 88)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 134 vs cand 88)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 100,
+       "class": "length differs (orig 134 vs cand 100)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 144,
+       "class": "length differs (orig 134 vs cand 144)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x080040a4",
+    "symbol": "boot_080040a4",
+    "size": 96,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 96,
+       "class": "structural (87/96 bytes differ)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 100,
+       "class": "length differs (orig 96 vs cand 100)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 108,
+       "class": "length differs (orig 96 vs cand 108)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 1420,
+       "class": "length differs (orig 96 vs cand 1420)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 9,
+      "blocks_covered": 9,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08004104",
+    "symbol": "boot_08004104",
+    "size": 16,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 14,
+       "class": "length differs (orig 16 vs cand 14)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 16,
+       "class": "structural (5/16 bytes differ)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 14,
+       "class": "length differs (orig 16 vs cand 14)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 550,
+       "class": "length differs (orig 16 vs cand 550)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08004930",
+    "symbol": "boot_08004930",
+    "size": 42,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 58,
+       "class": "length differs (orig 42 vs cand 58)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 64,
+       "class": "length differs (orig 42 vs cand 64)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 62,
+       "class": "length differs (orig 42 vs cand 62)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 514,
+       "class": "length differs (orig 42 vs cand 514)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "112 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 112 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [
+       "steer 0x80048c0 -> 0x0"
+      ],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08004a00",
+    "symbol": "boot_08004a00",
+    "size": 62,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 98,
+       "class": "length differs (orig 62 vs cand 98)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 124,
+       "class": "length differs (orig 62 vs cand 124)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 108,
+       "class": "length differs (orig 62 vs cand 108)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 1368,
+       "class": "length differs (orig 62 vs cand 1368)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "120 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 120 case(s) (not gated, band model); frame-address caveat: r0 is the function's own frame address on both sides, constant orig-cand delta 0x418 (verify_band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [
+       "steer 0x800495a -> 0x0",
+       "steer default -> 0x0"
+      ],
+      "frame_caveat_delta": 1048
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08004db0",
+    "symbol": "boot_08004db0",
+    "size": 2,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 2,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 4,
+       "class": "length differs (orig 2 vs cand 4)"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 2,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 12,
+       "class": "length differs (orig 2 vs cand 12)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x080051ec",
+    "symbol": "boot_080051ec",
+    "size": 50,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 66,
+       "class": "length differs (orig 50 vs cand 66)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 72,
+       "class": "length differs (orig 50 vs cand 72)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 70,
+       "class": "length differs (orig 50 vs cand 70)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 842,
+       "class": "length differs (orig 50 vs cand 842)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "8 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 8 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 5,
+      "blocks_covered": 5,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [
+       "steer 0x800c140 -> 0x0"
+      ],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08005e48",
+    "symbol": "boot_08005e48",
+    "size": 28,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 16,
+       "class": "length differs (orig 28 vs cand 16)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 16,
+       "class": "length differs (orig 28 vs cand 16)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 16,
+       "class": "length differs (orig 28 vs cand 16)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 42,
+       "class": "length differs (orig 28 vs cand 42)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08008524",
+    "symbol": "boot_08008524",
+    "size": 40,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 44,
+       "class": "length differs (orig 40 vs cand 44)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 44,
+       "class": "length differs (orig 40 vs cand 44)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 44,
+       "class": "length differs (orig 40 vs cand 44)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 76,
+       "class": "length differs (orig 40 vs cand 76)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800854c",
+    "symbol": "boot_0800854c",
+    "size": 24,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 28,
+       "class": "length differs (orig 24 vs cand 28)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 32,
+       "class": "length differs (orig 24 vs cand 32)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 36,
+       "class": "length differs (orig 24 vs cand 36)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 60,
+       "class": "length differs (orig 24 vs cand 60)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08008624",
+    "symbol": "boot_08008624",
+    "size": 52,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 52,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 60,
+       "class": "length differs (orig 52 vs cand 60)"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 52,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 52 vs cand 88)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x08008658",
+    "symbol": "boot_08008658",
+    "size": 92,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 104,
+       "class": "length differs (orig 92 vs cand 104)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 100,
+       "class": "length differs (orig 92 vs cand 100)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 108,
+       "class": "length differs (orig 92 vs cand 108)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 1100,
+       "class": "length differs (orig 92 vs cand 1100)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 103 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 9,
+      "blocks_covered": 9,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08008938",
+    "symbol": "boot_08008938",
+    "size": 40,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 44,
+       "class": "length differs (orig 40 vs cand 44)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 52,
+       "class": "length differs (orig 40 vs cand 52)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 52,
+       "class": "length differs (orig 40 vs cand 52)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 64,
+       "class": "length differs (orig 40 vs cand 64)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08008960",
+    "symbol": "boot_08008960",
+    "size": 16,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 24,
+       "class": "length differs (orig 16 vs cand 24)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 24,
+       "class": "length differs (orig 16 vs cand 24)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 24,
+       "class": "length differs (orig 16 vs cand 24)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 28,
+       "class": "length differs (orig 16 vs cand 28)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08008af8",
+    "symbol": "boot_08008af8",
+    "size": 8,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 8,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "PASS",
+       "cand_len": 8,
+       "class": "identical"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 8,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 26,
+       "class": "length differs (orig 8 vs cand 26)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O2",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x08008b00",
+    "symbol": "boot_08008b00",
+    "size": 28,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 28,
+       "class": "structural (20/28 bytes differ)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 52,
+       "class": "length differs (orig 28 vs cand 52)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 34,
+       "class": "length differs (orig 28 vs cand 34)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 82,
+       "class": "length differs (orig 28 vs cand 82)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x08008b38",
+    "symbol": "boot_08008b38",
+    "size": 16,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 20,
+       "class": "length differs (orig 16 vs cand 20)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 18,
+       "class": "length differs (orig 16 vs cand 18)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 34,
+       "class": "length differs (orig 16 vs cand 34)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os"
+    ]
+   },
+   {
+    "address": "0x0800a348",
+    "symbol": "boot_0800a348",
+    "size": 24,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 24,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "PASS",
+       "cand_len": 24,
+       "class": "identical"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 24,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 44,
+       "class": "length differs (orig 24 vs cand 44)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O2",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x0800a4ac",
+    "symbol": "boot_0800a4ac",
+    "size": 8,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 8,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "PASS",
+       "cand_len": 8,
+       "class": "identical"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 8,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 26,
+       "class": "length differs (orig 8 vs cand 26)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O2",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x0800a5c4",
+    "symbol": "boot_0800a5c4",
+    "size": 72,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 72,
+       "class": "structural (19/72 bytes differ)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 72,
+       "class": "structural (19/72 bytes differ)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 76,
+       "class": "length differs (orig 72 vs cand 76)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 140,
+       "class": "length differs (orig 72 vs cand 140)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800a644",
+    "symbol": "boot_0800a644",
+    "size": 280,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 264,
+       "class": "length differs (orig 280 vs cand 264)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 328,
+       "class": "length differs (orig 280 vs cand 328)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 328,
+       "class": "length differs (orig 280 vs cand 328)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 504,
+       "class": "length differs (orig 280 vs cand 504)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "FAIL",
+     "detail": "case 11: r3 differs (orig r0=0x0000002E cand r0=0x0000002E)",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "asm"
+   },
+   {
+    "address": "0x0800a7e0",
+    "symbol": "boot_0800a7e0",
+    "size": 148,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 148,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 168,
+       "class": "length differs (orig 148 vs cand 168)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 168,
+       "class": "length differs (orig 148 vs cand 168)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 236,
+       "class": "length differs (orig 148 vs cand 236)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os"
+    ]
+   },
+   {
+    "address": "0x0800a874",
+    "symbol": "boot_0800a874",
+    "size": 72,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 100,
+       "class": "length differs (orig 72 vs cand 100)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 100,
+       "class": "length differs (orig 72 vs cand 100)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 104,
+       "class": "length differs (orig 72 vs cand 104)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 744,
+       "class": "length differs (orig 72 vs cand 744)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800b650",
+    "symbol": "boot_0800b650",
+    "size": 52,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 48,
+       "class": "length differs (orig 52 vs cand 48)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 48,
+       "class": "length differs (orig 52 vs cand 48)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 48,
+       "class": "length differs (orig 52 vs cand 48)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 112,
+       "class": "length differs (orig 52 vs cand 112)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800b7b8",
+    "symbol": "boot_0800b7b8",
+    "size": 16,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 34,
+       "class": "length differs (orig 16 vs cand 34)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O2",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x0800b7c8",
+    "symbol": "boot_0800b7c8",
+    "size": 64,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 64 vs cand 88)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 64 vs cand 88)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 64 vs cand 88)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 656,
+       "class": "length differs (orig 64 vs cand 656)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 103 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800b808",
+    "symbol": "boot_0800b808",
+    "size": 16,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O2": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O1": {
+       "byte_compare": "PASS",
+       "cand_len": 16,
+       "class": "identical"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 34,
+       "class": "length differs (orig 16 vs cand 34)"
+      }
+     }
+    },
+    "tier": "C-byte",
+    "byte_pass": [
+     "gcc13@-Os",
+     "gcc13@-O2",
+     "gcc13@-O1"
+    ]
+   },
+   {
+    "address": "0x0800b818",
+    "symbol": "boot_0800b818",
+    "size": 52,
+    "leaf": true,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 28,
+       "class": "length differs (orig 52 vs cand 28)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 28,
+       "class": "length differs (orig 52 vs cand 28)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 28,
+       "class": "length differs (orig 52 vs cand 28)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 52,
+       "class": "structural (51/52 bytes differ)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "24 seeded input cases (0 skipped): registers + memory writes identical",
+     "candidate": "gcc13@-Os"
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800bab4",
+    "symbol": "boot_0800bab4",
+    "size": 116,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 88,
+       "class": "length differs (orig 116 vs cand 88)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 92,
+       "class": "length differs (orig 116 vs cand 92)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 100,
+       "class": "length differs (orig 116 vs cand 100)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 1312,
+       "class": "length differs (orig 116 vs cand 1312)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "52 seeded cases (52 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; stack bytes also identical",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   },
+   {
+    "address": "0x0800c0e0",
+    "symbol": "boot_0800c0e0",
+    "size": 96,
+    "leaf": false,
+    "compilers": {
+     "gcc13": {
+      "-Os": {
+       "byte_compare": "FAIL",
+       "cand_len": 116,
+       "class": "length differs (orig 96 vs cand 116)"
+      },
+      "-O2": {
+       "byte_compare": "FAIL",
+       "cand_len": 128,
+       "class": "length differs (orig 96 vs cand 128)"
+      },
+      "-O1": {
+       "byte_compare": "FAIL",
+       "cand_len": 128,
+       "class": "length differs (orig 96 vs cand 128)"
+      },
+      "-O0": {
+       "byte_compare": "FAIL",
+       "cand_len": 1268,
+       "class": "length differs (orig 96 vs cand 1268)"
+      }
+     }
+    },
+    "semantic": {
+     "verdict": "PASS",
+     "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 11/11; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+     "candidate": "gcc13@-Os",
+     "coverage": {
+      "blocks_total": 11,
+      "blocks_covered": 11,
+      "cfg_complete": true,
+      "uncovered": [],
+      "steered_plans": [],
+      "frame_caveat_delta": null
+     }
+    },
+    "tier": "C-semantic"
+   }
+  ],
+  "a644_dedicated": {
+   "address": "0x800a644",
+   "symbol": "boot_0800a644",
+   "size": 280,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 280 vs cand 264)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 328,
+      "class": "length differs (orig 280 vs cand 328)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 328,
+      "class": "length differs (orig 280 vs cand 328)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 504,
+      "class": "length differs (orig 280 vs cand 504)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 280 vs cand 264)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 328,
+      "class": "length differs (orig 280 vs cand 328)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 328,
+      "class": "length differs (orig 280 vs cand 328)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 720,
+      "class": "length differs (orig 280 vs cand 720)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 350,
+      "class": "length differs (orig 280 vs cand 350)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 414,
+      "class": "length differs (orig 280 vs cand 414)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 414,
+      "class": "length differs (orig 280 vs cand 414)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 406,
+      "class": "length differs (orig 280 vs cand 406)"
+     }
+    }
+   },
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "227 cases (0 skipped): selector sweep 0..40 x3 seeds + standard families; AAPCS registers + non-stack memory identical; coverage 22/22 TBB case entries + default path",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "case_entries_total": 22,
+     "case_entries_hit": 22,
+     "default_hit": true
+    }
+   }
+  }
+ },
+ "summary": {
+  "attempted": 28,
+  "C-semantic": 21,
+  "C-byte": 0,
+  "asm": 7,
+  "generation_skipped": 1,
+  "note": "21 promoted; 0x080065f4 entry-proven but extent-blocked counts as asm here; asm = 4114-class remainder 6 + 65f4"
+ },
+ "per_compiler_byte_rates": {
+  "gcc13": {
+   "pass": 0,
+   "probed": 21
+  },
+  "gcc15": {
+   "pass": 0,
+   "probed": 21
+  },
+  "llvm-et": {
+   "pass": 0,
+   "probed": 21
+  }
+ },
+ "results": [
+  {
+   "address": "0x080048c0",
+   "symbol": "boot_080048c0",
+   "size": 112,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 112 vs cand 108)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 96,
+      "class": "length differs (orig 112 vs cand 96)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 128,
+      "class": "length differs (orig 112 vs cand 128)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2028,
+      "class": "length differs (orig 112 vs cand 2028)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 112 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 112 vs cand 100)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 132,
+      "class": "length differs (orig 112 vs cand 132)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2028,
+      "class": "length differs (orig 112 vs cand 2028)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 126,
+      "class": "length differs (orig 112 vs cand 126)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 200,
+      "class": "length differs (orig 112 vs cand 200)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 146,
+      "class": "length differs (orig 112 vs cand 146)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1442,
+      "class": "length differs (orig 112 vs cand 1442)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 18/18; frame-private stack bytes differed in 103 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 18,
+     "blocks_covered": 18,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: gate byte 0, table ptr null"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x080049b0",
+   "symbol": "boot_080049b0",
+   "size": 80,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 128,
+      "class": "length differs (orig 80 vs cand 128)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 80 vs cand 136)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 144,
+      "class": "length differs (orig 80 vs cand 144)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1772,
+      "class": "length differs (orig 80 vs cand 1772)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 128,
+      "class": "length differs (orig 80 vs cand 128)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 132,
+      "class": "length differs (orig 80 vs cand 132)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 144,
+      "class": "length differs (orig 80 vs cand 144)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1772,
+      "class": "length differs (orig 80 vs cand 1772)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 128,
+      "class": "length differs (orig 80 vs cand 128)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 640,
+      "class": "length differs (orig 80 vs cand 640)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 150,
+      "class": "length differs (orig 80 vs cand 150)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1228,
+      "class": "length differs (orig 80 vs cand 1228)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 9/9; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 9,
+     "blocks_covered": 9,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: table byte 0x20 at index 1"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08004c88",
+   "symbol": "boot_08004c88",
+   "size": 88,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 116,
+      "class": "length differs (orig 88 vs cand 116)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 132,
+      "class": "length differs (orig 88 vs cand 132)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 140,
+      "class": "length differs (orig 88 vs cand 140)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1892,
+      "class": "length differs (orig 88 vs cand 1892)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 88 vs cand 100)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 128,
+      "class": "length differs (orig 88 vs cand 128)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 124,
+      "class": "length differs (orig 88 vs cand 124)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1892,
+      "class": "length differs (orig 88 vs cand 1892)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 120,
+      "class": "length differs (orig 88 vs cand 120)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 120,
+      "class": "length differs (orig 88 vs cand 120)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 120,
+      "class": "length differs (orig 88 vs cand 120)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1474,
+      "class": "length differs (orig 88 vs cand 1474)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "69 seeded cases (36 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 8/8; stack bytes also identical",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 8,
+     "blocks_covered": 8,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: one-record table, key match"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08005ce8",
+   "symbol": "boot_08005ce8",
+   "size": 124,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 192,
+      "class": "length differs (orig 124 vs cand 192)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 188,
+      "class": "length differs (orig 124 vs cand 188)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 198,
+      "class": "length differs (orig 124 vs cand 198)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1942,
+      "class": "length differs (orig 124 vs cand 1942)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 190,
+      "class": "length differs (orig 124 vs cand 190)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 184,
+      "class": "length differs (orig 124 vs cand 184)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 210,
+      "class": "length differs (orig 124 vs cand 210)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1942,
+      "class": "length differs (orig 124 vs cand 1942)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 230,
+      "class": "length differs (orig 124 vs cand 230)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 728,
+      "class": "length differs (orig 124 vs cand 728)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 230,
+      "class": "length differs (orig 124 vs cand 230)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1452,
+      "class": "length differs (orig 124 vs cand 1452)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 8/8; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 8,
+     "blocks_covered": 8,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: steer 5564->0xfc, 5780->0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08005dc6",
+   "symbol": "boot_08005dc6",
+   "size": 130,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 170,
+      "class": "length differs (orig 130 vs cand 170)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 194,
+      "class": "length differs (orig 130 vs cand 194)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 210,
+      "class": "length differs (orig 130 vs cand 210)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1786,
+      "class": "length differs (orig 130 vs cand 1786)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 154,
+      "class": "length differs (orig 130 vs cand 154)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 206,
+      "class": "length differs (orig 130 vs cand 206)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 210,
+      "class": "length differs (orig 130 vs cand 210)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1786,
+      "class": "length differs (orig 130 vs cand 1786)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 206,
+      "class": "length differs (orig 130 vs cand 206)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 330,
+      "class": "length differs (orig 130 vs cand 330)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 206,
+      "class": "length differs (orig 130 vs cand 206)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1314,
+      "class": "length differs (orig 130 vs cand 1314)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 16/16; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 16,
+     "blocks_covered": 16,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08008970",
+   "symbol": "boot_08008970",
+   "size": 184,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 184 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 184 vs cand 104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 116,
+      "class": "length differs (orig 184 vs cand 116)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1852,
+      "class": "length differs (orig 184 vs cand 1852)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 184 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 184 vs cand 108)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 116,
+      "class": "length differs (orig 184 vs cand 116)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1852,
+      "class": "length differs (orig 184 vs cand 1852)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 102,
+      "class": "length differs (orig 184 vs cand 102)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 184 vs cand 112)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 114,
+      "class": "length differs (orig 184 vs cand 114)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1518,
+      "class": "length differs (orig 184 vs cand 1518)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 14/14; stack bytes also identical",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 14,
+     "blocks_covered": 14,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800a8bc",
+   "symbol": "boot_0800a8bc",
+   "size": 908,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 204,
+      "class": "length differs (orig 908 vs cand 204)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 208,
+      "class": "length differs (orig 908 vs cand 208)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 208,
+      "class": "length differs (orig 908 vs cand 208)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1524,
+      "class": "length differs (orig 908 vs cand 1524)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 220,
+      "class": "length differs (orig 908 vs cand 220)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 204,
+      "class": "length differs (orig 908 vs cand 204)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 208,
+      "class": "length differs (orig 908 vs cand 208)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1524,
+      "class": "length differs (orig 908 vs cand 1524)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 218,
+      "class": "length differs (orig 908 vs cand 218)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 710,
+      "class": "length differs (orig 908 vs cand 710)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 206,
+      "class": "length differs (orig 908 vs cand 206)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1228,
+      "class": "length differs (orig 908 vs cand 1228)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 4,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: struct word 0x0020c200"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800ac48",
+   "symbol": "boot_0800ac48",
+   "size": 40,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 36,
+      "class": "length differs (orig 40 vs cand 36)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 40,
+      "class": "structural (39/40 bytes differ)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 48,
+      "class": "length differs (orig 40 vs cand 48)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 548,
+      "class": "length differs (orig 40 vs cand 548)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 36,
+      "class": "length differs (orig 40 vs cand 36)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 40,
+      "class": "structural (39/40 bytes differ)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 50,
+      "class": "length differs (orig 40 vs cand 50)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 548,
+      "class": "length differs (orig 40 vs cand 548)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 38,
+      "class": "length differs (orig 40 vs cand 38)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 40,
+      "class": "structural (39/40 bytes differ)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 40,
+      "class": "structural (39/40 bytes differ)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 414,
+      "class": "length differs (orig 40 vs cand 414)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; stack bytes also identical",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 4,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: nested byte 0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800afac",
+   "symbol": "boot_0800afac",
+   "size": 76,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 76 vs cand 136)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 140,
+      "class": "length differs (orig 76 vs cand 140)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 76 vs cand 136)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 816,
+      "class": "length differs (orig 76 vs cand 816)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 76 vs cand 136)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 144,
+      "class": "length differs (orig 76 vs cand 144)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 76 vs cand 136)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 816,
+      "class": "length differs (orig 76 vs cand 816)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 146,
+      "class": "length differs (orig 76 vs cand 146)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 640,
+      "class": "length differs (orig 76 vs cand 640)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 146,
+      "class": "length differs (orig 76 vs cand 146)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 632,
+      "class": "length differs (orig 76 vs cand 632)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 4,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: struct byte +0xc0 zero"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08004114",
+   "symbol": "boot_08004114",
+   "size": 1228,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1460,
+      "class": "length differs (orig 1228 vs cand 1460)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1540,
+      "class": "length differs (orig 1228 vs cand 1540)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1576,
+      "class": "length differs (orig 1228 vs cand 1576)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 12240,
+      "class": "length differs (orig 1228 vs cand 12240)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1436,
+      "class": "length differs (orig 1228 vs cand 1436)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1528,
+      "class": "length differs (orig 1228 vs cand 1528)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1560,
+      "class": "length differs (orig 1228 vs cand 1560)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 12240,
+      "class": "length differs (orig 1228 vs cand 12240)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1502,
+      "class": "length differs (orig 1228 vs cand 1502)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 3076,
+      "class": "length differs (orig 1228 vs cand 3076)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1458,
+      "class": "length differs (orig 1228 vs cand 1458)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 9120,
+      "class": "length differs (orig 1228 vs cand 9120)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "112 seeded cases (3 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 11 plan(s)); full block coverage 50/50; frame-private stack bytes differed in 112 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 50,
+     "blocks_covered": 50,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: gate -5, idx1, switch c2, loop seq",
+      "directed: idx0 zero-array, switch 51, direct loop exit",
+      "directed: idx2 large product, switch c8",
+      "directed: switch ef, 3110->0",
+      "directed: byte 0 then second a874 writes 20",
+      "directed: idx-1, a40c buf, 3ff4->0 second read, table match",
+      "directed: idx-1, a40c buf, 3ff4->1 skip second read, table match",
+      "directed: idx-1, buf0=0, all 7 table entries mismatch, return 1",
+      "directed: switch 30 hang",
+      "directed: switch d0 hang",
+      "directed: switch ef 3110->-0x78 hang"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800495a",
+   "symbol": "boot_0800495a",
+   "size": 86,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 122,
+      "class": "length differs (orig 86 vs cand 122)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 86 vs cand 98)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 124,
+      "class": "length differs (orig 86 vs cand 124)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1346,
+      "class": "length differs (orig 86 vs cand 1346)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 122,
+      "class": "length differs (orig 86 vs cand 122)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 86 vs cand 98)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 134,
+      "class": "length differs (orig 86 vs cand 134)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1434,
+      "class": "length differs (orig 86 vs cand 1434)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 118,
+      "class": "length differs (orig 86 vs cand 118)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 124,
+      "class": "length differs (orig 86 vs cand 124)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 124,
+      "class": "length differs (orig 86 vs cand 124)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 954,
+      "class": "length differs (orig 86 vs cand 954)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 17/17; stack bytes also identical",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 17,
+     "blocks_covered": 17,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: TBB case 8, callee returns 0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800521e",
+   "symbol": "boot_0800521e",
+   "size": 286,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 394,
+      "class": "length differs (orig 286 vs cand 394)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 410,
+      "class": "length differs (orig 286 vs cand 410)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 402,
+      "class": "length differs (orig 286 vs cand 402)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2414,
+      "class": "length differs (orig 286 vs cand 2414)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 386,
+      "class": "length differs (orig 286 vs cand 386)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 402,
+      "class": "length differs (orig 286 vs cand 402)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 410,
+      "class": "length differs (orig 286 vs cand 410)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2414,
+      "class": "length differs (orig 286 vs cand 2414)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 422,
+      "class": "length differs (orig 286 vs cand 422)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 920,
+      "class": "length differs (orig 286 vs cand 920)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 406,
+      "class": "length differs (orig 286 vs cand 406)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1920,
+      "class": "length differs (orig 286 vs cand 1920)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 14/14; frame-private stack bytes differed in 7 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 14,
+     "blocks_covered": 14,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: init byte 0, state 0, c140->0",
+      "directed: init byte 1, state 0, c140->0",
+      "directed: init 0, state 4, c140->0",
+      "directed: word 2, init 0, state 0xf8, c140->0",
+      "directed: c140 1 then 0 (one retry)",
+      "directed: c140 0xff then 0x100 (one retry)",
+      "directed: word==1 early return"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08006ba8",
+   "symbol": "boot_08006ba8",
+   "size": 6412,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 7544,
+      "class": "length differs (orig 6412 vs cand 7544)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 9060,
+      "class": "length differs (orig 6412 vs cand 9060)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 8972,
+      "class": "length differs (orig 6412 vs cand 8972)"
+     },
+     "-O0": {
+      "error": "undefined symbol memset is not a boot_/ext_ binding"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 26 cases but block coverage is 91/401 \u2014 uncovered: ['0x8006e92', '0x8006eba', '0x8007006', '0x8007008', '0x800700e', '0x800701e', '0x8007022', '0x8007042']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 401,
+     "blocks_covered": 91,
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8006e92",
+      "0x8006eba",
+      "0x8007006",
+      "0x8007008",
+      "0x800700e",
+      "0x800701e",
+      "0x8007022",
+      "0x8007042",
+      "0x80070f4",
+      "0x800711e",
+      "0x800712e",
+      "0x8007136",
+      "0x800713e",
+      "0x8007142",
+      "0x800714a",
+      "0x8007152",
+      "0x80071ba",
+      "0x80071c4",
+      "0x80071c8",
+      "0x80071d4",
+      "0x80071d8",
+      "0x80071e2",
+      "0x80071ee",
+      "0x80071f6",
+      "0x8007224",
+      "0x800737e",
+      "0x80073fe",
+      "0x8007428",
+      "0x800742c",
+      "0x8007430",
+      "0x800743a",
+      "0x800743e",
+      "0x8007456",
+      "0x800746c",
+      "0x8007474",
+      "0x8007480",
+      "0x8007486",
+      "0x800748e",
+      "0x80074a8",
+      "0x80074be",
+      "0x80074c6",
+      "0x80074ca",
+      "0x80074e2",
+      "0x8007538",
+      "0x8007550",
+      "0x8007568",
+      "0x8007580",
+      "0x8007598",
+      "0x80075b0",
+      "0x80075da",
+      "0x80075ee",
+      "0x800761c",
+      "0x8007630",
+      "0x8007638",
+      "0x8007662",
+      "0x800766c",
+      "0x80076d2",
+      "0x80076e4",
+      "0x80076f8",
+      "0x80076fc",
+      "0x8007702",
+      "0x8007712",
+      "0x8007720",
+      "0x800772e",
+      "0x8007738",
+      "0x8007742",
+      "0x8007748",
+      "0x800774c",
+      "0x8007760",
+      "0x800776e",
+      "0x800777a",
+      "0x800777c",
+      "0x800779a",
+      "0x800779c",
+      "0x80077aa",
+      "0x80077b0",
+      "0x80077b8",
+      "0x80077c0",
+      "0x80077c4",
+      "0x80077da",
+      "0x8007830",
+      "0x8007848",
+      "0x8007850",
+      "0x8007866",
+      "0x800786c",
+      "0x80078b6",
+      "0x80078c0",
+      "0x80078c4",
+      "0x80078d2",
+      "0x80078d8",
+      "0x80078fc",
+      "0x8007900",
+      "0x8007910",
+      "0x8007926",
+      "0x800794e",
+      "0x8007950",
+      "0x8007954",
+      "0x8007958",
+      "0x800795c",
+      "0x800798a",
+      "0x800798e",
+      "0x8007992",
+      "0x800799a",
+      "0x800799e",
+      "0x80079ba",
+      "0x80079e2",
+      "0x80079e4",
+      "0x80079e8",
+      "0x80079ec",
+      "0x80079f2",
+      "0x8007a00",
+      "0x8007a12",
+      "0x8007a2c",
+      "0x8007a2e",
+      "0x8007a32",
+      "0x8007a36",
+      "0x8007a52",
+      "0x8007a54",
+      "0x8007a58",
+      "0x8007a78",
+      "0x8007a7c",
+      "0x8007a86",
+      "0x8007aa6",
+      "0x8007ab4",
+      "0x8007aba",
+      "0x8007ac0",
+      "0x8007ac4",
+      "0x8007af2",
+      "0x8007afa",
+      "0x8007afc",
+      "0x8007b00",
+      "0x8007b20",
+      "0x8007b24",
+      "0x8007b40",
+      "0x8007b4e",
+      "0x8007b5c",
+      "0x8007b60",
+      "0x8007b66",
+      "0x8007b68",
+      "0x8007b6c",
+      "0x8007bcc",
+      "0x8007bde",
+      "0x8007be8",
+      "0x8007bf0",
+      "0x8007bfa",
+      "0x8007c20",
+      "0x8007c24",
+      "0x8007c2e",
+      "0x8007c34",
+      "0x8007c38",
+      "0x8007c70",
+      "0x8007cbc",
+      "0x8007cca",
+      "0x8007cd8",
+      "0x8007cf6",
+      "0x8007cfc",
+      "0x8007d16",
+      "0x8007d1c",
+      "0x8007d20",
+      "0x8007d2c",
+      "0x8007d30",
+      "0x8007d72",
+      "0x8007d80",
+      "0x8007da4",
+      "0x8007db0",
+      "0x8007dbc",
+      "0x8007dda",
+      "0x8007de0",
+      "0x8007de8",
+      "0x8007dfe",
+      "0x8007e10",
+      "0x8007e2c",
+      "0x8007e2e",
+      "0x8007e32",
+      "0x8007e3c",
+      "0x8007e62",
+      "0x8007eac",
+      "0x8007ed0",
+      "0x8007f02",
+      "0x8007f34",
+      "0x8007f3c",
+      "0x8007f46",
+      "0x8007f50",
+      "0x8007f52",
+      "0x8007f54",
+      "0x8007f5c",
+      "0x8007f66",
+      "0x8007f6c",
+      "0x8007f7c",
+      "0x8007f84",
+      "0x8007f96",
+      "0x8007fb0",
+      "0x8007fb4",
+      "0x8007fc2",
+      "0x8007fc6",
+      "0x8007fce",
+      "0x8007fdc",
+      "0x800801e",
+      "0x8008024",
+      "0x800802c",
+      "0x8008038",
+      "0x800803e",
+      "0x800804c",
+      "0x800805a",
+      "0x800805e",
+      "0x8008064",
+      "0x8008072",
+      "0x800807a",
+      "0x8008082",
+      "0x8008084",
+      "0x8008088",
+      "0x800808a",
+      "0x8008094",
+      "0x8008096",
+      "0x800809c",
+      "0x80080a6",
+      "0x80080ae",
+      "0x80080b2",
+      "0x80080b6",
+      "0x80080c2",
+      "0x80080c6",
+      "0x80080cc",
+      "0x80080e2",
+      "0x80080e6",
+      "0x80080ec",
+      "0x80080f0",
+      "0x80080f2",
+      "0x80080f6",
+      "0x80080f8",
+      "0x80080fe",
+      "0x800810a",
+      "0x8008120",
+      "0x800813c",
+      "0x8008140",
+      "0x8008146",
+      "0x8008150",
+      "0x800815c",
+      "0x8008162",
+      "0x8008166",
+      "0x8008170",
+      "0x8008174",
+      "0x8008178",
+      "0x8008182",
+      "0x8008184",
+      "0x800819a",
+      "0x800819e",
+      "0x80081a6",
+      "0x80081aa",
+      "0x80081c8",
+      "0x80081cc",
+      "0x80081d4",
+      "0x80081da",
+      "0x80081de",
+      "0x80081ee",
+      "0x80081f4",
+      "0x80081f8",
+      "0x8008210",
+      "0x8008216",
+      "0x800821e",
+      "0x8008222",
+      "0x8008228",
+      "0x800822c",
+      "0x800824c",
+      "0x8008250",
+      "0x8008254",
+      "0x800826c",
+      "0x800826e",
+      "0x800827a",
+      "0x8008280",
+      "0x8008284",
+      "0x800828e",
+      "0x8008292",
+      "0x8008294",
+      "0x8008298",
+      "0x800829c",
+      "0x80082ac",
+      "0x80082c8",
+      "0x80082da",
+      "0x80082ea",
+      "0x80082f0",
+      "0x80082fa",
+      "0x8008302",
+      "0x800830c",
+      "0x800831a",
+      "0x8008320",
+      "0x8008322",
+      "0x800832c",
+      "0x8008336",
+      "0x8008354",
+      "0x8008368",
+      "0x800836e",
+      "0x8008384",
+      "0x8008394",
+      "0x800839a",
+      "0x80083b6",
+      "0x80083c2",
+      "0x80083c6",
+      "0x80083ca",
+      "0x80083ce",
+      "0x80083d2",
+      "0x80083e4",
+      "0x80083f6",
+      "0x80083f8",
+      "0x8008402",
+      "0x8008434",
+      "0x8008440",
+      "0x800844c",
+      "0x8008466",
+      "0x8008472",
+      "0x800847c"
+     ],
+     "steered_plans": [
+      "steer 0x80045e0 -> 0x1",
+      "steer default -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  {
+   "address": "0x0800acf8",
+   "symbol": "boot_0800acf8",
+   "size": 692,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 732,
+      "class": "length differs (orig 692 vs cand 732)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 740,
+      "class": "length differs (orig 692 vs cand 740)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 920,
+      "class": "length differs (orig 692 vs cand 920)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 7216,
+      "class": "length differs (orig 692 vs cand 7216)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 720,
+      "class": "length differs (orig 692 vs cand 720)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 764,
+      "class": "length differs (orig 692 vs cand 764)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 904,
+      "class": "length differs (orig 692 vs cand 904)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 7216,
+      "class": "length differs (orig 692 vs cand 7216)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 758,
+      "class": "length differs (orig 692 vs cand 758)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 748,
+      "class": "length differs (orig 692 vs cand 748)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 746,
+      "class": "length differs (orig 692 vs cand 746)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 6342,
+      "class": "length differs (orig 692 vs cand 6342)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "82 seeded cases (24 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 40/40; frame-private stack bytes differed in 82 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 40,
+     "blocks_covered": 40,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: status nibble 4, cleanup block",
+      "directed: status nibble 1, counter 1->0 then hang"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800bb28",
+   "symbol": "boot_0800bb28",
+   "size": 1248,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 600,
+      "class": "length differs (orig 1248 vs cand 600)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 632,
+      "class": "length differs (orig 1248 vs cand 632)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 760,
+      "class": "length differs (orig 1248 vs cand 760)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 12484,
+      "class": "length differs (orig 1248 vs cand 12484)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 76 cases but block coverage is 23/81 \u2014 uncovered: ['0x800bb50', '0x800bb7e', '0x800bbc8', '0x800bbd6', '0x800bbfc', '0x800bc04', '0x800bc0e', '0x800bc24']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 81,
+     "blocks_covered": 23,
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800bb50",
+      "0x800bb7e",
+      "0x800bbc8",
+      "0x800bbd6",
+      "0x800bbfc",
+      "0x800bc04",
+      "0x800bc0e",
+      "0x800bc24",
+      "0x800bc32",
+      "0x800bc58",
+      "0x800bc60",
+      "0x800bc6c",
+      "0x800bc74",
+      "0x800bc7a",
+      "0x800bc88",
+      "0x800bcae",
+      "0x800bcb6",
+      "0x800bcc2",
+      "0x800bd08",
+      "0x800bd14",
+      "0x800bd5c",
+      "0x800bd66",
+      "0x800bdb2",
+      "0x800bdbe",
+      "0x800bdcc",
+      "0x800bddc",
+      "0x800be02",
+      "0x800be0a",
+      "0x800be14",
+      "0x800be30",
+      "0x800be40",
+      "0x800be66",
+      "0x800be6e",
+      "0x800be7a",
+      "0x800be82",
+      "0x800be98",
+      "0x800bebe",
+      "0x800bec6",
+      "0x800bed2",
+      "0x800bedc",
+      "0x800beec",
+      "0x800bf12",
+      "0x800bf1a",
+      "0x800bf26",
+      "0x800bf30",
+      "0x800bf3a",
+      "0x800bf40",
+      "0x800bf4a",
+      "0x800bf50",
+      "0x800bf5c",
+      "0x800bf68",
+      "0x800bf88",
+      "0x800bf92",
+      "0x800bf98",
+      "0x800bfa4",
+      "0x800bfb0",
+      "0x800bfcc",
+      "0x800bfd8"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  {
+   "address": "0x0800c008",
+   "symbol": "boot_0800c008",
+   "size": 216,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 300,
+      "class": "length differs (orig 216 vs cand 300)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 296,
+      "class": "length differs (orig 216 vs cand 296)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1512,
+      "class": "length differs (orig 216 vs cand 1512)"
+     },
+     "-O0": {
+      "error": "undefined symbol memset is not a boot_/ext_ binding"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (112 skipped)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 11,
+     "blocks_covered": 10,
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800c0aa"
+     ],
+     "steered_plans": [
+      "steer 0x800bab4 -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  {
+   "address": "0x08005e64",
+   "symbol": "boot_08005e64",
+   "size": 632,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1042,
+      "class": "length differs (orig 632 vs cand 1042)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1100,
+      "class": "length differs (orig 632 vs cand 1100)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1204,
+      "class": "length differs (orig 632 vs cand 1204)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 19252,
+      "class": "length differs (orig 632 vs cand 19252)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 922,
+      "class": "length differs (orig 632 vs cand 922)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1168,
+      "class": "length differs (orig 632 vs cand 1168)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1146,
+      "class": "length differs (orig 632 vs cand 1146)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 19248,
+      "class": "length differs (orig 632 vs cand 19248)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1114,
+      "class": "length differs (orig 632 vs cand 1114)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1104,
+      "class": "length differs (orig 632 vs cand 1104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1092,
+      "class": "length differs (orig 632 vs cand 1092)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 14536,
+      "class": "length differs (orig 632 vs cand 14536)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "115 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 11 plan(s)); full block coverage 41/41; frame-private stack bytes differed in 115 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 41,
+     "blocks_covered": 41,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: -1.0 + 0.5",
+      "directed: 1.0 + -0.5",
+      "directed: 1.0 + 2^-40 (exp diff > 32)",
+      "directed: 1.0 + 2^-54 (halfway tie)",
+      "directed: denormal 2^20 ulp + 1 ulp",
+      "directed: denormal 2^21 ulp + 1 ulp",
+      "directed: 0.0 + 0.0",
+      "directed: 0.0 + 1.0",
+      "directed: min normal + itself",
+      "directed: max finite + itself (overflow)",
+      "directed: +inf + -inf (NaN)"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x080065f4",
+   "symbol": "boot_080065f4",
+   "size": 576,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 236,
+      "class": "length differs (orig 576 vs cand 236)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 280,
+      "class": "length differs (orig 576 vs cand 280)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 296,
+      "class": "length differs (orig 576 vs cand 296)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3356,
+      "class": "length differs (orig 576 vs cand 3356)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 8/8; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 8,
+     "blocks_covered": 8,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: 1.0",
+      "directed: 2^-140 (float denormal)",
+      "directed: +inf",
+      "directed: 1+2^-24 halfway tie",
+      "directed: 2^-150 halfway tie"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm",
+   "note": "entry proven 8/8; extent contains __addsf3 family + floatsi stubs; not promoted (extent-unit rule)"
+  },
+  {
+   "address": "0x08006834",
+   "symbol": "boot_08006834",
+   "size": 124,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 148,
+      "class": "length differs (orig 124 vs cand 148)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 160,
+      "class": "length differs (orig 124 vs cand 160)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 190,
+      "class": "length differs (orig 124 vs cand 190)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2544,
+      "class": "length differs (orig 124 vs cand 2544)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 152,
+      "class": "length differs (orig 124 vs cand 152)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 168,
+      "class": "length differs (orig 124 vs cand 168)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 172,
+      "class": "length differs (orig 124 vs cand 172)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2548,
+      "class": "length differs (orig 124 vs cand 2548)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 200,
+      "class": "length differs (orig 124 vs cand 200)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 204,
+      "class": "length differs (orig 124 vs cand 204)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 214,
+      "class": "length differs (orig 124 vs cand 214)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2692,
+      "class": "length differs (orig 124 vs cand 2692)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 6,
+     "blocks_covered": 6,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800a47c",
+   "symbol": "boot_0800a47c",
+   "size": 48,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 78,
+      "class": "length differs (orig 48 vs cand 78)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 84,
+      "class": "length differs (orig 48 vs cand 84)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 78,
+      "class": "length differs (orig 48 vs cand 78)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 730,
+      "class": "length differs (orig 48 vs cand 730)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 76,
+      "class": "length differs (orig 48 vs cand 76)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 84,
+      "class": "length differs (orig 48 vs cand 84)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 84,
+      "class": "length differs (orig 48 vs cand 84)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 730,
+      "class": "length differs (orig 48 vs cand 730)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 88,
+      "class": "length differs (orig 48 vs cand 88)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 588,
+      "class": "length differs (orig 48 vs cand 588)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 88,
+      "class": "length differs (orig 48 vs cand 88)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 526,
+      "class": "length differs (orig 48 vs cand 526)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "8 seeded cases (103 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 3/3; frame-private stack bytes differed in 8 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 3,
+     "blocks_covered": 3,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: status 0x0 half 0x1234",
+      "directed: status 0x10 half 0x0",
+      "directed: status 0x0 half 0xffff",
+      "directed: status 0x10 half 0x8000",
+      "directed: status 0x0 half 0x1",
+      "directed: status 0x10 half 0x1234",
+      "directed: status 0x0 half 0x42"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08008a2a",
+   "symbol": "boot_08008a2a",
+   "size": 206,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 262,
+      "class": "length differs (orig 206 vs cand 262)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 286,
+      "class": "length differs (orig 206 vs cand 286)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 294,
+      "class": "length differs (orig 206 vs cand 294)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2414,
+      "class": "length differs (orig 206 vs cand 2414)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "FAIL",
+    "detail": "sp differs (orig r0=0x000000DB cand r0=0x000000DB)",
+    "candidate": "gcc13@-Os",
+    "coverage": null
+   },
+   "tier": "asm"
+  },
+  {
+   "address": "0x0800a4fa",
+   "symbol": "boot_0800a4fa",
+   "size": 42,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 48,
+      "class": "length differs (orig 42 vs cand 48)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 54,
+      "class": "length differs (orig 42 vs cand 54)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 60,
+      "class": "length differs (orig 42 vs cand 60)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 918,
+      "class": "length differs (orig 42 vs cand 918)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 44,
+      "class": "length differs (orig 42 vs cand 44)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 54,
+      "class": "length differs (orig 42 vs cand 54)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 60,
+      "class": "length differs (orig 42 vs cand 60)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 918,
+      "class": "length differs (orig 42 vs cand 918)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 90,
+      "class": "length differs (orig 42 vs cand 90)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 90,
+      "class": "length differs (orig 42 vs cand 90)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 86,
+      "class": "length differs (orig 42 vs cand 86)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 626,
+      "class": "length differs (orig 42 vs cand 626)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 4/4; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 4,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800a524",
+   "symbol": "boot_0800a524",
+   "size": 160,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 156,
+      "class": "length differs (orig 160 vs cand 156)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 164,
+      "class": "length differs (orig 160 vs cand 164)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 176,
+      "class": "length differs (orig 160 vs cand 176)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2432,
+      "class": "length differs (orig 160 vs cand 2432)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 156,
+      "class": "length differs (orig 160 vs cand 156)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 164,
+      "class": "length differs (orig 160 vs cand 164)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 176,
+      "class": "length differs (orig 160 vs cand 176)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2432,
+      "class": "length differs (orig 160 vs cand 2432)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 170,
+      "class": "length differs (orig 160 vs cand 170)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 174,
+      "class": "length differs (orig 160 vs cand 174)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 174,
+      "class": "length differs (orig 160 vs cand 174)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1798,
+      "class": "length differs (orig 160 vs cand 1798)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "108 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 4 plan(s)); full block coverage 14/14; frame-private stack bytes differed in 103 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 14,
+     "blocks_covered": 14,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: slot2c=0xffffffff slot34=0x0",
+      "directed: slot2c=0x5 slot34=0x0",
+      "directed: slot2c=0x9 slot34=0xffffffff",
+      "directed: slot2c=0x9 slot34=0x5"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x08005170",
+   "symbol": "boot_08005170",
+   "size": 124,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 212,
+      "class": "length differs (orig 124 vs cand 212)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 236,
+      "class": "length differs (orig 124 vs cand 236)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 244,
+      "class": "length differs (orig 124 vs cand 244)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1948,
+      "class": "length differs (orig 124 vs cand 1948)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 224,
+      "class": "length differs (orig 124 vs cand 224)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 236,
+      "class": "length differs (orig 124 vs cand 236)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 248,
+      "class": "length differs (orig 124 vs cand 248)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1948,
+      "class": "length differs (orig 124 vs cand 1948)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 276,
+      "class": "length differs (orig 124 vs cand 276)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 774,
+      "class": "length differs (orig 124 vs cand 774)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 276,
+      "class": "length differs (orig 124 vs cand 276)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1510,
+      "class": "length differs (orig 124 vs cand 1510)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "64 seeded cases (49 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 9 plan(s)); full block coverage 8/8; frame-private stack bytes differed in 64 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 8,
+     "blocks_covered": 8,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: r0=0 status even",
+      "directed: r0=1 status even",
+      "directed: r0=3 status even",
+      "directed: r0=4 status even",
+      "directed: r0=5 status even",
+      "directed: r0=6 status even",
+      "directed: r0=7 status even",
+      "directed: r0=2 fixed status ptr even",
+      "directed: status odd, elapsed>100 x101"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800aff8",
+   "symbol": "boot_0800aff8",
+   "size": 256,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 376,
+      "class": "length differs (orig 256 vs cand 376)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 388,
+      "class": "length differs (orig 256 vs cand 388)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 404,
+      "class": "length differs (orig 256 vs cand 404)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3040,
+      "class": "length differs (orig 256 vs cand 3040)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 380,
+      "class": "length differs (orig 256 vs cand 380)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 412,
+      "class": "length differs (orig 256 vs cand 412)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 416,
+      "class": "length differs (orig 256 vs cand 416)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3040,
+      "class": "length differs (orig 256 vs cand 3040)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 388,
+      "class": "length differs (orig 256 vs cand 388)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 868,
+      "class": "length differs (orig 256 vs cand 868)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 412,
+      "class": "length differs (orig 256 vs cand 412)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2318,
+      "class": "length differs (orig 256 vs cand 2318)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "7 seeded cases (107 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 10 plan(s)); full block coverage 22/22; frame-private stack bytes differed in 7 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 22,
+     "blocks_covered": 22,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: reset path",
+      "directed: reset path, obj 0",
+      "directed: reset path, obj all-ones",
+      "directed: cbnz path",
+      "directed: afac path",
+      "directed: early tst path",
+      "directed: counters >2 reset",
+      "directed: steer ac48",
+      "directed: hang block (coverage only)",
+      "directed: elapsed expired via timestamps"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800b0f8",
+   "symbol": "boot_0800b0f8",
+   "size": 116,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 156,
+      "class": "length differs (orig 116 vs cand 156)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 156,
+      "class": "length differs (orig 116 vs cand 156)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 176,
+      "class": "length differs (orig 116 vs cand 176)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1600,
+      "class": "length differs (orig 116 vs cand 1600)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 160,
+      "class": "length differs (orig 116 vs cand 160)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 152,
+      "class": "length differs (orig 116 vs cand 152)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 176,
+      "class": "length differs (orig 116 vs cand 176)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1600,
+      "class": "length differs (orig 116 vs cand 1600)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 168,
+      "class": "length differs (orig 116 vs cand 168)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 168,
+      "class": "length differs (orig 116 vs cand 168)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 174,
+      "class": "length differs (orig 116 vs cand 174)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1412,
+      "class": "length differs (orig 116 vs cand 1412)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 7 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 5,
+     "blocks_covered": 5,
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: obj 0x11223344 aff8->0x0",
+      "directed: obj 0x0 aff8->0x1",
+      "directed: obj 0xffffffff aff8->0xffffff88",
+      "directed: obj 0xdeadbeef aff8->0x42",
+      "directed: obj 0x55555555 aff8->0x0",
+      "directed: obj 0xaaaaaaaa aff8->0x7fffffff",
+      "directed: aff8 -0x79 then 0 (loop once)"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  {
+   "address": "0x0800b16c",
+   "symbol": "boot_0800b16c",
+   "size": 1148,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 96,
+      "class": "length differs (orig 1148 vs cand 96)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 96,
+      "class": "length differs (orig 1148 vs cand 96)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 110,
+      "class": "length differs (orig 1148 vs cand 110)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1026,
+      "class": "length differs (orig 1148 vs cand 1026)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (104 skipped)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 5,
+     "blocks_covered": 2,
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800b17c",
+      "0x800b19a",
+      "0x800b1a6"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  }
+ ],
+ "generation_skipped": [
+  {
+   "address": "0x080045e0",
+   "reason": "sim: load into r15 (sysram jump table; case bodies outside flash CFG)"
+  }
+ ]
+}

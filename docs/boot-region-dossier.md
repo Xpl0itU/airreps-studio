@@ -1027,3 +1027,110 @@ no-dependency grep is clean (the capture is named only by the
 sanctioned verify comparison, the intake/retirement tools,
 the ledger's provenance record, and this dossier); the
 emulator bootregion tests pass 3/3.
+
+### 9.4 C promotion, tranche 3 — the CE remainder (Task CN, 2026-12-14)
+
+Population: CE's recorded remainder — 9 coverage-incomplete,
+8 generator-blocked, the soft-float unit, 2 defective
+candidates, 2 extent-unit rejections, 4 zero-comparable —
+28 functions addressed counting the split half below, 27
+probed with candidates, 1 blocked at generation.
+
+**Generator extensions** (`gen_band.py`): TBB/TBH jump tables;
+addw/subw; a VFP subset (vpush/vpop, vmov, vldr/vstr, vcvt,
+vadd/vsub/vmul/vdiv, vcmp, vmrs) over an `_s[32]` bit-pattern
+register file with integer IEEE-754 binary32 helpers (the
+soft-float ABI would otherwise emit unbindable `__aeabi_*`
+libcalls; helpers host-verified on 3,768 directed/random
+cases); wide conditional branches — capstone renders `bne.w`,
+which the branch table missed, silently truncating CFGs at
+wide branches; a dynamic-SP model for predicated sp-changing
+instructions (the soft-float unit's blocker); IT-arm APSR
+rules pinned both ways by the soft-float unit (a narrow or
+non-last arm's S bit does not update APSR — `ble` after
+`it lt; rsbs` uses pre-block flags — while a wide flag-setting
+last arm does, and a compare/test arm's update governs later
+arms, the `itte eq; orrs; teq; orrne` quiet-bit sequence in
+`__adddf3`); adc/sbc flag emission keyed on the mnemonic, not
+capstone's `update_flags` (wrong for adc/sbc with S clear —
+the tie-to-even idiom `cmp; adc.w; it eq; biceq`); register
+shifts always via helpers (amount ≥ 32 is defined in ARM, UB
+as a raw C shift); helpers forced always-inline (outlined
+copies landed outside the extracted section and calls to them
+read as call exits); 64-bit return-pair gating so
+`__adddf3` proves r1 as well as r0.
+
+**Runner extensions** (`bootregion_probe.py`): memory-poke
+directed cases (provenance-derived regs/pokes/steering applied
+identically to both sides); callee-write steering (a stubbed
+callee filling a caller buffer abstracted as directed writes
+through its argument registers, applied before r0 steering so
+arg0 writes use the caller's pointer); defined stack-pattern
+seeding matching the candidate's frame init byte for byte, so
+reads of callee-filled stack buffers agree by construction of
+the abstraction; a bx-lr overlay at out-of-span callee entries
+fixing a stub leak (Unicorn sometimes executed the first
+callee instructions before the hook redirect landed, corrupting
+the caller frame — this alone had made 0x08005170 look
+zero-comparable); an incomplete CFG can no longer PASS.
+
+**Validation.** All 32 previously proven functions re-probed
+through the extended runner: 9/9 C-byte, 22/23 C-semantic
+outright, 0x0800A644 on its dedicated driver (227 cases,
+22/22 case entries + default). No refutations.
+
+**Results: 21 new C-semantic, 0 C-byte** (byte rates GCC
+13.2.1 0/21, GCC 15.2.1 0/21, LLVM-ET 19.1.5 0/21). All 9
+coverage-incomplete functions promoted via directed cases;
+of the generator-blocked, 0x0800495A (TBB), 0x0800521E
+(addw), 0x08004114 and 0x0800ACF8 (wide branches; 4114 needed
+an 11-case directed family over its entry gate, NVDM reads
+and switch byte, 50/50 blocks); the soft-float entries
+0x08005E64 (`__adddf3`, whole extent, r1 gated, special-value
+directed cases) and 0x08006834 (`__floatdisf`, whole extent,
+exact-halfway ties); both defective candidates resolved —
+0x0800A47C promoted (valid-object directed family; the
+candidate was never defective), 0x08008A2A diagnosed as
+callee-cleanup (`add sp,#8` epilogue, SP = entry+8 constant)
+and inherently unpromotable in pure C; all 4 zero-comparable
+functions resolved by the valid-object invariant
+`word[obj+0x14] == ~word[obj]` plus directed families —
+0x08005170, 0x0800AFF8 (elapsed-expired block via callee-write
+timestamps), 0x0800B0F8 promoted, 0x0800B16C entry-proven but
+extent-blocked (below). The extent-unit case 0x0800A4FA was
+split soundly: 42-byte entry + second routine 0x0800A524
+(160 bytes, pool contained, no fallthrough either way; census,
+ledger and band file updated together, bytes unchanged),
+denominator 149 → 150, and both halves promoted (a524 with
+slot directed cases, 14/14 blocks).
+
+**What stayed asm, and why.** 0x080065F4 (`__truncdfsf2`) is
+entry-proven (109 cases, 8/8 blocks, halfway ties) but its
+576-byte extent contains the `__addsf3` family and floatsi
+stubs at 0x08006692–0x08006834 with overlapping shared bodies;
+0x0800B16C likewise (64-byte entry proven, routines at
+0x0800B1AC/0x0800B358 inside the extent). Both have sound
+split specs; neither was split in this tranche — the split
+decision was scoped to 0x0800A4FA, and these two need the
+shared-body extent treatment decided consistently.
+0x0800BB28 agrees at 59/81 blocks with directed cases; the 22
+remaining blocks sit behind MMIO busy-bit polls hardware
+clears, and the candidate's non-volatile poll loads let the
+compiler prove the loop cannot exit — it needs volatile
+memory accesses in the generator plus a poll-clear runner
+model. 0x08006BA8 agrees at 326/401 blocks with a 42-case
+directed family; the rest is parser/decompressor loop-carried
+state (61), parser-adjacent (7), absolute-address callee fill
+(4), flash-content-determined (2) and dead by construction
+(1). 0x0800C008 polls the GPT counter at 0xA2130418, which
+static seeded memory never advances (0 comparable).
+0x080045E0 dispatches through a sysram jump table
+(`ldr.w pc,[r2,r3,lsl#2]`, targets 0x040017DD…) whose case
+bodies are outside the flash CFG. 0x08008A2A as above.
+
+**Running total: 9 C-byte + 44 C-semantic of 150; 97 remain
+asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS**; the no-dependency
+grep is clean; the emulator bootregion tests pass 3/3;
+all promoted sources spot-compile. Full records:
+`decomp/cwork/results-bootregion-cn.json`.

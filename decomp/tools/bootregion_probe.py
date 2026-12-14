@@ -188,6 +188,30 @@ REGION_BASE = 0x08000000
 REGION_SPAN = 0x20000
 
 
+def _tbb_targets(code: bytes, addr: int, insn_addr: int, mnemonic: str):
+    """Case targets of a TBB/TBH at insn_addr within the span
+    (table base = insn_addr + 4, target = base + 2*entry; entries
+    read while the table position is below every target seen)."""
+    base = insn_addr + 4
+    step = 1 if mnemonic == "tbb" else 2
+    end = addr + len(code)
+    targets = []
+    pos = base
+    while pos < end and (not targets or pos < min(targets)):
+        off = pos - addr
+        if off + step > len(code):
+            break
+        entry = code[off] if step == 1 else code[off] | (code[off + 1] << 8)
+        if entry == 0:
+            break
+        t = base + 2 * entry
+        if not (addr <= t < end):
+            break
+        targets.append(t)
+        pos += step
+    return targets
+
+
 def cfg_blocks(code: bytes, addr: int):
     """Basic blocks of the span by recursive-descent decode
     (control-flow only, so literal pools are never decoded as
@@ -202,11 +226,14 @@ def cfg_blocks(code: bytes, addr: int):
     complete = True
     work = [addr]
     seen = set()
+    _IT = ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
+           "ittte", "itete", "ittee", "ittet")
     branches = {"b", "beq", "bne", "bcs", "bhs", "bcc", "blo", "bmi",
                 "bpl", "bvs", "bvc", "bhi", "bls", "bge", "blt",
                 "bgt", "ble"}
     while work:
         a = work.pop()
+        it_arms = 0
         while addr <= a < end and a not in seen:
             got = list(md.disasm(code[a - addr:end - addr], a, count=1))
             if not got:
@@ -217,11 +244,36 @@ def cfg_blocks(code: bytes, addr: int):
             insns[a] = i
             m = i.mnemonic.replace(".w", "")
             nxt = a + i.size
+            predicated = it_arms > 0
+            if m in _IT:
+                it_arms = len(m) - 1
+            elif it_arms:
+                it_arms -= 1
             if m in ("tbb", "tbh"):
-                complete = False
+                # Task CN: follow the jump table (same parse as
+                # gen_band.parse_tbb_table) so case bodies are in
+                # the coverage denominator.
+                targets = _tbb_targets(code, addr, a, m)
+                if not targets:
+                    complete = False
+                work.extend(targets)
                 break
-            if m == "bx" or (m == "pop" and "pc" in i.op_str) or \
-                    (m.startswith("ldr") and i.op_str.startswith("pc,")):
+            if m == "bx" and "lr" not in i.op_str and not predicated:
+                complete = False  # indirect jump: targets unknown
+                break
+            if m == "bx" or (m == "pop" and "pc" in i.op_str):
+                if predicated:
+                    a = nxt
+                    continue
+                break
+            if m.startswith("ldr") and i.op_str.startswith("pc,"):
+                # jump table through memory (e.g. sysram-addressed
+                # entries): case bodies are not in this CFG, so
+                # coverage over it would overclaim.
+                complete = False
+                if predicated:
+                    a = nxt
+                    continue
                 break
             if m in branches:
                 t = i.operands[-1].imm
@@ -241,6 +293,11 @@ def cfg_blocks(code: bytes, addr: int):
     leaders = {addr}
     for a, i in insns.items():
         m = i.mnemonic.replace(".w", "")
+        if m in ("tbb", "tbh"):
+            for t in _tbb_targets(code, addr, a, m):
+                if t in insns:
+                    leaders.add(t)
+            continue
         if m in branches or m in ("cbz", "cbnz"):
             t = i.operands[-1].imm
             if t in insns:
@@ -265,7 +322,7 @@ def cfg_blocks(code: bytes, addr: int):
 
 def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
                  case_seed: int, callees=frozenset(), plan=None,
-                 hit=None):
+                 hit=None, pokes=()):
     """One stubbed run at the real VMA. plan: {"by_key":
     {(target, occ): value}, "by_target": {target: value},
     "default": value|None}; None value = identity (r0 unchanged).
@@ -317,12 +374,37 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
         ensure(REGION_BASE + off, b"\x00" * PAGE)
     uc.mem_write(REGION_BASE, region[:REGION_SPAN])
     uc.mem_write(addr, code)
+    # Task CN stub-leak guard: Unicorn sometimes executes the
+    # first callee instructions before the code hook's PC
+    # redirect lands (traced at 0x08005170 -> 0x0800c0e0: push +
+    # mov executed, corrupting the caller frame). Overlay bx lr
+    # at every out-of-span callee entry so even a leaked fetch
+    # returns immediately; the hook still applies steering.
+    for callee in callees:
+        if REGION_BASE <= callee < REGION_BASE + REGION_SPAN and \
+                not (addr <= callee < addr + len(code)):
+            uc.mem_write(callee, b"\x70\x47")
     for off in range(0, 0x10000, PAGE):
-        ensure(STUB_STACK + off)
+        # Task CN: stack pages carry a defined pattern (byte =
+        # offset from the entry SP, mod 256) instead of seeded
+        # random, matching the SIM candidate's _frame init. Reads
+        # of stack slots no instruction wrote — e.g. a buffer a
+        # stubbed callee would have filled — then agree on both
+        # sides by construction of the abstraction.
+        base = STUB_STACK + off
+        ensure(base, bytes(((base + k - (STUB_STACK + 0x8000)) & 0xFF)
+                           for k in range(PAGE)))
     ensure(STUB_SCRATCH)
     for off in range(0, 0x10000, PAGE):
         ensure(STUB_SCRATCH + off)
     ensure(STUB_SENTINEL, b"\x70\x47" * (PAGE // 2))
+    # Task CN memory-poke steering: directed writes applied after
+    # seeding, identically for original and candidate (the gating
+    # state a memory-dependent block sits behind). Poked pages join
+    # the compared-memory set on both sides.
+    for paddr, psize, pvalue in pokes:
+        ensure(paddr)
+        uc.mem_write(paddr, pvalue.to_bytes(psize, "little"))
 
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
     md.detail = True
@@ -365,6 +447,21 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
         occ[target] = o + 1
         if plan is not None and (target in callees or
                                  is_call_exit(lr, target)):
+            # Task CN callee-write steering: a stubbed callee that
+            # fills a caller buffer is abstracted as directed
+            # writes through its argument registers, applied
+            # identically both sides (original arg = stack buffer,
+            # candidate arg = frame buffer). Keyed (callee,
+            # occurrence) like r0 steering. Writes land BEFORE r0
+            # steering so a write through arg0 uses the caller's
+            # buffer pointer, not the steered return value.
+            for areg, off, wsz, wval in plan.get("writes", {}).get(
+                    (target, o), ()):
+                waddr = uc_.reg_read(
+                    (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
+                     UC_ARM_REG_R3)[areg]) + off
+                ensure(waddr)
+                uc_.mem_write(waddr, wval.to_bytes(wsz, "little"))
             v = None
             if (target, o) in plan.get("by_key", {}):
                 v = plan["by_key"][(target, o)]
@@ -441,7 +538,7 @@ def _stub_cases(addr: int):
                 else:
                     regs.append(STUB_SCRATCH + rng.randrange(0, 0x1000))
         cases.append((regs, rng.randrange(1 << 30)))
-    sweep = [0, 1, 2, 3, 5, 8, 16, 32, 64, 127, 128, 255]
+    sweep = [0, 1, 2, 3, 4, 5, 8, 16, 32, 64, 127, 128, 255, 0x1000]
     for r in range(4):
         for v in sweep:
             regs = [STUB_SCRATCH + 0x100 + 4 * k for k in range(4)] + \
@@ -477,8 +574,10 @@ def _stub_cases(addr: int):
     return cases
 
 
-def _stub_compare(o, c, returns_value):
-    cmp_regs = ([0] if returns_value else []) + list(range(4, 12))
+def _stub_compare(o, c, returns_value, returns_pair=False):
+    # Task CN: returns_pair gates r1 too (64-bit/double return).
+    cmp_regs = (([0, 1] if returns_pair else [0])
+                if returns_value else []) + list(range(4, 12))
     diffs = [i for i in cmp_regs if o[0][i] != c[0][i]]
     if diffs:
         return f"r{diffs[0]} differs"
@@ -490,9 +589,406 @@ def _stub_compare(o, c, returns_value):
     return None
 
 
+
+# Task CN directed cases, derived from per-function gating
+# analysis (provenance of each uncovered block's condition).
+# regs are r0..r3 (r4-r12 zero); pokes are (address, size, value)
+# applied after seeding to BOTH sides; plan is a steering plan.
+# S = the stub scratch base 0x30000000.
+_S = STUB_SCRATCH
+_OBJ = _S + 0x100
+_CFG = _S + 0x1000
+_STAT = _S + 0x1100
+_G = 0x04015000
+
+
+def _obj_pokes(x=0x11223344, extra=()):
+    # valid-object invariant word[obj+0x14] == ~word[obj], plus
+    # status/config struct pointers (Task CN zero-comparable set)
+    return [(_OBJ, 4, x), (_OBJ + 0x14, 4, (~x) & 0xFFFFFFFF),
+            (_OBJ + 0xB0, 4, _CFG), (_OBJ + 0xAC, 4, _STAT)] + list(extra)
+
+
+DIRECTED_CASES = {
+    # byte[0x04015449]==0 gate, then table pointer word==0 reaches
+    # the log+return-0xff blocks
+    0x080048C0: [{"label": "directed: gate byte 0, table ptr null",
+                  "regs": [_S + 0x100, _S + 0x104, _S + 0x108],
+                  "pokes": [(0x04015449, 1, 0x00),
+                            (0x0401544C, 4, 0x00000000)]}],
+    # fetched byte at 0x04006108+(r2-1) must equal 0x20 exactly
+    0x080049B0: [{"label": "directed: table byte 0x20 at index 1",
+                  "regs": [_S + 0x100, _S + 0x104, 1],
+                  "pokes": [(0x04006108, 1, 0x20)]}],
+    # binary search: count/table/key/value for an exact key match
+    0x08004C88: [{"label": "directed: one-record table, key match",
+                  "regs": [0x12345678, _S + 0x100, _S + 0x104],
+                  "pokes": [(0x04021A78, 4, 1),
+                            (0x04021A7C, 4, _S + 0x1000),
+                            (_S + 0x1000, 4, 0x12345678),
+                            (_S + 0x1004, 4, 0x42)]}],
+    # combined callee steering: 0x8005564 -> 0xfc AND 0x8005780 -> 0
+    0x08005CE8: [{"label": "directed: steer 5564->0xfc, 5780->0",
+                  "regs": [_S + 0x100, 1],
+                  "plan": {"by_key": {(0x08005564, 0): 0xFC,
+                                      (0x08005780, 0): 0}}}],
+    # length window 0x1000 <= r1 < 0x8000; steer chunk callee to 0
+    0x08005DC6: [{"label": "directed: r1=0x2000 length window",
+                  "regs": [_S, 0x2000],
+                  "plan": {"by_target": {0x08005658: 0}}}],
+    # switch on r3 == 4 (the old sweep skipped 4)
+    0x08008970: [{"label": "directed: r3=4 switch case",
+                  "regs": [_S, 0, 0x40, 4]}],
+    # (word[r0+0xc0] & 0x00ffff00) == 0x0020c200 exact match;
+    # pointer fields pinned into scratch for seed independence
+    0x0800A8BC: [{"label": "directed: struct word 0x0020c200",
+                  "regs": [_S + 0x100],
+                  "pokes": [(_S + 0x1C0, 4, 0x0020C200),
+                            (_S + 0x1B0, 4, _S + 0x1000),
+                            (_S + 0x1AC, 4, _S + 0x1100)]}],
+    # byte[word[r0+0xb0]+0x11] == 0 (double deref)
+    0x0800AC48: [{"label": "directed: nested byte 0",
+                  "regs": [_S + 0x100],
+                  "pokes": [(_S + 0x1B0, 4, _S + 0x1000),
+                            (_S + 0x1011, 1, 0x00)]}],
+    # TBB case 8 calls 0x08004930; the fall-through block needs
+    # that callee to return 0 (steering rounds never reached the
+    # call because no seeded case selected case 8 with r0,r1 set)
+    0x0800495A: [{"label": "directed: TBB case 8, callee returns 0",
+                  "regs": [_S + 0x100, _S + 0x104, 8],
+                  "plan": {"by_target": {0x08004930: 0}}}],
+    # byte[r0+0xc0] == 0 after the stubbed call
+    0x0800AFAC: [{"label": "directed: struct byte +0xc0 zero",
+                  "regs": [_S + 0x100],
+                  "pokes": [(_S + 0x1B0, 4, _S + 0x1000),
+                            (_S + 0x1C0, 1, 0x00)]}],
+
+    # r0&7==5 path: word[0xa2040100] bit0==0 and word[0xa20a0444]
+    # bit0==0 reach the af18 status poll on word[0xa204050c];
+    # nibble bit2 set -> af72 cleanup (returning), nibble==1 with
+    # counter bits19:16 of word[0xa204011c] 1->0 -> af58/af64 then
+    # the af62 self-loop (non-returning; coverage via hit set, as
+    # for the other hang blocks; candidate verified to non-return
+    # identically on that case)
+    0x0800ACF8: [{"label": "directed: status nibble 4, cleanup block",
+                  "regs": [5],
+                  "pokes": [(0xA2040100, 4, 0),
+                            (0xA20A0444, 4, 0),
+                            (0xA204050C, 4, 4)]},
+                 {"label": "directed: status nibble 1, counter 1->0 then hang",
+                  "regs": [5],
+                  "pokes": [(0xA2040100, 4, 0),
+                            (0xA20A0444, 4, 0),
+                            (0xA204050C, 4, 1),
+                            (0xA204011C, 4, 0x00010000)]}],
+    # word[0x04015678]!=1, byte[0x0401567c]==0 reaches 5256;
+    # byte[0x040155e8]&3==0 avoids the 527e hang and steering
+    # 0x800c140 to a low-byte-0 return exits the retry loop
+    0x0800521E: [{"label": "directed: init byte 0, state 0, c140->0",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 0),
+                            (0x0401567C, 1, 0),
+                            (0x040155E8, 1, 0)],
+                  "plan": {"by_target": {0x0800C140: 0}}},
+                 {"label": "directed: init byte 1, state 0, c140->0",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 0),
+                            (0x0401567C, 1, 1),
+                            (0x040155E8, 1, 0)],
+                  "plan": {"by_target": {0x0800C140: 0}}},
+                 {"label": "directed: init 0, state 4, c140->0",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 0),
+                            (0x0401567C, 1, 0),
+                            (0x040155E8, 1, 4)],
+                  "plan": {"by_target": {0x0800C140: 0}}},
+                 {"label": "directed: word 2, init 0, state 0xf8, c140->0",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 2),
+                            (0x0401567C, 1, 0),
+                            (0x040155E8, 1, 0xF8)],
+                  "plan": {"by_target": {0x0800C140: 0}}},
+                 {"label": "directed: c140 1 then 0 (one retry)",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 0),
+                            (0x0401567C, 1, 0),
+                            (0x040155E8, 1, 0)],
+                  "plan": {"by_key": {(0x0800C140, 0): 1,
+                                      (0x0800C140, 1): 0}}},
+                 {"label": "directed: c140 0xff then 0x100 (one retry)",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 0),
+                            (0x0401567C, 1, 1),
+                            (0x040155E8, 1, 8)],
+                  "plan": {"by_key": {(0x0800C140, 0): 0xFF,
+                                      (0x0800C140, 1): 0x100}}},
+                 {"label": "directed: word==1 early return",
+                  "regs": [_S + 0x100],
+                  "pokes": [(0x04015678, 4, 1),
+                            (0x0401567C, 1, 0),
+                            (0x040155E8, 1, 0)]}],
+    # __adddf3: regs are A lo/hi, B lo/hi (double bits); special
+    # values for the sign/zero/denormal/overflow/NaN blocks
+    0x08005E64: [
+        {"label": "directed: -1.0 + 0.5", "regs": [0, 0xBFF00000, 0, 0x3FE00000]},
+        {"label": "directed: 1.0 + -0.5", "regs": [0, 0x3FF00000, 0, 0xBFE00000]},
+        {"label": "directed: 1.0 + 2^-40 (exp diff > 32)", "regs": [0, 0x3FF00000, 0, 0x3D700000]},
+        {"label": "directed: 1.0 + 2^-54 (halfway tie)", "regs": [0, 0x3FF00000, 0, 0x3C900000]},
+        {"label": "directed: denormal 2^20 ulp + 1 ulp", "regs": [0x00100000, 0, 1, 0]},
+        {"label": "directed: denormal 2^21 ulp + 1 ulp", "regs": [0x00200000, 0, 1, 0]},
+        {"label": "directed: 0.0 + 0.0", "regs": [0, 0, 0, 0]},
+        {"label": "directed: 0.0 + 1.0", "regs": [0, 0, 0, 0x3FF00000]},
+        {"label": "directed: min normal + itself", "regs": [0, 0x00100000, 0, 0x00100000]},
+        {"label": "directed: max finite + itself (overflow)", "regs": [0xFFFFFFFF, 0x7FEFFFFF, 0xFFFFFFFF, 0x7FEFFFFF]},
+        {"label": "directed: +inf + -inf (NaN)", "regs": [0, 0x7FF00000, 0, 0xFFF00000]}],
+    # __truncdfsf2: normal, float-denormal, inf, exact-halfway ties
+    0x080065F4: [
+        {"label": "directed: 1.0", "regs": [0, 0x3FF00000]},
+        {"label": "directed: 2^-140 (float denormal)", "regs": [0, 0x37300000]},
+        {"label": "directed: +inf", "regs": [0, 0x7FF00000]},
+        {"label": "directed: 1+2^-24 halfway tie", "regs": [0x10000000, 0x3FF00000]},
+        {"label": "directed: 2^-150 halfway tie", "regs": [0, 0x36900000]}],
+    # __floatdisf: exact-halfway ties on both rounding paths
+    0x08006834: [
+        {"label": "directed: 2^24+1 tie", "regs": [16777217, 0]},
+        {"label": "directed: -(2^24+1) tie", "regs": [0xFEFFFFF, 0xFFFFFFFF]},
+        {"label": "directed: big-path tie 0x1_30000100", "regs": [0x30000100, 1]}],
+
+    # index -> status ptr via table word[0x04005f6c+4*r0]+0x24
+    # (r0==2: fixed 0xa21e0038); status bit0 clear returns, set
+    # enters the elapsed loop, driven by callee-write timestamps
+    # through 0x800c0e0's out-param (arg1)
+    0x08005170: [{"label": f"directed: r0={r0} status even",
+                  "regs": [r0],
+                  "pokes": [(0x04005F6C + 4 * r0, 4, _S + 0x1000 - 0x24),
+                            (_S + 0x1000, 4, v)]}
+                 for r0, v in [(0, 0), (1, 2), (3, 0xFFFFFFFE),
+                               (4, 0x12345678), (5, 0), (6, 2),
+                               (7, 0x80000000)]] + [
+                 {"label": "directed: r0=2 fixed status ptr even",
+                  "regs": [2], "pokes": [(0xA21E0038, 4, 0)]},
+                 {"label": "directed: status odd, elapsed>100 x101",
+                  "regs": [0],
+                  "pokes": [(0x04005F6C, 4, _S + 0x1000 - 0x24),
+                            (_S + 0x1000, 4, 1)],
+                  "plan": {"writes": {
+                      **{(0x0800C0E0, 0): [(1, 0, 4, 0)]},
+                      **{(0x0800C0E0, k): [(1, 0, 4,
+                                            200 if k % 2 else 0)]
+                         for k in range(1, 220)}}}}],
+    # valid object; status/cfg/global gates + b650 steering;
+    # elapsed-expired block via callee-write timestamps
+    0x0800AFF8: [
+        {"label": "directed: reset path",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT, 1, 0), (_STAT + 2, 1, 0),
+                                    (_STAT + 3, 1, 0),
+                                    (_G + 0x684, 1, 0)])},
+        {"label": "directed: reset path, obj 0",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(0, extra=[(_CFG + 0x10, 1, 0x33),
+                                       (_CFG + 0xF, 1, 0x44),
+                                       (_STAT, 1, 0), (_STAT + 2, 1, 0),
+                                       (_STAT + 3, 1, 0),
+                                       (_G + 0x684, 1, 0)])},
+        {"label": "directed: reset path, obj all-ones",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(0xFFFFFFFF,
+                             extra=[(_CFG + 0x10, 1, 0x55),
+                                    (_CFG + 0xF, 1, 0x66),
+                                    (_STAT, 1, 0), (_STAT + 2, 1, 0),
+                                    (_STAT + 3, 1, 0),
+                                    (_G + 0x684, 1, 0)])},
+        {"label": "directed: cbnz path",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT + 2, 1, 5)]),
+         "plan": {"by_key": {(0x0800B650, 1): 0}}},
+        {"label": "directed: afac path",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT + 2, 1, 5),
+                                    (_G + 0x685, 1, 1),
+                                    (0x040094EF, 1, 0)]),
+         "plan": {"by_key": {(0x0800B650, 1): 0xFF}}},
+        {"label": "directed: early tst path",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT, 1, 0xFF)]),
+         "plan": {"by_key": {(0x0800B650, 0): 0xFF}}},
+        {"label": "directed: counters >2 reset",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT, 1, 0), (_STAT + 2, 1, 0),
+                                    (_STAT + 3, 1, 0),
+                                    (_G + 0x684, 1, 1),
+                                    (_G + 0x688, 4, 5),
+                                    (_G + 0x68C, 4, 9)])},
+        {"label": "directed: steer ac48",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(0xDEADBEEF,
+                             extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT, 1, 0), (_STAT + 2, 1, 0),
+                                    (_STAT + 3, 1, 0)]),
+         "plan": {"by_target": {0x0800AC48: 0x77}}},
+        {"label": "directed: hang block (coverage only)",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT + 2, 1, 5),
+                                    (_G + 0x685, 1, 0)]),
+         "plan": {"by_key": {(0x0800B650, 1): 0xFF}}},
+        {"label": "directed: elapsed expired via timestamps",
+         "regs": [_OBJ],
+         "pokes": _obj_pokes(extra=[(_CFG + 0x10, 1, 0x11),
+                                    (_CFG + 0xF, 1, 0x22),
+                                    (_STAT + 2, 1, 5),
+                                    (_G + 0x685, 1, 1),
+                                    (0x040094EF, 1, 1)]),
+         "plan": {"by_key": {(0x0800B650, 1): 0xFF},
+                  "writes": {(0x0800C0E0, 0): [(1, 0, 4, 0)],
+                             (0x0800C0E0, 1): [(1, 0, 4, 0x100)],
+                             (0x0800C0E0, 2): [(1, 0, 4, 0x100)]}}}],
+    # valid object; loop aff8(obj,0) until return != -0x79
+    0x0800B0F8: [{"label": f"directed: obj {x:#x} aff8->{v:#x}",
+                  "regs": [_OBJ],
+                  "pokes": _obj_pokes(x, extra=[(_CFG + 0xB, 1, 1),
+                                                (_CFG + 0xF, 1, 2),
+                                                (_CFG + 0xC, 1, 3),
+                                                (_OBJ + 0xC6, 2, half),
+                                                (_G + 0x685, 1, 0)]),
+                  "plan": {"by_target": {0x0800AFF8: v}}}
+                 for x, half, v in [(0x11223344, 0x1234, 0),
+                                    (0, 0, 1),
+                                    (0xFFFFFFFF, 0xFFFF, 0xFFFFFF88),
+                                    (0xDEADBEEF, 0x8000, 0x42),
+                                    (0x55555555, 1, 0),
+                                    (0xAAAAAAAA, 2, 0x7FFFFFFF)]] + [
+                 {"label": "directed: aff8 -0x79 then 0 (loop once)",
+                  "regs": [_OBJ],
+                  "pokes": _obj_pokes(extra=[(_CFG + 0xB, 1, 1),
+                                             (_CFG + 0xF, 1, 2),
+                                             (_CFG + 0xC, 1, 3),
+                                             (_OBJ + 0xC6, 2, 0x1234),
+                                             (_G + 0x685, 1, 0)]),
+                  "plan": {"by_key": {(0x0800AFF8, 0): 0xFFFFFF87,
+                                      (0x0800AFF8, 1): 0}}}],
+    # slot = r0+(r1&7)*16; word[slot+0x2c]/word[slot+0x34] in
+    # {-1, r1} select the four paths (post-split routine)
+    0x0800A524: [{"label": f"directed: slot2c={s2c:#x} slot34={s34:#x}",
+                  "regs": [_OBJ, 5],
+                  "pokes": [(_OBJ + 80 + 0x2C, 4, s2c),
+                            (_OBJ + 80 + 0x30, 4, 0x11111111),
+                            (_OBJ + 80 + 0x34, 4, s34),
+                            (_OBJ + 80 + 0x38, 4, 0x22222222),
+                            (_G + 0x188, 4, 0), (_G + 0x18C, 4, 10),
+                            (_G + 0x190, 4, 20)]}
+                 for s2c, s34 in [(0xFFFFFFFF, 0), (5, 0),
+                                  (9, 0xFFFFFFFF), (9, 5)]],
+    # poll: exit when byte[status] & byte[sp+0xf] == 0; stubbed
+    # a40c leaves the stack-pattern byte 0xef, so status byte
+    # 0x00/0x10 exits
+    0x0800A47C: [{"label": f"directed: status {b:#x} half {h:#x}",
+                  "regs": [_OBJ],
+                  "pokes": [(_OBJ + 0xB0, 4, _CFG),
+                            (_OBJ + 0xAC, 4, _STAT),
+                            (_OBJ + 0xC6, 2, h), (_STAT, 1, b)]}
+                 for b, h in [(0, 0x1234), (0x10, 0), (0, 0xFFFF),
+                              (0x10, 0x8000), (0, 1), (0x10, 0x1234),
+                              (0, 0x42)]],
+}
+
+
+
+
+def _4114_cases():
+    # Task CN: entry gate byte[0x040093b8]==0xfb; NVDM-style
+    # reads via 0x800a40c callee-writes; switch byte filled by
+    # 0x800a874 via r0; final loop steered via 0x8003fc4 returns.
+    # Three hang cases cover unconditional self-loop blocks
+    # (coverage via hit set; candidate verified to hang alike).
+    GATE = (0x040093B8, 1, 0xFB)
+    def idx(v):
+        return (0x040093BA, 2, v & 0xFFFF)
+    def arr(a, b, c=0):
+        return [(0x040151B4, 4, a), (0x040151B8, 4, b),
+                (0x040151BC, 4, c)]
+    LOOP = {(0x08003FC4, i): v for i, v in enumerate([2, 2, 3, 4, 5])}
+    def main_plan(switch, f4occ=0, extra_key=None):
+        by = {(0x08003FF4, f4occ): 1, **LOOP}
+        if extra_key:
+            by.update(extra_key)
+        return {"by_key": by,
+                "writes": {(0x0800A874, 0): [(0, 0, 1, switch)]}}
+    cases = [
+        {"label": "directed: gate -5, idx1, switch c2, loop seq",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(1)] + arr(10, 10),
+         "plan": main_plan(0xC2)},
+        {"label": "directed: idx0 zero-array, switch 51, direct loop exit",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(0)] + arr(0, 0),
+         "plan": main_plan(0x51)},
+        {"label": "directed: idx2 large product, switch c8",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(2)] + arr(0x2000, 0x2000),
+         "plan": main_plan(0xC8)},
+        {"label": "directed: switch ef, 3110->0",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(1)] + arr(10, 10),
+         "plan": main_plan(0xEF, extra_key={(0x08003110, 0): 0})},
+        {"label": "directed: byte 0 then second a874 writes 20",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(1)] + arr(10, 10),
+         "plan": {"by_key": dict(LOOP),
+                  "writes": {(0x0800A874, 0): [(0, 0, 1, 0x00)],
+                             (0x0800A874, 1): [(0, 0, 1, 0x20)]}}},
+    ]
+    tbl = [(0x04005F89, 1, 3), (0x04005F8A, 1, 0x11),
+           (0x04005F8B, 1, 0x22), (0x04005F8C, 1, 0x33)]
+    buf = [(2, 0, 1, 0x11), (2, 1, 1, 0x22), (2, 2, 1, 0x33),
+           (2, 10, 2, 0)]
+    cases.append(
+        {"label": "directed: idx-1, a40c buf, 3ff4->0 second read, table match",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(-1)] + arr(10, 10) + tbl,
+         "plan": {"by_key": {(0x08003FF4, 0): 0, (0x08003FF4, 1): 1, **LOOP},
+                  "writes": {(0x0800A40C, 0): [(2, 0, 1, 0x11)],
+                             (0x0800A40C, 1): buf,
+                             (0x0800A874, 0): [(0, 0, 1, 0xC2)]}}})
+    cases.append(
+        {"label": "directed: idx-1, a40c buf, 3ff4->1 skip second read, table match",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(-1)] + arr(10, 10) + tbl,
+         "plan": {"by_key": {(0x08003FF4, 0): 1, (0x08003FF4, 1): 1, **LOOP},
+                  "writes": {(0x0800A40C, 0): buf,
+                             (0x0800A874, 0): [(0, 0, 1, 0x51)]}}})
+    tbl7 = []
+    for i in range(7):
+        b = 0x04005F78 + 0xA * i
+        tbl7 += [(b + 0x11, 1, 1), (b + 0x12, 1, 0xEE)]
+    cases.append(
+        {"label": "directed: idx-1, buf0=0, all 7 table entries mismatch, return 1",
+         "regs": [_S + 0x100], "pokes": [GATE, idx(-1)] + arr(10, 10) + tbl7,
+         "plan": {"writes": {(0x0800A40C, 0): [(2, 0, 1, 0x00)],
+                             (0x0800A40C, 1): buf}}})
+    for lab, sw, extra in [("switch 30 hang", 0x30, None),
+                           ("switch d0 hang", 0xD0, None),
+                           ("switch ef 3110->-0x78 hang", 0xEF,
+                            {(0x08003110, 0): 0xFFFFFF88})]:
+        cases.append({"label": "directed: " + lab, "regs": [_S + 0x100],
+                      "pokes": [GATE, idx(1)] + arr(10, 10),
+                      "plan": main_plan(sw, extra_key=extra)})
+    return cases
+
+
+DIRECTED_CASES[0x08004114] = _4114_cases()
+
+
 def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                            region: bytes, callees=(),
-                           returns_value: bool = True):
+                           returns_value: bool = True,
+                           returns_pair: bool = False):
     """(verdict, detail, coverage) for a non-leaf under the stubbed
     runner. PASS requires differential agreement under the identity
     plan and every contributing steered plan, AND full block
@@ -508,20 +1004,22 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     def diff_run(plan, case_list, collect_hit):
         nonlocal compared, skipped, stack_diffs
         comp = skip = 0
+        pokes = plan.get("pokes", ()) if plan else ()
         for regs, seed in case_list:
             o, oerr = _run_stubbed(orig, addr, region, regs, seed,
                                    callees, plan,
-                                   hit if collect_hit else None)
+                                   hit if collect_hit else None,
+                                   pokes=pokes)
             if o is None:
                 skip += 1
                 continue
             c, cerr = _run_stubbed(cand, addr, region, regs, seed,
-                                   callees, plan)
+                                   callees, plan, pokes=pokes)
             if c is None:
                 return ("INCONCLUSIVE",
                         f"candidate {cerr} where original completed")
             comp += 1
-            why = _stub_compare(o, c, returns_value)
+            why = _stub_compare(o, c, returns_value, returns_pair)
             if why:
                 # Frame-address caveat (the CM4 programme's
                 # verify_band case): the ONLY divergence is r0
@@ -551,6 +1049,24 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     covered = {b for b, e in blocks.items()
                if any(b <= h < e for h in hit)}
     contributing = []
+    # Task CN directed cases: provenance-derived (regs, pokes,
+    # plan) tuples for blocks behind exact memory/argument states
+    # the seeded families and steering value sets cannot reach
+    # (see DIRECTED_CASES). Applied identically to both sides;
+    # they contribute coverage and compared cases like any plan.
+    if len(covered) < len(blocks) or compared < 6:
+        for entry in DIRECTED_CASES.get(addr, []):
+            plan = dict(entry.get("plan") or {})
+            plan["pokes"] = entry.get("pokes", ())
+            plan["label"] = entry["label"]
+            regs = list(entry["regs"]) + [0] * (13 - len(entry["regs"]))
+            verdict, detail = diff_run(plan, [(regs, 12345)], True)
+            if verdict:
+                return verdict, (f"under directed case "
+                                 f"{entry['label']}: {detail}"), None
+            covered = {b for b, e in blocks.items()
+                       if any(b <= h < e for h in hit)}
+            contributing.append(entry["label"])
     if len(covered) < len(blocks):
         values = [0, 1, 2, 3, 0xFFFFFFFF, 0x80000000, 0x100, 0x10000]
         probe_cases = cases[:8]
@@ -633,6 +1149,13 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
             f"differential agrees on {compared} cases but block "
             f"coverage is {len(covered)}/{len(blocks)} — uncovered: "
             f"{cov['uncovered'][:8]}"), cov
+    if not complete:
+        return "INCONCLUSIVE", (
+            f"differential agrees on {compared} cases with full "
+            f"coverage of the decoded CFG ({len(blocks)} blocks), "
+            "but the CFG is incomplete (indirect transfer / jump "
+            "table through memory): reachable code outside the CFG "
+            "is unproven, so this is not a proof"), cov
     stack_note = ("stack bytes also identical" if stack_diffs == 0 else
                   f"frame-private stack bytes differed in {stack_diffs} "
                   "case(s) (not gated, band model)")
@@ -840,7 +1363,8 @@ def probe(fn, compiler_names, semantic: bool, baseline: bytes):
                        for c in fn.get("callees", [])]
             verdict, detail, cov = semantic_check_nonleaf(
                 orig, cand, addr, baseline, callees,
-                fn.get("returns_value", True))
+                fn.get("returns_value", True),
+                fn.get("returns_pair", False))
             result["semantic"] = {"verdict": verdict, "detail": detail,
                                   "candidate": "gcc13@-Os",
                                   "coverage": cov}
@@ -879,3 +1403,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

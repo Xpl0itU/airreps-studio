@@ -291,9 +291,12 @@ boot_0800a4b4:
     .size boot_0800a4b4, . - boot_0800a4b4
 
 /*
- * boot_0800a4fa — flash 0x0800a4fa (phys 0x0a4fa), 202 bytes, non-leaf, calls 1.
+ * boot_0800a4fa — flash 0x0800a4fa (phys 0x0a4fa), 42 bytes, leaf.
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x0a4ff = 0x68 (first-capture choice 0x00 was wrong)
+ * Task CN: census extent split — the former 202-byte extent held
+ * a second routine at 0x0800a524 (now boot_0800a524 below);
+ * bytes unchanged, denominator 149 -> 150.
  */
     .section .text.func_0800a4fa, "ax", %progbits
     .global boot_0800a4fa
@@ -317,6 +320,18 @@ boot_0800a4fa:
     .byte 0x5d, 0x68  /* 0x0800a51e: ldr r5, [r3, #4] */
     .byte 0x2a, 0x44  /* 0x0800a520: add r2, r5 */
     .byte 0xee, 0xe7  /* 0x0800a522: b #0x800a502 */
+    .size boot_0800a4fa, . - boot_0800a4fa
+
+/*
+ * boot_0800a524 — flash 0x0800a524 (phys 0x0a524), 160 bytes,
+ * non-leaf, calls boot_0800a4fa. Split from the former
+ * boot_0800a4fa census extent in Task CN (see above).
+ * Tier asm-bytes (see file header).
+ */
+    .section .text.func_0800a524, "ax", %progbits
+    .global boot_0800a524
+    .type boot_0800a524, %function
+boot_0800a524:
     .byte 0x2d, 0xe9, 0xf0, 0x41  /* 0x0800a524: push.w {r4, r5, r6, r7, r8, lr} */
     .byte 0x01, 0xf0, 0x07, 0x04  /* 0x0800a528: and r4, r1, #7 */
     .byte 0x00, 0xeb, 0x04, 0x17  /* 0x0800a52c: add.w r7, r0, r4, lsl #4 */
@@ -371,7 +386,7 @@ boot_0800a4fa:
     .byte 0x38, 0x63  /* 0x0800a5bc: str r0, [r7, #0x30] */
     .byte 0xf2, 0xe7  /* 0x0800a5be: b #0x800a5a6 */
     .word 0x04015000  /* literal pool */
-    .size boot_0800a4fa, . - boot_0800a4fa
+    .size boot_0800a524, . - boot_0800a524
 
 /*
  * boot_0800a5c4 — flash 0x0800a5c4 (phys 0x0a5c4), 72 bytes, leaf.

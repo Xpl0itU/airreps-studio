@@ -1,0 +1,471 @@
+{
+ "functions": [
+  {
+   "address": "0x080048c0",
+   "symbol": "boot_080048c0",
+   "size": 112,
+   "leaf": false,
+   "callees": [
+    "0x080045e0"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_080048c0__080048c0.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x080049b0",
+   "symbol": "boot_080049b0",
+   "size": 80,
+   "leaf": false,
+   "callees": [
+    "0x08004930",
+    "0x0800495a"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_080049b0__080049b0.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08004c88",
+   "symbol": "boot_08004c88",
+   "size": 88,
+   "leaf": false,
+   "callees": [
+    "0x080045e0"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08004c88__08004c88.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08005ce8",
+   "symbol": "boot_08005ce8",
+   "size": 124,
+   "leaf": false,
+   "callees": [
+    "0x080032d4",
+    "0x08005564",
+    "0x08005780",
+    "0x08005e48",
+    "0x08008b1c",
+    "0x08008b38"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08005ce8__08005ce8.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08005dc6",
+   "symbol": "boot_08005dc6",
+   "size": 130,
+   "leaf": false,
+   "callees": [
+    "0x080045e0",
+    "0x08005118",
+    "0x08005658"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08005dc6__08005dc6.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08008970",
+   "symbol": "boot_08008970",
+   "size": 184,
+   "leaf": false,
+   "callees": [
+    "0x08008938"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08008970__08008970.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800a8bc",
+   "symbol": "boot_0800a8bc",
+   "size": 908,
+   "leaf": false,
+   "callees": [
+    "0x0800a348",
+    "0x0800a3d0",
+    "0x0800a400",
+    "0x0800a40c",
+    "0x0800a47c",
+    "0x0800a4ac",
+    "0x0800b5e8",
+    "0x0800b634",
+    "0x0800b650",
+    "0x0800b684",
+    "0x0800b7b8",
+    "0x0800b7c8"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800a8bc__0800a8bc.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800ac48",
+   "symbol": "boot_0800ac48",
+   "size": 40,
+   "leaf": false,
+   "callees": [
+    "0x0800b7c8"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800ac48__0800ac48.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800afac",
+   "symbol": "boot_0800afac",
+   "size": 76,
+   "leaf": false,
+   "callees": [
+    "0x0800b684",
+    "0x0800b8d4",
+    "0x0800c0e0"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800afac__0800afac.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08004114",
+   "symbol": "boot_08004114",
+   "size": 1228,
+   "leaf": false,
+   "callees": [
+    "0x08003110",
+    "0x08003174",
+    "0x08003fc4",
+    "0x08003ff4",
+    "0x08008b1c",
+    "0x08008b38",
+    "0x0800a348",
+    "0x0800a40c",
+    "0x0800a874",
+    "0x0800b7b8"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08004114__08004114.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800495a",
+   "symbol": "boot_0800495a",
+   "size": 86,
+   "leaf": false,
+   "callees": [
+    "0x08004930"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800495a__0800495a.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800521e",
+   "symbol": "boot_0800521e",
+   "size": 286,
+   "leaf": false,
+   "callees": [
+    "0x080031a0",
+    "0x080051ec",
+    "0x08008b38",
+    "0x0800b7b8",
+    "0x0800b808",
+    "0x0800b818",
+    "0x0800b84c",
+    "0x0800b8d4",
+    "0x0800c140"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800521e__0800521e.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08006ba8",
+   "symbol": "boot_08006ba8",
+   "size": 6412,
+   "leaf": false,
+   "callees": [
+    "0x08003048",
+    "0x08003174",
+    "0x080031fc",
+    "0x080032d4",
+    "0x080032fc",
+    "0x08003720",
+    "0x080040a4",
+    "0x08004104",
+    "0x08004114",
+    "0x080045e0",
+    "0x080048c0",
+    "0x08004a3e",
+    "0x08004a9c",
+    "0x08004c54",
+    "0x08004d80",
+    "0x08004d98",
+    "0x08004db2",
+    "0x08004ea0",
+    "0x08004fe8",
+    "0x08005118",
+    "0x080051ec",
+    "0x0800521e",
+    "0x0800533c",
+    "0x080053bc",
+    "0x08005984",
+    "0x08005ce8",
+    "0x08005d64",
+    "0x08005d96",
+    "0x08005dc6",
+    "0x08008b00",
+    "0x08008b1c",
+    "0x08008b38",
+    "0x08008b48",
+    "0x08008bc6",
+    "0x0800a348",
+    "0x0800a40c",
+    "0x0800b5e8",
+    "0x0800b634",
+    "0x0800b6bc",
+    "0x0800b7b8",
+    "0x0800b808",
+    "0x0800b818",
+    "0x0800b84c",
+    "0x0800bb28",
+    "0x0800c008"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08006ba8__08006ba8.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800acf8",
+   "symbol": "boot_0800acf8",
+   "size": 692,
+   "leaf": false,
+   "callees": [
+    "0x080045e0",
+    "0x08004ea0",
+    "0x0800a60c",
+    "0x0800ac70",
+    "0x0800b84c",
+    "0x0800b8d4",
+    "0x0800ba4c"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800acf8__0800acf8.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800bb28",
+   "symbol": "boot_0800bb28",
+   "size": 1248,
+   "leaf": false,
+   "callees": [
+    "0x0800a644",
+    "0x0800a7e0",
+    "0x0800acf8",
+    "0x0800b910"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800bb28__0800bb28.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800c008",
+   "symbol": "boot_0800c008",
+   "size": 216,
+   "leaf": false,
+   "callees": [
+    "0x080060dc",
+    "0x080061d0",
+    "0x08006424",
+    "0x080065f4",
+    "0x08008af8",
+    "0x0800b8c0",
+    "0x0800bab4"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800c008__0800c008.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08005e64",
+   "symbol": "boot_08005e64",
+   "size": 632,
+   "leaf": false,
+   "callees": [],
+   "returns_value": true,
+   "returns_pair": true,
+   "source": "cwork/boot-cn/sim/boot_08005e64__08005e64.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x080065f4",
+   "symbol": "boot_080065f4",
+   "size": 576,
+   "leaf": false,
+   "callees": [],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_080065f4__080065f4.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08006834",
+   "symbol": "boot_08006834",
+   "size": 124,
+   "leaf": false,
+   "callees": [],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08006834__08006834.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800a47c",
+   "symbol": "boot_0800a47c",
+   "size": 48,
+   "leaf": false,
+   "callees": [
+    "0x0800a40c"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800a47c__0800a47c.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08008a2a",
+   "symbol": "boot_08008a2a",
+   "size": 206,
+   "leaf": false,
+   "callees": [
+    "0x08008970"
+   ],
+   "returns_value": false,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08008a2a__08008a2a.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800a4fa",
+   "symbol": "boot_0800a4fa",
+   "size": 42,
+   "leaf": false,
+   "callees": [],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800a4fa__0800a4fa.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800a524",
+   "symbol": "boot_0800a524",
+   "size": 160,
+   "leaf": false,
+   "callees": [
+    "0x0800a4fa"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800a524__0800a524.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08005170",
+   "symbol": "boot_08005170",
+   "size": 124,
+   "leaf": false,
+   "callees": [
+    "0x0800b808",
+    "0x0800b818",
+    "0x0800c0e0"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_08005170__08005170.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800aff8",
+   "symbol": "boot_0800aff8",
+   "size": 256,
+   "leaf": false,
+   "callees": [
+    "0x0800a348",
+    "0x0800ac48",
+    "0x0800afac",
+    "0x0800b650",
+    "0x0800b7b8",
+    "0x0800c0e0"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800aff8__0800aff8.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800b0f8",
+   "symbol": "boot_0800b0f8",
+   "size": 116,
+   "leaf": false,
+   "callees": [
+    "0x0800a348",
+    "0x0800a400",
+    "0x0800aff8",
+    "0x0800b650",
+    "0x0800b684",
+    "0x0800b7b8"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800b0f8__0800b0f8.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x0800b16c",
+   "symbol": "boot_0800b16c",
+   "size": 1148,
+   "leaf": false,
+   "callees": [
+    "0x08003fc4",
+    "0x0800a348",
+    "0x0800a360",
+    "0x0800a3d0",
+    "0x0800a400",
+    "0x0800a4ac",
+    "0x0800a4fa",
+    "0x0800ac48",
+    "0x0800afac",
+    "0x0800aff8",
+    "0x0800b5e8",
+    "0x0800b634",
+    "0x0800b650",
+    "0x0800b7b8",
+    "0x0800b8d4",
+    "0x0800c0e0"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "cwork/boot-cn/sim/boot_0800b16c__0800b16c.c",
+   "group": "boot-ce-sim"
+  }
+ ]
+}
