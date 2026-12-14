@@ -87,6 +87,7 @@ import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
 import { copyText, cx, formatBytes, hex32 } from "../util";
+import { ReportThisButton } from "../report/ReportDialog";
 
 type FlashState =
   | { phase: "idle" }
@@ -2642,6 +2643,11 @@ export function FirmwareTab() {
                   >
                     {t("common.startOver")}
                   </Button>
+                  <ReportThisButton
+                    source="flash-error"
+                    category="firmware"
+                    message={flash.message}
+                  />
                 </div>
               )}
             </div>

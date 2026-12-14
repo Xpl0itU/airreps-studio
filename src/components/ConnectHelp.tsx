@@ -10,6 +10,7 @@ import {
 import { LOCAL_BRIDGE_INSTALL_CMD } from "../lib/bridge";
 import {
   BRAVE_WEB_BLUETOOTH_FLAG,
+  connectFailureReportText,
   connectGuidance,
   shouldShowBraveBluetoothNotice,
   type ConnectAction,
@@ -18,6 +19,7 @@ import { useSession, type ConnectFailure } from "../session";
 import { useI18n, type MessageKey } from "../i18n";
 import { cx } from "../util";
 import { Button } from "./ui";
+import { ReportThisButton } from "../report/ReportDialog";
 
 /** A selectable monospace value with a copy button (Bridge command, Brave flag address). */
 function CopyableValue({
@@ -269,11 +271,18 @@ export function ConnectFailureView({
         )}
 
         {/*
-          REPORT-A-PROBLEM SLOT. This is the single place to attach a "Report a problem"
-          action to connect failures: every failed connect, on every platform and
-          transport, renders through this component. `connectFailure.detail` is the raw
-          error text and `connectFailure.reason` / `.transport` say what was attempted.
+          The single place a connect failure offers "Report a problem": every failed
+          connect, on every platform and transport, renders through this component. The
+          report carries what was attempted and how Studio classified it, so the
+          maintainers can see which guidance the user was shown.
         */}
+        <ReportThisButton
+          className="mt-3"
+          variant={isError ? "button" : "link"}
+          source={isError ? "connect-error" : "connect-hint"}
+          category="connect"
+          message={connectFailureReportText(connectFailure)}
+        />
       </div>
     </div>
   );

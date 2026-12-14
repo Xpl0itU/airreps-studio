@@ -558,3 +558,18 @@ export function shouldShowBraveBluetoothNotice(i: {
   if (!i.brave || i.serialSupported) return false;
   return !i.bleSupported || i.bleAvailability === "unavailable";
 }
+
+/**
+ * The line a problem report carries for a connect failure: what was attempted, how it
+ * was classified (that decides which guidance the user saw), and the raw error text
+ * when there is one. A dismissed picker has no error text.
+ */
+export function connectFailureReportText(failure: {
+  transport: ConnectTransport | "demo";
+  reason: ConnectFailureReason;
+  detail: string;
+}): string {
+  const tag = `[${failure.transport}: ${failure.reason}]`;
+  const detail = failure.detail.trim();
+  return detail ? `${tag} ${detail}` : tag;
+}

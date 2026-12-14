@@ -4,6 +4,7 @@ import {
   BRAVE_WEB_BLUETOOTH_FLAG,
   ConnectError,
   classifyConnectError,
+  connectFailureReportText,
   connectGuidance,
   detectHostEnv,
   detectHostOs,
@@ -434,6 +435,26 @@ describe("probeBluetoothAvailability", () => {
         },
       }),
     ).toBe("unknown");
+  });
+});
+
+describe("connectFailureReportText", () => {
+  it("says what was attempted and how it was classified, with the raw error when there is one", () => {
+    expect(
+      connectFailureReportText({
+        transport: "webserial",
+        reason: "port-open",
+        detail: "Failed to open serial port.\n",
+      }),
+    ).toBe("[webserial: port-open] Failed to open serial port.");
+    // A dismissed picker has no error text: the tag alone still tells the two apart.
+    expect(
+      connectFailureReportText({
+        transport: "webbluetooth",
+        reason: "picker-dismissed",
+        detail: "",
+      }),
+    ).toBe("[webbluetooth: picker-dismissed]");
   });
 });
 
