@@ -131,3 +131,17 @@ this core configuration. Until then the getter's second half
 (and the `0xC9010014`/`0xC9010900` reads behind it) is not
 reached dynamically, though its contract is fully read
 statically (§1.2).
+
+**Task CC cross-reference:** the corpus-wide maddn.s
+census is complete and the verdict is *narrowed, not
+settled* — every credible site in both DSP0 images has a
+dead result (this getter's included; its S605 twin is
+byte-identical), no div0-seeded Newton sequence exists
+in the corpus to pin the step formula, and no public
+reference defines it. The narrowed candidates and the
+named settling observations are recorded in
+`dsp-emu/docs/xtensa-execution.md` (Task CC entry) and
+the census numbers in `dsp-emu/census/CENSUS.md`; the
+census tool is `dsp-emu/tools/maddn_census.ts`. The
+model in §1.5 is unaffected and stream_init's dynamic
+reach is unchanged.

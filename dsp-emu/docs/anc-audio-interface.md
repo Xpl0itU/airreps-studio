@@ -317,6 +317,28 @@ registration structure was found in the image. Current state:
   instruction-semantics wall, and behind it the getter's
   remaining two reads, whose contract is already fully
   read statically.
+  **Task CC addendum:** the maddn.s census is complete
+  (both main images, the classified census streams plus
+  extent verification; `dsp-emu/tools/maddn_census.ts`,
+  numbers in `dsp-emu/census/CENSUS.md`). The getter is
+  byte-identical in the S605 build (at `0x0805FCBC`, the
+  same word `0x6A7540` at the same offset), and its
+  arithmetic is now fully reconstructed: integer
+  throughout except the one FP word — `*(0xC9010400)` is
+  loaded into a5 by an integer load, no `wfr` moves it
+  into the FP register file, so the maddn.s reads
+  caller-leftover f5/f4 and its f7 result is discarded
+  (the duplicate `*out0` store re-stores the unchanged
+  masked value). Every credible maddn.s site in both
+  images (two on S865, three on S605) has the same shape
+  — operands live-in, result dead — and no div0-seeded
+  division/sqrt sequence exists anywhere in the corpus
+  (main images or DSOs) to constrain the step formula.
+  Verdict: **narrowed, not settled** (candidates and the
+  settling observation in `dsp-emu/docs/
+  xtensa-execution.md`, Task CC entry); maddn.s stays
+  unimplemented and stream_init's furthest point is
+  unchanged.
 * **Who calls it / how often [still INFERRED]:** by framework
   construction the process entry is called once per audio frame by
   the DSP stream task; call cadence = frame cadence (§6), not yet
@@ -707,6 +729,19 @@ not from this image.
    the same terms: a site where the result is consumed, a
    hardware differential, or the vendor FP reference
    settles it; until then it is not guessed.
+   Task CC addendum: the corpus-wide census (both main
+   images) is done and changes nothing about the terms:
+   every credible maddn.s site (S865: the getter plus
+   `0x0803E364`; S605: the byte-identical getter plus
+   `0x0803FE34` and `0x08022B14`) has live-in operands and
+   a dead result, divn.s has no credible site (its
+   candidate decodes are repeated data-table words), and
+   the div0-family seed instructions occur nowhere in
+   either image or the eleven DSOs — so no consumed site
+   and no complete Newton sequence exists to pin the
+   formula. The narrowed candidates and the named
+   settling observations are recorded in
+   `dsp-emu/docs/xtensa-execution.md` (Task CC entry).
 8. **Undecoded instruction at `0x0427AE38`** (tranche 8; localised
    by Task AC) → **CLOSED (Task AV).** The encoding `0xEB1390`
    (RRR space, op1=0xB/op2=0xE, bits[15:12]=1) is the vendor TIE

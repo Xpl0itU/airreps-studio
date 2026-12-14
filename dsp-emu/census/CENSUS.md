@@ -211,6 +211,36 @@ coefficient/program tables living in the text segment). Of all DSO
   `dens?` and keep faulting; the settling observation is
   named in `docs/xtensa-execution.md` (Task BG entry
   under the TIE density group).
+- **Task CC addendum (FP RRR row — maddn.s/divn.s):** a
+  row census over the classified streams (this census's
+  coverage tables; `tools/maddn_census.ts`). S865 class-1
+  (Ghidra) stream re-decodes exactly (85,183 instructions,
+  0 inexact runs) and its FP row holds only round.s 89,
+  add.s 21, sub.s 4, ufloat.s 2, mul.s 2, mov.s 1,
+  madd.s 1 — no maddn/divn and no step-family seed
+  (div0/recip0/sqrt0/rsqrt0/nexp01/mksadj/mkdadj/
+  addexp) anywhere; the same seeds are absent from the
+  S605 stream and from all eleven DSO histograms.
+  maddn.s sites admitted under extent verification
+  (decode from the Ghidra extent start reaches a return,
+  no `ill`, bytes only in classes 1|3): S865 exactly two
+  — 0x0805D946 (word 0x6A7540, the configuration getter;
+  Ghidra's extent even under-runs its true body by
+  5 bytes because Ghidra cannot decode the word) and
+  0x0803E364 (word 0x6A5A30). S605 (class-3 stream,
+  70,718 instructions): three — 0x0805FCD6 (the getter,
+  byte-identical body, same word), 0x0803FE34 (word
+  0x6A5A30, the analogous function), 0x08022B14 (word
+  0x6AF740). At every site the operands are live-in and
+  the result is never read — all dead. divn.s has no
+  admitted site in either image: its S865 class-3
+  decodes (68) are dominated by repeated constant words
+  (0x7A5C00 ×44, 0x7AB000 ×14) and a raw any-alignment
+  scan finds 535 pattern words (0x7A5C00 ×207) — a
+  data-table background, not code. Verdict in
+  `docs/xtensa-execution.md` (Task CC): maddn.s
+  narrowed to named formula candidates, not settled,
+  stays unimplemented.
 - **`ill` is a non-signal:** 843 merged `ill` decodes, of which
   ≥833 are the byte pattern `000000` — zero padding swept by
   Capstone (Ghidra decodes a few dozen genuine ILL slots, mostly

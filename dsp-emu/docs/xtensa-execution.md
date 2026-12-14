@@ -371,6 +371,75 @@ method). On the booted core:
   (unchanged in kind): a hardware differential — or a
   symbolised build / the vendor TIE reference — at a
   site where the op's result is observably consumed.
+* **Task CC (2026-12-14): maddn.s censused corpus-wide —
+  NARROWED, not settled; stays unimplemented.** The word
+  0x6A7540 decodes by fields (op0=0, op1=0xA FP RRR row,
+  op2=6, r=7, s=5, t=4) as `maddn.s f7, f5, f4`. Unlike
+  movra and the trace-hook word above, this slot is a
+  **stock** Xtensa FP coprocessor encoding (the row map is
+  pinned from Tensilica-derived listings: op2 0=add.s,
+  1=sub.s, 2=mul.s, 3=unassigned, 4=madd.s, 5=msub.s,
+  6=maddn.s, 7=divn.s, 8–14 the conversions, 15 the unary
+  group), and the public description of maddn.s is only a
+  role — "the multiply-add step of the division and
+  square-root sequences". The exact step arithmetic is
+  published in **no** reachable reference: the 2010 ISA
+  manual does not cover the step ops, the Tensilica-derived
+  web listing explicitly excludes their semantics, QEMU's
+  FP helpers implement madd/msub but no maddn/divn, and
+  neither Capstone nor Ghidra's Sleigh defines semantics
+  (CB). The firmware evidence cannot pin it either
+  (`dsp-emu/tools/maddn_census.ts`, run over the merged
+  census's classified streams — Ghidra class-1 on S865,
+  Capstone class-3 recursive descent, plus extent-verified
+  candidates — full numbers in `dsp-emu/census/CENSUS.md`):
+  the step-family seeds (div0.s / recip0.s / sqrt0.s /
+  rsqrt0.s / nexp01.s / mksadj.s / mkdadj.s / addexp.s)
+  occur **nowhere** in either main image or any of the
+  eleven DSOs, so no complete compiler division/sqrt
+  sequence exists in the corpus to constrain the formula;
+  and every credible maddn.s site has a **dead result** —
+  on S865 exactly two extent-verified sites (the getter at
+  0x0805D946, word 0x6A7540, and 0x0803E364, word
+  0x6A5A30), on S605 three stream sites (0x0803FE34 and
+  0x0805FCD6 are the same two words in the analogous
+  functions — the getter's S605 body at 0x0805FCBC is
+  byte-identical to S865's — plus 0x08022B14, word
+  0x6AF740, in an integer-code neighbourhood). At every
+  site all three operands are live-in (never written in
+  the containing function) and the destination is never
+  read. divn.s has **no** credible site at all: its 68
+  Capstone-candidate decodes on S865 are dominated by
+  repeated constant words (0x7A5C00 ×44, 0x7AB000 ×14; a
+  raw any-alignment scan finds 535 pattern words, top
+  0x7A5C00 ×207) — data-table bytes, not code. The
+  getter's own arithmetic is fully reconstructed (§1.2 of
+  `anc-audio-interface.md`): integer throughout except
+  this word — `*(0xC9010400)` is loaded into a5 by an
+  integer load, no `wfr` moves it into the FP file, f5/f4
+  hold caller-leftover state, and f7 is discarded (the
+  second `*out0` store re-stores the unchanged a4). The
+  plausible source shape is a float expression over the
+  bank-B register whose result the surrounding code no
+  longer consumes, preserved by the compiler; what
+  quantity it computes cannot be recovered from a dead
+  result. Surviving formula candidates, from the stock
+  role alone: (a) `fr := fr − fs·ft` (the Newton residual
+  step), (b) `fr := −(fr + fs·ft)`, (c) `fr := fs·ft −
+  fr` — with special exponent handling in the step
+  neither confirmable nor excludable from public sources.
+  Per the Task BG standard maddn.s is **not implemented**
+  and the core keeps failing loud on it; it is also not
+  no-opped, because f7 is caller-visible FP state and a
+  guessed value could silently corrupt a later consumer.
+  stream_init's reach is unchanged (78,586 instructions,
+  stop at 0x0805D946; pinned by test). Settling
+  observation: a hardware differential (or a licensed
+  ISS for this configuration) executing maddn.s with
+  known inputs and an observably consumed result; the
+  configuration's FP databook page defining the step
+  semantics; or a corpus site inside a complete
+  div0-seeded sequence (none exists in these builds).
 - The per-frame **process entry** (0x08067608), driven via
   `callLive` with a deterministically constructed ctx (labelled as
   such: buffer bases at ctx+76/80/84 pointed at scratch RAM, shared
