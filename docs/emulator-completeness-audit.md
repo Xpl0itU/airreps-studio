@@ -107,19 +107,20 @@ Checklist (17 items; statuses in §3–§7):
 | B-3 | DSP boot reaches steady state | GAP — evidence (I-1) |
 | B-4 | S705/S605 boot depth at parity with S865 | GAP — work + evidence |
 | B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — behind B-1/B-2 |
-| F-1 | Integrated dual-core run with real CCNI delivery | GAP — work |
+| F-1 | Integrated dual-core run with real CCNI delivery | **PASS (Task CG)** — register model + ROM release + one genuine end-to-end delivery pinned; DSP framework receive plumbing modelled at dispatch level (§6.1 addendum) |
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
 | V-1 | Pins cover every claimed behaviour at claimed depth | GAP — work |
 | V-2 | Decoder differentials on both cores | DSP PASS; CM4 GAP — work |
 | V-3 | Status surfaces state current blockers truthfully | **FAIL** — §1 defect |
 
-Headline count: **1 of 17 items passes outright** (P-3), two
-are half-pass (F-2's argued subset, V-2's DSP half), one
-fails (V-3), and the remaining 13 are gaps — six primarily
-closable by work, four primarily by evidence (named external
-observations), one mixed (B-4), and two blocked behind other
-gaps (B-2, B-5). §8 orders them by what they block.
+Headline count: **2 of 17 items pass outright** (P-3, and
+F-1 since Task CG), two are half-pass (F-2's argued subset,
+V-2's DSP half), one fails (V-3), and the remaining 12 are
+gaps — five primarily closable by work, four primarily by
+evidence (named external observations), one mixed (B-4),
+and two blocked behind other gaps (B-2, B-5). §8 orders
+them by what they block.
 
 ## 3. Dimension 1 — instruction coverage
 
@@ -502,6 +503,64 @@ in the suite. Until then, D3 cannot run even after the
 boot blockers clear — this item and B-1/B-2 are jointly
 the double-connection gate.
 
+**Resolution (Task CG, 2026-12-14): CLOSED.** Everything
+the paragraph above specifies now exists, modelled from
+the firmware's own usage (full contract + evidence in
+`emulator/docs/ccni-model.md`, tests in
+`emulator/ccni.test.ts`):
+
+- The two register blocks are peripheral model 8
+  (`emulator/peripherals.ts`): doorbell writes ring
+  channels and latch payloads from the TX window, the
+  CM4 busy word is hardware-owned (set on ring, retired
+  on DSP consumption), the DSP pending word is retired
+  by the dispatcher's in-service handshake (a code-forced
+  inference, now empirically confirmed by the genuine
+  delivery below).
+- The ROM release is performed by the SoC at boot
+  (`DspEndpoint.romRelease`): the DSP is released and
+  booted in every firmware-driven run, and the release's
+  channel-8 DSP-up event is posted before the app runs.
+  In the mapped boot the firmware's own dispatcher
+  delivers it — vector trampoline at CM4 instruction
+  ≈3.49M, dispatcher `0x081D0074`, channel-8 callback
+  sets the flag byte at `0x14209798`, pending retires to
+  0. In the erased configuration the CCNI init is never
+  reached before the wall and the event stays pending;
+  the pinned solo-vs-SoC CM4 trace identity is preserved
+  (only its `dspReleased` expectation moved, with the
+  reason recorded in the test).
+- One genuine message is delivered end-to-end and
+  pinned: the CM4 send funnel (`0x081D92F8`), driven on
+  the booted core, sends ANC gain (msgid `0x0D33`,
+  param `0x063F`) across the modelled CCNI; the DSP
+  endpoint's dispatch walks the registration table the
+  firmware's own registrar built and invokes the
+  registered handler (`0x0805D18C`) on the real Xtensa
+  core, which returns, the payload byte-intact. The PEQ
+  message reaches the same dispatch, but its handler
+  body begins with the unidentified r=9 density word —
+  item 6's evidence gate, not this item's.
+- The genuine boot's own CCNI traffic under the model:
+  the init chain's writes only. No funnel send occurs
+  before the genuine-state wall (delivery log empty) —
+  the audit's premise stands, now measured against the
+  real interface.
+
+Residuals, recorded rather than hidden: the DSP
+framework receive plumbing between the hardware and the
+dispatch is modelled at the dispatch level (the boundary
+analysis's own recommendation; no corpus artefact names
+the plumbing); the DSP-side driver that advances the
+funnel's channel-1 link-state byte is modelled by its
+observable effect (its code is in neither image);
+DSP-side handling of channels 1–31 is consumed + logged;
+shared-sysram unification is scoped to the payload and
+staging windows. None of these blocks D3's precondition:
+what D3 needs — a completed boot with a working
+inter-core lifecycle — is now gated only by items 1
+and 3 of §8.
+
 ### 6.2 Timing model (F-2) — ACCEPTED in part, one work item (GPT rate — DONE, Task CH)
 
 Argued acceptances (each rests on the structure of the
@@ -669,8 +728,12 @@ limitation; listed once, at the end).
    the proven register blocks, IRQ 19, payload window,
    DSP-side framework delivery, and the ROM release step,
    per the boundary documents' integration notes; plus
-   one pinned genuine round trip. Fully specified; the
-   largest single work item on this list.
+   one pinned genuine round trip. **DONE (Task CG,
+   2026-12-14):** model, ROM release, channel-8 delivery
+   and the ANC-gain end-to-end proof all pinned — see
+   §6.1's resolution note and `emulator/docs/
+   ccni-model.md`. D3's remaining preconditions are
+   items 1 and 3.
 3. **[work] Host-init completion + steady-state
    characterisation** (B-2), unblocked by 1: identify the
    completion marker, characterise the RTOS idle and

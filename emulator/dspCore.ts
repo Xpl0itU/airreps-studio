@@ -5,13 +5,20 @@
  * Two layers:
  *
  *  - The IPC/timing contract (mailbox, doorbell release, service
- *    latency, ANC deadline accounting), modelled as before — the CM4
- *    firmware's observable behaviour depends on it, and the real CCNI
- *    register map is still UNKNOWN from firmware evidence.
+ *    latency, ANC deadline accounting), modelled as before — this
+ *    layer serves the labelled-model consumers (the ANC lab's
+ *    modelled path); it is NOT the firmware's IPC interface.
+ *  - The firmware's own IPC interface is CCNI (Task CG): register
+ *    blocks at 0xA2200000/0xA2210000 modelled in peripherals.ts
+ *    (model 8), payload windows in the shared sysram, and — on
+ *    this side — delivery into the DSP firmware's registration
+ *    table dispatch (deliverCcniMessage below; contract in
+ *    docs/ccni-model.md). The DSP release is a ROM step, not a
+ *    firmware action: romRelease() performs it at SoC boot.
  *  - Route E execution (emulator/xtensa.ts): when the SoC loads a
  *    firmware image, attachXtensa() gives the endpoint a real Xtensa
- *    interpreter core loaded with the DSP0 segment. The doorbell
- *    release boots it at the image base; with the tranche-8 system
+ *    interpreter core loaded with the DSP0 segment. The release
+ *    boots it at the image base; with the tranche-8 system
  *    model (region TLB, window exceptions, WAITI idle, timer MMIO)
  *    the stock reset path now runs through scatter copy and RTOS
  *    start into the scheduler steady state, and runDspFunction()
@@ -25,18 +32,27 @@
  *    maximum; operating point UNKNOWN). A held-in-reset DSP consumes no
  *    cycles; once released it is modelled as clocked for the full quantum
  *    (its internal active/idle split is UNKNOWN).
- *  - Boot: the DSP starts held in reset. The CM4 side loads the DSP image
- *    into the DSP SYSRAM window (mover segment 0 of the FOTA image IS the
- *    DSP0 image) and releases it through the mailbox doorbell modelled
- *    below; the endpoint flips to "released" when the SoC reports that
- *    doorbell write.
- *  - CCNI/IPC: two 32-bit mailbox slots + doorbells at the base of the DSP
- *    SYSRAM window (MODELLED register placement — the real CCNI register
- *    map is UNKNOWN from firmware evidence so far). Messages are serviced
- *    after a modelled service latency in DSP cycles; completion raises
- *    the return doorbell and, when the SoC wires it, a CM4 IRQ. Every
- *    message is logged with BOTH cores' cycle stamps so cross-core
- *    latency is measured on the single SoC time base.
+ *  - Boot: the DSP starts held in reset. The DSP image reaches
+ *    its SYSRAM window as mover segment 0 of the FOTA image, and
+ *    the release is performed by the boot ROM before the CM4 app
+ *    runs — no CM4 firmware code releases the DSP (the boundary
+ *    census, dsp-emu/docs/cm4-dsp-boundary-cm4side.md §2/§5).
+ *    Ab1571Soc.boot() therefore calls romRelease() when an image
+ *    is attached, and posts the release's first CM4-visible
+ *    signal, the CCNI channel-8 DSP-up event. The mailbox
+ *    doorbell below still releases the endpoint in the
+ *    contract-only configuration (no image attached), where the
+ *    synthetic SoC contract tests exercise it.
+ *  - Mailbox (labelled model only): two 32-bit mailbox slots +
+ *    doorbells at the base of the DSP SYSRAM window (MODELLED
+ *    register placement — an integration surface for the ANC
+ *    lab's labelled-model path, never claimed as the firmware's
+ *    interface; the firmware's interface is CCNI, above).
+ *    Messages are serviced after a modelled service latency in
+ *    DSP cycles; completion raises the return doorbell and, when
+ *    the SoC wires it, a CM4 IRQ. Every message is logged with
+ *    BOTH cores' cycle stamps so cross-core latency is measured
+ *    on the single SoC time base.
  *  - ANC deadline accounting: audio-frame messages (type 0xA0) carry a
  *    deadline in DSP cycles (frame duration at the modelled DSP clock);
  *    the endpoint records frames serviced on time vs overruns — the same
@@ -57,6 +73,44 @@ export const MB_DOORBELL_TO_DSP = MB_BASE + 0x8;
 export const MB_DOORBELL_TO_CM4 = MB_BASE + 0xc;
 export const MB_STATUS = MB_BASE + 0x10;
 export const MSG_AUDIO_FRAME = 0xa0;
+
+/**
+ * CCNI shared windows (Task CG): the payload window (TX/RX
+ * arrays + per-channel registration area, 0x0428FC00..0x0428FE00)
+ * and the bulk staging window (0x04258500..0x04258D00) are
+ * ordinary shared sysram — on hardware both cores address the
+ * same cells. attachXtensa exposes exactly these two windows
+ * of the machine's RAM2 to the DSP core (the rest of the DSP's
+ * 0x04000000..0x04800000 space stays core-local; see
+ * docs/ccni-model.md for why the sharing is scoped to the
+ * windows the CCNI contract touches).
+ */
+export const CCNI_SHARED_WINDOW_BASE = 0x0428fc00;
+export const CCNI_SHARED_WINDOW_SIZE = 0x200;
+export const CCNI_STAGING_WINDOW_BASE = 0x04258500;
+export const CCNI_STAGING_WINDOW_SIZE = 0x800;
+/**
+ * The DSP audio-message context (registration table owner):
+ * proven from the registrar/builder code (DSP file
+ * 0x322F4/0x31408) — pool pointer at +0x24, list head at +0x28,
+ * nodes {+0: u16 msgid, +2: u8 class, +4: u32 handler,
+ * +8: u32 next}, 12 bytes each.
+ */
+export const CCNI_TABLE_CTX = 0x04557e90;
+export const CCNI_TABLE_HEAD_OFFSET = 0x28;
+
+/** One CCNI delivery into the DSP side (Task CG). */
+export interface CcniDelivery {
+  channel: number;
+  word0: number;
+  word1: number;
+  /** word0 >> 16 for channel-0 messages; null for bare events. */
+  msgid: number | null;
+  /** The registered handler the dispatch invoked, if any. */
+  handler: number | null;
+  /** callLive status of the handler run; null when no handler ran. */
+  handlerStatus: string | null;
+}
 
 export interface IpcEvent {
   /** SoC time base (CM4 cycles) when the message was posted. */
@@ -102,6 +156,8 @@ export class DspEndpoint implements EmulatorCore {
   xtensa: XtensaCore | null = null;
   /** True once the doorbell release has booted the Xtensa core. */
   xtensaBooted = false;
+  /** CCNI deliveries into the DSP side, in order (Task CG). */
+  ccniLog: CcniDelivery[] = [];
 
   constructor(bus: DspBusView, clockHz: number, serviceLatencyCycles = 200) {
     this.bus = bus;
@@ -117,6 +173,7 @@ export class DspEndpoint implements EmulatorCore {
     this.framesOnTime = 0;
     this.framesOverrun = 0;
     this.xtensaBooted = false;
+    this.ccniLog = [];
     this.xtensa?.reset();
   }
 
@@ -142,6 +199,11 @@ export class DspEndpoint implements EmulatorCore {
     };
     const mem = new XtensaSparseMemory();
     mem.addExternal(DSP_SYSRAM_PHYS, DSP_SYSRAM_SIZE, windowMem);
+    // CCNI shared windows (Task CG): the payload window and the
+    // bulk staging window are shared sysram — the DSP core
+    // addresses the same machine RAM2 cells the CM4 writes.
+    mem.addExternal(CCNI_SHARED_WINDOW_BASE, CCNI_SHARED_WINDOW_SIZE, windowMem);
+    mem.addExternal(CCNI_STAGING_WINDOW_BASE, CCNI_STAGING_WINDOW_SIZE, windowMem);
     this.xtensa = new XtensaCore(this.clockHz, mem);
     this.xtensa.loadSegment(segment);
     this.xtensaBooted = false;
@@ -183,6 +245,79 @@ export class DspEndpoint implements EmulatorCore {
   callDspFunctionLive(entry: number, args: number[] = [], opts: XtensaRunOptions = {}): XtensaRunResult {
     if (!this.xtensa) throw new Error("DspEndpoint.callDspFunctionLive: no DSP image attached (call attachXtensa via Ab1571Soc.loadImage first)");
     return this.xtensa.callLive(entry, args, opts);
+  }
+
+  /**
+   * The ROM release step (Task CG): on real hardware the boot
+   * ROM releases DSP0 from reset before the CM4 application
+   * runs — no CM4 firmware code performs or gates the release
+   * (the boundary census found no CM4-side release doorbell;
+   * dsp-emu/docs/cm4-dsp-boundary-cm4side.md §2/§5). The SoC
+   * calls this at boot when an image is attached; the attached
+   * core is reset to its image base and stepped by the normal
+   * scheduler from there. The release's first CM4-visible
+   * signal — the CCNI channel-8 DSP-up event — is posted by
+   * the SoC through the CCNI model (peripherals.ts model 8).
+   * With no image attached this only flips the released flag
+   * (the contract-only configuration).
+   */
+  romRelease(): void {
+    this.released = true;
+    if (this.xtensa && !this.xtensaBooted) {
+      this.xtensa.reset();
+      this.xtensa.pc = 0;
+      this.xtensaBooted = true;
+    }
+  }
+
+  /**
+   * Deliver one CCNI message to the DSP side (Task CG): the
+   * SoC calls this for each doorbell the CM4 firmware rings
+   * (peripherals.ts model 8 latched the payload from the TX
+   * window at ring time). Channel 0 is the audio-message
+   * channel: the delivery performs the firmware's own
+   * registration-table dispatch — the table the DSP firmware's
+   * registrar built in DSP memory is walked for the message's
+   * id (word0 >> 16) and the registered handler is invoked on
+   * the real core with the proven argument convention
+   * (a2 = word0, a3 = word1: the PEQ handler thunk forwards a3
+   * as the descriptor pointer, the ANC-gain handler routes on
+   * a2's param field and carries a3 into its leaves —
+   * dsp-control-parameters.md §9.5). The RTOS/framework
+   * plumbing between the CCNI hardware and the dispatch (the
+   * framework receive callback registered by the pool init) is
+   * NOT modelled — no corpus artefact names it — so the
+   * delivery enters at the dispatch, the same level the
+   * boundary analysis recommends modelling the DSP side at.
+   * Other channels are consumed and logged: their DSP-side
+   * handling is framework-internal and uncharacterised, and
+   * the CM4 side only requires the busy bit to retire (the
+   * SoC clears it after this call). Returns the delivery
+   * record.
+   */
+  deliverCcniMessage(channel: number, word0: number, word1: number): CcniDelivery {
+    const rec: CcniDelivery = {
+      channel, word0: word0 >>> 0, word1: word1 >>> 0,
+      msgid: channel === 0 ? (word0 >>> 16) & 0xffff : null,
+      handler: null, handlerStatus: null,
+    };
+    this.ccniLog.push(rec);
+    if (channel !== 0 || !this.xtensa || !this.released || !this.xtensaBooted) return rec;
+    const mem = this.xtensa.memory;
+    let node = mem.read((CCNI_TABLE_CTX + CCNI_TABLE_HEAD_OFFSET) >>> 0, 4) >>> 0;
+    for (let i = 0; i < 256 && node !== 0; i++) {
+      const id = mem.read(node, 2) & 0xffff;
+      const handler = mem.read((node + 4) >>> 0, 4) >>> 0;
+      const next = mem.read((node + 8) >>> 0, 4) >>> 0;
+      if (id === rec.msgid) {
+        rec.handler = handler;
+        const res = this.xtensa.callLive(handler, [rec.word0, rec.word1], { maxInstructions: 2_000_000 });
+        rec.handlerStatus = res.status;
+        return rec;
+      }
+      node = next;
+    }
+    return rec;
   }
 
   /** SoC reports a CM4-side write inside the DSP SYSRAM window. */

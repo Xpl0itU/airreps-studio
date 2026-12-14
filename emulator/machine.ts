@@ -12,7 +12,7 @@
 import { Cm4Core, BusFault, type Bus } from "./cm4";
 import { parseFotaPackageEmu, type EmuFotaPackage } from "./fotaPackage";
 import { loadAb157xImage, type Ab157xImage } from "./ab157x";
-import { Cm4Peripherals } from "./peripherals";
+import { Cm4Peripherals, CCNI_IRQ, CCNI_RX_BASE, CCNI_TX_BASE } from "./peripherals";
 
 // Region geometry (docs/timing-model.md §2)
 export const FLASH_XIP_BASE = 0x08000000;
@@ -350,6 +350,20 @@ export class Ab1571Machine implements Bus {
         }
       },
       readSecurityRegister: (reg, offset) => this.securityRegisters[reg * 0x100 + offset],
+    };
+    // Model 8's link (Task CG): the CCNI payload windows are
+    // this machine's RAM2 (shared sysram), and a DSP-side post
+    // pends the dispatcher's IRQ on this machine's NVIC.
+    this.peripherals.ccniLink = {
+      readTxPayload: (ch) => [
+        this.read((CCNI_TX_BASE + ch * 8) >>> 0, 4).value >>> 0,
+        this.read((CCNI_TX_BASE + ch * 8 + 4) >>> 0, 4).value >>> 0,
+      ],
+      writeRxPayload: (ch, w0, w1) => {
+        this.write((CCNI_RX_BASE + ch * 8) >>> 0, 4, w0);
+        this.write((CCNI_RX_BASE + ch * 8 + 4) >>> 0, 4, w1);
+      },
+      pendIrq: () => this.pendIrq(CCNI_IRQ),
     };
   }
 

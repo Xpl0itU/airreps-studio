@@ -19,7 +19,6 @@ import { resolve } from "node:path";
 import { XtensaCore, XtensaSparseMemory, loadXtensaElf, SR } from "./xtensa";
 import { Ab1571Soc } from "./soc";
 import { Ab1571Machine } from "./machine";
-import { MB_DOORBELL_TO_DSP } from "./dspCore";
 
 const CORPUS = resolve(process.cwd(), "..", "firmware");
 const SEG = resolve(CORPUS, "dsp0_s865_V310.1.865.10.CC.bin");
@@ -381,11 +380,18 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     expect(res.returnValue).toBe(0xcafebabe);
   });
 
-  it.skipIf(!havePkg)("doorbell release boots the Xtensa core; the tranche-8 TLB model carries the reset path past WITLB", () => {
+  it.skipIf(!havePkg)("ROM release at SoC boot boots the Xtensa core; the tranche-8 TLB model carries the reset path past WITLB", () => {
     const soc = new Ab1571Soc();
     soc.loadImage(new Uint8Array(readFileSync(PKG)), new Uint8Array(readFileSync(RAW)));
     soc.boot();
-    soc.machine.write(MB_DOORBELL_TO_DSP, 4, 1);
+    // Task CG: the release is the boot ROM's step, performed by
+    // soc.boot() itself (romRelease) — the former flow, in which
+    // this test wrote the labelled-model doorbell to release the
+    // core, described an invented interface. The doorbell path
+    // still exists for the contract-only configuration (no image
+    // attached; cm4.test.ts), but with an image attached the core
+    // is already released and booted here.
+    expect(soc.dsp.released).toBe(true);
     soc.pumpDsp(20);
     expect(soc.dsp.xtensaBooted).toBe(true);
     const st = soc.dsp.status();
@@ -426,7 +432,19 @@ describe("xtensa SoC integration (Ab1571Soc)", () => {
     expect(rep.cm4.instructions).toBe(solo.core.instructions);
     expect(rep.cm4.cycles).toBe(solo.core.cycles);
     expect(rep.cm4.pc).toBe(solo.core.pc);
-    expect(rep.dspReleased).toBe(false); // stock boot never releases the DSP
+    // RE-PINNED by Task CG (was false, "stock boot never releases
+    // the DSP"): the DSP release is a boot-ROM step, not a CM4
+    // firmware action — the boundary census found no CM4-side
+    // release doorbell (dsp-emu/docs/cm4-dsp-boundary-cm4side.md
+    // §2/§5) — so the SoC now performs it at boot (romRelease)
+    // and the DSP is released in every firmware-driven run. The
+    // CM4 trace above is nevertheless bit-identical to the solo
+    // run: in this (erased) configuration the CCNI init that
+    // would enable IRQ 19 is never reached before the boot's
+    // wall, so the posted channel-8 DSP-up event is never
+    // delivered and the running DSP shares no window the erased
+    // boot reads. See docs/ccni-model.md.
+    expect(rep.dspReleased).toBe(true);
   }, 120_000);
 });
 

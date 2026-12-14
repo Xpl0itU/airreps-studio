@@ -353,6 +353,72 @@
  *    commands (0x42 / 0x44) are characterised from the
  *    chip-info record but NOT modelled: no issuer exists to
  *    observe them against.
+ *
+ * 8) CCNI inter-core message blocks (Task CG): the CM4-side
+ *    block at 0xA2200000 and the DSP0-side block at 0xA2210000,
+ *    four words each, the firmware's own CM4<->DSP0 interface
+ *    (full census + contract derivation in
+ *    docs/ccni-model.md; the send/dispatch machinery is
+ *    dsp-emu/docs/dsp-control-parameters.md §9). This model
+ *    replaces the SoC's former invented mailbox at the DSP
+ *    SYSRAM base. Per-register contract, each from the code
+ *    that touches it:
+ *    - CM4 +0x00: stored; no CM4-side reader/writer was found
+ *      in the image beyond the block's presence — kept stored
+ *      so any access round-trips.
+ *    - CM4 +0x04 (doorbell): a write rings every channel whose
+ *      bit is 1 in the written value. The one writer, the
+ *      sysram send body (flash source 0x0833B304), does a
+ *      read-modify-write OR of `1<<ch` after copying the
+ *      channel's 2-word payload into the TX window
+ *      (0x0428FC5C + ch*8, channels 0..7); it never clears a
+ *      bit, so the register cannot be a latched state word —
+ *      reads return 0 (MODELLED: the write-is-the-event
+ *      reading the send body's shape forces; a latched read
+ *      value would re-ring every previously rung channel on
+ *      every later send). Ringing latches the channel's
+ *      payload from the TX window into the model's outbox
+ *      (drained by the SoC into the DSP endpoint) and sets
+ *      the channel's busy bit.
+ *    - CM4 +0x08: stored. The init chain (flash 0x081CFFCC)
+ *      writes 0xFFFFFFFF here at startup; the DSP-side
+ *      dispatcher helpers also OR bits into the peer block's
+ *      +0x08. No reader gates anything on it.
+ *    - CM4 +0x0C (busy): hardware-owned. The send body tests
+ *      bit ch and fails the send with -3 when it is set; no
+ *      CM4 code sets or clears it. The model sets bit ch when
+ *      the channel is rung and clears it when the DSP side
+ *      consumes the message (the SoC calls
+ *      ccniCompleteFromDsp). Writes are ignored.
+ *    - DSP +0x00 (in-service/mask): stored, owned by the
+ *      CM4-side receive dispatcher (ISR at flash 0x081D0074):
+ *      its helper (0x081D003C) ORs bit ch in before invoking
+ *      the channel's callback, and the clear helper
+ *      (0x081D00FC) clears it after. A write whose value sets
+ *      bit ch (0->1 against the stored word) clears pending
+ *      bit ch in DSP +0x0C — INFERRED but code-forced: the
+ *      dispatcher's channel-8 special case re-reads the
+ *      pending word on every loop iteration without an index
+ *      guard, so the loop terminates only if setting the
+ *      in-service bit retires the pending bit (the channel-8
+ *      callback itself touches no CCNI register).
+ *    - DSP +0x04: stored (no observed accessor).
+ *    - DSP +0x08: stored; init writes 0xFFFFFFFF, the
+ *      dispatcher's ack helper (0x081D0004) ORs bits in.
+ *    - DSP +0x0C (pending): set by the model when the DSP
+ *      side posts a message (ccniPostFromDsp: RX payload
+ *      written to 0x0428FC9C + ch*8 for ch < 8, pending bit
+ *      set, IRQ 19 pended on the CM4). Read by the dispatcher
+ *      on every iteration; cleared per-channel by the
+ *      in-service mechanism above. Firmware writes are stored
+ *      (no CM4 writer exists; unobservable either way).
+ *    Payload windows and the DSP release are NOT in this
+ *    class: the windows are ordinary shared RAM (the machine's
+ *    RAM2; the SoC also exposes them to the DSP core), and the
+ *    release is a ROM step the SoC performs (soc.ts) whose
+ *    first CM4-visible signal is the channel-8 DSP-up event
+ *    this model delivers (the channel-8 callback at flash
+ *    0x081D014C sets the flag byte at 0x14209798).
  */
 
 export const GPT_BLOCK_BASE = 0xa2130200;
@@ -456,6 +522,49 @@ export const SPI_CE_OPCODE = 0xc7;
  * through the storage layer's checked-read path.
  */
 export const SPI_READ_SECURITY_OPCODE = 0x48;
+/** Base of the CM4-side CCNI register block (model 8, Task CG). */
+export const CCNI_CM4_BASE = 0xa2200000;
+/** Base of the DSP0-side CCNI register block (model 8, Task CG). */
+export const CCNI_DSP_BASE = 0xa2210000;
+/** CCNI TX payload window: 8 channels × 2 words (model 8). */
+export const CCNI_TX_BASE = 0x0428fc5c;
+/** CCNI RX payload window: 8 channels × 2 words (model 8). */
+export const CCNI_RX_BASE = 0x0428fc9c;
+/**
+ * CCNI per-channel registration/state area (model 8): one word
+ * per channel at 0x0428FCDC + ch*4. The CM4 registration
+ * function (flash 0x081D053C) writes 1 (registered); the link
+ * state query (sysram 0x040019F8) reads the word's low byte;
+ * the send funnel waits for it to read 2 or 3 — values no CM4
+ * code writes: the DSP-side driver advances the state in this
+ * shared window as the link comes up (see soc.ts).
+ */
+export const CCNI_REG_BASE = 0x0428fcdc;
+/** The CM4 interrupt the CCNI receive dispatcher is registered on (model 8). */
+export const CCNI_IRQ = 19;
+
+/**
+ * The machine-side services the CCNI model needs (model 8):
+ * bound by the machine to its RAM2 (the payload windows are
+ * ordinary shared RAM) and its NVIC (a DSP post pends IRQ 19).
+ * Null in standalone peripheral tests: doorbells then latch
+ * zero payloads and posts pend nothing.
+ */
+export interface CcniLink {
+  /** Read channel ch's 2-word payload from the TX window. */
+  readTxPayload(channel: number): [number, number];
+  /** Write channel ch's 2-word payload into the RX window. */
+  writeRxPayload(channel: number, word0: number, word1: number): void;
+  /** Pend the CCNI receive interrupt (IRQ 19) on the CM4. */
+  pendIrq(): void;
+}
+
+/** One doorbell delivery latched by the CCNI model (model 8). */
+export interface CcniDoorbell {
+  channel: number;
+  word0: number;
+  word1: number;
+}
 
 /**
  * The modelled SPI flash array behind the operation block
@@ -495,6 +604,13 @@ type OpPendingAction =
  * 8 MiB entries differ only in these bytes).
  */
 export const FLASH_JEDEC_ID = [0xef, 0x60, 0x17] as const;
+
+/** Splice a sub-word write into a stored word (model 8's merged writes). */
+function spliceWord(word: number, addr: number, size: 1 | 2 | 4, value: number): number {
+  const shift = 8 * (addr & 3);
+  const mask = ((size === 1 ? 0xff : 0xffff) << shift) >>> 0;
+  return ((word & ~mask) | ((value << shift) & mask)) >>> 0;
+}
 
 /**
  * A "settle status" model (models 5 and 6 share the mechanism): a
@@ -567,6 +683,18 @@ export class Cm4Peripherals {
    * then mutate nothing, as before this model half existed).
    */
   flashDevice: OpFlashDevice | null = null;
+  /**
+   * Machine services for the CCNI model (model 8, Task CG):
+   * bound by the machine to its RAM2 payload windows and its
+   * NVIC; null in standalone peripheral tests.
+   */
+  ccniLink: CcniLink | null = null;
+  /** Stored words of the CM4-side CCNI block (model 8); index 1 (doorbell) never stores. */
+  private readonly ccniCm4Words = new Uint32Array(4);
+  /** Stored words of the DSP-side CCNI block (model 8). */
+  private readonly ccniDspWords = new Uint32Array(4);
+  /** Doorbell deliveries latched for the SoC to drain (model 8). */
+  private ccniOutbox: CcniDoorbell[] = [];
   /** The modelled flash's write-enable latch (model 7, Task BM). */
   private opWel = false;
   /**
@@ -871,6 +999,17 @@ export class Cm4Peripherals {
       if (this.opCtrlPosted) v |= 1 << OP_CTRL_DONE_BIT;
       return slice(v);
     }
+    if (aligned >= CCNI_CM4_BASE && aligned < CCNI_CM4_BASE + 0x10) {
+      // CCNI CM4-side block (model 8): the doorbell word (index
+      // 1) reads 0 — writes are events, not state (see header).
+      return slice(this.ccniCm4Words[(aligned - CCNI_CM4_BASE) >>> 2]);
+    }
+    if (aligned >= CCNI_DSP_BASE && aligned < CCNI_DSP_BASE + 0x10) {
+      // CCNI DSP-side block (model 8): all four words stored;
+      // the pending word (index 3) is overlaid by posts and by
+      // the in-service clear mechanism, both in the store.
+      return slice(this.ccniDspWords[(aligned - CCNI_DSP_BASE) >>> 2]);
+    }
     if (aligned === GPT_COUNTER_ADDR || aligned === GPT2_COUNTER_ADDR) return this.gptCounter(cycles);
     if (aligned === CKSYS_SWITCH_ADDR) {
       this.updateCksys(cycles);
@@ -1009,7 +1148,92 @@ export class Cm4Peripherals {
       this.engineCmdStatus = value >>> 0;
       return true;
     }
+    if (aligned >= CCNI_CM4_BASE && aligned < CCNI_CM4_BASE + 0x10) {
+      // CCNI CM4-side block (model 8). Firmware accesses are
+      // word-wide; sub-word writes are merged into the word so
+      // the semantics below apply uniformly.
+      const idx = (aligned - CCNI_CM4_BASE) >>> 2;
+      const merged = size === 4 ? value >>> 0 : spliceWord(this.ccniCm4Words[idx], addr, size, value);
+      if (idx === 1) this.ccniRing(merged);
+      else if (idx === 3) { /* busy word: hardware-owned, writes ignored */ }
+      else this.ccniCm4Words[idx] = merged;
+      return true;
+    }
+    if (aligned >= CCNI_DSP_BASE && aligned < CCNI_DSP_BASE + 0x10) {
+      // CCNI DSP-side block (model 8).
+      const idx = (aligned - CCNI_DSP_BASE) >>> 2;
+      const merged = size === 4 ? value >>> 0 : spliceWord(this.ccniDspWords[idx], addr, size, value);
+      if (idx === 0) {
+        // In-service word: a bit that transitions 0->1 retires
+        // the channel's pending bit (model 8, code-forced
+        // inference — see the header note).
+        const newlySet = (merged & ~this.ccniDspWords[0]) >>> 0;
+        this.ccniDspWords[0] = merged;
+        this.ccniDspWords[3] = (this.ccniDspWords[3] & ~newlySet) >>> 0;
+      } else {
+        this.ccniDspWords[idx] = merged;
+      }
+      return true;
+    }
     return false;
+  }
+
+  /**
+   * Ring the CCNI doorbell (model 8): every channel whose bit
+   * is 1 in the written value delivers. Channels 0..7 carry a
+   * 2-word payload latched from the TX window at ring time;
+   * channels 8..31 are bare events (the send body's validator
+   * copies no payload for them). The channel's busy bit is set;
+   * it clears when the DSP side consumes the message.
+   */
+  private ccniRing(value: number): void {
+    for (let ch = 0; ch < 32; ch++) {
+      if (((value >>> ch) & 1) === 0) continue;
+      let word0 = 0, word1 = 0;
+      if (ch < 8 && this.ccniLink) [word0, word1] = this.ccniLink.readTxPayload(ch);
+      this.ccniOutbox.push({ channel: ch, word0: word0 >>> 0, word1: word1 >>> 0 });
+      this.ccniCm4Words[3] = (this.ccniCm4Words[3] | ((1 << ch) >>> 0)) >>> 0;
+    }
+  }
+
+  /** Drain the latched doorbell deliveries (model 8; the SoC's service point). */
+  takeCcniDoorbells(): CcniDoorbell[] {
+    const out = this.ccniOutbox;
+    this.ccniOutbox = [];
+    return out;
+  }
+
+  /** The DSP side consumed channel ch's message: clear its busy bit (model 8). */
+  ccniCompleteFromDsp(channel: number): void {
+    this.ccniCm4Words[3] = (this.ccniCm4Words[3] & ~((1 << channel) >>> 0)) >>> 0;
+  }
+
+  /**
+   * Post a DSP->CM4 message (model 8): the payload lands in the
+   * RX window (channels 0..7), the pending bit is set in the
+   * DSP-side block, and IRQ 19 is pended — the CM4's own
+   * dispatcher (flash 0x081D0074) does the rest when the core
+   * takes the interrupt.
+   */
+  ccniPostFromDsp(channel: number, word0: number, word1: number): void {
+    if (channel < 8 && this.ccniLink) this.ccniLink.writeRxPayload(channel, word0 >>> 0, word1 >>> 0);
+    this.ccniDspWords[3] = (this.ccniDspWords[3] | ((1 << channel) >>> 0)) >>> 0;
+    this.ccniLink?.pendIrq();
+  }
+
+  /** Test/debug view: the CM4-side busy word (model 8). */
+  get ccniBusyWord(): number {
+    return this.ccniCm4Words[3] >>> 0;
+  }
+
+  /** Test/debug view: the DSP-side pending word (model 8). */
+  get ccniPendingWord(): number {
+    return this.ccniDspWords[3] >>> 0;
+  }
+
+  /** Test/debug view: the DSP-side in-service word (model 8). */
+  get ccniInServiceWord(): number {
+    return this.ccniDspWords[0] >>> 0;
   }
 
   /** Test/debug view: is the engine modelled busy right now? */

@@ -581,6 +581,35 @@ the optimization loop can drive tuning into the Xtensa core:
 5. **Do not model** the w1–w4 HAL descriptors (§3.4) or the OMIX
    config codes (§3.3) as loop inputs; they are not on this path.
 
+**Status (Task CG, 2026-12-14): IMPLEMENTED** — the model
+exists (`emulator/peripherals.ts` model 8, the machine's
+CCNI link, the SoC's service points, and the DSP-side
+registration-table dispatch in `emulator/dspCore.ts`;
+contract and evidence in `emulator/docs/ccni-model.md`,
+proof pinned in `emulator/ccni.test.ts`). Two corrections
+the implementation evidence makes to this spec:
+
+- Point 2's per-message reply-ack is not what the funnel
+  waits on. The funnel's (`0x081D92F8`) actual waits are
+  (a) the channel-1 link-state byte: the registration
+  function (`0x081D053C`) writes 1 into the channel's
+  shared registration word (`0x0428FCDC + 4`), the query
+  (sysram `0x040019F8`) reads its low byte, and the funnel
+  sends only when it reads 2 or 3 — values no CM4 code
+  writes; the DSP-side CCNI driver advances the byte in
+  the shared window, and the model performs that
+  transition by its observable effect; and (b)
+  `ccni_send`'s busy-bit retry (the CM4 block's +0x0C bit
+  retires when the DSP side consumes the message). The
+  in-flight flags cited in point 2 belong to the wrapper's
+  callers, above the funnel layer this model implements.
+- Point 3's whole-sysram sharing is implemented scoped:
+  the payload/registration window
+  (`0x0428FC00–0x0428FE00`) and the staging window
+  (`0x04258500–0x04258D00`) are shared with the DSP core;
+  the rest of its sysram space stays core-local (recorded
+  as unmodelled in the model doc).
+
 ### 9.5 The DSP-side consumers (Task AV — PEQ settled, ANC gain dispatch settled, gain leaf narrowed)
 
 The DSP CCNI dispatch is a **registration table**, not a
@@ -635,6 +664,29 @@ The ctx is the static struct at DSP RAM `0x04557E90`.
   receive path, or execute the handler chain on the booted
   core with a constructed callback frame once that frame's
   layout is pinned.
+  **Task CG (2026-12-14) — the execution half of that
+  observation has landed.** The builder's own execution
+  (registrar stubbed) pins the registered handler pointer
+  for `0x0D33` as runtime `0x0805D18C` (file `0x4918C` at
+  the +0x08014000 view delta), class 2. Delivered a genuine
+  `0x0D33`/`0x063F` message through the modelled CCNI
+  (CM4 funnel → dispatch → handler, `emulator/ccni.test.ts`),
+  the handler **returns** (621 instructions by single-step
+  trace): it extracts the param fields and hands
+  (param>>8 = 6, param&0xFF = 0x3F, the gain-block pointer,
+  length 12) to its framework apply function at file
+  `0x3A9BC` (runtime `0x0804E9BC`). No fixed-point
+  rescaling happens in the handler itself, and the handler
+  does not copy the six s16 values — it forwards the
+  pointer + length, so the values are consumed behind that
+  framework function. The PEQ handler's apply path, by
+  contrast, is now dynamically shown to be evidence-gated:
+  the registered thunk (file `0x30068`) forwards the
+  descriptor pointer to its RAM callee at `0x04280884`,
+  which executes and returns, and the body that follows
+  the thunk begins with the unidentified r=9 density word
+  (halfword `0x927D` at runtime `0x08044073`) — the same
+  TIE evidence set that gates the DSP boot.
 * The queued event `0x6B` consumer (fn `0x0825576C`'s queue) was
   identified but not traced to its handler; the direct path
   (event 8) proves the same endpoint, so this does not gate the

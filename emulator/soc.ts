@@ -6,9 +6,12 @@
  *  - Ab1571Machine is the shared memory map / bus (flash XIP, SYSRAM, the
  *    aliased RAM window, the DSP SYSRAM window, PPB, MMIO stubs, fault
  *    plumbing) and hosts the cycle-counting Cortex-M4 core.
- *  - DspEndpoint implements the DSP side of the EmulatorCore contract
- *    (CCNI mailbox + timing) with its internals stubbed at documented
- *    fidelity; a real Xtensa core replaces it behind the same interface.
+ *  - DspEndpoint implements the DSP side of the EmulatorCore contract:
+ *    a real Xtensa core behind the interface, the firmware's own CCNI
+ *    as the inter-core interface (register model in peripherals.ts
+ *    model 8, DSP-side dispatch in dspCore.ts; docs/ccni-model.md),
+ *    and the labelled-model mailbox contract the ANC lab's modelled
+ *    path consumes.
  *
  * Scheduling: lockstep quanta on a single time base. The master time base
  * is CM4 cycles; each quantum advances the CM4 by Q cycles and the DSP by
@@ -21,6 +24,7 @@
 import { Ab1571Machine } from "./machine";
 import { Cm4Core } from "./cm4";
 import { DspEndpoint, type DspBusView, MB_DOORBELL_TO_DSP } from "./dspCore";
+import { CCNI_IRQ, CCNI_REG_BASE } from "./peripherals";
 import { DEFAULT_CLOCK_TREE, type ClockTree, type CoreStatus, type EmulatorCore } from "./core";
 
 /** CM4 adapter: presents the machine's core through the EmulatorCore contract. */
@@ -84,9 +88,7 @@ export class Ab1571Soc {
   loadImage(pkgBytes: Uint8Array, raw: Uint8Array): void {
     this.machine.loadImage(pkgBytes, raw);
     // DSP0 is mover segment 0 of the raw image (offset 0, 0xA8000
-    // bytes): attach it to the DSP endpoint's Xtensa core. The CM4
-    // side is untouched — in the stock boot the DSP stays held in
-    // reset, so the CM4 trace is unchanged by the attachment.
+    // bytes): attach it to the DSP endpoint's Xtensa core.
     if (raw.length >= 0xa8000) {
       this.dsp.attachXtensa(raw.subarray(0, 0xa8000));
     }
@@ -96,6 +98,19 @@ export class Ab1571Soc {
     this.dsp.reset();
     this.dspEventsSeen = 0;
     this.machine.boot();
+    if (this.dsp.xtensa) {
+      // The ROM step (Task CG): the boot ROM releases DSP0
+      // before the CM4 application runs — no CM4 firmware code
+      // performs the release (the boundary census found no
+      // CM4-side release doorbell). The release's first
+      // CM4-visible signal is the CCNI channel-8 DSP-up event:
+      // it is posted into the CCNI model now, before the app
+      // runs, so the firmware's own dispatcher delivers it to
+      // the channel-8 callback (flash 0x081D014C) as soon as
+      // the CCNI init enables IRQ 19.
+      this.dsp.romRelease();
+      this.machine.peripherals.ccniPostFromDsp(8, 0, 0);
+    }
   }
 
   /** Forward new CM4->DSP-window bus writes to the DSP endpoint. */
@@ -110,6 +125,23 @@ export class Ab1571Soc {
   }
 
   /**
+   * Service the CCNI doorbells the CM4 firmware rang since the
+   * last service point (Task CG): each latched delivery goes to
+   * the DSP endpoint (channel 0 dispatches into the DSP
+   * firmware's registration table), and the channel's busy bit
+   * is retired once the DSP side has consumed the message.
+   * Called at every quantum boundary in run(); also public so
+   * harnesses that drive the CM4 core directly (callFunction)
+   * can service a send the same way.
+   */
+  drainCcniDoorbells(): void {
+    for (const d of this.machine.peripherals.takeCcniDoorbells()) {
+      this.dsp.deliverCcniMessage(d.channel, d.word0, d.word1);
+      this.machine.peripherals.ccniCompleteFromDsp(d.channel);
+    }
+  }
+
+  /**
    * Advance only the DSP side (drain pending CM4->DSP writes, step the DSP
    * by `quanta` quanta worth of DSP cycles) without stepping the CM4.
    * Used by tests and by hosts that drive the CM4 separately.
@@ -120,7 +152,73 @@ export class Ab1571Soc {
       this.drainDspWrites();
       this.dsp.cm4CycleNow = this.machine.core.cycles;
       this.dsp.step(Math.round(this.quantumCm4Cycles * ratio));
+      this.serviceCcniPend();
+      this.serviceCcniLinkState();
     }
+  }
+
+  /**
+   * Advance the CCNI channel-1 link state (Task CG): the CM4
+   * registration function (flash 0x081D053C) writes state 1
+   * into the channel's shared registration word
+   * (0x0428FCDC + 1*4, low byte), the link-state query
+   * (sysram 0x040019F8) reads that byte, and the send funnel
+   * (flash 0x081D92F8) waits for it to become 2 or 3 before
+   * any channel-0 send. No CM4 code ever writes 2 or 3 — the
+   * DSP-side CCNI driver advances the state in the shared
+   * window as the link comes up. That driver is framework
+   * code (the same unmodelled layer as the receive plumbing),
+   * so the SoC performs its observable effect here: once the
+   * DSP is released and booted and the CM4 has registered
+   * (state 1), the state advances to 2 (link up). MODELLED —
+   * the transition and its values are firmware-proven; only
+   * the writer is modelled, because the writing code is not
+   * in either firmware image.
+   */
+  private serviceCcniLinkState(): void {
+    if (!this.dsp.released || !this.dsp.xtensaBooted) return;
+    const addr = (CCNI_REG_BASE + 4) >>> 0;
+    if (this.machine.read(addr, 1).value === 1) {
+      this.machine.write(addr, 1, 2);
+    }
+  }
+
+  /**
+   * Reflect the CCNI model's DSP-side pending word into the
+   * CM4's NVIC (Task CG): a posted message's pending bit is a
+   * HELD indication, retired only by the dispatcher's
+   * in-service handshake (peripherals.ts model 8) — not an
+   * edge. The firmware's own registration path proves the
+   * distinction matters: the IRQ-register helper (flash
+   * 0x081CC4E8) writes the NVIC clear-pending register for the
+   * IRQ being registered, so a one-shot pend posted before
+   * registration would be discarded by the firmware itself;
+   * the held reflection re-asserts it at the next quantum
+   * boundary, and the dispatcher's handshake is what finally
+   * retires it.
+   *
+   * Delivery: the machine's step loop (runCycles) does not
+   * poll NVIC exceptions — in this emulator exceptions are
+   * taken inside Cm4Core.run() — so the SoC enters the CCNI
+   * exception itself at a quantum boundary when the NVIC
+   * conditions the hardware would check are all met (IRQ
+   * enabled and pending, core in thread mode, interrupts
+   * unmasked). Making runCycles poll every exception is the
+   * cleaner long-term shape, but it would move every pinned
+   * boot trajectory (SysTick/PendSV would suddenly preempt
+   * everywhere); it belongs to the audit's D1 work, not here.
+   * The entry itself is the core's own enterException: the
+   * firmware's vector trampoline and dispatcher run as real
+   * code from that point.
+   */
+  private serviceCcniPend(): void {
+    if (this.machine.peripherals.ccniPendingWord === 0) return;
+    this.machine.pendIrq(CCNI_IRQ);
+    const core = this.machine.core;
+    if (core.halted || core.ipsr !== 0 || core.primask !== 0 || core.basepri !== 0) return;
+    const enabled = (this.machine.read(0xe000e100, 4).value >>> CCNI_IRQ) & 1;
+    if (!enabled) return;
+    core.enterException(CCNI_IRQ + 16);
   }
 
   /**
@@ -135,7 +233,10 @@ export class Ab1571Soc {
     while (this.machine.core.cycles < endCycle) {
       this.cm4.step(this.quantumCm4Cycles);
       this.drainDspWrites();
+      this.drainCcniDoorbells();
       this.dsp.step(Math.round(this.quantumCm4Cycles * ratio));
+      this.serviceCcniPend();
+      this.serviceCcniLinkState();
       quanta++;
       if (this.machine.core.halted) { reason = this.machine.core.halted; break; }
       if (this.machine.resetRequested) { reason = "reset"; break; }
