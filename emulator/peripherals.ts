@@ -704,13 +704,21 @@ export const CCNI_TX_BASE = 0x0428fc5c;
 /** CCNI RX payload window: 8 channels × 2 words (model 8). */
 export const CCNI_RX_BASE = 0x0428fc9c;
 /**
- * CCNI per-channel registration/state area (model 8): one word
- * per channel at 0x0428FCDC + ch*4. The CM4 registration
- * function (flash 0x081D053C) writes 1 (registered); the link
- * state query (sysram 0x040019F8) reads the word's low byte;
- * the send funnel waits for it to read 2 or 3 — values no CM4
- * code writes: the DSP-side driver advances the state in this
- * shared window as the link comes up (see soc.ts).
+ * Two-module state table (model 8; censused in full by
+ * Task CY — see the Task CY addendum in
+ * emulator/docs/fault-model.md): one word per module at
+ * 0x0428FCDC + module*4, read as a signed byte by the state
+ * query (sysram 0x040019F8). Word 1 is the CCNI channel-1
+ * slot: the CM4 registration function (flash 0x081D053C)
+ * writes 1 (registered), and the send funnel waits for it
+ * to read 2 or 3 — values no code in either image writes:
+ * the DSP-side driver advances that word in this shared
+ * window as the link comes up (see soc.ts). Word 0 is a
+ * different thing entirely: the CM4 host stack's own
+ * init-stage byte (1 = platform init, 4 = host-init
+ * complete, written only by CM4 setter 0x081D0528), gated
+ * on by the state-checked transfer wrappers — never a
+ * CCNI or DSP concern.
  */
 export const CCNI_REG_BASE = 0x0428fcdc;
 /** The CM4 interrupt the CCNI receive dispatcher is registered on (model 8). */

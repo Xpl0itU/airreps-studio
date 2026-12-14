@@ -33,10 +33,18 @@
  *     SCB_CCR UNALIGN_TRP and stores through 0xFFFFFFF1 —
  *     the run's only fault (UsageFault, cycle 1,075,968,801),
  *     after which the core sits in the fatal handler's wait
- *     (ipsr 6). What backs that query — on the CCNI
- *     link-state pattern, a state word another agent advances
- *     — is the next wall, and it is characterised, not
- *     modelled: nothing is hand-posted.
+ *     (ipsr 6). Task CY censused that query end to end:
+ *     it reads the CM4 host stack's own init-stage byte
+ *     (module-state table at 0x0428FCDC; 4 = host-init
+ *     complete), whose only writer of 4 is the sysram
+ *     host-init 0x04000120 — called solely from the common
+ *     fault-handler prologue, so in this trajectory the
+ *     fatal's own handler runs it 2,468 instructions after
+ *     the check read 1. The CCNI/DSP hypothesis is refuted
+ *     for this word; nothing is hand-posted and nothing is
+ *     modelled — the blocker is a scheduling-order
+ *     question (full record: the Task CY addendum in
+ *     emulator/docs/fault-model.md).
  *   - The lifecycle surface still never moves: the three
  *     Phase-3 suspects and every AWS/RHOS/GAP event entry
  *     stay at 0. D3 remains blocked, one level further on —

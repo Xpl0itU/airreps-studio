@@ -664,8 +664,26 @@ query behind sysram veneer 0x8309770 (target
 0x040019F8, argument 0) not returning 4, records
 {2, 0x0600DB16, 0x0600DAD5, 0x40C} at 0x14240558, and
 traps through 0xFFFFFFF1 (the run's only fault,
-UsageFault at cycle 1,075,968,801). What backs that
-query is the next wall — characterised, not modelled.
+UsageFault at cycle 1,075,968,801). Task CY censused
+that query: it reads the CM4 host stack's own
+init-stage byte (module-state table at 0x0428FCDC;
+4 = host-init complete), whose only writer of 4 is
+the sysram host-init 0x04000120, called solely from
+the common fault-handler prologue — and in this
+trajectory the first fault of any kind is the fatal
+itself, whose handler runs the init 2,468
+instructions after the check read 1. The DSP/CCNI
+hypothesis is refuted for this word (the DSP image
+holds no reference to the table); the funnel's own
+wait on the sibling word (module 1) remains the
+DSP-driver-modelled CCNI item. Nothing is modelled:
+the blocker is a scheduling-order question — what
+enters the fault prologue, or otherwise starts the
+host-init, on real hardware before the funnel's
+first state-checked transfer — and its settling
+evidence is a hardware boot trace or a RAM2
+task-table census. Full record in the Task CY
+addendum to `emulator/docs/fault-model.md`.
 Suspects and every lifecycle entry remain at 0 on the
 full trajectory; the synthetic identity material is
 still never reached. Pins:

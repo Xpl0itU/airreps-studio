@@ -160,20 +160,22 @@ export class Ab1571Soc {
   /**
    * Advance the CCNI channel-1 link state (Task CG): the CM4
    * registration function (flash 0x081D053C) writes state 1
-   * into the channel's shared registration word
-   * (0x0428FCDC + 1*4, low byte), the link-state query
+   * into word 1 of the two-module state table
+   * (0x0428FCDC + 1*4, low byte — Task CY census: word 0 of
+   * the same table is the CM4 host stack's own init-stage
+   * byte and is never touched here), the state query
    * (sysram 0x040019F8) reads that byte, and the send funnel
    * (flash 0x081D92F8) waits for it to become 2 or 3 before
-   * any channel-0 send. No CM4 code ever writes 2 or 3 — the
-   * DSP-side CCNI driver advances the state in the shared
-   * window as the link comes up. That driver is framework
-   * code (the same unmodelled layer as the receive plumbing),
-   * so the SoC performs its observable effect here: once the
-   * DSP is released and booted and the CM4 has registered
-   * (state 1), the state advances to 2 (link up). MODELLED —
-   * the transition and its values are firmware-proven; only
-   * the writer is modelled, because the writing code is not
-   * in either firmware image.
+   * any channel-0 send. No code in either image ever writes
+   * 2 or 3 — the DSP-side CCNI driver advances the state in
+   * the shared window as the link comes up. That driver is
+   * framework code (the same unmodelled layer as the receive
+   * plumbing), so the SoC performs its observable effect
+   * here: once the DSP is released and booted and the CM4
+   * has registered (state 1), the state advances to 2 (link
+   * up). MODELLED — the transition and its values are
+   * firmware-proven; only the writer is modelled, because
+   * the writing code is not in either firmware image.
    */
   private serviceCcniLinkState(): void {
     if (!this.dsp.released || !this.dsp.xtensaBooted) return;

@@ -3331,3 +3331,206 @@ bit-identical with and without model 5b (received
 3,395,013 against a 3,393,081 pin on the pristine
 tree too); it is the re-pin investigation Task
 CR/CS already owed, and Task CW leaves it untouched.
+
+## Task CY — the sysram state query censused: the word is the CM4 host stack's own module-state byte; its only 4-writer is the sysram host-init, which the fatal's own handler runs 2,468 instructions too late (2026-12-14)
+
+Task CW left the deliberate fatal characterised and named
+the settling work: census sysram 0x040019F8 and find which
+agent advances its word to 4. Done — every claim below is
+read off the S865 images' own code or traced on the
+genuine boot (run-C configuration, model 5b, watchpoints
+on both state words, breakpoints on both setters, the
+host-init entry and the check). CW's standing hypothesis
+(CCNI link state, advanced by another core) is REFUTED
+for the word the fatal checks; it survives, in narrowed
+form, only for the sibling word the funnel waits on.
+
+**The query.** Sysram 0x040019F8(module): `cmp r0, #1;
+itte ls; ldr r3, [pc] (= 0x0428FCDC); ldrsb r0, [r3, r0,
+lsl #2]; movhi r0, #-1; bx lr` — for module 0 or 1 it
+returns the SIGN-EXTENDED BYTE at 0x0428FCDC + module*4
+(the low byte of that word); for any other module, −1.
+The "sibling" 0x040019FE is not a function: it is the
+address of that `ldrsb` instruction itself, which is why
+the MemManage handler's cyclic body (Task CW) was seen
+passing through it. The table's context block sits at
+0x0428FCC0 (table = ctx + 0x1C); no image holds a literal
+for the ctx base. A second, flash-resident copy of the
+same query exists at 0x08344220 (five callers, all in
+the 0x08342xxx–0x08345xxx library region); the fatal
+path uses the sysram copy via veneer 0x08309770
+(literal 0x040019F9). Direct sysram callers of the query:
+0x040005D0, 0x04000602, 0x040006A0, 0x040006DE,
+0x040031CA (the log-gate cluster). In flash, the only
+callers of the module-0 check (below) are the two fatal
+wrappers.
+
+**The check.** Flash 0x081E4F7A: `r0 = 0; bl veneer
+0x08309770; r0 -= 4; if (r0 != 0) r0 = -1` — returns 0
+iff query(0) == 4, else −1. Wrapper 0x08267E20 (twin
+0x08267DD4, record type 1) tail-calls the real transfer
+function 0x0826774C when the check returns 0; on −1 it
+takes the fatal idiom CW recorded. The wrappers are the
+check's only callers (BL census of the app image).
+
+**The setters (complete writer census).** Literal-pool
+census for 0x0428FCDC / 0x1428FCDC over all four images
+(flash app, sysram as loaded by the movers, boot region,
+DSP0 S865): exactly three literal sites — flash
+0x081D0538, flash 0x081D0564, sysram 0x04001A08 (the
+query itself) — plus one in the boot region
+(0x0800555C), whose only referencing function
+(0x080053BC) READS the byte (compares == 2). The DSP0
+image contains no reference to either alias of the
+table base at all. The writers are two flash setters
+and one zeroing:
+
+- Setter A, 0x081D0528(module, value): if module != 0,
+  returns −1 and stores nothing; else `str value,
+  [0x0428FCDC]` (a word store; the query reads its low
+  byte) and returns value. All call sites pass module 0:
+  - 0x08261B70 with (0, 1) — main/platform init;
+  - 0x081E113E with (0, 3), then 0x081E114C with (0, 2)
+    — the power-state function 0x081E1108, arg == 2 path
+    (3 is transient; it then calls veneer 0x08309F20 and
+    re-stores its own argument, 2);
+  - 0x08261B0A with (0, 2) — a shutdown/reset tail
+    (calls 0x08308D10, then hangs);
+  - trampoline 0x082693A4 (`movs r1, #4; movs r0, #0;
+    b.w setter A`) — the ONLY writer of 4 anywhere —
+    reached from sysram veneer 0x04023960, called at
+    0x04000140 inside the sysram host-init (below).
+- Setter B, 0x081D053C(module, x): `str.w 1,
+  [table + module*4]` for ANY module (no range check),
+  plus an MMIO configuration block (0xA2230000 /
+  0xA2090000) when module == 1. Its only caller is the
+  send funnel's first-call init at 0x081D9326, with
+  module 1. (This is the function Task CG modelled as
+  the CCNI channel-1 registration; both readings name
+  the same store — word 1 of this table is the slot the
+  funnel then waits on.)
+- Zeroing: the log-init subtree clears the ctx block
+  and both words early (traced: word stores of 0 at
+  insns 1,065,862 / 1,065,865, pc 0x08266646).
+
+So the encoding is an init-stage state byte per module,
+not a link bitmap: module 0 takes 1 at platform init,
+2 from the power-state/shutdown paths, 3 transiently
+inside the power-state path, and 4 only when the host
+stack's own init completes its fourth step. Value 4
+means "host stack initialised" — which is exactly what
+a state-checked transfer wrapper would gate on.
+
+**Who advances module 1 (the funnel's wait).** The
+periodic loop inside the send funnel (0x081D9340) polls
+query(1): 2 or 3 releases the send path; otherwise,
+every 1,000th iteration (and when 0x081E0CC4 returns 0),
+it attempts the state-checked transfer at 0x081D93BE —
+the fatal's call site. No writer of 2 or 3 to word 1
+exists in the flash app, sysram, the boot region or
+the DSP0 image (the literal census above, plus setter
+B's single caller writing only 1). The advancing agent
+for word 1 remains, as Task CG modelled it, the
+DSP-side CCNI driver — framework code present in
+neither image — and soc.ts `serviceCcniLinkState`
+performs its observable effect (1 → 2 once the DSP is
+released and booted). That mechanism is NOT what the
+fatal checks: the fatal gates on word 0.
+
+**The traced genuine boot (the deciding evidence).**
+Watchpoints on 0x0428FCDC–0x0428FCE8 recorded exactly
+five writes in the whole run to the fatal: the zeroing
+pair (insns 1,065,862 / 1,065,865), setter A (0, 1) at
+insn 1,069,757 (lr 0x08261B75, main init), setter B
+word 1 = 1 at insn 208,081,045 (funnel init), and
+setter A (0, 4) at insn 502,095,235 (lr 0x04000145 —
+the host-init). The host-init entry 0x04000120 was
+entered exactly ONCE in the run, at insn 502,094,031 —
+1,264 instructions AFTER the fatal wrapper's entry
+(502,092,767) and 2,468 before it armed 4 — with
+ipsr 6: it ran inside the UsageFault handler the fatal
+itself raised. At the check (insn 502,092,790) word 0
+read 1, as it had since insn 1,069,757. The power-state
+function was never entered (0 hits); SysTick was never
+configured (SYST CSR and RVR read 0 at every 10M-cycle
+sample; zero writes to SYST or ICSR in the whole run);
+the PendSV (0x14202791), SysTick (0x14202805) and
+SVCall (0x14202711) vectors were never entered; the
+shared IRQ trampoline was never entered (CW's pin).
+
+**Why host-init runs when it runs.** The sysram
+host-init 0x04000120 is called from exactly one site:
+0x040002AE, inside the common fault-handler prologue
+at 0x04000220 — the prologue every configurable-fault
+wrapper (MemManage 0x040002F6, BusFault 0x04000304,
+UsageFault 0x04000312, DebugMon 0x04000320) falls
+through: it masks interrupts, saves the interrupted
+context through the restore block at 0x04000240
+(switching to the stack slot at 0x142412A8), calls the
+host-init, then dispatches the real handler body
+through the pointer at literal 0x04000364
+(= 0x082686A5) with r1 = the exception number. The
+shared IRQ trampoline 0x04000528 does NOT pass through
+this prologue (it dispatches its handler table at
+0x1420905C directly), so peripheral IRQs do not arm
+the word; and this firmware configures no SysTick in
+this trajectory, so no tick does either. In the stock
+trajectory the init got its slice at insn 1,428,386
+because the DUMMYEND MemManage fault (Task AH4) entered
+this prologue; the genuine trajectory, with the boot
+region present and models 1–15 in place, raises NO
+fault of any kind before the funnel's check — the boot
+is, in this one respect, too clean: the first fault in
+502M instructions is the deliberate fatal itself, and
+its own handler is what finally runs the init, 2,468
+instructions after the value was needed. This is the
+AH3 pattern (init landing just after the assert that
+needed it) recurring one level up, with the mechanism
+now fully traced.
+
+**Model decision: nothing modelled, by evidence.** The
+advancing agent is CM4 firmware code that exists in
+the image and executes correctly in the emulator — it
+is starved, not missing: no model may honestly run it
+earlier without inventing the event that schedules it.
+The candidate scheduling events are each excluded or
+unproven on this trajectory: SysTick (never configured
+— CSR/RVR stay 0, so a tick model would be inventing
+firmware behaviour), PendSV/SVCall (never pended —
+zero ICSR writes), peripheral IRQs (the trampoline
+does not run the init prologue, so even a perfectly
+modelled GPT IRQ would not arm the word), a DSP
+milestone (the DSP image holds no reference to the
+table; word 0 is CM4-private state), and an earlier
+fault (none occurs; modelling one would be staging
+the evidence). The dependency ordering is therefore:
+D1's next step is NOT this word — it is identifying
+what, on real hardware, enters the fault prologue (or
+otherwise starts the host-init) before the funnel's
+first state-checked transfer: the settling observation
+is a hardware trace of the first seconds of boot
+(which exception, if any, precedes the host-init's
+first entry), or a census of the RAM2 scheduler's task
+table showing a second start path for 0x04000120 that
+this trajectory never triggers. Until one exists, the
+d3Lifecycle pins stand as-is: the fatal is the genuine
+furthest point of this configuration, now with its
+mechanism proven end to end. No pin moves; no model
+changes; the four stale cm4 pins and the drift pin
+(Task CZ's) are untouched.
+
+**Corrections this census makes to earlier text.**
+(1) peripherals.ts model 8's comment and soc.ts
+`serviceCcniLinkState` described 0x0428FCDC as a
+"CCNI per-channel registration/state area" whose words
+the link-state query reads: the area is the two-module
+state table above; only word 1 is the CCNI channel-1
+slot, and word 0 is the CM4 host stack's own state,
+advanced solely by CM4 code. The modelled 1 → 2
+transition for word 1 is unchanged and still
+evidence-shaped (no in-image writer exists). Both
+comments are corrected in place. (2) The audit §5.4
+wording "what backs that query is the next wall —
+characterised, not modelled" is superseded by this
+addendum: it is censused, and the blocker is a
+scheduling-order question, not a state-word question.
