@@ -2772,3 +2772,142 @@ shifts in the same handler poll loop. Same asserts, same
 single fault events, same search/send/host-init counts,
 same NVDM directory — only poll-spin counts moved, exactly
 as the modelled contract predicts.
+
+## Task CR — the genuine evidence arrives: both genuine-state walls fall; the boot stops 249M instructions in, on a string scan off the end of the flash (2026-12-14)
+
+The maintainer supplied the evidence bundle Task CJ's Lab
+button exists for — from a real S865 right earbud running
+V310.1.865.10.ULTRA.v1.5.0, assembled offline from one full
+8 MB flash read — plus the full redacted image it was cut
+from (evidence held outside the repo; full record in
+`docs/evidence-arrival-report.md`). The register leg is the
+honest no-host-route record (Task BO), so the register side
+is Task CK's reconstruction, implemented here
+(`emulator/securityReconstruction.ts`) and validated
+against the real dump. All runs below boot the stock S865
+image with the source-built boot region; no existing pin
+moves — the template and erased trajectories are untouched
+(the one machine change, a second loadable NVDM area,
+defaults to the erased state every existing test boots
+with).
+
+**The inventory (parser-proven).** Exactly two NVDM areas
+exist in the image: area 1 at phys 0x408000 (317 live
+records, all checksums valid — the shipped bundle file)
+and **area 0 at phys 0x7F0000** (137 live + 1 superseded,
+all checksums valid), the runtime area this emulator
+modelled as blank. BV's missing pair is there: **AB15
+"20F5" (321 B, flash 0x7F5B6A) and "20F6" (161 B, flash
+0x7F5CCB)**, live, genuine (not redacted), at exactly the
+loader's demanded sizes. The loader's other seven items
+sit in area 1. Item 2000's pass counter (byte 3) is 3 in
+the genuine area 1 — CK's reconstruction precondition
+holds on the real data, its 2016/2017 cross-check passes,
+and the reconstructed store carries exactly 35 non-0xFF
+bytes (30 byte-exact + 5 validity properties), with 0x1A3
+left blank per the spec. The machine gained the intake
+for area 0 (`setNvdmArea0`, phys 0x7F0000, 0x10000 bytes,
+overlay semantics as area 1).
+
+**Runs A/B — CK's arrival experiments, confirmed.** With
+both genuine areas loaded and the registers blank, NVDM
+init accepts both areas as formatted (**zero page
+programs into area 0** — the blank-part boot formats it,
+the genuine boot does not), the by-name directory builds
+with area 1's 317 markers, the chain is entered, and the
+register reads before the park are, in order: offset 0x08
+(1 B — the runtime lazy getter at 0x08266A08, called on
+the boot path before the chain; the one read CK §6 did
+not enumerate, and not a chain reader), reader 3's record
+at 0x33 (3 B), reader 4's byte at 0x1A3. The boot parks at
+the **line-501 assert, entered at instruction 16,098,515
+(LR 0x081D1F13)**, single fault event, handler poll park
+(pc 0x081CBC7C, ipsr 6) — the template wall (17,307,263)
+reached 1,208,748 instructions earlier, the delta being
+the skipped area-0 format and the genuine area-1 scan.
+With the reconstructed store loaded instead (run B) the
+trajectory is **bit-identical** — same assert entry, same
+totals, same read multiset — exactly CK §6's prediction:
+the reconstruction sits after reader 4 in chain order, so
+a full boot cannot exercise it, and the park confirms the
+completion residue is one byte. The reconstruction's own
+validation is the merge fixed point (harness: a copy of
+the genuine area with the pass counter at 0): all six
+merge readers write back; the five items 2016/2017/2018/
+201C/201E rebuild byte-identically (the write layer leaves
+them in place), every item's record-derived entry 0 is
+byte-exact, item 2000's counter returns to 3 — and item
+201D's rebuilt payload differs in exactly one derived
+byte (offset 11, 0x1C → 0x1A), with base-item dependence
+refuted by experiment (the template item as base drifts
+identically): reader 26's interpolation for that byte
+consumes a shared-struct field fed by register records
+the reconstruction does not cover, so CK §6's "pure
+function of (item, record)" premise is refined for this
+one item. The §5 reconstruction stands.
+
+**Run C — the chain and the loader complete.** The
+reconstructed store plus offset 0x1A3 set to 0x00 — the
+minimal value satisfying CK's proven ≠ 0xFF property; its
+nibbles are invented, and per CK §4.2 the invented content
+of the whole trajectory is that one byte's two fields and
+their consumers (reader 16's gated applies, not taken at
+low nibble 0; the cached field at 0x1420994E). The store
+loads through `setSecurityRegisters`, so the
+synthetic-factory-state flag stays false. Result: **no
+assert in 600M cycles**. The chain runs in full on
+genuine items (289 register-byte reads; the merge family
+reads the reconstructed records at 0x131–0x153; counter 3,
+so no rebuilds and no persistence saves — the genuine
+area needs none). The state-restore loader (entered at
+instruction 18,641,914) completes all nine verify-A
+restores — 20F1 (15 B), 20F2 (18), 20F3 (81), 20F4 (161),
+**20F5 (321 B, verify-A entered at instruction
+18,771,317)**, 20F6 (161), 2021 (85), 204A (18), 2300
+(11) — the pair found in area 0 through the per-area find.
+BV's wall does not exist on genuine state. Host-init
+completes; the channel-send wrapper fires 105,526 times
+before the stop (9 in every parked boot); Phase-3
+suspects stay 0/0/0 (no host has connected).
+
+**The new furthest point.** At cycle **502,430,294**
+(instruction **248,925,385**) the core raises a BusFault
+(exception 5) on a read at **0x800000** — the first
+address past the modelled 8 MiB flash — and parks in the
+BusFault handler's poll loop (pc 0x081CBC7E, ipsr 5;
+budget-bound total 303,738,557 instructions at 600M
+cycles). The site is identified from a snapshot taken at
+the raise, before the handler ran: the faulting load is
+`ldrb.w r3, [r0], #1` at **0x081CB202**, the tail loop of
+the memchr-shaped routine at 0x081CB1A0 (byte value
+masked to 0xFF, word-at-a-time SWAR main loop), called
+from **0x08305F68** (return address 0x08305F6C) inside a
+record-field walker that measures a string field as
+`memchr(value, 0, declared length)` — cursor-advancing
+record walk at 0x08305F5A: it loads the field's value
+pointer and its declared length from the record under
+walk, calls memchr for a NUL (r1 = 0), and clamps the
+stored length to the NUL offset when found. No NUL was
+found: the scan pointer walked from the value to the end
+of the flash array (r0 = 0x800001, post-incremented, at
+the raise). **Classification: open.** The mechanism is
+proven; the cause is not. What state the walker was
+walking — which table, filled by whom, with what declared
+length — is unidentified, and two live possibilities
+stand: the table/length state is a product of a subsystem
+the emulator models only partially (a live DSP or a
+peripheral contract would fill it differently, and the
+genuine bud never sends the scan there), or the genuine
+firmware, fed this state, would march off the array too —
+in which case what the real XIP window does at phys
+0x800000 (wrap, 0xFF fill, fault) becomes the deciding
+question, and no evidence in hand answers it. No scratch
+bypass was run. D1 is not claimed: host-init completes
+and the boot runs ~249M instructions into runtime, but
+no steady state has been characterised, and the fully
+genuine completing boot still waits on the one external
+byte (0x1A3 exact) — run C's trajectory past reader 4 is
+genuine in every input except that byte's two nibble
+fields, as labelled. Pins: the new configuration's pins
+live in `emulator/evidenceBoot.test.ts`; no prior pin
+moves.

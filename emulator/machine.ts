@@ -32,6 +32,16 @@ export const CM4_INITIAL_SP = 0x04030000;
 // live contents of the area live here too (see setNvdmArea).
 export const NVDM_AREA_PHYS = 0x408000;
 export const NVDM_AREA_LENGTH = 0x20000;
+// The second writable NVDM area (NVDM "area 0", registry
+// region 7): flash phys [0x7F0000, 0x800000). No FOTA segment
+// lands here — on the emulator's blank part host-init formats
+// it during boot (Task BM) — but on a provisioned bud it is a
+// live area in its own right: the 2026-12-14 evidence capture
+// (docs/evidence-arrival-report.md) holds 138 records there,
+// among them AB15 "20F5"/"20F6", the state-restore loader's
+// two items, which live in this area and not in area 1.
+export const NVDM_AREA0_PHYS = 0x7f0000;
+export const NVDM_AREA0_LENGTH = 0x10000;
 // The flash part's security registers: three 256-byte OTP pages
 // in a space separate from the main array (see the
 // securityRegisters store and setSecurityRegisters).
@@ -175,6 +185,17 @@ export class Ab1571Machine implements Bus {
   // in the page overlay above this image, exactly as they do
   // above the segment. Null = the template (default).
   nvdmAreaImage: Uint8Array | null = null;
+  // Flash phys [0x7F0000, 0x800000): the second writable NVDM
+  // area (area 0). By default nothing backs it — reads fall
+  // through to the segment store, which has no segment there,
+  // so the area reads as erased flash and host-init formats
+  // it (Task BM). setNvdmArea0() replaces those bytes with a
+  // captured live area (a provisioned bud's, from a full-flash
+  // evidence read — the area is main-array flash, host-
+  // reachable by the same RACE 0x0403 route as area 1).
+  // Program writes still land in the page overlay above this
+  // image. Null = erased (default).
+  nvdmArea0Image: Uint8Array | null = null;
   // The modelled flash part's security registers (model 7,
   // Task BN): three 256-byte pages in one 0x300-byte store, a
   // space separate from the main array — not XIP-visible and
@@ -467,6 +488,19 @@ export class Ab1571Machine implements Bus {
     this.nvdmAreaImage = bytes;
   }
 
+  /** Map a captured live NVDM area 0 (exactly 0x10000 bytes) at
+   * flash phys [0x7F0000, 0x800000), in place of the erased
+   * state the boot would otherwise format. The capture is a
+   * plain main-array dump (a full-flash evidence read), so the
+   * bytes drop in verbatim — no transform. Pass null to
+   * restore the erased default. */
+  setNvdmArea0(bytes: Uint8Array | null): void {
+    if (bytes !== null && bytes.length !== NVDM_AREA0_LENGTH) {
+      throw new Error(`NVDM area 0 must be exactly 0x10000 bytes, got 0x${bytes.length.toString(16)}`);
+    }
+    this.nvdmArea0Image = bytes;
+  }
+
   /** Load a captured security-register image (exactly 0x300 bytes:
    * the flash part's three OTP pages) into the register store, in
    * place of the blank part's all-0xFF state. This is the intake
@@ -512,6 +546,13 @@ export class Ab1571Machine implements Bus {
     ) {
       return this.nvdmAreaImage[phys - NVDM_AREA_PHYS];
     }
+    if (
+      this.nvdmArea0Image &&
+      addr >= FLASH_XIP_BASE + NVDM_AREA0_PHYS &&
+      addr < FLASH_XIP_BASE + NVDM_AREA0_PHYS + NVDM_AREA0_LENGTH
+    ) {
+      return this.nvdmArea0Image[phys - NVDM_AREA0_PHYS];
+    }
     const raw = this.rawImage;
     if (!raw) return 0xff;
     if (this.flashSegments && addr >= FLASH_XIP_BASE) {
@@ -552,6 +593,16 @@ export class Ab1571Machine implements Bus {
         let v = 0;
         const o = addr - FLASH_XIP_BASE - NVDM_AREA_PHYS;
         for (let i = 0; i < size; i++) v |= this.nvdmAreaImage[o + i] << (8 * i);
+        return v >>> 0;
+      }
+      if (
+        this.nvdmArea0Image &&
+        addr >= FLASH_XIP_BASE + NVDM_AREA0_PHYS &&
+        addr + size <= FLASH_XIP_BASE + NVDM_AREA0_PHYS + NVDM_AREA0_LENGTH
+      ) {
+        let v = 0;
+        const o = addr - FLASH_XIP_BASE - NVDM_AREA0_PHYS;
+        for (let i = 0; i < size; i++) v |= this.nvdmArea0Image[o + i] << (8 * i);
         return v >>> 0;
       }
       const raw = this.rawImage;
