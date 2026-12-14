@@ -3733,3 +3733,112 @@ as-is and the fatal remains the genuine furthest
 point of this configuration — now with every
 alternative start path censused out of existence
 rather than merely unobserved.
+
+## Task DA — the four stale furthest-point pins re-characterised (the handler cycles, it does not park), and the AH4 ordering drift convicted to Task CM's model 9 (2026-12-14)
+
+Task CW left four furthest-point tests at their Task CM
+pins, failing on totals, rather than pin a budget-end
+phase it had not characterised per model; and it left
+the AH4 conditional-breakpoint ordering test's +1,932
+drift (arm pin 3,393,081, received 3,395,013) as the
+re-pin investigation CR/CS already owed. Both are
+settled here. Method for the four: 620M-cycle
+characterisation runs per configuration (breakpoints
+on the waiter entry 0x081CBC74 and the sysram state
+query 0x040019FE, core sampled every 100M cycles).
+
+**The four end states.** All four totals at the tests'
+120M-cycle budget equal CW's candidate leads exactly:
+S865 erased 58,767,918; S605 erased 58,769,816; S705
+erased 58,765,790; S705 mapped 56,103,860. In every
+configuration the end state is a steady cycle, not a
+park: over the full 620M cycles the fault count stays
+1 (the same single fault: the registry probe reads
+0x1C20B608 / 0x1C20B460 / 0x1C20B998 in the erased
+configurations, the deliberate 0xFFFFFFF1 store in
+the mapped one), halted stays null, lockup stays
+false, and ipsr never changes (5 in the three erased
+configurations, 6 in the mapped one). The budget-end
+pc is a phase of that cycle — at 120M cycles: S865
+0x14201E06 (RAM2-alias code), S605 0x040019F8 (the
+sysram query entry itself), S705 erased 0x08266E38,
+S705 mapped 0x08266E34 (the flash handler body).
+Sampled pcs across 200M–600M cycles cover sysram
+(0x040005B8–0x040019FE), RAM2-alias code
+(0x14201DDx–0x14201E0x) and flash service functions
+(0x081CFDBA, 0x08305228, 0x08301ADA, 0x08266E3x) —
+the handler's full body, as CW described for S865.
+Steady-state rate, instructions per 100M cycles over
+the 200M–600M samples: 49,664,743–49,664,754 in all
+three erased configurations (the same handler body in
+near-identical images); the mapped configuration is
+exactly periodic at that sampling — pc 0x040005B8 at
+every 100M-cycle sample, instruction delta 47,168,188
+per 100M cycles (one window 47,168,190, sample-phase
+jitter). The waiter entry 0x081CBC74 is entered
+exactly once after the fault in each run (S865
+3,687,359; S605 3,695,564; S705 erased 3,675,779;
+S705 mapped 17,590,353): that first pass completes
+under model 5b, and the cycle thereafter polls the
++0x20 completion inside the handler body rather than
+re-entering the waiter prologue. The tests are
+rewritten on this characterisation: totals and
+budget-end pcs are pinned as the deterministic
+budget-cut phase of a characterised cycle, the old
+"handler ends in its poll loop" narratives are
+replaced, and each test adds a +10M-cycle
+continuation that samples pc every 1M cycles and
+asserts the cycle is live (at least 3 distinct sample
+pcs, never all inside the old waiter poll loop
+0x081CBC7C–0x081CBC8C, fault count and ipsr
+unchanged).
+
+**S705 mapped: nothing else moved.** Every
+qualitative pin from Tasks CI/CM survives model 5b
+unchanged — 584 registry searches (first at
+3,374,937, lr 0x081E5BFB; second at 3,374,984, lr
+0x081E5C23), host-init entered once, level byte 4,
+descriptor (built 1, count 11, index 0x1420B9A0,
+keys 6), and the deliberate crash store at
+17,294,982 (the Task CM pin). Only the budget total
+and the end phase moved; the +0x20 read pair is not
+on this image's pre-crash path.
+
+**The drift verdict: Task CM, model 9 — a stale pin,
+not a defect.** Bisection over the emulator-touching
+commits: the ordering test passes at CH (04646db),
+CG (67c3419) and CL (cbf1835), and first fails at CM
+(0028d60) with exactly today's received value,
+3,395,013 — which is why CR, CS and CW all measured
+it bit-identical on their pristine trees: the cause
+precedes every one of them, and it is bit-identical
+with and without model 5b because it is not 5b.
+Mechanism, measured by single-stepping the host-init
+slice (entry 0x04000120 at instruction 3,392,771 to
+the level-4 arming): the slice performs two A208
+configuration commits (writes to 0xA2080048), and the
+commit helper (0x081DE118, wait helper 0x081DE0A4)
+polls the commit register 0xA2080074 bit 8. Before
+CM the register was store-and-return, the poll read
+it 6 times and exited on the stored 0, and the slice
+was 310 instructions. Model 9 posts bit 8 for the
+modelled 10 µs after a commit, so the poll now reads
+it 48 times and the slice is 2,242 instructions:
++42 poll iterations × 46 instructions per iteration
+= +1,932, exactly the drift. The search (3,392,549),
+trampoline (3,392,731) and init (3,392,771) indices
+are unchanged — the entire drift sits inside the
+slice. Model 9 is the firmware-proven contract
+(peripherals.ts §9: bit 8 is never set by a firmware
+write except as a read-back of the same word, and
+the mapped boot performs 62 such commit triples);
+CM re-pinned the pins it observed move (the furthest
+totals, the mapped crash entry +54,942) but did not
+re-run this ordering test. The same cause closes the
+"+60 pristine drift, cause still owed" note in the
+AH4 wall-crossing test: that run totals 10,670,200
+(its pre-CM pin) at CL and 10,670,260 at CM — the
+bring-up window's commit polls spin there too, and
+CW's re-pin of that test (9,332,535) subsumes it.
+Disposition: re-pin the arm index to 3,395,013 with
+the mechanism stated in the test; no code change.

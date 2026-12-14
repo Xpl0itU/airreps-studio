@@ -1105,7 +1105,9 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // (one fault, no assert, engine polling) are unchanged.
     // RE-PINNED by Task CW (was 10,670,200; the pristine tree
     // already drifted +60 to 10,670,260 — the CR/CS-flagged
-    // AH4 drift, cause still owed): model 5b's +0x20
+    // AH4 drift, cause settled by Task DA: Task CM's model 9
+    // A208 commit-poll spins in the bring-up window; the run
+    // totals 10,670,200 at CL and 10,670,260 at CM): model 5b's +0x20
     // completion read is on this path — block 0 is armed
     // (kind 1) in the early bring-up and the diagnostic-
     // pattern +0x20 reads at cycles 7,585,969 / 7,597,307
@@ -1195,19 +1197,43 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // busy bit (model 9) now posts for the modelled 10 µs, so
     // the commit helper's poll spins instead of exiting on a
     // stored 0; qualitative pins unchanged.
-    expect(m.core.instructions).toBe(66_920_260);
+    // RE-CHARACTERISED by Task DA (was 66,920,260, pc
+    // 0x081CBC86): under model 5b (Task CW) the handler's own
+    // +0x20 completion poll completes, so the "poll loop" end
+    // state above no longer exists — the MemManage handler
+    // cycles its full body indefinitely (crash-record work,
+    // sysram state-query cluster, RAM2-alias code, flash
+    // service functions). Characterised over 620M cycles
+    // (docs/fault-model.md, Task DA): the single fault is
+    // unchanged, ipsr stays 5, halted stays null, and the
+    // steady rate is 49,664,743–49,664,754 instructions per
+    // 100M cycles. The total and pc below are the
+    // deterministic phase of that cycle at the 120M-cycle
+    // budget cut, and the continuation after them proves the
+    // cycle is live rather than parked in the old waiter
+    // loop (0x081CBC7C–0x081CBC8C).
+    expect(m.core.instructions).toBe(58_767_918);
     expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b608");
-    // Budget-bound in the MemManage handler's poll loop
-    // (Task BR: the former "WFI park" at 0x082676D0 was the
-    // ITTTE EQ halfword at 0x082676CE misdecoded as a WFI;
-    // see the narrative above).
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x081cbc86);
+    expect(m.core.pc).toBe(0x14201e06);
     // The level-4 arming landed (host init ran): table byte = 4.
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
+    // Continuation (Task DA): sample pc over +10M cycles —
+    // a live cycle visits at least 3 distinct pcs and is
+    // never parked inside the old waiter poll loop.
+    const phases = new Set<number>();
+    for (let i = 0; i < 10; i++) {
+      m.runCycles(1_000_000);
+      phases.add(m.core.pc);
+    }
+    expect(phases.size).toBeGreaterThanOrEqual(3);
+    expect([...phases].every((p) => p >= 0x081cbc74 && p <= 0x081cbc8c)).toBe(false);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.core.ipsr).toBe(5);
+    expect(m.core.halted).toBeNull();
   }, 300_000);
 
   it("debug tooling: watchpoints record the scatter copy into the veneer segment", () => {
@@ -1256,6 +1282,21 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // deltas (+182 / +222 / +532 from the search) are
     // instruction-identical, because no GPT wait sits between
     // these four events — the shift is entirely upstream.
+    // RE-PINNED by Task DA (arm only, 3,393,081 ->
+    // 3,395,013): the +1,932 drift CR/CS flagged and CW
+    // verified bit-identical with and without model 5b is
+    // Task CM's model 9 (the A208 commit busy bit), bisected
+    // to commit 0028d60 — the test passes at CH/CG/CL and
+    // first fails at CM with exactly this value. The
+    // host-init slice (entry -> arming) performs two A208
+    // configuration commits whose helper polls 0xA2080074
+    // bit 8; store-and-return read it 6 times and the slice
+    // was 310 instructions, while model 9's posted busy bit
+    // (10 µs) makes it 48 reads and a 2,242-instruction
+    // slice: +42 poll iterations x 46 instructions = +1,932,
+    // entirely inside the slice — the search, trampoline
+    // and init indices above are unchanged. See
+    // docs/fault-model.md, Task DA.
     const pkg = new Uint8Array(readFileSync(PKG_865));
     const raw = new Uint8Array(readFileSync(RAW_865));
     const m = new Ab1571Machine();
@@ -1281,7 +1322,7 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     expect(init!.regs[14]).toBe(0x040002b3);
     const arm = m.breakHits.find((h) => h.pc === 0x081d0528);
     expect(arm).toBeDefined();
-    expect(arm!.instructions).toBe(3_393_081);
+    expect(arm!.instructions).toBe(3_395_013); // Task DA re-pin (CM model 9 commit-poll spins inside the init slice), was 3,393,081
     expect(arm!.regs[14]).toBe(0x04000145);
     expect(m.breakCount(0x08267e20)).toBe(0);
   }, 60_000);
@@ -1328,7 +1369,7 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     expect(m.faultEvents.length).toBe(0);
   });
 
-  it("furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler ends in its poll loop — the S865 erased configuration's end state", () => {
+  it("furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler cycles its full body — the S865 erased configuration's end state", () => {
     // With no boot region mapped (no S605 capture exists; the
     // registry page reads back erased), the boot crosses reset,
     // scatter, pre-main and BT-stack bring-up and reaches the
@@ -1348,7 +1389,9 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     // until the budget ends. The fault pins are unchanged —
     // parity with the S865 path, which is where this task
     // stops; the mapped configuration awaits an S605
-    // boot-region capture.
+    // boot-region capture. (Task DA supersedes the poll-loop
+    // sentence: under model 5b the handler cycles its full
+    // body — see the re-characterisation at the pins below.)
     const pkg = new Uint8Array(readFileSync(PKG_605));
     const raw = new Uint8Array(readFileSync(RAW_605));
     const m = new Ab1571Machine();
@@ -1362,14 +1405,36 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     // delay spins and cuts the handler poll loop at a
     // different cycle phase; same fault, same end pc/ipsr —
     // parity with the S865 re-pin in the test above.
-    expect(m.core.instructions).toBe(66_921_324); // Task CM re-pin (model 9 poll spins), was 66,921,262
-    expect(m.core.cycles).toBe(120_000_004);
+    // RE-CHARACTERISED by Task DA (was 66,921,324
+    // instructions / 120,000,004 cycles, pc 0x081CBC7E): as
+    // on S865, model 5b completes the handler's +0x20 poll
+    // and the end state is the handler's full cyclic body,
+    // not the poll loop — characterised over 620M cycles
+    // (single fault unchanged, ipsr 5 throughout, steady
+    // rate 49,664,744–49,664,751 instructions per 100M
+    // cycles; docs/fault-model.md, Task DA). The total and
+    // pc below are the deterministic phase at the budget
+    // cut (pc happens to sit at the sysram state-query
+    // entry, 0x040019F8); the continuation proves the
+    // cycle is live.
+    expect(m.core.instructions).toBe(58_769_816);
+    expect(m.core.cycles).toBe(120_000_024);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b460");
     expect(m.faultEvents[0].pc).toBe(0x081e5aba);
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x081cbc7e);
+    expect(m.core.pc).toBe(0x040019f8);
+    const phases = new Set<number>();
+    for (let i = 0; i < 10; i++) {
+      m.runCycles(1_000_000);
+      phases.add(m.core.pc);
+    }
+    expect(phases.size).toBeGreaterThanOrEqual(3);
+    expect([...phases].every((p) => p >= 0x081cbc74 && p <= 0x081cbc8c)).toBe(false);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.core.ipsr).toBe(5);
+    expect(m.core.halted).toBeNull();
   }, 300_000);
 });
 
@@ -1391,7 +1456,7 @@ describe.skipIf(!haveCorpus705)("real firmware (S705 stock CC)", () => {
     expect(m.faultEvents.length).toBe(0);
   });
 
-  it("furthest point, erased (pinned, Task CI): registry search faults over the erased boot region; MemManage handler ends in its poll loop — the siblings' end state", () => {
+  it("furthest point, erased (pinned, Task CI): registry search faults over the erased boot region; MemManage handler cycles its full body — the siblings' end state", () => {
     // Task CI (the completeness audit's B-4 gap): this image had
     // never been booted in the emulator. The erased trajectory is
     // the siblings' shape exactly: build_index over the all-0xFF
@@ -1401,7 +1466,10 @@ describe.skipIf(!haveCorpus705)("real firmware (S705 stock CC)", () => {
     // bounds and its probe at 0x081E5A7A reads 0x1C20B998 — a
     // MemManage fault — and the handler ends in the same status
     // poll loop (0x081CBC7C) until the budget ends. No new wall,
-    // no divergence: parity with S865/S605 erased.
+    // no divergence: parity with S865/S605 erased. (Task DA
+    // supersedes the poll-loop sentence: under model 5b the
+    // handler cycles its full body — see the
+    // re-characterisation at the pins below.)
     const pkg = new Uint8Array(readFileSync(PKG_705));
     const raw = new Uint8Array(readFileSync(RAW_705));
     const m = new Ab1571Machine();
@@ -1409,19 +1477,40 @@ describe.skipIf(!haveCorpus705)("real firmware (S705 stock CC)", () => {
     m.boot();
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(66_919_392); // Task CM re-pin (model 9 poll spins), was 66,919,332
-    expect(m.core.cycles).toBe(120_000_000);
+    // RE-CHARACTERISED by Task DA (was 66,919,392
+    // instructions / 120,000,000 cycles, pc 0x081CBC8A): as
+    // on the siblings, model 5b completes the handler's
+    // +0x20 poll and the end state is the handler's full
+    // cyclic body, not the poll loop — characterised over
+    // 620M cycles (single fault unchanged, ipsr 5
+    // throughout, steady rate 49,664,743–49,664,754
+    // instructions per 100M cycles; docs/fault-model.md,
+    // Task DA). The total and pc below are the
+    // deterministic phase at the budget cut; the
+    // continuation proves the cycle is live.
+    expect(m.core.instructions).toBe(58_765_790);
+    expect(m.core.cycles).toBe(120_000_021);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b998");
     expect(m.faultEvents[0].pc).toBe(0x081e5a7a);
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x081cbc8a);
+    expect(m.core.pc).toBe(0x08266e38);
+    const phases = new Set<number>();
+    for (let i = 0; i < 10; i++) {
+      m.runCycles(1_000_000);
+      phases.add(m.core.pc);
+    }
+    expect(phases.size).toBeGreaterThanOrEqual(3);
+    expect([...phases].every((p) => p >= 0x081cbc74 && p <= 0x081cbc8c)).toBe(false);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.core.ipsr).toBe(5);
+    expect(m.core.halted).toBeNull();
   }, 300_000);
 });
 
 describe.skipIf(!haveMapped705)("real firmware (S705 stock CC, mapped boot region)", () => {
-  it("furthest point, mapped (pinned, Task CI): index builds, host-init reached, the calibration assert's deliberate crash; handler ends in the poll loop in the UsageFault context", () => {
+  it("furthest point, mapped (pinned, Task CI): index builds, host-init reached, the calibration assert's deliberate crash; handler cycles its full body in the UsageFault context", () => {
     // The mapped configuration uses the source-built boot region
     // from the S865 capture (decomp/build/bootregion): the
     // registry describes the flash layout all three AB1571AM
@@ -1443,7 +1532,10 @@ describe.skipIf(!haveMapped705)("real firmware (S705 stock CC, mapped boot regio
     // image's handler completes into the status poll loop
     // (0x081CBC7C) in the UsageFault context (ipsr 6) and the
     // run is budget-bound. Same wall, same fault signature;
-    // the handler's tail differs between the images.
+    // the handler's tail differs between the images. (Task DA
+    // supersedes the poll-loop sentence: under model 5b the
+    // handler cycles its full body — see the
+    // re-characterisation at the pins below.)
     const pkg = new Uint8Array(readFileSync(PKG_705));
     const raw = new Uint8Array(readFileSync(RAW_705));
     const m = new Ab1571Machine();
@@ -1482,11 +1574,36 @@ describe.skipIf(!haveMapped705)("real firmware (S705 stock CC, mapped boot regio
     // busy-bit posting makes each of the ~62 commit polls spin
     // for the modelled 10 µs instead of exiting on stored 0.
     expect(crash[0].instructions).toBe(17_294_982);
-    // Budget-bound in the poll loop, UsageFault context.
-    expect(m.core.instructions).toBe(63_813_143); // Task CM re-pin, was 63,824,061
+    // RE-CHARACTERISED by Task DA (was 63,813,143, pc
+    // 0x081CBC80): under model 5b the UsageFault handler's
+    // own +0x20 poll completes and the end state is its
+    // full cyclic body, not the poll loop — characterised
+    // over 620M cycles: the single deliberate fault is
+    // unchanged, ipsr stays 6, and the trajectory is
+    // exactly periodic at 100M-cycle sampling (pc
+    // 0x040005B8 at every sample, 47,168,188 instructions
+    // per 100M cycles; docs/fault-model.md, Task DA).
+    // Every qualitative pin above (584 searches and their
+    // first indices, host-init count, level byte,
+    // descriptor, crash index 17,294,982) is unchanged
+    // under model 5b — the +0x20 read pair is not on this
+    // image's pre-crash path. The total and pc below are
+    // the deterministic phase at the budget cut; the
+    // continuation proves the cycle is live.
+    expect(m.core.instructions).toBe(56_103_860);
     expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(6);
-    expect(m.core.pc).toBe(0x081cbc80);
+    expect(m.core.pc).toBe(0x08266e34);
+    const phases = new Set<number>();
+    for (let i = 0; i < 10; i++) {
+      m.runCycles(1_000_000);
+      phases.add(m.core.pc);
+    }
+    expect(phases.size).toBeGreaterThanOrEqual(3);
+    expect([...phases].every((p) => p >= 0x081cbc74 && p <= 0x081cbc8c)).toBe(false);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.core.ipsr).toBe(6);
+    expect(m.core.halted).toBeNull();
   }, 300_000);
 });
 
