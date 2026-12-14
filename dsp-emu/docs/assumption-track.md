@@ -1,8 +1,11 @@
-# Assumption track — register (Task DH)
+# Assumption track — register (Task DH; extended by Task DJ)
 
 Authorised by the maintainer 2026-12-14: *"Authorise a
 labelled-assumption DSP track for optimisation, verified track stays
-pure."*
+pure."* Extended the same day: *"Extend assumption authorisation
+as much as needed"*, conditioned on online research first — Task
+DI (`encoding-research.md`) is that research; Task DJ applies it
+(A3/A4 revised per DI, A5/A6 added for the newly-surfaced walls).
 
 ## Standing rules
 
@@ -27,15 +30,17 @@ pure."*
    config (`core.assumptions`) and per-item execution counts
    (`core.assumptionExecCounts`), so any run can be checked for
    which assumptions fired and how often. Assumption-mode decodes
-   use distinct mnemonics (`dens.r8`, `dens.r9`, `mactie.ldinc`)
-   that the verified track never produces.
+   use distinct mnemonics (`dens.r8`, `dens.r9`, `mactie.ldinc`,
+   `tiefe.nop`, `tiehook.nop`) that the verified track never
+   produces.
 5. **Isolation.** All assumption semantics live in
    `emulator/xtensaAssumptions.ts`; `emulator/xtensa.ts` contains
    only the switch checks, the decode branches (unreachable when
    off) and the exec cases. The existing dsp-emu/xtensa suites are
    untouched and pass unchanged with the switch off (verified
-   fresh at Task DH landing: `emulator/xtensa.test.ts` full suite,
-   plus the purity pins in `emulator/xtensaAssumptions.test.ts`).
+   fresh at Task DH landing and again at Task DJ landing:
+   `emulator/xtensa.test.ts` full suite 34/34, plus the purity
+   pins in `emulator/xtensaAssumptions.test.ts`).
 
 ## The assumptions
 
@@ -73,20 +78,33 @@ pure."*
 
 - **Proven (Task CC):** stock FP RRR encoding (op1=0xA, op2=6);
   public description is only a role ("the multiply-add step of
-  the division and square-root sequences"); the exact step
-  arithmetic is published in no reachable reference; every corpus
-  site (2 on S865, 3 on S605) has a dead result, so no formula is
+  the division and square-root sequences"); every corpus site
+  (2 on S865, 3 on S605) has a dead result, so no formula is
   provable from the corpus.
-- **Candidate set:** (a) `fr := fr − fs·ft` (Newton residual),
-  (b) `fr := −(fr + fs·ft)`, (c) `fr := fs·ft − fr`.
-- **Implemented default:** `maddnS: "residual"` — candidate (a):
-  in the canonical reciprocal/division Newton iteration the step
-  computes the residual into the accumulator register, which is
-  (a) with the accumulator preloaded. All three selectable.
+- **Research (Task DI):** two public models exist. **xspe** (a
+  Lisp model of the RC-2010.1 ISA) gives the only published
+  per-instruction formula: `fr ← fr + fs·ft` (RNE, no FSR
+  update) — the sign is carried by the sequence's operands, not
+  by the instruction. **QEMU** treats maddn.s/divn.s as sequence
+  NOPs (`translate_nop`): inside a complete compiler div/sqrt
+  sequence the intermediate steps do not affect the final
+  result, and the real arithmetic lives in the seed helpers.
+  The corpus contains NO complete div/sqrt sequence (no
+  div0-family seed instruction anywhere) and every censused
+  maddn.s result is dead, so the QEMU-NOP model, the xspe
+  formula, and all three local candidates are **indistinguishable
+  on corpus data**. xspe is a third-party model, not a Cadence
+  databook — its formula is the tilt leader, not a settlement.
+- **Candidate set:** `plus` (xspe), `residual` (`fr − fs·ft`),
+  `negsum` (`−(fr + fs·ft)`), `diff` (`fs·ft − fr`), `nop`
+  (QEMU sequence model). All selectable.
+- **Implemented default (Task DJ, replacing DH's "residual"):**
+  `maddnS: "plus"` — `fr := fr + fs·ft`.
 - **Sibling:** divn.s (op2=7) has NO credible corpus site (Task
-  CC); it is implemented under the same switch with the
-  division-step candidate `fr := fr·fs + ft`, labelled as part of
-  this assumption family (`divnS: true`).
+  CC). Per DI, QEMU models it as a sequence NOP and no
+  per-instruction formula is published; under the switch it
+  executes as a no-op (`divnS: true`), replacing DH's invented
+  division-step candidate.
 - **Unblocks:** stream_init passes the word (1 execution; the
   result is dead at the site, so the formula choice cannot matter
   there) — see distances below.
@@ -101,29 +119,111 @@ pure."*
   as a pre-loop prime and at the loop bottom of MAC kernels — an
   LDINC-role operation. The ANC kernel's −4 pointer pre-bias
   matches LDINC's load-from-[a_s+4] shape.
-- **Not pinned:** the M-register selector reading (r&3,
-  bits[15:14], bits[13:12] each fit some sites and clash with
-  others; both clean kernels' `mul.ad.ll` consumes M2 while the
-  loads appear to target M0/M1 under several readings), and the
-  sibling word 0xFE860F in the kernel body, whose effect on the
-  body's store addressing is not understood. **0xFE860F is NOT
-  covered by this assumption and stays fail-loud.**
+- **Selector (revised by Task DJ per Task DI):** DI corroborated
+  the LDINC shape from the stock op — xspe `mac16.lisp`:
+  `ldinc mw, as` = `8 0 00ww s 0 4`, semantics `M[w] :=
+  mem32[a_s + 4]; a_s := a_s + 4` — and the stock layout puts
+  the M-register selector **w at bits[13:12]**. The
+  implementation now uses that position. At the single reached
+  site (0x601514: bits[13:12] = 1, t field = 1) both readings
+  select M1, so they are indistinguishable there; a synthetic
+  pin with r≠t (word 0x602514) separates them and pins the
+  stock position. The encoding itself remains a vendor slot
+  (stock LDINC lives at op2=8), so this stays an assumption.
+- **Not pinned:** the sibling word 0xFE860F in the kernel body —
+  that is now assumption **A5** below (it was deliberately left
+  fail-loud by DH; DJ covers it under the extended
+  authorisation, as the family's weakest assumption).
 - **Implemented:** `macTieLdinc: true` →
-  `M[t&3] := *(u32 *)(a_s + 4); a_s := a_s + 4` (t-field selector:
-  the kernel's in-loop pair carries t=0 then t=1, consistent with
-  two M-register loads per iteration).
+  `M[bits13:12] := *(u32 *)(a_s + 4); a_s := a_s + 4`.
 - **Unblocks:** the process entry executes the word once and
-  advances two instructions to 0xFE860F — see distances below.
+  advances into the kernel loop body — see distances below.
 
-## Sensitivity (Task DH measurements, assumption-track data)
+### A5 — the FE82/FE86 vendor unary-op family (Task DJ) — WEAKEST ASSUMPTION
+
+- **Family (Task DI):** words of the form 0xFE8s0F (op0=0xF,
+  r=8 and t=0 constant, s = the single register operand) occur
+  across the main DSP image and DSOs 00/01/02/04/05/06. No
+  public stock map assigns this space. DI's reading: one unary
+  vendor op with a single register operand s.
+- **Reached sites (Task DJ census, one per run path):**
+  - ANC kernel: **0xFE860F** (s=6) at XIP 0x08067650, first
+    instruction of the zero-overhead loop body (loop count 64,
+    set up immediately before: `addi a5, a2, −4`; `movi a7, 64`;
+    `movi a6, 1`; A4 prime; `loop`). Operand a6 holds the
+    constant **1**.
+  - Vivid module (stream_init path): **0xFE820F** (s=2) at DSO
+    #00 `.text` vaddr 0x6E7B (runtime RAM 0x04698E1B). Operand
+    a2 holds **2 or 13**, selected by a mode byte immediately
+    before (`bnei a6, 5` / `movi.n` pair).
+  At both sites the operand is a small integer — a mode/index
+  value, not a pointer or data.
+- **Data flow (Task DJ):**
+  - *Vivid site:* the result is **not observably consumed** —
+    the following instructions read the M register file
+    (a MAC16 muls-group word), a9/a15/a4; a2 is never read in
+    the following window. An identity reading is tolerated.
+  - *Kernel site:* the result **IS observably consumed** — the
+    loop body's only store (`s32i.n` at 0x08067656) takes its
+    base from a6, nothing else in the body writes a6, and a6
+    holds 1. Under identity the store address is 1 and the body
+    faults at that store (measured, below). **A5 does not
+    resolve this**: Task AV's store-addressing puzzle stands.
+    Any stronger assumption would have to invent an address
+    computation from a single small integer, which no evidence
+    supports — so none is implemented.
+- **Implemented (least-committal):** `feVendor: true` → the op
+  changes **no architectural state** (identity / no-op),
+  mnemonic `tiefe.nop`. It is the least semantics that lets
+  both continuations run to their next independent stop, and
+  it claims nothing about the kernel body past its store. This
+  is the register's weakest assumption, labelled as such
+  wherever its results are reported.
+- **Unblocks:** the vivid path passes its wall (the stream_init
+  continuation then stops at the following word — a core gap,
+  not this family); the kernel body advances three instructions
+  to its store. **No audio frame runs under A5, and none is
+  claimed.**
+
+### A6 — the trace-hook word 0x0B74A0 at RAM 0x046829E8 (Task DJ)
+
+- **Proven (Task BZ; research Task DI):** the word sits in the
+  FP-compare row's one unallocated slot (op1=0xB, op2=0; movra
+  occupies op2=14 of the same row), inside the RTOS port's
+  task-switch trace hook (fn at RAM 0x046829C8). No public
+  documentation exists in any source DI read; consistent with
+  a vendor TIE hook.
+- **Data flow — re-verified by Task DJ** (the brief required a
+  fresh check before assuming): destination field r=7; the
+  preceding instruction is `round.s` (writes a7), the following
+  is `moveqz.s` (writes f7); at the only dynamically reached
+  site all FP and branch registers are zero, and neither a7
+  nor f7 is ever read before the hook returns (static dump of
+  the full hook body + BZ's dynamic characterisation agree).
+  The s/t fields are sources by RRR format discipline — a10 is
+  read as the moveqz.s condition immediately after the word,
+  and a no-op leaves it exactly as the stock code expects.
+- **Implemented (least-committal):** `traceHook: true` → the
+  op changes **no architectural state** (no-op), mnemonic
+  `tiehook.nop`. Move-class alternatives (f7 := f4, a7 := a4)
+  are indistinguishable at the reached site and strictly more
+  committal, so none is implemented.
+- **Unblocks:** the DSP boot passes the word (5 executions —
+  the hook runs on task switches) and library_load's wait no
+  longer stops there — see distances below.
+
+## Sensitivity (Task DH + DJ measurements, assumption-track data)
 
 - **Boot is candidate-blind.** Under defaults, under each single
-  r=8 candidate (zext16 / clamps16 / clampu16), under r=9 variants
-  and under both-saturate, the standalone S865 boot is IDENTICAL:
-  529,997 instructions, 727,848 cycles, 24 window overflows / 23
-  underflows, same stop (below). r=9 never executes in the boot;
-  r=8's two executions are absorbed by the caller. This extends
-  Task BG's scratch negative result to the saturation pair.
+  r=8 candidate (zext16 / clamps16 / clampu16), under r=9 variants,
+  under both-saturate, under `maddnS: "nop"` and under
+  `feVendor: false`, the standalone S865 boot is IDENTICAL:
+  541,424 instructions, 744,653 cycles, 32 window overflows / 25
+  underflows, same stop (below). r=9, maddn.s and the FE family
+  never execute in the boot; r=8's two executions are absorbed by
+  the caller and the trace-hook word's five executions are no-ops
+  under A6. This extends Task BG's scratch negative result to the
+  saturation pair.
 - **First divergence is the /100 helper.** Driven on the booted
   core (file 0x367BC), the candidates diverge exactly where Task
   BG said a settling observation would live: with a negative
@@ -134,46 +234,82 @@ pure."*
   The assumption track exposes this divergence; it cannot settle
   it. A hardware differential on this helper remains the settling
   observation for A1.
+- **A3's formula cannot move any reached number.** Every
+  censused maddn.s result is dead; the stream_init distance
+  (below) is identical under all five candidates by construction
+  of the site. The choice matters only for a future site where
+  a result is consumed — none is reached.
+- **A4's selector position is indistinguishable at the reached
+  site** (both readings → M1) and separated only by the
+  synthetic 0x602514 pin. Any future in-loop site where r≠t
+  would make benchmark numbers selector-sensitive; none is
+  reached yet.
+- **A5's identity reading is load-bearing in exactly one place:**
+  the kernel body. Everything past the kernel's store is
+  unmeasurable without inventing an address computation, so no
+  kernel benchmark number beyond the store exists on this
+  track. At the vivid site the reading is indistinguishable
+  from any a2-writing alternative in the following window (the
+  next instruction faults regardless).
+- **A6's no-op is indistinguishable from every move-class
+  alternative at the reached site** (all candidate destinations
+  dead). It would matter only at a site where the hook's
+  results are consumed — none is reached.
 
-## Distances (Task DH measurements, assumption-track data)
+## Distances (Task DH + DJ measurements, assumption-track data)
 
 All on the standalone S865 core, defaults unless stated. Verified
-stops in brackets.
+stops in brackets. Posture note: with A6 live the boot runs
+further (541,424 insns) and performs registration work itself —
+anc_init driven after this boot returns **0** (DH-era boot
+state: 6), and the PEQ/stream drives below start from that
+richer state.
 
 - **DSP boot:** [verified: fault at 0x0804A7D2, 463,036 insns]
-  passes r=8 (×2) and runs **529,997 insns**, stopping at the RTOS
-  trace-hook word at RAM **0x046829E8** (word 0x0B74A0) — a fifth
-  unidentified encoding (vendor TIE in the FP-compare row's
-  unallocated slot; Task CB characterisation), NOT one of the
-  four assumed items. It stays fail-loud. **The boot does NOT
-  reach a steady state on the assumption track** — no D2-shaped
-  claim, not even an assumption-track one.
+  passes r=8 (×2) and the trace-hook word (×5, A6) and runs
+  **541,424 insns**, stopping in the RTOS window-overflow spill
+  path at RAM **0x0469158A** — an `s32i.n` storing through a
+  spill base of 0xFFFFFFF1. That is a window-state gap past the
+  trace-hook gate, NOT an unidentified encoding. **The boot
+  does NOT reach a steady state on the assumption track** — no
+  D2-shaped claim, not even an assumption-track one. (With A6
+  off, the DH-era stop returns exactly: 529,997 insns at the
+  trace-hook word.)
 - **PEQ handler (A2):** driven via its thunk (runtime 0x08044068)
   on the booted core with a constructed descriptor (labelled
-  construction, phase 0): the r=9 word executes (×1) and the
-  handler runs **241 instructions**, stopping on an unaligned
-  load of 0x80000001 at 0x08058667 — framework state the
-  constructed frame does not supply. The r=9 gate is cleared;
-  the remaining distance is a harness-state gap, not an
-  instruction wall. The CCNI registrar path itself is exercised
-  through the SoC suites, which run on the verified track and
-  are unchanged.
-- **stream_init (A3):** from the Task BZ completed-load state:
-  [verified: fault at maddn.s, 78,586 insns] maddn.s executes
-  (×1) and stream_init runs **278,600 instructions**, deep into
-  the loaded vivid module, stopping at an `ill` decode at RAM
-  **0x04698E1B** inside module IRAM. **stream_init does NOT
-  complete** on the assumption track; the next wall is
-  module-internal, not one of the four assumed items.
-  (library_load's own wait still stops at the trace-hook word,
-  exactly as on the verified track.)
-- **ANC process kernel (A4):** with the labelled constructed ctx
-  of the verified pin: [verified: fault at 0x601514, 228 insns]
-  the MAC word executes (×1) and the entry runs **230
-  instructions**, stopping at the sibling word **0xFE860F** at
-  XIP 0x08067650 (`ill`). **No real audio frame runs on the
-  assumption track** until 0xFE860F is dealt with, and none is
-  claimed.
+  construction, phase 0): the r=9 word fires (×2 over the drive)
+  and the handler **RETURNS after 577 instructions**. The DH-era
+  stop (unaligned load of 0x80000001 at 241 instructions) was
+  framework state the shorter boot had not yet built; the
+  extended boot supplies it. The CCNI registrar path itself is
+  exercised through the SoC suites, which run on the verified
+  track and are unchanged.
+- **stream_init (A3 + A5):** from the Task BZ completed-load
+  state: [verified: fault at maddn.s, 78,586 insns] maddn.s
+  executes (×1, result dead at the site) and the vivid module's
+  FE word 0xFE820F executes (×1, A5 identity) — stream_init runs
+  **278,686 instructions**, stopping at the very next word at
+  RAM **0x04698E1E**: **0x4FFC24**, a stock MAC16 muls-group
+  encoding (op2=4, op1=15) the core has never implemented. That
+  is a verified-track core gap the assumption track surfaces —
+  NOT an assumption item, and it stays fail-loud on both
+  tracks. **stream_init does NOT complete** on the assumption
+  track. (library_load's drive no longer waits at the
+  trace-hook word under A6; in the test recipe it ends on a
+  `cust0` through a null vector, with all seven stream-table
+  slots installed, as before.)
+- **ANC process kernel (A4 + A5):** with the labelled constructed
+  ctx of the verified pin: [verified: fault at 0x601514, 228
+  insns] the MAC word executes (×1, A4), the FE word executes
+  (×1, A5 identity), `mul.ad.ll` executes, and the entry runs
+  **232 instructions**, stopping at the loop body's `s32i.n`
+  at XIP **0x08067656** — an unaligned 4-byte store at address
+  **1** (the fault record's pc reads the following instruction,
+  0x08067658). This is A5's documented intolerance at this
+  site: the store's base register holds the constant 1, and
+  Task AV's store-addressing puzzle stands unresolved. **No
+  real audio frame runs on the assumption track, and none is
+  claimed.**
 
 ## What this track is for
 

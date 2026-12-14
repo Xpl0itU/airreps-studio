@@ -59,9 +59,10 @@
  * XTENSA_CYCLE_MODEL below and docs/timing-model.md §5). These are
  * estimates in the DSP's own clock domain, not silicon measurements.
  *
- * ASSUMPTION TRACK (Task DH): the four evidence-walled items above
- * (density r=8/r=9, maddn.s/divn.s, the MAC16-space TIE family) can
- * execute labelled ASSUMED semantics from
+ * ASSUMPTION TRACK (Task DH; extended by Task DJ): the
+ * evidence-walled items above (density r=8/r=9, maddn.s/divn.s,
+ * the MAC16-space TIE family, the FE82/FE86 vendor family, the
+ * trace-hook word) can execute labelled ASSUMED semantics from
  * emulator/xtensaAssumptions.ts when the core is constructed with
  * the optional assumptions argument. Default OFF — with it off,
  * every behaviour described above is unchanged. Register:
@@ -310,6 +311,7 @@ export const XTENSA_CYCLE_MODEL: Record<string, number> = {
   // verified track. maddn.s/divn.s fault before cycle accounting
   // when the switch is off, so their entries change nothing there.
   "maddn.s": 3, "divn.s": 3, "dens.r8": 1, "dens.r9": 1, "mactie.ldinc": 2,
+  "tiefe.nop": 2, "tiehook.nop": 3,
 };
 
 const cycleCostCache = new Map<string, number>();
@@ -521,7 +523,7 @@ export class XtensaCore implements EmulatorCore {
    */
   readonly assumptions: XtensaAssumptions | null;
   /** Per-item execution counts, assumption track only (all zero when off). */
-  assumptionExecCounts = { densR8: 0, densR9: 0, maddnS: 0, divnS: 0, macTieLdinc: 0 };
+  assumptionExecCounts = { densR8: 0, densR9: 0, maddnS: 0, divnS: 0, macTieLdinc: 0, feVendor: 0, traceHook: 0 };
 
   constructor(clockHz = 416_000_000, memory?: XtensaSparseMemory, assumptions?: Partial<XtensaAssumptions> | boolean | null) {
     this.clockHz = clockHz;
@@ -911,7 +913,7 @@ export class XtensaCore implements EmulatorCore {
     this.externalRegLog = [];
     this.windowOverflows = 0;
     this.windowUnderflows = 0;
-    this.assumptionExecCounts = { densR8: 0, densR9: 0, maddnS: 0, divnS: 0, macTieLdinc: 0 };
+    this.assumptionExecCounts = { densR8: 0, densR9: 0, maddnS: 0, divnS: 0, macTieLdinc: 0, feVendor: 0, traceHook: 0 };
     this.waitiLevel = null;
     this.mmioLog = [];
     this.mmioFirstTouch = new Map();
@@ -1058,7 +1060,26 @@ export class XtensaCore implements EmulatorCore {
     }
 
     if (op0 === 0xe) { ins.mnemonic = "flix"; return ins; }
-    if (op0 === 0xf) { ins.mnemonic = "ill"; return ins; }
+    if (op0 === 0xf) {
+      // ASSUMPTION TRACK only (A5, Task DJ): the FE82/FE86 vendor
+      // unary-op family — words 0xFE8s0F (r=8, t=0 constant, s =
+      // the single register operand; kernel 0xFE860F, vivid module
+      // 0xFE820F). On the verified track every op0=0xF word is
+      // `ill`, exactly as before. With the default-off switch
+      // enabled, family words decode to tiefe.nop and execute the
+      // labelled least-committal assumption (no architectural
+      // state change) from emulator/xtensaAssumptions.ts.
+      if (
+        this.assumptions?.feVendor &&
+        ins.r === 8 && ins.t === 0 &&
+        this.memory.read(pc + 2, 1) === 0xfe
+      ) {
+        ins.mnemonic = "tiefe.nop";
+        ins.raw = (0xfe << 16) | w16;
+        return ins;
+      }
+      ins.mnemonic = "ill"; return ins;
+    }
 
     const w = w16 | (this.memory.read(pc + 2, 1) << 16);
     ins.raw = w;
@@ -1180,8 +1201,9 @@ export class XtensaCore implements EmulatorCore {
         // it falls through to mnemonic "unknown" and faults. When
         // the default-off switch is enabled it decodes to
         // mactie.ldinc and executes the labelled assumption from
-        // emulator/xtensaAssumptions.ts (M[t&3] := *(u32 *)(a_s+4);
-        // a_s += 4).
+        // emulator/xtensaAssumptions.ts (M[bits13:12] :=
+        // *(u32 *)(a_s+4); a_s += 4 — selector position per the
+        // stock LDINC layout, Task DI/DJ).
         if (
           this.assumptions?.macTieLdinc &&
           ((op2 === 6 && (op1 === 0 || op1 === 2)) || (op2 === 4 && op1 === 0))
@@ -1376,6 +1398,19 @@ export class XtensaCore implements EmulatorCore {
           // unidentified (fail-loud).
           if (op2 === 14 && ins.r === 1) {
             ins.mnemonic = "movra";
+            break;
+          }
+          // ASSUMPTION TRACK only (A6, Task DJ): the trace-hook
+          // word (0x0B74A0 at RAM 0x046829E8) occupies this row's
+          // op2=0 slot — unallocated in every stock map (Task DI).
+          // On the verified track it falls through to "unknown"
+          // and faults, exactly as before. With the default-off
+          // switch enabled it decodes to tiehook.nop and executes
+          // the labelled least-committal assumption (no-op; the
+          // word's destination results are dead at the only
+          // reached site) from emulator/xtensaAssumptions.ts.
+          if (op2 === 0 && this.assumptions?.traceHook) {
+            ins.mnemonic = "tiehook.nop";
             break;
           }
           const byOp2: Record<number, string> = {
@@ -1784,13 +1819,38 @@ export class XtensaCore implements EmulatorCore {
       case "mactie.ldinc": {
         // ASSUMPTION — not evidence (emulator/xtensaAssumptions.ts):
         // the MAC16-space TIE family as an LDINC-role op,
-        // M[t&3] := *(u32 *)(a_s + 4); a_s := a_s + 4. Reachable
-        // only with the default-off assumption switch enabled.
+        // M[bits13:12] := *(u32 *)(a_s + 4); a_s := a_s + 4. The
+        // selector position is the stock LDINC layout's w field
+        // (bits[13:12] = ins.r & 3), per Task DI/DJ; at the reached
+        // site (0x601514) it selects the same register (M1) as the
+        // earlier t-field reading. Reachable only with the
+        // default-off assumption switch enabled.
         if (!this.assumptions?.macTieLdinc) break;
         const ptr = (A(ins.s) + 4) >>> 0;
-        this.sr[SR.M0 + (ins.t & 3)] = this.load(ptr, 4);
+        this.sr[SR.M0 + (ins.r & 3)] = this.load(ptr, 4);
         sA(ins.s, ptr);
         this.assumptionExecCounts.macTieLdinc++;
+        return;
+      }
+      case "tiefe.nop": {
+        // ASSUMPTION — not evidence (emulator/xtensaAssumptions.ts,
+        // A5): the FE82/FE86 vendor unary-op family modelled as
+        // changing NO architectural state — the register's weakest
+        // assumption (see the module for the site census and why
+        // anything stronger would invent semantics). Reachable
+        // only with the default-off assumption switch enabled.
+        if (!this.assumptions?.feVendor) break;
+        this.assumptionExecCounts.feVendor++;
+        return;
+      }
+      case "tiehook.nop": {
+        // ASSUMPTION — not evidence (emulator/xtensaAssumptions.ts,
+        // A6): the trace-hook word 0x0B74A0 modelled as a no-op —
+        // its destination results (a7/f7) are dead at the only
+        // reached site. Reachable only with the default-off
+        // assumption switch enabled.
+        if (!this.assumptions?.traceHook) break;
+        this.assumptionExecCounts.traceHook++;
         return;
       }
       case "dens.r8": case "dens.r9": {
@@ -1972,9 +2032,11 @@ export class XtensaCore implements EmulatorCore {
       case "maddn.s": {
         // ASSUMPTION — not evidence (emulator/xtensaAssumptions.ts):
         // the FP Newton-step op with the assumed formula (default
-        // "residual": fr := fr − fs·ft). Reachable only with the
-        // default-off assumption switch enabled; otherwise the
-        // FAULT_STUB path above throws first.
+        // "plus": fr := fr + fs·ft — xspe's published formula, per
+        // Task DI; the local sign-flipped candidates and the QEMU
+        // sequence-NOP reading stay selectable). Reachable only
+        // with the default-off assumption switch enabled;
+        // otherwise the FAULT_STUB path above throws first.
         if (!this.assumptions) break;
         this.setF(ins.r, xtensaMaddnValue(this.assumptions.maddnS, this.F(ins.r), this.F(ins.s), this.F(ins.t)));
         this.assumptionExecCounts.maddnS++;
@@ -1982,11 +2044,13 @@ export class XtensaCore implements EmulatorCore {
       }
       case "divn.s": {
         // ASSUMPTION — not evidence (emulator/xtensaAssumptions.ts):
-        // the sibling Newton-step op with the division-step
-        // candidate fr := fr·fs + ft. No credible corpus site
-        // exists (Task CC). Reachable only with the switch enabled.
+        // the sibling Newton-step op executed as a no-op — QEMU's
+        // sequence model (Task DI): the sequence's real arithmetic
+        // lives in the div/sqrt seed helpers, none of which occur
+        // in the corpus, and no per-instruction formula is
+        // published. No credible corpus site exists (Task CC).
+        // Reachable only with the switch enabled.
         if (!this.assumptions?.divnS) break;
-        this.setF(ins.r, this.F(ins.r) * this.F(ins.s) + this.F(ins.t));
         this.assumptionExecCounts.divnS++;
         return;
       }
