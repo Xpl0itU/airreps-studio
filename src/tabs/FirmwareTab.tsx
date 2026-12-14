@@ -62,6 +62,7 @@ import {
   type FlyccOtaCheckResult,
 } from "../lib/otaClient";
 import { rememberIdentity } from "../lib/identityGuard";
+import { identityCheckRunning } from "../identityCheckStore";
 import {
   COMMUNITY_FIRMWARES,
   INFO_FIRMWARE_ADVISORIES,
@@ -1038,6 +1039,16 @@ export function FirmwareTab() {
 
   const startFlash = async () => {
     if (!yfy || !data || !allOk || !ack) return;
+    if (identityCheckRunning()) {
+      // The iPhone identity check is still reading from the buds. It stops by itself
+      // once the lock is on, but the update should not start while it holds the link.
+      toast({
+        tone: "info",
+        title: t("firmware.identityCheckRunningTitle"),
+        body: t("firmware.identityCheckRunningBody"),
+      });
+      return;
+    }
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     flashSessionRef.current = yfy.id;
