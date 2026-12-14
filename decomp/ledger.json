@@ -1175,7 +1175,16 @@
    "name": null,
    "size": 26,
    "source": "src/unassigned/cluster_081c8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_movs_str_str_strb__081cc200.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x081cc21c": {
    "address": 136102428,
@@ -1299,7 +1308,14 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_081c8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: extended differential FAIL. Candidate mistranslates the original: the original loads the field into r3 (ldr r3, [r0, #0x50]) and returns a0 unchanged; the candidate returns the loaded field value. Extended differential FAIL (r0 differs) confirms. Candidate rejected on proof grounds.",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x081cc358": {
    "address": 136102744,
@@ -6607,7 +6623,16 @@
    "name": null,
    "size": 16,
    "source": "src/unassigned/cluster_081d0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_cmp_b_cmp_mov__081d4bb8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x081d4bc8": {
    "address": 136137672,
@@ -13110,7 +13135,15 @@
    "name": null,
    "size": 12,
    "source": "src/unassigned/cluster_081d8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_cmp_it_add_bx__081df5c0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x081df5cc": {
    "address": 136181196,
@@ -13140,7 +13173,15 @@
    "name": null,
    "size": 14,
    "source": "src/unassigned/cluster_081d8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_add_cmp_it_mov__081df5ce.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x081df5e0": {
    "address": 136181216,
@@ -16194,7 +16235,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_081e0000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/ret_const_neg1__081e4ab8.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x081e4abe": {
    "address": 136202942,
@@ -19152,7 +19201,16 @@
    "name": null,
    "size": 30,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_cmp_b_subs_cmp__081e934c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x081e936a": {
    "address": 136221546,
@@ -19203,7 +19261,15 @@
    "name": null,
    "size": 8,
    "source": "src/unassigned/cluster_081e8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/field_shuffle__081e9376.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x081e937e": {
    "address": 136221566,
@@ -31524,7 +31590,16 @@
    "name": null,
    "size": 10,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_cmp_ite_mov_mov__081fd30a.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x081fd314": {
    "address": 136303380,
@@ -40068,7 +40143,15 @@
    "name": null,
    "size": 22,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/fn_0820c1e6__0820c1e6.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0820c1fc": {
    "address": 136364540,
@@ -41343,7 +41426,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/fn_0820e4aa__0820e4aa.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os, clang-sys@-Os, llvm-et@-Os",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0820e4ae": {
    "address": 136373422,
@@ -41507,7 +41598,15 @@
    "name": null,
    "size": 8,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_cmp_it_mov_bx__0820e5f0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0820e604": {
    "address": 136373764,
@@ -59916,7 +60015,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/field8_store_off0xe1__08235d16.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08235d1c": {
    "address": 136535324,
@@ -60031,7 +60138,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/field32_store_off0xe4__08235d54.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08235d5a": {
    "address": 136535386,
@@ -60090,7 +60205,15 @@
    "name": null,
    "size": 12,
    "source": "src/unassigned/cluster_08230000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_cmp_ite_mvn_mov__08235d64.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc15@-Os, gcc15@-O2",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08235d70": {
    "address": 136535408,
@@ -62191,7 +62314,15 @@
    "name": null,
    "size": 20,
    "source": "src/unassigned/cluster_08238000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/struct_init_fields__08239288.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc15@-Os, gcc15@-O2",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0823929c": {
    "address": 136549020,
@@ -74244,7 +74375,16 @@
    "name": null,
    "size": 10,
    "source": "src/unassigned/cluster_08248000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_cmp_ite_mov_mov__0824ef98.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0824efa4": {
    "address": 136638372,
@@ -81973,7 +82113,14 @@
    "name": null,
    "size": 24,
    "source": "src/unassigned/cluster_08258000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0825c4d0 Deviation adjudicated: __builtin_clz \u2014 the CLZ block was exercised by the coverage set and the extended differential PASSed on all covered blocks; promotion is blocked only by the uncovered return-3 block, not by the clz translation.",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0825c4d4": {
    "address": 136692948,
@@ -96731,7 +96878,15 @@
    "name": null,
    "size": 6,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_movw_bx__08275394.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0827539c": {
    "address": 136795036,
@@ -98158,7 +98313,16 @@
    "name": null,
    "size": 12,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08277480__08277480.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08277490": {
    "address": 136803472,
@@ -99112,7 +99276,15 @@
    "name": null,
    "size": 4,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/fn_082786cc__082786cc.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc15@-Os, gcc15@-O2, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x082786d0": {
    "address": 136808144,
@@ -99361,7 +99533,16 @@
    "name": null,
    "size": 18,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_ldr_cbz_ldr_bics__0827898c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x082789a0": {
    "address": 136808864,
@@ -101371,7 +101552,16 @@
    "name": null,
    "size": 16,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/fn_0827bcec__0827bcec.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "note": "Deviation adjudicated: the candidate's cosmetic header rendering is immaterial \u2014 the proof is full-span byte identity, and staging regenerates the header in programme format."
+   }
   },
   "0x0827bcfc": {
    "address": 136822012,
@@ -104407,7 +104597,15 @@
    "name": null,
    "size": 8,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/struct_init_fields__08281b34.c",
+    "proof": "byte-identical: gcc15@-Os, gcc15@-O2",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08281b4c": {
    "address": 136846156,
@@ -104690,7 +104888,16 @@
    "name": null,
    "size": 10,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_ldr_subs_rsbs_adcs__08281ee8.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (127 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08281ef2": {
    "address": 136847090,
@@ -105242,7 +105449,16 @@
    "name": null,
    "size": 14,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_ldr_cbz_ldr_subs__08282b40.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x08282b50": {
    "address": 136850256,
@@ -111140,7 +111356,16 @@
    "name": null,
    "size": 12,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_cmp_itte_add_uxtb__0828bd68.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0828bd9c": {
    "address": 136887708,
@@ -121444,7 +121669,15 @@
    "name": null,
    "size": 28,
    "source": "src/unassigned/cluster_08298000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/scan_loop__0829b5de.c",
+    "proof": "byte-identical: gcc13@-Os, gcc15@-Os",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0829b5fc": {
    "address": 136951292,
@@ -138853,7 +139086,16 @@
    "name": null,
    "size": 26,
    "source": "src/bt/dm2l/ll.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_cmn_b_cmp_b__082b9878.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x082b9894": {
    "address": 137074836,
@@ -142298,7 +142540,14 @@
    "name": null,
    "size": 4,
    "source": "src/bt/dm2l/lm.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x082c0bec": {
    "address": 137104364,
@@ -149300,7 +149549,15 @@
    "name": null,
    "size": 10,
    "source": "src/bt/dm2l/dm2l_core.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/struct_init_fields__082d2e0c.c",
+    "proof": "byte-identical: gcc15@-Os, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x082d2e18": {
    "address": 137178648,
@@ -156898,7 +157155,16 @@
    "name": null,
    "size": 26,
    "source": "src/bt/lc/lc_082e.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/scan_loop__082e660c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x082e6628": {
    "address": 137258536,
@@ -160569,7 +160835,15 @@
    "name": null,
    "size": 6,
    "source": "src/bt/lc/lc_082f.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/ret_const_neg1__082f7846.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x082f784c": {
    "address": 137328716,
@@ -163414,7 +163688,15 @@
    "name": null,
    "size": 20,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_ldr_subs_subs_itt__08302bc0.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08302be8": {
    "address": 137374696,
@@ -163727,7 +164009,14 @@
    "name": null,
    "size": 14,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "confirmed C-semantic. CV adjudication override of the verify_band PASS: the candidate models the VFP register s0 as a constant-0 local and compiles to a bare return of a0; the original's behaviour includes s0 := |s0| (vmov r3, s0; bic r3, #0x80000000; vmov s0, r3) and r3 := |s0| bits. Neither the candidate nor the integer-register differential observes VFP state, and the pipeline-model differential FAILed (case 0: r3 differs), so the VMA PASS is a model artefact, not a proof of the function's actual semantics. Stays asm; a faithful candidate needs an FP-register-aware signature/model.",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08303ac0": {
    "address": 137378496,
@@ -164004,7 +164293,15 @@
    "name": null,
    "size": 8,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_cmp_it_rsb_bx__0830547c.c",
+    "proof": "byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x08305484": {
    "address": 137385092,
@@ -164566,7 +164863,16 @@
    "name": null,
    "size": 16,
    "source": "src/bt/lc/lc_0830.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/word_copy_loop__083063fe.c",
+    "proof": "semantic PASS (gcc13@-Os): 118 seeded input cases (10 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (116 completed runs); extended differential: 118 seeded input cases (10 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0830640e": {
    "address": 137389070,
@@ -190633,7 +190939,15 @@
    "name": null,
    "size": 22,
    "source": "src/bt/lc/lc_0833.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-byte",
+    "source": "src/unassigned/leaf_ldr_str_ldr_str__0833d9d8.c",
+    "proof": "byte-identical: gcc15@-Os",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json"
+   }
   },
   "0x0833d9ee": {
    "address": 137615854,
@@ -198891,7 +199205,16 @@
    "name": null,
    "size": 30,
    "source": "src/bt/lc/lc_0834.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_movw_udiv_lsls_uxth__0834b5c0.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   }
   },
   "0x0834b5e0": {
    "address": 137672160,
@@ -206679,7 +207002,16 @@
    "name": null,
    "size": 18,
    "source": "src/bt/lc/lc_0836.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/leaf_mov_ldrd_adds_adc__08361208.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task CV",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-residue-full.json",
+    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x0836121a": {
    "address": 137761306,

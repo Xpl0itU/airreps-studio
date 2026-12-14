@@ -1,0 +1,325 @@
+{
+ "purpose": "Task CV: Freebuff batch-1 residue candidates (<32 B, untrusted external output); proof via ae2_probe ladder + verify_band adjudication",
+ "functions": [
+  {
+   "address": "0x081cc354",
+   "symbol": "fn_081cc354",
+   "source": "cwork/residue/fn_081cc354__081cc354.c",
+   "size": 4,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0820e4aa",
+   "symbol": "fn_0820e4aa",
+   "source": "cwork/residue/fn_0820e4aa__0820e4aa.c",
+   "size": 4,
+   "leaf": false,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x082786cc",
+   "symbol": "fn_082786cc",
+   "source": "cwork/residue/fn_082786cc__082786cc.c",
+   "size": 4,
+   "leaf": false,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x082c0baa",
+   "symbol": "fn_082c0baa",
+   "source": "cwork/residue/fn_082c0baa__082c0baa.c",
+   "size": 4,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081e4ab8",
+   "symbol": "fn_081e4ab8",
+   "source": "cwork/residue/fn_081e4ab8__081e4ab8.c",
+   "size": 6,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08235d16",
+   "symbol": "fn_08235d16",
+   "source": "cwork/residue/fn_08235d16__08235d16.c",
+   "size": 6,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08235d54",
+   "symbol": "fn_08235d54",
+   "source": "cwork/residue/fn_08235d54__08235d54.c",
+   "size": 6,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08275394",
+   "symbol": "fn_08275394",
+   "source": "cwork/residue/fn_08275394__08275394.c",
+   "size": 6,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x082f7846",
+   "symbol": "fn_082f7846",
+   "source": "cwork/residue/fn_082f7846__082f7846.c",
+   "size": 6,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081e9376",
+   "symbol": "fn_081e9376",
+   "source": "cwork/residue/fn_081e9376__081e9376.c",
+   "size": 8,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0820e5f0",
+   "symbol": "fn_0820e5f0",
+   "source": "cwork/residue/fn_0820e5f0__0820e5f0.c",
+   "size": 8,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08281b34",
+   "symbol": "fn_08281b34",
+   "source": "cwork/residue/fn_08281b34__08281b34.c",
+   "size": 8,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0830547c",
+   "symbol": "fn_0830547c",
+   "source": "cwork/residue/fn_0830547c__0830547c.c",
+   "size": 8,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081fd30a",
+   "symbol": "fn_081fd30a",
+   "source": "cwork/residue/fn_081fd30a__081fd30a.c",
+   "size": 10,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0824ef98",
+   "symbol": "fn_0824ef98",
+   "source": "cwork/residue/fn_0824ef98__0824ef98.c",
+   "size": 10,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08281ee8",
+   "symbol": "fn_08281ee8",
+   "source": "cwork/residue/fn_08281ee8__08281ee8.c",
+   "size": 10,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x082d2e0c",
+   "symbol": "fn_082d2e0c",
+   "source": "cwork/residue/fn_082d2e0c__082d2e0c.c",
+   "size": 10,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081df5c0",
+   "symbol": "fn_081df5c0",
+   "source": "cwork/residue/fn_081df5c0__081df5c0.c",
+   "size": 12,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08235d64",
+   "symbol": "fn_08235d64",
+   "source": "cwork/residue/fn_08235d64__08235d64.c",
+   "size": 12,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08277480",
+   "symbol": "fn_08277480",
+   "source": "cwork/residue/fn_08277480__08277480.c",
+   "size": 12,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0828bd68",
+   "symbol": "fn_0828bd68",
+   "source": "cwork/residue/fn_0828bd68__0828bd68.c",
+   "size": 12,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081df5ce",
+   "symbol": "fn_081df5ce",
+   "source": "cwork/residue/fn_081df5ce__081df5ce.c",
+   "size": 14,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08282b40",
+   "symbol": "fn_08282b40",
+   "source": "cwork/residue/fn_08282b40__08282b40.c",
+   "size": 14,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08303ab0",
+   "symbol": "fn_08303ab0",
+   "source": "cwork/residue/fn_08303ab0__08303ab0.c",
+   "size": 14,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081d4bb8",
+   "symbol": "fn_081d4bb8",
+   "source": "cwork/residue/fn_081d4bb8__081d4bb8.c",
+   "size": 16,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0827bcec",
+   "symbol": "fn_0827bcec",
+   "source": "cwork/residue/fn_0827bcec__0827bcec.c",
+   "size": 16,
+   "leaf": false,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x083063fe",
+   "symbol": "fn_083063fe",
+   "source": "cwork/residue/fn_083063fe__083063fe.c",
+   "size": 16,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0827898c",
+   "symbol": "fn_0827898c",
+   "source": "cwork/residue/fn_0827898c__0827898c.c",
+   "size": 18,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08361208",
+   "symbol": "fn_08361208",
+   "source": "cwork/residue/fn_08361208__08361208.c",
+   "size": 18,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08239288",
+   "symbol": "fn_08239288",
+   "source": "cwork/residue/fn_08239288__08239288.c",
+   "size": 20,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x08302bc0",
+   "symbol": "fn_08302bc0",
+   "source": "cwork/residue/fn_08302bc0__08302bc0.c",
+   "size": 20,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0820c1e6",
+   "symbol": "fn_0820c1e6",
+   "source": "cwork/residue/fn_0820c1e6__0820c1e6.c",
+   "size": 22,
+   "leaf": false,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0833d9d8",
+   "symbol": "fn_0833d9d8",
+   "source": "cwork/residue/fn_0833d9d8__0833d9d8.c",
+   "size": 22,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0825c4bc",
+   "symbol": "fn_0825c4bc",
+   "source": "cwork/residue/fn_0825c4bc__0825c4bc.c",
+   "size": 24,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081cc200",
+   "symbol": "fn_081cc200",
+   "source": "cwork/residue/fn_081cc200__081cc200.c",
+   "size": 26,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x082b9878",
+   "symbol": "fn_082b9878",
+   "source": "cwork/residue/fn_082b9878__082b9878.c",
+   "size": 26,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x082e660c",
+   "symbol": "fn_082e660c",
+   "source": "cwork/residue/fn_082e660c__082e660c.c",
+   "size": 26,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0829b5de",
+   "symbol": "fn_0829b5de",
+   "source": "cwork/residue/fn_0829b5de__0829b5de.c",
+   "size": 28,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x081e934c",
+   "symbol": "fn_081e934c",
+   "source": "cwork/residue/fn_081e934c__081e934c.c",
+   "size": 30,
+   "leaf": true,
+   "group": "residue-batch1"
+  },
+  {
+   "address": "0x0834b5c0",
+   "symbol": "fn_0834b5c0",
+   "source": "cwork/residue/fn_0834b5c0__0834b5c0.c",
+   "size": 30,
+   "leaf": true,
+   "group": "residue-batch1"
+  }
+ ]
+}
