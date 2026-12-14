@@ -1,0 +1,44 @@
+{
+ "functions": [
+  {
+   "address": "0x0800854c",
+   "symbol": "boot_0800854c",
+   "size": 24,
+   "leaf": false,
+   "callees": [
+    "0x080084b4"
+   ],
+   "returns_value": true,
+   "source": "cwork/boot-ce/nat/boot_0800854c__0800854c.c",
+   "group": "boot-ce-nat"
+  },
+  {
+   "address": "0x0800b650",
+   "symbol": "boot_0800b650",
+   "size": 52,
+   "leaf": false,
+   "callees": [
+    "0x0800b5e8",
+    "0x0800b634"
+   ],
+   "returns_value": true,
+   "source": "cwork/boot-ce/nat/boot_0800b650__0800b650.c",
+   "group": "boot-ce-nat"
+  },
+  {
+   "address": "0x0800b7c8",
+   "symbol": "boot_0800b7c8",
+   "size": 64,
+   "leaf": false,
+   "callees": [
+    "0x0800a348",
+    "0x0800b5e8",
+    "0x0800b634",
+    "0x0800b7b8"
+   ],
+   "returns_value": true,
+   "source": "cwork/boot-ce/nat/boot_0800b7c8__0800b7c8.c",
+   "group": "boot-ce-nat"
+  }
+ ]
+}

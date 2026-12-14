@@ -1,0 +1,24 @@
+{
+ "functions": [
+  {
+   "address": "0x080065f4",
+   "symbol": "boot_080065f4",
+   "size": 576,
+   "leaf": false,
+   "callees": [],
+   "returns_value": true,
+   "source": "cwork/boot-ce/sim/boot_080065f4__080065f4.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08006834",
+   "symbol": "boot_08006834",
+   "size": 124,
+   "leaf": false,
+   "callees": [],
+   "returns_value": false,
+   "source": "cwork/boot-ce/sim/boot_08006834__08006834.c",
+   "group": "boot-ce-sim"
+  }
+ ]
+}

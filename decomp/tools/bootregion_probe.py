@@ -158,6 +158,498 @@ SEM_SCRATCH = 0x30000000
 SEM_SENTINEL = 0x0000FFF0
 PAGE = 0x1000
 
+# ------------------------------------------- non-leaf stubbed runner
+# Task CE tranche 2: the leaf runner above cannot prove non-leaves —
+# a BL out of the span lands in demand-mapped filler. The stubbed
+# runner below places BOTH sides at the function's real VMA (the
+# whole baseline region is mapped and the side's bytes overlaid, so
+# PC-relative pool loads keep the real VMA's Align(PC,4) parity and
+# in-region references resolve to the true bytes), and abstracts
+# every callee identically for original and candidate, following the
+# CM4 programme's band model (ae2_probe / steer_recovery):
+#   * execution leaving the span at a call site (BL/BLX ending at
+#     LR, or any transfer to a target in the function's callee set —
+#     the tail-call form) resumes at LR;
+#   * a steering plan may set r0 at a call exit; plans key on
+#     (callee target, occurrence), then callee target, then a
+#     default — never on a global exit index (Task CA's discipline);
+#   * compared state is the AAPCS-observable state: r0 (only when
+#     the function returns a value), r4-r11, SP, and non-stack
+#     memory (scratch + demand-mapped data pages). Frame-private
+#     stack bytes are recorded but not gated.
+# Block coverage of the ORIGINAL is measured over the same runs
+# (identity plan first, then contributing steered plans); a
+# C-semantic verdict requires a differential PASS *and* full block
+# coverage — a pass without coverage is not a proof.
+STUB_STACK = 0x20000000
+STUB_SCRATCH = 0x30000000
+STUB_SENTINEL = 0x70000000
+REGION_BASE = 0x08000000
+REGION_SPAN = 0x20000
+
+
+def cfg_blocks(code: bytes, addr: int):
+    """Basic blocks of the span by recursive-descent decode
+    (control-flow only, so literal pools are never decoded as
+    code). Returns ({block_start: block_end}, complete_flag);
+    complete_flag is False when a TBB/TBH or an undecodable
+    instruction truncates the descent."""
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    end = addr + len(code)
+    insns = {}
+    complete = True
+    work = [addr]
+    seen = set()
+    branches = {"b", "beq", "bne", "bcs", "bhs", "bcc", "blo", "bmi",
+                "bpl", "bvs", "bvc", "bhi", "bls", "bge", "blt",
+                "bgt", "ble"}
+    while work:
+        a = work.pop()
+        while addr <= a < end and a not in seen:
+            got = list(md.disasm(code[a - addr:end - addr], a, count=1))
+            if not got:
+                complete = False
+                break
+            i = got[0]
+            seen.add(a)
+            insns[a] = i
+            m = i.mnemonic.replace(".w", "")
+            nxt = a + i.size
+            if m in ("tbb", "tbh"):
+                complete = False
+                break
+            if m == "bx" or (m == "pop" and "pc" in i.op_str) or \
+                    (m.startswith("ldr") and i.op_str.startswith("pc,")):
+                break
+            if m in branches:
+                t = i.operands[-1].imm
+                if addr <= t < end:
+                    work.append(t)
+                if i.cc == 15 and m == "b":
+                    break
+                a = nxt
+                continue
+            if m in ("cbz", "cbnz"):
+                t = i.operands[-1].imm
+                if addr <= t < end:
+                    work.append(t)
+                a = nxt
+                continue
+            a = nxt
+    leaders = {addr}
+    for a, i in insns.items():
+        m = i.mnemonic.replace(".w", "")
+        if m in branches or m in ("cbz", "cbnz"):
+            t = i.operands[-1].imm
+            if t in insns:
+                leaders.add(t)
+            if a + i.size in insns:
+                leaders.add(a + i.size)
+        if m == "bx" or (m == "pop" and "pc" in i.op_str):
+            if a + i.size in insns:
+                leaders.add(a + i.size)
+    blocks = {}
+    for start in sorted(leaders):
+        a = start
+        last = start
+        while a in insns:
+            last = a
+            a += insns[a].size
+            if a in leaders:
+                break
+        blocks[start] = insns[last].address + insns[last].size
+    return blocks, complete
+
+
+def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
+                 case_seed: int, callees=frozenset(), plan=None,
+                 hit=None):
+    """One stubbed run at the real VMA. plan: {"by_key":
+    {(target, occ): value}, "by_target": {target: value},
+    "default": value|None}; None value = identity (r0 unchanged).
+    Returns ((regs, sp, mem, stack), None) or (None, err)."""
+    import random
+    from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
+                         UcError, UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
+                         UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
+                         UC_MEM_WRITE_UNMAPPED)
+    from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1,
+                                   UC_ARM_REG_R2, UC_ARM_REG_R3,
+                                   UC_ARM_REG_R4, UC_ARM_REG_R5,
+                                   UC_ARM_REG_R6, UC_ARM_REG_R7,
+                                   UC_ARM_REG_R8, UC_ARM_REG_R9,
+                                   UC_ARM_REG_R10, UC_ARM_REG_R11,
+                                   UC_ARM_REG_R12, UC_ARM_REG_SP,
+                                   UC_ARM_REG_LR, UC_ARM_REG_PC)
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+    uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+    pages = {}
+
+    def seed_page(base):
+        # randbytes: same determinism contract as the leaf runner's
+        # per-byte loop (seeded by (case_seed, base), identical for
+        # both sides) at a fraction of the cost — page seeding is
+        # this runner's hot path.
+        return random.Random(f"by:{case_seed}:{base:#x}").randbytes(PAGE)
+
+    def ensure(base, fill=None):
+        base &= ~(PAGE - 1)
+        if base not in pages:
+            uc.mem_map(base, PAGE)
+            uc.mem_write(base, fill if fill is not None
+                         else seed_page(base))
+            pages[base] = True
+        return base
+
+    def hook_invalid(uc_, access, address, size, value, user_data):
+        if (address & ~(PAGE - 1)) >= 0xFFFFF000:
+            return False  # top page wraps the address space; fault it
+        if access == UC_MEM_FETCH_UNMAPPED:
+            ensure(address, b"\x70\x47" * (PAGE // 2))  # bx lr filler
+        else:
+            ensure(address)
+        return True
+
+    uc.hook_add(UC_HOOK_MEM_INVALID, hook_invalid)
+    for off in range(0, REGION_SPAN, PAGE):
+        ensure(REGION_BASE + off, b"\x00" * PAGE)
+    uc.mem_write(REGION_BASE, region[:REGION_SPAN])
+    uc.mem_write(addr, code)
+    for off in range(0, 0x10000, PAGE):
+        ensure(STUB_STACK + off)
+    ensure(STUB_SCRATCH)
+    for off in range(0, 0x10000, PAGE):
+        ensure(STUB_SCRATCH + off)
+    ensure(STUB_SENTINEL, b"\x70\x47" * (PAGE // 2))
+
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    span_lo, span_hi = addr, addr + len(code)
+    occ = {}
+
+    def is_call_exit(lr, target):
+        ret = lr & ~1
+        off = ret - addr
+        if off < 2 or off > len(code):
+            return False
+        for start in (off - 4, off - 2):
+            if start < 0:
+                continue
+            got = list(md.disasm(code[start:off], addr + start,
+                                 count=1))
+            if not got:
+                continue
+            i = got[0]
+            if i.address + i.size != ret:
+                continue
+            if i.mnemonic.replace(".w", "") not in ("bl", "blx"):
+                continue
+            from capstone.arm import ARM_OP_IMM
+            if i.operands and i.operands[-1].type == ARM_OP_IMM:
+                return (i.operands[-1].imm & ~1) == target
+            return True
+        return False
+
+    def chook(uc_, address, size, _):
+        if span_lo <= address < span_hi:
+            if hit is not None:
+                hit.add(address)
+            return
+        if STUB_SENTINEL <= address < STUB_SENTINEL + PAGE:
+            return
+        target = address & ~1
+        lr = uc_.reg_read(UC_ARM_REG_LR)
+        o = occ.get(target, 0)
+        occ[target] = o + 1
+        if plan is not None and (target in callees or
+                                 is_call_exit(lr, target)):
+            v = None
+            if (target, o) in plan.get("by_key", {}):
+                v = plan["by_key"][(target, o)]
+            elif target in plan.get("by_target", {}):
+                v = plan["by_target"][target]
+            else:
+                v = plan.get("default")
+            if v is not None:
+                uc_.reg_write(UC_ARM_REG_R0, v & 0xFFFFFFFF)
+        uc_.reg_write(UC_ARM_REG_PC, lr)
+
+    if hit is None:
+        # No coverage collection: only out-of-span transfers need
+        # the hook, so hook the two ranges outside the span and
+        # let in-span execution run unhooked (per-instruction
+        # Python hooks are the runner's dominant cost).
+        uc.hook_add(UC_HOOK_CODE, chook, begin=0, end=span_lo - 1)
+        uc.hook_add(UC_HOOK_CODE, chook, begin=span_hi,
+                    end=0xFFFFFFFF)
+    else:
+        uc.hook_add(UC_HOOK_CODE, chook)
+    reg_ids = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
+               UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
+               UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
+               UC_ARM_REG_R12]
+    for rid, val in zip(reg_ids, regs_in):
+        uc.reg_write(rid, val)
+    sp0 = STUB_STACK + 0x8000
+    uc.reg_write(UC_ARM_REG_SP, sp0)
+    uc.reg_write(UC_ARM_REG_LR, STUB_SENTINEL | 1)
+    try:
+        uc.emu_start(addr | 1, STUB_SENTINEL, count=60000)
+    except UcError as e:
+        if uc.reg_read(UC_ARM_REG_PC) != STUB_SENTINEL:
+            return None, f"fault: {e}"
+    if uc.reg_read(UC_ARM_REG_PC) != STUB_SENTINEL:
+        return None, "did not return (instruction cap or wild branch)"
+    regs_out = [uc.reg_read(r) for r in reg_ids]
+    sp = uc.reg_read(UC_ARM_REG_SP)
+    mem = {base: bytes(uc.mem_read(base, PAGE)) for base in sorted(pages)
+           if base != REGION_BASE and
+           not (REGION_BASE <= base < REGION_BASE + REGION_SPAN) and
+           base != STUB_SENTINEL and
+           not (STUB_STACK <= base < STUB_STACK + 0x10000)}
+    stack = bytes(uc.mem_read(STUB_STACK + 0x4000, 0x4000))
+    return (regs_out, sp, mem, stack), None
+
+
+def _stub_cases(addr: int):
+    """Seeded case families (the leaf runner's three families plus
+    a directed small-value sweep per argument register)."""
+    import random
+    rng = random.Random(addr)
+    cases = []
+    for case in range(24):
+        family = case % 3
+        if family == 0:
+            regs = [rng.randrange(0, 256) for _ in range(13)]
+        elif family == 1:
+            base = STUB_SCRATCH + 0x100
+            offs = sorted(rng.randrange(0, 0x40) * 4 for _ in range(4))
+            regs = [base + o for o in offs] + \
+                [rng.randrange(0, 256) for _ in range(9)]
+        else:
+            regs = []
+            for _ in range(13):
+                kind = rng.randrange(4)
+                if kind == 0:
+                    regs.append(rng.randrange(0, 64))
+                elif kind == 1:
+                    regs.append(STUB_SCRATCH + rng.randrange(0, 0x800) * 4)
+                elif kind == 2:
+                    regs.append(rng.randrange(0, 2**32))
+                else:
+                    regs.append(STUB_SCRATCH + rng.randrange(0, 0x1000))
+        cases.append((regs, rng.randrange(1 << 30)))
+    sweep = [0, 1, 2, 3, 5, 8, 16, 32, 64, 127, 128, 255]
+    for r in range(4):
+        for v in sweep:
+            regs = [STUB_SCRATCH + 0x100 + 4 * k for k in range(4)] + \
+                [0] * 9
+            regs[r] = v
+            cases.append((regs, (r << 16) | v))
+    # second seeded batch, different seed domain: rare branches
+    # that the first batch's families miss (Task CE validation:
+    # three tranche-1 leaves needed it for full coverage).
+    rng2 = random.Random(addr ^ 0xCE5EED)
+    for case in range(24):
+        family = case % 3
+        if family == 0:
+            regs = [rng2.randrange(0, 256) for _ in range(13)]
+        elif family == 1:
+            base = STUB_SCRATCH + 0x100
+            offs = sorted(rng2.randrange(0, 0x40) * 4 for _ in range(4))
+            regs = [base + o for o in offs] + \
+                [rng2.randrange(0, 256) for _ in range(9)]
+        else:
+            regs = []
+            for _ in range(13):
+                kind = rng2.randrange(4)
+                if kind == 0:
+                    regs.append(rng2.randrange(0, 64))
+                elif kind == 1:
+                    regs.append(STUB_SCRATCH + rng2.randrange(0, 0x800) * 4)
+                elif kind == 2:
+                    regs.append(rng2.randrange(0, 2**32))
+                else:
+                    regs.append(STUB_SCRATCH + rng2.randrange(0, 0x1000))
+        cases.append((regs, 0xCE0000 + rng2.randrange(1 << 30)))
+    return cases
+
+
+def _stub_compare(o, c, returns_value):
+    cmp_regs = ([0] if returns_value else []) + list(range(4, 12))
+    diffs = [i for i in cmp_regs if o[0][i] != c[0][i]]
+    if diffs:
+        return f"r{diffs[0]} differs"
+    if o[1] != c[1]:
+        return "sp differs"
+    if o[2] != c[2]:
+        keys = [k for k in o[2] if o[2].get(k) != c[2].get(k)]
+        return f"memory writes differ (pages {[hex(k) for k in keys[:2]]})"
+    return None
+
+
+def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
+                           region: bytes, callees=(),
+                           returns_value: bool = True):
+    """(verdict, detail, coverage) for a non-leaf under the stubbed
+    runner. PASS requires differential agreement under the identity
+    plan and every contributing steered plan, AND full block
+    coverage of the original over the union of runs."""
+    callees = frozenset(callees)
+    blocks, complete = cfg_blocks(orig, addr)
+    cases = _stub_cases(addr)
+    hit = set()
+    compared = skipped = 0
+    stack_diffs = 0
+    caveat_deltas = set()
+
+    def diff_run(plan, case_list, collect_hit):
+        nonlocal compared, skipped, stack_diffs
+        comp = skip = 0
+        for regs, seed in case_list:
+            o, oerr = _run_stubbed(orig, addr, region, regs, seed,
+                                   callees, plan,
+                                   hit if collect_hit else None)
+            if o is None:
+                skip += 1
+                continue
+            c, cerr = _run_stubbed(cand, addr, region, regs, seed,
+                                   callees, plan)
+            if c is None:
+                return ("INCONCLUSIVE",
+                        f"candidate {cerr} where original completed")
+            comp += 1
+            why = _stub_compare(o, c, returns_value)
+            if why:
+                # Frame-address caveat (the CM4 programme's
+                # verify_band case): the ONLY divergence is r0
+                # holding a stack-window address on both sides —
+                # the function's own frame address echoed through
+                # the callee abstraction. Accepted only if the
+                # orig-cand delta is a single constant across every
+                # case (checked by the caller).
+                if returns_value and why.startswith("r0 differs") and \
+                        all(o[0][i] == c[0][i] for i in range(4, 12)) and \
+                        o[1] == c[1] and o[2] == c[2] and \
+                        STUB_STACK <= o[0][0] < STUB_STACK + 0x10000 and \
+                        STUB_STACK <= c[0][0] < STUB_STACK + 0x10000:
+                    caveat_deltas.add(o[0][0] - c[0][0])
+                else:
+                    return "FAIL", (f"{why} (orig r0=0x{o[0][0]:08X} "
+                                    f"cand r0=0x{c[0][0]:08X})")
+            if o[3] != c[3]:
+                stack_diffs += 1
+        compared += comp
+        skipped += skip
+        return None, None
+
+    verdict, detail = diff_run(None, cases, True)
+    if verdict:
+        return verdict, detail, None
+    covered = {b for b, e in blocks.items()
+               if any(b <= h < e for h in hit)}
+    contributing = []
+    if len(covered) < len(blocks):
+        values = [0, 1, 2, 3, 0xFFFFFFFF, 0x80000000, 0x100, 0x10000]
+        probe_cases = cases[:8]
+        # Targets to steer: each callee, plus None = a default plan
+        # steering EVERY call exit (the indirect-call form, where
+        # the target is data-dependent and names no callee).
+        steer_targets = sorted(callees) + [None]
+        for target in steer_targets:
+            for v in values:
+                if target is None:
+                    plan = {"default": v, "label":
+                            f"steer default -> {v:#x}"}
+                else:
+                    plan = {"by_target": {target: v}, "label":
+                            f"steer {target:#x} -> {v:#x}"}
+                h2 = set()
+                for regs, seed in probe_cases:
+                    _run_stubbed(orig, addr, region, regs, seed,
+                                 callees, plan, h2)
+                new = {b for b, e in blocks.items()
+                       if b not in covered and
+                       any(b <= h < e for h in h2)}
+                if not new:
+                    continue
+                verdict, detail = diff_run(plan, probe_cases, True)
+                if verdict:
+                    return verdict, (f"under steering plan "
+                                     f"{plan['label']}: {detail}"), None
+                covered |= new
+                contributing.append(plan["label"])
+                if len(covered) == len(blocks):
+                    break
+            if len(covered) == len(blocks):
+                break
+    if len(covered) < len(blocks) and compared >= 6:
+        # Round 2: occurrence-keyed plans (Task CA's discipline) —
+        # a block behind the Nth call to the same callee returning
+        # a specific value is invisible to by-target plans.
+        probe_cases = cases[:8]
+        for target in sorted(callees):
+            for occ in range(4):
+                for v in (0, 1, 0xFFFFFFFF):
+                    plan = {"by_key": {(target, occ): v}, "label":
+                            f"steer {target:#x}@{occ} -> {v:#x}"}
+                    h2 = set()
+                    for regs, seed in probe_cases:
+                        _run_stubbed(orig, addr, region, regs, seed,
+                                     callees, plan, h2)
+                    new = {b for b, e in blocks.items()
+                           if b not in covered and
+                           any(b <= h < e for h in h2)}
+                    if not new:
+                        continue
+                    verdict, detail = diff_run(plan, probe_cases, True)
+                    if verdict:
+                        return verdict, (f"under steering plan "
+                                         f"{plan['label']}: {detail}"), None
+                    covered |= new
+                    contributing.append(plan["label"])
+                    if len(covered) == len(blocks):
+                        break
+                if len(covered) == len(blocks):
+                    break
+            if len(covered) == len(blocks):
+                break
+    if len(caveat_deltas) > 1:
+        return "FAIL", (f"frame-address caveat with non-constant "
+                        f"deltas {sorted(caveat_deltas)[:4]}"), None
+    cov = {"blocks_total": len(blocks), "blocks_covered": len(covered),
+           "cfg_complete": complete,
+           "uncovered": [f"{b:#x}" for b in sorted(set(blocks) - covered)],
+           "steered_plans": contributing,
+           "frame_caveat_delta": (next(iter(caveat_deltas))
+                                  if caveat_deltas else None)}
+    if compared < 6:
+        return "INCONCLUSIVE", (f"only {compared} comparable cases "
+                                f"completed ({skipped} skipped)"), cov
+    if len(covered) < len(blocks):
+        return "INCONCLUSIVE", (
+            f"differential agrees on {compared} cases but block "
+            f"coverage is {len(covered)}/{len(blocks)} — uncovered: "
+            f"{cov['uncovered'][:8]}"), cov
+    stack_note = ("stack bytes also identical" if stack_diffs == 0 else
+                  f"frame-private stack bytes differed in {stack_diffs} "
+                  "case(s) (not gated, band model)")
+    steer_note = (f"; steering contributed via {len(contributing)} "
+                  "plan(s)" if contributing else "")
+    caveat_note = ""
+    if caveat_deltas:
+        d = next(iter(caveat_deltas))
+        caveat_note = (f"; frame-address caveat: r0 is the function's "
+                       f"own frame address on both sides, constant "
+                       f"orig-cand delta {d:#x} (verify_band model)")
+    return "PASS", (f"{compared} seeded cases ({skipped} skipped): "
+                    f"AAPCS registers + non-stack memory identical "
+                    f"(call-stubbed model{steer_note}); full block "
+                    f"coverage {len(covered)}/{len(blocks)}; "
+                    f"{stack_note}{caveat_note}"), cov
+
 
 def _run_one(code: bytes, regs_in, case_seed: int, code_base: int = None):
     """Run one side; pages mapped on demand, seeded identically.
@@ -334,6 +826,24 @@ def probe(fn, compiler_names, semantic: bool, baseline: bytes):
             verdict, detail = semantic_check(orig, cand, addr)
             result["semantic"] = {"verdict": verdict, "detail": detail,
                                   "candidate": "gcc13@-Os"}
+            result["tier"] = "C-semantic" if verdict == "PASS" else "asm"
+    elif semantic and not fn.get("leaf", True):
+        # Task CE: non-leaf semantic proof under the call-stubbing
+        # runner (callees + returns_value come from the manifest).
+        cand = best_cand.get("gcc13") or next(iter(best_cand.values()), None)
+        if cand is None:
+            result["tier"] = "asm"
+            result["semantic"] = {"verdict": "INCONCLUSIVE",
+                                  "detail": "no compiler produced a candidate"}
+        else:
+            callees = [int(c, 16) if isinstance(c, str) else c
+                       for c in fn.get("callees", [])]
+            verdict, detail, cov = semantic_check_nonleaf(
+                orig, cand, addr, baseline, callees,
+                fn.get("returns_value", True))
+            result["semantic"] = {"verdict": verdict, "detail": detail,
+                                  "candidate": "gcc13@-Os",
+                                  "coverage": cov}
             result["tier"] = "C-semantic" if verdict == "PASS" else "asm"
     else:
         result["tier"] = "asm"

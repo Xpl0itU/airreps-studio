@@ -98,6 +98,8 @@ boot_0800406c:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x040ff = 0xbd (first-capture choice 0x00 was wrong)
  */
+    /* boot_080040a4 (0x080040a4): C-semantic source at boot_080040a4.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_080040a4, "ax", %progbits
     .global boot_080040a4
     .type boot_080040a4, %function
@@ -144,6 +146,8 @@ boot_080040a4:
  * boot_08004104 — flash 0x08004104 (phys 0x04104), 16 bytes, non-leaf, calls 1.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08004104 (0x08004104): C-semantic source at boot_08004104.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_08004104, "ax", %progbits
     .global boot_08004104
     .type boot_08004104, %function
@@ -965,6 +969,8 @@ boot_080048c0:
  * boot_08004930 — flash 0x08004930 (phys 0x04930), 42 bytes, non-leaf, calls 1.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08004930 (0x08004930): C-semantic source at boot_08004930.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_08004930, "ax", %progbits
     .global boot_08004930
     .type boot_08004930, %function
@@ -1086,6 +1092,8 @@ boot_080049b0:
  * boot_08004a00 — flash 0x08004a00 (phys 0x04a00), 62 bytes, non-leaf, calls 2.
  * Tier asm-bytes (see file header).
  */
+    /* boot_08004a00 (0x08004a00): C-semantic source at boot_08004a00.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_08004a00, "ax", %progbits
     .global boot_08004a00
     .type boot_08004a00, %function

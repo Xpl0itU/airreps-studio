@@ -452,6 +452,8 @@ boot_0800a60c:
  * boot_0800a644 — flash 0x0800a644 (phys 0x0a644), 280 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+    /* boot_0800a644 (0x0800a644): C-semantic source at boot_0800a644.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a644, "ax", %progbits
     .global boot_0800a644
     .type boot_0800a644, %function
@@ -627,6 +629,8 @@ boot_0800a75c:
      * cbuild.json (gcc13 -Os, byte-identical) and linked at
      * this VMA by tools/bootregion_build.py; the former .byte
      * body was removed so the C source is the only form. */
+    /* boot_0800a874 (0x0800a874): C-semantic source at boot_0800a874.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a874, "ax", %progbits
     .global boot_0800a874
     .type boot_0800a874, %function

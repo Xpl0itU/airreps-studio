@@ -121,6 +121,8 @@ boot_0800c008:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x0c0ff = 0x60 (first-capture choice 0x00 was wrong)
  */
+    /* boot_0800c0e0 (0x0800c0e0): C-semantic source at boot_0800c0e0.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800c0e0, "ax", %progbits
     .global boot_0800c0e0
     .type boot_0800c0e0, %function

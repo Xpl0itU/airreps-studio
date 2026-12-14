@@ -1,0 +1,31 @@
+{
+ "functions": [
+  {
+   "address": "0x080049b0",
+   "symbol": "boot_080049b0",
+   "size": 80,
+   "leaf": false,
+   "callees": [
+    "0x08004930",
+    "0x0800495a"
+   ],
+   "returns_value": true,
+   "source": "cwork/boot-ce/sim/boot_080049b0__080049b0.c",
+   "group": "boot-ce-sim"
+  },
+  {
+   "address": "0x08005dc6",
+   "symbol": "boot_08005dc6",
+   "size": 130,
+   "leaf": false,
+   "callees": [
+    "0x080045e0",
+    "0x08005118",
+    "0x08005658"
+   ],
+   "returns_value": true,
+   "source": "cwork/boot-ce/sim/boot_08005dc6__08005dc6.c",
+   "group": "boot-ce-sim"
+  }
+ ]
+}

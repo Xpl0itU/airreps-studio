@@ -630,7 +630,7 @@ class Sim:
                 return [f"if ({cond}) goto L{t:08x};"]
             return [f"if ({cond}) return r0;"]
         if m in ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
-                 "ittte"):
+                 "ittte", "itete", "ittee", "ittet"):
             return ["_itfN = fN; _itfZ = fZ; _itfC = fC; _itfV = fV;"]
         if m in ("nop", "yield", "dmb", "dsb", "isb", "cpsid", "cpsie",
                  "sev", "wfe", "wfi"):
@@ -1115,7 +1115,8 @@ class Nat:
             out.extend(wrap(self.call(i)))
             return
         if m in ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
-                 "ittte", "nop", "yield", "dmb", "dsb", "isb", "cpsid",
+                 "ittte", "itete", "ittee", "ittet", "nop", "yield",
+                 "dmb", "dsb", "isb", "cpsid",
                  "cpsie", "sev", "wfe", "wfi"):
             return
         if m == "mrs":

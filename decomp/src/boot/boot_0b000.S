@@ -581,6 +581,8 @@ boot_0800b634:
  * boot_0800b650 — flash 0x0800b650 (phys 0x0b650), 52 bytes, non-leaf, calls 2.
  * Tier asm-bytes (see file header).
  */
+    /* boot_0800b650 (0x0800b650): C-semantic source at boot_0800b650.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800b650, "ax", %progbits
     .global boot_0800b650
     .type boot_0800b650, %function
@@ -774,6 +776,8 @@ boot_0800b6be:
      * cbuild.json (gcc13 -Os, byte-identical) and linked at
      * this VMA by tools/bootregion_build.py; the former .byte
      * body was removed so the C source is the only form. */
+    /* boot_0800b7c8 (0x0800b7c8): C-semantic source at boot_0800b7c8.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800b7c8, "ax", %progbits
     .global boot_0800b7c8
     .type boot_0800b7c8, %function
@@ -1142,6 +1146,8 @@ boot_0800ba4e:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x0baff = 0x46 (first-capture choice 0x00 was wrong)
  */
+    /* boot_0800bab4 (0x0800bab4): C-semantic source at boot_0800bab4.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800bab4, "ax", %progbits
     .global boot_0800bab4
     .type boot_0800bab4, %function

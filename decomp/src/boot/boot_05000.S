@@ -135,6 +135,8 @@ boot_08005170:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x051ff = 0x91 (first-capture choice 0x00 was wrong)
  */
+    /* boot_080051ec (0x080051ec): C-semantic source at boot_080051ec.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_080051ec, "ax", %progbits
     .global boot_080051ec
     .type boot_080051ec, %function

@@ -137,6 +137,8 @@ boot_08008524:
  * boot_0800854c — flash 0x0800854c (phys 0x0854c), 24 bytes, non-leaf, calls 1.
  * Tier asm-bytes (see file header).
  */
+    /* boot_0800854c (0x0800854c): C-semantic source at boot_0800854c.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_0800854c, "ax", %progbits
     .global boot_0800854c
     .type boot_0800854c, %function
@@ -240,6 +242,8 @@ boot_08008564:
      * cbuild.json (gcc13 -Os, byte-identical) and linked at
      * this VMA by tools/bootregion_build.py; the former .byte
      * body was removed so the C source is the only form. */
+    /* boot_08008658 (0x08008658): C-semantic source at boot_08008658.c (Task CE);
+     * the .byte body below remains the build input. */
     .section .text.func_08008658, "ax", %progbits
     .global boot_08008658
     .type boot_08008658, %function

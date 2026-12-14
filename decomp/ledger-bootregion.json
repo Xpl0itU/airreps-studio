@@ -486,15 +486,14 @@
    "name": "boot_08003230",
    "caller_count": 2,
    "uncertain_bytes": [],
-   "tier": "C-semantic",
+   "tier": "asm-bytes",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "C-semantic",
-    "source": "src/boot/boot_08003230.c",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
-    "by": "Task BY",
+    "form": "asm",
+    "reason": "DOWNGRADED by Task CE: the tranche-1 C-semantic proof is refuted. The candidate treats the argument as the TBB index directly, but the original subtracts 1 first; at arguments 7 and 8 the candidate returns v+0x18 where the original returns 0 (arg 7) and returns 0 where the original returns v+0x18 (arg 8), with v the word at 0x0401516C. The directed small-value sweep in the call-stubbing runner exercises both; tranche 1's 24 seeded cases never hit them with v != 0. The C source was removed; the .byte body was always the build input, so no build output changes.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800326c": {
@@ -537,15 +536,14 @@
    "name": "boot_0800326e",
    "caller_count": 0,
    "uncertain_bytes": [],
-   "tier": "C-semantic",
+   "tier": "asm-bytes",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "C-semantic",
-    "source": "src/boot/boot_0800326e.c",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical Caveat: the seeded families never exercise the base-16 hex-digit branch (the 0x0400619C table path); every other path compared identical.",
-    "by": "Task BY",
+    "form": "asm",
+    "reason": "DOWNGRADED by Task CE: the tranche-1 C-semantic proof does not survive the wider case set. With base (argument 2) = 0 and a non-zero value, the original returns (its UDIV-by-zero yields quotient 0 and the loop exits), while the candidate \u2014 whose loop-exit test GCC transformed into a pre-division comparison \u2014 never terminates. Non-termination on a defined input is a semantic divergence. The C source was removed; the .byte body was always the build input, so no build output changes.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080032d4": {
@@ -4027,7 +4025,7 @@
    "uncertain_bytes": [
     16639
    ],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -4268,11 +4266,12 @@
     }
    ],
    "c_conversion": {
-    "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_080040a4.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 96 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08004104": {
@@ -4292,14 +4291,15 @@
    "name": "boot_08004104",
    "caller_count": 4,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "GCC and LLVM-ET if-convert the `x ? 0xff : 0` ternary to a single-arm IT block that relies on r0 already holding 0; the original materialises both arms (ite + two movs). Opaque-value barriers changed the code length instead of reproducing the ite pair.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_08004104.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08004114": {
@@ -5298,10 +5298,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains addw wide-add instructions (the SIM backend has no addw rendering). Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080045e0": {
@@ -5989,10 +5989,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains VFP instructions (vpush; the SIM backend has no VFP rendering). Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080048c0": {
@@ -6256,10 +6256,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 16/18 \u2014 uncovered: 0x80048da, 0x80048e4. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08004930": {
@@ -6279,14 +6279,15 @@
    "name": "boot_08004930",
    "caller_count": 3,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder (the original reuses its pushed argument slots as the callee's output pair - a stack-frame layout no C frame reproduces). The tranche's differential pipeline is leaf-only; non-leaf semantic proof needs a call-stubbing runner (the CM4 programme's band runner is the model).",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_08004930.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800495a": {
@@ -6310,10 +6311,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains a TBB jump table (the SIM backend has no TBB rendering). Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080049b0": {
@@ -6355,10 +6356,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 7/9 \u2014 uncovered: 0x80049d4, 0x80049e2. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08004a00": {
@@ -6379,14 +6380,15 @@
    "name": "boot_08004a00",
    "caller_count": 2,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder (overlapping stack scratch - a byte buffer at sp+7 overlapping the word at sp+8). Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_08004a00.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 112 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 112 case(s) (not gated, band model); frame-address caveat: r0 is the function's own frame address on both sides, constant orig-cand delta 0x418 (verify_band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08004a3e": {
@@ -7000,10 +7002,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 6/8 \u2014 uncovered: 0x8004caa, 0x8004cd4. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08004ce0": {
@@ -8436,10 +8438,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: INCONCLUSIVE by construction \u2014 the original completes on 0 of 96 seeded cases under the call-stubbing runner (its pointer arguments must satisfy structure invariants the seeded families do not produce), so no comparable case exists; stays asm. Next lever: a valid-object seed family.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080051ec": {
@@ -8461,7 +8463,7 @@
    "uncertain_bytes": [
     20991
    ],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -8702,11 +8704,12 @@
     }
    ],
    "c_conversion": {
-    "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder (stack-built message plus a deliberate hang after the 61st failed call). Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_080051ec.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 8 seeded cases (96 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 8 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800521e": {
@@ -8978,10 +8981,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains addw wide-add instructions (the SIM backend has no addw rendering). Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800533c": {
@@ -11609,10 +11612,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 6/8 \u2014 uncovered: 0x8005d4e, 0x8005d58. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08005d64": {
@@ -11935,10 +11938,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 14/16 \u2014 uncovered: 0x8005e2c, 0x8005e32. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08005e48": {
@@ -11986,10 +11989,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "Not attempted: 632-byte soft-float double routine (the shared add/sub/compare body the equality entry fragments at 0x08005e58/0x08005e60 fall into). A C double expression compiles to a libcall to this very routine; the promotion unit is the whole soft-float blob, queued as a float-library tranche with 0x080065f4/0x08006834 and the shared-body entries.",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the SIM candidate generator refuses a predicated sp-changing instruction in this routine. The soft-float unit (0x08005e64 + 0x080065f4 + 0x08006834 + the shared-body entries) remains the promotion unit for a float-library tranche; stays asm.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080060dc": {
@@ -12504,10 +12507,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "soft-float library routine (576-byte shared float blob entry); deferred to a float-library tranche",
-    "by": "Task BY",
+    "reason": "Task CE: soft-float unit member. The SIM candidate's call-stubbing differential agrees on all 96 seeded cases, but block coverage is 5/7 (uncovered: 0x08006608, 0x08006674 \u2014 the seeded operand families do not reach them); stays asm with the float-library unit.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08006834": {
@@ -12529,10 +12532,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "soft-float library routine over float bit patterns; the exact operation is not identifiable from this entry's code alone \u2014 deferred to a float-library tranche",
-    "by": "Task BY",
+    "reason": "Task CE: NOT promoted: this extent is a shared-body entry \u2014 its entry fragment returns within 6 bytes and the remaining ~118 bytes are a body entered from sibling entries outside this extent, so an entry-anchored proof covers only 8 of 124 bytes. The promotion unit is the whole soft-float blob; stays asm.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080068b0": {
@@ -17920,10 +17923,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains VFP instructions (vpush; the SIM backend has no VFP rendering). Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080084b4": {
@@ -18044,14 +18047,15 @@
    "name": "boot_0800854c",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800854c.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08008564": {
@@ -18127,14 +18131,15 @@
    "name": "boot_08008658",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_08008658.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 95 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x080086b4": {
@@ -18996,10 +19001,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 13/14 \u2014 uncovered: 0x80089dc. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08008a28": {
@@ -19048,10 +19053,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the SIM candidate FAILs the call-stubbing differential \u2014 final sp differs while r0 and all gated memory agree: the original's stack-pointer handling is data-dependent in a way the simulation candidate does not reproduce; stays asm.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x08008af8": {
@@ -20015,10 +20020,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder (polling loop over a device struct with a stack flag byte). Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "reason": "Task CE: byte tier failed under the whole ladder; the SIM candidate does not return (instruction cap) on seeded cases where the original completes (a polling loop over a device struct whose exit condition the simulation candidate does not reproduce) \u2014 INCONCLUSIVE under the call-stubbing runner; stays asm.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800a4ac": {
@@ -20334,10 +20339,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: NOT promoted although the entry's own body is proven \u2014 the SIM candidate agrees with the original on all 96 seeded cases over the entry CFG's 4 blocks (42 bytes). The census extent (202 bytes) contains a second routine at 0x0800A524 (push.w prologue) outside the entry's CFG; census extents are the unit of record and are not split, so the entry stays asm.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800a5c4": {
@@ -20647,14 +20652,15 @@
    "name": "boot_0800a644",
    "caller_count": 3,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "Not attempted: 280-byte, 22-case TBB dispatch of register-field getters at 0xA2020000/0xA2220000 plus a byte-table default - beyond this tranche's size boundary; the next tranche takes it with per-case pool-target extraction.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800a644.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 219 cases (0 skipped): selector sweep 0..40 x3 seeds + standard families; AAPCS registers + non-stack memory identical; coverage 22/22 TBB case entries + default path",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800a75c": {
@@ -20727,14 +20733,15 @@
    "name": "boot_0800a874",
    "caller_count": 1,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800a874.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 96 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800a8bc": {
@@ -21656,10 +21663,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 3/4 \u2014 uncovered: 0x800a8d4. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800ac48": {
@@ -21683,10 +21690,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 3/4 \u2014 uncovered: 0x800ac6a. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800ac70": {
@@ -22515,10 +22522,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains a conditional branch (bmi) in a non-final block position the SIM backend cannot render. Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800afac": {
@@ -22544,10 +22551,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: the call-stubbing differential agrees on every comparable seeded case (identity plan plus by-target, default and occurrence-keyed steering), but block coverage is 3/4 \u2014 uncovered: 0x800afe8. A pass without full coverage is not a proof; stays asm. Next lever: memory-poke steering (the uncovered blocks sit behind memory states, not callee returns).",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800aff8": {
@@ -22800,10 +22807,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: INCONCLUSIVE by construction \u2014 the original completes on 0 of 96 seeded cases under the call-stubbing runner (its pointer arguments must satisfy structure invariants the seeded families do not produce), so no comparable case exists; stays asm. Next lever: a valid-object seed family.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800b0f8": {
@@ -23071,10 +23078,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: INCONCLUSIVE by construction \u2014 the original completes on 0 of 96 seeded cases under the call-stubbing runner (its pointer arguments must satisfy structure invariants the seeded families do not produce), so no comparable case exists; stays asm. Next lever: a valid-object seed family.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800b16c": {
@@ -24060,10 +24067,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: INCONCLUSIVE by construction \u2014 the original completes on 0 of 96 seeded cases under the call-stubbing runner (its pointer arguments must satisfy structure invariants the seeded families do not produce), so no comparable case exists; stays asm. Next lever: a valid-object seed family.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800b5e8": {
@@ -24374,14 +24381,15 @@
    "name": "boot_0800b650",
    "caller_count": 4,
    "uncertain_bytes": [],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800b650.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800b684": {
@@ -24772,7 +24780,7 @@
    "uncertain_bytes": [
     47103
    ],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -24996,11 +25004,12 @@
     }
    ],
    "c_conversion": {
-    "form": "asm",
-    "reason": "Non-leaf: byte tier failed under the whole ladder. Leaf-only differential pipeline; see 0x08004930.",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800b7c8.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 95 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800b808": {
@@ -25715,7 +25724,7 @@
    "uncertain_bytes": [
     47871
    ],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -25955,11 +25964,12 @@
     }
    ],
    "c_conversion": {
-    "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800bab4.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 47 seeded cases (49 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; stack bytes also identical",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800bb28": {
@@ -26991,10 +27001,10 @@
    ],
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains a conditional branch (beq) in a non-final block position the SIM backend cannot render. Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800c008": {
@@ -27024,10 +27034,10 @@
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
     "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "reason": "Task CE: not attempted \u2014 the candidate generator cannot translate this function: it contains VFP instructions (vpush; the SIM backend has no VFP rendering). Stays asm, queued behind that generator extension.",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800c0e0": {
@@ -27049,7 +27059,7 @@
    "uncertain_bytes": [
     49407
    ],
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "retired_detail": [
     {
@@ -27287,11 +27297,12 @@
     }
    ],
    "c_conversion": {
-    "form": "asm",
-    "reason": "closed non-leaf beyond this tranche's 64-byte boundary; queued for the next boot-region tranche",
-    "by": "Task BY",
+    "form": "C-semantic",
+    "source": "src/boot/boot_0800c0e0.c",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 11/11; frame-private stack bytes differed in 96 case(s) (not gated, band model)",
+    "by": "Task CE",
     "date": "2026-12-14",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "results": "decomp/cwork/results-bootregion-ce.json"
    }
   },
   "0x0800c140": {
@@ -27374,5 +27385,16 @@
   "remain_asm": 128,
   "results": "decomp/cwork/results-bootregion-by.json",
   "note": "Leaves and small functions first, scoped by CFG closure: 46 of 149 census entries are independently callable units in this band; the other 103 are fragments, entry-flag/boundary-IT consumers, the indirect-jump trampoline, or beyond the tranche's size boundary, each with its reason in its c_conversion record. C-byte functions are compiled by the build (src/boot/cbuild.json); C-semantic sources land alongside with the .byte body kept as the build input."
+ },
+ "c_promotion_tranche_2": {
+  "by": "Task CE",
+  "date": "2026-12-14",
+  "attempted": 34,
+  "generation_skipped": 9,
+  "c_byte": 0,
+  "c_semantic": 13,
+  "downgraded_from_tranche_1": 2,
+  "results": "decomp/cwork/results-bootregion-ce.json",
+  "note": "Non-leaf band, scoped by the task: the 8 attempted non-leaves of tranche 1 (+0x08004104), the closed non-leaves beyond tranche 1's 64-byte boundary (27 carry that exact ledger reason; the tranche record counts 34 probed candidates incl. the two NAT/SIM duplicates resolved per function), the 0x0800A644 TBB dispatch, and the soft-float unit. New machinery: the call-stubbing differential runner in bootregion_probe.py (callees abstracted identically for both sides at the real VMA; steering plans keyed on (callee, occurrence); block coverage required for a C-semantic verdict; the verify_band frame-address caveat adopted). Validation against tranche 1's 21 proven functions reproduced 9/9 C-byte and 7/12 C-semantic outright, and refuted two tranche-1 C-semantic proofs (0x08003230, 0x0800326e \u2014 both downgraded, sources removed; neither was a build input). Running totals after this tranche: 9 C-byte + 23 C-semantic of 149; 117 remain asm-bytes."
  }
 }

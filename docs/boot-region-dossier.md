@@ -920,3 +920,110 @@ float-library unit; (4) the fragment families only as whole
 parent extents. The register-residue asm records are accepted
 at this tier — they are the strict model working as designed,
 not mistranslations.
+
+### 9.3 C promotion, tranche 2 — the non-leaf band (Task CE, 2026-12-14)
+
+The follow-up §9.2 queued has run. Population: the 8 non-leaves
+tranche 1 attempted and failed for lack of a call-stubbing runner
+(plus 0x08004104, whose failure was codegen shape), the 27 closed
+non-leaves beyond tranche 1's 64-byte boundary, the 0x0800A644
+dispatch, and the soft-float unit — 40 functions addressed, 31
+probed with candidates, 9 blocked at candidate generation.
+
+**The runner.** `bootregion_probe.py` gained a call-stubbing
+differential (the CM4 band runner is the model): both sides run
+at the function's real VMA over the mapped baseline region, so
+PC-relative pool loads keep the real VMA's alignment parity;
+execution leaving the span at a call site — a BL/BLX ending at
+LR, or any transfer to a target in the function's callee set
+(the tail-call form) — resumes at LR with callees abstracted
+identically for original and candidate. Steering plans set r0
+at a call exit and key on (callee, occurrence), then callee,
+then a default (the indirect-call form), never on a global exit
+index. Compared state is the AAPCS-observable state (r0 when
+the function returns a value, r4–r11, SP, non-stack memory;
+frame-private stack bytes recorded, not gated), and a
+C-semantic verdict requires differential agreement *and* full
+basic-block coverage of the original — including the
+verify_band frame-address caveat (r0 = the function's own frame
+address on both sides with one constant orig−cand delta),
+which 0x08004A00 needed. Candidates came from the CM4
+programme's band generator rebound to the boot baseline
+(`gen_bootregion_ce.py`; the SIM register-file backend, the NAT
+backend where its schemas fit, one hand-written candidate);
+one generator bug was fixed on the way (the SIM/NAT backends'
+IT-mnemonic lists missed `itete`/`ittee`/`ittet`).
+
+**Validation — and two tranche-1 refutations.** Tranche 1's 21
+proven functions were re-probed through the new runner first:
+9/9 C-byte reproduced at the byte tier; 7/12 C-semantic pass
+outright with full coverage; 3 (0x08003174, 0x08003F3E,
+0x08008524) agree differentially on all 96 cases but are
+coverage-incomplete under this runner's stricter case set —
+their tranche-1 proofs stand. Two do not: **0x08003230 is
+refuted** (the candidate treats the argument as the TBB index
+directly; the original subtracts 1 first — at arguments 7 and 8
+the candidate's results are swapped, a case tranche 1's seeded
+families never hit with the table word non-zero), and
+**0x0800326e diverges on a degenerate input** (base 0: the
+original's UDIV-by-zero lets its loop exit; the candidate's
+transformed loop condition never terminates). Both are
+downgraded to asm-bytes in the ledger with the refutations
+recorded, and their C sources are removed. Neither was a build
+input (C-semantic sources never are), so the region gate is
+unmoved — but the proofs were wrong, and the ledger now says so.
+
+**Results: 13 new C-semantic, 0 C-byte.** Of tranche 1's 8
+attempted non-leaves, 6 are promoted (0x08004930, 0x08004A00 —
+via the frame-address caveat, constant delta 0x418 —
+0x080051EC, 0x0800854C, 0x0800B650, 0x0800B7C8), plus
+0x08004104. Of the closed non-leaves, 5 are promoted
+(0x080040A4, 0x08008658, 0x0800A874, 0x0800BAB4, 0x0800C0E0).
+0x0800A644 is promoted on its dedicated proof
+(`boot_ce_a644.py`): the TBB table decodes to 22 case entries
+(cases 0–13 and 18–21 read base 0xA2020000, cases 14–17 base
+0xA2220000, each extracting a bit field; the default path
+returns a byte from 0x04015000 + index + 0x17E for indices
+22–30), and the hand-written candidate agrees on 219 cases
+with coverage measured as 22/22 case entries + the default
+path. No candidate in the tranche byte-matched under any
+compiler (byte rates: GCC 13.2.1 0/34, GCC 15.2.1 0/32,
+LLVM-ET 19.1.5 0/32 probed candidates) — for call-bearing
+functions the byte tier stays as out of reach as the CM4 band
+found it. Sources land in `decomp/src/boot/`; the .byte bodies
+stay as the build input. Full records:
+`decomp/cwork/results-bootregion-ce.json`.
+
+**What stayed asm, and why (each recorded per function).**
+9 functions agree differentially on every comparable case but
+leave 1–2 blocks unexercised (the blocks sit behind memory
+states, not callee returns — the named next lever is
+memory-poke steering); 4 complete on 0 of 96 seeded cases and
+need a valid-object seed family; 2 candidates are genuinely
+defective (0x0800A47C does not return where the original
+completes; 0x08008A2A's final SP differs); 2 were rejected on
+the extent-unit rule — 0x0800A4FA's entry body is proven but
+its census extent contains a second routine at 0x0800A524,
+and 0x08006834 is a shared-body entry whose entry fragment
+returns in 6 bytes (an entry-anchored proof would cover 8 of
+124 bytes). The soft-float unit does not close: 0x080065F4
+agrees everywhere but covers 5/7 blocks, and the generator
+refuses 0x08005E64 (a predicated sp-changing instruction), so
+the unit stays together for a float-library tranche. 8 closed
+non-leaves were never attempted because the generator cannot
+render them yet: TBB (0x0800495A), addw (0x08004114,
+0x0800521E), VFP (0x080045E0, 0x08006BA8, 0x0800C008), and
+conditional branches in non-final block positions (0x0800ACF8,
+0x0800BB28) — the generator-extension list for the next
+tranche, alongside the fragment families, which still only
+move as whole parent extents.
+
+**Running total: 9 C-byte + 23 C-semantic of 149; 117 remain
+asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS** (byte-identical to the
+re-capture and the reconstruction, with the tranche's sources
+in place and the two downgraded sources removed); the
+no-dependency grep is clean (the capture is named only by the
+sanctioned verify comparison, the intake/retirement tools,
+the ledger's provenance record, and this dossier); the
+emulator bootregion tests pass 3/3.

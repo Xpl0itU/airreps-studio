@@ -368,8 +368,6 @@ boot_080031fc:
  * boot_08003230 — flash 0x08003230 (phys 0x03230), 60 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    /* boot_08003230 (0x08003230): C-semantic source at boot_08003230.c (Task BY);
-     * the .byte body below remains the build input. */
     .section .text.func_08003230, "ax", %progbits
     .global boot_08003230
     .type boot_08003230, %function
@@ -418,8 +416,6 @@ boot_0800326c:
  * boot_0800326e — flash 0x0800326e (phys 0x0326e), 102 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
-    /* boot_0800326e (0x0800326e): C-semantic source at boot_0800326e.c (Task BY);
-     * the .byte body below remains the build input. */
     .section .text.func_0800326e, "ax", %progbits
     .global boot_0800326e
     .type boot_0800326e, %function
