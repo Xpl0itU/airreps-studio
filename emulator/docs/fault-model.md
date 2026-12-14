@@ -1554,14 +1554,23 @@ symbolised build or a hardware trace.
    physical part (Task BO proved no host route exists).
    Loaded into the machine's store, the genuine boot
    proceeds on genuine state past the line-501 wall.
-2. **[genuine-path] Settle the AB15/"2000" verify.** With
-   genuine factory state loaded, re-run: if the verify
-   passes, mechanism (i) held and the road continues; if it
-   still parks, the missing piece is provisioning state or
-   a load step, to be characterised via the verify caller's
-   chain and the by-name search's contract. The item's
-   bytes already exist in the image — the gap is state,
-   not content.
+2. **[settled by Task BQ — emulator-side] The AB15/"2000"
+   verify needs no genuine state.** Both of BP's candidate
+   mechanisms are refuted (see the Task BQ section below):
+   the refusal traces to two emulator defects — the CM4
+   flash store's flat image mapping (the NVDM segment is
+   not at its mover destination, so NVDM init scans erased
+   bytes and the by-name directory is never built) and a
+   one-byte over-deposit in the modelled storage-read
+   completion (which corrupts the directory entry of
+   exactly the last item in each unit — "2000" among
+   them). With both corrected, init's own scan indexes the
+   image's items and the verify passes on the image alone.
+   Neither fix is landed yet: the placement fix moves the
+   genuine trajectory, so it lands with its own re-pin.
+   The security registers (item 1) remain the only
+   genuine-evidence blocker, and they precede the verify
+   on the genuine path regardless.
 3. **[genuine-path] Complete host-init.** The remaining
    chain steps run to the init task's end; identify the
    completion marker (chain return, task exit, or a state
@@ -1580,6 +1589,137 @@ symbolised build or a hardware trace.
    unimplemented** and fails loud (UndefinedInstruction);
    no observed trajectory on either core configuration
    executes it.
+
+## Task BQ — the AB15/"2000" verify, dissected (2026-12-14)
+
+Task BP left the verify with two inseparable mechanisms —
+(i) genuine factory data gates/stages the item earlier in
+the chain, (ii) first-boot/factory provisioning state an
+update image doesn't carry — and classified it "not a
+modelled-interface gap". Dissection (static disassembly of
+the whole NVDM module + labelled synthetic-state runs,
+including a scratch harness with a corrected flash map;
+nothing below re-bases any pin) settles it differently:
+**neither mechanism holds. The refusal is two stacked
+emulator defects, both class (b).** BP's classification is
+superseded: the failing lookup is indeed refused inside
+the firmware's RAM structures, but those structures were
+built from bytes the emulator's flash store misplaced —
+the gap was one layer below the search.
+
+**The machinery, mapped.** The by-name path is: verify
+0x081D4CD8 → by-ID shim 0x81E6474 (formats the ID with
+"%X", group "AB15") → worker 0x81E7B60
+(`search_data_item_by_name`; −4 when the search core's
+result word is negative) → search core 0x81E69B4 →
+per-area find 0x81E672C. Two corrections to BP's record:
+0x81E6504 is not a flash find — it is a parameter
+validator, and it is never entered because every
+boot-path caller of the core passes the flag that skips
+validation; and 0x81E672C never scans flash — it walks a
+**RAM directory** (600 entries × 5 bytes per area:
+marker 0xFC, unit, offset-within-unit, hash byte of
+group‖name) and only reads a flash item header after a
+marker+hash hit. The area table (context 0x14230368,
+table at 0x1420B678) is filled once by register_areas
+0x81E62B0 from boot-registry records: area 0 = registry
+region 7 (flash phys 0x7F0000, 0x10000 bytes — the blank
+area host-init later formats), area 1 = registry region
+15 (phys 0x408000, 0x20000 bytes — **the FOTA image's
+NVDM segment; the AB15 records live here**). The
+directory is populated by exactly one path: the per-unit
+walker 0x81E7D54, called from NVDM init's post-scan pass
+for each unit the scan left unclosed. The "2000" record
+itself: 20-byte header at NVDM segment offset **0x9FCA**
+(BP's 0x9FD0 is header+6), unit 9 of area 1, serial 222,
+data `01 FF 00 00 68 10` at 0x9FE8 — one of 320 AB15
+records, all state 0xFC, all names unique.
+
+**Defect 1 — the CM4 flash store misplaces the segments.**
+`machine.ts` maps the unpacked raw image linearly from
+`IMAGE_XIP_BASE` (0x08122000), a base chosen so the CM4
+segment lines up with its mover destination. The other
+segments do not line up: the store holds the NVDM
+segment at XIP 0x08367000 while the firmware addresses
+it at its mover destination 0x08408000, which reads back
+erased (0xFF) — as does the ROFS window (firmware
+0x0846F000, store 0x08387000). (The true layout is
+already documented in `cpu.ts`'s EVIDENCED_REGIONS and
+is what the MemoryMap path uses; only the CM4 byte path
+uses the flat approximation.) Consequence chain, all
+watch-proven in the unmodified emulator: NVDM init's
+unit scan reads 0xFF state bytes for all 48 units of
+both areas — for area 1 it should see the stock
+segment's 0xE0 (units 0–13) / 0xFE (units 14–31) states,
+which is exactly what Task BN's static parse of the
+segment found; BN's parse was correct, the in-emulator
+scan simply never saw those bytes. Every unit takes the
+repair path and is closed unpopulated; the walker never
+runs (0 hits in the whole boot); both directories stay
+600/600 free entries; find_in_area therefore reports
+not-found for every key at identical cost — BP's bench
+result, fully explained. No factory byte gates anything
+in this chain and no write-side pass is missing: the
+firmware-side machinery to index the item exists and
+runs at every boot.
+
+**Defect 2 — the modelled storage read over-deposits by
+one byte.** In the scratch harness (segment-accurate
+flash map patched in at runtime, exploration only), the
+scan sees the real segment, the walker runs for area 1's
+14 data units and builds all 320 entries (used count
+320) — and the verify *still* fails. The 14 entries for
+exactly the **last item of each unit** — "2000"
+included — are built with marker byte 0xFF instead of
+0xFC (their other four fields are correct), so the find
+skips them. Watchpoints on the walker's stack header
+copy show why: during the 0xFC case's checksum stage, a
+storage-read completion (the sysram bounded-read
+service) deposits **three** bytes at the 2-byte
+trailing-checksum read's destination (walker sp+46):
+the two checksum bytes plus the flash byte that follows
+them, which lands on the header copy's byte 0 (sp+48) —
+the byte the entry builder later copies verbatim as the
+entry's marker. Mid-unit, that following byte is the
+next item's 0xFC header byte, so the overwrite is
+invisible; for the last item of a unit it is the 0xFF
+padding byte, and the entry is born free. On real
+hardware a 2-byte read deposits 2 bytes: the firmware's
+buffer layout (the 2-byte buffer sits immediately below
+the header copy) is only sound under byte-exact
+deposits, and a shipping firmware whose factory-config
+chain verifies "2000" at every boot could not survive
+the contrary. The over-deposit is therefore the
+modelled storage path's doing — its exact model site
+(the operation-block completion length) is characterised
+behaviourally but not yet isolated to one code site.
+
+**Verdict and what the verify needs.** Mechanism (i):
+refuted — no gating condition on factory data exists
+anywhere in the search/init chain; the chain is purely
+mechanical once the scan reads real bytes. Mechanism
+(ii): refuted — no provisioning pass is required; with
+both defects corrected, init's own scan+walk indexes the
+image's items and the search finds AB15/"2000" with
+size 6. **The exact genuine state the verify needs:
+none beyond the loaded image.** The genuine-evidence
+list does not gain an entry; the security registers
+remain its only member, and on the genuine path they
+still stand in front of the verify.
+
+**Landing decision.** Neither fix is landed by this
+task. The placement fix changes init's scan behaviour
+across instructions ~2.7M–7.1M (the walker does real
+work), and a scratch genuine-state run with the
+placement correction parks at instruction 7,819,877
+instead of the pinned 9,936,039 — the genuine pins move,
+so per the standing rule the fixes land in a follow-up
+task that owns the re-pin, with this section as its
+evidence pack. The synthetic trajectory under the
+scratch harness (park 7,882,022 — the same verify assert,
+reached earlier because init now does real work, with
+defect 2 still keeping "2000" unfindable) is exploration
+only and pins nothing.
 
 ## Tests
 
