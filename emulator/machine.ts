@@ -127,7 +127,25 @@ export class Ab1571Machine implements Bus {
    * flat bench path is defined on the S865-layout image it uses.
    */
   private imageXipBase = IMAGE_XIP_BASE;
-  private flashOverlay = new Map<number, Uint8Array>(); // page index -> 4 KiB
+  /**
+   * Segment-accurate flash placement (Task BR, defect 1): when an
+   * image is loaded through loadImage(), each segment's bytes are
+   * served at the segment's own mover destination — the layout
+   * loadAb157xImage / cpu.ts's EVIDENCED_REGIONS already document —
+   * instead of the flat raw-offset mapping the byte path used
+   * before, which lined up only the CM4 segment (base chosen for
+   * it) and left NVDM ~0xA9000 below the address the firmware
+   * addresses it at (0x08408000) and ROFS likewise shifted, so
+   * both read back erased (docs/fault-model.md, Task BQ). Null on
+   * the flat paths (bootRawFlat / a directly assigned rawImage —
+   * the function-bench mode), which keep the flat mapping they are
+   * defined on. Phys offsets not covered by any segment read as
+   * erased flash, as do the masked-alias addresses below
+   * FLASH_XIP_BASE (no observed trajectory reads segment content
+   * through the alias; it keeps its historical erased read).
+   */
+  private flashSegments: { phys: number; length: number; rawOff: number }[] | null = null;
+  private flashOverlay = new Map<number, Uint8Array>(); // phys page index -> 4 KiB
   // Flash phys [0, 0x14000): the registry page + first-stage
   // bootloader. No FOTA package contains it (every mover destination
   // is >= 0x14000), so by default it reads back as erased flash —
@@ -339,6 +357,11 @@ export class Ab1571Machine implements Bus {
     // loadAb157xImage guarantees segments[1] is the CM4 application.
     const cm4Seg = img.segments[1];
     this.imageXipBase = (FLASH_XIP_BASE + cm4Seg.dstAddress - cm4Seg.unpackedOffset) >>> 0;
+    // Segment-accurate placement for the byte path (Task BR):
+    // every segment served at its own mover destination.
+    this.flashSegments = img.segments.map((s) => ({
+      phys: s.dstAddress >>> 0, length: s.length, rawOff: s.unpackedOffset,
+    }));
     this.flashOverlay.clear();
     return img;
   }
@@ -360,6 +383,7 @@ export class Ab1571Machine implements Bus {
   bootRawFlat(raw: Uint8Array): void {
     this.rawImage = raw;
     this.imageXipBase = IMAGE_XIP_BASE; // flat path: the S865-layout assumption it is defined on
+    this.flashSegments = null; // flat path: no segment placement (see flashSegments)
     this.flashOverlay.clear();
     this.core.resetAt(CM4_ENTRY, CM4_INITIAL_SP);
     this.core.vtor = 0;
@@ -394,16 +418,26 @@ export class Ab1571Machine implements Bus {
     if (this.bootRegionImage && addr >= 0x08000000 && addr < 0x08014000) {
       return this.bootRegionImage[addr - 0x08000000];
     }
-    const off = (addr - this.imageXipBase) >>> 0;
+    const phys = (addr - FLASH_XIP_BASE) >>> 0;
     // Fast path (Task BE): with no overlay pages the Map lookup can
-    // only miss, so go straight to the raw image. Same result.
+    // only miss, so go straight to the backing store. Same result.
     if (this.flashOverlay.size !== 0) {
-      const page = Math.floor(off / 4096);
-      const ov = this.flashOverlay.get(page);
-      if (ov) return ov[off % 4096];
+      const ov = this.flashOverlay.get(phys >>> 12);
+      if (ov) return ov[phys & 0xfff];
     }
     const raw = this.rawImage;
-    if (!raw || off >= raw.length) return 0xff;
+    if (!raw) return 0xff;
+    if (this.flashSegments && addr >= FLASH_XIP_BASE) {
+      // Segment-accurate placement (Task BR): the byte at its
+      // segment's mover destination; a phys offset no segment
+      // covers reads as erased flash.
+      for (const s of this.flashSegments) {
+        if (phys >= s.phys && phys < s.phys + s.length) return raw[s.rawOff + (phys - s.phys)];
+      }
+      return 0xff;
+    }
+    const off = (addr - this.imageXipBase) >>> 0;
+    if (off >= raw.length) return 0xff;
     return raw[off];
   }
 
@@ -424,11 +458,26 @@ export class Ab1571Machine implements Bus {
         return v >>> 0;
       }
       const raw = this.rawImage;
-      const off = (addr - this.imageXipBase) >>> 0;
-      if (raw && off + size <= raw.length) {
-        let v = 0;
-        for (let i = 0; i < size; i++) v |= raw[off + i] << (8 * i);
-        return v >>> 0;
+      if (raw && this.flashSegments && addr >= FLASH_XIP_BASE) {
+        // Segment-accurate placement (Task BR): a range wholly
+        // inside one segment reads from that segment's raw slice;
+        // anything else falls back to the per-byte path.
+        const phys = (addr - FLASH_XIP_BASE) >>> 0;
+        for (const s of this.flashSegments) {
+          if (phys >= s.phys && phys + size <= s.phys + s.length) {
+            const o = s.rawOff + (phys - s.phys);
+            let v = 0;
+            for (let i = 0; i < size; i++) v |= raw[o + i] << (8 * i);
+            return v >>> 0;
+          }
+        }
+      } else if (raw) {
+        const off = (addr - this.imageXipBase) >>> 0;
+        if (off + size <= raw.length) {
+          let v = 0;
+          for (let i = 0; i < size; i++) v |= raw[off + i] << (8 * i);
+          return v >>> 0;
+        }
       }
     }
     let v = 0;
@@ -436,15 +485,15 @@ export class Ab1571Machine implements Bus {
     return v >>> 0;
   }
   private flashWriteByte(addr: number, v: number): void {
-    const off = (addr - this.imageXipBase) >>> 0;
-    const page = Math.floor(off / 4096);
+    const phys = (addr - FLASH_XIP_BASE) >>> 0;
+    const page = phys >>> 12;
     let ov = this.flashOverlay.get(page);
     if (!ov) {
       ov = new Uint8Array(4096);
-      for (let i = 0; i < 4096; i++) ov[i] = this.flashByte((this.imageXipBase + page * 4096 + i) >>> 0);
+      for (let i = 0; i < 4096; i++) ov[i] = this.flashByte((FLASH_XIP_BASE + page * 4096 + i) >>> 0);
       this.flashOverlay.set(page, ov);
     }
-    ov[off % 4096] = v & 0xff;
+    ov[phys & 0xfff] = v & 0xff;
   }
 
   private ramRead(buf: Uint8Array, off: number, size: 1 | 2 | 4): number {

@@ -110,6 +110,20 @@
  *     firmware's designed response to an unprogrammed
  *     module, and every pin below stands unchanged. See
  *     docs/fault-model.md (Task BN addendum).
+ *   - Task BR: both of Task BQ's emulator defects are fixed.
+ *     The flash store is segment-accurate (machine.ts), so the
+ *     NVDM scan reads the real segment and the by-name
+ *     directory is built in full (320 entries, marker 0xFC —
+ *     asserted below); and the core's hint/IT decode is
+ *     corrected (cm4.ts), which removes the storage-read
+ *     over-deposit that corrupted each unit's last directory
+ *     entry AND the handler's fake "WFI park" (the halfword
+ *     at 0x082676CE is ITTTE EQ, not a WFI). The boot reaches
+ *     the same line-501 assert earlier (7,809,092) and then
+ *     stays in the UsageFault context's poll loop until the
+ *     cycle budget ends — the furthest-point pins below are
+ *     the budget-bound totals, re-pinned with reasons inline.
+ *     See docs/fault-model.md (Task BR addendum).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -164,7 +178,7 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x08000210, 4).value).toBe(0x4d4d5544);
   });
 
-  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, furthest point is the fatal-assert park (Tasks AZ/BI/BK/BM)", () => {
+  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, NVDM directory fully built, furthest point is the fatal assert (Tasks AZ/BI/BK/BM, re-pinned by BR)", () => {
     const m = bootedMachine();
     m.addBreak(0x081e5a68, 16); // registry search entries
     m.addBreak(0x08267e20, 4); // assert entry
@@ -188,10 +202,15 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // sixteen entries in total.
     const searches = m.breakHits.filter((h) => h.pc === 0x081e5a68);
     expect(searches.length).toBe(16);
-    expect(searches[0].instructions).toBe(1_421_852);
+    // First two searches at 1,421,857 / 1,421,904 (Task BR:
+    // +5 over the AZ/BK-era pins — the corrected IT-block
+    // executions in bring-up reach the same searches five
+    // instructions later; the searches themselves are
+    // unchanged in count, key and callers).
+    expect(searches[0].instructions).toBe(1_421_857);
     expect(searches[0].regs[0]).toBe(3);
     expect(searches[0].regs[14]).toBe(0x081e5c03);
-    expect(searches[1].instructions).toBe(1_421_899);
+    expect(searches[1].instructions).toBe(1_421_904);
     expect(searches[1].regs[14]).toBe(0x081e5c2b);
     // The storage probe completed (Task BK): the descriptor's
     // limit word holds the matched geometry's total (0x800000),
@@ -207,6 +226,19 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // (line 501, in the NVDM segment scan) pinned below —
     // not at the searches, which all succeed.
     expect(m.breakCount(0x08267e20)).toBe(1);
+
+    // The NVDM by-name directory for area 1 (RAM2 0x1420C468,
+    // 600 entries x 5 bytes) is fully built (Task BR): the
+    // scan reads the real segment through the segment-
+    // accurate flash store, the per-unit walker runs for the
+    // 14 data units, and all 320 item entries carry the
+    // live marker 0xFC — including each unit's last item,
+    // whose entry the storage-read over-deposit (Task BQ
+    // defect 2, the core's ITT EQ misdecode in the memcpy
+    // tail) used to leave born-free at 0xFF.
+    for (let e = 0; e < 320; e++) {
+      expect(m.read(0x1420c468 + e * 5, 1).value).toBe(0xfc);
+    }
 
     // All nine type-2 channel sends completed (AH4 milestone kept).
     expect(m.breakCount(0x081d10bc)).toBe(9);
@@ -274,10 +306,29 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // Every qualitative pin is unchanged: same assert, same
     // fault event, same park address/context, host-init
     // entry count 1, log-level byte 4.
+    // RE-PINNED by Task BR (both of Task BQ's defects landed):
+    // (1) the CM4 flash store is segment-accurate, so the
+    // scan above now reads the REAL segment — every unit
+    // takes its data path instead of the erased-byte repair
+    // path, the per-unit walker runs and builds the by-name
+    // directory (pinned below: all 320 entries carry marker
+    // 0xFC) — and the same line-501 assert is reached
+    // ~2.1M instructions earlier, at 7,809,092. The two
+    // search pins above moved +5 with the corrected IT
+    // executions in bring-up. (2) The handler's "WFI park"
+    // was the core's hint-decode defect (the ITTTE EQ at
+    // 0x082676CE misread as a WFI); the handler now completes
+    // its crash-record work and the core remains in the
+    // UsageFault context in the poll loop at flash
+    // 0x081CBC7C until the 120M-cycle budget ends — the
+    // furthest point is budget-bound at 66,135,342
+    // instructions, pc 0x081CBC80, ipsr 6. Same assert, same
+    // single fault event, host-init entry count 1, log-level
+    // byte 4. See docs/fault-model.md (Task BR addendum).
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.halted).toBe("wfi");
-    expect(m.core.instructions).toBe(9_936_039);
-    expect(m.core.pc).toBe(0x082676d0);
+    expect(m.core.halted).toBeNull();
+    expect(m.core.instructions).toBe(66_135_342);
+    expect(m.core.pc).toBe(0x081cbc80);
     expect(m.core.ipsr).toBe(6);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].exc).toBe(6);

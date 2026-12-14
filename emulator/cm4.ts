@@ -666,15 +666,26 @@ export class Cm4Core {
       if (top === 0xbf) {
         const imm8 = hw & 0xff;
         if (imm8 === 0) { this.cycles += 1; return; } // NOP
-        const hint = imm8 & 0xf;
-        if (((imm8 >> 4) & 0xf) === 0 && hint >= 1 && hint <= 4) {
+        if ((imm8 & 0xf) === 0) {
+          // Hint space: the hint selector is imm8[7:4] and
+          // imm8[3:0] is zero (NOP=0x00 handled above, YIELD=0x10,
+          // WFE=0x20, WFI=0x30, SEV=0x40). Only WFI has an effect
+          // in this core; the rest are NOPs. (Task BR: the
+          // previous decode took the selector from the LOW nibble
+          // with firstcond==0, which ate every IT whose firstcond
+          // is EQ and whose mask is 1..4 — ITT EQ (mask 4) and
+          // the ITTT/ITTTT forms were silently dropped so their
+          // blocks ran unconditionally, and ITTTE EQ (mask 3)
+          // was misread as hint 3 and halted the core with a fake
+          // "wfi". The NVDM directory corruption of Task BQ and
+          // the fault handler's early park both traced to this.)
           this.cycles += 1;
-          if (hint === 3) { // WFI
+          if (imm8 === 0x30) { // WFI
             this.halted = "wfi"; this.faultInfo = `WFI at 0x${pc0.toString(16)}`;
           }
           return;
         }
-        // IT
+        // IT: imm8 = firstcond[3:0] : mask[3:0], mask != 0.
         this.itState = imm8;
         this.cycles += 1; return;
       }

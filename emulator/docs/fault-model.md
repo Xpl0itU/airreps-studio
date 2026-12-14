@@ -1554,21 +1554,24 @@ symbolised build or a hardware trace.
    physical part (Task BO proved no host route exists).
    Loaded into the machine's store, the genuine boot
    proceeds on genuine state past the line-501 wall.
-2. **[settled by Task BQ — emulator-side] The AB15/"2000"
-   verify needs no genuine state.** Both of BP's candidate
-   mechanisms are refuted (see the Task BQ section below):
-   the refusal traces to two emulator defects — the CM4
-   flash store's flat image mapping (the NVDM segment is
-   not at its mover destination, so NVDM init scans erased
-   bytes and the by-name directory is never built) and a
-   one-byte over-deposit in the modelled storage-read
-   completion (which corrupts the directory entry of
-   exactly the last item in each unit — "2000" among
-   them). With both corrected, init's own scan indexes the
-   image's items and the verify passes on the image alone.
-   Neither fix is landed yet: the placement fix moves the
-   genuine trajectory, so it lands with its own re-pin.
-   The security registers (item 1) remain the only
+2. **[FIXED by Task BR] The AB15/"2000" verify needs no
+   genuine state.** Both of BP's candidate mechanisms are
+   refuted (see the Task BQ section below): the refusal
+   traced to two emulator defects — the CM4 flash store's
+   flat image mapping (the NVDM segment was not at its
+   mover destination, so NVDM init scanned erased bytes
+   and the by-name directory was never built) and a
+   one-byte over-deposit in the storage-read completion
+   path (which corrupted the directory entry of exactly
+   the last item in each unit — "2000" among them). Both
+   fixes are landed (Task BR addendum below): the flash
+   store is segment-accurate, the over-deposit is fixed
+   at its true site (the CM4 core's hint/IT decode, not
+   the peripheral model), the directory builds in full,
+   and the verify passes on the image alone — confirmed
+   in the synthetic-state survey, where the verify's
+   success accessor runs after every verify entry. The
+   security registers (item 1) remain the only
    genuine-evidence blocker, and they precede the verify
    on the genuine path regardless.
 3. **[genuine-path] Complete host-init.** The remaining
@@ -1584,7 +1587,11 @@ symbolised build or a hardware trace.
    under synthetic state**, and no deeper synthetic probing
    is planned: hand-staging the item would manufacture the
    very state under study. The survey method stays
-   genuine-inputs-or-labelled-fill.
+   genuine-inputs-or-labelled-fill. (Task BR update: the
+   verify now passes under synthetic state — see the Task
+   BR addendum below; what follows it there is recorded
+   in that addendum as exploration, and the standing
+   rule is unchanged.)
 6. **[noted, not blocking] USAD8 (0xFB77) remains
    unimplemented** and fails loud (UndefinedInstruction);
    no observed trajectory on either core configuration
@@ -1721,6 +1728,147 @@ reached earlier because init now does real work, with
 defect 2 still keeping "2000" unfindable) is exploration
 only and pins nothing.
 
+## Task BR — both BQ defects landed; the re-pin (2026-12-14)
+
+**Defect 1 (flash placement) — fixed in machine.ts.** The
+machine now records the loaded image's segment table
+(`flashSegments`: mover destination, raw offset, length,
+from `loadAb157xImage`'s own parse) and the flash byte
+path serves each segment at its destination: NVDM reads
+at its firmware address 0x08408000, ROFS at 0x0846F000,
+CM4/DSP0 unchanged (their destinations coincide with the
+flat map). Physical offsets no segment covers read 0xFF;
+the boot-region overlay keeps its precedence; the page
+overlay is keyed by physical page so a program through
+any alias lands in the segment that owns the offset.
+Consumers audited: `bootRawFlat` (the SIV bench) and the
+benches that assign `rawImage` directly keep the flat
+fallback (no segment table recorded); the DSP attach in
+soc.ts slices the raw image itself and never used this
+path; cli.ts and phase3-instrument.ts use `loadImage`
+and get the corrected layout. With this fix alone the
+genuine mapped boot halted at instruction 7,819,877 —
+exactly Task BQ's scratch prediction.
+
+**Defect 2 (over-deposit) — the site was the CM4 core,
+not the peripheral model.** Isolation chain, all in the
+genuine mapped boot with defect 1 fixed: the area-1
+directory held exactly 14 corrupt entries (marker 0xFF,
+one per data unit, each the unit's last item); the
+per-unit walker (0x081E7D54) runs once per unit with a
+constant stack frame; a watchpoint on the first corrupt
+entry's marker byte caught a size-1 store at sysram
+0x04000442 depositing the flash byte after the checksum
+onto the header copy's byte 0. The sysram code there is
+an optimised memcpy; its small-size tail guards the
+third byte with `cmp r2,#3` + `itt eq`. Running those
+verbatim bytes on the core with r2=2 reproduced the
+over-copy synthetically: the flags after the compare
+were correct (EQ false), but the `itt eq` (imm8 0x04)
+left the core's IT state untouched — the block ran
+unconditionally. **Root cause: the 0xBF hint/IT decode
+in cm4.ts took the hint selector from imm8's LOW nibble
+and required firstcond==0, so every IT whose firstcond
+is EQ and whose mask is 1..4 was misdecoded** — mask 4
+(ITT EQ) and mask 2/1 (ITTT/ITTTT EQ) were eaten as
+reserved "hints" and dropped (blocks ran
+unconditionally: the over-deposit), and mask 3 was
+misread as hint 3 = WFI and halted the core. Model 7's
+deposit was never wrong: `opComputeResponse` deposits
+exactly the receive length at the window offset (pinned
+by peripherals.test.ts throughout). The fix decodes the
+hint space by imm8's HIGH nibble (only reached when the
+low nibble is 0): imm8 0x30 is WFI, 0x10/0x20/0x40 and
+the reserved selectors are NOPs, imm8 0x00 is NOP;
+everything else is an IT and loads the IT state.
+Pinned synthetically in cm4.test.ts with the verbatim
+memcpy tail (copies exactly len bytes for len 1/2/3),
+the ITE/ITTTE encodings (0xBF0C/0xBF03 — T/E arms follow
+the flags), and the genuine hints (0xBF30 still halts;
+YIELD/WFE/SEV stay NOPs).
+
+**The handler's "WFI park" was this same defect.** The
+halting halfword at flash 0x082676CE is 0xBF03 = ITTTE
+EQ inside the assert/fault handler's crash-record
+function (0x082676AC) — three conditional loads and one
+conditional-not load — misread as hint 3. Every
+"parked in the handler's WFI" pin since Task AZ
+(0x082676D0 mapped / 0x08265AA8 S605 erased / the
+MemManage counterpart in the erased S865 boot) was the
+core halting on that misdecode. With the decode fixed
+the handler completes its crash-record work, returns,
+and the core remains in the exception context in a poll
+loop at flash 0x081CBC7C — it walks a table of firmware
+objects, spinning on per-object status words that
+nothing updates once the scheduler is dead (not a
+peripheral wait; on hardware presumably ended by
+watchdog reset or a debugger — the machine's watchdog
+model is off by default and its register base is
+unknown). All furthest points below are therefore
+budget-bound totals, not halt points.
+
+**New genuine pins (with reasons).** Mapped S865
+(bootregion.test.ts): the scan now reads the real
+segment — every unit takes its data path, the walker
+builds the directory in full (the test now asserts all
+320 area-1 entries carry marker 0xFC, including each
+unit's last item — the defect-2 proof at boot level) —
+and the same line-501 security-register assert is
+entered at instruction 7,809,092 (was 9,925,169; the
+scan does real work instead of 48 repair passes). The
+two search(3) pins moved +5 (1,421,857 / 1,421,904) on
+corrected IT executions in bring-up; descriptor, probe,
+sends (9), host-init count (1), level byte (4), the
+single fault event (exc 6 at 0xFFFFFFF1) are unchanged.
+Budget end: 66,135,342 instructions, pc 0x081CBC80,
+ipsr 6, halted null. Erased S865 (cm4.test.ts): the
+erased configuration DOES move — not through the flash
+store (its registry fault precedes any segment read)
+but through the IT fix in the handler path: 20M-cycle
+window 11,204,134 instructions, halted null; 120M
+furthest point 67,454,134, pc 0x081CBC80, ipsr 5, the
+same single MemManage fault on 0x1C20B608. Erased S605:
+67,455,108 instructions / 120,000,001 cycles, pc
+0x081CBC7E (the same poll loop, adjacent instruction),
+ipsr 5, fault pins unchanged.
+
+**Synthetic-state survey (EXPLORATION, no pins).** With
+both fixes and `useSyntheticFactoryState()`: the
+factory-config chain's four readers pass their checked
+reads; channel sends reach 11; the AB15/"2000" verify
+is entered four times and **passes** — its success
+accessor (0x81E63E0) runs after every entry, including
+the "2000" verify (entered at instruction 9,305,137,
+accessor at 9,318,099). Host-init then continues ~360K
+instructions to a NEW wall: an NVDM-module assert at
+line 452 (assert entry LR 0x081E85DB, strings
+0x0601B1CD/0x0601B203, "NVDM" on the stack) at
+instruction 9,665,632 — the checked-storage helper's
+assert reached from a new call site during post-verify
+host-init work; not dissected further here (the survey
+method stays genuine-inputs-or-labelled-fill, and this
+wall sits behind invented state by construction). The
+run then ends in the same exception-context poll loop
+through a 600M-cycle budget; Phase-3 suspects stay
+0/0/0; no steady state is reached. One assert, one
+fault event (the deliberate 0xFFFFFFF1 store).
+
+**Custom-firmware gate.** `build_custom_firmware.py
+--check` passes (package hashes match the committed
+manifest; the in-build boot-trace gate — custom trace
+identical in full to stock — passes under the new
+core). The manifest's recorded traces moved with the
+core and were regenerated by a full build: all three
+models now record the erased CLI boot as
+budget-bound at the 50M-cycle budget (S865 28,079,134
+instructions, pc 0x81CBC80; S705 28,077,895, pc
+0x81CBC82; S605 28,080,108, pc 0x81CBC7E — the same
+poll loop in each image) with custom == stock per
+model. **All three package
+SHA-256s are unchanged** (S865 c02c74f3…, S705
+d202a61f…, S605 3c8cc312…): the build inputs did not
+move, only the emulator observing them did.
+
 ## Tests
 
 cm4.test.ts asserts: divide-by-zero in both CCR configurations,
@@ -1738,11 +1886,16 @@ directions at both destination parities, even-destination VDIV,
 odd-destination VMUL/VADD, odd-destination VCMP), a boot that
 passes the former peripheral wall and crosses BT-stack bring-up
 (no assert entry, one fault event, engine in use), the pinned
-AH4 furthest point as re-pinned by Task AZ (the run halts at
-insn 1,439,079; the registry-search MemManage fault on
-0x1C20B608; level byte 4; parked in the MemManage handler's
-WFI park at flash 0x082676D0 after its block-1 GPT delay
-completed), and the watchpoint/breakpoint
+AH4 furthest point as re-pinned by Task AZ and again by
+Task BR (the "WFI park" was the core's ITTTE misdecode —
+see the Task BR addendum; the run is now budget-bound at
+67,454,134 instructions in the handler-context poll loop
+at flash 0x081CBC80, ipsr 5; the registry-search
+MemManage fault on 0x1C20B608 and level byte 4 are
+unchanged), the Task BR synthetic regressions (the
+verbatim sysram memcpy tail copying exactly len bytes;
+ITE/ITTTE EQ decoded as IT, not hints; the genuine hint
+encodings unchanged), and the watchpoint/breakpoint
 debug tooling (scatter-copy watch hits; the search entry's, the
 trampoline's, the init entry's and the arming call's instruction,
 return address and arguments, pinning the AH4 ordering).
@@ -1773,33 +1926,41 @@ the second GPT block's counter advancing under model 1.
 Escalation and lockup remain exercised by the fault-injection
 tests; the stock boot no longer reaches them.
 bootregion.test.ts pins the Task AU mapped configuration as
-advanced by Tasks AZ, BI, BK, BM and BN: setBootRegion length validation,
+advanced by Tasks AZ, BI, BK, BM, BN and BR: setBootRegion length validation,
 erased-by-default reads vs mapped registry reads (slot 3 base
 0x081CA000 at phys 0x9C, terminator magic at phys 0x210), and
 the boot acceptance — descriptor built=1 / count=11 /
 registered keys 6, the first two search(3) hits at insns
-1,421,852 and 1,421,899 (sixteen searches in total), nine channel
+1,421,857 and 1,421,904 (sixteen searches in total; +5 by
+Task BR), nine channel
 sends, host-init entered once with log-level byte 4, the
 storage probe's completion (descriptor limit 0x800000, ops and
 context populated, gate state byte 0, ID cell EF 60 17),
 exactly one assert entry (the line-501 wall: Task BM
 placed it in the NVDM segment scan; Task BN characterised
 it as the factory-config reader's verdict on the blank
-security-register space — the pins are unchanged), the single
+security-register space; Task BR moved its entry to
+instruction 7,809,092 — the scan now reads the real
+segment — with the qualitative pins unchanged), all 320
+area-1 directory entries carrying marker 0xFC (Task BR),
+the single
 fault event at address 0xFFFFFFF1 (the assert handler's
-deliberate crash store), and the furthest-point pin (halted
-in WFI at 9,936,039 instructions, pc 0x082676D0, ipsr 6 —
-re-pinned by Task BP after the swallowed-`bls.w` decoder
-fix; see the Task BP section above).
+deliberate crash store), and the furthest-point pin
+(budget-bound at 66,135,342 instructions in the
+UsageFault-context poll loop, pc 0x081CBC80, ipsr 6 —
+re-pinned by Task BR; the former WFI park was the core's
+ITTTE misdecode, see the Task BR addendum).
 cm4.test.ts also pins the Task BL S605 placement and boot:
 the loaded S605 image serves the Reset_Handler's first word
 at 0x081CA000 and the real 0xD005 halfword at CM4+0x3B0
 (not the DSP0 bytes the pre-fix base served there), the
 boot reaches main (0x0825FE90) with no faults, and the
-erased-configuration furthest point is pinned (1,447,659
-instructions, cycle 2,653,399, the search probe fault on
-0x1C20B460 at 0x081E5ABA, halted in WFI at pc 0x08265AA8,
-ipsr 5).
+erased-configuration furthest point is pinned as
+re-pinned by Task BR (67,455,108 instructions, cycle
+120,000,001, the search probe fault on 0x1C20B460 at
+0x081E5ABA, budget-bound in the handler-context poll
+loop at pc 0x081CBC7E, ipsr 5 — the former WFI park was
+the same ITTTE misdecode as on S865).
 factoryState.test.ts pins the Task BO affordance's
 mechanics only: off by default (security-register store
 all 0xFF, syntheticFactoryState flag clear), the

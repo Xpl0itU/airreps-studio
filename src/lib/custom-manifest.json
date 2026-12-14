@@ -148,16 +148,16 @@
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 1439079,
-     "cycles": 2639877,
-     "stopReason": "wfi",
-     "pc": "0x82676d0"
+     "instructions": 28079134,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x81cbc80"
     },
     "bootTraceStock": {
-     "instructions": 1439079,
-     "cycles": 2639877,
-     "stopReason": "wfi",
-     "pc": "0x82676d0"
+     "instructions": 28079134,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x81cbc80"
     }
    }
   },
@@ -207,16 +207,16 @@
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 1429064,
-     "cycles": 2624276,
-     "stopReason": "wfi",
-     "pc": "0x8263948"
+     "instructions": 28077895,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x81cbc82"
     },
     "bootTraceStock": {
-     "instructions": 1429064,
-     "cycles": 2624276,
-     "stopReason": "wfi",
-     "pc": "0x8263948"
+     "instructions": 28077895,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x81cbc82"
     }
    }
   },
@@ -266,16 +266,16 @@
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 1447659,
-     "cycles": 2653399,
-     "stopReason": "wfi",
-     "pc": "0x8265aa8"
+     "instructions": 28080108,
+     "cycles": 50000001,
+     "stopReason": "budget",
+     "pc": "0x81cbc7e"
     },
     "bootTraceStock": {
-     "instructions": 1447659,
-     "cycles": 2653399,
-     "stopReason": "wfi",
-     "pc": "0x8265aa8"
+     "instructions": 28080108,
+     "cycles": 50000001,
+     "stopReason": "budget",
+     "pc": "0x81cbc7e"
     }
    }
   }

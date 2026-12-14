@@ -392,6 +392,105 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     expect(seq2.core.r[1]).toBe(2);
   });
 
+  it("BR: the sysram memcpy tail copies exactly len bytes for len 1/2/3 (defect 2: the storage-read over-deposit)", () => {
+    // Task BR (defect 2 of Task BQ, isolated): the modelled
+    // storage read's one-byte over-deposit is this core's IT
+    // decode, not the operation-block model. The sysram bounded
+    // read service copies with the shared memcpy; its small-size
+    // tail (sysram 0x04000420, bytes verbatim) ends in
+    // `cmp r2,#3 ; itt eq ; ldrbeq ; strbeq`. The old hint
+    // decode took the selector from imm8's LOW nibble, so ITT EQ
+    // (imm8 0x04) was eaten as a "hint" and the EQ block ran
+    // unconditionally: a 2-byte copy deposited a third byte —
+    // the flash byte after the NVDM item's trailing checksum,
+    // which lands on the walker's header copy and corrupts the
+    // directory entry of exactly each unit's last item
+    // (docs/fault-model.md, Task BR addendum).
+    const TAIL = [
+      0x00, 0x2a, // cmp r2, #0
+      0x08, 0xbf, // it eq
+      0x70, 0x47, // bxeq lr
+      0x11, 0xf8, 0x01, 0x3b, // ldrb.w r3, [r1], #1
+      0x00, 0xf8, 0x01, 0x3b, // strb.w r3, [r0], #1
+      0x02, 0x2a, // cmp r2, #2
+      0x24, 0xbf, // itt cs
+      0x11, 0xf8, 0x01, 0x3b, // ldrbcs.w r3, [r1], #1
+      0x00, 0xf8, 0x01, 0x3b, // strbcs.w r3, [r0], #1
+      0x03, 0x2a, // cmp r2, #3
+      0x04, 0xbf, // itt eq
+      0x11, 0xf8, 0x01, 0x3b, // ldrbeq.w r3, [r1], #1
+      0x00, 0xf8, 0x01, 0x3b, // strbeq.w r3, [r0], #1
+      0x70, 0x47, // bx lr
+    ];
+    const SRC = 0x2000, DST = 0x3000;
+    for (const len of [1, 2, 3]) {
+      const { core, mem } = makeCore(TAIL);
+      // Source: AA BB CC DD — a len-2 copy must not touch CC.
+      [0xaa, 0xbb, 0xcc, 0xdd].forEach((b, i) => mem.set(SRC + i, b));
+      core.r[0] = DST; core.r[1] = SRC; core.r[2] = len;
+      expect(core.run({ maxCycles: 1000 })).toBe("returned");
+      expect(core.r[0] - DST).toBe(len); // exactly len bytes deposited
+      expect(core.r[1] - SRC).toBe(len); // exactly len bytes read
+      for (let i = 0; i < len; i++) expect(mem.get(DST + i)).toBe([0xaa, 0xbb, 0xcc][i]);
+      expect(mem.get(DST + len) ?? 0).toBe(0); // the over-deposit byte stays untouched
+    }
+  });
+
+  it("BR: IT encodings with firstcond EQ and mask 1..4 are IT, not hints (ITTTE EQ is not a WFI)", () => {
+    // The other half of the Task BR decode defect: the fault
+    // handler's supposed WFI park at flash 0x082676D0 was the
+    // halfword at 0x082676CE — ITTTE EQ (0xBF03: firstcond EQ,
+    // mask 0011, T/T/T/E over the crash-record function's
+    // conditional loads) — misread as hint 3, halting the core
+    // with a fake "wfi". ITTT EQ (0xBF02) and ITT EQ (0xBF04,
+    // in the memcpy test above) were likewise eaten (as
+    // "hints" 2/4), so their blocks ran unconditionally; ITE
+    // EQ (0xBF0C, mask 12) fell outside the eaten range and
+    // decoded correctly even before — it is pinned below
+    // against regression. (Mask recap: the lowest set mask bit sets
+    // the block length — 8=1, 4=2, 2=3, 1=4 instructions — and
+    // mask bits [3:1] are the T/E bits of instructions 2..4.)
+    // ittte eq (0xBF03): movs r1,#1 (T) / movs r2,#2 (T) /
+    // movs r3,#3 (T) / movs r4,#4 (E)
+    const ittte = [...W(0xbf03), ...W(0x2101), ...W(0x2202), ...W(0x2303), ...W(0x2404), ...W(0x4770)];
+    const t = makeCore([...W(0x2001), ...W(0x2801), ...ittte]); // movs r0,#1 ; cmp r0,#1 (Z=1)
+    expect(t.core.run({ maxCycles: 100 })).toBe("returned"); // NOT a fake "wfi" halt
+    expect([t.core.r[1], t.core.r[2], t.core.r[3], t.core.r[4]]).toEqual([1, 2, 3, 0]);
+    const e = makeCore([...W(0x2001), ...W(0x2802), ...ittte]); // cmp r0,#2 (Z=0)
+    expect(e.core.run({ maxCycles: 100 })).toBe("returned");
+    expect([e.core.r[1], e.core.r[2], e.core.r[3], e.core.r[4]]).toEqual([0, 0, 0, 4]);
+    // ite eq (0xBF0C): movs r1,#2 (T) / movs r1,#3 (E)
+    const ite = [...W(0xbf0c), ...W(0x2102), ...W(0x2103), ...W(0x4770)];
+    const t2 = makeCore([...W(0x2001), ...W(0x2801), ...ite]);
+    expect(t2.core.run({ maxCycles: 100 })).toBe("returned");
+    expect(t2.core.r[1]).toBe(2);
+    const e2 = makeCore([...W(0x2001), ...W(0x2802), ...ite]);
+    expect(e2.core.run({ maxCycles: 100 })).toBe("returned");
+    expect(e2.core.r[1]).toBe(3);
+    // ittt eq (0xBF02): three T instructions, all gated on EQ.
+    const ittt = [...W(0xbf02), ...W(0x2101), ...W(0x2202), ...W(0x2303), ...W(0x4770)];
+    const t3 = makeCore([...W(0x2000), ...W(0x2800), ...ittt]); // cmp r0,#0 (Z=1)
+    expect(t3.core.run({ maxCycles: 100 })).toBe("returned");
+    expect([t3.core.r[1], t3.core.r[2], t3.core.r[3]]).toEqual([1, 2, 3]);
+    const f3 = makeCore([...W(0x2001), ...W(0x2800), ...ittt]); // cmp r0,#0 (Z=0)
+    expect(f3.core.run({ maxCycles: 100 })).toBe("returned");
+    expect([f3.core.r[1], f3.core.r[2], f3.core.r[3]]).toEqual([0, 0, 0]);
+  });
+
+  it("BR: the genuine hint encodings still behave (WFI 0xBF30 halts; YIELD/WFE/SEV are NOPs)", () => {
+    // The hint selector is imm8[7:4] with imm8[3:0] == 0. Before
+    // the fix, 0xBF30 (WFI) fell into the IT branch and set a
+    // spurious IT state instead of halting.
+    const w = makeCore([...W(0xbf30), ...W(0x4770)]);
+    expect(w.core.run({ maxCycles: 100 })).toBe("wfi");
+    for (const hint of [0xbf10, 0xbf20, 0xbf40]) { // YIELD / WFE / SEV
+      const h = makeCore([...W(hint), ...W(0x2007), ...W(0x4770)]);
+      expect(h.core.run({ maxCycles: 100 })).toBe("returned");
+      expect(h.core.r[0]).toBe(7);
+      expect(h.core.itState).toBe(0); // no spurious IT state
+    }
+  });
+
   it("AH3: VPUSH {d8} moves SP and saves the register before VLDR/VSTR decode", () => {
     // VPUSH (ED2D 8B02) matches the VLDR/VSTR mask; decoded as a load
     // it never pushed, while VPOP popped — an 8-byte imbalance per
@@ -693,15 +792,20 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     m.addBreak(0x08267e20, 4);
     while (!m.core.halted && m.core.cycles < 20_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    // Task AZ: the run now halts inside this window — the
-    // fault handler's RAM delay waited on the second GPT
-    // block's counter (0xA2130418), unmodelled until AZ
-    // extended model 1 to it; the delay completes and the
-    // handler reaches its WFI park (see the pinned test
-    // below), so the instruction count is the exact halt
-    // point rather than a lower bound.
-    expect(m.core.instructions).toBe(1_439_079);
-    expect(m.core.halted).toBe("wfi");
+    // Task AZ: the run halted inside this window — the fault
+    // handler's RAM delay waited on the second GPT block's
+    // counter (0xA2130418), unmodelled until AZ extended
+    // model 1 to it; the delay completed and the handler
+    // reached its "WFI park". RE-PINNED by Task BR: the park
+    // was never a WFI — the halfword at 0x082676CE is ITTTE EQ
+    // (0xBF03) inside the handler's crash-record function, and
+    // the core's hint decode misread it as hint 3 (WFI). With
+    // the decode fixed the handler completes its course and
+    // the core stays in the exception context's poll loop
+    // (flash 0x081CBC7C) until the budget ends, so the count
+    // is the budget-bound total, not a halt point.
+    expect(m.core.instructions).toBe(11_204_134);
+    expect(m.core.halted).toBeNull();
     const eng = m.mmioLog.get(0xa21e0038);
     expect(eng && eng.count).toBeGreaterThan(200);
     // No assert entry anywhere in the window: the AH3 channel-send
@@ -734,11 +838,23 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     // GPT block's counter (0xA2130418) — the same unmodelled
     // counter that parked the mapped configuration's host-init
     // wait service. With model 1 extended to that block, the
-    // delay completes and the handler proceeds to its WFI park
-    // at flash 0x082676D0, halting at instruction 1,439,079 —
-    // this configuration's new furthest point, convergent with
-    // the mapped configuration's park (bootregion.test.ts, via
-    // a UsageFault in the host-init start path). Settling
+    // delay completed and the handler proceeded to what every
+    // task since recorded as its WFI park at flash 0x082676D0,
+    // halting at instruction 1,439,079. RE-PINNED by Task BR:
+    // that park was the core's hint-decode defect — the
+    // halfword at 0x082676CE is ITTTE EQ (0xBF03) inside the
+    // handler's crash-record function, misread as hint 3
+    // (WFI); there is no WFI there. With the decode fixed the
+    // handler completes its crash-record work and the core
+    // remains in the MemManage context in a poll loop over a
+    // firmware state table (flash 0x081CBC7C — it spins on
+    // per-object status words nothing else updates once the
+    // scheduler is dead) until the budget ends: the furthest
+    // point is now budget-bound at 67,454,134 instructions,
+    // pc 0x081CBC80 in that loop, ipsr 5. The qualitative pins
+    // are unchanged: the same single MemManage fault on
+    // 0x1C20B608, no assert, the level-4 arming landed.
+    // Settling
     // evidence for the table itself was a dump of flash phys
     // [0, 0x14000) from a real AB1571AM device: it has since
     // been taken and the region rebuilt from source (Task AU);
@@ -757,16 +873,17 @@ describe.skipIf(!haveCorpus)("real firmware (S865 stock CC)", () => {
     m.addBreak(0x08267e20, 4);
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(1_439_079);
+    expect(m.core.instructions).toBe(67_454_134);
     expect(m.breakCount(0x08267e20)).toBe(0);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b608");
-    // Parked in the MemManage handler's WFI park (Task AZ: the
-    // handler's RAM delay completed once the second GPT block
-    // was modelled — it no longer consumes the budget).
-    expect(m.core.halted).toBe("wfi");
+    // Budget-bound in the MemManage handler's poll loop
+    // (Task BR: the former "WFI park" at 0x082676D0 was the
+    // ITTTE EQ halfword at 0x082676CE misdecoded as a WFI;
+    // see the narrative above).
+    expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x082676d0);
+    expect(m.core.pc).toBe(0x081cbc80);
     // The level-4 arming landed (host init ran): table byte = 4.
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
   }, 300_000);
@@ -882,7 +999,7 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     expect(m.faultEvents.length).toBe(0);
   });
 
-  it("furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler parks in WFI — the S865 erased configuration's end state", () => {
+  it("furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler ends in its poll loop — the S865 erased configuration's end state", () => {
     // With no boot region mapped (no S605 capture exists; the
     // registry page reads back erased), the boot crosses reset,
     // scatter, pre-main and BT-stack bring-up and reaches the
@@ -891,12 +1008,18 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     // pointer, and the ungated search(3) runs over the erased
     // index. Its probe load at 0x081E5ABA (the search function at
     // 0x081E5AA0, +0x1A — the same offset as S865's probe at
-    // 0x081E5A82) reads 0x1C20B460: a MemManage fault. The handler
-    // parks in its WFI at 0x08265AA6. This is the S865 erased
-    // configuration's terminal mechanism exactly (cm4.test.ts
-    // above: probe 0x1C20B608, ipsr 5, WFI park) — parity with
-    // the S865 path, which is where this task stops; the mapped
-    // configuration awaits an S605 boot-region capture.
+    // 0x081E5A82) reads 0x1C20B460: a MemManage fault. This was
+    // pinned by Task BL as a WFI park at 0x08265AA8; RE-PINNED
+    // by Task BR — the park was the core's hint-decode defect
+    // (an EQ-firstcond IT halfword in the handler's crash path
+    // misread as a WFI, the same defect as on S865). The
+    // handler completes its course and the core remains in the
+    // MemManage context in the same poll loop as S865's
+    // (0x081CBC7C; the S605 image's copy is byte-identical)
+    // until the budget ends. The fault pins are unchanged —
+    // parity with the S865 path, which is where this task
+    // stops; the mapped configuration awaits an S605
+    // boot-region capture.
     const pkg = new Uint8Array(readFileSync(PKG_605));
     const raw = new Uint8Array(readFileSync(RAW_605));
     const m = new Ab1571Machine();
@@ -904,14 +1027,14 @@ describe.skipIf(!haveCorpus605)("real firmware (S605 stock CC)", () => {
     m.boot();
     while (!m.core.halted && m.core.cycles < 120_000_000) m.runCycles(5_000_000);
     expect(m.core.lockup).toBeFalsy();
-    expect(m.core.instructions).toBe(1_447_659);
-    expect(m.core.cycles).toBe(2_653_399);
+    expect(m.core.instructions).toBe(67_455_108);
+    expect(m.core.cycles).toBe(120_000_001);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].info).toContain("0x1c20b460");
     expect(m.faultEvents[0].pc).toBe(0x081e5aba);
-    expect(m.core.halted).toBe("wfi");
+    expect(m.core.halted).toBeNull();
     expect(m.core.ipsr).toBe(5);
-    expect(m.core.pc).toBe(0x08265aa8);
+    expect(m.core.pc).toBe(0x081cbc7e);
   }, 300_000);
 });
 
