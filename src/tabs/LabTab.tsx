@@ -22,11 +22,11 @@ import {
   BOOT_REGION_FILE_NAME,
   BOOT_REGION_PRESET,
   DUMP_PRESETS,
-  NVDM_AREA_FILE_NAME,
-  NVDM_AREA_PRESET,
+  EVIDENCE_BUNDLE_FILE_NAME,
+  EVIDENCE_PRESET,
   dumpBootRegion,
+  dumpEmulatorEvidence,
   dumpFlashRegion,
-  dumpNvdmArea,
   getDumpPresetsForDevice,
   type DumpPreset,
   type DumpProgress,
@@ -51,7 +51,7 @@ const DUMP_PRESET_KEYS: Record<string, { label: MessageKey; desc: MessageKey }> 
   bootloader: { label: "lab.dumpPreset.bootloader", desc: "lab.dumpPreset.bootloaderDesc" },
   "full-8mb": { label: "lab.dumpPreset.full-8mb", desc: "lab.dumpPreset.full-8mbDesc" },
   "boot-region": { label: "lab.bootRegionBtn", desc: "lab.bootRegionDesc" },
-  "nvdm-area": { label: "lab.nvdmAreaBtn", desc: "lab.nvdmAreaDesc" },
+  "emulator-evidence": { label: "lab.evidenceBtn", desc: "lab.evidenceDesc" },
 };
 
 function HexDump({ bytes }: { bytes: Uint8Array }) {
@@ -464,14 +464,21 @@ export function BootRegionDumpButton({
 }
 
 /**
- * Dedicated one-click dump of the writable NVDM area — flash phys
- * [0x408000, 0x428000), the live settings/record area a FOTA package
- * only templates. Same shape as the boot-region action above: one
- * click reads exactly that area (via {@link dumpNvdmArea}) and saves
- * it as `flash-nvdm-area_0x408000-0x428000.bin`. Read-only, like the
- * whole dumper.
+ * Dedicated one-click dump of BOTH inputs the firmware emulator
+ * needs for a genuine-state boot, as a single bundle: the writable
+ * NVDM area (flash phys [0x408000, 0x428000), the live records a FOTA
+ * package only templates) plus the flash part's security registers.
+ * One click (via {@link dumpEmulatorEvidence}) records the connected
+ * firmware's reported identity — stock, ULTRA or custom; the read
+ * path is identical on all of them — dumps the NVDM area, attempts
+ * the register read through every viable host route (currently none:
+ * Task BO/CJ proved the registers have no host route on stock or
+ * ULTRA, so the bundle's manifest records that verdict instead of
+ * bytes), and saves ONE .zip bundle. This supersedes the Task BT
+ * NVDM-area-only button; the underlying `dumpNvdmArea` is unchanged.
+ * Read-only, like the whole dumper.
  */
-export function NvdmAreaDumpButton({
+export function EmulatorEvidenceDumpButton({
   disabled,
   onDump,
 }: {
@@ -482,10 +489,10 @@ export function NvdmAreaDumpButton({
   return (
     <div className="mt-4 rounded-xl border border-teal/45 bg-teal/[0.07] px-3.5 py-3">
       <Button variant="primary" icon={Download} disabled={disabled} onClick={onDump}>
-        {t("lab.nvdmAreaBtn")}
+        {t("lab.evidenceBtn")}
       </Button>
       <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-        {t("lab.nvdmAreaDesc")}
+        {t("lab.evidenceDesc")}
       </p>
     </div>
   );
@@ -525,7 +532,7 @@ function FirmwareDumper() {
       ? t(DUMP_PRESET_KEYS[p.id].desc)
       : p.description;
 
-  const runDump = async (p: DumpPreset, fileName: string, kind: "preset" | "boot-region" | "nvdm-area") => {
+  const runDump = async (p: DumpPreset, fileName: string, kind: "preset" | "boot-region" | "evidence") => {
     if (!yfy || running) return;
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -545,8 +552,17 @@ function FirmwareDumper() {
       const bytes =
         kind === "boot-region"
           ? await dumpBootRegion(yfy.race, opts)
-          : kind === "nvdm-area"
-            ? await dumpNvdmArea(yfy.race, opts)
+          : kind === "evidence"
+            ? (
+                await dumpEmulatorEvidence(yfy.race, {
+                  ...opts,
+                  identity: {
+                    firmwareVersion: yfy.info.firmwareVersion,
+                    sdkVersion: yfy.info.sdkVersion,
+                    buildInfo: yfy.info.buildInfo,
+                  },
+                })
+              ).bundle
             : await dumpFlashRegion(yfy.race, p.startAddr, p.length, opts);
       triggerDownload(bytes, fileName);
       setState({ phase: "done", preset: p, bytes, fileName, seconds: Math.round((Date.now() - startedAt) / 1000) });
@@ -574,8 +590,8 @@ function FirmwareDumper() {
     void runDump(BOOT_REGION_PRESET, BOOT_REGION_FILE_NAME, "boot-region");
   };
 
-  const startNvdmArea = () => {
-    void runDump(NVDM_AREA_PRESET, NVDM_AREA_FILE_NAME, "nvdm-area");
+  const startEvidence = () => {
+    void runDump(EVIDENCE_PRESET, EVIDENCE_BUNDLE_FILE_NAME, "evidence");
   };
 
   return (
@@ -641,7 +657,7 @@ function FirmwareDumper() {
       )}
 
       {usesDefault8MbPresets && (
-        <NvdmAreaDumpButton disabled={!yfy || running} onDump={startNvdmArea} />
+        <EmulatorEvidenceDumpButton disabled={!yfy || running} onDump={startEvidence} />
       )}
 
       <div className="mt-5">

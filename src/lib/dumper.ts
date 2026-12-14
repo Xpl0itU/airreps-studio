@@ -10,6 +10,7 @@ import {
   RaceClient,
   buildRaceFrame,
 } from "./race";
+import { createZip } from "./zipStore";
 
 export const RACE_STORAGE_READ_PAGE = 0x0403;
 
@@ -293,13 +294,16 @@ export async function dumpBootRegion(
 }
 
 /**
- * The handler behind the Lab tab's dedicated NVDM-area button: reads
- * exactly flash phys [0x408000, 0x428000) — 512 single-page
+ * The NVDM-area read the Lab tab's Task BT button was built on —
+ * since Task CJ it is the NVDM leg of {@link dumpEmulatorEvidence}
+ * (the standalone button is superseded by the evidence-bundle
+ * button; this function and its tests are unchanged). Reads exactly
+ * flash phys [0x408000, 0x428000) — 512 single-page
  * `STORAGE_READ_PAGE` requests, first at address 0x408000, last
  * covering 0x427F00–0x427FFF — and nothing else. Read-only, like
  * every dump in this module: it issues no program or erase command.
- * The result is exactly `NVDM_AREA_LENGTH` bytes, saved by the UI
- * under `NVDM_AREA_FILE_NAME`.
+ * The result is exactly `NVDM_AREA_LENGTH` bytes, carried in the
+ * evidence bundle under `NVDM_AREA_FILE_NAME`.
  */
 export async function dumpNvdmArea(
   race: RaceClient,
@@ -310,4 +314,297 @@ export async function dumpNvdmArea(
   },
 ): Promise<Uint8Array> {
   return dumpFlashRegion(race, NVDM_AREA_START_ADDR, NVDM_AREA_LENGTH, options);
+}
+
+/**
+ * The SPI flash part's security registers: three 256-byte OTP pages
+ * (768 bytes total) in a space separate from the main array. Host-init's
+ * factory calibration chain reads them on the device through the Read
+ * Security Register command (0x48) — but Task BO proved, and Task CJ
+ * re-verified on both stock and ULTRA v1.5.0, that NO host route reaches
+ * them: the only reader is the calibration chain's own flag=1 raw read,
+ * which no RACE or AT command can invoke (docs/fault-model.md, Task BO
+ * and Task CJ addenda). The constant and file name exist so the
+ * evidence bundle below has a defined place for the bytes if a route
+ * is ever found, and so the emulator's intake
+ * (`Ab1571Machine.setSecurityRegisters`) shares the vocabulary.
+ */
+export const SECURITY_REGISTERS_LENGTH = 0x300;
+export const SECURITY_REGISTERS_FILE_NAME = "flash-security-registers_0x000-0x300.bin";
+
+/** File name of the manifest inside the evidence bundle. */
+export const EVIDENCE_MANIFEST_FILE_NAME = "manifest.json";
+/** Download file name of the evidence bundle itself. */
+export const EVIDENCE_BUNDLE_FILE_NAME = "airreps-emulator-evidence.zip";
+
+/** Preset-shaped descriptor for the dedicated evidence-bundle button. */
+export const EVIDENCE_PRESET: DumpPreset = {
+  id: "emulator-evidence",
+  label: "Dump emulator evidence (NVDM area + security registers)",
+  description:
+    "One .zip bundle: the live NVDM area + a manifest with the reported firmware identity; the security registers have no host route (see manifest)",
+  startAddr: NVDM_AREA_START_ADDR,
+  length: NVDM_AREA_LENGTH,
+};
+
+/** Firmware variant, classified from the reported version string. */
+export type FirmwareVariant = "stock" | "ultra" | "custom" | "other" | "unknown";
+
+/**
+ * The variant classification rule, recorded in every manifest so the
+ * label is never a guess: the raw reported version string is matched
+ * case-insensitively — contains "ULTRA" → ultra; contains "CUSTOM" →
+ * custom; contains "PATCH" or "ARCADE" (the known one-off build tags)
+ * → other; any other non-empty string → stock; no string → unknown.
+ * Community builds tag their FC06 version string (ULTRA v1.5.0 ships
+ * `V310.1.865.10.ULTRA.v1.5.0`; the fork's own builds ship
+ * `….CUSTOM.v2`), so the tag is the variant evidence the firmware
+ * itself reports.
+ */
+export const FIRMWARE_VARIANT_RULE =
+  'case-insensitive substring match on the reported version string: "ULTRA" → ultra, "CUSTOM" → custom, "PATCH"/"ARCADE" → other, any other non-empty string → stock, none → unknown';
+
+export function classifyFirmwareVariant(reportedVersion: string | null): FirmwareVariant {
+  if (!reportedVersion) return "unknown";
+  if (/ultra/i.test(reportedVersion)) return "ultra";
+  if (/custom/i.test(reportedVersion)) return "custom";
+  if (/patch|arcade/i.test(reportedVersion)) return "other";
+  return "stock";
+}
+
+/** Connect-time identity the UI already holds, used as a fallback. */
+export interface EvidenceIdentityHint {
+  firmwareVersion?: string | null;
+  sdkVersion?: string | null;
+  buildInfo?: string[];
+}
+
+export interface EvidenceNvdmLeg {
+  status: "ok";
+  file: string;
+  startAddr: number;
+  length: number;
+  sha256: string;
+}
+
+export interface EvidenceSecurityRegisterLeg {
+  status: "ok" | "no-host-route";
+  obtained: boolean;
+  /** Bundle file name when obtained, otherwise null. */
+  file: string | null;
+  /** Bytes obtained (0 when the leg has no route). */
+  length: number;
+  sha256: string | null;
+  detail: string;
+}
+
+export interface EvidenceManifest {
+  format: "airreps-emulator-evidence-v1";
+  createdAt: string;
+  firmware: {
+    /** The raw version string the firmware reported (NVKEY 0xFC06), verbatim. */
+    reportedVersion: string | null;
+    variant: FirmwareVariant;
+    variantRule: string;
+    sdkVersion: string | null;
+    buildInfo: string[];
+  };
+  legs: {
+    nvdmArea: EvidenceNvdmLeg;
+    securityRegisters: EvidenceSecurityRegisterLeg;
+  };
+}
+
+export interface EvidenceBundleResult {
+  /** The .zip bundle bytes to download. */
+  bundle: Uint8Array;
+  fileName: string;
+  manifest: EvidenceManifest;
+  nvdmArea: Uint8Array;
+  /** The register bytes when a route obtained them, otherwise null. */
+  securityRegisters: Uint8Array | null;
+}
+
+async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * One candidate host route to the security registers. A route may be
+ * added here only when firmware analysis proves it reaches the
+ * registers read-only; `attempt` returns the 768 bytes, or null when
+ * the route does not yield them. The Program Security Register path
+ * (flag=2) and any other write/program command are permanently
+ * excluded — this list is for reads only.
+ */
+interface SecurityRegisterRoute {
+  id: string;
+  attempt: (race: RaceClient) => Promise<Uint8Array | null>;
+}
+
+/**
+ * The viable routes, as established by the firmware analysis: NONE.
+ * Task BO mapped every host-visible surface on stock (RACE 0x0403's
+ * storage-type gate rejects every type but the main array; AT+SFLASH
+ * exposes only the JEDEC ID and UID; the checked dispatch that reaches
+ * the registers has exactly one caller — the calibration chain's
+ * flag=1 raw read — and no host handler reaches it). Task CJ
+ * re-verified that map mechanically and extended it to ULTRA v1.5.0:
+ * the whole ULTRA CM4 delta is the catalogue's accounted set, the
+ * storage surface is byte-identical to stock, and the MagicPairing
+ * module's stock-function directory contains no storage function.
+ * With no viable route, the attempt below performs no sends at all —
+ * the register leg's honest outcome is the manifest record, not
+ * traffic the firmware would only reject.
+ */
+const SECURITY_REGISTER_ROUTES: readonly SecurityRegisterRoute[] = [];
+
+const SECURITY_REGISTER_NO_ROUTE_DETAIL =
+  "No host route to the SPI flash security registers exists on stock or ULTRA v1.5.0 firmware " +
+  "(Task BO dispatch map, mechanically re-verified and extended to ULTRA by Task CJ — " +
+  "emulator/docs/fault-model.md): the only reader is the calibration chain's flag=1 raw read, " +
+  "which no RACE or AT command reaches, and ULTRA changes none of that surface. The 768 bytes " +
+  "can only be read off the physical flash part (external SPI read). No read was attempted " +
+  "over the host link, because no viable route exists to attempt.";
+
+async function attemptSecurityRegisterRead(
+  race: RaceClient,
+): Promise<{ bytes: Uint8Array; routeId: string } | null> {
+  for (const route of SECURITY_REGISTER_ROUTES) {
+    try {
+      const bytes = await route.attempt(race);
+      if (bytes && bytes.length === SECURITY_REGISTERS_LENGTH) {
+        return { bytes, routeId: route.id };
+      }
+    } catch {
+      // A route that errors yields nothing; the next one is tried.
+    }
+  }
+  return null;
+}
+
+/**
+ * The firmware's reported version: a fresh NVKEY 0xFC06 read through
+ * the session's RaceClient — the same read the transport performs at
+ * connect. Returns the string verbatim (trailing NUL padding stripped),
+ * or null when the read yields nothing.
+ */
+async function readReportedFirmwareVersion(
+  race: RaceClient,
+  timeoutMs: number,
+): Promise<string | null> {
+  try {
+    const raw = await race.readNvkey(0xfc06, timeoutMs);
+    if (!raw || raw.length === 0) return null;
+    const text = new TextDecoder().decode(raw).replace(/\0+$/, "");
+    return text.length > 0 ? text : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The handler behind the Lab tab's evidence-bundle button — one click
+ * that collects both inputs the fork's firmware emulator needs for a
+ * genuine-state boot:
+ *
+ *   1. Identity: the connected firmware's reported version (fresh
+ *      NVKEY 0xFC06 read; the caller's connect-time identity as
+ *      fallback), recorded verbatim in the manifest, with the variant
+ *      classified from it by {@link FIRMWARE_VARIANT_RULE}. Stock,
+ *      ULTRA and custom builds are all handled the same way — the
+ *      NVDM read below rides the stock 0x0403 path, which Task CJ
+ *      verified byte-identical in ULTRA, so the variant cannot break
+ *      the framing (the hardware-true 8-byte header the dumper tests
+ *      pin).
+ *   2. Security registers: attempted through every viable host route
+ *      — currently none (see {@link SECURITY_REGISTER_ROUTES}); the
+ *      manifest records the no-route verdict precisely.
+ *   3. NVDM area: the live area via {@link dumpNvdmArea} (read-only
+ *      0x0403 page reads). This leg must succeed — its failure fails
+ *      the whole dump, exactly like the button it supersedes.
+ *
+ * The download is ONE bundle ({@link EVIDENCE_BUNDLE_FILE_NAME}, a
+ * stored ZIP written by src/lib/zipStore.ts): the NVDM area under its
+ * Task BT file name, the register bytes under
+ * {@link SECURITY_REGISTERS_FILE_NAME} when obtained, and
+ * `manifest.json`. A partial bundle — NVDM + the honest no-route
+ * manifest record — is the expected outcome today, not an error.
+ */
+export async function dumpEmulatorEvidence(
+  race: RaceClient,
+  options: {
+    identity?: EvidenceIdentityHint;
+    signal?: AbortSignal;
+    /** Bound for the identity read; the dump itself is unaffected. */
+    identityTimeoutMs?: number;
+    onProgress: (p: DumpProgress) => void;
+  },
+): Promise<EvidenceBundleResult> {
+  const hint = options.identity ?? {};
+  const fresh = await readReportedFirmwareVersion(race, options.identityTimeoutMs ?? 1500);
+  const reportedVersion = fresh ?? hint.firmwareVersion ?? null;
+
+  const regAttempt = await attemptSecurityRegisterRead(race);
+
+  const nvdmArea = await dumpNvdmArea(race, {
+    signal: options.signal,
+    onProgress: options.onProgress,
+  });
+
+  const manifest: EvidenceManifest = {
+    format: "airreps-emulator-evidence-v1",
+    createdAt: new Date().toISOString(),
+    firmware: {
+      reportedVersion,
+      variant: classifyFirmwareVariant(reportedVersion),
+      variantRule: FIRMWARE_VARIANT_RULE,
+      sdkVersion: hint.sdkVersion ?? null,
+      buildInfo: hint.buildInfo ?? [],
+    },
+    legs: {
+      nvdmArea: {
+        status: "ok",
+        file: NVDM_AREA_FILE_NAME,
+        startAddr: NVDM_AREA_START_ADDR,
+        length: nvdmArea.length,
+        sha256: await sha256Hex(nvdmArea),
+      },
+      securityRegisters: regAttempt
+        ? {
+            status: "ok",
+            obtained: true,
+            file: SECURITY_REGISTERS_FILE_NAME,
+            length: regAttempt.bytes.length,
+            sha256: await sha256Hex(regAttempt.bytes),
+            detail: `Read through host route "${regAttempt.routeId}".`,
+          }
+        : {
+            status: "no-host-route",
+            obtained: false,
+            file: null,
+            length: 0,
+            sha256: null,
+            detail: SECURITY_REGISTER_NO_ROUTE_DETAIL,
+          },
+    },
+  };
+
+  const entries = [{ name: NVDM_AREA_FILE_NAME, data: nvdmArea }];
+  if (regAttempt) {
+    entries.push({ name: SECURITY_REGISTERS_FILE_NAME, data: regAttempt.bytes });
+  }
+  entries.push({
+    name: EVIDENCE_MANIFEST_FILE_NAME,
+    data: new TextEncoder().encode(JSON.stringify(manifest, null, 2)),
+  });
+
+  return {
+    bundle: createZip(entries),
+    fileName: EVIDENCE_BUNDLE_FILE_NAME,
+    manifest,
+    nvdmArea,
+    securityRegisters: regAttempt?.bytes ?? null,
+  };
 }

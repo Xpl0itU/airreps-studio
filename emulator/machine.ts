@@ -32,6 +32,10 @@ export const CM4_INITIAL_SP = 0x04030000;
 // live contents of the area live here too (see setNvdmArea).
 export const NVDM_AREA_PHYS = 0x408000;
 export const NVDM_AREA_LENGTH = 0x20000;
+// The flash part's security registers: three 256-byte OTP pages
+// in a space separate from the main array (see the
+// securityRegisters store and setSecurityRegisters).
+export const SECURITY_REGISTERS_LENGTH = 0x300;
 
 export interface MmioAccess {
   addr: number;
@@ -456,6 +460,30 @@ export class Ab1571Machine implements Bus {
       throw new Error(`NVDM area must be exactly 0x20000 bytes, got 0x${bytes.length.toString(16)}`);
     }
     this.nvdmAreaImage = bytes;
+  }
+
+  /** Load a captured security-register image (exactly 0x300 bytes:
+   * the flash part's three OTP pages) into the register store, in
+   * place of the blank part's all-0xFF state. This is the intake
+   * counterpart to {@link setNvdmArea} for the Studio evidence
+   * bundle (src/lib/dumper.ts, `dumpEmulatorEvidence`): the bundle's
+   * register entry, when one exists, drops in verbatim — no
+   * transform. Task BO/CJ established that no host route reaches
+   * these bytes (they can only come from an external SPI read of
+   * the physical part), so today the setter serves a future
+   * capture; loading genuine bytes also clears the synthetic-state
+   * flag, since the store then holds real state, not the labelled
+   * exploration fill. Pass null to restore the blank part. */
+  setSecurityRegisters(bytes: Uint8Array | null): void {
+    if (bytes !== null && bytes.length !== SECURITY_REGISTERS_LENGTH) {
+      throw new Error(`security registers must be exactly 0x300 bytes, got 0x${bytes.length.toString(16)}`);
+    }
+    if (bytes === null) {
+      this.securityRegisters.fill(0xff);
+    } else {
+      this.securityRegisters.set(bytes);
+    }
+    this.syntheticFactoryState = false;
   }
 
   private flashByte(addr: number): number {

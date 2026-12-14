@@ -749,9 +749,9 @@ const EN = {
   "lab.bootRegionBtn": "Dump boot region (0x0–0x14000)",
   "lab.bootRegionDesc":
     "The first 80 KB of flash (0x00000–0x13FFF) — the region FOTA packages don't cover.",
-  "lab.nvdmAreaBtn": "Dump NVDM area (0x408000–0x428000)",
-  "lab.nvdmAreaDesc":
-    "The live NVDM area (0x408000–0x427FFF) — the writable settings & records a FOTA package only templates.",
+  "lab.evidenceBtn": "Dump emulator evidence (NVDM area + security registers)",
+  "lab.evidenceDesc":
+    "One .zip bundle: the live NVDM area (0x408000–0x427FFF) + a manifest recording the reported firmware identity (stock, ULTRA or custom) — the inputs the firmware emulator's genuine boot needs. The flash security registers can't be read over the host link on stock or ULTRA firmware, so the manifest records that instead of bytes.",
   "lab.dumpBtn": "Dump {size} to .bin",
   "lab.readingRegion": "Reading {label}…",
   "lab.pagesProgress": "{read}/{total} pages",
@@ -1813,9 +1813,9 @@ const ZH: Record<MessageKey, string> = {
   "lab.bootRegionBtn": "提取启动区域 (0x0–0x14000)",
   "lab.bootRegionDesc":
     "Flash 的前 80 KB (0x00000–0x13FFF) —— FOTA 固件包未覆盖的区域。",
-  "lab.nvdmAreaBtn": "提取 NVDM 区域 (0x408000–0x428000)",
-  "lab.nvdmAreaDesc":
-    "实时 NVDM 区域 (0x408000–0x427FFF) —— 可写的参数与记录区，FOTA 固件包中仅为模板。",
+  "lab.evidenceBtn": "提取模拟器证据 (NVDM 区域 + 安全寄存器)",
+  "lab.evidenceDesc":
+    "一个 .zip 压缩包：实时 NVDM 区域 (0x408000–0x427FFF) + 记录所报告固件标识（原厂、ULTRA 或自定义）的清单 —— 固件模拟器真实启动所需的输入。Flash 安全寄存器无法通过主机链路读取（原厂与 ULTRA 固件均如此），因此清单中会如实记录这一点，而非寄存器数据。",
   "lab.dumpBtn": "提取 {size} 为 .bin",
   "lab.readingRegion": "正在读取「{label}」…",
   "lab.pagesProgress": "{read}/{total} 页",

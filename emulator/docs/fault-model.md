@@ -2519,3 +2519,116 @@ operating points remain UNKNOWN (PUBLIC-DOC maxima
 machine is configured with, and a firmware clock switch
 mid-run (the machine's clockHz is a live callback) moves
 the tick rate with it, as on hardware.
+
+## Task CJ — the security-register route check, extended to ULTRA; one evidence button (2026-12-14)
+
+Task BO proved no host route to the flash part's security
+registers exists on **stock**. The maintainer's buds may
+run the **ULTRA** build instead, so this task re-checked
+the surface on the decrypted ULTRA v1.5.0 plaintexts (all
+three AB1571AM models) and re-verified BO's stock map
+mechanically, before Studio's two genuine-boot evidence
+legs were merged into a single button.
+
+**ULTRA surface check (per route).** The full CM4 segment
+diff, stock vs ULTRA v1.5.0, reproduces the delta
+catalogue's accounted set *exactly* — S865 143 ranges /
+8,010 B, S705 136 / 8,018, S605 119 / 7,011, **zero ranges
+outside the accounted set** on any model. Every host-surface
+function outside that set is therefore byte-identical to
+stock, including: the RACE dispatcher and the 0x0403 read
+gate (0x81EDA1C) + response builder (0x81EE186) — so the
+dumper's wire framing is identical on ULTRA; the YFY vendor
+channel (RACE 0x2100) handler; AT+SFLASH (JEDEC ID + UID
+only); and the checked dispatch (0x081CF5A8), the flag=1
+raw read (0x081CF610) and the checked wrapper (0x081D4DA8)
+themselves. The host-surface deltas that *do* exist:
+
+- **ATCI table** (37 records per model, parsed from both
+  images; record layout {handler|1, hash, w2, name_ptr}):
+  on S865/S705 exactly the two handler fields the catalogue
+  lists differ — but the records at those fields resolve by
+  name to **AT+EPORT** (S865 field 0x083118D0) and
+  **AT+EBTAT** (0x08311950), redirected to the module stub
+  `mp_atci_stub`. This corrects finding F8's prose in
+  `docs/icloud-connect-analysis.md`, which named AT+ENVDM /
+  AT+EVIB: those two commands keep their **stock handlers**
+  in ULTRA (S865 0x0822C4D1 / 0x0822F0E1, byte-identical,
+  outside the carved region). On S605 exactly one field
+  differs: **AT+EVIB** (record 0x0830D8CC), whose stock
+  handler occupied the cave base 0x0822FBF8 and now points
+  into the module at 0x082304F9. AT+EAUDIO's handler is
+  intact on all three models. None of EPORT/EBTAT/EVIB is a
+  flash or register path, and none of their stock handlers
+  calls the storage trio (below).
+- **The MagicPairing module's added surface** (AACP
+  0x0030–0x0032, L2CAP CID 0x0030): the module's
+  stock-function literal directory — 18 distinct pointers
+  per model (NVKEY read/write, AES, RNG, malloc, the
+  AACP/AWS/BLE hook targets) — contains **no storage
+  function on any model**: no pointer to the dispatch, the
+  raw read, the wrapper, the read/program gates, the
+  main-array read or the 0x0403 builder, and no literal
+  reference into that set from inside the module region.
+  Its only persistent store is the NVDM record store
+  (NVKEY 0xFC20/0xFC21), which is main-array data.
+- **NVDM**: exactly the catalogue's 4 records (the three
+  name records + FC06). The FC06 payload is the build's
+  version tag (`…ULTRA.v1.5.0`, 26 B) — the identity the
+  evidence button records.
+
+**Stock re-check (the register read specifically).** A
+mechanical call scan of the stock S865 CM4 image (BL +
+B.W-family + literal pointers) reproduces BO's map: the
+dispatch has **no** BL/B.W/literal caller anywhere — it is
+reached only from the raw read immediately below it, whose
+bytes hardcode the flag (`movs r2, #1` at 0x081CF614)
+before the call. The raw read's BL callers are exactly the
+checked wrapper (0x081D4DB0), one storage-module internal
+(~0x081CE50C) and one factory-config/host-init internal
+(~0x08266A08) — no RACE or AT handler among them, and no
+literal reference to it exists. The wrapper's 31 BL call
+sites all sit in the 0x081Dxxxx factory/driver module
+area. No host-triggerable invocation of the flag=1 read
+exists, and nothing it reads is copied to any host-readable
+buffer: its results flow only into the calibration chain's
+RAM configuration at boot. NVDM item dumps (RACE 0x0A00)
+serve the main-array record store — the calibration data
+is not NVDM, which is precisely why the chain uses the
+checked wrapper. AT+EREG reads MMIO registers and never
+calls the trio.
+
+**Verdict, both firmwares:** the security registers are
+**not obtainable over the host link** — not on stock, not
+on ULTRA v1.5.0, on any model. The genuine 768 bytes remain
+external-SPI-read only, exactly as BO concluded. No
+write/program route was exposed or invoked by this work;
+the Program path stays dead code, characterised only.
+
+**The button.** Studio's Firmware Dumper card now carries
+one evidence action, "Dump emulator evidence (NVDM area +
+security registers)" (`src/lib/dumper.ts`:
+`dumpEmulatorEvidence`), superseding the Task BT NVDM-area
+button (whose `dumpNvdmArea` and tests remain). One click:
+records the connected firmware's reported identity (a fresh
+NVKEY 0xFC06 read through the session's RaceClient, falling
+back to the session's connect-time identity; the raw string
+is recorded verbatim and the variant — stock / ultra /
+custom / other / unknown — is classified from it by a
+documented substring rule); dumps the live NVDM area via
+the proven 0x0403 route; attempts the register read through
+every viable route — the viable set is empty per the
+verdict above, so the leg performs no sends and the
+manifest records the no-route verdict precisely; and
+downloads ONE bundle (ZIP, store method, written by a
+minimal in-repo writer — no new dependency) containing the
+NVDM area under its Task BT file name, the register bytes
+if ever obtained, and `manifest.json` (timestamp, reported
+identity + variant, per-leg outcome with sizes and SHA-256
+for obtained data). The NVDM leg succeeds and the bundle
+downloads even though the register leg has no route. On
+the emulator side, `Ab1571Machine.setSecurityRegisters()`
+now complements `setNvdmArea()` as the bundle's intake
+(length-checked at 0x300; loading genuine bytes clears the
+synthetic-state flag), so a real bundle, when one exists,
+lands both legs with no transform.

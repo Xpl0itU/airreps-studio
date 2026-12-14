@@ -36,14 +36,21 @@ import {
   BOOT_REGION_FILE_NAME,
   BOOT_REGION_LENGTH,
   BOOT_REGION_START_ADDR,
+  EVIDENCE_BUNDLE_FILE_NAME,
+  EVIDENCE_MANIFEST_FILE_NAME,
   NVDM_AREA_FILE_NAME,
   NVDM_AREA_LENGTH,
   NVDM_AREA_START_ADDR,
+  SECURITY_REGISTERS_FILE_NAME,
+  classifyFirmwareVariant,
   dumpBootRegion,
+  dumpEmulatorEvidence,
   dumpFlashRegion,
   dumpNvdmArea,
   type DumpProgress,
+  type EvidenceManifest,
 } from "./dumper";
+import { readZip } from "./zipStore";
 import { VirtualTbDevice } from "../../emulator/virtualDevice";
 
 /** ByteTransport wrapper that records every chunk verbatim, both ways. */
@@ -434,4 +441,148 @@ describe("dumpFlashRegion — 0x0403 response wire layout", () => {
     ).rejects.toThrow(/Flash read failed/);
     await race.close();
   });
+});
+
+describe("classifyFirmwareVariant — the manifest's documented rule", () => {
+  it("classifies from the reported version string, never guessing", () => {
+    expect(classifyFirmwareVariant(null)).toBe("unknown");
+    expect(classifyFirmwareVariant("")).toBe("unknown");
+    expect(classifyFirmwareVariant("V310.1.865.10")).toBe("stock");
+    expect(classifyFirmwareVariant("V310.1.865.10.ULTRA.v1.5.0")).toBe("ultra");
+    expect(classifyFirmwareVariant("V310.1.705.59.ULTRA")).toBe("ultra");
+    expect(classifyFirmwareVariant("V310.1.865.10.CUSTOM.v2")).toBe("custom");
+    expect(classifyFirmwareVariant("V310.1.865.10.PATCH")).toBe("other");
+    expect(classifyFirmwareVariant("V310.1.865.10.ARCADE")).toBe("other");
+  });
+});
+
+async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+describe("dumpEmulatorEvidence — the Lab tab evidence-bundle button's handler", () => {
+  it(
+    "produces one bundle: seeded NVDM area byte-faithful + a manifest with the stock identity and the honest no-route register leg",
+    async () => {
+      const seed = nvdmAreaPattern();
+      const device = new VirtualTbDevice({ nvdmArea: seed });
+      const tap = new TapTransport(device);
+      const race = new RaceClient(tap);
+      const progress: DumpProgress[] = [];
+      const result = await dumpEmulatorEvidence(race, {
+        onProgress: (p) => progress.push(p),
+      });
+
+      expect(result.fileName).toBe(EVIDENCE_BUNDLE_FILE_NAME);
+      expect(result.securityRegisters).toBeNull();
+      expect(result.nvdmArea).toEqual(seed);
+
+      // Read-only on the wire: the identity read (NVKEY_READ of FC06)
+      // and the NVDM area's page reads — nothing else, in particular
+      // no program or erase command.
+      const parser = new RaceStreamParser();
+      const frames = tap.tx.flatMap((chunk) => parser.feed(chunk));
+      const cmds = frames.map((f) => f.cmd);
+      expect(cmds.filter((c) => c === RACE_CMD.NVKEY_READ).length).toBe(1);
+      expect(cmds.filter((c) => c === RACE_CMD.STORAGE_PAGE_READ).length).toBe(
+        NVDM_AREA_LENGTH / 256,
+      );
+      for (const c of cmds) {
+        expect([RACE_CMD.NVKEY_READ, RACE_CMD.STORAGE_PAGE_READ]).toContain(c);
+      }
+      const idFrame = frames.find((f) => f.cmd === RACE_CMD.NVKEY_READ)!;
+      expect(idFrame.payload[0] | (idFrame.payload[1] << 8)).toBe(0xfc06);
+
+      // The bundle itself: exactly the NVDM entry (under its Task BT
+      // name, byte-faithful) and the manifest — no register entry.
+      const entries = readZip(result.bundle);
+      expect([...entries.keys()]).toEqual([NVDM_AREA_FILE_NAME, EVIDENCE_MANIFEST_FILE_NAME]);
+      expect(entries.get(NVDM_AREA_FILE_NAME)).toEqual(seed);
+
+      const manifest = JSON.parse(
+        new TextDecoder().decode(entries.get(EVIDENCE_MANIFEST_FILE_NAME)!),
+      ) as EvidenceManifest;
+      expect(manifest).toEqual(result.manifest);
+      expect(manifest.format).toBe("airreps-emulator-evidence-v1");
+      expect(Number.isNaN(Date.parse(manifest.createdAt))).toBe(false);
+      expect(manifest.firmware.reportedVersion).toBe("V310.1.865.10");
+      expect(manifest.firmware.variant).toBe("stock");
+      expect(manifest.legs.nvdmArea.status).toBe("ok");
+      expect(manifest.legs.nvdmArea.file).toBe(NVDM_AREA_FILE_NAME);
+      expect(manifest.legs.nvdmArea.startAddr).toBe(NVDM_AREA_START_ADDR);
+      expect(manifest.legs.nvdmArea.length).toBe(NVDM_AREA_LENGTH);
+      expect(manifest.legs.nvdmArea.sha256).toBe(await sha256Hex(seed));
+      // The register leg: the precise no-route record, not an error
+      // and not fabricated bytes.
+      expect(manifest.legs.securityRegisters.status).toBe("no-host-route");
+      expect(manifest.legs.securityRegisters.obtained).toBe(false);
+      expect(manifest.legs.securityRegisters.file).toBeNull();
+      expect(manifest.legs.securityRegisters.sha256).toBeNull();
+      expect(manifest.legs.securityRegisters.detail).toContain("No host route");
+      expect(entries.has(SECURITY_REGISTERS_FILE_NAME)).toBe(false);
+
+      expect(progress[progress.length - 1].percent).toBe(100);
+      await race.close();
+    },
+    60_000,
+  );
+
+  it(
+    "records an ULTRA-reported identity verbatim, classifies it ultra, and still dumps the NVDM area byte-faithfully",
+    async () => {
+      const seed = nvdmAreaPattern();
+      const device = new VirtualTbDevice({
+        version: "V310.1.865.10.ULTRA.v1.5.0",
+        nvdmArea: seed,
+      });
+      const race = new RaceClient(device);
+      const result = await dumpEmulatorEvidence(race, { onProgress: () => {} });
+      expect(result.manifest.firmware.reportedVersion).toBe("V310.1.865.10.ULTRA.v1.5.0");
+      expect(result.manifest.firmware.variant).toBe("ultra");
+      const entries = readZip(result.bundle);
+      expect(entries.get(NVDM_AREA_FILE_NAME)).toEqual(seed);
+      expect(result.manifest.legs.nvdmArea.sha256).toBe(await sha256Hex(seed));
+      await race.close();
+    },
+    60_000,
+  );
+
+  it(
+    "classifies a CUSTOM-reported identity as custom",
+    async () => {
+      const device = new VirtualTbDevice({
+        version: "V310.1.865.10.CUSTOM.v2",
+        nvdmArea: nvdmAreaPattern(),
+      });
+      const race = new RaceClient(device);
+      const result = await dumpEmulatorEvidence(race, { onProgress: () => {} });
+      expect(result.manifest.firmware.reportedVersion).toBe("V310.1.865.10.CUSTOM.v2");
+      expect(result.manifest.firmware.variant).toBe("custom");
+      await race.close();
+    },
+    60_000,
+  );
+
+  it(
+    "falls back to the caller's connect-time identity when the fresh FC06 read yields nothing",
+    async () => {
+      // StubReadTransport answers page reads only; the NVKEY_READ is
+      // never answered, so the identity read times out (bounded by
+      // identityTimeoutMs) and the hint must be used instead.
+      const race = new RaceClient(new StubReadTransport(8));
+      const result = await dumpEmulatorEvidence(race, {
+        identity: { firmwareVersion: "V310.1.705.59", sdkVersion: "sdk-x", buildInfo: ["b1"] },
+        identityTimeoutMs: 50,
+        onProgress: () => {},
+      });
+      expect(result.manifest.firmware.reportedVersion).toBe("V310.1.705.59");
+      expect(result.manifest.firmware.variant).toBe("stock");
+      expect(result.manifest.firmware.sdkVersion).toBe("sdk-x");
+      expect(result.manifest.firmware.buildInfo).toEqual(["b1"]);
+      expect(result.manifest.legs.nvdmArea.status).toBe("ok");
+      await race.close();
+    },
+    60_000,
+  );
 });
