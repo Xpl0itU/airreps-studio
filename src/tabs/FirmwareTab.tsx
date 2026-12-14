@@ -1558,8 +1558,7 @@ export function FirmwareTab() {
             </>
           ) : (
             <p className="text-[13.5px] text-ink-3">
-              Connect your earbuds to read the installed version. You can still
-              load and inspect firmware without earbuds.
+              {t("firmware.offlineHint")}
             </p>
           )}
         </Card>
@@ -2393,7 +2392,7 @@ export function FirmwareTab() {
                     variant="secondary"
                     onClick={() => setFlash({ phase: "idle" })}
                   >
-                    Start over
+                    {t("common.startOver")}
                   </Button>
                 </div>
               )}
