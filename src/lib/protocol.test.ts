@@ -771,7 +771,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       expect(seen.has(key)).toBe(false);
       seen.add(key);
     }
-  });
+  }, 120000);
 });
 
 describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {

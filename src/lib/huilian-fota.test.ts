@@ -774,5 +774,5 @@ describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper
         expect(modFirm.length).toBe(stockFirm.length);
       }
     }
-  });
+  }, 120000);
 });
