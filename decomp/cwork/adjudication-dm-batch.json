@@ -1,0 +1,204 @@
+{
+ "adjudications": {
+  "0x081cc354": {
+   "address": "0x081cc354",
+   "symbol": "fn_081cc354",
+   "mode": "std",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 101 case(s) (not gated, see model note)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x08291a60": {
+   "address": "0x08291a60",
+   "symbol": "leaf_cbz_ldrh_asr_and",
+   "mode": "std",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x082a35e4": {
+   "address": "0x082a35e4",
+   "symbol": "fn_082a35e4",
+   "mode": "std",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x083046e8": {
+   "address": "0x083046e8",
+   "symbol": "fn_083046e8",
+   "mode": "byteprobe",
+   "byte_passes": [
+    "llvm-et@-Os float-abi=hard",
+    "llvm-et@-O2 float-abi=hard",
+    "llvm-et@-O1 float-abi=hard"
+   ],
+   "adjudication": "confirmed C-byte"
+  },
+  "0x08305330": {
+   "address": "0x08305330",
+   "symbol": "fn_08305330",
+   "mode": "byteprobe",
+   "byte_passes": [],
+   "adjudication": "STAYS asm: no byte-identical build"
+  },
+  "0x08303ab0": {
+   "address": "0x08303ab0",
+   "symbol": "fn_08303ab0",
+   "mode": "byteprobe",
+   "byte_passes": [
+    "gcc13@-Os float-abi=hard",
+    "gcc13@-O1 float-abi=hard",
+    "gcc15@-Os float-abi=hard",
+    "gcc15@-O1 float-abi=hard"
+   ],
+   "adjudication": "confirmed C-byte"
+  },
+  "0x082d2f80": {
+   "address": "0x082d2f80",
+   "symbol": "fn_082d2f80",
+   "mode": "directed_list",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 2 comparable cases completed (126 skipped)",
+   "directed_detail": "directed list cases compared=5 coverage_completed=5 fail=None",
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 2,
+   "adjudication": "STAYS asm: differential INCONCLUSIVE"
+  },
+  "0x082d32a0": {
+   "address": "0x082d32a0",
+   "symbol": "fn_082d32a0",
+   "mode": "directed_list",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 1 comparable cases completed (127 skipped)",
+   "directed_detail": "directed list cases compared=5 coverage_completed=5 fail=None",
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 2,
+   "adjudication": "STAYS asm: differential INCONCLUSIVE"
+  },
+  "0x08287cb0": {
+   "address": "0x08287cb0",
+   "symbol": "fn_08287cb0",
+   "mode": "std-vma",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic",
+   "note": "Task DM rerun with the VMA build: the batch entry's leaf flag was wrong (the candidate tail-calls ext_08287c8c); the section build left that branch unresolved and the runner reported a wild branch. VMA build binds the callee and PASSes with full coverage."
+  },
+  "0x0834328e": {
+   "address": "0x0834328e",
+   "symbol": "fn_0834328e",
+   "mode": "std",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 0 comparable cases completed (128 skipped)",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x08343296"
+   ],
+   "coverage_cases_completed": 0,
+   "adjudication": "STAYS asm: differential INCONCLUSIVE"
+  },
+  "0x081f99ae": {
+   "address": "0x081f99ae",
+   "symbol": "fn_081f99ae",
+   "mode": "std",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 0 comparable cases completed (128 skipped)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "STAYS asm: differential INCONCLUSIVE"
+  },
+  "0x08281ef2": {
+   "address": "0x08281ef2",
+   "symbol": "func_08281ef2",
+   "mode": "std",
+   "extended_verdict": "PASS",
+   "extended_detail": "30 seeded input cases (98 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 30 case(s) (not gated, see model note)",
+   "blocks_total": 6,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x08281f06"
+   ],
+   "coverage_cases_completed": 22,
+   "adjudication": "STAYS asm: differentials PASS but blocks unexercised: 0x08281f06"
+  },
+  "0x082331d8": {
+   "address": "0x082331d8",
+   "symbol": "fn_082331d8",
+   "mode": "directed_stack",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "directed_detail": "directed stack cases compared=3 fail=None",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x08275c98": {
+   "address": "0x08275c98",
+   "symbol": "func_08275c98",
+   "mode": "std",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 8,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x08275cd4",
+    "0x08275cdc",
+    "0x08275cee"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "STAYS asm: differentials PASS but blocks unexercised: 0x08275cd4, 0x08275cdc, 0x08275cee"
+  },
+  "0x0827cd28": {
+   "address": "0x0827cd28",
+   "symbol": "func_0827cd28",
+   "mode": "std",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 58)",
+   "blocks_total": 14,
+   "blocks_covered": 14,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 126,
+   "adjudication": "STAYS asm: differential INCONCLUSIVE"
+  },
+  "0x0829598c": {
+   "address": "0x0829598c",
+   "symbol": "func_0829598c",
+   "mode": "std",
+   "extended_verdict": "PASS",
+   "extended_detail": "78 seeded input cases (50 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 13,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x082959de"
+   ],
+   "coverage_cases_completed": 84,
+   "adjudication": "STAYS asm: differentials PASS but blocks unexercised: 0x082959de"
+  }
+ }
+}

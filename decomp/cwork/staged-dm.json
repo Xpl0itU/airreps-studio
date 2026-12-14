@@ -1,0 +1,14 @@
+{
+ "0x081cc354": "src/unassigned/field32_load_off0x50__081cc354.c",
+ "0x082331d8": "src/unassigned/leaf_ldr_movs_str_str__082331d8.c",
+ "0x082817f4": "src/unassigned/fn_082817f4__082817f4.c",
+ "0x08287cb0": "src/unassigned/fn_08287cb0__08287cb0.c",
+ "0x0828b2e4": "src/unassigned/fn_0828b2e4__0828b2e4.c",
+ "0x08291a60": "src/unassigned/leaf_cbz_ldrh_asr_and__08291a60.c",
+ "0x082a35e4": "src/unassigned/word_copy_loop__082a35e4.c",
+ "0x082d2604": "src/unassigned/scan_loop__082d2604.c",
+ "0x082d2f80": "src/unassigned/scan_loop__082d2f80.c",
+ "0x082d32a0": "src/unassigned/scan_loop__082d32a0.c",
+ "0x08303ab0": "src/unassigned/leaf_vmov_bic_vmov_bx__08303ab0.c",
+ "0x083046e8": "src/unassigned/leaf_vsqrt.f32_bx__083046e8.c"
+}
