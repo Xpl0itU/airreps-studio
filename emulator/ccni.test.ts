@@ -6,11 +6,17 @@
  *  1. The register contract on a standalone Cm4Peripherals with
  *     a fake link (doorbell latching, hardware-owned busy,
  *     in-service/pending handshake, DSP->CM4 posts).
- *  2. The ROM release + channel-8 DSP-up event in the mapped
- *     stock boot: the release is a ROM step (no CM4 code performs
- *     it), and the firmware's own CCNI dispatcher delivers the
- *     event to its channel-8 callback, which sets the flag byte
- *     at 0x14209798.
+ *  2. The ROM release in the mapped stock boot: the release is
+ *     a ROM step (no CM4 code performs it), and boot posts NO
+ *     channel-8 "DSP-up" event — Task DB proved the channel-8
+ *     callback (flash 0x081D014C) is a fatal stub (it sets the
+ *     flag byte at 0x14209798 and tail-calls the fatal funnel),
+ *     so a channel-8 message is fatal-by-design and the real
+ *     DSP never sends one (Task DD removed CG's post; the
+ *     fatal-by-design delivery itself is pinned in
+ *     d1Closure.test.ts WS1(a)). Here the boot must run with
+ *     the stub never invoked: flag byte stays 0, pending word
+ *     stays 0, and the CCNI init chain's writes land.
  *  3. One genuine message end-to-end: the CM4 firmware's send
  *     funnel (flash 0x081D92F8) builds and sends an ANC-gain
  *     message (msgid 0x0D33, param 0x063F — dsp-emu/docs/
@@ -27,7 +33,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { Cm4Peripherals, CCNI_CM4_BASE, CCNI_DSP_BASE, CCNI_TX_BASE } from "./peripherals";
+import { Cm4Peripherals, CCNI_CM4_BASE, CCNI_DSP_BASE, CCNI_TX_BASE, CCNI_REG_BASE } from "./peripherals";
 import { Ab1571Soc } from "./soc";
 
 const CORPUS = resolve(process.cwd(), "..", "firmware");
@@ -54,10 +60,34 @@ function bootedSoc(): Ab1571Soc {
   return soc;
 }
 
-/** Run the mapped boot until the firmware's channel-8 callback sets its flag. */
-function runToCcniFlag(soc: Ab1571Soc): void {
-  for (let i = 0; i < 40 && rd(soc, FLAG_BYTE, 1) !== 1; i++) soc.run(1_000_000);
-  expect(rd(soc, FLAG_BYTE, 1)).toBe(1);
+/**
+ * Run the mapped boot until the CCNI init chain's writes have
+ * landed on the CM4 block (its +0x08 word reads 0xFFFFFFFF),
+ * and confirm the channel-8 fatal stub was never invoked (its
+ * flag byte stays 0 — no channel-8 message exists to deliver).
+ */
+function runBootPastCcniInit(soc: Ab1571Soc): void {
+  for (let i = 0; i < 40 && rd(soc, CCNI_CM4_BASE + 0x08) !== 0xffffffff; i++) soc.run(1_000_000);
+  expect(rd(soc, CCNI_CM4_BASE + 0x08)).toBe(0xffffffff);
+  expect(rd(soc, FLAG_BYTE, 1)).toBe(0);
+}
+
+/**
+ * Run the mapped boot until host-init completes on the boot's
+ * own trajectory — the two-module state table's word 0 (the
+ * host stack's init-stage byte, Task CY) reads 4. The funnel
+ * test below needs this state: its send path only succeeds
+ * once host-init has run. The pre-DD warmup reached it as a
+ * side effect — the channel-8 delivery's fatal fault ran
+ * host-init inside its handler at ≈3.9M instructions; with
+ * the post gone, the boot reaches the same state unaided at
+ * ≈17.7M instructions (its own early fault runs the same
+ * prologue). The fatal stub stays untouched throughout.
+ */
+function runBootToHostInit(soc: Ab1571Soc): void {
+  for (let i = 0; i < 40 && rd(soc, CCNI_REG_BASE, 1) !== 4; i++) soc.run(1_000_000);
+  expect(rd(soc, CCNI_REG_BASE, 1)).toBe(4);
+  expect(rd(soc, FLAG_BYTE, 1)).toBe(0);
 }
 
 describe("CCNI register model (standalone)", () => {
@@ -102,19 +132,24 @@ describe("CCNI register model (standalone)", () => {
 });
 
 describe.skipIf(!haveCorpus)("CCNI in the integrated SoC (stock S865 image)", () => {
-  it("ROM release posts channel 8; the firmware dispatcher delivers it to its callback", () => {
+  it("ROM release boots the DSP; no channel-8 post — the fatal stub is never invoked", () => {
     const soc = bootedSoc();
-    // The ROM step ran at boot: DSP released and booted, and the
-    // channel-8 DSP-up event is pending before the app runs.
+    // The ROM step ran at boot: DSP released and booted. Boot
+    // posts nothing (Task DD): the channel-8 "DSP-up" event CG
+    // posted was a model artefact — its registered callback is
+    // a fatal stub, so the pending word is 0 before the app runs.
     expect(soc.dsp.released).toBe(true);
     expect(soc.dsp.xtensaBooted).toBe(true);
-    expect(soc.machine.peripherals.ccniPendingWord).toBe(1 << 8);
-    runToCcniFlag(soc);
+    expect(soc.machine.peripherals.ccniPendingWord).toBe(0);
+    runBootPastCcniInit(soc);
     // The CCNI init chain's writes landed on both blocks.
     expect(rd(soc, CCNI_CM4_BASE + 0x08)).toBe(0xffffffff);
     expect(rd(soc, CCNI_DSP_BASE + 0x08)).toBe(0xffffffff);
-    // The dispatcher's in-service handshake retired the event.
+    // Nothing was ever posted, so nothing needed retiring, and
+    // the fatal stub's flag byte was never set (checked in the
+    // helper, re-asserted here as this test's core claim).
     expect(soc.machine.peripherals.ccniPendingWord).toBe(0);
+    expect(rd(soc, FLAG_BYTE, 1)).toBe(0);
     // The genuine boot itself sends nothing before its wall: the
     // init writes are the only CM4->DSP CCNI traffic, so the DSP
     // endpoint's delivery log is empty.
@@ -123,7 +158,7 @@ describe.skipIf(!haveCorpus)("CCNI in the integrated SoC (stock S865 image)", ()
 
   it("one genuine ANC-gain message end-to-end through the firmware funnel", () => {
     const soc = bootedSoc();
-    runToCcniFlag(soc);
+    runBootToHostInit(soc);
     const x = soc.dsp.xtensa!;
 
     // Register the ANC-gain handler with the DSP firmware's own

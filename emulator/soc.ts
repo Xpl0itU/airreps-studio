@@ -102,14 +102,24 @@ export class Ab1571Soc {
       // The ROM step (Task CG): the boot ROM releases DSP0
       // before the CM4 application runs — no CM4 firmware code
       // performs the release (the boundary census found no
-      // CM4-side release doorbell). The release's first
-      // CM4-visible signal is the CCNI channel-8 DSP-up event:
-      // it is posted into the CCNI model now, before the app
-      // runs, so the firmware's own dispatcher delivers it to
-      // the channel-8 callback (flash 0x081D014C) as soon as
-      // the CCNI init enables IRQ 19.
+      // CM4-side release doorbell).
+      //
+      // No channel-8 "DSP-up" post (Task DD, correcting CG):
+      // Task DB (WS1(a)) proved the registered channel-8
+      // callback (flash 0x081D014C) is a FATAL stub — it sets
+      // the flag byte at 0x14209798 and tail-calls the fatal
+      // funnel (line 82). A DSP->CM4 channel-8 message is
+      // fatal-by-design in this firmware; the real DSP never
+      // sends one (the evidence bud boots with its DSP up),
+      // and CG's "benign callback" reading covered only the
+      // stub's first half. The post was a model artefact: on
+      // the genuine trajectory its delivery was the boot's
+      // first exception and funnelled the boot. The release's
+      // firmware-visible link-up effect is instead the
+      // DSP-side CCNI driver advancing the shared link-state
+      // word 1 -> 2 once the CM4 funnel registers — modelled
+      // in serviceCcniLinkState() below.
       this.dsp.romRelease();
-      this.machine.peripherals.ccniPostFromDsp(8, 0, 0);
     }
   }
 

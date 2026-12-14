@@ -45,19 +45,22 @@
  * branch requires the boot region to read back erased —
  * an unprogrammed part, or an emulator without the region.
  *
- * WS1(a) — the integrated SoC run. As shipped, soc.boot()
- * posts a CCNI channel-8 "DSP-up" message; the genuine
- * boot's first exception is that message's IRQ 19 (ISR
+ * WS1(a) — the integrated SoC run. When DB ran, soc.boot()
+ * posted a CCNI channel-8 "DSP-up" message; the genuine
+ * boot's first exception was that message's IRQ 19 (ISR
  * 0x081D0074 entered at instruction 3,488,847, ipsr 35),
  * and the firmware's channel-8 callback (0x081D014C) is a
  * fatal stub — it sets the flag byte at 0x14209798 and
  * tail-calls the fatal funnel (line 82) — so the modelled
- * post funnels the boot at instruction 3,488,943 and
- * host-init runs inside that funnel's handler, the same
+ * post funnelled the boot at instruction 3,488,943 and
+ * host-init ran inside that funnel's handler, the same
  * prologue-driven pattern as every other trajectory. A
  * channel-8 message is fatal-by-design in this firmware:
- * the real DSP never sends one. With the ROM release but
- * WITHOUT the post, the DSP's presence changes the CM4
+ * the real DSP never sends one. Task DD removed the post
+ * from soc.boot(); the first WS1(a) test below now applies
+ * the post by hand to keep the firmware's verdict pinned,
+ * and the second runs soc.boot() exactly as shipped. With
+ * the ROM release but WITHOUT the post, the DSP's presence changes the CM4
  * trajectory through the CCNI completion path alone: the
  * funnel's sends complete (105,543 against the CM4-only
  * plateau of 105,532), the link-state word advances
@@ -241,13 +244,20 @@ describe.skipIf(!haveAll)("Task DB — D1 closure without new hardware evidence"
     expect(hi[0].ipsr).toBe(5);
   }, 600_000);
 
-  it("WS1(a): the channel-8 post funnels the integrated boot (fatal-by-design)", () => {
+  it("WS1(a): a channel-8 message funnels the integrated boot (fatal-by-design)", () => {
     const soc = genuineSoc();
     const m = soc.machine;
     const ISR = 0x081d0074;
     const STUB = 0x081d014c;
     for (const a of [ISR, STUB, FATAL2, HOST_INIT]) m.addBreak(a, 32);
     soc.boot();
+    // soc.boot() no longer posts channel 8 (Task DD: the post
+    // was the model's invention). This test posts the message
+    // itself — a held pend, indistinguishable to the firmware
+    // from DB's in-boot post — to pin the firmware's verdict
+    // on a channel-8 arrival: the fatal stub, exactly as DB
+    // measured it when the model still posted at boot.
+    m.peripherals.ccniPostFromDsp(8, 0, 0);
     for (let i = 0; i < 40 && m.faultEvents.length === 0 && !m.core.halted; i++) soc.run(10_000_000);
     const isr = m.breakHits.filter((h) => h.pc === ISR);
     expect(isr.map((h) => ({ insn: h.instructions, ipsr: h.ipsr }))).toEqual([{ insn: 3_488_847, ipsr: 35 }]);
@@ -265,15 +275,15 @@ describe.skipIf(!haveAll)("Task DB — D1 closure without new hardware evidence"
     expect(dsp.faultInfo).toContain("density");
   }, 600_000);
 
-  it("WS1(a): without the post, the co-run completes the link and idles — no fatal, no host-init", () => {
+  it("WS1(a): soc.boot() as shipped (no post), the co-run completes the link and idles — no fatal, no host-init", () => {
     const soc = genuineSoc();
     const m = soc.machine;
     for (const a of [FATAL2, WAITER, HOST_INIT]) m.addBreak(a, 32);
     m.addBreak(SEND, 400_000);
-    // soc.boot() minus the ccniPostFromDsp(8, 0, 0) call:
-    soc.dsp.reset();
-    m.boot();
-    if (soc.dsp.xtensa) soc.dsp.romRelease();
+    // Task DD: soc.boot() itself is now the honest
+    // configuration DB replicated by hand here (ROM release,
+    // no channel-8 post) — no manual minus-post replication.
+    soc.boot();
     for (let chunk = 0; chunk < 26; chunk++) soc.run(50_000_000);
     expect(m.faultEvents).toEqual([]);
     expect(m.breakCount(FATAL2)).toBe(0);
