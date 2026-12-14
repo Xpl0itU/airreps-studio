@@ -4550,3 +4550,194 @@ does not run. Pins: `emulator/deValueClass.test.ts`
 insns, the pin-54 apply insns, the 700M-cycle all-HIGH
 invariants, and the A204 +0x200 calibration read
 progression).
+
+## Task DG — the last two named classes closed: the §4.2 status words are flash-driver state and a strap, and the DSP writes nothing into CM4-visible state; the hunt's final shape (2026-12-14)
+
+Task DE's bound named exactly two remainders: the
+§4.2 store-only status words whose consumed bits were
+never bit-traced (A208 +0x94/+0x98, A20A +0x414), and
+DSP-side inputs invisible to the CM4 census. Both are
+worked here, statically (capstone over the app
+segment) and dynamically (watchpoint census and
+read-override sweeps on the genuine trajectory;
+snapshot-diff census on the integrated SoC). Both
+close negative. No model change results.
+
+### The three words, bit-traced
+
+The A208 cluster (flash `0x081DE0A4–0x081DF0DC`, with
+its upper layer at `0x081DDxxx`) is the SPI flash
+controller driver. The §4.2 register's "READ-ONLY HW
+STATE" classification for +0x94/+0x98 does not
+survive the trace:
+
+- **A208 +0x94 is a firmware-programmed halfword.**
+  The block init `0x081DEBAC` zeroes it; the thunk
+  `0x081DE8FC` stores driver values into it (`1` from
+  call site `0x081DD888`; `(status << 8) & 0xFF00`
+  from `0x081DDE34`). Its consumers, all reached
+  through the getter `0x081DE90C` and all inside the
+  driver cluster: **bit 0** sets bit 2 of the driver
+  context mode byte (ctx `0x1420A7F8` +2, at
+  `0x081DDDDE`); **bit 15** is the inverted boolean
+  query `0x081DD908` (callers `0x0822DC12`,
+  `0x08247F08`); **bits [15:8]** feed the byte query
+  `0x081DD92C` (callers `0x081E56AC`, `0x0822C342`,
+  `0x082519F2`). The register dump `0x081DEDF8` reads
+  it log-only. Bits [7:1] have no consumer. No
+  consumed bit reaches interrupt configuration,
+  exception enables, or any state outside the flash
+  driver.
+- **A208 +0x98 is the base of a 6-word table**
+  (+0x98..+0xAC). The block init zeroes it; the
+  engine `0x081DEAC0` read-modify-writes it from its
+  own arguments (its branches depend on the
+  arguments, never on the table's prior contents);
+  the only other reader is the log-only dump. Its
+  contents steer no branch.
+- **A20A +0x414 is a 3-bit strap.** Exactly one
+  reader exists in the image, fn `0x081DEC90`: it
+  masks the word with `& 7` and merges bits [2:0]
+  into bits [7:5] of the A208 channel-0 config word
+  +0x50 via the setter `0x081DEC34`. No branch reads
+  that field back.
+
+Dynamic census on the genuine CM4-only trajectory
+(541,469,231 insns, the Task CW/CY pins reproduced:
+fatal wrapper at insn 502,092,767, host-init at
+502,094,031 inside its handler, the single deliberate
+fault at cycle 1,075,968,801):
+
+- +0x94: **6 accesses**. First read insn 3,511,111
+  (getter, pc `0x081DE90E`, value 0) — the reset
+  value IS sampled, before any programming; first
+  write insn 7,035,056 (block-init zeroing, pc
+  `0x081DEC14`, value 0). Accessing pcs: `0x081DE90E`,
+  `0x081DEC14`, `0x081DE8FE`, `0x081DEEDC`.
+- +0x98: **16 accesses**. First write insn 7,035,050
+  (pc `0x081DEBFC`, value 0); first read insn
+  7,316,609 (the dump, pc `0x081DEEF6`, value 0);
+  engine sites `0x081DEB08`, `0x081DEB62`,
+  `0x081DEB92`.
+- +0x414: **exactly 1 access** — read insn 8,275,816
+  (pc `0x081DECAE`, value 0), never written. The
+  +0x50 write it feeds follows at insn 8,275,841
+  (pc `0x081DEC64`), value `0xD3F10000` (bits [7:5]
+  = 0 with strap 0).
+
+Sweeps (DE's discipline: a harness read override
+forcing all-ones, not a model change), full
+trajectory to the deliberate fatal:
+
+- **+0x414 all-ones: bit-identical to baseline** —
+  541,469,231 insns, the single fault at cycle
+  1,075,968,801. The strap's only landing site is a
+  config field nothing branches on.
+- **+0x94 all-ones: same end state, retimed.** The
+  trajectory runs 541,634,001 insns and its single
+  fault — UsageFault (exc 6) at `0xFFFFFFF1`, the
+  firmware's deliberate fatal — lands at cycle
+  1,067,481,984 (−8,486,817 cycles). The fatal
+  wrapper is entered exactly once; host-init is
+  entered exactly once, strictly inside that
+  handler. The forced value steers flash-driver
+  configuration (the ctx mode bit and the two query
+  functions), which shifts the periodic service
+  passes' phase; it manufactures no fault, no new
+  fault class, and no host-init outside the fatal
+  handler. Forcing both words together reproduces
+  the +0x94-only run exactly — +0x414 contributes
+  nothing even in combination.
+
+### The DSP-side census
+
+Method: integrated SoC on genuine state,
+`soc.boot()`, the CM4 then frozen so every observed
+change is DSP-attributable; `pumpDsp` in 50-quanta
+chunks to a bound of **1,020,918 DSP instructions**
+(~2.2× the standalone r=8 stop at 462,343), with a
+per-chunk snapshot diff of sysram
+[0x04000000, 0x04030000) and RAM2
+[0x04200000, 0x042C0000) (both aliases), plus the
+machine MMIO first-touch log.
+
+- The DSP neither halts nor faults in the window
+  (pc `0x0427B57A` at the bound). The standalone
+  r=8 stop is a property of the isolated harness
+  path; the doorbell-driven SoC path censused here
+  runs past it.
+- **DSP-code writes into CM4-visible RAM: none.**
+  The only diff in either window is
+  `0x0428FCE0 = 2` (seen at both RAM2 aliases) —
+  the SoC-modelled CCNI link-state advance
+  (`serviceCcniLinkState`, SoC code, not DSP code),
+  already modelled and already dissected by Tasks
+  CW/CY/DB.
+- **DSP-attributed machine-MMIO first touches:
+  exactly four**, all DSP-private configuration
+  space, all by DSP insn 382,754: W `0xA2030C50`,
+  W `0xA2130200`, W `0xA2130208`, R `0xA2130218`.
+  The Xtensa core's own MMIO first-touch map records
+  zero addresses in the window. The single input
+  read (A213 +0x218) is answered 0 by
+  store-and-return; its consumer is DSP-internal,
+  and the DSP has no write path into CM4-visible
+  state in the window through which a different
+  value could steer the CM4.
+
+### The hunt's final shape
+
+Every source class inside both firmware images and
+their modelled environment is now closed:
+
+1. In-image exception candidates — the DUMMYEND
+   search fault is a corpus artefact, unreachable
+   on an intact boot-region table (Task DB).
+2. CCNI events — the only modelled one is
+   fatal-by-design; the post is removed (Tasks
+   DB/DD).
+3. Clock/power gating and absent apertures — the
+   complete bring-up census clears both (Task DC).
+4. The value class — the pin bank's three consumed
+   input words steer configuration only, and A204
+   +0x200 is firmware-owned (Task DE).
+5. The un-bit-traced §4.2 status words A208
+   +0x94/+0x98 and A20A +0x414 — flash-driver state
+   and a strap; swept, no new fault class (this
+   task).
+6. DSP-side inputs and DSP→CM4 writes — no
+   DSP-code write into CM4-visible state; four
+   DSP-private MMIO touches (this task).
+7. The 0x1A3 security-register byte — provably
+   inert in this configuration (Task DB).
+
+The first exception's source therefore lies in
+analogue/ASIC behaviour outside the digital model
+entirely: a peripheral the models abstract
+asserting a fault-class event during early
+bring-up on real hardware, of a kind no register
+value in either image or the modelled environment
+produces. D1 is still **not claimed**: its
+completion rests on accepting the modelled idle —
+the integrated SoC's periodic service-pass loop
+(Task DB run B: 620M instructions, no fault, no
+interrupt, host-init never run) — as the steady
+state under that named, bounded unknown. That
+acceptance is a decision for the maintainer, not
+an evidence gap this hunt can close. Pins:
+`emulator/dgStatusWords.test.ts` (the access census
+with its insn/pc/value pins, the three sweeps with
+their trajectory pins, and the DSP census pins).
+
+## Task DF addendum — the xtensa SoC-vs-solo trace test
+
+The pre-existing failure of "stock CM4 boot trace identical with DSP
+attached" was a wrong test premise, not a defect. It passed vacuously
+until CW's model 5b let the handler reach the CCNI completion check:
+the CM4's own channel-8 doorbell send (insn 6,135,539) is drained and
+completed by the SoC's DSP endpoint, while solo it never retires.
+Lockstep proof: 24,837 quanta bit-identical; first divergence at insn
+11,815,453 on the busy-word read at 0x14201DEC (solo 0x100, SoC 0x0).
+The test now asserts lockstep equality to that boundary plus each
+run's own completion pins. No audit item moves: the SoC/solo
+difference is contract-correct cross-core behaviour.
