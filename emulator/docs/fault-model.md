@@ -4123,3 +4123,206 @@ definition requires host-init to complete and the RTOS
 steady state to be reached, and on every honest
 trajectory host-init does not run at all. The audit's
 B-1/B-2/B-5 rows are updated to this bounded form.
+
+## Task DC — the clock/power-gating hunt: access-before-enable cleared as the first exception's mechanism; the bound tightens to value-class divergences on always-readable inputs (2026-12-14)
+
+Task DB bounded the genuine boot's first exception to
+"a fault-class source outside both images — a real
+peripheral whose model here is store-only or absent,
+answering differently enough on hardware to fault
+where the model does not". This task tested the lead
+mechanism for that class: on real silicon, accessing a
+peripheral whose clock is not yet enabled commonly
+raises a BusFault, while our models serve such
+accesses happily. If the firmware accesses block X
+before its own clock-enable write for X, that access
+is a hardware-fault candidate. The mechanism is
+**cleared**: the complete census below shows the
+firmware's own sequencing discipline leaves no such
+access on the genuine trajectory. No candidate
+convicts; no model change follows. The bound tightens
+to the value class (§"The tightened bound" below).
+
+### Method — the complete bring-up census
+
+The genuine machine (Task DB's construction: both
+NVDM areas from the evidence dump, the CK
+reconstruction, security register 0x1A3 = 0x00 — the
+proven-inert stand-in) was run CM4-only for
+215,739,236 instructions (past the first completion
+waiter's entry at 207,570,885; zero faults), with
+`machine.read`/`machine.write` wrapped to record the
+first read and first write of every aligned word in
+the MMIO apertures (0x40000000–0x60000000 less the RAM
+windows, 0xA0000000–0xB0000000, 0xE0000000–0xE0200000)
+and the full ordered write timelines of the clock,
+power and pin blocks. CM4-only is DB's proven
+substitute: the CM4-only trajectory is
+instruction-identical to the integrated run B through
+the first waiter. The DSP bus view shares
+`machine.read`/`write`, so the census is CM4-only by
+construction — the exception sought is CM4
+fault-class by CZ's census, so this loses nothing.
+364 distinct MMIO words are touched (165 first reads,
+324 first writes). **Every one of the 364 falls
+inside a family the audit's §4.2 table already
+classifies** — the "absent aperture" sub-class (an
+access to an address no model claims) is empty on
+this trajectory.
+
+### The clock framework, from the firmware's own code
+
+The only clock-enable machinery the trajectory ever
+exercises is CKSYS (base 0xA2020000). Two RAM2
+helpers, loaded from flash twins 0x083394E0 /
+0x08339574, drive it, reached through a sysram
+table-driven clock framework (dispatcher at sysram
+0x04001548 walking 14-byte descriptor records at RAM2
+0x14202AEC; per-domain mux switch functions at sysram
+0x04000D86 / 0x04000DE2 writing CKSYS +0x230 fields
+[2:0] / [10:8]; a shadow-state synchroniser at sysram
+0x04001248):
+
+- **Gate operation** (RAM2 0x14200000): the argument
+  byte encodes op = bits [2:0] and a domain field
+  bits [5:3] ∈ {16, 24, 40} selecting domain bit
+  {0, 8, 16}. Op 2 writes CKSYS +0x280 |= 0x100 and
+  +0x288 |= domain bit; op 5 writes +0x280 |= 0x1 and
+  +0x284 |= domain bit; op 3 touches no gate
+  register.
+- **Gate synchroniser** (RAM2 0x14200094): forces the
+  +0x284/+0x288 domain bits from a RAM shadow byte at
+  0x1420947C (still 0 at insn 3,200,000; a set shadow
+  makes the call a no-op).
+
+The complete gate-event timeline of the window is
+two events: **op 2 / domain 2 at insn 3,036,597**
+(+0x288: 0 → 0x00010000) and **op 2 / domain 1 at
+insn 3,037,660** (+0x288 → 0x00010100), both inside
+one clock-apply sequence (descriptor indices applied
+at insns 2,119,161 [idx 0], ~3,036,5xx, 3,037,563
+[idx 1], 3,038,603 [idx 6], 3,062,202 [idx 15]) whose
+mux switches select +0x230 targets 5 (domain 0) and 4
+(domain 1). +0x284 stays 0 for the entire window;
+domain 0's +0x288 bit is never set. The only other
+enable-shaped writes in bring-up are the chip-config
+reset writes (A209, from the reset handler at insn 5,
+unlock 0x1456789A) and A201 +0xA00 = 1 at insn
+2,119,142, written by the same flash leaf
+(0x081D6E80) that applies descriptor 0 — and no
+block's first use follows it.
+
+### The candidate list, ranked, with verdicts
+
+Every block first touched **before** the first gate
+event (insn 3,036,597) is a candidate by
+construction. Ranked by earliness and centrality:
+
+| block | first access (insn) | accessing code | verdict |
+|---|---|---|---|
+| A209 chip-config | 5 (writes) | reset handler 0x081CA00C | the configuring block itself; precedes all clock machinery by construction |
+| E018/E019 cachectl | 26 / 34 | reset path | core-adjacent; not CKSYS-gated peripherals |
+| PPB (E000EDxx) | 1,065,503 | app start | core registers; never gated |
+| A203/A222 pin inputs | 1,069,900 / 1,072,630 | sysram pin helper 0x04000CEA / 0x04000CC2, inside platform init | read unconditionally, no gate call, no recovery path — see below |
+| A204 | 1,074,093 (read +0x200) | flash 0x081CE2FA, platform init | same construction |
+| CKSYS +0x404/+0x400/+0x224 | 1,074,140 | sysram periodic routine 0x040011D2 | CKSYS accessing itself |
+| A213 GPT | 1,074,248 | sysram setup 0x04000A60 | the boot's own delay primitive — see below |
+| A21E engine | 1,383,220 | RAM2 dispatcher 0x04001D9C | strongest of the class — see below |
+| A201 | 2,119,142 | flash leaf 0x081D6EA2 | its only write is itself enable-shaped |
+
+Every block first touched **after** the gate events
+is preceded by the framework: A205 (3,041,131), A20B
+(3,061,648), A20C (3,061,673), A004 (3,064,678 —
+immediately after the gate-synchroniser's four calls
+at 3,064,499–3,064,634), A211 (3,118,862, from the
+power cluster at 0x081E1A40), A007 (3,388,807), the
+CCNI pair (3,488,393), A208 (3,506,041), A20A
+(8,275,816), A212 (10,047,815), A21F (21,020,421), and
+at 207M A206, A00D, A001, A006, A223, A224 — each of
+the 207M inits likewise preceded within ~1,000
+instructions by its own synchroniser/dispatcher calls
+(207,573,421 / 207,576,325 / 207,796,931). A002, A005,
+A00A, A00C are never touched in the window.
+
+Three verdicts carry the clearance:
+
+1. **The firmware's sequencing discipline is
+   uniform.** Where a block is a clock-framework
+   client, the trajectory shows gate/synchroniser
+   calls immediately before its first use — every
+   time, including all three 207M subsystem inits.
+   Where no gate call ever precedes a block's use in
+   215M instructions (or in any mapped boot of the
+   three models, per the CM census), the block is
+   not a framework client on this boot path. An
+   access-before-enable fault requires the firmware
+   to have forgotten an enable exactly once, in
+   exactly the early window, against its own uniform
+   discipline elsewhere. The census gives no such
+   instance.
+2. **GPT excludes itself.** The setup at insn
+   1,074,248 (sysram 0x04000A60: +0x208 = 0xC,
+   +0x200 = 0x301) is followed 8 instructions later
+   by a read of the counter +0x218 inside the boot's
+   delay primitive (0x04000A66), and that primitive
+   is then called throughout bring-up. A gated-off
+   GPT would hang or fault the boot's first delay —
+   the firmware's construction puts GPT on the
+   always-on domain.
+3. **The engine (A21E) is the strongest candidate
+   and still does not convict.** It is a real
+   functional block in heavy use from insn 1,383,220,
+   ~1.65M instructions before the first gate event.
+   But its entire driver path (RAM2 dispatcher
+   0x04001CF4; flash cluster 0x081D08xx / 0x081D0Cxx)
+   contains no clock-framework call of any kind,
+   while the A004-family drivers in the same
+   trajectory are gate-preceded. The difference is in
+   the firmware, not in our models.
+
+Two supporting bounds. First, the first-stage boot
+region (whose execution our trajectory skips — it
+starts at the app entry) itself programs CKSYS and
+the pin/engine blocks (39 peripheral-base literals in
+the built boot region, incl. 0xA2020000, 0xA2030000,
+0xA21E0000): on hardware the app starts downstream
+of that configuration, and a first stage only ever
+turns things on — the skip can mask lateness, it
+cannot manufacture a fault the model misses.
+Second, nothing in the window touches an address
+outside the §4.2 families (above), so no
+"absent-block" access exists to convict either.
+
+### The tightened bound
+
+D1's remainder is now bounded one level tighter. The
+first exception is **not** an access fault from
+clock/power gating (this task: complete census, two
+gate events, uniform firmware discipline) and
+**not** an absent-aperture access (0 of 364 touched
+words outside known families). What remains of DB's
+class is the **value class**: always-readable inputs
+whose hardware values the model fixes at 0, any of
+which could steer early code onto a path that faults
+on hardware where the model's uniform 0 does not.
+Its first named members, in trajectory order:
+
+- the **platform-init pin-input bank** (A203
+  +0xB10/+0xB40/+0xB50/+0xB70/+0xB80/+0xB30, read at
+  insns 1,069,900–1,074,234, and A222
+  +0x310/+0x320/+0x350/+0x380, read at insns
+  1,072,630–1,073,510, all by the sysram pin helper
+  at 0x04000CEA) — board levels (straps, pull-ups,
+  button state) the model reads as all-zero;
+- **store-only status words with unproven reset
+  values**, the class §4.2 already flags for A204
+  +0x200 bit 0 (read at insn 1,074,093).
+
+A value-class hunt is a different instrument than
+this census (a sweep over board-state inputs, not an
+ordering check) and is the next named step if D1's
+remainder is pursued further. D1 is still **not
+claimed**: on every honest trajectory host-init does
+not run. Pins: `emulator/dcClockGate.test.ts` (the
+gate timeline, the pre-gate first-access order, the
+zero-wild-address invariant).
