@@ -113,7 +113,7 @@ Checklist (17 items; statuses in §3–§7):
 | B-2 | CM4 steady state characterised | **PASS BY MAINTAINER ACCEPTANCE (2026-12-14)** — **characterised on the integrated SoC; the one missing event is the named unknown of B-1, and the modelled idle is accepted as the steady state**. The CM4-only end state (Tasks CS + CW: waits complete on model 5b, sends plateau at 105,532, then the firmware's deliberate fatal at cycle 1,075,968,801) is superseded: that fatal was an artefact of the uncompleted CCNI link. With the DSP co-running (ROM release, no channel-8 post — the post is fatal-by-design, WS1(a)), the funnel's sends complete (105,543), link-state word 1 advances to 2, the second wait and the health-check fatal never happen, and the boot idles in its periodic service-pass loop for 620M instructions: no fault, no interrupt, no prologue entry, host-init never run, module-state word 0 = 1. That quiescent loop is the characterised end state of every honest trajectory; it is not the real bud's steady state, whose host stack is up — the difference is localised to the single missing first fault-class exception (see B-1). The 0x1A3 stand-in no longer qualifies the characterisation (proven inert, Task DB WS2). A true RTOS idle is still not demonstrated, and §5.1's watchdog caveat stands |
 | B-3 | DSP boot reaches steady state | GAP — evidence (I-1) |
 | B-4 | S705/S605 boot depth at parity with S865 | GAP — **the work half is DONE (Task CI)**: S705 CM4 erased + mapped pinned, S605 DSP boot pinned; the remaining half is evidence (S705/S605 boot-region captures) |
-| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Tasks CU + CW, 2026-12-14); blocker moved one level further out (Task DB, 2026-12-14)**: the completion wait is settled (model 5b) and, on the integrated SoC, the deliberate fatal in the service loop no longer occurs (the CCNI link completes; §5.4). The lifecycle is now blocked at the uninitialised host stack itself: host-init is exclusively fault-prologue-driven (Task CZ census) and no honest trajectory raises the first fault-class exception (Task DB: the DUMMYEND candidate is eliminated as a corpus artefact, the CCNI channel-8 route is fatal-by-design). The remaining blocker is that one bounded event — a fault-class exception from a source outside both firmware images during early bring-up on real hardware (Task DC, 2026-12-14: not clock/power gating and not an absent aperture — the complete bring-up census clears both. Task DE, 2026-12-14: not the value class either — the pin bank's consumed bits and A204 +0x200 are censused and swept, configuration-only; the bound now sits on DSP-side inputs and the un-bit-traced §4.2 status words). Task DG (2026-12-14) closed both classes (see B-1): no source inside either image or the modelled environment remains; the lifecycle's blocker was the same single event, now bounded to analogue/ASIC behaviour outside the digital model; the maintainer accepted the modelled idle on 2026-12-14 (B-1), so B-5's remaining gap is the work itself — no lifecycle run has yet been attempted from the accepted steady state. Suspects never moved |
+| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Tasks CU + CW, 2026-12-14); blocker moved one level further out (Task DB, 2026-12-14)**: the completion wait is settled (model 5b) and, on the integrated SoC, the deliberate fatal in the service loop no longer occurs (the CCNI link completes; §5.4). The lifecycle is now blocked at the uninitialised host stack itself: host-init is exclusively fault-prologue-driven (Task CZ census) and no honest trajectory raises the first fault-class exception (Task DB: the DUMMYEND candidate is eliminated as a corpus artefact, the CCNI channel-8 route is fatal-by-design). The remaining blocker is that one bounded event — a fault-class exception from a source outside both firmware images during early bring-up on real hardware (Task DC, 2026-12-14: not clock/power gating and not an absent aperture — the complete bring-up census clears both. Task DE, 2026-12-14: not the value class either — the pin bank's consumed bits and A204 +0x200 are censused and swept, configuration-only; the bound now sits on DSP-side inputs and the un-bit-traced §4.2 status words). Task DG (2026-12-14) closed both classes (see B-1): no source inside either image or the modelled environment remains; the lifecycle's blocker was the same single event, now bounded to analogue/ASIC behaviour outside the digital model; the maintainer accepted the modelled idle on 2026-12-14 (B-1). **Attempted from that accepted steady state (Task DL, 2026-12-14)**: the host stack's lower boundary is mapped and every firmware-defined arrival surface was driven (§5.4). The idle is a sysram framework service loop, not an RTOS idle (SysTick never configured; PendSV/SVCall never entered), running permanently masked at BASEPRI 0x10 (100/100 samples, thread mode), so no interrupt can be taken in this state; its cadence is polled (GPT counter waits; a timed poll of A009 +0x24 bit 0 via helper 0x081D0BFC over the block table at flash 0x0830C904, the bit a stored config word reading 1 throughout). The arrival chain is armed but sourceless: IRQs {1,4,6,14,17,18,19} enabled, the trampoline's handler table (RAM2 0x1420905C) populated (IRQ 1 → the A001 aggregator dispatcher itself), the aggregator status words 0 (model 14: no interrupt source exists). DL's NVIC pends of every enabled non-CCNI IRQ accumulated in ISPR (exactly 0x64052) and were never taken (~20M cycles each); a CCNI channel-0 post never reached its dispatcher — the mask refuses them all. B-5's remaining gap is therefore (1) B-1's single accepted unknown — the host-init completion whose trajectory unmasks and starts the scheduler — inherited, not re-opened, and (2) one model-work item, necessary but not sufficient: an aggregator interrupt source (model 14's named gap), which from this idle would still pend untaken behind the mask. No new evidence item surfaced. Suspects never moved; D3 not claimed |
 | F-1 | Integrated dual-core run with real CCNI delivery | **PASS (Task CG)** — register model + ROM release + one genuine end-to-end delivery pinned; DSP framework receive plumbing modelled at dispatch level (§6.1 addendum) |
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
@@ -767,6 +767,81 @@ stated here as the amended, bounded form of the
 blocker. Full record in the Task DB addendum to
 `emulator/docs/fault-model.md`; pins in
 `emulator/d1Closure.test.ts`.
+
+**Attempt (Task DL, 2026-12-14): D3 attempted from
+the accepted steady state; the blocker is measured
+at the idle itself.** Starting from the integrated
+SoC's modelled idle (D1 as accepted: genuine state,
+CCNI link complete, sends 105,543, module words 1
+and 2, 620M instructions fault-free), the attempt
+first mapped what the idle waits on from below. It
+is a sysram framework service loop — vector table,
+fault prologue, host-init and main loop all in the
+RAM image — and it is not an RTOS idle: SysTick is
+never configured (CTRL = 0), the RAM2 PendSV/SVCall
+handlers are never entered, and the core sits in
+thread mode at BASEPRI 0x10 (100/100 samples across
+a 100M-cycle window; the Task CU priority record
+puts every enabled IRQ at 0x50–0xF0, all masked by
+that BASEPRI). Its cadence is polled: GPT counter
+waits (A213 +0x218, 1,863,961 reads in a 310M-cycle
+window) and a timed poll of A009 +0x24 bit 0 via
+helper 0x081D0BFC (block table at flash 0x0830C904
+= {A008, A009, 0, A00A, A00A}; the helper waits for
+the bit to clear and reads 1 throughout — a stored
+config word, A009 having no model of its own — and
+times out per call, aborting that record iteration;
+not a hard gate), plus a periodic service tick
+(~62M cycles) sweeping the A21F/A001/A00A status
+banks and the flash driver. The interrupt arrival
+chain is armed but sourceless: ISER0 = 0xE4052
+enables IRQs {1, 4, 6, 14, 17, 18, 19}, all
+vectoring through the shared trampoline
+(0x04000529), whose handler table (RAM2
+0x1420905C) is populated — IRQ 1 → the A001
+aggregator dispatcher 0x081CC8E0 itself, IRQ 4/6 →
+the subsystem-module dispatch 0x081CC2AC, IRQ 14 →
+the GPT-page service scan 0x081CD3E4, IRQ 17 →
+sysram 0x0400087C, IRQ 18 → RAM2 0x14200B8C, IRQ 19
+→ the CCNI dispatcher — while the aggregator
+status words read 0 (model 14 holds them
+hardware-owned-0 until an interrupt source exists,
+and none does). The attempt then drove the
+firmware-defined arrival surfaces: each enabled
+non-CCNI IRQ pended through the NVIC (the
+hardware's own mechanism; the SoC itself pends
+IRQs for IPC/CCNI) accumulated in ISPR — exactly
+0x64052 after all six — and was never taken across
+~20M cycles apiece (trampoline entries 0, handler
+entries 0, aggregator dispatchers 0, faults 0); a
+CCNI channel-0 post (callback 0x081DA06C
+registered in the flash table at 0x0830C850) never
+reached its dispatcher, the SoC's pend service
+refusing entry under the same mask. The
+RACE/virtual-device route is not an input surface
+into the running firmware (emulator/
+virtualDevice.ts is a Studio-side fake bud; the
+firmware's RACE handlers sit behind the same
+uninitialised stack and unmodelled transports).
+No lifecycle ran: the suspects and every
+AWS/RHOS/GAP entry remain at 0, and D3 is not
+claimed. The blocker, stated exactly: a host
+connection's arrival is interrupt-shaped at every
+stage the firmware defines (baseband → aggregator
+status + NVIC pend → trampoline → registered
+handler → LC event machinery → DM2L → GAP/AWS),
+and the accepted idle — faithfully, as the
+firmware's own state at this trajectory point —
+cannot take an interrupt. Unblocking work: (1)
+B-1's single accepted unknown (the host-init
+completion whose trajectory unmasks and starts
+the scheduler) — inherited, not re-opened; (2) an
+aggregator interrupt source model (model 14's
+named gap, §4.2) — model work, necessary but not
+sufficient, since from this idle its pend would
+still sit untaken behind the mask. No new
+evidence item surfaced. Pins:
+`emulator/dlConnectionAttempt.test.ts`.
 
 ## 6. Dimension 4 — behavioural fidelity
 
