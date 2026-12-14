@@ -188,43 +188,78 @@ method). On the booted core:
   registration init before its own stop, and stream_init's
   subtree takes 6 window overflows on the way to the same
   fatal). Its first
-  action is the stream table slot-0 call (0x08067954), the
-  hw_vivid_passthru portable layer's size query. Slot 0 asks
-  the DSP-middleware parameter service (RAM 0x046819F8, via
-  the `dsp_mw` object at 0x080B7A5C) for the parameter named
-  **`hw_vivid_pt_default_function_parameter`** (size 74,
-  type 3) and gets NULL: nothing in the booted state has
-  registered that parameter. Slot 0 forwards the NULL to the
-  portable layer's assert reporter (XIP 0x080594E4), which
-  parses the line number (75) out of its file-line string
-  (`.../hw_vivid_passthru_portable.c:75 0` — the strtol work
-  on this path is the reporter's line extraction, not
-  parameter parsing by stream_init) and calls the firmware's
-  **fatal-error handler** at 0x0803E870 from 0x0805951F with
-  the message `function point is NULL!!! hw_vivid_pt library
-  not load or had been unload!!!`. The handler records its
-  context into the fixed record at RAM 0x04547718, disables
+  action is the stream table slot-0 call (0x08067954).
+  **Task BX correction:** slot 0 is not a size query and
+  0x046819F8 is not a parameter service. All seven slots
+  0..6 of the table at RAM 0x045451F0 hold the **same
+  not-loaded stub**: it calls the DSP **logging core**
+  (log-print entry RAM 0x046819F8, core RAM 0x0427EFCC,
+  module table at XIP 0x080B7960 — 16 records × 28 B;
+  0x080B7A5C is the `dsp_mw` module descriptor, and slot 7,
+  0x0803F820, is the printf sink) to log that the function
+  point **`hw_vivid_pt_default_function_parameter`** is
+  NULL (74 is the source line, 3 the log level), then calls
+  the portable layer's assert reporter (XIP 0x080594E4),
+  which parses the line number (75) out of its file-line
+  string (`.../hw_vivid_passthru_portable.c:75 0` — the
+  strtol work on this path is the reporter's line
+  extraction) and calls the firmware's **fatal-error
+  handler** at 0x0803E870 from 0x0805951F with the message
+  `function point is NULL!!! hw_vivid_pt library not load
+  or had been unload!!!`. The handler records its context
+  into the fixed record at RAM 0x04547718, disables
   interrupts (RSIL), then stores through address −15 on its
   designed crash path, which is the fault the test pins.
   stream_init never reaches its own work-buffer guard
   (0x0456C6C0 + 0x31C) or its memset: slot 0 is called first
-  and the fatal fires inside it. **The exact missing input is
-  the registration of the hw_vivid_pt library's default
-  function-parameter block** (the name above, 74 bytes) in the
-  DSP middleware's parameter registry — performed on hardware
-  by the stream framework's library-load sequence when the
-  hw_vivid stream is opened, before the framework dispatches
-  this init function. The boot never runs that sequence
-  (streams are created on demand), and the only main-image
-  reference to the parameter name is the consumer in slot 0,
-  so no corpus source names the registrar and the harness
-  supplies no value for it (the registry entry and the 74
-  default bytes are not in the corpus; inventing them is not
-  an option). Closing step: identify the framework's
-  stream-open / library-load entry — the caller of the
-  registration table's fnA — and drive it, or identify the
-  library's registration function and call it with its proven
-  arguments. Furthest point, pinned by test.
+  and the fatal fires inside it.
+  **Task BX — the registration path, identified and driven.**
+  The vivid library is a **PISPLIT loadable module**: its
+  ELF is DSO #00, embedded in the main image at file
+  0x5A80C (XIP 0x0806E80C); the module carries no "vivid"
+  strings (the portable layer holds them all), which is why
+  the earlier string search missed it — the library's code
+  and its 74-byte default parameter block are inside the
+  module, produced at load time by the module's own entry
+  points, so nothing needs inventing. The path: a task-init
+  sequence (file 0x45324) calls the DTM_TASK init
+  orchestrator (XIP 0x080410D8), which runs the preloader
+  module-table init (XIP 0x0803FD50 — registry descriptor at
+  RAM 0x045479EC, 11 modules) and the region registration
+  (XIP 0x08059574 — IRAM {0x04691F60, 0x046C0000, mask 1},
+  DRAM {0x0456E470, 0x045C0000, mask 2}); the vivid stream
+  descriptor (XIP 0x080B8DA0) carries load = 0x08067AE0
+  (`hw_vivid_pt_library_load`) and unload = 0x08067C2C,
+  which the stream framework's open path invokes before
+  dispatching the init; library_load creates a semaphore,
+  calls the preloader's get_handle (RAM 0x0427F230), then
+  pisplit_load (XIP 0x0803FFF0), and blocks on the
+  semaphore; the preloader's completion function (XIP
+  0x080402C4) then invokes the stored callback
+  `hw_vivid_pt_load_library_callback` (XIP 0x080679C0),
+  which obtains `p_export_parameters` from the loaded
+  module's own entry points (handle+0x3C/+0x44) and copies
+  export[0..6] into the table at 0x045451F0, replacing the
+  stub. Driven from the post-anc_init state (pinned by
+  test): module init returns 0 after 11,827 instructions
+  (registry count 11, all records status 1); region
+  registration leaves region count 2; library_load runs
+  10,396 instructions genuinely — get_handle succeeds, both
+  regions allocated, handle at status 5 (load in flight)
+  with the callback stored — and stops where the semaphore
+  wait descends into the RTOS scheduler, at the undecoded
+  word at **RAM 0x046829E8** inside the kernel function at
+  RAM 0x046829C8 (the same address Task BG's boot
+  differential reached). At that point the module image is
+  not yet copied (IRAM/DRAM load areas still empty) and the
+  export table still holds the stub: the one missing input
+  is the preloader's asynchronous copy/completion engine,
+  which no `callLive` drive schedules. Settling
+  observations: identify the word at 0x046829E8, or drive
+  the DSP under a task-switching harness so the preloader
+  task completes the load — either lets the callback install
+  the module's own exports and stream_init proceed.
+  Furthest points pinned by test.
 - The per-frame **process entry** (0x08067608), driven via
   `callLive` with a deterministically constructed ctx (labelled as
   such: buffer bases at ctx+76/80/84 pointed at scratch RAM, shared

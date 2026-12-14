@@ -601,6 +601,122 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
     expect(fatalCall?.from).toBe(0x0805951f);
   }, 60_000);
 
+  it("vivid library-load path: registry + region inits run; pisplit load stops in the async completion wait (Task BX)", () => {
+    const { core } = segCore();
+    core.boot(3_000_000);
+    const M = core.memory;
+    const r1 = core.callLive(0x08065130, [], { maxInstructions: 2_000_000 });
+    expect(r1.status).toBe("returned");
+    expect(r1.returnValue).toBe(6);
+    // ---- Correction to the Task BB framing (Task BX): slot 0
+    // (XIP 0x08067954) is not a parameter getter. Slots 0..6 of
+    // the table at RAM 0x045451F0 all hold this one stub, which
+    // logs through the DSP logging core (RAM 0x046819F8 is the
+    // log-print entry; the table at XIP 0x080B7960 is the logging
+    // module table, 16 records x 28 B — "dsp_mw" at 0x080B7A5C
+    // is a module name, not a parameter-service object) that the
+    // hw_vivid_pt library is not loaded — naming the first
+    // function point stream_init requests,
+    // "hw_vivid_pt_default_function_parameter" (74 is the source
+    // line, 3 the log level) — then calls the assert reporter,
+    // which fatals unconditionally. The vivid library is a
+    // PISPLIT loadable module: its ELF is DSO #00, embedded in
+    // the main image at file 0x5A80C (XIP 0x0806E80C); its code
+    // and its 74-byte default parameter block live in that
+    // module, not in the main image — which is why the string
+    // search found no registrar and no defaults.
+    //
+    // ---- The genuine registration path (all addresses XIP):
+    // DTM_TASK init orchestrator 0x080410D8 (called from the
+    // task-init sequence at file 0x45324) runs the preloader
+    // module-table init 0x0803FD50 and the region registration
+    // 0x08059574; the stream descriptor for the vivid stream
+    // (record at 0x080B8DA0) carries load = 0x08067AE0
+    // (hw_vivid_pt_library_load) and unload = 0x08067C2C, which
+    // the stream framework's open path invokes before dispatching
+    // fnA (stream_init). library_load creates a semaphore, calls
+    // the preloader's get_handle (RAM 0x0427F230), then
+    // pisplit_load (0x0803FFF0); on completion the preloader
+    // invokes the stored callback 0x080679C0
+    // (hw_vivid_pt_load_library_callback), which obtains
+    // p_export_parameters from the loaded module's own entry
+    // points (handle+0x3C / handle+0x44) and installs
+    // export[0..6] into the table at 0x045451F0, replacing the
+    // stub.
+    //
+    // ---- Drive, stage 1: module-table init. Returns 0 after
+    // 11,827 instructions; the preloader registry descriptor at
+    // RAM 0x045479EC gains count 11 (the eleven corpus DSOs),
+    // region capacity 8, and every record's status (+0x64) is 1.
+    const DESC = 0x045479ec;
+    expect(M.read(DESC + 0, 4)).toBe(0);
+    const insM = core.instructions;
+    const rm = core.callLive(0x0803fd50, [], { maxInstructions: 20_000_000 });
+    expect(rm.status).toBe("returned");
+    expect(rm.returnValue).toBe(0);
+    expect(rm.instructions - insM).toBe(11827);
+    expect(M.read(DESC + 0, 4)).toBe(11);
+    expect(M.read(DESC + 8, 4)).toBe(8);
+    const tableBase = M.read(DESC + 4, 4);
+    let vividRec = 0;
+    for (let i = 0; i < 11; i++) {
+      const rec = tableBase + i * 0xa8;
+      expect(M.read(rec + 0x64, 4)).toBe(1);
+      if (M.read(rec + 0, 4) === 0x0806e80c) vividRec = rec;
+    }
+    expect(vividRec).not.toBe(0);
+    // ---- Stage 2: region registration. Appends the two static
+    // region records at RAM 0x04544C70 (IRAM then DRAM) to the
+    // registry; the append only works after stage 1 set the
+    // capacity, matching the orchestrator's call order.
+    const rr = core.callLive(0x08059574, [], { maxInstructions: 20_000_000 });
+    expect(rr.status).toBe("returned");
+    expect(M.read(DESC + 0x0c, 4)).toBe(2);
+    expect(M.read(DESC + 0x10, 4)).toBe(0x04691f60);
+    expect(M.read(DESC + 0x14, 4)).toBe(0x046c0000);
+    expect(M.read(DESC + 0x18, 4)).toBe(1);
+    expect(M.read(DESC + 0x1c, 4)).toBe(0x0456e470);
+    expect(M.read(DESC + 0x20, 4)).toBe(0x045c0000);
+    expect(M.read(DESC + 0x24, 4)).toBe(2);
+    // ---- Stage 3: hw_vivid_pt_library_load. The synchronous
+    // part runs genuinely: semaphore created, get_handle finds
+    // the module (status 2), pisplit_load allocates both regions
+    // and prepares the load (status 5 = load in flight), the
+    // load counter bumps to 1 and the callback is stored in the
+    // handle. The copy into IRAM/DRAM and the completion
+    // callback are the preloader's ASYNCHRONOUS step (a task/DMA
+    // engine): library_load blocks on its semaphore, the wait
+    // descends into the RTOS scheduler, and stops at the
+    // undecoded word at RAM 0x046829E8 inside the kernel
+    // function at 0x046829C8 — the same address Task BG's boot
+    // differential reached. The module image is therefore NOT
+    // yet copied (the IRAM load area is still empty), the export
+    // table still holds the stub in every slot, and no parameter
+    // bytes are supplied by the harness — none are invented.
+    const STATE = 0x0456dc80;
+    const insL = core.instructions;
+    const rl = core.callLive(0x08067ae0, [], { maxInstructions: 100_000_000 });
+    expect(rl.status).toBe("fault");
+    expect(rl.instructions - insL).toBe(10396);
+    expect(core.lastFault?.pc).toBe(0x046829e8);
+    expect(M.read(STATE + 0, 4)).toBe(1); // loaded counter
+    const H = M.read(STATE + 8, 4); // pisplit handle
+    expect(H).not.toBe(0);
+    expect(M.read(H + 0, 4)).toBe(0x0806e80c); // module key
+    expect(M.read(H + 0x64, 4)).toBe(5); // load in flight
+    expect(M.read(H + 0x68, 4)).toBe(0x080679c0); // load callback
+    expect(M.read(H + 4, 4)).toBe(0x04691f60); // IRAM load base
+    expect(M.read(H + 8, 4)).toBe(0x0456e470); // DRAM load base
+    // The loaded module's code is not in IRAM yet: the function
+    // pointers the loader recorded (handle+0x3C / +0x44, the
+    // module's parameter entry points) address still-empty RAM.
+    expect(M.read(M.read(H + 0x44, 4), 4)).toBe(0);
+    expect(M.read(M.read(H + 0x3c, 4), 4)).toBe(0);
+    // Export table untouched: slots 0..6 still the stub.
+    for (let i = 0; i < 7; i++) expect(M.read(0x045451f0 + i * 4, 4)).toBe(0x08067954);
+    expect(M.read(0x045451f0 + 7 * 4, 4)).toBe(0x0803f820);
+  }, 120_000);
+
   it("density-group proofs on the real image: setter (r=6), strtol battery (r=2 + LOOP), interleave/deinterleave (r=3/r=7)", () => {
     const { core } = segCore();
     core.boot(3_000_000);

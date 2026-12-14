@@ -103,17 +103,115 @@ registration structure was found in the image. Current state:
   exactly as coded. `stream_init` (XIP `0x08067368`) executes
   **1,711 instructions** (1,645 pre-fix; the endpoint is
   unchanged): its first action, the table slot-0
-  call (XIP `0x08067954`), asks the DSP-middleware parameter
-  service for `hw_vivid_pt_default_function_parameter` and
-  gets NULL, and the portable layer's assert reporter invokes
-  the firmware's fatal-error handler (XIP `0x0803E870`, called
-  from 0x0805951F) with its own diagnosis — `function point is
-  NULL!!! hw_vivid_pt library not load or had been unload!!!`
-  (hw_vivid_passthru_portable.c:75). The exact missing input
-  is that parameter's registration, performed on hardware by
-  the stream framework's library-load sequence at stream-open
-  (see §8 item 4); stream_init never reaches its own
-  work-buffer guard. The process entry's first callee
+  call (XIP `0x08067954`), ends in the portable layer's fatal
+  path — `function point is NULL!!! hw_vivid_pt library not
+  load or had been unload!!!`
+  (hw_vivid_passthru_portable.c:75), via the assert reporter
+  (XIP `0x080594E4`) into the firmware's fatal-error handler
+  (XIP `0x0803E870`, called from 0x0805951F); stream_init never
+  reaches its own work-buffer guard.
+* **[PROVEN — Task BX] What slot 0 actually is (corrects the
+  Task BB framing).** Slot 0 is not a parameter getter and
+  `0x046819F8` is not a parameter service. All seven slots
+  0..6 of the table at RAM `0x045451F0` hold the **same
+  not-loaded stub** (XIP `0x08067954`): it calls the DSP
+  **logging core** — log-print entry RAM `0x046819F8`, core
+  RAM `0x0427EFCC`, module table at XIP `0x080B7960`
+  (16 records × 28 B: FreeRtos, MPLOG, MUX_PORT_DSP, SPM,
+  anc, audio_module, ccci, common, dsp_aud_msg, **dsp_mw**,
+  freertos, full_adapt_anc, hal, preloader, printf,
+  strm_a2dp; the record at `0x080B7A5C` is dsp_mw's module
+  descriptor, and slot 7, XIP `0x0803F820`, is the printf
+  sink) — logging that the function point
+  `hw_vivid_pt_default_function_parameter` is NULL (74 is the
+  source line, 3 the log level), then calls the assert
+  reporter, which invokes the fatal handler
+  **unconditionally**. So the "parameter query" is the stub
+  reporting the first function point stream_init's portable
+  layer requests; the answer it needs is not a registry entry
+  but the **loaded library's export table**.
+* **[PROVEN — Task BX] The vivid library is a PISPLIT
+  loadable module, and it is in the corpus.** The portable
+  layer's own strings name the mechanism
+  (`hw_vivid_pt_library_load`, `pisplit_hw_vivid_pt
+  preloader_pisplit_get_handle()`, `[HWVIVID PIC CALLBACK]
+  export[0] = 0x%08x … export[6]`,
+  `p_export_parameters is NULL, please check!!!`).
+  `hw_vivid_pt_library_load` (XIP `0x08067AE0`) passes XIP
+  `0x0806E80C` to the preloader's get_handle — and
+  `0x0806E80C` is an **ELF header embedded in the main image**
+  (file `0x5A80C`, ET_DYN, Xtensa) = **DSO #00**
+  (`dsp0_elf_00_at_0x5a80c.so`, 58,404 B). The module carries
+  no "vivid" strings (the portable layer holds them all),
+  which is why the earlier string search missed it: the
+  library's code **and its 74-byte default parameter block
+  are inside DSO #00**, produced at load time by the module's
+  own entry points — corpus-sourced, never to be invented.
+* **[PROVEN — Task BX] The registration path, end to end.**
+  (1) A task-init sequence (function at file `0x45324`) calls
+  the DTM_TASK init orchestrator (XIP `0x080410D8`), which
+  runs eight inits including the **preloader module-table
+  init** (XIP `0x0803FD50`: sets the registry descriptor at
+  RAM `0x045479EC` to 11 modules — the eleven corpus DSOs —
+  parsing each embedded ELF; capacity 8) and the **region
+  registration** (XIP `0x08059574`: appends the IRAM region
+  {`0x04691F60`, `0x046C0000`, mask 1} and DRAM region
+  {`0x0456E470`, `0x045C0000`, mask 2} from the static records
+  at RAM `0x04544C70`; order matters — the append needs the
+  capacity the module init sets). (2) The stream descriptor
+  for the vivid stream (40-byte record at XIP `0x080B8DA0`)
+  carries **load = `0x08067AE0`** and **unload =
+  `0x08067C2C`** at offsets +0x14/+0x18 alongside its fnA/fnB
+  (`0x08059254` / `0x08059294`); the stream framework's open
+  path invokes the descriptor's load callback before
+  dispatching the init. (3) `library_load` creates a
+  semaphore (state struct at RAM `0x0456DC80`), calls
+  get_handle (RAM `0x0427F230`: registry lookup by image
+  address; stores the handle, sets record status 2, stores
+  the callback at record +0x68), then `pisplit_load` (XIP
+  `0x0803FFF0`: allocates both regions via the region
+  allocator XIP `0x0803FE58`, prepares the load, status 5 =
+  load in flight), then blocks on the semaphore. (4) The
+  preloader's asynchronous copy/completion engine finishes
+  the load; the completion function (XIP `0x080402C4`) sets
+  status 7 and invokes the stored callback
+  **`hw_vivid_pt_load_library_callback`** (XIP `0x080679C0`),
+  which obtains `p_export_parameters` by calling the loaded
+  module's own entry points (recorded in the handle at
+  +0x3C/+0x44 by the loader) and **copies export[0..6] into
+  the table at `0x045451F0`, replacing the stub** — after
+  which stream_init's slot-0 call reaches the real export.
+* **[DRIVEN — Task BX] How far the genuine path runs in the
+  emulator (pinned by test).** From the post-anc_init state:
+  the module-table init returns 0 after 11,827 instructions
+  (registry count 11, all records status 1); the region
+  registration leaves region count 2 with the records above;
+  `library_load` then runs 10,396 instructions genuinely —
+  semaphore created, get_handle succeeds, both regions
+  allocated, handle built (key `0x0806E80C`, status 5,
+  callback `0x080679C0` stored, IRAM base `0x04691F60`, DRAM
+  base `0x0456E470`, load counter 1) — and stops where the
+  semaphore wait descends into the RTOS scheduler: the
+  undecoded word at **RAM `0x046829E8`** inside the kernel
+  function at RAM `0x046829C8` (the same address Task BG's
+  boot differential reached). At that point the module image
+  is **not yet copied** (the IRAM/DRAM load areas are still
+  empty; the module entry points at handle+0x3C/+0x44 address
+  zeroed RAM) and the export table still holds the stub in
+  every slot. The missing input is therefore not data but
+  execution: the preloader's asynchronous copy/completion
+  engine (a task/DMA sequence no `callLive` drive schedules),
+  whose final step is what fires the callback. No parameter
+  bytes were supplied or invented at any point. Settling
+  observations: identify the word at `0x046829E8` (RTOS kernel
+  code; plausibly the same vendor TIE family), or drive the
+  DSP under a task-switching harness so the preloader task
+  runs to completion — either would let the callback install
+  the module's own exports and stream_init proceed to its
+  work-buffer guard. stream_init's state is otherwise
+  unchanged (1,711 instructions to the same fatal), and the
+  process entry's state is unchanged (228 instructions to
+  the MAC word `0x601514` at `0x0806764A`, below). The process entry's first callee
   `0x04684B30` (the r=4 getter) executes end-to-end, and the
   process entry itself, driven with a deterministically
   constructed ctx (labelled as such), runs 228 instructions
@@ -143,10 +241,11 @@ copy-helper call (Task AA); real frames still cannot be run through
 it until (a) the kernel-setup word at `0x0806764A` is identified so
 the entry's MAC kernel can execute, and (b) a real stream-open
 sequence supplies the framework state the getters read — whose
-first missing piece Task BB named exactly: the library-load
-registration of `hw_vivid_pt_default_function_parameter`, without
-which the stream's own init fatals in its slot-0 query (the
-constructed ctx only proves the entry's prologue path). The audio
+first missing piece, the hw_vivid_pt library load behind
+`hw_vivid_pt_default_function_parameter`, Task BX mapped and
+drove up to the preloader's asynchronous completion (above),
+without which the stream's own init fatals in its slot-0 call
+(the constructed ctx only proves the entry's prologue path). The audio
 bridge (`emulator/audioBridge.ts`) therefore still fails honestly
 for the firmware processor instead of substituting the lab model.
 
@@ -420,10 +519,15 @@ not from this image.
    offset) is decoded (§1.2), so a stream-open trace or a labelled
    constructed ctx can now supply them. Task BB refinement: the
    stream-open sequence must first clear the library-load step
-   stream_init's slot 0 depends on — the registration of
-   `hw_vivid_pt_default_function_parameter` in the DSP
-   middleware's parameter registry (§1.2, §8 item 7) — without
-   which the init itself fatals before any port is assigned.
+   stream_init's slot 0 depends on. **Task BX resolution:** that
+   step is the PISPLIT load of the hw_vivid_pt module (DSO #00,
+   embedded at file `0x5A80C`) via the stream descriptor's load
+   callback (`0x08067AE0`) — the full path is mapped and driven
+   up to the preloader's asynchronous completion in §1.2; what
+   remains open is that completion (the word at RAM
+   `0x046829E8`, or a task-switching drive), after which the
+   load callback installs the module's exports and stream_init
+   can reach the port-assignment code this item needs.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
@@ -440,12 +544,18 @@ not from this image.
    it runs 1,711 instructions (1,645 on the pre-Task-BF core;
    same endpoint) and ends in the firmware's
    fatal-error handler — **Task BB named the exact missing
-   input**: the DSP-middleware parameter registration for
-   `hw_vivid_pt_default_function_parameter` (74 bytes), which
-   the stream framework's library-load sequence performs at
-   stream-open before dispatching the init (item 4's
-   stream-open trace — specifically its library-load step — is
-   the closing step). Still open: r=5 (strong [+2] zero-extending
+   input**: the registration behind
+   `hw_vivid_pt_default_function_parameter` (74 bytes).
+   **Task BX identified and drove that registration**: it is
+   the PISPLIT load of the hw_vivid_pt module (DSO #00) via
+   the stream descriptor's load callback; the synchronous path
+   runs end to end in the emulator and stops only at the
+   preloader's asynchronous completion, whose wait path hits
+   a further unidentified word at **RAM `0x046829E8`** (kernel
+   function at RAM `0x046829C8`) — a new member of this item's
+   family, in RTOS kernel code rather than the DSP image
+   proper; Task BG's boot differential reached the same
+   address. Full account in §1.2. Still open: r=5 (strong [+2] zero-extending
    hypothesis, undynamised), r=8 (register-op class; the
    load/store reading is refuted at the strongest site), r=9
    (register-op class; load/store readings excluded), and the
