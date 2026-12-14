@@ -3534,3 +3534,202 @@ wording "what backs that query is the next wall —
 characterised, not modelled" is superseded by this
 addendum: it is censused, and the blocker is a
 scheduling-order question, not a state-word question.
+
+## Task CZ — the second-start-path census: no path to the sysram host-init exists outside the exception prologue; the prologue's six entries are censused, and none is honestly fireable on this trajectory (2026-12-14)
+
+Task CY named the settling observation for the
+scheduling-order question: a census of the RAM2
+scheduler/task structures for a second start path to
+the sysram host-init 0x04000120, or a hardware trace.
+The census is done — three full memory images at the
+genuine trajectory's fatal point (sysram 192 KiB, RAM2
+768 KiB, the raw flash image), every handler chain
+disassembled from those bytes, and two full re-runs of
+the run-C trajectory with targeted breakpoints and a
+watchpoint. The answer is negative, and it is now
+proven at the strongest level the images allow: on
+this code the host-init is exclusively
+exception-prologue-driven.
+
+**The trajectory reproduced exactly.** Both census
+runs end identically to CY's pins: 503,927,597
+instructions, the host-init entered exactly once (insn
+502,094,031, ipsr 6, lr 0x040002B3 — the return into
+the prologue after its call at 0x040002AE), the veneer
+and the setter-A trampoline hit once each, setter A
+twice (the (0, 1) at main init and the (0, 4) inside
+that late host-init), the IRQ trampoline zero times,
+and the run's only fault the deliberate UsageFault at
+cycle 1,075,968,801. VTOR at the fatal point reads
+0x04000000.
+
+**Pointer census — zero stored references.** Every
+word in all three images, at any alignment, was
+compared against every alias and Thumb form of the
+four targets (host-init 0x04000120, prologue
+0x04000220, veneer 0x04023960, setter trampoline
+0x082693A4). Exactly two hits exist anywhere: the
+veneer’s own literal at sysram 0x0402396C
+(0x082693A5 — how the veneer reaches the trampoline)
+and its load-image twin in flash at 0x08366194 (see
+below). RAM2 holds none. A one-indirection census
+(every aligned word in sysram+RAM2 dereferenced, its
+target compared) adds zero. A range census (any word
+pointing INTO the four bodies) finds only three
+classes, all accounted for: the vector table itself,
+its flash load image, and the fatal’s own stack
+artefacts around 0x14241271–0x14241280 — the return
+addresses 0x040002B3 (prologue, after the host-init
+call), 0x04000319 (UsageFault wrapper, after the
+prologue call) and 0x0400017D (host-init, after its
+call at 0x04000178) left on the handler stack by the
+one known execution. They are the trace of the known
+path, not a table.
+
+**Call census — one call site.** An immediate
+BL/B.W decode over all three images: the host-init
+has exactly one call site (0x040002AE, the prologue);
+the veneer exactly one (0x04000140, inside the
+host-init); the prologue exactly six (the wrappers
+below); the trampoline zero immediate call sites
+(it is reached only through the veneer’s literal
+BLX). No scheduler, task, timer or event code
+anywhere in flash, sysram or RAM2 branches to any
+of the four.
+
+**The flash "second copy" is the movers' load
+image.** The apparent flash references — a vector
+table at 0x08342830, an IP-veneer cluster at
+0x08366188 whose caller sits at 0x08342968 — resolve
+to a single fact: flash 0x08342828 is the load image
+of sysram [0, 0x3000), byte-identical over all
+12,288 compared bytes. The "caller" at 0x08342968
+is the load-address twin of the host-init's veneer
+call at sysram 0x04000140 (0x08342828 + 0x140), and
+the veneer cluster is the twin of sysram
+0x04023960+. It is data for the movers, never
+executed in place: the trajectory's single host-init
+entry is at the sysram address with its return
+inside the sysram prologue.
+
+**The RAM2 structures that do exist.** For the
+record, at the fatal point: the IRQ handler table at
+0x1420905C (36 slots, 8 non-null — IRQ1 0x081CC8E1,
+IRQ4/IRQ6 0x081CC2AD, IRQ14 0x081CD3E5, IRQ17
+0x0400087D, IRQ18 0x14200B8D, IRQ19 0x081D0075) —
+none references a target or a wrapper; the RTOS
+current-TCB pointer variable at 0x1420B108 (the
+SVCall/PendSV literals); the prologue's restore
+block pointer (literal variable 0x04000370) =
+0x142405A0 and stack-slot variable (0x04000374) =
+0x142412A8, content 0; the DebugMon callback
+variable at 0x14230350 = 0 (no callback registered);
+the NMI cause word at 0x0428FD34 = 0, written
+exactly once in the whole run — value 0, at insn
+1,065,871, by the log-init clearing pass
+(pc 0x08266646, the same pass CY recorded zeroing
+the state table). No cause is ever posted.
+
+**Vector census — every chain disassembled.**
+VTOR = 0x04000000, 36 implemented IRQs.
+
+- Reset 0x081CA001: the boot entry itself.
+- NMI 0x040002C4: calls the pre-check 0x081E5150
+  (a tail branch to 0x081E0CC4, which returns
+  [word @0x0428FD34 != 0]). With a cause posted it
+  takes the alternate service 0x081E5154 — which
+  decodes cause halfwords 0xBBFF (spin until MMIO
+  0xA20900D4 reads 0x12345678), 0xA1FF, 0xA3FF and
+  0xA4FF (poke word +24 of the 0xA2230000 block
+  around a 5,000-unit delay) — the DSP attention
+  causes — and returns WITHOUT the prologue. With
+  no cause posted it calls the prologue and
+  dispatches with r1 = 2: the firmware treats an
+  uncaused NMI as a crash. Breakpoints on the
+  wrapper, the pre-check and the alternate service
+  all read 0 for the whole genuine run.
+- HardFault 0x040002E8: unconditional prologue
+  call, r1 = 3 — but HardFault is escalation,
+  unreachable without a prior fault or a fault
+  inside a handler. Zero hits in the run.
+- MemManage 0x040002F6, BusFault 0x04000304,
+  UsageFault 0x04000312: unconditional prologue
+  calls, r1 = 4/5/6 — the configurable faults, the
+  known path.
+- DebugMon 0x04000320: saves the full context;
+  if the callback at variable 0x14230350 is
+  non-null AND returns 0 it returns without the
+  prologue, otherwise (including this trajectory's
+  null) it falls through to the prologue call at
+  0x0400034A with r1 = 12. Entry requires a debug
+  event (DEMCR MON_EN plus a breakpoint, watchpoint
+  or halting-debug request). Zero hits in the run.
+- SVCall 0x14202711, PendSV 0x14202791, SysTick
+  0x14202805: the RAM2 RTOS handlers, disassembled
+  in full — context switch and tick bookkeeping;
+  every call stays inside RAM2 (0x14206CA0,
+  0x14206C50, 0x14205D94, 0x142069C0, 0x142042C8,
+  0x14206930, tail 0x14206880) and no literal or
+  branch touches sysram. Never entered (CY).
+- IRQ0–35: every vector is the shared trampoline
+  0x04000529. The trampoline, disassembled from
+  the dump: resolves the IRQ number via 0x04000518,
+  rejects ≥ 36, loads the handler from the table at
+  0x1420905C and calls it, then does BASEPRI
+  bookkeeping. No prologue contact — CY's bypass,
+  now byte-verified.
+
+**Trigger test — no candidate survives.** The
+brief's step (3) asked for any second path whose
+trigger is a legitimate modelled event to be fired
+through the model. None qualifies: an NMI *with* a
+DSP cause takes the alternate service by
+construction and cannot start the host-init; an
+NMI *without* a cause has no modelled source (the
+DSP is never released on this trajectory and the
+cause word is never posted — watchpoint-proven
+above), and inventing an uncaused NMI is staging a
+crash, not modelling an event; DebugMon needs a
+debug event nothing in a production boot raises;
+HardFault needs a prior fault, and this
+trajectory's first fault is the fatal itself.
+Nothing was fired; no model changes; no pin moves.
+
+**Terminal conclusion for this wall.** Host-init
+on this code is exclusively exception-driven: one
+call site, six wrapper entries, zero references
+from any scheduler, task, timer, event or IRQ
+structure in any image. A provisioned bud passes
+this same funnel check on real hardware, so on
+hardware some exception enters the prologue before
+the funnel's first state-checked transfer (insn
+502,092,767 in this trajectory). Candidates,
+ranked by evidence:
+
+1. **An early configurable fault** — the only
+   candidate with trajectory evidence: in the
+   erased/stock trajectory a DUMMYEND MemManage
+   fault entered this prologue at insn 1,428,386
+   and ran the init (Task AH4). A provisioned
+   hardware boot plausibly raises an equivalent
+   early MemManage/BusFault — an access pattern
+   the emulator's peripheral models serve cleanly,
+   so it never faults here.
+2. **A supervisor NMI with no DSP cause posted**
+   (brown-out / clock / watchdog class): the
+   prologue branch exists for exactly the uncaused
+   case; no trajectory evidence either way.
+3. **DebugMon**: production boots have no
+   debugger; listed for completeness, effectively
+   excluded.
+
+D1's remaining blocker is therefore a
+hardware-trace item, stated plainly: capture which
+exception first enters 0x04000220 (equivalently,
+the host-init's first entry) during the first
+seconds of a real provisioned boot. Until that
+observation exists, the d3Lifecycle pins stand
+as-is and the fatal remains the genuine furthest
+point of this configuration — now with every
+alternative start path censused out of existence
+rather than merely unobserved.

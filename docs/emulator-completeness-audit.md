@@ -103,10 +103,10 @@ Checklist (17 items; statuses in §3–§7):
 | P-2 | DSP MMIO: referenced families modelled or argued | **PASS (Task CM)** — C000 classified and bounded, sibling windows mapped, A-aperture shared with the machine, CCNI symmetry modelled (§4.3); named gaps: C000 +0x11F8 poll, counter rates |
 | P-3 | Flash device: every firmware-issued command modelled | **PASS** |
 | B-1 | CM4 host-init completes on genuine state | GAP — **one evidence item only: the exact 0x1A3 byte (external-only)**. Everything else is proven (Tasks CR+CS, 2026-12-14): genuine NVDM areas 0+1 + the CK reconstruction; host-init completes, all nine state restores load, and the run proceeds well past host-init (Task CW: both subsystem waits complete on the modelled contract) with the single labelled property byte 0x1A3 := 0x00 standing in for the genuine value |
-| B-2 | CM4 steady state characterised | GAP — characterised modulo the same byte, and one wall further (Tasks CS + CW, 2026-12-14): the "thread-mode poll" CS saw was the subsystem completion wait; with its contract modelled (model 5b) both waits complete, subsystem init finishes (indices 0 and 2), sends plateau at 105,532, and the core rests in a sysram timer-wait (0x04000A66) from which a periodic service pass emerges — then takes the firmware's deliberate fatal (state-checked transfer, record at 0x14240558, trap at cycle 1,075,968,801). No interrupt is taken in the whole run, so a true RTOS idle is not yet demonstrated; the characterisation inherits run C's labelled 0x1A3 stand-in |
+| B-2 | CM4 steady state characterised | GAP — characterised modulo the same byte, and one wall further (Tasks CS + CW, 2026-12-14): the "thread-mode poll" CS saw was the subsystem completion wait; with its contract modelled (model 5b) both waits complete, subsystem init finishes (indices 0 and 2), sends plateau at 105,532, and the core rests in a sysram timer-wait (0x04000A66) from which a periodic service pass emerges — then takes the firmware's deliberate fatal (state-checked transfer, record at 0x14240558, trap at cycle 1,075,968,801). No interrupt is taken in the whole run, so a true RTOS idle is not yet demonstrated; the characterisation inherits run C's labelled 0x1A3 stand-in. Task CZ (2026-12-14): the fatal's precondition is now censused shut — no second start path to the host-init exists in any image (one call site, six exception-wrapper entries, zero scheduler/table references), so the characterisation stands and the next step is a hardware boot trace, not more modelling |
 | B-3 | DSP boot reaches steady state | GAP — evidence (I-1) |
 | B-4 | S705/S605 boot depth at parity with S865 | GAP — **the work half is DONE (Task CI)**: S705 CM4 erased + mapped pinned, S605 DSP boot pinned; the remaining half is evidence (S705/S605 boot-region captures) |
-| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Tasks CU + CW, 2026-12-14)**: the completion wait is settled (model 5b; both waits complete), but the lifecycle is still blocked below any connection — now at the firmware's deliberate fatal in the periodic service loop (the state-checked transfer whose engine-state query never returns 4; §5.4). Suspects never moved |
+| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Tasks CU + CW, 2026-12-14)**: the completion wait is settled (model 5b; both waits complete), but the lifecycle is still blocked below any connection — now at the firmware's deliberate fatal in the periodic service loop (the state-checked transfer whose engine-state query never returns 4; §5.4). Task CZ (2026-12-14) censused every alternative host-init start path out of existence; the remaining blocker is a hardware-trace item (which exception first enters the fault prologue on a real provisioned boot). Suspects never moved |
 | F-1 | Integrated dual-core run with real CCNI delivery | **PASS (Task CG)** — register model + ROM release + one genuine end-to-end delivery pinned; DSP framework receive plumbing modelled at dispatch level (§6.1 addendum) |
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
@@ -689,6 +689,42 @@ full trajectory; the synthetic identity material is
 still never reached. Pins:
 `emulator/d3Lifecycle.test.ts`; full record in the
 Task CW addendum to `emulator/docs/fault-model.md`.
+
+**Attempt (Task CZ, 2026-12-14): the second-start-path
+census — negative, and proven.** CY's named settling
+observation (a census of the RAM2 scheduler/task
+structures for another way to start the host-init)
+was run over full memory dumps of the genuine
+trajectory at the fatal point. The host-init
+0x04000120 has exactly one call site in all three
+images (the prologue at 0x040002AE); the prologue has
+exactly six callers (the NMI, HardFault, MemManage,
+BusFault, UsageFault and DebugMon wrappers); no
+stored pointer or one-indirection chain in sysram,
+RAM2 or flash references the host-init, the
+prologue, the veneer or the setter trampoline,
+except the veneer's own literal and its movers'
+load image in flash (byte-identical to sysram
+[0, 0x3000)). Every exception chain was disassembled:
+the IRQ trampoline and the RAM2 RTOS handlers
+(SVCall/PendSV/SysTick) never touch the prologue;
+NMI reaches it only with no DSP attention cause
+posted (a posted cause takes a separate service
+path), DebugMon only with no handling callback
+registered, HardFault only as escalation. None of
+these is a legitimate modelled event on this
+trajectory — the DSP cause word is written once,
+with 0, by the boot's own clearing pass — so nothing
+was fired and no model changed. On this code,
+host-init is exclusively exception-prologue-driven,
+and D1's remaining blocker is a hardware-trace item:
+which exception first enters 0x04000220 during the
+first seconds of a real provisioned boot (the ranked
+lead candidate is an early configurable fault — the
+erased/stock trajectory's DUMMYEND MemManage fault
+at insn 1,428,386 is the one proven precedent).
+Full record in the Task CZ addendum to
+`emulator/docs/fault-model.md`.
 
 ## 6. Dimension 4 — behavioural fidelity
 
