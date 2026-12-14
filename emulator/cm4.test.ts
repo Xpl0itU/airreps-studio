@@ -293,8 +293,13 @@ describe("cm4 core semantics + cycles (synthetic)", () => {
     cvt2.core.step();
     bitView.setFloat32(0, cvt2.core.s[0]);
     expect(bitView.getUint32(0)).toBe(42);
-    // vdiv.f32 s14, s13, s12 (EE86 7086 — even destination).
-    const div = makeCore([...W32(0xee86, 0x7086), ...W(0x4770)]);
+    // vdiv.f32 s14, s13, s12 (EE86 7A86 — even destination).
+    // (This pin originally carried EE86 7086, which is not VDIV at
+    // all: hw1[11:9] != 101 makes it a generic coprocessor CDP
+    // encoding. It executed as VDIV only because execVfp had no
+    // coprocessor gate — Task CL's differential added one, and the
+    // pin now uses the assembler encoding.)
+    const div = makeCore([...W32(0xee86, 0x7a86), ...W(0x4770)]);
     div.core.s[13] = 100; div.core.s[12] = 8;
     div.core.step();
     expect(div.core.s[14]).toBe(12.5);
@@ -762,6 +767,202 @@ describe("cm4 decoder: branch/template collisions + FA-page parallel group (Task
     expect(s.r[0]).toBe(7);
     const sSat = runPair([0xfa82, 0xf0a1], 0x80000000, 0x00000001);
     expect(sSat.r[0]).toBe(0x80000000); // sat(-2^31 - 1)
+  });
+});
+
+describe("cm4 decoder differential fixes (Task CL)", () => {
+  // Every encoding below is arm-none-eabi-as output (cortex-m4,
+  // fpv5-d16) for the named instruction, found by the Capstone
+  // differential in emulator/tools/cm4_decode_check.py over the
+  // census visited streams. Pre-fix behaviour is named in each test.
+
+  it("ADDW adds imm12 (was: executed as AND with a ThumbExpandImm constant); SUBW subtracts (was: UndefinedInstruction)", () => {
+    const a = makeCore([...W32(0xf200, 0x11b3), ...W(0x4770)]); // addw r1, r0, #0x1b3
+    a.core.r[0] = 0x12345678;
+    a.core.step();
+    expect(a.core.r[1]).toBe(0x1234582b);
+    expect(a.core.lastDecode).toBe("addw");
+    const b = makeCore([...W32(0xf2a5, 0x35ff), ...W(0x4770)]); // subw r5, r5, #0x3ff
+    b.core.r[5] = 0x12345678;
+    b.core.step();
+    expect(b.core.r[5]).toBe(0x12345279);
+    expect(b.core.lastDecode).toBe("subw");
+    const c = makeCore([...W32(0xf600, 0x71ff), ...W(0x4770)]); // addw r1, r0, #0xfff
+    c.core.r[0] = 1;
+    c.core.step();
+    expect(c.core.r[1]).toBe(0x1000);
+  });
+
+  it("extend-and-add: UXTAH/UXTAB execute (were Undefined), SXTAH adds (was eaten as LSL.W)", () => {
+    const a = makeCore([...W32(0xfa12, 0xf183), ...W(0x4770)]); // uxtah r1, r2, r3
+    a.core.r[2] = 0x1000; a.core.r[3] = 0x1234abcd;
+    a.core.step();
+    expect(a.core.r[1]).toBe(0x1000 + 0xabcd);
+    expect(a.core.lastDecode).toBe("uxtah");
+    const b = makeCore([...W32(0xfa02, 0xf183), ...W(0x4770)]); // sxtah r1, r2, r3
+    b.core.r[2] = 0x1000; b.core.r[3] = 0x0000abcd;
+    b.core.step();
+    expect(b.core.r[1]).toBe((0x1000 - 0x5433) >>> 0);
+    expect(b.core.lastDecode).toBe("sxtah");
+    const c = makeCore([...W32(0xfa52, 0xf1a3), ...W(0x4770)]); // uxtab r1, r2, r3, ror #16
+    c.core.r[2] = 0x1000; c.core.r[3] = 0xabcd1234;
+    c.core.step();
+    expect(c.core.r[1]).toBe(0x1000 + 0xcd); // ror #16 then zero-extend byte
+    expect(c.core.lastDecode).toBe("uxtab");
+  });
+
+  it("shift-by-register S forms execute and set flags (were UndefinedInstruction)", () => {
+    const a = makeCore([...W32(0xfa52, 0xf103), ...W(0x4770)]); // asrs.w r1, r2, r3
+    a.core.r[2] = 0x80000000; a.core.r[3] = 4;
+    a.core.step();
+    expect(a.core.r[1]).toBe(0xf8000000);
+    expect(a.core.n).toBe(true);
+    expect(a.core.lastDecode).toBe("asrs");
+    const b = makeCore([...W32(0xfa12, 0xf103), ...W(0x4770)]); // lsls.w r1, r2, r3
+    b.core.r[2] = 0x40000000; b.core.r[3] = 1;
+    b.core.step();
+    expect(b.core.r[1]).toBe(0x80000000);
+    expect(b.core.c).toBe(false);
+  });
+
+  it("register-offset LDRSB sign-extends (was LDRB); LDRSH likewise", () => {
+    const a = makeCore([...W32(0xf913, 0x0020), ...W(0x4770)]); // ldrsb.w r0, [r3, r0, lsl #2]
+    a.mem.set(0x2004, 0x80);
+    a.core.r[3] = 0x2000; a.core.r[0] = 1;
+    a.core.step();
+    expect(a.core.r[0]).toBe(0xffffff80);
+    expect(a.core.lastDecode).toBe("ldrsb");
+    const b = makeCore([...W32(0xf933, 0x0020), ...W(0x4770)]); // ldrsh.w r0, [r3, r0, lsl #2]
+    b.mem.set(0x2004, 0x00); b.mem.set(0x2005, 0x80);
+    b.core.r[3] = 0x2000; b.core.r[0] = 1;
+    b.core.step();
+    expect(b.core.r[0]).toBe(0xffff8000);
+    expect(b.core.lastDecode).toBe("ldrsh");
+  });
+
+  it("VLDM/VSTM general form stores/loads the register list (was decoded as VMOV two-register)", () => {
+    const a = makeCore([...W32(0xec80, 0x8a10), ...W(0x4770)]); // vstmia r0, {s16-s31}
+    for (let i = 0; i < 16; i++) a.core.s[16 + i] = i + 0.5;
+    a.core.r[0] = 0x2000;
+    a.core.step();
+    expect(a.core.lastDecode).toBe("vstmia");
+    const word = (addr: number) => (a.mem.get(addr) ?? 0) | ((a.mem.get(addr + 1) ?? 0) << 8) |
+      ((a.mem.get(addr + 2) ?? 0) << 16) | ((a.mem.get(addr + 3) ?? 0) << 24);
+    const f32 = (v: number) => { const buf = new ArrayBuffer(4); new Float32Array(buf)[0] = v; return new Uint32Array(buf)[0]; };
+    expect(word(0x2000) >>> 0).toBe(f32(0.5));
+    expect(word(0x2000 + 15 * 4) >>> 0).toBe(f32(15.5));
+    expect(a.core.r[0]).toBe(0x2000); // no writeback without !
+    const b = makeCore([...W32(0xecb0, 0x0a04), ...W(0x4770)]); // vldmia r0!, {s0-s3}
+    for (let i = 0; i < 4; i++) {
+      const bits = f32(i + 1.25);
+      for (let j = 0; j < 4; j++) b.mem.set(0x2000 + i * 4 + j, (bits >> (8 * j)) & 0xff);
+    }
+    b.core.r[0] = 0x2000;
+    b.core.step();
+    expect(b.core.lastDecode).toBe("vldmia");
+    expect([...b.core.s.slice(0, 4)]).toEqual([1.25, 2.25, 3.25, 4.25]);
+    expect(b.core.r[0]).toBe(0x2010);
+  });
+
+  it("VFP register ops: VMOV/VABS/VNEG/VSQRT and VCMP/VCMPE with #0 (were UndefinedInstruction)", () => {
+    const a = makeCore([...W32(0xeeb0, 0x8a47), ...W(0x4770)]); // vmov.f32 s16, s14
+    a.core.s[14] = 3.5;
+    a.core.step();
+    expect(a.core.s[16]).toBe(3.5);
+    expect(a.core.lastDecode).toBe("vmov.f32");
+    const b = makeCore([...W32(0xeeb1, 0x6a46), ...W(0x4770)]); // vneg.f32 s12, s12
+    b.core.s[12] = 1.5;
+    b.core.step();
+    expect(b.core.s[12]).toBe(-1.5);
+    const c = makeCore([...W32(0xeeb1, 0x0ac0), ...W(0x4770)]); // vsqrt.f32 s0, s0
+    c.core.s[0] = 2.25;
+    c.core.step();
+    expect(c.core.s[0]).toBe(1.5);
+    const d = makeCore([...W32(0xeeb5, 0x0a40), ...W(0x4770)]); // vcmp.f32 s0, #0
+    d.core.s[0] = -1;
+    d.core.step();
+    expect(d.core.lastDecode).toBe("vcmp.f32");
+    expect([d.core.fpscrN, d.core.fpscrZ, d.core.fpscrC, d.core.fpscrV]).toEqual([true, false, false, false]);
+    const e = makeCore([...W32(0xeeb0, 0x6ac6), ...W(0x4770)]); // vabs.f32 s12, s12
+    e.core.s[12] = -2.5;
+    e.core.step();
+    expect(e.core.s[12]).toBe(2.5);
+  });
+
+  it("VFMA family semantics (Unicorn oracle: vd=10, vn*vm=6 -> 16 / 4 / -16 / -4)", () => {
+    const run = (hw0: number, hw1: number) => {
+      const { core } = makeCore([...W32(hw0, hw1), ...W(0x4770)]);
+      core.s[0] = 10; core.s[1] = 3; core.s[2] = 2; core.s[22] = 3; core.s[15] = 2;
+      core.step();
+      return core;
+    };
+    expect(run(0xeeab, 0x0a27).s[0]).toBe(16); // vfma.f32 s0, s22, s15
+    expect(run(0xeeab, 0x0a67).s[0]).toBe(4); // vfms.f32 s0, s22, s15 (bit6 set)
+    expect(run(0xee90, 0x0ac1).s[0]).toBe(-16); // vfnma.f32 s0, s1, s2
+    expect(run(0xee90, 0x0a81).s[0]).toBe(-4); // vfnms.f32 s0, s1, s2
+    expect(run(0xeeab, 0x0a27).lastDecode).toBe("vfma.f32");
+  });
+
+  it("VMOV immediate and VCVT float<->float / fixed-point (were UndefinedInstruction)", () => {
+    const a = makeCore([...W32(0xeeb7, 0x8a00), ...W(0x4770)]); // vmov.f32 s16, #1.0
+    a.core.step();
+    expect(a.core.s[16]).toBe(1.0);
+    const b = makeCore([...W32(0xeef6, 0x7a00), ...W(0x4770)]); // vmov.f32 s15, #0.5
+    b.core.step();
+    expect(b.core.s[15]).toBe(0.5);
+    const c = makeCore([...W32(0xeeb7, 0x0ac0), ...W(0x4770)]); // vcvt.f64.f32 d0, s0
+    c.core.s[0] = 1.5;
+    c.core.step();
+    expect(c.core.lastDecode).toBe("vcvt.f64.f32");
+    const d = makeCore([...W32(0xeefe, 0x7aeb), ...W(0x4770)]); // vcvt.s32.f32 s15, s15, #9
+    d.core.s[15] = 1.5;
+    d.core.step();
+    const buf = new ArrayBuffer(4); new Float32Array(buf)[0] = d.core.s[15];
+    expect(new Uint32Array(buf)[0]).toBe(768);
+  });
+
+it("ORN keeps its Rn operand (was MVN); VNMUL negates (was VMUL); VNEG odd-destination is not VMRS", () => {
+    const a = makeCore([...W32(0xf063, 0x03ff), ...W(0x4770)]); // orn r3, r3, #0xff
+    a.core.r[3] = 0x0f0f0000;
+    a.core.step();
+    expect(a.core.r[3]).toBe(0xffffff00); // 0x0f0f0000 | ~0xff
+    expect(a.core.lastDecode).toBe("orn");
+    const b = makeCore([...W32(0xee29, 0x0ae9), ...W(0x4770)]); // vnmul.f32 s0, s19, s19
+    b.core.s[19] = 3;
+    b.core.step();
+    expect(b.core.s[0]).toBe(-9);
+    expect(b.core.lastDecode).toBe("vnmul.f32");
+    const c = makeCore([...W32(0xeef1, 0x5a65), ...W(0x4770)]); // vneg.f32 s11, s11
+    c.core.s[11] = 2.5;
+    c.core.step();
+    expect(c.core.s[11]).toBe(-2.5);
+    expect(c.core.lastDecode).toBe("vneg.f32");
+    const d = makeCore([...W32(0xee00, 0x0a81), ...W(0x4770)]); // vmla.f32 s0, s1, s2
+    d.core.s[0] = 10; d.core.s[1] = 3; d.core.s[2] = 2;
+    d.core.step();
+    expect(d.core.s[0]).toBe(16);
+  });
+
+  it("USAT is not MSR (hw1[15] discriminates the F380 page); coprocessor/NEON space fails loud", () => {
+    const a = makeCore([...W32(0xf380, 0x0007), ...W(0x4770)]); // usat r0, #7, r0
+    a.core.r[0] = 0x1234;
+    a.core.step();
+    expect(a.core.r[0]).toBe(127);
+    expect(a.core.lastDecode).toBe("usat");
+    for (const [hw0, hw1] of [[0xee20, 0x0830], [0xff03, 0x0000], [0xfd79, 0x0830], [0xfbcf, 0xb5c0]] as const) {
+      // mcr p8 (pool word) / vhadd.u8 (NEON) / ldc2l p8 (pool word) /
+      // smlald (unimplemented FB occupant): all fail loud, none is
+      // silently executed as a VFP/load-store/long-multiply op.
+      const { core } = makeCore([...W32(hw0, hw1), ...W(0x4770)]);
+      expect(() => core.step()).toThrow(UndefinedInstruction);
+    }
+  });
+
+  it("reserved encodings fail loud: REV page op2, CPS bit3, empty PUSH/POP/LDM/STM lists", () => {
+    for (const hw of [0xba80, 0xb668, 0xb400, 0xbc00, 0xc000, 0xc800]) {
+      const { core } = makeCore([...W(hw), ...W(0x4770)]);
+      expect(() => core.step()).toThrow(UndefinedInstruction);
+    }
   });
 });
 

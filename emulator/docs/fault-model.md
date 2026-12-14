@@ -1644,7 +1644,10 @@ symbolised build or a hardware trace.
 7. **[noted, not blocking] USAD8 (0xFB77) remains
    unimplemented** and fails loud (UndefinedInstruction);
    no observed trajectory on either core configuration
-   executes it.
+   executes it. Task CL's decoder differential extends
+   this from trajectories to streams: USAD8/USADA8 appear
+   nowhere in the three census visited streams, the
+   boot-region stream, or the RAM boot-trace stream.
 
 ## Task BQ — the AB15/"2000" verify, dissected (2026-12-14)
 
@@ -2632,3 +2635,81 @@ now complements `setNvdmArea()` as the bundle's intake
 (length-checked at 0x300; loading genuine bytes clears the
 synthetic-state flag), so a real bundle, when one exists,
 lands both legs with no transform.
+
+
+## Task CL — CM4 decoder differential; the defect groups it found (2026-12-14)
+
+Audit item 8 (I-2/V-2): the CM4 core's decode is now
+checked against a reference decode (Capstone) over every
+visited stream, in the Xtensa tool's mould —
+`emulator/tools/cm4_decode_check.py` with the core-side
+classifier `emulator/tools/cm4_classify.ts`. The core
+records the mnemonic its dispatch leaf executed
+(`Cm4Core.lastDecode`, read-only bookkeeping); the tool
+compares name, length and accept/undefined classification
+over the S865/S705/S605 census visited streams (re-derived
+with the census tools' own `run_census()`, checked to
+reproduce the shipped census JSON exactly), the
+boot-region stream (traversal seeded from the 149 census
+entries), the RAM-resident stream from the S865 mapped
+boot trace (3,316 unique executed sysram/RAM2 sites), and
+the exhaustive 16-bit encoding space. Size agreement is
+100% everywhere; mnemonic agreement is 96.3% on the app
+censuses with the residual fully accounted as labelling
+differences (alias names), both-undefined encodings, and
+expected-undefined families (generic coprocessor and NEON
+data misdecodes, the FB dual-multiply occupants) — an
+unaccounted class fails the tool. Full numbers and the
+unimplemented-set census are in the audit's §3.2
+resolution note.
+
+Defects found and fixed, each with a synthetic pin in
+`emulator/cm4.test.ts` (encodings are assembler ground
+truth; no trajectory re-pin — the pinned boots are
+unchanged):
+
+- **ADDW executed as AND, SUBW threw.** The plain-imm12
+  group was not dispatched: ADDW fell into DP
+  modified-immediate (op 0000 = AND with a ThumbExpandImm
+  constant), SUBW hit dpLogic's undefined row. 334 + 84
+  credible S865 sites.
+- **ORN dropped its Rn operand** (dpLogic op 3 was
+  MVN-only); **UXTAH/UXTAB threw, SXTAH executed as
+  LSL.W** (the FA page lacked the hw1[7:4] discriminator
+  and the extend-add forms); **shift-by-register S forms
+  threw** (the row's low bit is S).
+- **Register-offset LDRSB/LDRSH executed as LDRB/LDRH**
+  (the hi=9 sign-extend discrimination was imm12-only; an
+  executed site sits in RAM at 0x040019FE).
+- **VLDM/VSTM executed as VMOV two-register** (the whole
+  EC page fell into that decode; an executed
+  `vstmia r0, {s16-s31}` at RAM 0x0400029E), and the
+  ED-page DB forms as VLDR/VSTR.
+- **VFP gaps in coherent float code:** VMOV
+  register/immediate, VABS/VNEG/VSQRT, VCMP/VCMPE with
+  #0, VFMA/VFMS/VFNMA/VFNMS (semantics oracle-checked
+  against Unicorn), VMLA/VMLS/VNMLA/VNMLS, VNMUL
+  (executed as VMUL), VCVT fixed-point and
+  float<->float, VMSR; VMRS swallowed odd-destination
+  VNEG (hw0-only match).
+- **USAT eaten by MSR** (the F380 page discriminates on
+  hw1[15]).
+- **Over-claimed encoding spaces:** generic coprocessor
+  (execVfp now gates on hw1[11:9]=101), NEON FC–FF
+  (load/store-single gate narrowed to F8/F9, F9 page
+  restricted to the sign-extending loads), and the FB
+  long-multiply rows' dual occupants (SMLALD/UMAAL now
+  fail loud instead of executing as SMLAL/UMLAL).
+  Reserved 16-bit encodings (REV page op2, CPS bit3,
+  empty PUSH/POP/LDM/STM lists) also fail loud now; the
+  exhaustive 16-bit stream proves that boundary, with
+  one kept over-acceptance recorded in the tool (BLX
+  with SBZ low bits).
+
+The remaining unimplemented set — SMMLA/SMMLS,
+USAD8/USADA8, SMLSLD, SMLALD, UMAAL, FB sub-opcode F,
+generic coprocessor, NEON — has zero credible sites on
+every stream (SMLALD's one site per census is the
+data-table word the audit already classified). The
+empirical record is now a proven property of the decoder
+over the census streams, which is what I-2/V-2 asked for.

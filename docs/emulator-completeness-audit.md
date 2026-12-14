@@ -97,7 +97,7 @@ Checklist (17 items; statuses in §3–§7):
 | # | Item | Status today |
 |---|---|---|
 | I-1 | DSP instruction coverage vs census streams | GAP — evidence |
-| I-2 | CM4 instruction coverage vs census streams | GAP — work (verification) |
+| I-2 | CM4 instruction coverage vs census streams | **PASS (Task CL)** — decoder differential over all streams; unimplemented set enumerated, zero credible sites (§3.2) |
 | I-3 | Boot-region code executes on the core | GAP — work |
 | P-1 | CM4 MMIO: referenced families modelled or argued | GAP — work |
 | P-2 | DSP MMIO: referenced families modelled or argued | GAP — work |
@@ -111,14 +111,14 @@ Checklist (17 items; statuses in §3–§7):
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
 | V-1 | Pins cover every claimed behaviour at claimed depth | GAP — work |
-| V-2 | Decoder differentials on both cores | DSP PASS; CM4 GAP — work |
+| V-2 | Decoder differentials on both cores | **PASS (Task CL)** — DSP §3.1, CM4 §3.2 |
 | V-3 | Status surfaces state current blockers truthfully | **FAIL** — §1 defect |
 
-Headline count: **2 of 17 items pass outright** (P-3, and
-F-1 since Task CG), two are half-pass (F-2's argued subset,
-V-2's DSP half), one fails (V-3), and the remaining 12 are
-gaps — five primarily closable by work, four primarily by
-evidence (named external observations), one mixed (B-4),
+Headline count: **4 of 17 items pass outright** (P-3, F-1
+since Task CG, and I-2/V-2 since Task CL), one is half-pass
+(F-2's argued subset), one fails (V-3), and the remaining 11
+are gaps — four primarily closable by work, four primarily
+by evidence (named external observations), one mixed (B-4),
 and two blocked behind other gaps (B-2, B-5). §8 orders
 them by what they block.
 
@@ -204,6 +204,71 @@ The work: a CM4 decode-check in the Xtensa tool's mould
 (core decode vs Capstone over the three app censuses'
 visited streams + the boot-region census), and a visited-
 stream extraction for the two RAM images from a boot trace.
+
+**Resolution (Task CL, 2026-12-14): CLOSED.** The tool is
+`emulator/tools/cm4_decode_check.py` (+ the core-side
+classifier `emulator/tools/cm4_classify.ts`): the core
+records the mnemonic its dispatch leaf executed
+(`Cm4Core.lastDecode`), and the tool compares name, length
+and accept/undefined classification against Capstone
+(Thumb + M-class) over six streams — the three app
+censuses' visited streams re-derived with the census
+tools' own `run_census()` and checked to reproduce the
+shipped census JSON exactly (function and visited counts),
+the boot-region stream (CFG traversal seeded from the 149
+census entries), the RAM-resident visited stream extracted
+from the S865 mapped boot trace (3,316 unique executed
+sites: 1,991 sysram + 1,325 RAM2, over 11,723,829 RAM
+steps to 2M instructions past the assert entry), and the
+exhaustive 16-bit encoding space (59,392 non-prefix
+halfwords). Results: size agreement 100% on every stream;
+mnemonic agreement 459,553/477,313 (S865), 450,837/468,100
+(S705), 455,905/473,178 (S605), 8,815/9,108 (boot),
+3,245/3,316 (RAM), 58,062/59,392 (enc16) — the residual
+on each stream is accounted classes only: labelling
+differences (alias names for the same encoding, e.g.
+ORR-with-Rn=1111 vs MOV, STMDB sp! vs PUSH.W; 17,651 on
+S865), both-undefined encodings (UDF), and
+expected-undefined families (below). Any unaccounted class
+fails the tool.
+
+The differential found real defects the empirical record
+had missed, all fixed with synthetic pins in
+`emulator/cm4.test.ts` (Task CL describe block) and no
+trajectory re-pin (the pinned boots are unchanged):
+ADDW executed as AND and SUBW threw (334 + 84 credible
+S865 sites); ORN dropped its Rn operand (89 sites);
+UXTAH/UXTAB threw and SXTAH executed as LSL.W;
+shift-by-register S forms threw; register-offset
+LDRSB/LDRSH executed as LDRB/LDRH (an executed RAM site);
+VLDM/VSTM executed as VMOV two-register (an executed RAM
+site); VMOV register/immediate, VABS/VNEG/VSQRT,
+VCMP/VCMPE-with-#0, VFMA/VFMS/VFNMA/VFNMS, VMLA family,
+VNMUL (executed as VMUL), VCVT fixed-point and
+float<->float were unimplemented or misdecoded in
+coherent float code; VMRS swallowed odd-destination VNEG;
+USAT was eaten by the MSR decode; and three encoding
+spaces were over-claimed (generic coprocessor, NEON
+FC–FF, and the FB long-multiply rows' dual occupants),
+so pool-data words dispatched as VFP/load-store/long-
+multiply instead of failing loud. The audit's premise
+that the unimplemented set had no credible sites was
+therefore wrong in scope: its sweep hunted only the
+0xFB00 families. With the fixes, the remaining
+unimplemented set is enumerated exactly and has **zero
+credible sites on every stream**: the FB occupants
+SMMLA/SMMLS (sub-opcodes 5/6), USAD8/USADA8 (7),
+SMLSLD (D), SMLALD (C with hw1[7:4]=1100 — one data-table
+site per census, the §3.2 site above), UMAAL (E with
+hw1[7:4]=0110), and sub-opcode F; generic coprocessor
+(CDP/MCR/MRC/STC/LDC families — every site a pool-data
+misdecode, typically hw1=0x0830); and NEON (singleton
+incoherent-operand misdecodes). USAD8 in particular
+appears nowhere in any stream, RAM included. The
+exhaustive 16-bit stream additionally proves the
+accept/undefined boundary for that space (1,090
+both-reject encodings; the one kept over-acceptance is
+BLX with SBZ low bits, recorded in the tool).
 
 ### 3.3 Boot region (I-3) — GAP, work class
 
@@ -721,8 +786,8 @@ What they do not (V-1 — GAP, work):
   trajectory is exploration by design and pins nothing —
   correctly.
 
-V-2 (decoder differentials): DSP PASS (§3.1); CM4 GAP
-(§3.2). V-3: FAIL (§1).
+V-2 (decoder differentials): PASS on both cores (§3.1,
+§3.2, Task CL). V-3: FAIL (§1).
 
 ## 8. The gap list, ordered
 
@@ -801,7 +866,10 @@ limitation; listed once, at the end).
    three app censuses + boot region, and visited-stream
    extraction for the sysram/RAM2 images — converting the
    CM4 core's empirical record into the DSP core's
-   standard of proof.
+   standard of proof. **DONE (Task CL, 2026-12-14):**
+   tool, six streams, defect fixes with synthetic pins,
+   unimplemented set enumerated with zero credible sites
+   — see §3.2's resolution note.
 9. **[work] MMIO triage** (P-1/P-2): owner + contract
    classification for every referenced family not yet
    modelled, on both cores, including the DSP
