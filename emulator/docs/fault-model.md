@@ -4326,3 +4326,227 @@ claimed**: on every honest trajectory host-init does
 not run. Pins: `emulator/dcClockGate.test.ts` (the
 gate timeline, the pre-gate first-access order, the
 zero-wild-address invariant).
+
+## Task DE — the value class worked bit by bit: the pin bank reclassifies to three input words, its steering is configuration-only, and A204 +0x200 is firmware-owned (2026-12-14)
+
+Task DC bounded D1's remainder to the **value class**:
+always-readable inputs whose hardware values the model
+fixes at 0 — the platform-init pin-input bank (ten words
+across A203/A222) and store-only status words with
+unproven reset values (A204 +0x200 named). This task
+censused every consumed bit of both, classified each
+bit's real-world source, and swept the live surface at
+its extremes. The class closes: **no consumed bit steers
+bring-up toward a fault-class path, and the maximal
+board-state divergence — every DIN word reading all-ones
+— runs 700M cycles with no fault, no deliberate fatal,
+and no host-init entry.** D1 is still not claimed; the
+bound moves past the value class (§"The bound past the
+value class" below).
+
+### The pin bank reclassifies: three input words, seven config registers
+
+All ten named words are touched by one sysram function,
+the pin helper at `0x04000C48` (pin in r0, op in r1; per
+bank it loads three register pointers). The op decides
+which pointer is an input:
+
+- **op 0 (read)** returns bit (pin & 31) of the bank's
+  DIN register — A203 `+0xB00` (pins 0–21), `+0xB30`
+  (32–53), `+0xB60` (64–93); A222 `+0x300` (128–149),
+  `+0x330` (160), `+0x360` (208).
+- **op 1** RMW-sets a bit in the second register
+  (`+0xB20`/`+0xB50`/`+0xB80`, `+0x320`/`+0x350`/`+0x380`)
+  — a config register.
+- **op 2** first checks an exclusion table (halfwords at
+  flash `0x0830C400`: pins **80, 81, 82, 84, 88, 92** are
+  refused, terminator 215), then RMW-sets a bit in the
+  third register (`+0xB10`/`+0xB40`/`+0xB70`,
+  `+0x310`/`+0x340`/`+0x370`) — also config.
+
+So of DC's ten named words, nine (`+0xB10`, `+0xB40`,
+`+0xB50`, `+0xB70`, `+0xB80`, `+0x310`, `+0x320`,
+`+0x350`, `+0x380`) are **firmware-owned config state**:
+their "reads" are the load half of a read-modify-write
+on state the firmware itself builds up from reset 0.
+The model's store-only 0 is the hardware reset state;
+no external source drives them. Only `+0xB30` of the
+ten is an input. A write census over the first 3.2M
+instructions confirms the classification: all 60 writes
+to the two blocks are the helper's own RMW stores, one
+`A203 +0xC50` byte write, and one `A222 +0x200` clear —
+**no write anywhere in bring-up touches the per-pin
+mux/pull area**, so pin electrical configuration is
+entirely first-stage state (the boot region carries its
+own copy of this helper, `boot_0b000.S`), upstream of
+where the genuine trajectory starts.
+
+The genuine input surface is three words: **A203
++0xB30, A203 +0xB60, A222 +0x300**. The other three DIN
+words (`+0xB00`, `+0x330`, `+0x360`) are never read in a
+full 320,286,604-instruction genuine run — their bits
+are discarded by construction.
+
+### What the consumed bits steer
+
+A full-trajectory census of the helper (same run): 196
+calls — 134 op 0, 28 op 1, 34 op 2. Every op 0 arrives
+through one wrapper (RAM2 `0x1420039C`), which
+**inverts**: it returns 1 ("active") when the pin level
+is LOW or the helper errors, 0 when HIGH; pins 210–214
+are virtual (a RAM byte table, same normalisation), and
+pin > 215 logs and returns 0. Three consumers:
+
+1. **Pin 54** (A203 +0xB30 bit 22), read at insns
+   1,074,210 / 1,090,801 / 1,382,462 from sysram
+   `0x04000A38`, immediately before each GPT setup: if
+   the wrapper returns 0 (pin HIGH), the caller
+   tail-calls the pinmux-apply `0x040014B4(54)`; if LOW,
+   the apply is skipped. A dedicated strap read — pin 54
+   has no record in the platform descriptor table.
+2. **The periodic pin scan** (sysram `0x04001248`;
+   first passes enter at insns 3,038,866 / 3,062,264,
+   with further passes in the 207.5M–207.8M service
+   window): walks
+   the 31 valid 14-byte descriptor records at RAM2
+   `0x14202AEC`, reads each record's pin through the
+   wrapper (26 reach the helper; 5 are the virtual pins
+   210–214), and classifies each active pin by a record
+   byte (class = byte & 7, group = byte & 0x38) into
+   eight feature flags. For every flag left unset it
+   runs a fallback: the clock-field setter at RAM2
+   `0x14200094` with IDs 18 / 26 / 42 / 21 / 29 / 45
+   (class 2: set a bit of CKSYS `+0x288`; class 5: clear
+   a bit of CKSYS `+0x284`), the A205 ack step at
+   `0x1420015C`, and the A204 power step at
+   `0x142003E0` with argument 5. The flags are monotone
+   ORs of pin actives: a feature's fallback runs iff no
+   active pin claims its class/group.
+3. **Pin 70**, read once at insn 3,038,703 from sysram
+   `0x04001603`: LOW (active) → the caller sets pin 70's
+   own op 2 + op 1 config bits; HIGH → both are skipped.
+   The bit steers only pin 70's own configuration.
+
+Two sibling single-bit gates sit inside the fallbacks
+themselves: the A204 power step is gated on
+**A204 +0x100 bit 0** and the A205 ack step on
+**A205 +0x04 bit 0** (both 0 in the model, so both
+bodies are inert in every run here). Each body is a
+bounded straight-line sequence of bit clears in its own
+block — no loop, no indexed addressing, no path toward
+host-init; neither can manufacture a fault-class event
+whatever its gate bit's real value.
+
+### Classification and the sweep
+
+No evidence in hand fixes any consumed bit's real
+level: the app writes no pull/mux configuration (above),
+the descriptor records encode per-pin configuration but
+not levels, and no NVDM item is read before the pin
+reads. The sources are, by construction: pin 54 a
+dedicated board strap; the scan pins board
+feature-detect inputs whose active-low design exists
+precisely because some are inactive on a given board;
+pin 70 a self-configuration strap. As with Task DB's
+0x1A3 sweep, the settling instrument for a class whose
+members' real values are unobservable from here is the
+sweep itself — run as a test-harness read override over
+the six DIN words, **not** a model change (no individual
+bit met the bar of steering plus evidenced nonzero
+value, so no input surface is added to the model).
+
+- **Baseline (all LOW):** per scan, six of the eight
+  fallbacks already run — IDs 18, 21, 29, 45, the A205
+  step, the A204 step. Only the setters for CKSYS
+  +0x288 bits 8 and 16 (IDs 26 and 42) do not.
+- **All-HIGH (every DIN word all-ones):** all eight
+  fallbacks run. The delta over baseline is exactly
+  **f90(26) and f90(42)** — two clock-field setter
+  calls, at insns 3,040,899 / 3,040,927 and again at
+  3,064,109 / 3,064,137. Pin 54's apply additionally
+  runs (insns 1,074,248 / 1,090,883 / 1,382,578), and
+  pin 70's config sets are skipped. Because the scan
+  flags are monotone in pin actives, any intermediate
+  board state exercises a subset of this fallback set;
+  the two single-bit gates (54, 70) are covered by the
+  extremes and by a pin-54-only run, which is likewise
+  clean.
+- **Full run, all-HIGH, 700M cycles:** 0 fault events,
+  the deliberate fatal (`0x08267E20`) never entered,
+  host-init (`0x04000120`) never entered, and the
+  trajectory settles into the same periodic service-pass
+  idle as the baseline.
+
+The pin value class steers **configuration only** —
+clock-field defaults, one pin's mux apply, one pin's own
+config bits. No setting of it produces a fault-class
+event or reaches host-init.
+
+### A204 +0x200 is not a value-class member
+
+The §4.2 register called +0x200 bit 0 "a candidate
+hardware done flag — if hardware sets it, re-entry skips
+calibration where the model re-runs it". Both halves are
+refuted by the calibration's own code (RAM2
+`0x142007D6`, dispatched on argument & 7 == 2):
+
+- The entry guard reads +0x200 and shifts left 31 —
+  testing **bit 0** in the sign — and returns at once if
+  it is set. Bit 0 is then **set by the calibration
+  itself** (`orr #1`, then `orr #0x100`) before it
+  trims. It is a firmware-owned re-entry guard, and the
+  model reproduces the lifecycle exactly: the pinned
+  read sequence runs 0 → 1 → 0x101 → the SAR progression
+  → 0x3F1F0101, and the re-entry read at insn 3,037,632
+  sees bit 0 set and skips. The model does not re-run
+  the calibration, and hardware does not set the flag.
+- The two trim fields the platform-init reader extracts
+  at insns 1,074,093 / 1,074,096 — **[29:24] (6 bits) and
+  [20:16] (5 bits)** — are consumed branch-free: the
+  reader (flash `0x081CE176` retry loop, 20 iterations,
+  delay 20) logs them on every pass and publishes them
+  to a RAM struct and a registration call
+  (`0x0830A320(0, 15)`); no comparison anywhere in the
+  consumer branches on their values. Their hardware
+  reset values (factory trim) are not recoverable from
+  evidence in hand, and do not need to be: they steer
+  nothing.
+- The calibration proper is two bounded SAR loops
+  (6 + 5 iterations) over exactly those fields, driven
+  by a timer-based measurement (`0x142002BC`: GPT counts
+  scaled by 26000, compared against fixed thresholds).
+  In the model the measurement keeps the SAR pinned to
+  the field maxima (0x3F / 0x1F); on hardware it would
+  converge elsewhere. That is a genuine value
+  divergence, confined to the two fields' final values —
+  which, per the consumer analysis, steer nothing.
+
+### The bound past the value class
+
+The value class is closed bit by bit: the pin bank's
+consumed inputs (3 words, 27 pins) swept at both
+extremes with configuration-only effect; A204 +0x200
+firmware-owned; its sibling gates (A204 +0x100 bit 0,
+A205 +0x04 bit 0) bounded sequences behind single bits.
+What remains outside the class, named for the next
+hunt:
+
+- **DSP-side inputs.** This census is CM4-only. A
+  fault-class event raised on the DSP from an input the
+  CM4 models abstract — surfacing on the CM4 as a link
+  event — is invisible to every instrument used here.
+- **Store-only status words whose consumers were not
+  bit-traced.** The §4.2 register's remaining
+  read-before-write-as-0 rows (A208 +0x94/+0x98,
+  A20A +0x414 named there) were censused as addresses by
+  Task DC but their consumed bits were not traced the
+  way this task traced the pin bank and A204. They are
+  the same class in miniature, one level down.
+
+D1 is still **not claimed**: on every honest trajectory,
+including the maximal value-class divergence, host-init
+does not run. Pins: `emulator/deValueClass.test.ts`
+(the baseline and all-HIGH fallback sets with their scan
+insns, the pin-54 apply insns, the 700M-cycle all-HIGH
+invariants, and the A204 +0x200 calibration read
+progression).
