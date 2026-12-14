@@ -823,25 +823,44 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
       .toEqual([0x04692a00, 0x04693d68, 0x04694588, 0x04694210, 0x046929f8, 0x046948a8, 0x04698b20]);
     // ---- stream_init from the completed load (register snapshot
     // restored; memory carries the load). Slot 0 is now answered
-    // by the module's export[0]: stream_init runs 78,580
-    // instructions (Task BX: 1,711 to the stub's fatal), makes 18
-    // calls into the loaded module, consumes the parameter block
+    // by the module's export[0]: stream_init runs 78,586
+    // instructions (Task BX: 1,711 to the stub's fatal; Task BZ:
+    // 78,580 to the unmodelled 0xC9010000 read), makes 18 calls
+    // into the loaded module, consumes the parameter block
     // installed at 0x04573C44, and installs its full-adapt work
     // buffer guard (0x0456C9DC := 0x04563020). It then reaches a
-    // hardware-register configuration fn (XIP 0x0805D92C) that
-    // reads/writes a peripheral block at 0xC9010000/0xC9010400 —
-    // an MMIO window the Xtensa core does not model; that read
-    // is the new furthest point (a peripheral-model gap, not a
-    // firmware-state gap).
+    // hardware-register configuration getter (XIP 0x0805D92C).
+    // Task CB modelled that getter's peripheral block (the audio
+    // hardware register window 0xC9010000-0xC9012000,
+    // store-and-return; census in dsp-emu/docs/peripheral-model.md):
+    // the getter's first two reads now complete (0xC9010000 and
+    // 0xC9010400, both reading the model's zero initial state),
+    // and the run stops six instructions later at the word
+    // 0x6A7540 (XIP 0x0805D946), decoded as the FP Newton-step
+    // maddn.s — an instruction class the core refuses to guess
+    // (its result is dead at this site: f7 is never stored or
+    // returned, so the site itself cannot settle the semantics).
+    // The peripheral wall is cleared; the new furthest point is
+    // an instruction-semantics wall, a different class.
     core.arPhys.set(snap.ar); core.fr.set(snap.fr); core.br.set(snap.br);
     core.sr.set(snap.sr); core.ur.set(snap.ur); core.pc = snap.pc;
     core.loopArmed = snap.loopArmed; core.loopFallNext = snap.loopFallNext;
     const insS = core.instructions;
     const callBase = core.callLog.length;
+    const mmioBase = core.mmioLog.length;
     const rs = core.callLive(0x08067368, [], { maxInstructions: 20_000_000 });
     expect(rs.status).toBe("fault");
-    expect(rs.instructions - insS).toBe(78580);
-    expect(String(rs.faultInfo)).toContain("0xc9010000");
+    expect(rs.instructions - insS).toBe(78586);
+    expect(String(rs.faultInfo)).toContain("maddn.s");
+    expect(core.lastFault?.pc).toBe(0x0805d946);
+    // The getter's peripheral reads, exactly as logged by the
+    // model: bank-0 reg 0 and bank-1 reg 0, both zero-initialised,
+    // and no writes before the stop.
+    expect(core.mmioLog.slice(mmioBase).filter((e) => (e.addr >>> 16) === 0xc901))
+      .toEqual([
+        { write: false, addr: 0xc9010000, value: 0 },
+        { write: false, addr: 0xc9010400, value: 0 },
+      ]);
     const myCalls = core.callLog.slice(callBase);
     const intoModule = myCalls.filter((c) => c.target >= 0x04691fa0 && c.target < 0x0469a920);
     expect(intoModule.length).toBe(18);
@@ -932,6 +951,30 @@ describe.skipIf(!haveSeg)("xtensa tranche-8 fuller boot (real DSP0 image)", () =
 });
 
 describe("xtensa fault model", () => {
+  it("audio register window 0xC9010000 is store-and-return, zero-initialised, bounded (Task CB)", () => {
+    const core = new XtensaCore();
+    const M = core.memory;
+    // Uninitialised registers read 0 (the firmware's masked-field
+    // setter at RAM 0x0428084C read-modify-writes every register,
+    // so reads must return the last written value).
+    expect(M.read(0xc9010000, 4)).toBe(0);
+    expect(M.read(0xc9011638, 4)).toBe(0);
+    M.write(0xc9010014, 4, 0xf0f0f0f0);
+    expect(M.read(0xc9010014, 4)).toBe(0xf0f0f0f0);
+    // Sub-word lanes land in the addressed bytes only.
+    M.write(0xc9010015, 1, 0xab);
+    expect(M.read(0xc9010014, 4)).toBe(0xf0f0abf0);
+    M.write(0xc9010016, 2, 0x1234);
+    expect(M.read(0xc9010014, 4)).toBe(0x1234abf0);
+    expect(M.read(0xc9010014, 1)).toBe(0xf0);
+    // Accesses are logged; the window's top word is inside, the
+    // first address past the window still faults (fail loud on
+    // anything the census did not cover).
+    expect(core.mmioLog.some((e) => e.addr === 0xc9010014 && e.write)).toBe(true);
+    expect(M.read(0xc9011ffc, 4)).toBe(0);
+    expect(() => M.read(0xc9012000, 4)).toThrow();
+  });
+
   it("WAITI is an honest idle halt, not a fault (tranche 8)", () => {
     const core = new XtensaCore();
     // waiti 0: op0=0, op1=0, op2=0, r=7, s=0, t=0

@@ -34,7 +34,7 @@ as constants to hard-code from this document.
 | Mic-enum → device descriptor | `0x46590` | Names itself `anc_get_device_by_mic_enum` in its error path | PROVEN |
 | Per-device ANC parameter setters (×4 wrappers) | `0x2B0D8`, `0x2B0FC`, `0x2B120`, `0x2B148` | Reference `hal_audio_device_set_anc` name string | PROVEN (role) |
 
-### 1.2 Per-frame processing entry — **LOCATED (tranche 8); the vivid load is COMPLETE (Task BZ); execution blocked at the kernel MAC word and one unmodelled peripheral window**
+### 1.2 Per-frame processing entry — **LOCATED (tranche 8); the vivid load is COMPLETE (Task BZ); the peripheral window is MODELLED (Task CB); execution blocked at the kernel MAC word and stream_init's maddn.s word**
 
 The dynamic step proposed in the previous pass has now been taken —
 the image boots under the Route E Xtensa core
@@ -287,6 +287,36 @@ registration structure was found in the image. Current state:
   still-unidentified encodings (r=5/r=8/r=9, the `0x601514`
   dialect) are **not guessed** — the core keeps failing loud
   on them (mnemonic `dens?` / faulting stub).
+* **[MODELLED — Task CB] The peripheral window is closed;
+  stream_init's stop is now the maddn.s word.** The block at
+  `0xC9010000` is the DSP-side audio hardware (AFE-class)
+  register file — census: 239 L32R references / 111 distinct
+  registers at offsets `0x0000`–`0x1638` (two mirrored
+  interface banks, global controls at +0x900, a
+  coefficient/table area at +0x1000, an OMIX control group at
+  +0x1600), zero references in all eleven DSOs, every write
+  via the framework's masked-field setter (RAM `0x0428084C`,
+  read-modify-write), and **no completion contract**: no user
+  polls any register (the one loop containing block accesses
+  is the OMIX applier's bounded table upload), so the model
+  is store-and-return over `0xC9010000`–`0xC9012000`,
+  zero-initialised, access-logged, with no invented status
+  bits or latency (full account:
+  `dsp-emu/docs/peripheral-model.md`). The configuration
+  getter (`0x0805D92C`) is a pure reader: `*(0xC9010000) &
+  0x3F` and an FP use of `*(0xC9010400)` for out0;
+  `(*(0xC9010014) & 0x000F0F0F) + ((*(0xC9010900) & 0xA) <<
+  23)` for out1. With the model in place stream_init runs
+  **78,586 instructions**: the getter's first two reads
+  complete, and the run stops at the word `0x6A7540`
+  (XIP `0x0805D946`), decoded as the FP Newton-step
+  **maddn.s** — unimplemented by the same discipline as the
+  words in §8 item 7 (its result is dead at this site, so
+  the site cannot settle it). The peripheral wall is
+  cleared; what blocks stream_init's return is now an
+  instruction-semantics wall, and behind it the getter's
+  remaining two reads, whose contract is already fully
+  read statically.
 * **Who calls it / how often [still INFERRED]:** by framework
   construction the process entry is called once per audio frame by
   the DSP stream task; call cadence = frame cadence (§6), not yet
@@ -303,8 +333,9 @@ sequence supplies the framework state the getters read — whose
 first missing piece, the hw_vivid_pt library load behind
 `hw_vivid_pt_default_function_parameter`, Task BX mapped and
 Task BZ completed (above); stream_init now runs through the
-module's parameter phase to an unmodelled peripheral window
-at 0xC9010000, which is the next gap on that path (the
+module's parameter phase and its peripheral reads (Task CB,
+modelled) to the unimplemented maddn.s word at `0x0805D946`,
+which is the next gap on that path (the
 constructed ctx only proves the entry's prologue path). The audio
 bridge (`emulator/audioBridge.ts`) therefore still fails honestly
 for the firmware processor instead of substituting the lab model.
@@ -589,11 +620,18 @@ not from this image.
    through the module's parameter phase, installs its
    work-buffer guard, and stops at a hardware-register fn
    (XIP `0x0805D92C`) reading the unmodelled peripheral block
-   at `0xC9010000`/`0xC9010400`. What remains open for this
-   item is a census-proven model of that peripheral window
-   (the CM4 programme's peripheral-model standard applies),
-   after which stream_init can reach the port-assignment
-   code this item needs.
+   at `0xC9010000`/`0xC9010400`. **Task CB supplied that
+   model** (census + contract in
+   `dsp-emu/docs/peripheral-model.md`): store-and-return
+   over `0xC9010000`–`0xC9012000`, no completion semantics
+   (none exists in the code). stream_init now passes the
+   getter's peripheral reads and stops at the unimplemented
+   maddn.s word at `0x0805D946` (item 7's family). What
+   remains open for this item is unchanged in kind — the
+   port-assignment code sits behind stream_init's return,
+   which now waits on that instruction's settling
+   observation, not on any peripheral or firmware-state
+   gap.
 5. **Latency terms** → DMA/ring configuration (CM4 audio HAL side)
    plus (2); then apply the §6.5 template.
 6. **DSP core clock** → CM4 clock-tree configuration for DSP0.
@@ -660,6 +698,15 @@ not from this image.
    there (instruction 399,892); the site is a genuine in-flow
    occurrence, not a census artefact, and it is the boot's
    current furthest point.
+   Task CB addendum: the FP Newton-step word `0x6A7540`
+   (maddn.s) at XIP `0x0805D946`, inside the audio-register
+   configuration getter, is now dynamically confirmed
+   in-flow as stream_init's furthest point (78,586
+   instructions from the completed load). Its result is
+   dead at that site, so it joins this item's open set on
+   the same terms: a site where the result is consumed, a
+   hardware differential, or the vendor FP reference
+   settles it; until then it is not guessed.
 8. **Undecoded instruction at `0x0427AE38`** (tranche 8; localised
    by Task AC) → **CLOSED (Task AV).** The encoding `0xEB1390`
    (RRR space, op1=0xB/op2=0xE, bits[15:12]=1) is the vendor TIE

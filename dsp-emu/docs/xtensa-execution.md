@@ -322,6 +322,31 @@ method). On the booted core:
   gap. The process entry re-driven from the loaded state
   still stops fail-loud at 0x601514 (265 instructions
   with a zeroed constructed ctx) — unchanged blocker.
+* **Task CB (2026-12-14): the 0xC9010000 window is
+  modelled.** The block is the DSP-side audio hardware
+  (AFE-class) register file: 239 L32R references / 111
+  distinct registers at offsets 0x0000–0x1638 (two
+  mirrored interface banks, global controls at +0x900, a
+  coefficient/table area at +0x1000, an OMIX control
+  group at +0x1600), zero references in all eleven DSOs,
+  every write via the framework's masked-field setter
+  (RAM 0x0428084C, read-modify-write), and — the contract
+  point — **no completion semantics**: no user polls any
+  register (the one loop containing block accesses is
+  the OMIX applier's bounded table upload). The model is
+  therefore store-and-return over 0xC9010000–0xC9012000,
+  zero-initialised, access-logged (`installAudioMmio`),
+  with no invented status bits or latency; full account
+  in `dsp-emu/docs/peripheral-model.md`. stream_init now
+  runs **78,586 instructions**: the getter's first two
+  reads complete against the model, and the run stops at
+  the word 0x6A7540 (XIP 0x0805D946), decoded as the FP
+  Newton-step **maddn.s**, which the core refuses to
+  guess — its result is dead at this site (never stored
+  or returned), so the site cannot settle it. The
+  peripheral wall is cleared; the new wall is an
+  instruction-semantics wall of the same family as the
+  unimplemented words before it.
   **The word at RAM 0x046829E8 (0x0B74A0):** the kernel
   function at 0x046829C8 is the RTOS port's task-switch
   trace hook — called from the context-switch path just

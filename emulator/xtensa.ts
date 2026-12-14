@@ -495,6 +495,7 @@ export class XtensaCore implements EmulatorCore {
     this.memory.mapZero(0x04000000, 0x800000);
     this.memory.mapZero(0x06000000, 0x200000);
     this.installTimerMmio();
+    this.installAudioMmio();
     this.reset();
   }
 
@@ -515,6 +516,56 @@ export class XtensaCore implements EmulatorCore {
    */
   mmioLog: { write: boolean; addr: number; value: number }[] = [];
   private timerMmioStore = new Map<number, number>();
+
+  /**
+   * Audio hardware register window 0xC9010000-0xC9012000 (MODELLED,
+   * store-and-return with an access log — the same class as the
+   * 0xA0000000 window above). Census (Task CB; full account in
+   * dsp-emu/docs/peripheral-model.md): 239 L32R references to
+   * 0xC901xxxx literals in the DSP main image (81 Ghidra-attributed
+   * functions plus unattributed gaps), spanning offsets
+   * 0x0000-0x1638 in clusters (two mirrored interface banks at
+   * +0x000/+0x400, global controls at +0x900, a coefficient/table
+   * upload area at +0x1000, a second control group at +0x1600);
+   * zero references in all eleven corpus DSOs. Every write in the
+   * image goes through the framework's masked-field setter (RAM
+   * 0x0428084C: *addr = (cur & ~mask) | (value & mask), a
+   * read-modify-write), so reads must return the last written
+   * value; uninitialised registers read 0. The census proves NO
+   * completion contract on this block: no function polls any of
+   * its registers (the one backward-branch loop containing block
+   * accesses is a bounded coefficient-upload loop in the OMIX
+   * applier at XIP 0x0803C44C), and the configuration getter on
+   * stream_init's path (XIP 0x0805D92C) performs four plain reads
+   * and no writes. No status behaviour or latency is therefore
+   * modelled: accesses complete immediately, and any future user
+   * that does poll will spin visibly in the access log / hot-PC
+   * trace rather than being handed invented hardware state.
+   */
+  private audioMmioStore = new Map<number, number>();
+
+  private installAudioMmio(): void {
+    const core = this;
+    this.memory.addExternal(0xc9010000, 0x2000, {
+      read(addr: number, size: 1 | 2 | 4): number {
+        let v = core.audioMmioStore.get(addr & ~3) ?? 0;
+        if (size < 4) v = (v >>> (8 * (addr & 3))) & ((1 << (8 * size)) - 1);
+        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: false, addr, value: v });
+        return v;
+      },
+      write(addr: number, size: 1 | 2 | 4, value: number): void {
+        if (core.mmioLog.length < 4096) core.mmioLog.push({ write: true, addr, value });
+        const base = addr & ~3;
+        if (size === 4) core.audioMmioStore.set(base, value >>> 0);
+        else {
+          const old = core.audioMmioStore.get(base) ?? 0;
+          const shift = 8 * (addr & 3);
+          const mask = ((1 << (8 * size)) - 1) << shift;
+          core.audioMmioStore.set(base, ((old & ~mask) | ((value << shift) & mask)) >>> 0);
+        }
+      },
+    });
+  }
 
   private installTimerMmio(): void {
     const core = this;
@@ -699,6 +750,7 @@ export class XtensaCore implements EmulatorCore {
     this.waitiLevel = null;
     this.mmioLog = [];
     this.timerMmioStore = new Map();
+    this.audioMmioStore = new Map();
   }
 
   status(): CoreStatus {
