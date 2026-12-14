@@ -4741,3 +4741,14 @@ Lockstep proof: 24,837 quanta bit-identical; first divergence at insn
 The test now asserts lockstep equality to that boundary plus each
 run's own completion pins. No audit item moves: the SoC/solo
 difference is contract-correct cross-core behaviour.
+
+## D1 closure (2026-12-14)
+
+The maintainer accepted the modelled idle (Task DB run B) as the
+steady state under the named, bounded unknown recorded in audit
+B-1: the first exception's source lies in analogue/ASIC behaviour
+outside the digital model. D1 is claimed by acceptance (audit
+B-1/B-2 PASS BY MAINTAINER ACCEPTANCE; headline 8 of 17). No
+model change follows from the acceptance; the unknown is recorded,
+not modelled away. B-5's remaining gap is the lifecycle work
+itself, now attemptable from the accepted steady state.
