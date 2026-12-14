@@ -749,6 +749,9 @@ const EN = {
   "lab.bootRegionBtn": "Dump boot region (0x0–0x14000)",
   "lab.bootRegionDesc":
     "The first 80 KB of flash (0x00000–0x13FFF) — the region FOTA packages don't cover.",
+  "lab.nvdmAreaBtn": "Dump NVDM area (0x408000–0x428000)",
+  "lab.nvdmAreaDesc":
+    "The live NVDM area (0x408000–0x427FFF) — the writable settings & records a FOTA package only templates.",
   "lab.dumpBtn": "Dump {size} to .bin",
   "lab.readingRegion": "Reading {label}…",
   "lab.pagesProgress": "{read}/{total} pages",
@@ -1810,6 +1813,9 @@ const ZH: Record<MessageKey, string> = {
   "lab.bootRegionBtn": "提取启动区域 (0x0–0x14000)",
   "lab.bootRegionDesc":
     "Flash 的前 80 KB (0x00000–0x13FFF) —— FOTA 固件包未覆盖的区域。",
+  "lab.nvdmAreaBtn": "提取 NVDM 区域 (0x408000–0x428000)",
+  "lab.nvdmAreaDesc":
+    "实时 NVDM 区域 (0x408000–0x427FFF) —— 可写的参数与记录区，FOTA 固件包中仅为模板。",
   "lab.dumpBtn": "提取 {size} 为 .bin",
   "lab.readingRegion": "正在读取「{label}」…",
   "lab.pagesProgress": "{read}/{total} 页",

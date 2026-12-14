@@ -39,7 +39,21 @@ export interface VirtualTbOptions {
   /** COMMUNITY_FIRMWARES entry id whose active-partition hashes the buds report via 0x0431. */
   catalogEntryId?: string;
   peerConnected?: boolean;
+  /**
+   * Seed for the writable NVDM area (flash phys [0x408000, 0x428000),
+   * exactly 0x20000 bytes) in the agent bud's flash model — the area
+   * a provisioned bud holds its live NVDM records in, and the range
+   * the Studio dumper's "Dump NVDM area" button reads back. Without
+   * a seed the range reads as the model's untouched sectors (0x00),
+   * which no real bud presents; tests that exercise the NVDM-area
+   * dump pass the stock segment (or a captured live area) here.
+   */
+  nvdmArea?: Uint8Array;
 }
+
+/** Flash phys base / length of the writable NVDM area ("area 1"). */
+export const NVDM_AREA_BASE = 0x00408000;
+export const NVDM_AREA_LENGTH = 0x00020000;
 
 export class VirtualTbDevice implements ByteTransport {
   readonly kind = "demo" as const;
@@ -98,6 +112,17 @@ export class VirtualTbDevice implements ByteTransport {
     // Real 865.10 PEQ audio-path map: numPaths=1, pathId 0 (A2DP) -> subset 0xE402.
     this.nvkeys.set(0xe401, new Uint8Array([0x01, 0x00, 0x00, 0x00, 0x02, 0xe4]));
     for (const [k, v] of this.nvkeys) this.peerNvkeys.set(k, v.slice());
+    if (opts.nvdmArea) {
+      if (opts.nvdmArea.length !== NVDM_AREA_LENGTH) {
+        throw new Error(`NVDM area seed must be exactly 0x20000 bytes, got 0x${opts.nvdmArea.length.toString(16)}`);
+      }
+      // Present the seeded segment at its flash address, wholesale:
+      // each 4 KiB sector of the range takes the seed's bytes, so a
+      // STORAGE_READ_PAGE dump of the range returns them verbatim.
+      for (let off = 0; off < NVDM_AREA_LENGTH; off += SECTOR) {
+        this.sector(0, NVDM_AREA_BASE + off).set(opts.nvdmArea.subarray(off, off + SECTOR));
+      }
+    }
     const entry = COMMUNITY_FIRMWARES.find((f) => f.id === (opts.catalogEntryId ?? "s865-865.10-official"));
     if (entry?.activePartitions) {
       for (const role of [0, 1] as const) {

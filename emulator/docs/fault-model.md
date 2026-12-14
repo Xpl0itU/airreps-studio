@@ -1574,7 +1574,13 @@ symbolised build or a hardware trace.
    security registers (item 1) remain the only
    genuine-evidence blocker, and they precede the verify
    on the genuine path regardless.
-3. **[genuine-path] Capture the live NVDM area.** The
+3. **[genuine-path] Capture the live NVDM area.**
+   [Capture path shipped by Task BT — the dumper
+   button, the device seed, and `setNvdmArea()`; its
+   premise is refined by the Task BT addendum below:
+   the commit failure is invariant across every
+   constructible area, so the capture is necessary but
+   no longer expected to be sufficient alone.] The
    post-verify wall (Task BS addendum below) is the NVDM
    write engine's commit step for the "AB15" item, and
    its geometry derives from the writable area's live
@@ -2003,6 +2009,82 @@ model. **All three package
 SHA-256s are unchanged** (S865 c02c74f3…, S705
 d202a61f…, S605 3c8cc312…): the build inputs did not
 move, only the emulator observing them did.
+
+**Addendum (Task BT, 2026-12-14) — the NVDM-area
+capture path is shipped and byte-faithful; the BS wall's
+premise is refined: the live area is necessary, not
+sufficient. No genuine pin moves.** The Studio side is
+done: the Lab tab's Firmware Dumper card carries a
+second dedicated button, "Dump NVDM area
+(0x408000–0x428000)" (EN + ZH), beside the boot-region
+button — `dumpNvdmArea()` in src/lib/dumper.ts, RACE
+0x0403, storage type 0, 512 single-page requests,
+read-only, saving `flash-nvdm-area_0x408000-0x428000.bin`;
+the wire behaviour is pinned frame-by-frame in
+dumper.test.ts (the 8-byte response header included),
+and the virtual device presents a seeded NVDM segment
+at 0x408000 (`VirtualTbOptions.nvdmArea`) so the dump
+round-trips it verbatim. The machine side is
+`setNvdmArea()` (machine.ts, the setBootRegion pattern):
+exactly 0x20000 bytes mapped at phys 0x408000 in place
+of the template segment, program writes still landing
+in the page overlay above it, off by default and used
+by no gate. The end-to-end payoff
+(emulator/nvdmDump.test.ts): segment → device seed →
+wire dump → setNvdmArea → synthetic-state boot is
+byte-faithful — the directory builds in full from the
+loaded area (320 × 0xFC), the AB15/"2000" verify
+passes, the persistence write enters the write entry
+and the engine once, and the run reaches the BS wall
+at exactly instruction 9,665,632 (LR 0x081E85DB).
+**The write does not complete — for any constructible
+area.** Scratch experiments (all synthetic-state,
+labelled exploration; none pinned): the once-saved
+live form (the template plus the append a scratch
+bypass completed, 88 bytes at unit 13's tail) moves
+the append to unit 14 and walls at 9,790,741 on the
+same commit program (phys 0x416015, data 0xF8, before
+0x00); the twice-saved form appends into unit 15 and
+walls at 9,826,627; a unit-13-erased area appends at
+the fresh unit's start and walls at 9,797,562; a fully
+erased area fails earlier, at the verify (LR
+0x081D4D0D), the write never entered. The append unit
+rotates (13 → 14 → 15) per save; the failing byte is
+invariantly the new record's header +9. Root shape,
+from the engine's own disassembly (0x081E70E0–0x81E7310)
+and a full program log of the append: the serialised
+header carries the length as a halfword at +8 (0x0030
+for this item), the header write (19 bytes, +1..+19)
+programs +9 to 0x00 with it, the engine then compares
+the source CRC (accumulated over header +1..+19 and
+the data slices as written; the 0x1E37 stored as the
+record's trailer) against a one-shot CRC over the
+record as read back (0xB75B) — they differ on every
+append — and the mismatch path finalises by
+programming +9 to 0xF8 (0xFC on the untaken arm),
+which cannot land on the 0x00 the header write left.
+BS's "the geometry derives from the area" is therefore
+refined: unit/offset geometry provably does not
+matter, and the serialised header differs between
+areas only at +1 (unit) and +4/+5 (existing-item
+fields) — never at +9. What remains open is why the
+CRC-repair path is entered at all on a clean append:
+BS verified the read-back's first 20 bytes (the
+header) byte-identical to the store, but the 0x30
+data bytes' fidelity through the bounded-read /
+operation-block path was never isolated, and the
+repair path's shape (a commit byte programmed after
+the fact) is exactly a torn-write finaliser — a path
+that completes only when +9 was never programmed,
+i.e. not on a clean append. Settling observations:
+a byte-level diff of the engine's read-back data
+buffer against the flash record (isolates the
+read-back suspect), or the genuine capture pair —
+registers (item 1) and this area (item 3) — on the
+genuine path, where the factory chain's own item may
+never reach this save in this form. Item 3's capture
+is shipped and remains on the genuine path; its
+premise is narrowed, not closed.
 
 ## Tests
 

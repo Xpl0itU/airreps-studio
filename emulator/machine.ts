@@ -26,6 +26,12 @@ export const DSP_SYSRAM_PHYS = 0x04500000;
 export const DSP_SYSRAM_SIZE = 0x200000; // modelled 2 MiB
 export const CM4_ENTRY = 0x081ca000;
 export const CM4_INITIAL_SP = 0x04030000;
+// The writable NVDM area (NVDM "area 1"): flash phys
+// [0x408000, 0x428000) — the FOTA image's NVDM segment lands
+// here (mover destination 0x408000), and a provisioned bud's
+// live contents of the area live here too (see setNvdmArea).
+export const NVDM_AREA_PHYS = 0x408000;
+export const NVDM_AREA_LENGTH = 0x20000;
 
 export interface MmioAccess {
   addr: number;
@@ -154,6 +160,17 @@ export class Ab1571Machine implements Bus {
   // output); the region is reconstruction-only and is never a
   // flash target. Null = erased (pre-dump behaviour).
   bootRegionImage: Uint8Array | null = null;
+  // Flash phys [0x408000, 0x428000): the writable NVDM area
+  // (area 1). By default the byte path serves the loaded
+  // image's NVDM segment here — the FOTA *template* of the
+  // area. setNvdmArea() replaces those bytes with a captured
+  // live area (a provisioned bud's, via the Studio dumper's
+  // RACE 0x0403 read — main-array flash, so unlike the
+  // security registers this genuine state IS host-reachable;
+  // Task BS, docs/fault-model.md). Program writes still land
+  // in the page overlay above this image, exactly as they do
+  // above the segment. Null = the template (default).
+  nvdmAreaImage: Uint8Array | null = null;
   // The modelled flash part's security registers (model 7,
   // Task BN): three 256-byte pages in one 0x300-byte store, a
   // space separate from the main array — not XIP-visible and
@@ -414,6 +431,19 @@ export class Ab1571Machine implements Bus {
     this.bootRegionImage = bytes;
   }
 
+  /** Map a captured live NVDM area (exactly 0x20000 bytes) at
+   * flash phys [0x408000, 0x428000), in place of the loaded
+   * image's NVDM template segment. The capture is a plain
+   * main-array dump (the Studio dumper's "Dump NVDM area"
+   * button, RACE 0x0403), so the bytes drop in verbatim — no
+   * transform. Pass null to restore the template. */
+  setNvdmArea(bytes: Uint8Array | null): void {
+    if (bytes !== null && bytes.length !== NVDM_AREA_LENGTH) {
+      throw new Error(`NVDM area must be exactly 0x20000 bytes, got 0x${bytes.length.toString(16)}`);
+    }
+    this.nvdmAreaImage = bytes;
+  }
+
   private flashByte(addr: number): number {
     if (this.bootRegionImage && addr >= 0x08000000 && addr < 0x08014000) {
       return this.bootRegionImage[addr - 0x08000000];
@@ -424,6 +454,16 @@ export class Ab1571Machine implements Bus {
     if (this.flashOverlay.size !== 0) {
       const ov = this.flashOverlay.get(phys >>> 12);
       if (ov) return ov[phys & 0xfff];
+    }
+    // A captured live NVDM area (setNvdmArea) replaces the
+    // template segment's bytes; the page overlay above has
+    // already had its say, so program writes win over it.
+    if (
+      this.nvdmAreaImage &&
+      addr >= FLASH_XIP_BASE + NVDM_AREA_PHYS &&
+      addr < FLASH_XIP_BASE + NVDM_AREA_PHYS + NVDM_AREA_LENGTH
+    ) {
+      return this.nvdmAreaImage[phys - NVDM_AREA_PHYS];
     }
     const raw = this.rawImage;
     if (!raw) return 0xff;
@@ -455,6 +495,16 @@ export class Ab1571Machine implements Bus {
         let v = 0;
         const o = addr - 0x08000000;
         for (let i = 0; i < size; i++) v |= this.bootRegionImage[o + i] << (8 * i);
+        return v >>> 0;
+      }
+      if (
+        this.nvdmAreaImage &&
+        addr >= FLASH_XIP_BASE + NVDM_AREA_PHYS &&
+        addr + size <= FLASH_XIP_BASE + NVDM_AREA_PHYS + NVDM_AREA_LENGTH
+      ) {
+        let v = 0;
+        const o = addr - FLASH_XIP_BASE - NVDM_AREA_PHYS;
+        for (let i = 0; i < size; i++) v |= this.nvdmAreaImage[o + i] << (8 * i);
         return v >>> 0;
       }
       const raw = this.rawImage;

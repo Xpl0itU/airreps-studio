@@ -22,8 +22,11 @@ import {
   BOOT_REGION_FILE_NAME,
   BOOT_REGION_PRESET,
   DUMP_PRESETS,
+  NVDM_AREA_FILE_NAME,
+  NVDM_AREA_PRESET,
   dumpBootRegion,
   dumpFlashRegion,
+  dumpNvdmArea,
   getDumpPresetsForDevice,
   type DumpPreset,
   type DumpProgress,
@@ -48,6 +51,7 @@ const DUMP_PRESET_KEYS: Record<string, { label: MessageKey; desc: MessageKey }> 
   bootloader: { label: "lab.dumpPreset.bootloader", desc: "lab.dumpPreset.bootloaderDesc" },
   "full-8mb": { label: "lab.dumpPreset.full-8mb", desc: "lab.dumpPreset.full-8mbDesc" },
   "boot-region": { label: "lab.bootRegionBtn", desc: "lab.bootRegionDesc" },
+  "nvdm-area": { label: "lab.nvdmAreaBtn", desc: "lab.nvdmAreaDesc" },
 };
 
 function HexDump({ bytes }: { bytes: Uint8Array }) {
@@ -459,6 +463,34 @@ export function BootRegionDumpButton({
   );
 }
 
+/**
+ * Dedicated one-click dump of the writable NVDM area — flash phys
+ * [0x408000, 0x428000), the live settings/record area a FOTA package
+ * only templates. Same shape as the boot-region action above: one
+ * click reads exactly that area (via {@link dumpNvdmArea}) and saves
+ * it as `flash-nvdm-area_0x408000-0x428000.bin`. Read-only, like the
+ * whole dumper.
+ */
+export function NvdmAreaDumpButton({
+  disabled,
+  onDump,
+}: {
+  disabled: boolean;
+  onDump: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="mt-4 rounded-xl border border-teal/45 bg-teal/[0.07] px-3.5 py-3">
+      <Button variant="primary" icon={Download} disabled={disabled} onClick={onDump}>
+        {t("lab.nvdmAreaBtn")}
+      </Button>
+      <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
+        {t("lab.nvdmAreaDesc")}
+      </p>
+    </div>
+  );
+}
+
 /** Read-only SPI flash dumper over RACE 0x0403 (never writes). */
 function FirmwareDumper() {
   const { session, toast } = useSession();
@@ -493,7 +525,7 @@ function FirmwareDumper() {
       ? t(DUMP_PRESET_KEYS[p.id].desc)
       : p.description;
 
-  const runDump = async (p: DumpPreset, fileName: string, bootRegion: boolean) => {
+  const runDump = async (p: DumpPreset, fileName: string, kind: "preset" | "boot-region" | "nvdm-area") => {
     if (!yfy || running) return;
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -510,9 +542,12 @@ function FirmwareDumper() {
         onProgress: (progress: DumpProgress) =>
           setState((prev) => (prev.phase === "running" ? { ...prev, progress } : prev)),
       };
-      const bytes = bootRegion
-        ? await dumpBootRegion(yfy.race, opts)
-        : await dumpFlashRegion(yfy.race, p.startAddr, p.length, opts);
+      const bytes =
+        kind === "boot-region"
+          ? await dumpBootRegion(yfy.race, opts)
+          : kind === "nvdm-area"
+            ? await dumpNvdmArea(yfy.race, opts)
+            : await dumpFlashRegion(yfy.race, p.startAddr, p.length, opts);
       triggerDownload(bytes, fileName);
       setState({ phase: "done", preset: p, bytes, fileName, seconds: Math.round((Date.now() - startedAt) / 1000) });
       toast({ tone: "success", title: t("lab.dumpComplete"), body: `${fileName} · ${formatBytes(bytes.length)}` });
@@ -532,11 +567,15 @@ function FirmwareDumper() {
     if (!yfy) return;
     const p = preset;
     const fw = (yfy.info.firmwareVersion ?? "airoha").replace(/[^a-z0-9.]+/gi, "-");
-    void runDump(p, `airreps-${fw}-${p.id}-${hex32(p.startAddr)}.bin`, false);
+    void runDump(p, `airreps-${fw}-${p.id}-${hex32(p.startAddr)}.bin`, "preset");
   };
 
   const startBootRegion = () => {
-    void runDump(BOOT_REGION_PRESET, BOOT_REGION_FILE_NAME, true);
+    void runDump(BOOT_REGION_PRESET, BOOT_REGION_FILE_NAME, "boot-region");
+  };
+
+  const startNvdmArea = () => {
+    void runDump(NVDM_AREA_PRESET, NVDM_AREA_FILE_NAME, "nvdm-area");
   };
 
   return (
@@ -599,6 +638,10 @@ function FirmwareDumper() {
 
       {usesDefault8MbPresets && (
         <BootRegionDumpButton disabled={!yfy || running} onDump={startBootRegion} />
+      )}
+
+      {usesDefault8MbPresets && (
+        <NvdmAreaDumpButton disabled={!yfy || running} onDump={startNvdmArea} />
       )}
 
       <div className="mt-5">

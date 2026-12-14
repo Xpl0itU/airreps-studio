@@ -34,6 +34,33 @@ export const BOOT_REGION_PRESET: DumpPreset = {
   length: BOOT_REGION_LENGTH,
 };
 
+/**
+ * The writable NVDM area ("area 1"): flash phys [0x408000, 0x428000).
+ * A FOTA package ships only a *template* of this area (its NVDM
+ * segment's mover destination is 0x408000); a provisioned bud's live
+ * contents — the factory-written records host-init's persistence
+ * writes maintain — exist only on the device. Unlike the flash
+ * part's security registers (no host route exists to those), this
+ * area is main-array flash, so the ordinary `STORAGE_READ_PAGE`
+ * read reaches it in a normal session. The fork's firmware
+ * emulator needs exactly these bytes to carry the stock boot past
+ * the NVDM write engine's commit step (docs/fault-model.md,
+ * Task BS).
+ */
+export const NVDM_AREA_START_ADDR = 0x00408000;
+export const NVDM_AREA_LENGTH = 0x00020000;
+export const NVDM_AREA_FILE_NAME = "flash-nvdm-area_0x408000-0x428000.bin";
+
+/** Preset-shaped descriptor for the dedicated NVDM-area dump button. */
+export const NVDM_AREA_PRESET: DumpPreset = {
+  id: "nvdm-area",
+  label: "Dump NVDM area (0x408000–0x428000)",
+  description:
+    "0x408000 · 128 KB (~4 sec) — the writable NVDM area; the live records a FOTA package only templates",
+  startAddr: NVDM_AREA_START_ADDR,
+  length: NVDM_AREA_LENGTH,
+};
+
 export interface DumpProgress {
   pagesRead: number;
   pagesTotal: number;
@@ -263,4 +290,24 @@ export async function dumpBootRegion(
   },
 ): Promise<Uint8Array> {
   return dumpFlashRegion(race, BOOT_REGION_START_ADDR, BOOT_REGION_LENGTH, options);
+}
+
+/**
+ * The handler behind the Lab tab's dedicated NVDM-area button: reads
+ * exactly flash phys [0x408000, 0x428000) — 512 single-page
+ * `STORAGE_READ_PAGE` requests, first at address 0x408000, last
+ * covering 0x427F00–0x427FFF — and nothing else. Read-only, like
+ * every dump in this module: it issues no program or erase command.
+ * The result is exactly `NVDM_AREA_LENGTH` bytes, saved by the UI
+ * under `NVDM_AREA_FILE_NAME`.
+ */
+export async function dumpNvdmArea(
+  race: RaceClient,
+  options: {
+    storageType?: number;
+    signal?: AbortSignal;
+    onProgress: (p: DumpProgress) => void;
+  },
+): Promise<Uint8Array> {
+  return dumpFlashRegion(race, NVDM_AREA_START_ADDR, NVDM_AREA_LENGTH, options);
 }

@@ -36,8 +36,12 @@ import {
   BOOT_REGION_FILE_NAME,
   BOOT_REGION_LENGTH,
   BOOT_REGION_START_ADDR,
+  NVDM_AREA_FILE_NAME,
+  NVDM_AREA_LENGTH,
+  NVDM_AREA_START_ADDR,
   dumpBootRegion,
   dumpFlashRegion,
+  dumpNvdmArea,
   type DumpProgress,
 } from "./dumper";
 import { VirtualTbDevice } from "../../emulator/virtualDevice";
@@ -86,13 +90,18 @@ function bootRegionPattern(): Uint8Array {
  * then STORAGE_PAGE_PROGRAM per 256-byte page (CRC-8 checked by the device).
  */
 async function seedFlash(device: VirtualTbDevice, bytes: Uint8Array): Promise<void> {
+  return seedFlashAt(device, 0, bytes);
+}
+
+/** As {@link seedFlash}, but at an absolute flash base address. */
+async function seedFlashAt(device: VirtualTbDevice, baseAddr: number, bytes: Uint8Array): Promise<void> {
   const race = new RaceClient(device);
-  for (let base = 0; base < bytes.length; base += 4096) {
+  for (let off = 0; off < bytes.length; off += 4096) {
     const payload = new Uint8Array(18);
     const dv = new DataView(payload.buffer);
     payload[0] = 0; // storage type
     dv.setUint32(1, 4096, true); // agent erase length
-    dv.setUint32(5, base, true); // agent sector address
+    dv.setUint32(5, baseAddr + off, true); // agent sector address
     payload[9] = 0;
     dv.setUint32(10, 0, true); // partner: erase nothing
     dv.setUint32(14, 0, true);
@@ -102,8 +111,9 @@ async function seedFlash(device: VirtualTbDevice, bytes: Uint8Array): Promise<vo
       5000,
     );
   }
-  for (let addr = 0; addr < bytes.length; addr += 256) {
-    const data = bytes.subarray(addr, addr + 256);
+  for (let off = 0; off < bytes.length; off += 256) {
+    const addr = baseAddr + off;
+    const data = bytes.subarray(off, off + 256);
     const payload = new Uint8Array(2 + 261);
     const dv = new DataView(payload.buffer);
     payload[0] = 0; // storage type
@@ -287,6 +297,126 @@ class StubReadTransport implements ByteTransport {
   }
   async close(): Promise<void> {}
 }
+
+describe("NVDM area constants", () => {
+  it("pin the area to flash phys [0x408000, 0x428000) and the self-describing file name", () => {
+    expect(NVDM_AREA_START_ADDR).toBe(0x00408000);
+    expect(NVDM_AREA_LENGTH).toBe(0x00020000);
+    expect(NVDM_AREA_FILE_NAME).toBe("flash-nvdm-area_0x408000-0x428000.bin");
+  });
+});
+
+function nvdmAreaPattern(): Uint8Array {
+  const out = new Uint8Array(NVDM_AREA_LENGTH);
+  for (let a = 0; a < out.length; a++) out[a] = patternByte(NVDM_AREA_START_ADDR + a);
+  return out;
+}
+
+describe("dumpNvdmArea — the Lab tab NVDM-area button's handler", () => {
+  it(
+    "reads exactly [0x408000, 0x428000) with read commands only, returning the seeded bytes verbatim",
+    async () => {
+      const expected = nvdmAreaPattern();
+      const device = new VirtualTbDevice();
+      await seedFlashAt(device, NVDM_AREA_START_ADDR, expected);
+      // Sanity: the pattern really landed in the device's flash model.
+      expect(device.readFlash(0, NVDM_AREA_START_ADDR, NVDM_AREA_LENGTH)).toEqual(expected);
+
+      const tap = new TapTransport(device);
+      const race = new RaceClient(tap);
+      const progress: DumpProgress[] = [];
+      const out = await dumpNvdmArea(race, {
+        onProgress: (p) => progress.push(p),
+      });
+
+      // Every host→device frame is a STORAGE_PAGE_READ — read-only,
+      // exactly 512 of them (one per page of the 128 KB area).
+      const parser = new RaceStreamParser();
+      const frames = tap.tx.flatMap((chunk) => parser.feed(chunk));
+      expect(frames.length).toBe(NVDM_AREA_LENGTH / 256);
+      for (const f of frames) {
+        expect(f.cmd).toBe(RACE_CMD.STORAGE_PAGE_READ);
+        expect(f.cmd).not.toBe(RACE_CMD.STORAGE_PAGE_PROGRAM);
+        expect(f.cmd).not.toBe(RACE_CMD.STORAGE_DUAL_ERASE);
+      }
+
+      // Exact coverage of [0x408000, 0x428000): first read at
+      // 0x408000, contiguous, last page at 0x427F00, none outside.
+      const addrs = frames.map((f) => {
+        expect(f.payload[0]).toBe(0); // storage type 0
+        expect(f.payload[1]).toBe(1); // exactly one page per request
+        return new DataView(f.payload.buffer, f.payload.byteOffset).getUint32(2, true);
+      });
+      expect(addrs[0]).toBe(NVDM_AREA_START_ADDR);
+      expect(addrs[addrs.length - 1]).toBe(NVDM_AREA_START_ADDR + NVDM_AREA_LENGTH - 256);
+      for (let i = 1; i < addrs.length; i++) {
+        expect(addrs[i]).toBe(addrs[i - 1] + 256);
+      }
+      expect(Math.min(...addrs)).toBe(NVDM_AREA_START_ADDR);
+      expect(Math.max(...addrs) + 256).toBe(NVDM_AREA_START_ADDR + NVDM_AREA_LENGTH);
+
+      // The wire layout of every response, header included — the
+      // same hardware-true 8-byte header the boot-region test pins:
+      // [status, storageType, pageCount, addr(4 LE), 0x00, data(256)].
+      const rxParser = new RaceStreamParser();
+      const rxFrames = tap.rx.flatMap((chunk) => rxParser.feed(chunk));
+      const responses = rxFrames.filter(
+        (f) =>
+          f.cmd === RACE_CMD.STORAGE_PAGE_READ &&
+          f.type === RACE_TYPE_RESPONSE,
+      );
+      expect(responses.length).toBe(NVDM_AREA_LENGTH / 256);
+      for (let i = 0; i < responses.length; i++) {
+        const f = responses[i];
+        const addr = NVDM_AREA_START_ADDR + i * 256;
+        expect(f.raw[0]).toBe(0x05);
+        expect(f.raw[1]).toBe(RACE_TYPE_RESPONSE);
+        expect(f.raw[2] | (f.raw[3] << 8)).toBe(2 + 264);
+        expect(f.payload.length).toBe(264);
+        expect(f.payload[0]).toBe(0); // status OK
+        expect(f.payload[1]).toBe(0); // storage type echo
+        expect(f.payload[2]).toBe(1); // one page
+        expect(
+          new DataView(
+            f.payload.buffer,
+            f.payload.byteOffset,
+          ).getUint32(3, true),
+        ).toBe(addr);
+        expect(f.payload[7]).toBe(0x00); // the extra header byte hardware sends
+        expect(f.payload.subarray(8)).toEqual(expected.subarray(i * 256, i * 256 + 256));
+      }
+
+      expect(progress[progress.length - 1].bytesTotal).toBe(NVDM_AREA_LENGTH);
+      expect(progress[progress.length - 1].percent).toBe(100);
+
+      // The produced file: exactly 0x20000 bytes, byte-for-byte the
+      // seeded pattern.
+      expect(out.length).toBe(NVDM_AREA_LENGTH);
+      expect(out).toEqual(expected);
+      expect(out[0]).toBe(patternByte(NVDM_AREA_START_ADDR));
+      expect(out[NVDM_AREA_LENGTH - 1]).toBe(
+        patternByte(NVDM_AREA_START_ADDR + NVDM_AREA_LENGTH - 1),
+      );
+    },
+    120_000,
+  );
+
+  it("round-trips the virtual device's own seeded NVDM segment", async () => {
+    const seed = nvdmAreaPattern();
+    const device = new VirtualTbDevice({ nvdmArea: seed });
+    // The device model itself presents the seed at 0x408000…
+    expect(device.readFlash(0, NVDM_AREA_START_ADDR, NVDM_AREA_LENGTH)).toEqual(seed);
+    // …and the dump returns exactly those bytes.
+    const race = new RaceClient(device);
+    const out = await dumpNvdmArea(race, { onProgress: () => {} });
+    expect(out).toEqual(seed);
+    await race.close();
+  }, 120_000);
+
+  it("rejects a wrong-length NVDM seed on the virtual device", () => {
+    expect(() => new VirtualTbDevice({ nvdmArea: new Uint8Array(0x1000) })).toThrow(/0x20000/);
+  });
+});
 
 describe("dumpFlashRegion — 0x0403 response wire layout", () => {
   it("parses the hardware-true 8-byte header: data begins at payload offset 8", async () => {
