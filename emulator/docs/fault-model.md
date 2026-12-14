@@ -3015,3 +3015,91 @@ further is expected to move — but D1's steady-state
 wording remains the audit's to settle, and the fully
 genuine completing boot still waits on the exact 0x1A3
 byte (run C's one labelled invented byte, unchanged).
+
+## Task CU — the D3 attempt: the "quiescent poll" is a non-returning subsystem completion wait, and it stands in front of the lifecycle (2026-12-14)
+
+Task CS characterised run C's end state as a thread-mode
+poll and left its nature there. Task CU, attempting the
+D3 virtual-host lifecycle from that state, dissected the
+poll — and it is not an idle loop. It is the completion
+wait of the subsystem-block machinery (peripherals.ts
+model 5), entered exactly once and never returning:
+
+**The wait.** The dispatcher at flash 0x081CB774 is
+called 6,819 times over the boot; its completion waiter
+at 0x081CBC74 is entered once, at instruction
+207,570,885, with r0 = 0 (subsystem index 0), r1 =
+0x0428F2D4 (the transfer buffer, in the 0x0428Fxxx
+window), r2 = 0x800 (its length), r3 = 0x0830C24C (the
+flash table of block bases), lr = 0x081CBCFB. The loop
+body (0x081CBC7C–0x081CBC8C, single-stepped on the core's
+own decoder) polls three things, with no timeout and no
+yield: +0x28 bit 6 of block 0 (0xA0040000) is an abort
+exit; the per-index state byte in RAM2 (0x1420904F —
+reads 1; the sibling byte at 0x14209056 also reads 1)
+selects the completion bit in the block's +0x20
+register — state 1 wants bit 16, state 2 wants bit 31.
+Model 5 posts only +0x28 bit 5, the commit-ready flag
+(+0x28 reads 0x20 at quiescence, exactly as modelled);
++0x20 is STORE-ONLY — audit §4.2's row for this block
+already names "handler poll loop reads +0x20/+0x28 pair"
+and records +0x20 "written once (0)". The bit the wait
+needs is hardware-posted by the subsystem, and no model
+posts it. The boot's last runtime act is therefore a
+0x800-byte subsystem-0 transfer whose completion the
+emulator cannot signal.
+
+**Why nothing else can move.** The wait runs at
+BASEPRI 0x10 (PRIMASK 0). The NVIC enabled set at
+quiescence is exactly {14, 17, 18, 19} — IRQ 19 is the
+CCNI DSP→CM4 IRQ — all four vectors the shared sysram
+trampoline 0x04000529, at priority bytes 0x70, 0xA0,
+0xF0, 0x50 respectively: every one masked at BASEPRI
+0x10. Sampling 100M further cycles at 1M spacing: pc
+never leaves 0x081CBC7C–0x081CBC90, ipsr never nonzero,
+channel sends frozen at 105,532, and watchpoints on the
+AWS global (0x1424193C) and the RHOS context
+(0x142318B0) record no write after instruction 20M.
+The RTOS never reschedules out of the wait, so there is
+no running stack for a host to connect to: the three
+Phase-3 suspects (0x081FA390, 0x082966B8, 0x082954DC),
+the RHOS entry points (0x081FA608, 0x081FAB14), the AWS
+MCE event/state/link/message/connection procedures
+(0x08295158, 0x08295798, 0x08295A78, 0x08295B50,
+0x08296038, 0x08295C10) and the GAP authentication
+follow-up (0x0827801C) all stay at 0 over 700M cycles.
+**D3 is blocked one step before the lifecycle**: not at
+pairing or authentication — the evidence's
+synthetic-redacted identity material (paired-host
+tables, AB15/FC20) is never reached, and no conclusion
+here rests on it — but at an unmodelled subsystem
+completion contract. No claim about the suspects'
+behaviour, and none about the double-connection bug,
+is available from this run; suspect movement remains
+that task's gate.
+
+**The blocker is a family, not a bit (counterfactual,
+scratch-grade).** In an exploratory run — not a model
+change — the +0x20 word was hand-posted with bit 16
+after quiescence. The first wait returned; the firmware
+issued a second subsystem wait (waiter count 2), and
+within the next 300M cycles the run took a BusFault on
+a read of the unmapped vendor-PPB address 0xE0101000
+and ended in the handler (ipsr 5, end instruction
+472,864,586), sends still 105,532, suspects still 0.
+So behind the first wait stand at least a second wait
+of the same family and one further unmodelled surface;
+posting bits by hand is not a path to D3.
+
+**Settling observation.** The subsystem family's +0x20
+completion contract — which operation posts which bit,
+on what subsystem event — read off the dispatcher's
+callers the way model 5's +0x28 contract was read off
+the commit helper, or a hardware trace of +0x20 across
+a subsystem transfer. Pins: `emulator/d3Lifecycle.test.ts`
+(the wait's identity and frozen surface, plus the
+labelled counterfactual); no prior pin moves. This
+addendum also refines Task CS's wording above: the
+"thread-mode poll" is this wait — quiescent only in
+the sense that the firmware, on hardware, would be
+woken out of it by the subsystem it is waiting on.

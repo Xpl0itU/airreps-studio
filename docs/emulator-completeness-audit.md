@@ -106,7 +106,7 @@ Checklist (17 items; statuses in §3–§7):
 | B-2 | CM4 steady state characterised | GAP — characterised modulo the same byte (Task CS): channel sends plateau at 105,532 and the core settles in a thread-mode poll (pc 0x081CBC86, ipsr 0) well inside the 600M-cycle budget; the characterisation inherits run C's labelled 0x1A3 stand-in |
 | B-3 | DSP boot reaches steady state | GAP — evidence (I-1) |
 | B-4 | S705/S605 boot depth at parity with S865 | GAP — **the work half is DONE (Task CI)**: S705 CM4 erased + mapped pinned, S605 DSP boot pinned; the remaining half is evidence (S705/S605 boot-region captures) |
-| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — behind B-1/B-2 |
+| B-5 | Virtual host / connection lifecycle (Phase 2–3) | GAP — **attempted (Task CU, 2026-12-14)**: blocked below the lifecycle at the subsystem-0 completion wait (+0x20 contract unmodelled; §5.4) |
 | F-1 | Integrated dual-core run with real CCNI delivery | **PASS (Task CG)** — register model + ROM release + one genuine end-to-end delivery pinned; DSP framework receive plumbing modelled at dispatch level (§6.1 addendum) |
 | F-2 | Timing approximations enumerated and argued | ACCEPTED in part; one work item — **the GPT-rate work item is DONE (Task CH)**; the argued subset stands |
 | F-3 | A real audio frame runs (D4) | GAP — evidence (I-1) |
@@ -600,6 +600,38 @@ fires once, in the fatal handler's re-dispatch — Task BP).
 This item is the gate's reason for existing: D3 is the
 double-connection reproduction's precondition.
 
+**Attempt (Task CU, 2026-12-14): D3 was attempted from
+the run-C steady state and is blocked one step before
+the lifecycle, at a named cause.** The state Task CS
+called the quiescent thread-mode poll is, dissected, a
+non-returning subsystem completion wait: the dispatcher
+at 0x081CB774 (6,819 calls over the boot) enters its
+waiter at 0x081CBC74 exactly once (instruction
+207,570,885) for a subsystem-0 (0xA0040000) transfer —
+0x800 bytes on the buffer at 0x0428F2D4 — and the wait
+polls hardware-posted completion bits in the block's
++0x20 register (state byte 1 at RAM2 0x1420904F wants
+bit 16) that model 5 does not post (it posts only
++0x28 bit 5; +0x20 is STORE-ONLY — §4.2's row for this
+block already names this poll loop). The wait has no
+timeout and runs at BASEPRI 0x10, which masks the
+entire enabled IRQ set {14, 17, 18, 19} (priorities
+0x70/0xA0/0xF0/0x50), so the RTOS never reschedules:
+sends frozen at 105,532, no writes to the AWS global
+or RHOS context after instruction 20M, suspects and
+every AWS/RHOS/GAP event entry at 0 over 700M cycles.
+A labelled counterfactual (hand-posting the bit in a
+scratch run) releases the first wait only to expose a
+second wait of the same family and a BusFault on an
+unmapped read at 0xE0101000. The block is below
+pairing/authentication: the evidence's synthetic
+identity material is never reached. Settling work:
+the subsystem family's +0x20 completion contract, read
+off the dispatcher's callers, or a hardware trace of
++0x20 across a subsystem transfer. Pins:
+`emulator/d3Lifecycle.test.ts`; full record in the
+Task CU addendum to `emulator/docs/fault-model.md`.
+
 ## 6. Dimension 4 — behavioural fidelity
 
 ### 6.1 The integrated SoC and CCNI (F-1) — GAP, work class; the largest pure-work blocker
@@ -914,6 +946,13 @@ limitation; listed once, at the end).
 5. **[work] The virtual host itself** (B-5): Phase 2's
    host model against the completed stack, Phase-3
    instrument armed — the reproduction attempt proper.
+   **Attempted (Task CU, 2026-12-14):** the attempt
+   found the stack itself parked in the subsystem-0
+   completion wait (§5.4), so this item's precondition
+   grows by one named step — the subsystem family's
+   +0x20 completion contract (work: read it off the
+   dispatcher's callers; or evidence: a hardware trace
+   of +0x20 across a subsystem transfer).
 
 ### Blocks the audio loop
 
