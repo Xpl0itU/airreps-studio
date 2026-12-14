@@ -1,0 +1,23 @@
+{
+ "purpose": "generated candidates (512-8192 B band); proof via ae2_probe ladder",
+ "functions": [
+  {
+   "address": "0x08299854",
+   "symbol": "func_08299854",
+   "size": 692,
+   "leaf": true,
+   "returns_value": true,
+   "source": "cwork/band4/band-nat/func_08299854__08299854.c",
+   "group": "band-nat"
+  },
+  {
+   "address": "0x08299b44",
+   "symbol": "func_08299b44",
+   "size": 720,
+   "leaf": true,
+   "returns_value": true,
+   "source": "cwork/band4/band-nat/func_08299b44__08299b44.c",
+   "group": "band-nat"
+  }
+ ]
+}

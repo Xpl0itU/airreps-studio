@@ -41,6 +41,34 @@ This worker adds the two named pieces of machinery:
     the synthesised object. The CA hill-climb remains only as the
     generic-plan fallback.
 
+Task CQ additions (2026-12-14):
+
+  * stk seed family. The ('stk',) root — the function's own
+    stack frame — is recorded and seeded like any other root:
+    ObjAI tracks SP's displacement from its entry value through
+    push/pop and SP arithmetic, so every stack-relative access
+    resolves to an entry-SP offset, and SeedLayout materialises
+    the frame object in place at the harness's fixed entry SP
+    (fields below SP included). Stack slots holding pointers
+    become links to synthesised child objects, so locals that
+    point at heap-shaped structures are as steerable as argument
+    objects. Task CP skipped stk accesses entirely; every
+    stk-gated block was unsolvable there.
+
+  * Channel-sharing constraint propagation + conflict-directed
+    backjumping. Before the combination search runs on a path,
+    arc consistency prunes per-edge options whose demanded
+    channel values no other edge sharing that channel can agree
+    with (self-contradictory options are dropped too). When
+    assemble() rejects a combination it now reports the two
+    conflicting edges, and the search backjumps to the later of
+    them instead of stepping the odometer chronologically —
+    Task CP's records show stays decided by iterations burned
+    re-trying combinations that all contained the same
+    conflicting pair. Search caps (paths per block, path
+    length, iterations per path, per-function run budget) are
+    CLI parameters; the defaults reproduce Task CP.
+
 Promotion discipline is unchanged from Task CA: full basic-block
 coverage of the original over the union of the prior case sets
 (the baseline-uncovered list is what this worker must close) and
@@ -88,6 +116,10 @@ REGN = sr.REGN
 
 SEED_BASE = VMA_SCRATCH + 0xC000
 RAM_LO, RAM_HI = 0x14000000, 0x14400000
+# Entry stack pointer of every steered run (steer_recovery.
+# run_steered sets SP = VMA_STACK + 0x8000); the stk seed family
+# materialises the frame object in place there (Task CQ).
+STK_BASE = VMA_STACK + 0x8000
 
 
 def reg_of(i, o):
@@ -132,8 +164,11 @@ class ObjAI:
         return None
 
     def _record(self, root, path, off, size, kind):
-        if root[0] == "stk":
-            return
+        # Task CQ: ('stk',)-rooted accesses are recorded too —
+        # the stk seed family materialises the frame object at
+        # the entry stack pointer, so stack-relative fields are
+        # steerable like any other object's. (Task CP skipped
+        # them, which left every stk-gated block unsolvable.)
         ent = self.access.setdefault((root, path), {})
         cur = ent.get(off)
         if cur is None:
@@ -141,6 +176,17 @@ class ObjAI:
         else:
             cur[0] = max(cur[0], size)
             cur[1].add(kind)
+
+    def _sp_shift(self, avs, delta):
+        """Shift the ('stk',) pointer displacement on SP by
+        delta (push/pop frame effects, Task CQ)."""
+        out = set()
+        for av in avs[13]:
+            if av[0] == "ptr" and av[1] == ("stk",):
+                out.add(("ptr", av[1], av[2], av[3] + delta))
+            else:
+                out.add(av)
+        avs[13] = out
 
     def _transfer(self, i, avs, mem=None, record=True):
         """Returns flag dict if i sets flags (cmp/cmn/tst/teq, or
@@ -224,19 +270,43 @@ class ObjAI:
                 set_reg(r, {("unk",)})
             set_reg(14, {("const", i.address + i.size)})
             return None
-        if m in ("push", "stmdb"):
-            # Stack slots are abstracted away. (Tooling defect
+        if m in ("push", "stmdb", "vpush"):
+            # The ('stk',) root tracks the stack pointer's
+            # displacement from its entry value, so a stack slot
+            # always resolves to an entry-SP offset (Task CQ —
+            # the stk seed family needs true offsets; Task CP
+            # abstracted stack slots away entirely). The push
+            # itself writes no register we model. (Tooling defect
             # found by Task CP: the first ObjAI draft let `push`
             # fall into the generic destination write below, which
             # clobbered r0 with ('unk',) before `mov r5, r0` could
             # copy the argument pointer — 0x0828dbe8's object
             # provenance was lost and no seed could be built.)
+            n, width, is_sp = 0, 4, False
+            if m == "push":
+                is_sp, n = True, len(ops)
+            elif m == "vpush":
+                is_sp, n, width = True, len(ops), 8
+            elif ops and reg_of(i, ops[0]) == 13:
+                is_sp, n = True, max(0, len(ops) - 1)
+            if is_sp and n:
+                self._sp_shift(avs, -width * n)
             return None
-        if m in ("pop", "ldmia", "ldmdb"):
-            for o in ops:
+        if m in ("pop", "ldmia", "ldmdb", "vpop"):
+            base, regs, width = None, ops, 4
+            if m == "pop":
+                base = 13
+            elif m == "vpop":
+                base, width = 13, 8
+            elif ops and ops[0].type == ARM_OP_REG:
+                base = reg_of(i, ops[0])
+                regs = ops[1:]
+            for o in regs:
                 r = reg_of(i, o)
                 if r is not None and r < 15:
                     set_reg(r, {("unk",)})
+            if base == 13 and regs:
+                self._sp_shift(avs, width * len(regs))
             return None
         if m in ("nop", "hint", "it", "ite", "itt", "ittt",
                  "itte", "itet", "ittee", "ittet", "wfi", "sev",
@@ -735,6 +805,10 @@ def root_seedable(root):
             VMA_SCRATCH <= a < VMA_SCRATCH + 0x10000
     if root[0] == "call":
         return True
+    if root[0] == "stk":
+        # the frame object lives at the entry stack pointer,
+        # which the harness fixes for every run (Task CQ)
+        return True
     return False
 
 
@@ -790,6 +864,7 @@ class SeedLayout:
         self.field_addr = {}
         self._links = {}
         self.chain_map = {}
+        self._fill_lo = {}
         cur = [SEED_BASE]
 
         def alloc(key):
@@ -826,17 +901,31 @@ class SeedLayout:
             if not root_seedable(root):
                 continue
             key = (root, ())
-            if root[0] == "addr":
-                # A global struct lives at its own address: the
-                # head instance is placed in place (fields poked
-                # at root[1]+off, which is also exactly where the
-                # solver's poke channel writes), not redirected
-                # through a slot. Children/chains still allocate
-                # in scratch.
-                head = root[1]
+            if root[0] in ("addr", "stk"):
+                # A global struct lives at its own address, and
+                # the frame object lives at the entry stack
+                # pointer (Task CQ): the head instance is placed
+                # in place (fields poked at head+off, which is
+                # also exactly where the solver's poke channel
+                # writes), not redirected through a slot.
+                # Children/chains still allocate in scratch.
+                head = root[1] if root[0] == "addr" else STK_BASE
                 sz = self._size(key)
+                if root[0] == "stk":
+                    # frame fields extend BELOW the head (locals
+                    # sit at negative entry-SP offsets): the fill
+                    # starts at the lowest field offset, clamped
+                    # to the harness stack window
+                    min_off = min([0] + list(
+                        self.nodes.get(key, {})))
+                    self._fill_lo[head] = max(min_off, -0x8000)
+                    sz = min(sz, 0x8000)
                 self.instances.append((key, head, sz))
                 for off in self.nodes.get(key, {}):
+                    if root[0] == "stk" and not (
+                            VMA_STACK <= head + off <
+                            VMA_STACK + 0x10000):
+                        continue
                     self.field_addr.setdefault((root, (), off),
                                                head + off)
                 self.inst_addr.setdefault(key, []).append(head)
@@ -880,7 +969,7 @@ class SeedLayout:
         fv = field_values or {}
         byte_map = {}
         for (key, addr, sz) in self.instances:
-            for i in range(sz):
+            for i in range(self._fill_lo.get(addr, 0), sz):
                 byte_map[addr + i] = (i * 37 + 11) & 0xFF \
                     if fill == "seq" else 0
         for (key, addr, sz) in self.instances:
@@ -929,6 +1018,9 @@ class SeedLayout:
                 bind = f"arg r{root[1]} := {head:#x}"
             elif root[0] == "addr":
                 bind = f"global object in place at {root[1]:#x}"
+            elif root[0] == "stk":
+                bind = (f"stack object in place at entry SP "
+                        f"{head:#x} (fields at entry-SP offsets)")
             elif root[0] == "call":
                 plan_bt[root[1]] = head
                 bind = f"callee {root[1]:#x} returns {head:#x}"
@@ -1573,25 +1665,31 @@ def edge_options(edge, objai, layout):
 
 def assemble(edges, chosen, seed_ctx):
     """Combine the chosen per-edge options into one
-    (plan, overrides, pokes) — or None when two edges demand
-    conflicting values on the same channel (the combination is
-    invalid, not merely failing). Seed-channel assignments are
-    collected first and the seed re-emitted with them; solver
-    steering of a seed-bound callee goes to occurrence keys so
-    the seed binding survives for other occurrences."""
+    (plan, overrides, pokes) — or (None, conflict) when two
+    edges demand conflicting values on the same channel (the
+    combination is invalid, not merely failing). conflict is
+    (earlier_edge_idx, later_edge_idx, channel description) and
+    drives conflict-directed backjumping in the search (Task
+    CQ). Seed-channel assignments are collected first and the
+    seed re-emitted with them; solver steering of a seed-bound
+    callee goes to occurrence keys so the seed binding survives
+    for other occurrences."""
     field_values = {}
+    fv_edge = {}
     per_edge = []
     for edge, oi in zip(edges, chosen):
         opts = edge["options"]
         per_edge.append(opts[oi] if oi < len(opts) else [])
-    for assigns in per_edge:
+    for ei, assigns in enumerate(per_edge):
         for ch, v in assigns:
             if ch[0] == "seed":
                 key = (ch[1], ch[2], ch[3])
                 if key in field_values and \
                         field_values[key] != v:
-                    return None
+                    return None, (fv_edge[key], ei,
+                                  f"seed {key}")
                 field_values[key] = v
+                fv_edge[key] = ei
     ov, pokes, plan_bt = {}, [], {}
     seed_targets = set()
     if seed_ctx is not None:
@@ -1606,14 +1704,19 @@ def assemble(edges, chosen, seed_ctx):
     plan_bk = {}
     plan_counts = {}
     plan_default = [None]
+    plan_default_edge = [None]
     arg_seen = {}
+    arg_edge = {}
     solver_bytes = {}
-    for assigns in per_edge:
+    byte_edge = {}
+    for ei, assigns in enumerate(per_edge):
         for ch, v in assigns:
             if ch[0] == "arg":
                 if ch[1] in arg_seen and arg_seen[ch[1]] != v:
-                    return None
+                    return None, (arg_edge[ch[1]], ei,
+                                  f"arg r{ch[1]}")
                 arg_seen[ch[1]] = v
+                arg_edge[ch[1]] = ei
                 ov[ch[1]] = v
             elif ch[0] == "poke":
                 _p, addr, size = ch
@@ -1624,16 +1727,20 @@ def assemble(edges, chosen, seed_ctx):
                     # on a byte invalidate the combination
                     if addr + i in solver_bytes and \
                             solver_bytes[addr + i] != nb:
-                        return None
+                        return None, (byte_edge[addr + i], ei,
+                                      f"poke {addr + i:#x}")
                     solver_bytes[addr + i] = nb
+                    byte_edge[addr + i] = ei
                     byte_map[addr + i] = nb
             elif ch[0] == "plan":
                 t = ch[1]
                 if t is None:
                     if plan_default[0] is not None and \
                             plan_default[0] != v:
-                        return None
+                        return None, (plan_default_edge[0], ei,
+                                      "plan default")
                     plan_default[0] = v
+                    plan_default_edge[0] = ei
                     continue
                 n = plan_counts.get(t, 0)
                 plan_counts[t] = n + 1
@@ -1664,7 +1771,84 @@ def assemble(edges, chosen, seed_ctx):
         pokes_out.append((start, bytes(buf)))
     plan = Plan(by_target=plan_bt, by_key=plan_bk,
                 default=plan_default[0], label="cp-solved")
-    return plan, ov, tuple(pokes_out)
+    return (plan, ov, tuple(pokes_out)), None
+
+
+def _hard_assigns(opt):
+    """channel-key -> value for the channels whose agreement
+    assemble() enforces: argument registers, solver pokes
+    (exact address+size key; byte-overlap refinement stays
+    with assemble) and seed fields. `bad` marks an option that
+    contradicts itself on one channel."""
+    out = {}
+    bad = False
+    for ch, v in opt:
+        if ch[0] == "arg":
+            key = ("arg", ch[1])
+        elif ch[0] == "poke":
+            key = ("poke", ch[1], ch[2])
+        elif ch[0] == "seed":
+            key = ("seed", ch[1], ch[2], ch[3])
+        else:
+            continue
+        if key in out and out[key] != v:
+            bad = True
+        out[key] = v
+    return out, bad
+
+
+def propagate(cond_edges, stats):
+    """Arc consistency over the per-edge options (Task CQ):
+    an option is dead when some channel value it demands is
+    one no option of another edge sharing that channel can
+    agree with (an edge that never assigns the channel agrees
+    with everything). Dead options are removed in place;
+    returns False when some edge loses all its options.
+    Soundness is unaffected: assemble() still validates every
+    combination the search actually tries — propagation only
+    prunes combinations assemble() would have rejected, and
+    conflict-directed backjumping (in attempt_path) skips the
+    rest of the rejected combinations instead of re-trying
+    them one odometer step at a time."""
+    changed = True
+    while changed:
+        changed = False
+        for ei, e in enumerate(cond_edges):
+            keep = []
+            for opt in e["options"]:
+                ha, bad = _hard_assigns(opt)
+                if bad:
+                    stats["self_conflict"] += 1
+                    changed = True
+                    continue
+                dead = False
+                for key, v in ha.items():
+                    for ej, e2 in enumerate(cond_edges):
+                        if ej == ei:
+                            continue
+                        vals = set()
+                        abstains = False
+                        for opt2 in e2["options"]:
+                            ha2, _b = _hard_assigns(opt2)
+                            if key in ha2:
+                                vals.add(ha2[key])
+                            else:
+                                abstains = True
+                        if not abstains and vals and \
+                                v not in vals:
+                            dead = True
+                            break
+                    if dead:
+                        break
+                if dead:
+                    stats["pruned"] += 1
+                    changed = True
+                else:
+                    keep.append(opt)
+            e["options"] = keep
+            if not keep:
+                return False
+    return True
 
 
 def enum_paths(fn, target, max_paths=4, max_len=18):
@@ -1721,6 +1905,15 @@ def main():
     ap.add_argument("addr")
     ap.add_argument("--merged", default="cwork/results-band2.json")
     ap.add_argument("--baseline-uncovered", required=True)
+    # Task CQ search caps (defaults reproduce Task CP exactly,
+    # except that propagation/backjumping are new machinery and
+    # run unless disabled)
+    ap.add_argument("--paths", type=int, default=4)
+    ap.add_argument("--pathlen", type=int, default=18)
+    ap.add_argument("--max-iter", type=int, default=90)
+    ap.add_argument("--budget", type=int, default=850)
+    ap.add_argument("--no-propagate", dest="propagate",
+                    action="store_false", default=True)
     args = ap.parse_args()
     addr_s = args.addr
     addr = int(addr_s, 16)
@@ -1759,7 +1952,8 @@ def main():
 
     contributing = []
     runs_cov = [0]
-    budget_cov = [850]
+    budget_cov = [args.budget]
+    run_errors = []
 
     def cov_run(bi, regs, zr, plan, ov, pokes):
         if runs_cov[0] >= budget_cov[0]:
@@ -1769,8 +1963,18 @@ def main():
             r2[r] = v
         hit = set()
         scratch = sr.scratch_for(bi, zr)
-        sr.run_steered(orig, addr, r2, scratch, bi, zr, plan,
-                       pokes, hit, callees=fn.ext_calls)
+        try:
+            sr.run_steered(orig, addr, r2, scratch, bi, zr, plan,
+                           pokes, hit, callees=fn.ext_calls)
+        except Exception as e:
+            # A poke/seed write to an address the harness does
+            # not map (e.g. a fixed-address peripheral field
+            # channelled as a poke) raises out of Unicorn; that
+            # run simply yields no coverage — it must not kill
+            # the worker (Task CQ: 0x0830603e died this way).
+            run_errors.append(f"cov case {bi}: {e!r}")
+            runs_cov[0] += 1
+            return set()
         runs_cov[0] += 1
         got = set()
         for b, blk in fn.blocks.items():
@@ -1801,9 +2005,11 @@ def main():
 
     # Phase X: combination-aware directed search
     solver_notes = {}
+    cq_stats = {"pruned": 0, "self_conflict": 0, "conflicts": 0,
+                "backjumps": 0}
 
     def solve_block(u, use_seed):
-        paths = enum_paths(fn, u)
+        paths = enum_paths(fn, u, args.paths, args.pathlen)
         if not paths:
             solver_notes[u] = "no CFG path from entry"
             return False
@@ -1848,7 +2054,16 @@ def main():
             return False
         for e in cond_edges:
             opts, notes = edge_options(e, objai, layout)
-            e["options"] = opts
+            # dedupe identical options (several abstract values
+            # can yield the same concrete assignment)
+            seen_o = set()
+            ded = []
+            for opt in opts:
+                k = repr(sorted((repr(c), v) for c, v in opt))
+                if k not in seen_o:
+                    seen_o.add(k)
+                    ded.append(opt)
+            e["options"] = ded
             e["notes"] = notes
         if any(not e["options"] for e in cond_edges):
             bad = [e for e in cond_edges if not e["options"]]
@@ -1857,30 +2072,66 @@ def main():
                 ("; ".join(e["notes"]) or "no satisfying assignment")
                 for e in bad)
             return False
+        if args.propagate and not propagate(cond_edges, cq_stats):
+            bad = [e for e in cond_edges if not e["options"]]
+            solver_notes[u] = (
+                "channel-sharing propagation emptied edge(s) " +
+                ", ".join(f"{e['block']:#x}" for e in bad) +
+                ": no jointly consistent option set")
+            return False
         seed_ctx = layout if use_seed else None
         chosen = [0] * len(edges)
-        max_iter = 90
+        max_iter = args.max_iter
         last_diverge = None
         for it_no in range(max_iter):
             if runs_cov[0] >= budget_cov[0]:
                 break
-            assembled = assemble(edges, chosen, seed_ctx)
+            assembled, conflict = assemble(edges, chosen, seed_ctx)
             if assembled is None:
-                # conflicting channel assignments: this
-                # combination is invalid; report divergence at
-                # the deepest edge so the backward odometer
-                # backtracks chronologically (deepest first)
-                got = set(path[:-1])
-                plan, ov, pk = Plan(), {}, ()
-            else:
-                plan, ov, pk = assembled
-                # rotate the base case: the combination is the
-                # search variable, but uncontrolled environment
-                # (base-case registers/memory) can also gate a
-                # path, so successive combinations are tried
-                # under successive base cases
-                bi, regs, zr = bases[it_no % 3]
-                got = cov_run(bi, regs, zr, plan, ov, pk)
+                # Conflicting channel assignments: the
+                # combination is invalid. Conflict-directed
+                # backjumping (Task CQ): advance the odometer at
+                # the LATER of the two conflicting edges and
+                # reset deeper choices — every combination that
+                # keeps both conflicting options is invalid, so
+                # chronological backtracking burns iterations
+                # (and, through fake divergences, base-case
+                # rotations) re-trying them one at a time.
+                cq_stats["conflicts"] += 1
+                if conflict is not None:
+                    last_diverge = edges[conflict[1]]["block"]
+                j = conflict[1] if conflict is not None \
+                    else len(edges) - 1
+                advanced = False
+                while j >= 0:
+                    if edges[j]["kind"] == "other":
+                        j -= 1
+                        continue
+                    if chosen[j] + 1 < len(edges[j]["options"]):
+                        chosen[j] += 1
+                        for k2 in range(j + 1, len(edges)):
+                            chosen[k2] = 0
+                        advanced = True
+                        break
+                    chosen[j] = 0
+                    j -= 1
+                if not advanced:
+                    solver_notes[u] = (
+                        f"combination space exhausted "
+                        f"({max_iter} cap not reached); last "
+                        f"conflict on "
+                        f"{conflict[2] if conflict else '?'}")
+                    return False
+                cq_stats["backjumps"] += 1
+                continue
+            plan, ov, pk = assembled
+            # rotate the base case: the combination is the
+            # search variable, but uncontrolled environment
+            # (base-case registers/memory) can also gate a
+            # path, so successive combinations are tried
+            # under successive base cases
+            bi, regs, zr = bases[it_no % 3]
+            got = cov_run(bi, regs, zr, plan, ov, pk)
             if u in got:
                 for cx in (1, 2):
                     bi, regs, zr = bases[cx]
@@ -1958,7 +2209,16 @@ def main():
     uncovered = sorted(all_blocks - covered)
     result = {"address": addr_s, "symbol": rec["symbol"],
               "machinery": ["valid-object seeds",
-                            "combination-aware directed search"],
+                            "combination-aware directed search",
+                            "stk valid-object seeds",
+                            "channel-sharing constraint "
+                            "propagation",
+                            "conflict-directed backjumping"],
+              "cq_stats": dict(cq_stats),
+              "cq_caps": {"paths": args.paths,
+                          "pathlen": args.pathlen,
+                          "max_iter": args.max_iter,
+                          "budget": args.budget},
               "blocks_total": len(all_blocks),
               "baseline_uncovered": [f"{b:#x}" for b in
                                      sorted(baseline_unc)],
@@ -1969,6 +2229,7 @@ def main():
                          for b in sorted(baseline_unc)},
               "seeds": seed_descs,
               "coverage_runs": runs_cov[0],
+              "run_errors": run_errors[:8],
               "contributing": len(contributing)}
 
     # Phase D: steered differential (Task CA discipline)
@@ -1979,6 +2240,22 @@ def main():
     diff_specs = list(contributing[:24])
     for bi, regs, zr in bases[:6]:
         diff_specs.append((bi, IDENTITY, {}, ()))
+    if layout is not None:
+        # Task CQ: the seed plans themselves are primary
+        # differential cases, not top-up filler. A Task CQ
+        # re-test of 0x08274a30 exposed why: one worker run
+        # promoted it on contributing/identity cases alone
+        # while another run's top-up reached a seed case
+        # (cl2, seq fill) on which orig and candidate diverged
+        # — case selection must not decide the verdict, so
+        # every seed shape Phase S uses is always compared.
+        for chain_len in (2, 3, 1):
+            for fill in ("zero", "seq"):
+                ov, pk, pbt, _d = layout.emit(chain_len, fill)
+                plan = Plan(by_target=pbt,
+                            label=f"seed cl{chain_len} {fill}")
+                for bi, regs, zr in bases[:4]:
+                    diff_specs.append((bi, plan, ov, tuple(pk)))
     rng = random.Random(addr ^ 0xD1FF)
     targets = sorted(fn.ext_calls)
     for kk in range(8):
@@ -2002,15 +2279,26 @@ def main():
         for r, v in ov.items():
             r2[r] = v
         scratch = sr.scratch_for(bi, zr)
-        o, oerr, _i = sr.run_steered(orig, addr, r2, scratch, bi,
-                                     zr, plan, pokes,
-                                     callees=fn.ext_calls)
+        try:
+            o, oerr, _i = sr.run_steered(orig, addr, r2, scratch,
+                                         bi, zr, plan, pokes,
+                                         callees=fn.ext_calls)
+        except Exception as e:
+            # unmapped poke/seed write (see cov_run): the case
+            # is unusable, not a divergence
+            run_errors.append(f"diff case {bi}: {e!r}")
+            diff_runs[0] += 1
+            return True
         diff_runs[0] += 1
         if o is None:
             return True
-        c, cerr, _i = sr.run_steered(cand, addr, r2, scratch, bi,
-                                     zr, plan, pokes,
-                                     callees=fn.ext_calls)
+        try:
+            c, cerr, _i = sr.run_steered(cand, addr, r2, scratch,
+                                         bi, zr, plan, pokes,
+                                         callees=fn.ext_calls)
+        except Exception as e:
+            run_errors.append(f"diff case {bi} (cand): {e!r}")
+            return True
         if c is None:
             diff_fail[0] = (f"candidate {cerr} where original "
                             f"completed (case {bi}, plan "

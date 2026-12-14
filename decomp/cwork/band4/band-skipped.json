@@ -1,0 +1,84 @@
+{
+ "skipped": [
+  {
+   "address": "0x081ca1ac",
+   "reason": "sim: predicated sp-changing insn"
+  },
+  {
+   "address": "0x081caea8",
+   "reason": "sim: alu arity udf"
+  },
+  {
+   "address": "0x081e6ec0",
+   "reason": "sim: operand kind"
+  },
+  {
+   "address": "0x082022bc",
+   "reason": "sim: mov into sp"
+  },
+  {
+   "address": "0x082429cc",
+   "reason": "sim: operand kind"
+  },
+  {
+   "address": "0x08243740",
+   "reason": "sim: operand kind"
+  },
+  {
+   "address": "0x08246a90",
+   "reason": "sim: alu vcvt.f32.u32"
+  },
+  {
+   "address": "0x08260fd8",
+   "reason": "sim: operand kind"
+  },
+  {
+   "address": "0x0829dd78",
+   "reason": "sim: alu arity udf"
+  },
+  {
+   "address": "0x082dfdf4",
+   "reason": "sim: alu ldmdb"
+  },
+  {
+   "address": "0x082e31bc",
+   "reason": "sim: alu uxtab"
+  },
+  {
+   "address": "0x082e6b84",
+   "reason": "sim: operand kind"
+  },
+  {
+   "address": "0x082e6e60",
+   "reason": "sim: alu arity smlawb"
+  },
+  {
+   "address": "0x082f2d80",
+   "reason": "sim: alu arity smlawb"
+  },
+  {
+   "address": "0x082ff52c",
+   "reason": "sim: mov into sp"
+  },
+  {
+   "address": "0x08300e80",
+   "reason": "sim: sp-relative with register index"
+  },
+  {
+   "address": "0x08302c6c",
+   "reason": "sim: alu vmov.f32"
+  },
+  {
+   "address": "0x08305838",
+   "reason": "sim: vmov operand d0"
+  },
+  {
+   "address": "0x08344e98",
+   "reason": "sim: operand kind"
+  },
+  {
+   "address": "0x0834af24",
+   "reason": "sim: alu ldmdb"
+  }
+ ]
+}

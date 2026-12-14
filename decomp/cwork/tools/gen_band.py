@@ -1003,6 +1003,74 @@ class Sim:
             a, b, c = val(ops[1]), val(ops[2]), val(ops[3])
             L.append(f"{self.rv(rd)} = {a} * {b} + {c};")
             return L
+        if m in ("addw", "subw"):
+            # Wide-immediate forms (Task CQ): same rendering as
+            # add/sub — the 12-bit immediate arrives as a plain
+            # imm operand; ADDW/SUBW never set flags.
+            m = m[:3]
+        if m in ("smulbb", "smulbt", "smultb", "smultt",
+                 "smlabb", "smlabt", "smlatb", "smlatt"):
+            # Halfword multiplies (Task CQ): the mnemonic's last
+            # two letters select the bottom/top signed half of
+            # each source operand.
+            def half(v, top):
+                if top:
+                    return f"(int32_t)(int16_t)({v} >> 16)"
+                return f"(int32_t)(int16_t)({v} & 0xFFFFu)"
+            rd = reg_idx(i, ops[0])
+            a = half(val(ops[1]), m[-2] == "t")
+            b = half(val(ops[2]), m[-1] == "t")
+            if m.startswith("smla"):
+                acc = val(ops[3])
+                L.append(f"{self.rv(rd)} = (uint32_t)"
+                         f"({a} * {b} + (int32_t){acc});")
+            else:
+                L.append(f"{self.rv(rd)} = (uint32_t)({a} * {b});")
+            return L
+        if m in ("smulwb", "smulwt"):
+            # 32x16 -> high word (Task CQ).
+            rd = reg_idx(i, ops[0])
+            a = val(ops[1])
+            bv = val(ops[2])
+            b = (f"(int32_t)(int16_t)({bv} >> 16)"
+                 if m == "smulwt" else
+                 f"(int32_t)(int16_t)({bv} & 0xFFFFu)")
+            L.append(f"{self.rv(rd)} = (uint32_t)(((int64_t)"
+                     f"(int32_t){a} * {b}) >> 16);")
+            return L
+        if m in ("umull", "smull"):
+            # Long multiplies (Task CQ): two destination regs.
+            rlo, rhi = reg_idx(i, ops[0]), reg_idx(i, ops[1])
+            a, b = val(ops[2]), val(ops[3])
+            if m == "umull":
+                L.append(f"{{ uint64_t _p = (uint64_t){a} * "
+                         f"(uint64_t){b}; {self.rv(rlo)} = "
+                         f"(uint32_t)_p; {self.rv(rhi)} = "
+                         f"(uint32_t)(_p >> 32); }}")
+            else:
+                L.append(f"{{ int64_t _p = (int64_t)(int32_t){a} * "
+                         f"(int64_t)(int32_t){b}; {self.rv(rlo)} = "
+                         f"(uint32_t)_p; {self.rv(rhi)} = "
+                         f"(uint32_t)((uint64_t)_p >> 32); }}")
+            return L
+        if m in ("uxtah", "sxtah"):
+            # Extend-halfword-and-add (Task CQ); any rotation on
+            # the source operand is applied by op_val.
+            rd = reg_idx(i, ops[0])
+            a, b = val(ops[1]), val(ops[2])
+            if m == "uxtah":
+                L.append(f"{self.rv(rd)} = {a} + ({b} & 0xFFFFu);")
+            else:
+                L.append(f"{self.rv(rd)} = {a} + (uint32_t)"
+                         f"(int32_t)(int16_t)({b} & 0xFFFFu);")
+            return L
+        if m == "ror":
+            # Standalone rotate (Task CQ): capstone folds the
+            # rotate into the source operand's shift, which
+            # op_val applies.
+            rd = reg_idx(i, ops[0])
+            L.append(f"{self.rv(rd)} = {val(ops[1])};")
+            return L
         # three/two-operand arithmetic
         if len(ops) == 3:
             rd, a, b = reg_idx(i, ops[0]), val(ops[1]), val(ops[2])
