@@ -1594,6 +1594,14 @@ symbolised build or a hardware trace.
    whether the genuine area carries whatever that
    verify looks for is exactly what the capture (with
    item 1's registers, which precede it) settles.
+   [Answered by Task BV: the verify is the
+   state-restore loader's check for AB15 records
+   "20F5" (321 B) and, next, "20F6" (161 B) — both
+   absent from the template segment, both expected in
+   the live area (see the Task BV addendum). The
+   capture settles whether the maintainer's bud
+   carries them; a booted bud's area should, since the
+   loader asserts fatally on absence at every boot.]
    Sufficiency is restored in the following sense: no
    known mechanism now stands between the genuine
    inputs and the persistence stage — the append's
@@ -1624,7 +1632,11 @@ symbolised build or a hardware trace.
    superseded by BU's faithful-path survey: the three
    persistence saves complete and the run ends at the
    AB15 verify's line-501 assert (instruction
-   11,604,474) with the suspects still at 0. No deeper
+   11,604,474) with the suspects still at 0. Task BV
+   dissected that assert (classification (b): the
+   state-restore loader's missing AB15 "20F5"/"20F6"
+   records, a live-area input — see its addendum); no
+   bypass was run. No deeper
    synthetic probing is planned beyond naming such
    walls: hand-staging state would manufacture the very
    thing under study. The survey method stays
@@ -2200,6 +2212,98 @@ unchanged and now covers the longer trajectory.
 fixed core (packages and manifest unchanged; the erased
 CLI boot traces the manifest records are the
 pre-persistence trajectory and do not move).
+
+**Addendum (Task BV, 2026-12-14) — the post-saves
+verify assert is dissected: it is a state-restore
+loader's check for AB15 item "20F5", which the FOTA
+template segment does not carry. Classification (b),
+genuine state: the record lives in a provisioned bud's
+live NVDM area, and the Task BT capture is the vehicle
+that would carry it. No emulator defect, no synthetic
+artefact; no pin moves (the trajectory is bit-identical
+to BU's: reporter entered at instruction 11,604,474,
+LR 0x081D4D0D, line 501; verified twice).** The verify
+function itself (flash 0x081D4CD8) is a check-and-read
+helper — by-ID shim (0x81E6474: formats the ID "%X"
+into group "AB15", by-name search) then, iff the item
+exists with exactly the caller's expected size, the
+read accessor (0x81E63E0); either stage failing logs
+and calls the module assert stub, whose single BL site
+(0x081D4D08) is why every failure in this helper
+reports the same LR. (A twin at 0x081D4D40 is
+check-and-WRITE — its accessor 0x81E640C calls the
+write entry — and is the saves' own shape: each
+persistence save is a verify-A read followed by a
+verify-B write-back of the same item.) The asserting
+invocation is not the factory chain's: it comes from a
+state-restore loader (flash 0x081D1D74, single caller
+at 0x081D0ED2) that runs nine verify-A restores in
+straight line into a RAM2 state block — items 20F1
+(15 B), 20F2 (18), 20F3 (81), 20F4 (161), 20F5 (321),
+20F6 (161), 2021 (85), 204A (18), 2300 (11) — and then
+applies the 2300 record's flag bytes. The fifth call
+(entered insn 11,534,679; caller LR 0x081D1DB9) is the
+one that asserts: its shim returns **−4 (not found)**
+at insn 11,551,138, so the size comparison is never
+reached and no accessor runs; the log call carries
+(status −4, size 0, expected 321) into the stub. The
+value's origin is the by-name directory, and the
+directory is provably complete and correct: an
+independent parse of the pristine template segment
+(320 records, every checksum valid, no duplicates)
+holds 20F1–20F4 in unit 13 at exactly the loader's
+expected sizes — all four are found and read in this
+same run — and the post-boot directory dump shows
+every stock record's entry present (entry offsets sit
+12 bytes below the record's within-unit offset, the
+sector-header convention the find's storage read
+restores), with the three saves' entries re-pointed at
+their appended unit-13 copies. **Item "20F5" is simply
+absent from the template — as is "20F6", the loader's
+sixth restore, which would assert next on any area
+carrying F5 alone.** The remaining seven restores'
+items are all present at their expected sizes.
+Classification, with the alternatives excluded: (a)
+an emulator defect is refuted — the failing path
+(shim → worker 0x81E7B60 → core 0x81E69B4 → per-area
+find 0x81E672C: marker+hash walk, header name
+confirmation on a hit) is the same mundane instruction
+stream that found all 22 other verified items in this
+run, including F5's four siblings in the same unit,
+and a defect would have to be data-dependent on the
+name "20F5" alone while the static parse shows there
+is nothing to find; (c) a synthetic artefact is
+refuted — the synthetic fill touches only the
+security-register store, while the segment and
+directory are template-derived and identical on the
+genuine path, and no code path in this boot writes
+20F5 at all (the write entry fires exactly three
+times, the three saves), so the absence predates the
+boot and is a property of the update image. What
+remains is (b): the loader runs on the ordinary boot
+path and its verify is fatal-on-absence by
+construction, so a bud that boots this firmware at
+all must carry 20F5/20F6 in its persisted area — they
+are provisioning/first-boot state the FOTA template
+never held (their siblings sit at the tail of the
+template's factory set, unit 13 serials 307–310 of
+320). **The exact genuine state: AB15 records "20F5"
+(321 B) and "20F6" (161 B) in the live NVDM area at
+phys 0x408000. The BT capture carries them iff the
+source bud's area holds them — the settling
+observation is the capture itself, checkable in
+seconds with the same parse used here; if a booted
+bud's area somehow lacked them, the pair would join
+the security registers as factory-provisioning input,
+but the loader's fatal-on-absence design makes that
+the unlikely branch.** No scratch bypass was run:
+staging an invented F5 record would manufacture the
+state under study (road item 6's standing rule), so
+the forward questions stay open at this wall —
+host-init completion marker still unidentified,
+channel sends frozen at 22, Phase-3 suspects 0/0/0.
+Pins: none move; nvdmDump.test.ts and
+factoryState.test.ts green unchanged.
 
 ## Tests
 
