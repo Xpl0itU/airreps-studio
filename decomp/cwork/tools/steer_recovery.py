@@ -328,7 +328,12 @@ def run_steered(code, addr, regs_in, scratch_in, case_idx, zero_ram,
         mem[f"win_{wbase:08x}"] = bytes(uc.mem_read(wbase, wsize))
     for page, kind in demand.items():
         if kind == "data":
-            mem[f"page_{page:08x}"] = bytes(uc.mem_read(page, PAGE))
+            content = bytes(uc.mem_read(page, PAGE))
+            # See ae2_probe._run_vma (Task CO): read-only demand
+            # pages (content still the seeded bytes) are not
+            # observable state and are omitted.
+            if content != ae2._seeded_page(page, case_idx):
+                mem[f"page_{page:08x}"] = content
     return (regs_out, sp, mem), None, info
 
 
@@ -462,7 +467,8 @@ class Analysis:
                  "ldm", "ldmia", "ldmdb")
         stores = ("str", "strb", "strh", "strd", "stm", "stmia",
                   "stmdb")
-        if m in stores or m in ("b",) or i.mnemonic in gen_band.BRANCHES:
+        if m in stores or gen_band.is_branch(i) or \
+                m in ("tbb", "tbh"):
             return flag
         if m in loads:
             if m == "ldrd" and len(ops) >= 2:
@@ -582,7 +588,7 @@ class Analysis:
                 info["consts"] = st[1][r] if r is not None else set()
                 info["target"] = last.operands[-1].imm
                 info["fall"] = last.address + last.size
-            elif m == "b" or last.mnemonic in gen_band.BRANCHES:
+            elif gen_band.is_branch(last):
                 cc = fn.cc_of(last)
                 info["kind"] = "bcond" if cc not in (0, 15) else "b"
                 info["cc"] = cc
@@ -795,12 +801,15 @@ def build_candidate(rec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("addr")
+    ap.add_argument("--merged", default="cwork/results-band2.json",
+                    help="merged probe results to take the "
+                         "candidate record from")
     ap.add_argument("--baseline-uncovered", default=None,
                     help="JSON {addr: [blocks]} from AR recovery")
     args = ap.parse_args()
     addr_s = args.addr
     addr = int(addr_s, 16)
-    merged = json.loads((DECOMP / "cwork/results-band2.json").read_text())
+    merged = json.loads((DECOMP / args.merged).read_text())
     rec = merged["functions"][addr_s]
     size = rec["size"]
     img = IMAGE.read_bytes()

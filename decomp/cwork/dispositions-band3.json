@@ -1,0 +1,18 @@
+{
+ "0x08271b04": {
+  "recheck_vma": true,
+  "note": "Task CO: ladder semantic FAIL is r0 frame-address delta only (constant across diagnosed cases); verify_band constant-delta test adjudicates."
+ },
+ "0x08273a44": {
+  "recheck_vma": true,
+  "note": "Task CO: ladder semantic FAIL is r0 frame-address delta only (constant across diagnosed cases); verify_band constant-delta test adjudicates."
+ },
+ "0x082754a0": {
+  "recheck_vma": true,
+  "note": "Task CO: ladder semantic FAIL is r0 frame-address delta only (constant across diagnosed cases); verify_band constant-delta test adjudicates."
+ },
+ "0x08295f44": {
+  "recheck_vma": true,
+  "note": "Task CO: ladder semantic FAIL is r0 frame-address delta only (constant across diagnosed cases); verify_band constant-delta test adjudicates."
+ }
+}

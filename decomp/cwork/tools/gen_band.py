@@ -44,40 +44,20 @@ BRANCHES = {"b", "beq", "bne", "bcs", "bhs", "bcc", "blo", "bmi",
             "bpl", "bvs", "bvc", "bhi", "bls", "bge", "blt", "bgt",
             "ble"}
 
-
-def mnorm(i):
-    """Mnemonic without the wide-encoding suffix. Capstone renders
-    wide conditional branches as e.g. 'bne.w', which is not in
-    BRANCHES — before Task CN that silently truncated the CFG at
-    every wide branch (fall-through only) and made the SIM backend
-    refuse the function as an unknown ALU op."""
-    return i.mnemonic.replace(".w", "")
+# All IT forms: it + up to three t/e arms. (Task CO: tranche 2's
+# list omitted itete/iteet/itee/... which the 128-511 B band uses;
+# an unlisted IT mnemonic fell through to the ALU renderer.)
+IT_MNS = ("it", "itt", "ite", "ittt", "itte", "itet", "itee",
+          "itttt", "ittte", "ittet", "ittee", "itett", "itete",
+          "iteet", "iteee")
 
 
-def parse_tbb_table(read_at, addr, mnemonic, lo, hi):
-    """Targets of a TBB/TBH jump table at addr (table base is the
-    PC value addr+4; target = base + 2*entry). read_at(a, n)
-    returns image bytes. Entries are read while the table position
-    is below every target seen so far (case bodies follow the
-    table) and each target lies inside [lo, hi); a zero entry or an
-    out-of-extent target ends the table. Returns [targets]."""
-    base = addr + 4
-    step = 1 if mnemonic == "tbb" else 2
-    targets = []
-    pos = base
-    while pos < hi and (not targets or pos < min(targets)):
-        raw = read_at(pos, step)
-        if len(raw) < step:
-            break
-        entry = raw[0] if step == 1 else raw[0] | (raw[1] << 8)
-        if entry == 0:
-            break
-        t = base + 2 * entry
-        if not (lo <= t < hi):
-            break
-        targets.append(t)
-        pos += step
-    return targets
+def is_branch(i):
+    """Conditional/unconditional branch, wide encoding included.
+    (Task CO: `beq.w` etc. are not in BRANCHES as spelled, so the
+    wide branches were neither followed by the CFG decoder nor
+    rendered as branches.)"""
+    return i.mnemonic.replace(".w", "") in BRANCHES
 
 
 class Unsupported(Exception):
@@ -102,10 +82,10 @@ class Func:
         self.size = size
         self.end = addr + size
         self.insns = {}          # addr -> insn
+        self.tbb_targets = {}    # tbb/tbh addr -> [case targets]
+        self.tbb_index = {}      # tbb/tbh addr -> index register
         self.eff_cc = {}         # addr -> effective condition (IT arms)
-        self.it_last = set()     # addrs of last arm of an IT block
         self.blocks = {}         # start addr -> [insn]
-        self.tbb_tables = {}     # tbb/tbh addr -> [case targets]
         self._decode(md)
         self._apply_it_conditions()
         self._split_blocks()
@@ -122,7 +102,7 @@ class Func:
         seen = set()
         while work:
             a = work.pop()
-            it_arms = 0  # predicated arms remaining (Task CN)
+            prev = []            # linear-run predecessors (tbb guard)
             while self.addr <= a < self.end and a not in seen:
                 got = list(md.disasm(img_bytes(a, min(4, self.end - a))
                                      if False else
@@ -134,26 +114,16 @@ class Func:
                 self.insns[a] = i
                 nxt = a + i.size
                 m = base_mnemonic(i)
-                # Task CN: a predicated return (pop {pc} / bx / ldr
-                # pc inside an IT block) falls through when its
-                # condition is false; truncating the descent there
-                # silently dropped the rest of the function from
-                # the CFG (soft-float unit, 0x08006ba8).
-                predicated = it_arms > 0
-                if mnorm(i) in self._IT_MNS:
-                    it_arms = len(mnorm(i)) - 1
-                elif it_arms:
-                    it_arms -= 1
-                if mnorm(i) in ("tbb", "tbh"):
-                    targets = parse_tbb_table(
-                        img_bytes, a, mnorm(i), self.addr, self.end)
-                    if not targets:
-                        raise Unsupported(
-                            f"tbb/tbh table unparseable at 0x{a:08x}")
-                    self.tbb_tables[a] = targets
-                    work.extend(targets)
-                    break  # table bytes follow; no fall-through
-                if m == "b" or mnorm(i) in BRANCHES:
+                if m in ("tbb", "tbh"):
+                    # Jump table: the bytes after the instruction
+                    # are the table, never code. Case targets are
+                    # the successors; there is no fall-through.
+                    for tgt in self._tbb_table(i, prev):
+                        if self.addr <= tgt < self.end:
+                            work.append(tgt)
+                    break
+                prev.append(i)
+                if is_branch(i):
                     t = i.operands[-1].imm
                     if self.addr <= t < self.end:
                         work.append(t)
@@ -161,20 +131,70 @@ class Func:
                         break  # unconditional: no fall-through
                     a = nxt
                     continue
-                if mnorm(i) in ("cbz", "cbnz"):
+                if i.mnemonic in ("cbz", "cbnz"):
                     t = i.operands[-1].imm
                     if self.addr <= t < self.end:
                         work.append(t)
                     a = nxt
                     continue
-                if mnorm(i) == "bx" or \
-                        (base_mnemonic(i) == "pop" and has_pc(i)) or \
-                        is_load_pc(i):
-                    if predicated:
-                        a = nxt
-                        continue
+                if i.mnemonic == "bx":
+                    break
+                if base_mnemonic(i) == "pop" and has_pc(i):
+                    break
+                if is_load_pc(i):
                     break
                 a = nxt
+
+    def _tbb_table(self, i, prev):
+        """Case targets of a pc-relative tbb/tbh. Table length from
+        the guarding cmp/bhi pair (cmp rX, #N; bhi default bounds
+        the index to N, so N+1 entries); without a guard, scan
+        entries while they land in-span and stop only where the
+        table ends exactly at a case target, else Unsupported —
+        a guessed length would silently invent/drop cases."""
+        mo = i.operands[0]
+        if i.reg_name(mo.mem.base) != "pc" or not mo.mem.index:
+            raise Unsupported("tbb/tbh with non-pc base")
+        idx = reg_name_idx(i.reg_name(mo.mem.index))
+        half = base_mnemonic(i) == "tbh"
+        base = i.address + 4     # Thumb PC value at the tbb
+        count = None
+        if len(prev) >= 2:
+            b, c = prev[-1], prev[-2]
+            if b.mnemonic.replace(".w", "") in ("bhi", "bhs") and \
+                    base_mnemonic(c) == "cmp" and \
+                    len(c.operands) == 2 and \
+                    reg_idx(c, c.operands[0]) == idx and \
+                    c.operands[1].type == 2:   # IMM
+                n = c.operands[1].imm
+                count = n + 1 if b.mnemonic.startswith("bhi") else n
+        def entry(k):
+            if half:
+                return struct.unpack(
+                    "<H", img_bytes(base + 2 * k, 2))[0]
+            return img_bytes(base + k, 1)[0]
+        if count is None:
+            targets = []
+            for k in range(256):
+                tgt = base + 2 * entry(k)
+                if not (self.addr <= tgt < self.end) or \
+                        base <= tgt < base + (2 if half else 1) * (k + 1):
+                    break
+                targets.append(tgt)
+            tab_end = base + (2 if half else 1) * len(targets)
+            if len(targets) < 2 or tab_end not in targets:
+                raise Unsupported("tbb/tbh without cmp/bhi guard")
+            count = len(targets)
+        targets = [base + 2 * entry(k) for k in range(count)]
+        tab_end = base + (2 if half else 1) * count
+        for tgt in targets:
+            if not (self.addr <= tgt < self.end) or \
+                    base <= tgt < tab_end:
+                raise Unsupported(
+                    f"tbb/tbh case target 0x{tgt:08x} out of span")
+        self.tbb_targets[i.address] = targets
+        self.tbb_index[i.address] = idx
+        return targets
 
     # capstone only propagates IT conditions when disassembling a
     # stream; this decoder works one instruction at a time, so the
@@ -182,8 +202,7 @@ class Func:
     # Reconstruct the IT state machine over the decoded map and
     # write each arm's effective condition back into its .cc —
     # every consumer (wrap, branch, delta tracking) keys off .cc.
-    _IT_MNS = ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
-               "ittte", "itete", "ittee", "ittet", "ittee")
+    _IT_MNS = IT_MNS
 
     def _apply_it_conditions(self):
         # NOTE: capstone Insn.cc assignments do not stick (the
@@ -196,8 +215,6 @@ class Func:
             i = self.insns[a]
             if pending and a == expect:
                 self.eff_cc[a] = pending.pop(0)
-                if not pending:
-                    self.it_last.add(a)
             else:
                 pending = []
             m = i.mnemonic.replace(".w", "")
@@ -218,19 +235,17 @@ class Func:
         leaders = {self.addr}
         for a, i in self.insns.items():
             m = base_mnemonic(i)
-            if mnorm(i) in ("tbb", "tbh"):
-                for t in self.tbb_tables.get(a, []):
+            if m in ("tbb", "tbh"):
+                for t in self.tbb_targets.get(a, []):
                     if t in self.insns:
                         leaders.add(t)
-                continue
-            if m == "b" or mnorm(i) in BRANCHES or \
-                    mnorm(i) in ("cbz", "cbnz"):
+            elif is_branch(i) or i.mnemonic in ("cbz", "cbnz"):
                 t = i.operands[-1].imm
                 if t in self.insns:
                     leaders.add(t)
                 if a + i.size in self.insns:
                     leaders.add(a + i.size)
-            if mnorm(i) == "bx" or (base_mnemonic(i) == "pop"
+            if i.mnemonic == "bx" or (base_mnemonic(i) == "pop"
                                       and has_pc(i)) or is_load_pc(i):
                 if a + i.size in self.insns:
                     leaders.add(a + i.size)
@@ -249,26 +264,25 @@ class Func:
         m = base_mnemonic(last)
         out = []
         fall = last.address + last.size
-        if mnorm(last) in ("tbb", "tbh"):
-            out.extend(t for t in self.tbb_tables.get(last.address, [])
+        if m in ("tbb", "tbh"):
+            out.extend(t for t in self.tbb_targets.get(last.address, [])
                        if t in self.blocks)
-        elif m == "b" or mnorm(last) in BRANCHES:
+        elif is_branch(last):
             t = last.operands[-1].imm
             if t in self.blocks:
                 out.append(t)
             if self.cc_of(last) != 15 and fall in self.blocks:
                 out.append(fall)
-        elif mnorm(last) in ("cbz", "cbnz"):
+        elif last.mnemonic in ("cbz", "cbnz"):
             t = last.operands[-1].imm
             if t in self.blocks:
                 out.append(t)
             if fall in self.blocks:
                 out.append(fall)
-        elif mnorm(last) == "bx" or (base_mnemonic(last) == "pop"
+        elif last.mnemonic == "bx" or (base_mnemonic(last) == "pop"
                                        and has_pc(last)) or \
                 is_load_pc(last):
-            if self.cc_of(last) not in (0, 15) and fall in self.blocks:
-                out.append(fall)
+            pass
         else:
             if fall in self.blocks:
                 out.append(fall)
@@ -279,29 +293,17 @@ _ALU_STEMS = ("mov", "add", "sub", "ldr", "str", "ldrb", "strb",
               "ldrh", "strh", "mul", "and", "orr", "eor", "bic",
               "lsl", "lsr", "asr", "cmp", "ldrsb", "ldrsh", "uxtb",
               "uxth", "sxtb", "sxth", "mvn", "adc", "sbc", "rsb",
-              # Task CN: stems that carry condition / flag suffixes
-              # in the soft-float and wide-branch populations
-              "cmn", "tst", "teq", "push", "pop", "mla", "mls",
-              "sdiv", "udiv", "clz", "rev", "rev16", "bfi", "bfc",
-              "ubfx", "sbfx", "movw", "movt", "adr", "rrx", "ldrd",
-              "strd", "ldm", "stm", "ror", "uxtab", "uxtah",
-              "sxtab", "sxtah")
+              "orn", "udiv", "sdiv")
 
 
 def base_mnemonic(i):
     m = i.mnemonic.replace(".w", "")
-    if m in ("addw", "subw"):
-        return m
     for cc in ("eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs",
                "vc", "hi", "ls", "ge", "lt", "gt", "le"):
         if m.endswith(cc) and len(m) > len(cc):
             stem = m[:-len(cc)]
             if stem in _ALU_STEMS:
                 return stem
-            # flag-setting 's' before the condition (mvnsne,
-            # orrsne, lsrseq, ... — Task CN)
-            if stem.endswith("s") and stem[:-1] in _ALU_STEMS:
-                return stem[:-1]
     # flag-setting 's' suffix on ALU stems (movs, adds, ands, ...)
     if m.endswith("s") and m[:-1] in _ALU_STEMS:
         return m[:-1]
@@ -337,27 +339,13 @@ def reg_idx(i, o):
 
 
 def sets_flags(i):
-    m = i.mnemonic.replace(".w", "")
-    # Task CN: capstone reports update_flags=True for adc/sbc
-    # even with the encoding S bit clear (verified against the
-    # soft-float tie idiom cmp/adc.w/it-eq/biceq, where APSR
-    # survives the adc). Trust the mnemonic, not capstone, here.
-    if m in ("adc", "sbc"):
-        return False
     if getattr(i, "update_flags", False):
         return True
-    if m in ("adds", "subs", "movs", "ands", "orrs", "eors",
-             "lsls", "lsrs", "asrs", "muls", "adcs", "sbcs",
-             "rsbs", "cmp", "cmn", "tst", "teq", "mvns", "rrxs"):
-        return True
-    # stem + 's' + condition (mvnsne, orrsne, ...) and the
-    # always-flag-setting compares with a condition (teqeq, cmphs)
-    import re
-    return bool(re.fullmatch(
-        r"(add|sub|mov|and|orr|eor|lsl|lsr|asr|mul|adc|sbc|rsb|mvn"
-        r"|rrx)s(eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)"
-        r"|(cmp|cmn|tst|teq)(eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls"
-        r"|ge|lt|gt|le)", m))
+    m = i.mnemonic.replace(".w", "")
+    return m in ("adds", "subs", "movs", "ands", "orrs", "eors",
+                 "orns",
+                 "lsls", "lsrs", "asrs", "muls", "adcs", "sbcs",
+                 "rsbs", "cmp", "cmn", "tst", "teq")
 
 
 # ------------------------------------------------------- shared expr pieces
@@ -430,24 +418,24 @@ def cond_expr(cc, p="f"):
 FRAME_PAD = 1024
 HELPERS = """
 static int _shc;
-static inline __attribute__((always_inline)) uint32_t sh_lsl(uint32_t v, uint32_t n)
+static inline uint32_t sh_lsl(uint32_t v, uint32_t n)
 {   n &= 0xFFu;
     if (n == 0) { _shc = -1; return v; }
     if (n < 32) { _shc = (int)((v >> (32 - n)) & 1u); return v << n; }
     if (n == 32) { _shc = (int)(v & 1u); return 0; }
     _shc = 0; return 0; }
-static inline __attribute__((always_inline)) uint32_t sh_lsr(uint32_t v, uint32_t n)
+static inline uint32_t sh_lsr(uint32_t v, uint32_t n)
 {   n &= 0xFFu;
     if (n == 0) { _shc = -1; return v; }
     if (n < 32) { _shc = (int)((v >> (n - 1)) & 1u); return v >> n; }
     if (n == 32) { _shc = (int)((v >> 31) & 1u); return 0; }
     _shc = 0; return 0; }
-static inline __attribute__((always_inline)) uint32_t sh_asr(uint32_t v, uint32_t n)
+static inline uint32_t sh_asr(uint32_t v, uint32_t n)
 {   n &= 0xFFu;
     if (n == 0) { _shc = -1; return (uint32_t)(int32_t)v; }
     if (n < 32) { _shc = (int)(((int32_t)v >> (n - 1)) & 1); return (uint32_t)((int32_t)v >> n); }
     _shc = (int)((v >> 31) & 1u); return (uint32_t)((int32_t)v >> 31); }
-static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_t n)
+static inline uint32_t sh_ror(uint32_t v, uint32_t n)
 {   uint32_t m;
     n &= 0xFFu;
     if (n == 0) { _shc = -1; return v; }
@@ -456,220 +444,13 @@ static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_
     v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
 """
 
-F32_HELPERS = r"""
-/* Task CN: IEEE-754 binary32 helpers in integer arithmetic.
-   The candidate compiles under the fixed soft-float-ABI flags, so
-   C float arithmetic would emit __aeabi_* libcalls the VMA link
-   cannot bind; the VFP register file is modelled as bit patterns
-   and these helpers implement the operations (round-to-nearest
-   even, gradual underflow, ARM NaN/overflow conversion rules). */
-static inline __attribute__((always_inline)) uint32_t _f32_pack(int sign, int exp, uint64_t sig, int sticky)
-{   /* sig: significand with the hidden bit at position 63 when
-       normalised; exp is the unbiased exponent of that bit.
-       Rounds to 24 bits and packs, handling denormals/overflow. */
-    if (sig == 0) return ((uint32_t)sign << 31);
-    while (!(sig >> 63)) { sig <<= 1; exp--; }
-    if (exp > 127) return ((uint32_t)sign << 31) | 0x7F800000u;
-    if (exp < -126) {
-        int sh = -126 - exp;
-        if (sh > 24) return ((uint32_t)sign << 31);
-        sticky |= (sig & ((1ull << (39 + sh)) - 1)) != 0;
-        sig >>= (39 + sh);
-        if ((sig & 1u) && (sticky || (sig & 2u))) sig += 2;
-        sig >>= 1;
-        return ((uint32_t)sign << 31) | (uint32_t)sig;
-    }
-    sticky |= (sig & ((1ull << 39) - 1)) != 0;
-    sig >>= 39;
-    if ((sig & 1u) && (sticky || (sig & 2u))) {
-        sig += 2;
-        if (sig >> 25) { sig >>= 1; exp++; }
-    }
-    sig >>= 1;
-    if (exp > 127) return ((uint32_t)sign << 31) | 0x7F800000u;
-    return ((uint32_t)sign << 31) | ((uint32_t)(exp + 127) << 23)
-        | (uint32_t)(sig & 0x7FFFFFu);
-}
-static inline __attribute__((always_inline)) void _f32_unpack(uint32_t a, int *sign, int *exp, uint64_t *sig)
-{   *sign = (int)(a >> 31);
-    *exp = (int)((a >> 23) & 0xFFu);
-    *sig = a & 0x7FFFFFu;
-    if (*exp == 0) { *exp = -126; *sig <<= 40; }
-    else { *exp -= 127; *sig = (*sig | 0x800000u); *sig <<= 40; }
-    while (*sig && !(*sig >> 63)) { *sig <<= 1; (*exp)--; }
-}
-static inline __attribute__((always_inline)) int _f32_isnan(uint32_t a)
-{ return ((a >> 23) & 0xFFu) == 0xFFu && (a & 0x7FFFFFu); }
-static inline __attribute__((always_inline)) int _f32_isinf(uint32_t a)
-{ return (a & 0x7FFFFFFFu) == 0x7F800000u; }
-static inline __attribute__((always_inline)) uint32_t f32_addsub(uint32_t a, uint32_t b, int sub)
-{   int sa, sb, ea, eb; uint64_t ma, mb;
-    if (sub) b ^= 0x80000000u;
-    if (_f32_isnan(a) || _f32_isnan(b)) return 0x7FC00000u;
-    if (_f32_isinf(a) || _f32_isinf(b)) {
-        if (_f32_isinf(a) && _f32_isinf(b) && (a ^ b) >> 31)
-            return 0x7FC00000u;
-        return _f32_isinf(a) ? a : b;
-    }
-    _f32_unpack(a, &sa, &ea, &ma);
-    _f32_unpack(b, &sb, &eb, &mb);
-    if (ma == 0 && mb == 0)
-        return (sa && sb) ? 0x80000000u : 0u;
-    if (ma == 0) return b;
-    if (mb == 0) return a;
-    /* align to the larger exponent, keeping a sticky bit */
-    int sticky = 0;
-    if (ea > eb) {
-        int sh = ea - eb;
-        if (sh >= 64) { sticky = mb != 0; mb = 0; }
-        else { sticky = (mb & ((1ull << sh) - 1)) != 0; mb >>= sh; }
-        eb = ea;
-    } else if (eb > ea) {
-        int sh = eb - ea;
-        if (sh >= 64) { sticky = ma != 0; ma = 0; }
-        else { sticky = (ma & ((1ull << sh) - 1)) != 0; ma >>= sh; }
-        ea = eb;
-    }
-    uint64_t m; int sign;
-    if (sa == sb) {
-        m = ma + mb; sign = sa;
-        if (m < ma) { m = (m >> 1) | (1ull << 63); ea++; }
-    } else if (ma >= mb) {
-        m = ma - mb; sign = sa;
-        if (sticky && m) m -= 1;
-    } else {
-        m = mb - ma; sign = sb;
-        if (sticky && m) m -= 1;
-    }
-    if (m == 0) return 0u;
-    return _f32_pack(sign, ea, m, sticky);
-}
-static inline __attribute__((always_inline)) uint32_t f32_mul(uint32_t a, uint32_t b)
-{   int sa, sb, ea, eb; uint64_t ma, mb;
-    int sign = (int)((a ^ b) >> 31);
-    if (_f32_isnan(a) || _f32_isnan(b)) return 0x7FC00000u;
-    if (_f32_isinf(a) || _f32_isinf(b)) {
-        if ((a & 0x7FFFFFFFu) == 0 || (b & 0x7FFFFFFFu) == 0)
-            return 0x7FC00000u;
-        return ((uint32_t)sign << 31) | 0x7F800000u;
-    }
-    if ((a & 0x7FFFFFFFu) == 0 || (b & 0x7FFFFFFFu) == 0)
-        return (uint32_t)sign << 31;
-    _f32_unpack(a, &sa, &ea, &ma);
-    _f32_unpack(b, &sb, &eb, &mb);
-    /* 24-bit significands at bit 63: product of the top 24 bits */
-    uint64_t x = ma >> 40, y = mb >> 40;
-    uint64_t p = x * y;               /* up to 48 bits, hidden at 47 */
-    return _f32_pack(sign, ea + eb + 1, p << 16, 0);
-}
-static inline __attribute__((always_inline)) uint32_t f32_div(uint32_t a, uint32_t b)
-{   int sa, sb, ea, eb; uint64_t ma, mb;
-    int sign = (int)((a ^ b) >> 31);
-    if (_f32_isnan(a) || _f32_isnan(b)) return 0x7FC00000u;
-    if (_f32_isinf(a) && _f32_isinf(b)) return 0x7FC00000u;
-    if (_f32_isinf(a)) return ((uint32_t)sign << 31) | 0x7F800000u;
-    if (_f32_isinf(b)) return (uint32_t)sign << 31;
-    if ((b & 0x7FFFFFFFu) == 0) {
-        if ((a & 0x7FFFFFFFu) == 0) return 0x7FC00000u;
-        return ((uint32_t)sign << 31) | 0x7F800000u;
-    }
-    if ((a & 0x7FFFFFFFu) == 0) return (uint32_t)sign << 31;
-    _f32_unpack(a, &sa, &ea, &ma);
-    _f32_unpack(b, &sb, &eb, &mb);
-    uint64_t x = ma >> 40, y = mb >> 40;   /* 24-bit significands */
-    /* quotient with 40 fraction bits, by restoring long division
-       in 32-bit steps (a 64-bit '/' would emit __aeabi_uldivmod
-       under the soft-float-ABI flags) */
-    uint64_t q = 0, r = x;
-    int bit;
-    for (bit = 40; bit >= 0; bit--) {
-        if (r >= y) { q |= (1ull << bit); r -= y; }
-        r <<= 1;
-    }
-    r >>= 1;
-    int exp = ea - eb + 23;
-    /* q represents (x/y) * 2^40 with x/y in [0.5, 2); normalise
-       so the hidden bit sits at position 63 */
-    while (!(q >> 63)) { q <<= 1; exp--; }
-    return _f32_pack(sign, exp, q, r != 0);
-}
-static inline __attribute__((always_inline)) uint32_t f32_cmp_flags(uint32_t a, uint32_t b)
-{   /* returns NZCV in bits 31..28 as vmrs apsr_nzcv would */
-    if (_f32_isnan(a) || _f32_isnan(b)) return 0x30000000u;
-    uint32_t x = a & 0x7FFFFFFFu, y = b & 0x7FFFFFFFu;
-    int cmp;
-    if (x == 0 && y == 0) cmp = 0;
-    else if ((a >> 31) != (b >> 31)) cmp = (a >> 31) ? -1 : 1;
-    else if (x == y) cmp = 0;
-    else cmp = (x > y) ? 1 : -1, cmp = (a >> 31) ? -cmp : cmp;
-    if (cmp == 0) return 0x60000000u;       /* Z=1 C=1 */
-    if (cmp < 0) return 0x80000000u;        /* N=1 */
-    return 0x20000000u;                     /* C=1 */
-}
-static inline __attribute__((always_inline)) uint32_t f32_to_u32(uint32_t a)
-{   int s, e; uint64_t m;
-    if (_f32_isnan(a)) return 0;
-    if (a >> 31) return 0;
-    if (_f32_isinf(a)) return 0xFFFFFFFFu;
-    _f32_unpack(a, &s, &e, &m);
-    if (e < 0) return 0;
-    if (e >= 32) return 0xFFFFFFFFu;
-    return (uint32_t)(m >> (63 - e));
-}
-static inline __attribute__((always_inline)) uint32_t f32_to_s32(uint32_t a)
-{   int s, e; uint64_t m;
-    if (_f32_isnan(a)) return 0;
-    if (_f32_isinf(a)) return (a >> 31) ? 0x80000000u : 0x7FFFFFFFu;
-    _f32_unpack(a, &s, &e, &m);
-    if (e < 0) return 0;
-    if (e >= 31) return s ? 0x80000000u : 0x7FFFFFFFu;
-    uint32_t v = (uint32_t)(m >> (63 - e));
-    return s ? (0u - v) : v;
-}
-static uint32_t u32_to_f32(uint32_t v)
-{   if (!v) return 0;
-    int e = 31;
-    while (!(v >> e)) e--;
-    uint64_t sig = (uint64_t)v << (63 - e);
-    return _f32_pack(0, e, sig, 0);
-}
-static uint32_t s32_to_f32(uint32_t v)
-{   if (!v) return 0;
-    int s = (int)(v >> 31);
-    uint32_t mag = s ? (0u - v) : v;
-    int e = 31;
-    while (!(mag >> e)) e--;
-    uint64_t sig = (uint64_t)mag << (63 - e);
-    return _f32_pack(s, e, sig, 0);
-}
-"""
-
 
 class Sim:
     def __init__(self, fn):
         self.fn = fn
         self.lines = []
         self.delta_in = {}
-        self.dynamic_sp = False
-        self._need_f32 = False
-        self._need_vfp = False
-        try:
-            self._compute_deltas()
-        except Unsupported as e:
-            # Task CN: a predicated sp-changing instruction (or a
-            # join where the sp delta is path-dependent) makes the
-            # frame offset data-dependent. Rather than refuse, the
-            # candidate tracks the delta in a runtime variable
-            # (_spd) and every frame access is computed from it.
-            # The static path is unchanged for all other functions,
-            # so previously generated candidates are byte-identical.
-            if "predicated sp" in str(e) or "sp delta mismatch" in str(e) \
-                    or "sp arithmetic with non-imm" in str(e):
-                self.dynamic_sp = True
-                self.delta_in = {b: 0 for b in fn.blocks}
-                self.delta_out = dict(self.delta_in)
-            else:
-                raise
+        self._compute_deltas()
 
     # -- register naming
     @staticmethod
@@ -683,21 +464,21 @@ class Sim:
             return delta - 4 * len(i.operands)
         if m == "pop":
             return delta + 4 * len(i.operands)
-        if m in ("vpush", "vpop"):
-            n = sum(8 if i.reg_name(o.reg).startswith("d") else 4
-                    for o in i.operands)
-            return delta - n if m == "vpush" else delta + n
-        if m in ("add", "sub", "addw", "subw") and len(i.operands) >= 2 and \
+        if m == "vpush":
+            return delta - 8 * len(i.operands)
+        if m == "vpop":
+            return delta + 8 * len(i.operands)
+        if m in ("add", "sub") and len(i.operands) >= 2 and \
                 reg_idx(i, i.operands[0]) == 13:
             if len(i.operands) == 2 and \
                     i.operands[1].type == ARM_OP_IMM:
                 d = i.operands[1].imm
-                return delta + d if m in ("add", "addw") else delta - d
+                return delta + d if m == "add" else delta - d
             if len(i.operands) == 3 and \
                     reg_idx(i, i.operands[1]) == 13 and \
                     i.operands[2].type == ARM_OP_IMM:
                 d = i.operands[2].imm
-                return delta + d if m in ("add", "addw") else delta - d
+                return delta + d if m == "add" else delta - d
             raise Unsupported("sp arithmetic with non-imm operand")
         if m == "mov" and reg_idx(i, i.operands[0]) == 13:
             raise Unsupported("mov into sp")
@@ -753,9 +534,6 @@ class Sim:
         if o.type == ARM_OP_REG:
             r = reg_idx(i, o)
             if r == 13:
-                if self.dynamic_sp:
-                    return ("(uint32_t)(uintptr_t)(_frame + "
-                            f"{FRAME_PAD} + _spd)")
                 return ("(uint32_t)(uintptr_t)(_frame + "
                         f"{FRAME_PAD + delta})")
             if r == 15:
@@ -809,10 +587,7 @@ class Sim:
                 raise Unsupported("sp-relative with register index")
             # writeback on sp is owned by the delta tracker; the
             # access itself uses the pre- or post-adjust offset
-            if self.dynamic_sp:
-                idx = f"(_frame + {FRAME_PAD} + _spd + {mem.disp})"
-            else:
-                idx = f"(_frame + {FRAME_PAD + delta + mem.disp})"
+            idx = f"(_frame + {FRAME_PAD + delta + mem.disp})"
             return ("ea", (idx, 13, None))
         rb = reg_name_idx(base_name)
         if rb is None:
@@ -864,17 +639,6 @@ class Sim:
         ops = i.operands
         L = []
         sf = sets_flags(i)
-        if i.address in self.fn.eff_cc and m not in ("cmp", "cmn",
-                                                     "tst", "teq") and \
-                not (i.size == 4 and i.address in self.fn.it_last):
-            # Task CN: inside an IT block, APSR is updated by the
-            # compare/test family and by a wide flag-setting last
-            # arm; a narrow arm's inherent S bit (e.g. rsbs) and a
-            # non-last arm do not update it. Both directions are
-            # pinned by the soft-float unit: ble after it-lt rsbs
-            # uses the pre-block flags, while adcs after it-eq
-            # lsrs.w consumes the arm's carry-out.
-            sf = False
 
         def val(o):
             return self.op_val(i, o)
@@ -882,15 +646,11 @@ class Sim:
         def wrap(stmts):
             cc = self.fn.cc_of(i)
             if cc not in (0, 15):
-                # IT arms evaluate against current flags: only
-                # compare/test arms update APSR inside the block
-                # (other arms' S bits are suppressed above), and
-                # a compare/test arm's update DOES govern later
-                # arms (Task CN: __adddf3 itte-eq orrs/teq/orr-ne
-                # quiet-bit sequence). The earlier latch model
-                # (Task AR) is subsumed: with no compare/test arm,
-                # flags cannot change inside the block.
-                p = "f"
+                # IT arms: the condition is latched from the flags
+                # as they were at the IT instruction; an arm that
+                # sets flags must not change whether later arms
+                # execute (Task AR find via func_0821ff1c).
+                p = "_itf" if i.address in self.fn.eff_cc else "f"
                 return [f"if ({cond_expr(cc, p)}) {{"] + \
                     [f"    {s}" for s in stmts] + ["}"]
             return stmts
@@ -900,66 +660,34 @@ class Sim:
             regs = [reg_idx(i, o) for o in ops]
             n = len(regs)
             for k, r in enumerate(sorted(regs)):
-                idx = self._fidx(delta, -4 * n + 4 * k)
+                idx = FRAME_PAD + delta - 4 * n + 4 * k
                 if r == 14:
                     L.append(f"*(uint32_t *)(_frame + {idx}) = lr_;")
-                elif r == 13:
-                    # push {sp}: stored value is the pre-push sp
-                    spv = (f"(uint32_t)(uintptr_t)(_frame + {FRAME_PAD}"
-                           f" + _spd)") if self.dynamic_sp else \
-                        f"(uint32_t)(uintptr_t)(_frame + {FRAME_PAD + delta})"
-                    L.append(f"*(uint32_t *)(_frame + {idx}) = {spv};")
                 elif r == 15:
                     L.append(f"*(uint32_t *)(_frame + {idx}) = 0;")
                 else:
                     L.append(f"*(uint32_t *)(_frame + {idx}) = {self.rv(r)};")
-            if self.dynamic_sp:
-                L.append(f"_spd -= {4 * n};")
             return wrap(L)
         if m == "pop":
             regs = [reg_idx(i, o) for o in ops]
             n = len(regs)
             ret = False
             for k, r in enumerate(sorted(regs)):
-                idx = self._fidx(delta, 4 * k)
-                if r == 13:
-                    raise Unsupported("pop into sp")
+                idx = FRAME_PAD + delta + 4 * k
                 if r == 15:
                     ret = True
                 elif r == 14:
                     L.append(f"lr_ = *(uint32_t *)(_frame + {idx});")
                 else:
                     L.append(f"{self.rv(r)} = *(uint32_t *)(_frame + {idx});")
-            if self.dynamic_sp:
-                L.append(f"_spd += {4 * n};")
             if ret:
                 L.append("return r0;")
             return wrap(L)
-        if m in ("vpush", "vpop"):
-            return wrap(self.render_vpush_pop(i, delta))
-        if mnorm(i) in ("tbb", "tbh"):
-            mo = next(o for o in ops if o.type == ARM_OP_MEM)
-            ir = reg_name_idx(i.reg_name(mo.mem.index))
-            targets = self.fn.tbb_tables.get(i.address, [])
-            L.append(f"switch ({self.rv(ir)}) {{")
-            for k, t in enumerate(targets):
-                L.append(f"case {k}: goto L{t:08x};")
-            L.append("default: return r0; }")
-            return L
-        if m in ("add", "sub", "addw", "subw") and len(ops) >= 2 and \
+        if m in ("add", "sub") and len(ops) >= 2 and \
                 reg_idx(i, ops[0]) == 13 and \
                 (reg_idx(i, ops[1]) == 13 or
                  (len(ops) == 2 and ops[1].type == ARM_OP_IMM)):
-            if not self.dynamic_sp:
-                return []  # pure sp adjustment: tracked, no code
-            if len(ops) == 2:
-                d = f"{ops[1].imm}"
-            elif ops[2].type == ARM_OP_IMM:
-                d = f"{ops[2].imm}"
-            else:
-                d = val(ops[2])
-            sign = "+=" if m in ("add", "addw") else "-="
-            return wrap([f"_spd {sign} (int)({d});"])
+            return []  # pure sp adjustment: tracked, no code
         if m in LOADS or m in STORES or m in ("ldrd", "strd"):
             return wrap(self.render_mem(i, delta))
         if m in ("ldm", "stm"):
@@ -979,19 +707,60 @@ class Sim:
                          "(r0, r1, r2, r3);")
             return wrap(L)
         if m == "bx":
-            return wrap(["return r0;"])
-        if m == "b" or mnorm(i) in BRANCHES:
+            return ["return r0;"]
+        if is_branch(i):
             return self.render_branch(i)
-        if mnorm(i) in ("cbz", "cbnz"):
+        if m in ("tbb", "tbh"):
+            idx = self.fn.tbb_index[i.address]
+            L.append(f"switch ({self.rv(idx)}) {{")
+            for k, tgt in enumerate(self.fn.tbb_targets[i.address]):
+                L.append(f"case {k}: goto L{tgt:08x};")
+            # Out-of-table index: unreachable under the cmp/bhi
+            # guard that sized the table; the original would jump
+            # through table-adjacent bytes, which no proof case
+            # may rely on.
+            L.append("default: return r0; }")
+            return wrap(L)
+        if m in ("vpush", "vpop"):
+            # d-reg save/restore modelled on the frame + s-reg
+            # locals (the band's only VFP use is d8 as a save slot
+            # for a core register across calls).
+            n = len(ops)
+            for k, o in enumerate(ops):
+                dn = int(i.reg_name(o.reg)[1:])
+                idx = FRAME_PAD + delta - 8 * n + 8 * k \
+                    if m == "vpush" else FRAME_PAD + delta + 8 * k
+                if m == "vpush":
+                    L.append(f"*(uint32_t *)(_frame + {idx}) = "
+                             f"s{2 * dn};")
+                    L.append(f"*(uint32_t *)(_frame + {idx + 4}) = "
+                             f"s{2 * dn + 1};")
+                else:
+                    L.append(f"s{2 * dn} = "
+                             f"*(uint32_t *)(_frame + {idx});")
+                    L.append(f"s{2 * dn + 1} = "
+                             f"*(uint32_t *)(_frame + {idx + 4});")
+            return wrap(L)
+        if m == "vmov":
+            a, b = i.reg_name(ops[0].reg), i.reg_name(ops[1].reg)
+            def vr(nm):
+                if nm.startswith("s") and nm[1:].isdigit():
+                    return nm
+                r = reg_name_idx(nm)
+                if r is None or r >= 13:
+                    raise Unsupported(f"vmov operand {nm}")
+                return self.rv(r)
+            L.append(f"{vr(a)} = {vr(b)};")
+            return wrap(L)
+        if i.mnemonic in ("cbz", "cbnz"):
             r = reg_idx(i, ops[0])
-            cond = f"{self.rv(r)} == 0" if mnorm(i) == "cbz" \
+            cond = f"{self.rv(r)} == 0" if i.mnemonic == "cbz" \
                 else f"{self.rv(r)} != 0"
             t = ops[-1].imm
             if self.fn.addr <= t < self.fn.end:
                 return [f"if ({cond}) goto L{t:08x};"]
-            return [f"if ({cond}) return r0;"]
-        if m in ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
-                 "ittte", "itete", "ittee", "ittet"):
+            return [f"if ({cond}) {self.tail_exit(t)}"]
+        if m in IT_MNS:
             return ["_itfN = fN; _itfZ = fZ; _itfC = fC; _itfV = fV;"]
         if m in ("nop", "yield", "dmb", "dsb", "isb", "cpsid", "cpsie",
                  "sev", "wfe", "wfi"):
@@ -1008,160 +777,44 @@ class Sim:
             return wrap(L)
         if m == "msr":
             return wrap([f"/* msr {i.op_str} (modelled no-op) */"])
-        if mnorm(i).startswith("v"):
-            return wrap(self.render_vfp(i, delta))
         # ALU family
         return wrap(self.render_alu(i, m, sf, delta))
 
-    def _fidx(self, delta, off):
-        if self.dynamic_sp:
-            return f"{FRAME_PAD} + _spd + {off}"
-        return f"{FRAME_PAD + delta + off}"
-
-    def _vreg_slots(self, i):
-        """[(s_index, byte_offset)] for a vpush/vpop register list."""
-        slots = []
-        off = 0
-        for o in i.operands:
-            name = i.reg_name(o.reg)
-            if name.startswith("d"):
-                base = 2 * int(name[1:])
-                slots.append((base, off))
-                slots.append((base + 1, off + 4))
-                off += 8
-            elif name.startswith("s"):
-                slots.append((int(name[1:]), off))
-                off += 4
-            else:
-                raise Unsupported(f"vpush/vpop reg {name}")
-        return slots, off
-
-    def render_vpush_pop(self, i, delta):
-        self._need_vfp = True
-        m = base_mnemonic(i)
-        slots, total = self._vreg_slots(i)
-        L = []
-        if m == "vpush":
-            for sidx, off in slots:
-                idx = self._fidx(delta, -total + off)
-                L.append(f"*(uint32_t *)(_frame + {idx}) = _s[{sidx}];")
-            if self.dynamic_sp:
-                L.append(f"_spd -= {total};")
-        else:
-            for sidx, off in slots:
-                idx = self._fidx(delta, off)
-                L.append(f"_s[{sidx}] = *(uint32_t *)(_frame + {idx});")
-            if self.dynamic_sp:
-                L.append(f"_spd += {total};")
-        return L
-
-    def render_vfp(self, i, delta):
-        """VFP single-precision subset (Task CN): the register file
-        is modelled as bit patterns in _s[32]; arithmetic goes
-        through the integer f32 helpers (soft-float-ABI flags make
-        C float arithmetic emit unbindable libcalls)."""
-        from capstone.arm import ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM
-        self._need_vfp = True
-        m = mnorm(i)
-        ops = i.operands
-        L = []
-
-        def sidx(o):
-            name = i.reg_name(o.reg)
-            if name.startswith("s"):
-                return int(name[1:])
-            raise Unsupported(f"vfp reg {name}")
-
-        if m in ("vmov.f32", "vmov") and len(ops) == 2:
-            dname = i.reg_name(ops[0].reg)
-            if ops[1].type == 4:  # ARM_OP_FP immediate
-                import struct as _st
-                bits = _st.unpack("<I", _st.pack("<f", ops[1].fp))[0]
-                L.append(f"_s[{sidx(ops[0])}] = 0x{bits:08X}u;")
-                return L
-            sname = i.reg_name(ops[1].reg)
-            if dname.startswith("s") and sname.startswith("s"):
-                L.append(f"_s[{sidx(ops[0])}] = _s[{sidx(ops[1])}];")
-            elif dname.startswith("s"):
-                L.append(f"_s[{sidx(ops[0])}] = {self.rv(reg_idx(i, ops[1]))};")
-            elif sname.startswith("s"):
-                L.append(f"{self.rv(reg_idx(i, ops[0]))} = _s[{sidx(ops[1])}];")
-            else:
-                raise Unsupported(f"vmov {i.op_str}")
-            return L
-        if m in ("vldr", "vstr"):
-            mo = next(o for o in ops if o.type == ARM_OP_MEM)
-            kind, payload = self.mem_addr(i, mo, delta)
-            if kind == "literal":
-                if m == "vstr":
-                    raise Unsupported("vstr pc-relative")
-                L.append(f"_s[{sidx(ops[0])}] = 0x{pool_word(payload):08X}u;")
-                return L
-            aexpr, rb, wb = payload
-            if m == "vldr":
-                L.append(f"_s[{sidx(ops[0])}] = *(uint32_t *)({aexpr});")
-            else:
-                L.append(f"*(uint32_t *)({aexpr}) = _s[{sidx(ops[0])}];")
-            return L
-        if m.startswith("vcvt."):
-            self._need_f32 = True
-            conv = {  # (dst, src) kinds from the mnemonic suffix
-                "vcvt.u32.f32": "f32_to_u32", "vcvt.s32.f32": "f32_to_s32",
-                "vcvt.f32.u32": "u32_to_f32", "vcvt.f32.s32": "s32_to_f32",
-            }.get(m)
-            if conv is None:
-                raise Unsupported(f"vcvt {m}")
-            L.append(f"_s[{sidx(ops[0])}] = {conv}(_s[{sidx(ops[1])}]);")
-            return L
-        if m in ("vadd.f32", "vsub.f32", "vmul.f32", "vdiv.f32"):
-            self._need_f32 = True
-            a, b = sidx(ops[1]), sidx(ops[2])
-            if m == "vadd.f32":
-                expr = f"f32_addsub(_s[{a}], _s[{b}], 0)"
-            elif m == "vsub.f32":
-                expr = f"f32_addsub(_s[{a}], _s[{b}], 1)"
-            elif m == "vmul.f32":
-                expr = f"f32_mul(_s[{a}], _s[{b}])"
-            else:
-                expr = f"f32_div(_s[{a}], _s[{b}])"
-            L.append(f"_s[{sidx(ops[0])}] = {expr};")
-            return L
-        if m in ("vcmp.f32", "vcmpe.f32"):
-            self._need_f32 = True
-            a = sidx(ops[0])
-            if len(ops) > 1 and ops[1].type == ARM_OP_REG:
-                b = f"_s[{sidx(ops[1])}]"
-            else:
-                b = "0u"
-            L.append(f"_vflags = f32_cmp_flags(_s[{a}], {b});")
-            return L
-        if m == "vmrs":
-            if "apsr" in i.op_str:
-                L.append("fN = (int)(_vflags >> 31); "
-                         "fZ = (int)((_vflags >> 30) & 1u); "
-                         "fC = (int)((_vflags >> 29) & 1u); "
-                         "fV = (int)((_vflags >> 28) & 1u);")
-                return L
-            raise Unsupported(f"vmrs {i.op_str}")
-        if m == "vneg.f32":
-            L.append(f"_s[{sidx(ops[0])}] = _s[{sidx(ops[1])}] ^ 0x80000000u;")
-            return L
-        if m == "vabs.f32":
-            L.append(f"_s[{sidx(ops[0])}] = _s[{sidx(ops[1])}] & 0x7FFFFFFFu;")
-            return L
-        raise Unsupported(f"vfp {m}")
+    def tail_exit(self, t):
+        # Task CO: a branch out of span to a target this function
+        # also calls via bl is a tail CALL, not a shared
+        # continuation: the callee's return value is this
+        # function's return value. Rendering it as plain
+        # `return r0` passed identity-stub differentials (stub
+        # leaves r0 unchanged) but steered differentials exposed
+        # it (0x0827caa4 / 0x0827e8c8: original returns the
+        # steered log-call value, candidate returned 0).
+        # Branches to non-callee targets keep the shared-
+        # continuation abstraction.
+        if (t & ~1) in self.fn.ext_calls:
+            return f"return ext_{t & ~1:08x}(r0, r1, r2, r3);"
+        return "return r0;"
 
     def render_branch(self, i):
         t = i.operands[-1].imm
         inside = self.fn.addr <= t < self.fn.end
         if self.fn.cc_of(i) in (0, 15):
-            return [f"goto L{t:08x};"] if inside else ["return r0;"]
+            return [f"goto L{t:08x};"] if inside else \
+                [self.tail_exit(t)]
         c = cond_expr(self.fn.cc_of(i))
         if inside:
             return [f"if ({c}) goto L{t:08x};"]
-        return [f"if ({c}) return r0;"]
+        return [f"if ({c}) {self.tail_exit(t)}"]
 
     def render_mem(self, i, delta):
+        # Accesses are volatile (Task CO): the original's
+        # different-sized accesses through runtime pointers may
+        # alias (0x0827a5f0: a uint32_t store overwrites a
+        # uint16_t later re-read), and strict-aliasing lets the
+        # compiler reorder/elide non-volatile accesses across
+        # each other. Volatile keeps instruction order, which is
+        # the faithful translation; it also models MMIO access
+        # correctly. Frame-slot accesses stay non-volatile.
         from capstone.arm import ARM_OP_MEM
         m = base_mnemonic(i)
         L = []
@@ -1186,29 +839,21 @@ class Sim:
         if m in ("ldrd", "strd"):
             r2 = reg_idx(i, i.operands[1])
             if m == "ldrd":
-                L.append(f"{self.rv(rd)} = *(uint32_t *)({aexpr});")
-                L.append(f"{self.rv(r2)} = *(uint32_t *)((uint8_t *)({aexpr}) + 4);")
+                L.append(f"{self.rv(rd)} = *(volatile uint32_t *)({aexpr});")
+                L.append(f"{self.rv(r2)} = *(volatile uint32_t *)((uint8_t *)({aexpr}) + 4);")
             else:
-                L.append(f"*(uint32_t *)({aexpr}) = {self.rv(rd)};")
-                L.append(f"*(uint32_t *)((uint8_t *)({aexpr}) + 4) = {self.rv(r2)};")
+                L.append(f"*(volatile uint32_t *)({aexpr}) = {self.rv(rd)};")
+                L.append(f"*(volatile uint32_t *)((uint8_t *)({aexpr}) + 4) = {self.rv(r2)};")
         elif m in LOADS:
             ctype, _, sign = LOADS[m]
             if sign:
                 L.append(f"{self.rv(rd)} = (uint32_t)(int32_t)"
-                         f"(*({ctype} *)({aexpr}));")
+                         f"(*(volatile {ctype} *)({aexpr}));")
             else:
-                L.append(f"{self.rv(rd)} = *({ctype} *)({aexpr});")
+                L.append(f"{self.rv(rd)} = *(volatile {ctype} *)({aexpr});")
         else:
             ctype = STORES[m]
-            if rd == 13:
-                src = (f"(uint32_t)(uintptr_t)(_frame + {FRAME_PAD}"
-                       f" + _spd)") if self.dynamic_sp else \
-                    f"(uint32_t)(uintptr_t)(_frame + {FRAME_PAD + delta})"
-            elif rd == 14:
-                src = "lr_"
-            else:
-                src = self.rv(rd)
-            L.append(f"*({ctype} *)({aexpr}) = ({ctype}){src};")
+            L.append(f"*(volatile {ctype} *)({aexpr}) = ({ctype}){self.rv(rd)};")
         if wb is not None:
             if wb[0] == "pre":
                 if rb != 13:
@@ -1224,43 +869,25 @@ class Sim:
         rb = reg_idx(i, ops[0])
         regs = sorted(reg_idx(i, o) for o in ops[1:])
         L = []
-        # Task CN: ldm/stm on sp goes through the frame model
-        # (rv(13) would name a nonexistent local); the delta
-        # tracker / _spd owns the writeback.
-        def slot(k):
-            if rb == 13:
-                return f"*(uint32_t *)(_frame + {self._fidx(delta, 4 * k)})"
-            return (f"*(uint32_t *)((uint8_t *)(uintptr_t){self.rv(rb)}"
-                    f" + {4 * k})")
         if m == "stm":
             for k, r in enumerate(regs):
-                if r == 14:
-                    src = "lr_"
-                elif r == 13:
-                    src = (f"(uint32_t)(uintptr_t)(_frame + {FRAME_PAD}"
-                           f" + _spd)") if self.dynamic_sp else \
-                        f"(uint32_t)(uintptr_t)(_frame + {FRAME_PAD + delta})"
-                else:
-                    src = self.rv(r)
-                L.append(f"{slot(k)} = {src};")
+                L.append(f"*(volatile uint32_t *)((uint8_t *)(uintptr_t){self.rv(rb)}"
+                         f" + {4 * k}) = {self.rv(r)};")
+            if i.writeback:
+                L.append(f"{self.rv(rb)} += {4 * len(regs)};")
         else:
             ret = False
             for k, r in enumerate(regs):
                 if r == 15:
                     ret = True
-                elif r == 14:
-                    L.append(f"lr_ = {slot(k)};")
                 else:
-                    L.append(f"{self.rv(r)} = {slot(k)};")
+                    L.append(f"{self.rv(r)} = *(volatile uint32_t *)"
+                             f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+                             f" + {4 * k});")
+            if i.writeback:
+                L.append(f"{self.rv(rb)} += {4 * len(regs)};")
             if ret:
                 L.append("return r0;")
-        if i.writeback and rb != 13:
-            L.append(f"{self.rv(rb)} += {4 * len(regs)};")
-        elif i.writeback and rb == 13 and self.dynamic_sp:
-            sign = "-=" if m == "stm" else "+="
-            # stmdb/ldmia forms only in this population; the delta
-            # tracker's sign convention matches _sp_effect
-            L.append(f"_spd {sign} {4 * len(regs)};")
         return L
 
     def render_alu(self, i, m, sf, delta=0):
@@ -1331,18 +958,6 @@ class Sim:
             L.append(f"{self.rv(rd)} = (({v} >> 8) & 0x00FF00FFu) | "
                      f"(({v} << 8) & 0xFF00FF00u);")
             return L
-        if m in ("uxtab", "uxtah", "sxtab", "sxtah"):
-            # rd = rn + extend(rotate(rm)) (Task CN)
-            rd = reg_idx(i, ops[0])
-            a, b = val(ops[1]), val(ops[2])
-            bits = 8 if m.endswith("tab") else 16
-            if m.startswith("ux"):
-                ext = f"({b} & 0x{(1 << bits) - 1:X}u)"
-            else:
-                ext = (f"(uint32_t)((int32_t)({b} << {32 - bits}) "
-                       f">> {32 - bits})")
-            L.append(f"{self.rv(rd)} = {a} + {ext};")
-            return L
         if m in ("uxtb", "uxth", "sxtb", "sxth"):
             rd = reg_idx(i, ops[0])
             v = val(ops[1])
@@ -1378,40 +993,15 @@ class Sim:
                 self.lines = L
                 self.emit_logical_flags(self.rv(rd), carry)
             return L
-        if m == "mla":
-            rd = reg_idx(i, ops[0])
-            a, b, c = val(ops[1]), val(ops[2]), val(ops[3])
-            L.append(f"{self.rv(rd)} = {a} * {b} + {c};")
-            return L
         if m == "mls":
             rd = reg_idx(i, ops[0])
             a, b, c = val(ops[1]), val(ops[2]), val(ops[3])
             L.append(f"{self.rv(rd)} = {c} - {a} * {b};")
             return L
-        if m == "adr":
+        if m == "mla":
             rd = reg_idx(i, ops[0])
-            target = ((i.address + 4) & ~3) + ops[1].imm
-            L.append(f"{self.rv(rd)} = 0x{target & 0xFFFFFFFF:08X}u;")
-            return L
-        if m in ("sdiv", "udiv"):
-            rd = reg_idx(i, ops[0])
-            a, b = val(ops[1]), val(ops[2])
-            if m == "udiv":
-                L.append(f"{self.rv(rd)} = {b} ? {a} / {b} : 0u;")
-            else:
-                L.append(f"{self.rv(rd)} = {b} ? (uint32_t)((int32_t){a} / "
-                         f"(int32_t){b}) : 0u;")
-            return L
-        if m == "rrx":
-            rd = reg_idx(i, ops[0])
-            a = val(ops[1])
-            if sf:
-                L.append(f"_res = ((uint32_t)fC << 31) | ({a} >> 1);")
-                L.append(f"fC = (int)({a} & 1u);")
-                L.append("fN = (int)(_res >> 31); fZ = (_res == 0);")
-                L.append(f"{self.rv(rd)} = _res;")
-            else:
-                L.append(f"{self.rv(rd)} = ((uint32_t)fC << 31) | ({a} >> 1);")
+            a, b, c = val(ops[1]), val(ops[2]), val(ops[3])
+            L.append(f"{self.rv(rd)} = {a} * {b} + {c};")
             return L
         # three/two-operand arithmetic
         if len(ops) == 3:
@@ -1424,32 +1014,21 @@ class Sim:
         if rd == 15 or rd == 13:
             raise Unsupported(f"alu into r{rd}")
         dst = self.rv(rd)
-        if m in ("addw", "subw"):
-            # wide add/sub: no flag update (Task CN)
-            L.append(f"{dst} = {a} {'+' if m == 'addw' else '-'} {b};")
-            return L
         if m in ("add", "adc"):
-            if sf:
+            if sf or m == "adc":
                 self.lines = L
                 self.emit_addsub_flags(a, b, False,
                                        "fC" if m == "adc" else None)
                 L.append(f"{dst} = _res;")
-            elif m == "adc":
-                # Task CN: non-flag-setting adc consumes carry-in
-                # but writes no flags (the soft-float tie-to-even
-                # idiom cmp/adc.w/biceq depends on fZ surviving).
-                L.append(f"{dst} = {a} + {b} + (uint32_t)fC;")
             else:
                 L.append(f"{dst} = {a} + {b};")
             return L
         if m in ("sub", "sbc"):
-            if sf:
+            if sf or m == "sbc":
                 self.lines = L
                 self.emit_addsub_flags(a, b, True,
                                        "(1 - fC)" if m == "sbc" else None)
                 L.append(f"{dst} = _res;")
-            elif m == "sbc":
-                L.append(f"{dst} = {a} - {b} - (uint32_t)(1 - fC);")
             else:
                 L.append(f"{dst} = {a} - {b};")
             return L
@@ -1460,6 +1039,24 @@ class Sim:
                 L.append(f"{dst} = _res;")
             else:
                 L.append(f"{dst} = {b} - {a};")
+            return L
+        if m == "orn":
+            L.append(f"{dst} = ({a} | ~{b});")
+            if sf:
+                carry = "helper" if ops[-1].shift.type else None
+                self.lines = L
+                self.emit_logical_flags(dst, carry)
+            return L
+        if m in ("udiv", "sdiv"):
+            # Divide-by-zero yields 0 on this core (no trap);
+            # INT_MIN / -1 wraps to INT_MIN.
+            if m == "udiv":
+                L.append(f"{dst} = {b} ? ({a} / {b}) : 0;")
+            else:
+                L.append(f"{dst} = (uint32_t)({b} == 0 ? 0 : "
+                         f"((int32_t){a} == (-2147483647 - 1) && "
+                         f"(int32_t){b} == -1) ? (-2147483647 - 1) : "
+                         f"(int32_t){a} / (int32_t){b});")
             return L
         if m in ("and", "orr", "eor", "bic"):
             op = {"and": "&", "orr": "|", "eor": "^"}[m] if m != "bic" \
@@ -1477,30 +1074,30 @@ class Sim:
                 self.lines = L
                 self.emit_logical_flags(dst, None)
             return L
-        if m in ("lsl", "lsr", "asr", "ror"):
-            fn = {"lsl": "sh_lsl", "lsr": "sh_lsr", "asr": "sh_asr",
-                  "ror": "sh_ror"}[m]
+        if m in ("lsl", "lsr", "asr"):
+            fn = {"lsl": "sh_lsl", "lsr": "sh_lsr", "asr": "sh_asr"}[m]
             self._need_helpers = True
             if sf:
                 L.append(f"{dst} = {fn}({a}, {b});")
                 self.lines = L
                 self.emit_logical_flags(dst, "helper")
             else:
-                # Task CN: always the helper — a register shift
-                # amount >= 32 is defined in ARM (result 0 / sign
-                # fill) but UB as a raw C shift.
-                L.append(f"{dst} = {fn}({a}, {b});")
+                if m == "lsl":
+                    L.append(f"{dst} = {a} << ({b} & 0xFFu);")
+                elif m == "lsr":
+                    L.append(f"{dst} = {a} >> ({b} & 0xFFu);")
+                else:
+                    L.append(f"{dst} = (uint32_t)((int32_t){a} >> "
+                             f"({b} & 0xFFu));")
             return L
         raise Unsupported(f"alu {m}")
 
     _need_helpers = False
 
-    def render(self, name, return_pair=False):
-        # Task CN: a 64-bit-returning function (double soft-float)
-        # must prove r1 as well as r0; the candidate then returns
-        # uint64_t (r1:r0) so the runner can gate both words.
+    def render(self, name):
         fn = self.fn
         body = []
+        used_helpers = False
         blocks_out = []
         for baddr in sorted(fn.blocks):
             blk = fn.blocks[baddr]
@@ -1512,17 +1109,23 @@ class Sim:
                 delta = self._sp_effect(i, delta) if self.fn.cc_of(i) in (0, 15) \
                     else delta
             blocks_out.append(lines)
-        helpers = ""
         if self._need_helpers:
-            helpers += HELPERS
-        if getattr(self, "_need_f32", False):
-            helpers += F32_HELPERS
+            used_helpers = True
         decls = [f"uint32_t {self.rv(r)} = 0;" for r in
                  list(range(4, 13))]
+        sregs = sorted({int(i.reg_name(o.reg)[1:]) * 2 + h
+                        for blk in fn.blocks.values() for i in blk
+                        if base_mnemonic(i) in ("vpush", "vpop")
+                        for o in i.operands for h in (0, 1)} |
+                       {int(i.reg_name(o.reg)[1:])
+                        for blk in fn.blocks.values() for i in blk
+                        if base_mnemonic(i) == "vmov"
+                        for o in i.operands
+                        if i.reg_name(o.reg).startswith("s")})
+        decls += [f"uint32_t s{r} = 0;" for r in sregs]
         src = []
-        src.append("%s %s(uint32_t a0, uint32_t a1, uint32_t a2, "
-                   "uint32_t a3)" % ("uint64_t" if return_pair
-                                     else "uint32_t", name))
+        src.append("uint32_t %s(uint32_t a0, uint32_t a1, uint32_t a2, "
+                   "uint32_t a3)" % name)
         src.append("{")
         src.append("    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;")
         for d in decls:
@@ -1533,33 +1136,25 @@ class Sim:
         if fn.eff_cc:
             src.append("    int _itfN = 0, _itfZ = 0, _itfC = 0, "
                        "_itfV = 0;")
+        # Zero-initialised (Task CO): the harness stack window is
+        # zero, and functions that read back callee-filled stack
+        # buffers (abstracted callee fills nothing) otherwise read
+        # uninitialised candidate frame bytes and diverge on
+        # garbage pointers — a model artifact, not a translation
+        # error. In real execution the callee overwrites the
+        # buffer, so zero-init is behaviour-preserving there too.
         src.append(f"    uint8_t _frame[{FRAME_PAD * 2}];")
+        # volatile loop: a {0} initialiser synthesises a memset
+        # call, which the VMA link cannot bind.
+        src.append("    for (volatile uint8_t *_p = _frame; "
+                   "_p < _frame + sizeof(_frame); _p++) *_p = 0;")
         src.append("    (void)_frame; (void)lr_;")
-        # Task CN: defined initial frame contents, matching the
-        # runner's stack-pattern seeding byte for byte at the
-        # corresponding sp-relative offset. A callee-filled stack
-        # buffer is abstracted as untouched by the stub; both
-        # sides must then read the same defined bytes, not seeded
-        # stack on one side and uninitialised locals on the other.
-        src.append(f"    for (int _k = 0; _k < {FRAME_PAD * 2}; _k++) "
-                   f"_frame[_k] = (uint8_t)((_k - {FRAME_PAD}) & 0xFF);")
-        if self.dynamic_sp:
-            src.append("    int _spd = 0; (void)_spd;")
-        if getattr(self, "_need_vfp", False):
-            src.append("    uint32_t _s[32] = {0}; "
-                       "uint32_t _vflags = 0; (void)_vflags;")
         src.append(f"    goto L{fn.addr:08x};")
         for lines in blocks_out:
-            if return_pair:
-                lines = [ln.replace(
-                    "return r0;",
-                    "return ((uint64_t)r1 << 32) | r0;")
-                    for ln in lines]
             src.extend(lines)
-        src.append("    return ((uint64_t)r1 << 32) | r0;"
-                   if return_pair else "    return r0;")
+        src.append("    return r0;")
         src.append("}")
-        return "\n".join(src) + "\n", helpers
+        return "\n".join(src) + "\n", used_helpers
 
 
 # ---------------------------------------------------------------- NAT backend
@@ -1717,9 +1312,7 @@ class Nat:
         if m in ("bl", "blx"):
             out.extend(wrap(self.call(i)))
             return
-        if m in ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
-                 "ittte", "itete", "ittee", "ittet", "nop", "yield",
-                 "dmb", "dsb", "isb", "cpsid",
+        if m in IT_MNS + ("nop", "yield", "dmb", "dsb", "isb", "cpsid",
                  "cpsie", "sev", "wfe", "wfi"):
             return
         if m == "mrs":
@@ -1904,18 +1497,6 @@ class Nat:
             rd = reg_idx(i, ops[0])
             self.set_expr(rd, f"__builtin_bswap32({val(ops[1])})")
             return out
-        if m in ("uxtab", "uxtah", "sxtab", "sxtah"):
-            # rd = rn + extend(rotate(rm)) (Task CN)
-            rd = reg_idx(i, ops[0])
-            a, b = val(ops[1]), val(ops[2])
-            bits = 8 if m.endswith("tab") else 16
-            if m.startswith("ux"):
-                ext = f"({b} & 0x{(1 << bits) - 1:X}u)"
-            else:
-                ext = (f"(uint32_t)((int32_t)({b} << {32 - bits}) "
-                       f">> {32 - bits})")
-            L.append(f"{self.rv(rd)} = {a} + {ext};")
-            return L
         if m in ("uxtb", "uxth", "sxtb", "sxth"):
             rd = reg_idx(i, ops[0])
             v = val(ops[1])
@@ -2022,10 +1603,7 @@ class Nat:
                     not (self.fn.addr <= i.operands[-1].imm < self.fn.end))
                    for i in blk)
 
-    def render(self, name, return_pair=False):
-        # Task CN: a 64-bit-returning function (double soft-float)
-        # must prove r1 as well as r0; the candidate then returns
-        # uint64_t (r1:r0) so the runner can gate both words.
+    def render(self, name):
         fn = self.fn
         # reject back-edges
         for baddr, blk in fn.blocks.items():
@@ -2055,10 +1633,10 @@ class Nat:
                 idx += 1
                 continue
             # branch handling
-            if mnorm(last) in ("cbz", "cbnz"):
+            if last.mnemonic in ("cbz", "cbnz"):
                 t = last.operands[-1].imm
                 r = reg_idx(last, last.operands[0])
-                c = f"{self.expr(r)} == 0" if mnorm(last) == "cbz" \
+                c = f"{self.expr(r)} == 0" if last.mnemonic == "cbz" \
                     else f"{self.expr(r)} != 0"
                 out.extend(self._branch_to(t, c, blk))
                 idx += 1
@@ -2068,7 +1646,7 @@ class Nat:
                 walk_live = False
                 idx += 1
                 continue
-            if lm == "b" or mnorm(last) in BRANCHES:
+            if lm == "b" or last.mnemonic in BRANCHES:
                 t = last.operands[-1].imm
                 inside = fn.addr <= t < fn.end
                 if fn.cc_of(last) in (0, 15):
@@ -2115,8 +1693,8 @@ class Nat:
         return src
 
     def _is_branch(self, i):
-        return base_mnemonic(i) == "b" or mnorm(i) in BRANCHES or \
-            mnorm(i) in ("cbz", "cbnz") or base_mnemonic(i) == "bx" or \
+        return is_branch(i) or \
+            i.mnemonic in ("cbz", "cbnz") or base_mnemonic(i) == "bx" or \
             (base_mnemonic(i) == "pop" and has_pc(i))
 
     def _branch_to(self, t, cond, from_blk):
@@ -2268,7 +1846,7 @@ def r0_dead_at_exits(fn):
             m = base_mnemonic(i)
             if m in ("bl", "blx", "push", "pop", "cmp", "cmn", "tst",
                      "teq") or m in STORES or m == "b" or \
-                    mnorm(i) in BRANCHES or mnorm(i) in ("cbz",
+                    is_branch(i) or i.mnemonic in ("cbz",
                                                              "cbnz"):
                 continue
             if i.operands and i.operands[0].type == 1:  # REG
@@ -2302,8 +1880,36 @@ def main():
         if row.get("c_conversion"):
             continue
         addr = row["address"]
+        size = row["size"]
+        # Cold-block extent extension (Task CO): some ledger
+        # extents end at the main body's pop-pc while switch-case
+        # / conditional cold blocks live past it, reachable only
+        # via tbb/tbh cases or near branches. Converting the
+        # truncated span would abstract those paths away on BOTH
+        # sides of the differential (the runner treats leaving
+        # the span as a callee exit), masking real behaviour.
+        # Extend to the CFG closure bounded by the next ledger
+        # function, trimmed to the reachable maximum; the
+        # manifest records both sizes.
+        nxt = min((r["address"] for r in led.values()
+                   if r["address"] > addr), default=addr + size)
+        def near_out(fn):
+            return any(
+                (is_branch(i) or i.mnemonic in ("cbz", "cbnz"))
+                and addr + size <= i.operands[-1].imm < nxt
+                for i in fn.insns.values())
         try:
-            fn = Func(addr, row["size"], md)
+            try:
+                fn = Func(addr, size, md)
+                if near_out(fn):
+                    raise Unsupported("cold blocks past ledger extent")
+            except Unsupported:
+                if nxt - addr <= size:
+                    raise
+                fn = Func(addr, nxt - addr, md)
+                size = max(a + i.size
+                           for a, i in fn.insns.items()) - addr
+                fn = Func(addr, size, md)
         except Unsupported as e:
             skipped.append({"address": f"0x{addr:08x}",
                             "reason": f"cfg: {e}"})
@@ -2317,13 +1923,16 @@ def main():
         leaf = not fn.ext_calls and not any(
             (base_mnemonic(i) == "bx" and
              reg_idx(i, i.operands[0]) not in (14,)) or
-            ((base_mnemonic(i) == "b" or mnorm(i) in BRANCHES) and
-             not (addr <= i.operands[-1].imm < addr + row["size"]))
+            (is_branch(i) and
+             not (addr <= i.operands[-1].imm < addr + size))
             for blk in fn.blocks.values() for i in blk)
         rv = not r0_dead_at_exits(fn)
         common = {"address": f"0x{addr:08x}", "symbol": name,
-                  "size": row["size"], "leaf": leaf,
+                  "size": size, "leaf": leaf,
                   "returns_value": rv}
+        if size != row["size"]:
+            common["ledger_size"] = row["size"]
+            common["extent_extended"] = True
         # SIM (always attempted)
         try:
             sim = Sim(fn)
@@ -2332,7 +1941,7 @@ def main():
                 f"uint32_t ext_{t:08x}(uint32_t, uint32_t, uint32_t, "
                 f"uint32_t);\n" for t in sorted(fn.ext_calls))
             src = f"""/*
- * {name} — S865 CM4 image, flash 0x{addr:08X}, {row['size']} bytes.
+ * {name} — S865 CM4 image, flash 0x{addr:08X}, {size} bytes.
  * GENERATED candidate (tools/gen_band.py, sim backend:
  * register-file simulation) from the original:
 {dis}
@@ -2342,11 +1951,11 @@ def main():
 #include <stdint.h>
 #include <stddef.h>
 
-{extdecls}{helpers}{body}"""
+{extdecls}{HELPERS if helpers else ''}{body}"""
             fname = f"{name}__{addr:08x}.c"
             (sim_dir / fname).write_text(src)
             sim_entries.append({**common,
-                                "source": f"cwork/band-sim/{fname}",
+                                "source": f"{args.out_root}/band-sim/{fname}",
                                 "group": "band-sim"})
         except Unsupported as e:
             skipped.append({"address": f"0x{addr:08x}",
@@ -2356,7 +1965,7 @@ def main():
             nat = Nat(fn)
             body = nat.render(name)
             src = f"""/*
- * {name} — S865 CM4 image, flash 0x{addr:08X}, {row['size']} bytes.
+ * {name} — S865 CM4 image, flash 0x{addr:08X}, {size} bytes.
  * GENERATED candidate (tools/gen_band.py, nat backend:
  * natural-expression translation) from the original:
 {dis}
@@ -2370,15 +1979,16 @@ def main():
             fname = f"{name}__{addr:08x}.c"
             (nat_dir / fname).write_text(src)
             nat_entries.append({**common,
-                                "source": f"cwork/band-nat/{fname}",
+                                "source": f"{args.out_root}/band-nat/{fname}",
                                 "group": "band-nat"})
         except Unsupported:
             pass
     for entries, mname in ((nat_entries, "band-nat-manifest.json"),
                            (sim_entries, "band-sim-manifest.json")):
-        doc = {"purpose": "Task AR tranche-2 (32-127 B band): "
-                          "generated candidates; proof via ae2_probe "
-                          "ladder", "functions": entries}
+        doc = {"purpose": f"generated candidates "
+                          f"({args.min_size}-{args.max_size} B band); "
+                          "proof via ae2_probe ladder",
+               "functions": entries}
         (root / mname).write_text(json.dumps(doc, indent=1))
     (root / "band-skipped.json").write_text(json.dumps(
         {"skipped": skipped}, indent=1))

@@ -28041,7 +28041,14 @@
    "name": null,
    "size": 170,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/12 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081fa70c, 0x081fa71a, 0x081fa720. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81fa70c, 0x81fa71a, 0x81fa720; gating: 0x81fa70c: memory content at 0x142318c8 (pokeable); argument r1; 0x81fa71a: memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712); 0x81fa720: memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x081fa8f8": {
    "address": 136292600,
@@ -31211,7 +31218,14 @@
    "name": null,
    "size": 282,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 23/29 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081fdd52, 0x081fdd5c, 0x081fdd6a, 0x081fdd88, 0x081fdd8c, 0x081fdd90, 0x081fdd96, 0x081fdda0, 0x081fdda2, 0x081fddb0, 0x081fddb6, 0x081fddba, 0x081fddd0, 0x081fddd6, 0x081fdde2, 0x081fddf0, 0x081fddfa, 0x081fddfe, 0x081fde08, 0x081fde0c, 0x081fde16, 0x081fde1a, 0x081fde26. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81fdd88, 0x81fdd8c, 0x81fdd90, 0x81fdd96, 0x81fdda0, 0x81fdda2, 0x81fddd0, 0x81fddd6, 0x81fdde2, 0x81fddfa, 0x81fddfe, 0x81fde08, 0x81fde26; gating: 0x81fdd52: argument r3; callee return (target 0x8221b84, site 0x81fdd24); 0x81fdd5c: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); 0x81fdd6a: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); 0x81fdd88: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fdd8c: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fdd90: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fdd96: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fdda0: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fdda2: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); callee return (target 0x82955e0, site 0x81fdd9c); 0x81fddb0: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fddb6: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fddba: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fddd0: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fddd6: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fdde2: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); callee return (target 0x81fde74, site 0x81fddda); 0x81fddf0: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fddfa: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fddfe: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fde08: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); callee return (target 0x81fde74, site 0x81fddda); 0x81fde0c: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fde16: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fde1a: argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); 0x81fde26: argument r3; callee return (target 0x8221b84, site 0x81fdd24)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x081fde54": {
    "address": 136306260,
@@ -31253,7 +31267,14 @@
    "name": null,
    "size": 342,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 26/35 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081fdeaa, 0x081fdecc, 0x081fded2, 0x081fdedc, 0x081fdee2, 0x081fdeec, 0x081fdef0, 0x081fdef8, 0x081fdf04, 0x081fdf08, 0x081fdf0e, 0x081fdf12, 0x081fdf16, 0x081fdf1c, 0x081fdf2a, 0x081fdf30, 0x081fdf42, 0x081fdf46, 0x081fdf48, 0x081fdf50, 0x081fdf5e, 0x081fdf66, 0x081fdf76, 0x081fdf8e, 0x081fdfa6, 0x081fdfbe. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81fdeaa, 0x81fdecc, 0x81fded2, 0x81fdedc, 0x81fdee2, 0x81fdeec, 0x81fdef0, 0x81fdef8, 0x81fdf04, 0x81fdf08, 0x81fdf0e, 0x81fdf12, 0x81fdf16, 0x81fdf1c, 0x81fdf2a, 0x81fdf30, 0x81fdf42, 0x81fdf46, 0x81fdf48, 0x81fdf50, 0x81fdf5e, 0x81fdf66, 0x81fdf76, 0x81fdf8e, 0x81fdfa6, 0x81fdfbe; gating: 0x81fdeaa: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); 0x81fdecc: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); 0x81fded2: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); 0x81fdedc: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); 0x81fdee2: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); 0x81fdeec: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); 0x81fdef0: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; 0x81fdef8: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; 0x81fdf04: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; 0x81fdf08: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; 0x81fdf0e: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); 0x81fdf12: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); 0x81fdf16: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); 0x81fdf1c: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); memory content at 0x14231efc (pokeable); 0x81fdf2a: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; 0x81fdf30: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); memory content at 0x14231efc (pokeable); 0x81fdf42: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); 0x81fdf46: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; argument r2; memory content at 0x14231efd (pokeable); memory content at 0x14231efc (pokeable); 0x81fdf48: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; 0x81fdf50: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; callee return (target 0x820204c, site 0x81fdf48); 0x81fdf5e: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; callee return (target 0x820204c, site 0x81fdf48); callee return (target 0x829552c, site 0x81fdf54); 0x81fdf66: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; callee return (target 0x820204c, site 0x81fdf48); callee return (target 0x829552c, site 0x81fdf54); 0x81fdf76: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; constant-folded condition; callee return (target 0x829552c, site 0x81fdfb4); 0x81fdf8e: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; memory content (seeded, address not constant); constant-folded condition; callee return (target 0x820204c, site 0x81fdf48); callee return (target 0x829552c, site 0x81fdf54); 0x81fdfa6: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; constant-folded condition; 0x81fdfbe: callee return (target 0x81ff37c, site 0x81fde7e); argument r1; constant-folded condition; callee return (target 0x829552c, site 0x81fdfb4)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x081fdff0": {
    "address": 136306672,
@@ -31623,7 +31644,14 @@
    "name": null,
    "size": 362,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 6/21 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081fe8d2, 0x081fe93c, 0x081fe958, 0x081fe960, 0x081fe96e, 0x081fe9fe. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81fe93c, 0x81fe958, 0x81fe960, 0x81fe96e; gating: 0x81fe8d2: argument r1; callee return (target 0x81fdff0, site 0x81fe8be); 0x81fe93c: argument r1; unknown provenance; 0x81fe958: argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); 0x81fe960: argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); 0x81fe96e: argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); callee return (target 0x81fdff0, site 0x81fe964); 0x81fe9fe: argument r1; unknown provenance; constant-folded condition; callee return (target 0x820c214, site 0x81fe99c)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x081fea20": {
    "address": 136309280,
@@ -32171,7 +32199,14 @@
    "name": null,
    "size": 316,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 5/23 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081ff3fe, 0x081ff44a, 0x081ff458, 0x081ff47a, 0x081ff4fc. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81ff458, 0x81ff47a, 0x81ff4fc; gating: 0x81ff3fe: argument r0; callee return (target 0x820c214, site 0x81ff3f6); 0x81ff44a: argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); callee return (target 0x81fed7c, site 0x81ff442); 0x81ff458: argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); 0x81ff47a: argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); constant-folded condition; 0x81ff4fc: argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); constant-folded condition; memory content at 0x14231f50 (pokeable); memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x081ff53c": {
    "address": 136312124,
@@ -32352,7 +32387,14 @@
    "name": null,
    "size": 378,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 13/26 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081ff922, 0x081ff930, 0x081ff990, 0x081ff99e, 0x081ff9b2, 0x081ff9c4, 0x081ff9da, 0x081ff9e2, 0x081ff9f4, 0x081ffa1a, 0x081ffa32, 0x081ffa44, 0x081ffa4e. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81ff9c4, 0x81ffa1a, 0x81ffa44; gating: 0x81ff922: argument r0; callee return (target 0x820c214, site 0x81ff91a); 0x81ff930: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); 0x81ff990: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); 0x81ff99e: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ff9b2: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa); 0x81ff9c4: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa); 0x81ff9da: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ff9e2: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ff9f4: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa1a: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa32: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa44: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa4e: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x081ffaac": {
    "address": 136313516,
@@ -32402,7 +32444,16 @@
    "name": null,
    "size": 200,
    "source": "src/unassigned/cluster_081f8000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081ffb0c__081ffb0c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 15/15 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x081ffbf0": {
    "address": 136313840,
@@ -32853,7 +32904,14 @@
    "name": null,
    "size": 410,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 26/32 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082012c4, 0x082012de, 0x082012e6, 0x082012f0, 0x082012fe, 0x08201302, 0x0820130e, 0x08201312, 0x08201342, 0x08201346, 0x08201352, 0x0820135c, 0x08201366, 0x08201380, 0x08201398, 0x0820139e, 0x082013aa, 0x082013b6, 0x082013ce, 0x082013d2, 0x082013ea, 0x082013ee, 0x08201404, 0x08201408, 0x0820140c, 0x08201418. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82012c4, 0x82012de, 0x82012e6, 0x82012f0, 0x82012fe, 0x8201302, 0x820130e, 0x8201312, 0x8201342, 0x8201346, 0x8201352, 0x820135c, 0x8201366, 0x8201380, 0x8201398, 0x820139e, 0x82013aa, 0x82013b6, 0x82013ce, 0x82013d2, 0x82013ea, 0x82013ee, 0x8201404, 0x8201408, 0x820140c; gating: 0x82012c4: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); 0x82012de: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); 0x82012e6: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x82012f0: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x82012fe: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x8201302: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x820130e: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x8201312: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x8201342: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x8201346: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x8201352: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x81fdb00, site 0x82012de); 0x820135c: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); 0x8201366: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); 0x8201380: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); 0x8201398: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); 0x820139e: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); 0x82013aa: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); 0x82013b6: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); 0x82013ce: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); callee return (target 0x820c214, site 0x82013c8); 0x82013d2: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); callee return (target 0x820c214, site 0x82013c8); 0x82013ea: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); callee return (target 0x820c214, site 0x82013c8); callee return (target 0x820c214, site 0x82013e4); 0x82013ee: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); callee return (target 0x820c214, site 0x82013c8); callee return (target 0x820c214, site 0x82013e4); 0x8201404: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); callee return (target 0x820c214, site 0x82013c8); callee return (target 0x820c214, site 0x82013e4); callee return (target 0x820c214, site 0x82013fe); 0x8201408: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); callee return (target 0x820c214, site 0x8201392); callee return (target 0x820c214, site 0x82013c8); callee return (target 0x820c214, site 0x82013e4); callee return (target 0x820c214, site 0x82013fe); 0x820140c: callee return (target 0x8309830, site 0x820128c); memory content (seeded, address not constant); callee return (target 0x820c214, site 0x82012d6); callee return (target 0x820c214, site 0x8201378); 0x8201418: callee return (target 0x8309830, site 0x820128c)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0820145c": {
    "address": 136320092,
@@ -32874,7 +32932,16 @@
    "name": null,
    "size": 218,
    "source": "src/unassigned/cluster_08200000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_cm_atci_addr_internal_handler__0820145c.c",
+    "proof": "semantic PASS (gcc13@-Os): 108 seeded input cases (20 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 108 case(s) (not gated, see model note)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 17/17 blocks over the verify_band coverage case set (119 completed runs); extended differential: 108 seeded input cases (20 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 108 case(s) (not gated, see model note)"
+   }
   },
   "0x082016f0": {
    "address": 136320752,
@@ -38572,7 +38639,16 @@
    "name": null,
    "size": 282,
    "source": "src/unassigned/cluster_08208000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_test_send__0820cc20.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (12/12 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 12/12 blocks (verify_band set + steered runs, 26 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x0820cd7c": {
    "address": 136367484,
@@ -42242,7 +42318,14 @@
    "name": null,
    "size": 328,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 26/30 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08213926, 0x08213946, 0x0821394a, 0x08213952, 0x0821396e, 0x08213970, 0x08213972, 0x0821399a, 0x082139a0, 0x082139a6, 0x082139ae, 0x082139ba, 0x082139ca, 0x082139ea, 0x082139ec, 0x082139fa, 0x082139fe, 0x08213a02, 0x08213a06, 0x08213a0e, 0x08213a12, 0x08213a16, 0x08213a20, 0x08213a24, 0x08213a38, 0x08213a44. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8213952, 0x821396e, 0x82139fa, 0x82139fe, 0x8213a02, 0x8213a06, 0x8213a38; gating: 0x8213926: argument r0; 0x8213946: argument r0; callee return (target 0x81fdb00, site 0x821391a); 0x821394a: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213952: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x821396e: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213970: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213972: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x821399a: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x82139a0: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; 0x82139a6: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); 0x82139ae: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); 0x82139ba: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); 0x82139ca: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); 0x82139ea: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; 0x82139ec: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; callee return (target 0x820e492, site 0x821397a); 0x82139fa: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x82139fe: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a02: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a06: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a0e: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a12: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a16: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); 0x8213a20: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); 0x8213a24: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); 0x8213a38: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08); 0x8213a44: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08213b1c": {
    "address": 136395548,
@@ -42269,7 +42352,16 @@
    "name": null,
    "size": 180,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08213b1c__08213b1c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (16/16 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 7 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 16/16 blocks (verify_band set + steered runs, 97 steered coverage runs); steered differential: 7 compared cases"
+   }
   },
   "0x08213be0": {
    "address": 136395744,
@@ -42421,7 +42513,16 @@
    "name": null,
    "size": 152,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08214200__08214200.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (14/14 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 18 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 14/14 blocks (verify_band set + steered runs, 340 steered coverage runs); steered differential: 18 compared cases"
+   }
   },
   "0x082142ac": {
    "address": 136397484,
@@ -43449,7 +43550,14 @@
    "name": null,
    "size": 130,
    "source": "src/unassigned/cluster_08210000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 7/21 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08216ba2, 0x08216ba6, 0x08216ba8, 0x08216bba, 0x08216bc2, 0x08216bce, 0x08216bd2. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8216ba2, 0x8216ba6, 0x8216ba8, 0x8216bba, 0x8216bc2, 0x8216bce, 0x8216bd2; gating: 0x8216ba2: memory content (seeded, address not constant); 0x8216ba6: memory content (seeded, address not constant); 0x8216ba8: memory content (seeded, address not constant); 0x8216bba: memory content (seeded, address not constant); 0x8216bc2: memory content (seeded, address not constant); 0x8216bce: memory content (seeded, address not constant); 0x8216bd2: memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08216c04": {
    "address": 136408068,
@@ -44432,7 +44540,14 @@
    "name": null,
    "size": 312,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 30/64 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082186f2, 0x082186f8, 0x082186fc, 0x08218702, 0x08218706, 0x0821870c, 0x08218712, 0x08218716, 0x0821871c, 0x08218722, 0x08218728, 0x0821872e, 0x0821876e, 0x08218774, 0x0821877c, 0x08218792, 0x082187d2, 0x08218830, 0x08218838, 0x0821883c, 0x08218842, 0x0821884a, 0x08218850, 0x08218856, 0x0821885c, 0x08218864, 0x0821886a, 0x08218870, 0x08218876, 0x0821887c. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82186f2, 0x82186f8, 0x82186fc, 0x8218702, 0x8218706, 0x821870c, 0x8218712, 0x8218716, 0x821871c, 0x8218722, 0x8218728, 0x821872e, 0x821876e, 0x8218774, 0x821877c, 0x8218792, 0x82187d2, 0x8218830, 0x8218838, 0x821883c, 0x8218842, 0x821884a, 0x8218850, 0x8218856, 0x821885c, 0x8218864, 0x821886a, 0x8218870, 0x8218876, 0x821887c; gating: 0x82186f2: argument r1; 0x82186f8: argument r1; 0x82186fc: argument r1; constant-folded condition; 0x8218702: argument r1; constant-folded condition; memory content at 0x14233360 (pokeable); 0x8218706: argument r1; constant-folded condition; memory content at 0x14233360 (pokeable); 0x821870c: argument r1; 0x8218712: argument r1; 0x8218716: argument r1; constant-folded condition; 0x821871c: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); 0x8218722: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); memory content at 0x14233360 (pokeable); 0x8218728: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); memory content at 0x14233360 (pokeable); memory content (seeded, address not constant); 0x821872e: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); 0x821876e: argument r1; memory content at 0x142333a8 (pokeable); 0x8218774: argument r1; memory content at 0x142333a8 (pokeable); memory content at 0x142333b0 (pokeable); 0x821877c: argument r1; memory content at 0x142333a8 (pokeable); memory content at 0x142333b0 (pokeable); memory content at 0x14233174 (pokeable); 0x8218792: argument r1; constant-folded condition; 0x82187d2: argument r1; constant-folded condition; memory content at 0x142333a8 (pokeable); callee return (target 0x83056a8, site 0x82187cc); 0x8218830: argument r1; 0x8218838: argument r1; 0x821883c: argument r1; constant-folded condition; 0x8218842: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); 0x821884a: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); 0x8218850: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); memory content at 0x14233360 (pokeable); 0x8218856: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); 0x821885c: argument r1; 0x8218864: argument r1; 0x821886a: argument r1; constant-folded condition; 0x8218870: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); 0x8218876: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable); memory content at 0x14233360 (pokeable); 0x821887c: argument r1; constant-folded condition; memory content at 0x142333e4 (pokeable)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08218890": {
    "address": 136415376,
@@ -45145,7 +45260,14 @@
    "name": null,
    "size": 186,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0821985e, 0x08219872, 0x08219898. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x821985e, 0x8219872, 0x8219898; gating: 0x821985e: memory content (seeded, address not constant); 0x8219872: memory content (seeded, address not constant); 0x8219898: memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082198f4": {
    "address": 136419572,
@@ -46654,7 +46776,16 @@
    "name": null,
    "size": 204,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821c3f4__0821c3f4.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (13/13 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 13/13 blocks (verify_band set + steered runs, 49 steered coverage runs); steered differential: 17 compared cases"
+   }
   },
   "0x0821c4d8": {
    "address": 136430808,
@@ -46901,7 +47032,14 @@
    "name": null,
    "size": 392,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 13/25 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0821d806, 0x0821d820, 0x0821d840, 0x0821d84e, 0x0821d864, 0x0821d868, 0x0821d88a, 0x0821d88e, 0x0821d89a, 0x0821d8a6, 0x0821d8d0, 0x0821d8de, 0x0821d928. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x821d806, 0x821d8d0; gating: 0x821d806: argument r2; 0x821d820: argument r2; callee return (target 0x821d780, site 0x821d7fc); 0x821d840: argument r2; argument r3; argument r1; 0x821d84e: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); 0x821d864: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); 0x821d868: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); 0x821d88a: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); 0x821d88e: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); 0x821d89a: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); callee return (target 0x82186b8, site 0x821d892); 0x821d8a6: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); callee return (target 0x82186b8, site 0x821d892); 0x821d8d0: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); callee return (target 0x82186b8, site 0x821d892); memory content (seeded, address not constant); 0x821d8de: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948); callee return (target 0x82186b8, site 0x821d892); memory content (seeded, address not constant); 0x821d928: argument r2; argument r3; argument r1; callee return (target 0x82186b8, site 0x821d844); callee return (target 0x82186b8, site 0x821d948)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0821d97c": {
    "address": 136436092,
@@ -47230,7 +47368,16 @@
    "name": null,
    "size": 200,
    "source": "src/unassigned/cluster_08218000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0821e390__0821e390.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (12/12 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 12/12 blocks (verify_band set + steered runs, 299 steered coverage runs); steered differential: 17 compared cases"
+   }
   },
   "0x0821e5dc": {
    "address": 136439260,
@@ -49576,7 +49723,16 @@
    "name": null,
    "size": 158,
    "source": "src/unassigned/cluster_08220000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08221b9c__08221b9c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (12/12 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 12/12 blocks (verify_band set + steered runs, 4 steered coverage runs); steered differential: 16 compared cases"
+   }
   },
   "0x08221c60": {
    "address": 136453216,
@@ -70452,7 +70608,14 @@
    "name": null,
    "size": 228,
    "source": "src/unassigned/cluster_08250000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 29/42 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082512da, 0x08251316, 0x0825131c, 0x0825136e, 0x08251372, 0x0825137c, 0x0825138a, 0x08251390, 0x0825139c, 0x082513ae, 0x082513be, 0x082513ca, 0x082513e4, 0x082513e6, 0x082513ea, 0x082513f6, 0x082513fa, 0x08251402, 0x08251408, 0x0825140c, 0x08251412, 0x08251416, 0x0825142a, 0x08251430, 0x08251436, 0x0825143c, 0x08251446, 0x0825144c, 0x0825145a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82513ea, 0x8251402, 0x8251408, 0x825140c, 0x8251412, 0x8251416, 0x825142a, 0x8251430, 0x8251436, 0x825143c, 0x8251446, 0x825144c, 0x825145a; gating: 0x82512da: argument r1; argument r2; 0x8251316: argument r1; argument r2; 0x825131c: argument r1; argument r2; 0x825136e: argument r1; argument r3; callee return (target 0x82536b0, site 0x8251384); 0x8251372: argument r1; argument r3; callee return (target 0x82536b0, site 0x8251384); 0x825137c: argument r1; argument r3; 0x825138a: argument r1; 0x8251390: argument r1; argument r2; 0x825139c: argument r1; argument r2; 0x82513ae: argument r1; argument r2; memory content (seeded, address not constant); 0x82513be: argument r1; argument r2; 0x82513ca: argument r1; argument r2; 0x82513e4: argument r1; argument r2; memory content (seeded, address not constant); 0x82513e6: argument r1; argument r2; memory content (seeded, address not constant); 0x82513ea: argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition; 0x82513f6: argument r1; argument r2; memory content (seeded, address not constant); 0x82513fa: argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition; 0x8251402: argument r1; 0x8251408: argument r1; argument r2; 0x825140c: argument r1; argument r2; argument r3; 0x8251412: argument r1; argument r2; argument r3; memory content (seeded, address not constant); 0x8251416: argument r1; argument r2; argument r3; memory content (seeded, address not constant); 0x825142a: argument r1; 0x8251430: argument r1; argument r2; 0x8251436: argument r1; argument r2; memory content (seeded, address not constant); 0x825143c: argument r1; argument r2; memory content (seeded, address not constant); 0x8251446: argument r1; argument r2; memory content (seeded, address not constant); 0x825144c: argument r1; argument r2; memory content (seeded, address not constant); 0x825145a: argument r1; argument r2; memory content (seeded, address not constant); callee return (target 0x81ff2dc, site 0x8251452)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08251738": {
    "address": 136648504,
@@ -88274,7 +88437,16 @@
    "name": null,
    "size": 168,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827117c__0827117c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (18/18 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 19 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 18/18 blocks (verify_band set + steered runs, 350 steered coverage runs); steered differential: 19 compared cases"
+   }
   },
   "0x08271234": {
    "address": 136778292,
@@ -88336,7 +88508,14 @@
    "name": null,
    "size": 462,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 19/31 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082712a6, 0x082712c0, 0x082712da, 0x08271314, 0x08271324, 0x0827133c, 0x08271358, 0x0827136a, 0x08271370, 0x0827137e, 0x08271384, 0x08271390, 0x08271398, 0x0827139e, 0x082713a4, 0x082713cc, 0x082713de, 0x08271428, 0x08271444. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82712a6, 0x82712c0, 0x82712da; gating: 0x82712a6: argument r0; flags set outside analysed span; memory content (seeded, address not constant); 0x82712c0: argument r0; flags set outside analysed span; memory content (seeded, address not constant); 0x82712da: argument r0; flags set outside analysed span; memory content (seeded, address not constant); 0x8271314: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); 0x8271324: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x827133c: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x8271358: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x827136a: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x8271370: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x827137e: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x8271384: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x8271390: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x8271398: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); memory content at 0x14241648 (pokeable); 0x827139e: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); 0x82713a4: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); memory content at 0x14241648 (pokeable); 0x82713cc: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x82713c2); 0x82713de: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x82713c2); 0x8271428: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x82713c2); callee return (target 0x826bfb0, site 0x8271420); 0x8271444: argument r0; flags set outside analysed span; callee return (target 0x8281a24, site 0x82712fc); callee return (target 0x82828f4, site 0x827131c); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x82713c2); callee return (target 0x826bfb0, site 0x8271420)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08271488": {
    "address": 136778888,
@@ -88606,7 +88785,16 @@
    "name": null,
    "size": 168,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08271a3c__08271a3c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (15/15 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 15/15 blocks (verify_band set + steered runs, 293 steered coverage runs); steered differential: 17 compared cases"
+   }
   },
   "0x08271b04": {
    "address": 136780548,
@@ -88639,7 +88827,16 @@
    "name": null,
    "size": 422,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_le_scan_param_proc__08271b04.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (15/15 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 18 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard. Frame-address caveat: in 6 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, constant delta 0x420.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 15/15 blocks (verify_band set + steered runs, 145 steered coverage runs); steered differential: 18 compared cases"
+   }
   },
   "0x08271cdc": {
    "address": 136781020,
@@ -88967,7 +89164,14 @@
    "name": null,
    "size": 206,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 10/19 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827245e, 0x08272464, 0x0827248e, 0x08272496, 0x08272498, 0x082724a0, 0x082724b2, 0x082724ba, 0x082724c2, 0x082724ca. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827245e, 0x8272464, 0x827248e, 0x8272496, 0x8272498, 0x82724a0, 0x82724b2, 0x82724ba, 0x82724c2, 0x82724ca; gating: 0x827245e: argument r1; 0x8272464: argument r1; 0x827248e: argument r1; 0x8272496: argument r1; 0x8272498: argument r1; callee return (target 0x8281a7a, site 0x8272450); 0x82724a0: argument r1; callee return (target 0x8281a7a, site 0x8272450); memory content at 0x14241648 (pokeable); 0x82724b2: argument r1; callee return (target 0x8281a7a, site 0x8272450); memory content at 0x14241648 (pokeable); 0x82724ba: argument r1; callee return (target 0x8281a7a, site 0x8272450); 0x82724c2: argument r1; 0x82724ca: argument r1",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08272514": {
    "address": 136783124,
@@ -89024,7 +89228,14 @@
    "name": null,
    "size": 298,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 5/20 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08272834, 0x08272838, 0x08272862, 0x0827286e, 0x08272876. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827286e, 0x8272876; gating: 0x8272834: argument r0; memory content (seeded, address not constant); argument r1; memory content at 0x14241648 (pokeable); 0x8272838: argument r0; memory content (seeded, address not constant); argument r1; memory content at 0x14241648 (pokeable); 0x8272862: argument r0; memory content (seeded, address not constant); 0x827286e: argument r0; memory content (seeded, address not constant); 0x8272876: argument r0; memory content (seeded, address not constant); memory content at 0x14241430 (pokeable)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082728c4": {
    "address": 136784068,
@@ -89049,7 +89260,14 @@
    "name": null,
    "size": 186,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/13 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827297a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827297a; gating: 0x827297a: argument r1; memory content (seeded, address not constant); memory content at 0x14241648 (pokeable)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082729a4": {
    "address": 136784292,
@@ -89099,7 +89317,14 @@
    "name": null,
    "size": 270,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 13/25 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08272b12, 0x08272b18, 0x08272b1e, 0x08272b24, 0x08272b28, 0x08272b2e, 0x08272b42, 0x08272b48, 0x08272b4c, 0x08272b5e, 0x08272b7c, 0x08272b84, 0x08272b96. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8272b12, 0x8272b18, 0x8272b1e, 0x8272b24, 0x8272b28, 0x8272b2e, 0x8272b42, 0x8272b48, 0x8272b4c, 0x8272b5e, 0x8272b7c, 0x8272b84, 0x8272b96; gating: 0x8272b12: argument r3; argument r1; 0x8272b18: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); 0x8272b1e: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; 0x8272b24: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2; 0x8272b28: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; 0x8272b2e: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); 0x8272b42: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); 0x8272b48: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); argument r2; 0x8272b4c: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); 0x8272b5e: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); callee return (target 0x826c668, site 0x8272b54); 0x8272b7c: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2; 0x8272b84: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2; 0x8272b96: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08272bdc": {
    "address": 136784860,
@@ -89124,7 +89349,14 @@
    "name": null,
    "size": 204,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 8/23 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08272bf8, 0x08272bfc, 0x08272c16, 0x08272c24, 0x08272c50, 0x08272c52, 0x08272c92, 0x08272ca6. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8272c16, 0x8272c24; gating: 0x8272bf8: argument r1; argument r2; 0x8272bfc: argument r1; argument r2; 0x8272c16: argument r1; flags set outside analysed span; memory content (seeded, address not constant); 0x8272c24: argument r1; flags set outside analysed span; memory content (seeded, address not constant); 0x8272c50: argument r1; argument r2; memory content at 0x14241640 (pokeable); 0x8272c52: argument r1; argument r2; memory content at 0x14241640 (pokeable); 0x8272c92: argument r1; argument r2; memory content at 0x14241640 (pokeable); 0x8272ca6: argument r1; argument r2; memory content at 0x14241640 (pokeable); callee return (target 0x82745ac, site 0x8272c9c)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08272cd4": {
    "address": 136785108,
@@ -89321,7 +89553,14 @@
    "name": null,
    "size": 384,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 22/35 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082738fc, 0x08273904, 0x0827390e, 0x08273914, 0x0827392e, 0x08273932, 0x08273942, 0x0827394a, 0x08273950, 0x0827396a, 0x0827396c, 0x08273974, 0x0827399a, 0x0827399c, 0x082739a2, 0x082739c0, 0x082739c2, 0x082739c8, 0x082739e6, 0x082739f2, 0x082739f4, 0x08273a10. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8273904, 0x827390e, 0x8273914, 0x827392e, 0x8273950, 0x827396a, 0x827396c, 0x8273974, 0x827399a, 0x827399c, 0x82739a2, 0x82739c0, 0x82739c2, 0x82739c8, 0x82739e6, 0x8273a10; gating: 0x82738fc: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); 0x8273904: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x827390e: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x8273914: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x827392e: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x8273932: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; 0x8273942: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); 0x827394a: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); 0x8273950: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); memory content (seeded, address not constant); 0x827396a: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); memory content (seeded, address not constant); 0x827396c: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273938); 0x8273974: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); 0x827399a: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x827399c: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739a2: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739c0: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739c2: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739c8: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739e6: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; memory content (seeded, address not constant); 0x82739f2: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739f4: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; 0x8273a10: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08273a44": {
    "address": 136788548,
@@ -89347,7 +89586,14 @@
    "name": null,
    "size": 232,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: extended differential FAIL; uncovered blocks: 0x08273aa0, 0x08273ae8, 0x08273aec, 0x08273b0e, 0x08273b12, 0x08273b18, 0x08273b1a, 0x08273b1e, 0x08273b22, 0x08273b28. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8273aa0, 0x8273aec, 0x8273b18, 0x8273b1a, 0x8273b22, 0x8273b28; gating: 0x8273aa0: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); 0x8273ae8: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); 0x8273aec: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); 0x8273b0e: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8); 0x8273b12: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8); 0x8273b18: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8); 0x8273b1a: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8); 0x8273b1e: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8); 0x8273b22: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8); 0x8273b28: argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08273b50": {
    "address": 136788816,
@@ -89611,7 +89857,14 @@
    "name": null,
    "size": 420,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 21/38 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827443e, 0x08274458, 0x0827445c, 0x08274462, 0x08274468, 0x08274478, 0x08274498, 0x0827449e, 0x082744b8, 0x082744c4, 0x082744ca, 0x082744ec, 0x082744f2, 0x082744fe, 0x08274502, 0x08274508, 0x08274522, 0x08274528, 0x0827453a, 0x08274554, 0x08274560. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82744ec, 0x82744f2, 0x8274522, 0x8274528, 0x827453a, 0x8274554, 0x8274560; gating: 0x827443e: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); 0x8274458: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x827445c: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274462: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274468: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274478: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274498: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x827449e: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x82744b8: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); callee return (target 0x826c668, site 0x82744ae); 0x82744c4: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x82744ca: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x82744ec: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x82744f2: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x82744fe: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274502: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274508: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274522: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274528: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x827453a: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274554: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274560: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082745ac": {
    "address": 136791468,
@@ -89630,7 +89883,14 @@
    "name": null,
    "size": 456,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 40/43 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082745c6, 0x082745d8, 0x082745e4, 0x082745ee, 0x082745f0, 0x082745f6, 0x08274602, 0x0827460a, 0x0827460e, 0x0827461c, 0x0827462c, 0x08274648, 0x0827465a, 0x08274668, 0x0827466e, 0x08274676, 0x0827467e, 0x08274688, 0x08274694, 0x0827469e, 0x082746a8, 0x082746b4, 0x082746bc, 0x082746e0, 0x08274704, 0x0827470a, 0x0827470e, 0x08274712, 0x08274718, 0x0827471c, 0x08274726, 0x08274730, 0x0827473c, 0x08274740, 0x08274746, 0x0827474c, 0x08274750, 0x08274752, 0x0827475c, 0x0827475e. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82745c6, 0x82745d8, 0x82745e4, 0x82745ee, 0x82745f0, 0x82745f6, 0x8274602, 0x827460a, 0x827460e, 0x827461c, 0x827462c, 0x8274648, 0x827465a, 0x8274668, 0x827466e, 0x8274676, 0x827467e, 0x8274688, 0x8274694, 0x827469e, 0x82746a8, 0x82746b4, 0x82746bc, 0x82746e0, 0x8274704, 0x827470a, 0x827470e, 0x8274712, 0x8274718, 0x827471c, 0x8274726, 0x8274730, 0x827473c, 0x8274740, 0x8274746, 0x827474c, 0x8274750, 0x8274752, 0x827475c, 0x827475e; gating: 0x82745c6: constant-folded condition; 0x82745d8: constant-folded condition; 0x82745e4: constant-folded condition; callee return (target 0x8273bcc, site 0x82745de); 0x82745ee: constant-folded condition; callee return (target 0x8273bcc, site 0x82745de); 0x82745f0: constant-folded condition; callee return (target 0x8273bcc, site 0x82745de); 0x82745f6: constant-folded condition; 0x8274602: constant-folded condition; callee return (target 0x8273bcc, site 0x82745fc); 0x827460a: constant-folded condition; callee return (target 0x8273bcc, site 0x8274614); 0x827460e: constant-folded condition; 0x827461c: constant-folded condition; callee return (target 0x8273bcc, site 0x82745fc); 0x827462c: constant-folded condition; 0x8274648: constant-folded condition; callee return (target 0x8273bcc, site 0x827463e); 0x827465a: constant-folded condition; callee return (target 0x8273bcc, site 0x827463e); 0x8274668: constant-folded condition; callee return (target 0x8273bcc, site 0x827463e); 0x827466e: constant-folded condition; callee return (target 0x8273bcc, site 0x827463e); 0x8274676: constant-folded condition; callee return (target 0x8273bcc, site 0x827463e); 0x827467e: constant-folded condition; 0x8274688: constant-folded condition; argument r0; 0x8274694: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x827469e: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x82746a8: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x82746b4: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x82746bc: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x82746e0: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); 0x8274704: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); 0x827470a: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); 0x827470e: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); 0x8274712: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); 0x8274718: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x827471c: constant-folded condition; argument r0; 0x8274726: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x8274730: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x827473c: constant-folded condition; argument r0; memory content (seeded, address not constant); 0x8274740: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); 0x8274746: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); unknown provenance; 0x827474c: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); unknown provenance; 0x8274750: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); unknown provenance; 0x8274752: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); unknown provenance; 0x827475c: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); unknown provenance; 0x827475e: constant-folded condition; argument r0; memory content (seeded, address not constant); callee return (target 0x8273bcc, site 0x82746d6); unknown provenance",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08274788": {
    "address": 136791944,
@@ -89686,7 +89946,14 @@
    "name": null,
    "size": 392,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 15/26 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08274a8a, 0x08274a9a, 0x08274b3c, 0x08274b40, 0x08274b44, 0x08274b7e, 0x08274b8c, 0x08274b90, 0x08274b96, 0x08274b9a, 0x08274ba0, 0x08274ba4, 0x08274baa, 0x08274bae, 0x08274bb4. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8274a8a, 0x8274a9a, 0x8274b3c, 0x8274b40, 0x8274b44, 0x8274b7e, 0x8274b8c, 0x8274b90, 0x8274b96, 0x8274b9a, 0x8274ba0, 0x8274ba4, 0x8274baa, 0x8274bae, 0x8274bb4; gating: 0x8274a8a: memory content (seeded, address not constant); 0x8274a9a: memory content (seeded, address not constant); 0x8274b3c: memory content (seeded, address not constant); 0x8274b40: memory content (seeded, address not constant); 0x8274b44: memory content (seeded, address not constant); 0x8274b7e: memory content (seeded, address not constant); argument r2; 0x8274b8c: memory content (seeded, address not constant); 0x8274b90: memory content (seeded, address not constant); 0x8274b96: memory content (seeded, address not constant); 0x8274b9a: memory content (seeded, address not constant); 0x8274ba0: memory content (seeded, address not constant); 0x8274ba4: memory content (seeded, address not constant); 0x8274baa: memory content (seeded, address not constant); 0x8274bae: memory content (seeded, address not constant); 0x8274bb4: memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08274bc8": {
    "address": 136793032,
@@ -90401,7 +90668,16 @@
    "name": null,
    "size": 152,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082753e4__082753e4.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (9/9 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 9/9 blocks (verify_band set + steered runs, 18 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x082754a0": {
    "address": 136795296,
@@ -90427,7 +90703,14 @@
    "name": null,
    "size": 232,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: extended differential FAIL; uncovered blocks: 0x082754de, 0x0827556e. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827556e; gating: 0x82754de: argument r1; flags set outside analysed span; argument r0; 0x827556e: argument r1; flags set outside analysed span; argument r0; callee return (target 0x8281ef2, site 0x82754fa); memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082755bc": {
    "address": 136795580,
@@ -90452,7 +90735,16 @@
    "name": null,
    "size": 144,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082755bc__082755bc.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (10/10 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 18 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 10/10 blocks (verify_band set + steered runs, 97 steered coverage runs); steered differential: 18 compared cases"
+   }
   },
   "0x08275654": {
    "address": 136795732,
@@ -90526,7 +90818,16 @@
    "name": null,
    "size": 128,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827570c__0827570c.c",
+    "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   }
   },
   "0x082757a0": {
    "address": 136796064,
@@ -90761,7 +91062,14 @@
    "name": null,
    "size": 308,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 9/23 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08275daa, 0x08275db0, 0x08275db6, 0x08275dc6, 0x08275dcc, 0x08275e12, 0x08275e6c, 0x08275e72, 0x08275eac. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8275db0, 0x8275db6, 0x8275dc6; gating: 0x8275daa: callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); 0x8275db0: callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant); 0x8275db6: callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant); 0x8275dc6: callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant); 0x8275dcc: callee return (target 0x8275274, site 0x8275d8c); callee return (target 0x8274ef8, site 0x8275da2); memory content (seeded, address not constant); 0x8275e12: callee return (target 0x8275274, site 0x8275d8c); memory content (seeded, address not constant); memory content at 0x142416a4 (pokeable); 0x8275e6c: callee return (target 0x8275274, site 0x8275d8c); memory content (seeded, address not constant); memory content at 0x142416a4 (pokeable); memory content at 0x1424168c (pokeable); 0x8275e72: callee return (target 0x8275274, site 0x8275d8c); memory content (seeded, address not constant); memory content at 0x142416a4 (pokeable); memory content at 0x1424168c (pokeable); 0x8275eac: callee return (target 0x8275274, site 0x8275d8c); memory content (seeded, address not constant); memory content at 0x142416a4 (pokeable); memory content at 0x1424168c (pokeable); memory content at 0x14241698 (pokeable)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08275ee0": {
    "address": 136797920,
@@ -91383,7 +91691,16 @@
    "name": null,
    "size": 172,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_write_stored_link_key__082772e0.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (6/6 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 6/6 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x082773a4": {
    "address": 136803236,
@@ -91578,7 +91895,16 @@
    "name": null,
    "size": 176,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/gap_write_entry__0827761c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (9/9 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 9/9 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x082776ec": {
    "address": 136804076,
@@ -91856,7 +92182,16 @@
    "name": null,
    "size": 148,
    "source": "src/unassigned/cluster_08270000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_gap_write_local_name__08277b4c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (9/9 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 9/9 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x08277bf4": {
    "address": 136805364,
@@ -92163,7 +92498,14 @@
    "name": null,
    "size": 226,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/15 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08278058, 0x08278084, 0x082780c8, 0x082780e6. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8278058, 0x8278084, 0x82780c8, 0x82780e6; gating: 0x8278058: argument r2; 0x8278084: argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable); 0x82780c8: argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable); callee return (target 0x8295434, site 0x82780be); memory content (seeded, address not constant); 0x82780e6: argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0827811c": {
    "address": 136806684,
@@ -92671,7 +93013,16 @@
    "name": null,
    "size": 222,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/cm_rho_addr_lookup__082789a0.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (16/16 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 7 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 16/16 blocks (verify_band set + steered runs, 25 steered coverage runs); steered differential: 7 compared cases"
+   }
   },
   "0x08278aa0": {
    "address": 136809120,
@@ -92928,7 +93279,14 @@
    "name": null,
    "size": 448,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 5/25 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082792e2, 0x082792fc, 0x0827930e, 0x0827935e, 0x08279430. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827935e, 0x8279430; gating: 0x82792e2: argument r0; argument r2; memory content at 0x142086d1 (pokeable); 0x82792fc: argument r0; argument r2; memory content at 0x142086d1 (pokeable); memory content at 0x142086d4 (pokeable); 0x827930e: argument r0; argument r2; memory content at 0x142086d1 (pokeable); memory content at 0x142086d4 (pokeable); 0x827935e: argument r0; argument r2; memory content at 0x142086d1 (pokeable); callee return (target 0x82828f4, site 0x827931e); constant-folded condition; memory content (seeded, address not constant); 0x8279430: argument r0; memory content at 0x14241548 (pokeable); memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0827946c": {
    "address": 136811628,
@@ -93776,7 +94134,14 @@
    "name": null,
    "size": 376,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 2/23 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827a70a, 0x0827a728. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827a728; gating: 0x827a70a: memory content at 0x832cabc (pokeable); constant-folded condition; memory content at 0x142414b8 (pokeable); 0x827a728: memory content at 0x832cabc (pokeable); constant-folded condition; memory content at 0x142414b8 (pokeable); memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0827a784": {
    "address": 136816516,
@@ -93896,7 +94261,14 @@
    "name": null,
    "size": 258,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 17/31 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827a8c0, 0x0827a8c4, 0x0827a8cc, 0x0827a8d4, 0x0827a8da, 0x0827a8e0, 0x0827a8e8, 0x0827a8ec, 0x0827a8ee, 0x0827a8f4, 0x0827a902, 0x0827a93e, 0x0827a944, 0x0827a954, 0x0827a958, 0x0827a95a, 0x0827a98a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827a8c0, 0x827a8c4, 0x827a8cc, 0x827a8d4, 0x827a8da, 0x827a8e0, 0x827a8e8, 0x827a8ec, 0x827a8ee, 0x827a8f4, 0x827a902, 0x827a93e, 0x827a944, 0x827a954, 0x827a958, 0x827a95a, 0x827a98a; gating: 0x827a8c0: memory content (seeded, address not constant); 0x827a8c4: memory content (seeded, address not constant); 0x827a8cc: memory content (seeded, address not constant); 0x827a8d4: memory content (seeded, address not constant); 0x827a8da: memory content (seeded, address not constant); 0x827a8e0: memory content (seeded, address not constant); 0x827a8e8: memory content (seeded, address not constant); 0x827a8ec: memory content (seeded, address not constant); 0x827a8ee: memory content (seeded, address not constant); 0x827a8f4: memory content (seeded, address not constant); 0x827a902: memory content (seeded, address not constant); 0x827a93e: memory content (seeded, address not constant); 0x827a944: memory content (seeded, address not constant); 0x827a954: memory content (seeded, address not constant); 0x827a958: memory content (seeded, address not constant); 0x827a95a: memory content (seeded, address not constant); 0x827a98a: memory content (seeded, address not constant); callee return (target 0x827c2b0, site 0x827a982)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0827a9b4": {
    "address": 136817076,
@@ -95082,7 +95454,16 @@
    "name": null,
    "size": 282,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0827caa4__0827caa4.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (16/16 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 16/16 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x0827cbd8": {
    "address": 136825816,
@@ -95195,7 +95576,16 @@
    "name": null,
    "size": 146,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_l2cap_rho_get_data__0827cdac.c",
+    "proof": "semantic PASS (gcc13@-Os): 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 15/15 blocks over the verify_band coverage case set (127 completed runs); extended differential: 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)"
+   }
   },
   "0x0827ce58": {
    "address": 136826456,
@@ -95222,7 +95612,14 @@
    "name": null,
    "size": 220,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 1/17 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827cea0. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827cea0; gating: 0x827cea0: argument r1; callee return (target 0x82752bc, site 0x827ce7c); memory content (seeded, address not constant); callee return (target 0x827a318, site 0x827ce96)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0827cf44": {
    "address": 136826692,
@@ -96090,7 +96487,14 @@
    "name": null,
    "size": 330,
    "source": "src/unassigned/cluster_08278000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 15/31 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827e944, 0x0827e952, 0x0827e962, 0x0827e97e, 0x0827e99a, 0x0827e9a0, 0x0827e9ac, 0x0827e9b4, 0x0827e9b8, 0x0827e9c0, 0x0827e9c2, 0x0827e9c6, 0x0827e9cc, 0x0827e9e0, 0x0827e9ea. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827e9e0; gating: 0x827e944: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; 0x827e952: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; 0x827e962: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; 0x827e97e: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; 0x827e99a: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; 0x827e9a0: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); 0x827e9ac: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); memory content at 0x14241538 (pokeable); 0x827e9b4: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); memory content at 0x14241538 (pokeable); callee return (target 0x81fd9f8, site 0x827e9ae); 0x827e9b8: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); memory content at 0x14241538 (pokeable); 0x827e9c0: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); 0x827e9c2: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); 0x827e9c6: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); memory content at 0x14241538 (pokeable); 0x827e9cc: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); 0x827e9e0: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0; memory content (seeded, address not constant); 0x827e9ea: callee return (target 0x81fd750, site 0x827e8e4); memory content at 0x1424154c (pokeable); argument r1; argument r0",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0827ea50": {
    "address": 136833616,
@@ -97489,7 +97893,14 @@
    "name": null,
    "size": 414,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 18/28 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0828235a, 0x08282366, 0x08282378, 0x0828238c, 0x08282396, 0x082823a4, 0x082823b2, 0x082823d0, 0x082823e6, 0x082823fe, 0x08282414, 0x0828241c, 0x08282432, 0x08282440, 0x08282452, 0x08282460, 0x0828246e, 0x0828247a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8282366, 0x8282378, 0x828238c, 0x8282396, 0x82823a4, 0x82823b2, 0x82823d0, 0x82823e6, 0x82823fe, 0x8282414, 0x828241c, 0x8282432, 0x8282440, 0x8282452, 0x8282460, 0x828246e, 0x828247a; gating: 0x828235a: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x8282366: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282378: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x828238c: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; memory content at 0x142418b9 (pokeable); 0x8282396: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823a4: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823b2: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823d0: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823e6: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823fe: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x8282414: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x828241c: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x8282432: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282440: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282452: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282460: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x828246e: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x828247a: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082824b0": {
    "address": 136848560,
@@ -97590,7 +98001,16 @@
    "name": null,
    "size": 128,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082828f4__082828f4.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (7/7 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 7/7 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x0828298c": {
    "address": 136849804,
@@ -97936,7 +98356,16 @@
    "name": null,
    "size": 176,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/bt_timer_rho_update_context__08282e60.c",
+    "proof": "semantic PASS (gcc13@-Os): 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 16/16 blocks over the verify_band coverage case set (125 completed runs); extended differential: 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)"
+   }
   },
   "0x08282f24": {
    "address": 136851236,
@@ -100617,7 +101046,16 @@
    "name": null,
    "size": 172,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08287854__08287854.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (13/13 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 13/13 blocks (verify_band set + steered runs, 25 steered coverage runs); steered differential: 16 compared cases"
+   }
   },
   "0x0828791c": {
    "address": 136870172,
@@ -100657,7 +101095,16 @@
    "name": null,
    "size": 272,
    "source": "src/unassigned/cluster_08280000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08287984__08287984.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (18/18 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 18/18 blocks (verify_band set + steered runs, 28 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x08287ac4": {
    "address": 136870596,
@@ -101246,7 +101693,16 @@
    "name": null,
    "size": 204,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08288a30__08288a30.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (16/16 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 16/16 blocks (verify_band set + steered runs, 121 steered coverage runs); steered differential: 17 compared cases"
+   }
   },
   "0x08288b24": {
    "address": 136874788,
@@ -101355,7 +101811,14 @@
    "name": null,
    "size": 158,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/14 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08288cb0, 0x08288cea, 0x08288cfc. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8288cb0, 0x8288cea; gating: 0x8288cb0: argument r0; memory content (seeded, address not constant); 0x8288cea: argument r0; memory content (seeded, address not constant); constant-folded condition; 0x8288cfc: argument r0; memory content (seeded, address not constant); constant-folded condition; callee return (target 0x827bd10, site 0x8288cf6)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08288dd8": {
    "address": 136875480,
@@ -103696,7 +104159,16 @@
    "name": null,
    "size": 324,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0828c0f8__0828c0f8.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (18/18 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 18/18 blocks (verify_band set + steered runs, 302 steered coverage runs); steered differential: 17 compared cases"
+   }
   },
   "0x0828c26c": {
    "address": 136888940,
@@ -104481,7 +104953,14 @@
    "name": null,
    "size": 230,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/17 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0828d59c, 0x0828d5dc, 0x0828d624. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x828d59c, 0x828d5dc, 0x828d624; gating: 0x828d59c: argument r1; callee return (target 0x8285900, site 0x828d594); 0x828d5dc: argument r1; callee return (target 0x82828f4, site 0x828d5d2); argument r2; 0x828d624: argument r1; callee return (target 0x82828f4, site 0x828d5d2)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0828d694": {
    "address": 136894100,
@@ -104776,7 +105255,14 @@
    "name": null,
    "size": 150,
    "source": "src/unassigned/cluster_08288000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: extended differential FAIL; uncovered blocks: 0x0828dba2, 0x0828dba6, 0x0828dbbe, 0x0828dbc8, 0x0828dbce. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x828dba2, 0x828dba6, 0x828dbbe, 0x828dbc8, 0x828dbce; gating: 0x828dba2: callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); 0x828dba6: callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); 0x828dbbe: callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); 0x828dbc8: callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); callee return (target 0x828f63c, site 0x828dbc0); 0x828dbce: callee return (target 0x828f2d0, site 0x828db64); memory content (seeded, address not constant); callee return (target 0x828f63c, site 0x828dbc0)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0828dbe8": {
    "address": 136895464,
@@ -106743,7 +107229,14 @@
    "name": null,
    "size": 268,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 15/25 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0829151e, 0x08291526, 0x08291528, 0x08291530, 0x08291538, 0x0829153c, 0x08291540, 0x0829154c, 0x08291550, 0x08291564, 0x08291596, 0x0829159e, 0x082915a8, 0x082915bc, 0x082915c6. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x829151e, 0x8291526, 0x8291528, 0x8291530, 0x8291538, 0x829153c, 0x8291540, 0x829154c, 0x8291550, 0x8291564, 0x8291596, 0x829159e, 0x82915a8, 0x82915bc, 0x82915c6; gating: 0x829151e: memory content (seeded, address not constant); 0x8291526: memory content (seeded, address not constant); 0x8291528: memory content (seeded, address not constant); 0x8291530: memory content (seeded, address not constant); 0x8291538: memory content (seeded, address not constant); 0x829153c: memory content (seeded, address not constant); 0x8291540: memory content (seeded, address not constant); 0x829154c: memory content (seeded, address not constant); 0x8291550: memory content (seeded, address not constant); 0x8291564: memory content (seeded, address not constant); 0x8291596: memory content (seeded, address not constant); 0x829159e: memory content (seeded, address not constant); 0x82915a8: memory content (seeded, address not constant); 0x82915bc: memory content (seeded, address not constant); callee return (target 0x8291a60, site 0x82915a0); 0x82915c6: memory content (seeded, address not constant)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082915ec": {
    "address": 136910316,
@@ -107139,7 +107632,14 @@
    "name": null,
    "size": 134,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 33/45 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08291f9c, 0x08291ff2, 0x08292004, 0x08292010, 0x08292030, 0x08292044, 0x08292050, 0x08292056, 0x08292062, 0x0829206e, 0x08292088, 0x082920a8, 0x082920c2, 0x082920ca, 0x082920d2, 0x082920f6, 0x0829210c, 0x08292114, 0x08292116, 0x0829211e, 0x08292124, 0x08292188, 0x0829218e, 0x0829219a, 0x082921a2, 0x082921a6, 0x082921ac, 0x082921d8, 0x082921da, 0x082921e4, 0x082921e8, 0x082921f2, 0x082921f8. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8291f9c, 0x8291ff2, 0x8292004, 0x8292010, 0x8292030, 0x8292044, 0x8292050, 0x8292056, 0x8292062, 0x829206e, 0x8292088, 0x82920a8, 0x82920c2, 0x82920ca, 0x82920d2, 0x82920f6, 0x829210c, 0x8292114, 0x8292116, 0x829211e, 0x8292124, 0x8292188, 0x829218e, 0x829219a, 0x82921a2, 0x82921a6, 0x82921ac, 0x82921d8, 0x82921da, 0x82921e4, 0x82921e8, 0x82921f2, 0x82921f8; gating: 0x8291f9c: memory content (seeded, address not constant); 0x8291ff2: memory content (seeded, address not constant); 0x8292004: memory content (seeded, address not constant); callee return (target 0x8283d60, site 0x8291ffa); 0x8292010: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); 0x8292030: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); 0x8292044: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); 0x8292050: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046); 0x8292056: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046); 0x8292062: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); 0x829206e: memory content (seeded, address not constant); argument r1; 0x8292088: memory content (seeded, address not constant); 0x82920a8: memory content (seeded, address not constant); 0x82920c2: memory content (seeded, address not constant); 0x82920ca: memory content (seeded, address not constant); 0x82920d2: memory content (seeded, address not constant); 0x82920f6: memory content (seeded, address not constant); 0x829210c: memory content (seeded, address not constant); unknown provenance; 0x8292114: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x8292116: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x829211e: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x8292124: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x8292188: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x829218e: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x829219a: memory content (seeded, address not constant); unknown provenance; 0x82921a2: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921a6: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921ac: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921d8: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921da: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921e4: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921e8: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921f2: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921f8: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08292244": {
    "address": 136913476,
@@ -107430,7 +107930,16 @@
    "name": null,
    "size": 172,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08292f94__08292f94.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (6/6 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 6/6 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x08293050": {
    "address": 136917072,
@@ -107509,7 +108018,16 @@
    "name": null,
    "size": 150,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082931a0__082931a0.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (6/6 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 6/6 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 15 compared cases"
+   }
   },
   "0x08293248": {
    "address": 136917576,
@@ -107623,7 +108141,14 @@
    "name": null,
    "size": 278,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/16 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0829376a, 0x082937bc, 0x082937de, 0x08293836. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82937bc, 0x82937de, 0x8293836; gating: 0x829376a: argument r0; callee return (target 0x827bd10, site 0x8293764); 0x82937bc: argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition; memory content (seeded, address not constant); 0x82937de: argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition; 0x8293836: argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08293a58": {
    "address": 136919640,
@@ -108545,7 +109070,16 @@
    "name": null,
    "size": 148,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_channel_event__0829552c.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (12/12 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 18 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 12/12 blocks (verify_band set + steered runs, 121 steered coverage runs); steered differential: 18 compared cases"
+   }
   },
   "0x082955e0": {
    "address": 136926688,
@@ -108573,7 +109107,16 @@
    "name": null,
    "size": 168,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_report_send__082955e0.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (13/13 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 13/13 blocks (verify_band set + steered runs, 25 steered coverage runs); steered differential: 16 compared cases"
+   }
   },
   "0x082956ac": {
    "address": 136926892,
@@ -108663,7 +109206,14 @@
    "name": null,
    "size": 444,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 32/36 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082957ca, 0x082957d8, 0x082957ea, 0x082957f0, 0x082957f6, 0x082957fa, 0x08295804, 0x08295834, 0x08295846, 0x0829584a, 0x08295850, 0x08295856, 0x08295866, 0x08295878, 0x08295880, 0x08295882, 0x08295888, 0x0829588a, 0x082958ae, 0x082958b4, 0x082958be, 0x082958c8, 0x082958dc, 0x082958ea, 0x082958f6, 0x082958fe, 0x0829590c, 0x08295914, 0x08295924, 0x08295928, 0x0829594c, 0x08295950. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82957fa, 0x8295846, 0x8295878, 0x8295880, 0x8295882, 0x8295888, 0x829588a, 0x82958ae, 0x82958b4, 0x82958be, 0x82958c8, 0x82958dc, 0x82958ea, 0x82958f6, 0x82958fe, 0x829590c, 0x8295914, 0x8295924, 0x8295928, 0x829594c, 0x8295950; gating: 0x82957ca: argument r0; callee return (target 0x8282898, site 0x82957c2); 0x82957d8: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); 0x82957ea: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); 0x82957f0: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); 0x82957f6: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x82957fa: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295804: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295834: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295846: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x829584a: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295850: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295856: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295866: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); 0x8295878: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295880: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x826bbac, site 0x8295878); 0x8295882: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x8295888: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); 0x829588a: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); 0x82958ae: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958b4: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958be: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958c8: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958dc: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958ea: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958f6: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x82958fe: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x829590c: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; callee return (target 0x8279fc0, site 0x8295904); 0x8295914: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; callee return (target 0x8279fc0, site 0x8295904); 0x8295924: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x8295928: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x829594c: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance; 0x8295950: argument r0; callee return (target 0x8282898, site 0x82957c2); callee return (target 0x829572c, site 0x82957d0); memory content (seeded, address not constant); callee return (target 0x8281af0, site 0x829585c); unknown provenance",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x0829597c": {
    "address": 136927612,
@@ -108807,7 +109357,16 @@
    "name": null,
    "size": 158,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/aws_mce_msg_proc__08295b50.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (14/14 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 14/14 blocks (verify_band set + steered runs, 25 steered coverage runs); steered differential: 16 compared cases"
+   }
   },
   "0x08295c10": {
    "address": 136928272,
@@ -108838,7 +109397,14 @@
    "name": null,
    "size": 312,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 11/23 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08295c40, 0x08295c78, 0x08295c7e, 0x08295ccc, 0x08295cd2, 0x08295cde, 0x08295cee, 0x08295d16, 0x08295d28, 0x08295d30, 0x08295d3a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8295cd2, 0x8295cee, 0x8295d16, 0x8295d30; gating: 0x8295c40: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); 0x8295c78: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; 0x8295c7e: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295ccc: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; 0x8295cd2: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295cde: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295cee: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295d16: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295d28: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; 0x8295d30: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295d3a: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08295d64": {
    "address": 136928612,
@@ -108940,7 +109506,14 @@
    "name": null,
    "size": 136,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/10 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08295ec8, 0x08295ee2, 0x08295ef8. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8295ec8; gating: 0x8295ec8: memory content at 0x1424194c (pokeable); 0x8295ee2: memory content at 0x1424194c (pokeable); memory content at 0x14241944 (pokeable); 0x8295ef8: memory content at 0x1424194c (pokeable); memory content at 0x14241944 (pokeable)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08295f44": {
    "address": 136929092,
@@ -108964,7 +109537,16 @@
    "name": null,
    "size": 132,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08295f44__08295f44.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (10/10 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard. Frame-address caveat: in 6 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, constant delta 0x420.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 10/10 blocks (verify_band set + steered runs, 280 steered coverage runs); steered differential: 16 compared cases"
+   }
   },
   "0x08295fd4": {
    "address": 136929236,
@@ -109043,7 +109625,14 @@
    "name": null,
    "size": 294,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 17/30 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08296086, 0x08296088, 0x0829608a, 0x082960cc, 0x082960d2, 0x082960d4, 0x082960dc, 0x082960fc, 0x08296108, 0x08296110, 0x08296118, 0x0829611e, 0x0829612a, 0x0829612e, 0x08296136, 0x0829613c, 0x08296142. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8296086, 0x8296088, 0x829608a, 0x82960cc, 0x82960d2, 0x82960d4, 0x82960dc, 0x82960fc, 0x8296108, 0x8296110, 0x8296118, 0x829611e, 0x829612a, 0x829612e, 0x8296136, 0x829613c, 0x8296142; gating: 0x8296086: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); 0x8296088: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; 0x829608a: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; 0x82960cc: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); callee return (target 0x8281ef2, site 0x829605a); constant-folded condition; memory content at 0x14241940 (pokeable); callee return (target 0x82953fc, site 0x82960c0); memory content at 0x1424194c (pokeable); 0x82960d2: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; 0x82960d4: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); 0x82960dc: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953b0, site 0x82960d4); 0x82960fc: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953b0, site 0x82960d4); 0x8296108: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); 0x8296110: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x8296118: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x829611e: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x829612a: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x829612e: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x8296136: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x829613c: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a); 0x8296142: memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08296180": {
    "address": 136929664,
@@ -109625,7 +110214,14 @@
    "name": null,
    "size": 144,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "stays asm: steered differential FAIL; gating: 0x82962d0: callee return (target 0x82757a0, site 0x82962a0); constant-folded condition; 0x8296312: callee return (target 0x82757a0, site 0x82962a0); constant-folded condition; steered differential: case 1 plan diff rand 1: r0 differs (orig 0xB00071BA cand 0x00003C8F) (orig r0=0xB00071BA cand r0=0x00003C8F)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08296330": {
    "address": 136930096,
@@ -109645,7 +110241,16 @@
    "name": null,
    "size": 134,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296330__08296330.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (13/13 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 6 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 13/13 blocks (verify_band set + steered runs, 1 steered coverage runs); steered differential: 6 compared cases"
+   }
   },
   "0x082963c0": {
    "address": 136930240,
@@ -109719,7 +110324,16 @@
    "name": null,
    "size": 330,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08296418__08296418.c",
+    "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (32/32 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 12 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard.",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json",
+    "coverage": "basic-block coverage 32/32 blocks (verify_band set + steered runs, 298 steered coverage runs); steered differential: 12 compared cases"
+   }
   },
   "0x08296578": {
    "address": 136930680,
@@ -109884,7 +110498,14 @@
    "name": null,
    "size": 136,
    "source": "src/unassigned/cluster_08290000.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 4/11 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082966d6, 0x082966ea, 0x0829670e, 0x0829673c. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x829670e, 0x829673c; gating: 0x82966d6: constant-folded condition; 0x82966ea: constant-folded condition; callee return (target 0x8296680, site 0x82966e2); 0x829670e: constant-folded condition; 0x829673c: constant-folded condition; unknown provenance",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x08296754": {
    "address": 136931156,
@@ -135336,7 +135957,14 @@
    "name": null,
    "size": 382,
    "source": "src/bt/dm2l/lm.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 11/32 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082ca27e, 0x082ca2bc, 0x082ca2fc, 0x082ca300, 0x082ca30a, 0x082ca34a, 0x082ca35e, 0x082ca38e, 0x082ca39a, 0x082ca3a2, 0x082ca3aa. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82ca27e, 0x82ca2bc, 0x82ca2fc, 0x82ca300, 0x82ca30a, 0x82ca34a, 0x82ca35e, 0x82ca38e, 0x82ca39a, 0x82ca3a2, 0x82ca3aa; gating: 0x82ca27e: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); 0x82ca2bc: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); 0x82ca2fc: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8); 0x82ca300: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8); 0x82ca30a: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8); 0x82ca34a: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d2854, site 0x82ca31a); 0x82ca35e: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d2854, site 0x82ca31a); callee return (target 0x82d2868, site 0x82ca354); 0x82ca38e: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c); 0x82ca39a: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c); 0x82ca3a2: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c); 0x82ca3aa: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082ca640": {
    "address": 137143872,
@@ -135376,7 +136004,14 @@
    "name": null,
    "size": 360,
    "source": "src/bt/dm2l/lm.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 18/29 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082ca954, 0x082ca95a, 0x082ca962, 0x082ca97c, 0x082ca984, 0x082ca98c, 0x082ca99c, 0x082ca9b8, 0x082ca9c8, 0x082ca9d0, 0x082ca9d6, 0x082ca9de, 0x082ca9e6, 0x082caa48, 0x082caa50, 0x082caa58, 0x082caa5e, 0x082caa7c. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82ca954, 0x82ca95a, 0x82ca962, 0x82ca97c, 0x82ca984, 0x82ca98c, 0x82ca99c, 0x82ca9b8, 0x82ca9c8, 0x82ca9d0, 0x82ca9d6, 0x82ca9de, 0x82ca9e6, 0x82caa48, 0x82caa50, 0x82caa58, 0x82caa5e, 0x82caa7c; gating: 0x82ca954: memory content (seeded, address not constant); 0x82ca95a: memory content (seeded, address not constant); 0x82ca962: memory content (seeded, address not constant); 0x82ca97c: memory content (seeded, address not constant); 0x82ca984: memory content (seeded, address not constant); 0x82ca98c: memory content (seeded, address not constant); 0x82ca99c: memory content (seeded, address not constant); 0x82ca9b8: memory content (seeded, address not constant); 0x82ca9c8: memory content (seeded, address not constant); 0x82ca9d0: memory content (seeded, address not constant); 0x82ca9d6: memory content (seeded, address not constant); 0x82ca9de: memory content (seeded, address not constant); 0x82ca9e6: memory content (seeded, address not constant); 0x82caa48: memory content (seeded, address not constant); 0x82caa50: memory content (seeded, address not constant); 0x82caa58: memory content (seeded, address not constant); 0x82caa5e: memory content (seeded, address not constant); 0x82caa7c: memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82ca9f2)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082caa94": {
    "address": 137144980,
@@ -142667,7 +143302,14 @@
    "name": null,
    "size": 386,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 3/39 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082dacf4, 0x082dad04, 0x082dad16. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82dacf4; gating: 0x82dacf4: flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; memory content (seeded, address not constant); memory content at 0x14245cbe (pokeable); 0x82dad04: flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; 0x82dad16: flags set outside analysed span; argument r1; unknown provenance; constant-folded condition",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082dad6c": {
    "address": 137211244,
@@ -142716,7 +143358,14 @@
    "name": null,
    "size": 320,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 33/61 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082db114, 0x082db14a, 0x082db182, 0x082db188, 0x082db19c, 0x082db1a2, 0x082db1ac, 0x082db1f4, 0x082db1fa, 0x082db202, 0x082db20a, 0x082db226, 0x082db244, 0x082db250, 0x082db260, 0x082db26c, 0x082db2b0, 0x082db2c6, 0x082db2ce, 0x082db2d4, 0x082db2de, 0x082db33e, 0x082db3e4, 0x082db3f4, 0x082db3f8, 0x082db40a, 0x082db41e, 0x082db436, 0x082db486, 0x082db4b4, 0x082db4de, 0x082db4f0, 0x082db4fc. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82db188, 0x82db3e4, 0x82db3f4, 0x82db3f8, 0x82db40a, 0x82db41e, 0x82db436, 0x82db486, 0x82db4b4, 0x82db4de, 0x82db4f0, 0x82db4fc; gating: 0x82db114: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db14a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable); 0x82db182: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable); 0x82db188: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable); 0x82db19c: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); 0x82db1a2: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db1ac: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db1f4: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db1fa: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db202: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db20a: memory content at 0x402447c (pokeable); 0x82db226: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db244: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db250: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025b98 (pokeable); 0x82db260: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025b98 (pokeable); 0x82db26c: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025b98 (pokeable); 0x82db2b0: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); 0x82db2c6: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); 0x82db2ce: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); 0x82db2d4: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db2de: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db33e: memory content at 0x402447c (pokeable); 0x82db3e4: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); 0x82db3f4: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db3f8: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db40a: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db41e: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db436: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); 0x82db486: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db4b4: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); 0x82db4de: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); 0x82db4f0: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8); 0x82db4fc: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082db53c": {
    "address": 137213244,
@@ -142733,7 +143382,14 @@
    "name": null,
    "size": 184,
    "source": "src/bt/lc/lc_082d.S",
-   "tier": "byte-identical-recompiled"
+   "tier": "byte-identical-recompiled",
+   "c_conversion": {
+    "form": "asm",
+    "reason": "DOWNGRADED to asm: semantic PASS but 19/41 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082db59a, 0x082db63c, 0x082db642, 0x082db64a, 0x082db6ac, 0x082db6b2, 0x082db6ee, 0x082db704, 0x082db70a, 0x082db710, 0x082db718, 0x082db722, 0x082db72a, 0x082db75e, 0x082db76a, 0x082db7bc, 0x082db7d0, 0x082db810, 0x082db8ea. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82db75e, 0x82db8ea; gating: 0x82db59a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db63c: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); callee return (target 0x82dabdc, site 0x82db628); 0x82db642: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); callee return (target 0x82dabdc, site 0x82db628); memory content at 0x4025e98 (pokeable); 0x82db64a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); callee return (target 0x82dabdc, site 0x82db628); memory content at 0x4025e98 (pokeable); 0x82db6ac: memory content at 0x402447c (pokeable); 0x82db6b2: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db6ee: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db704: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db70a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); 0x82db710: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db718: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db722: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db72a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); 0x82db75e: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); callee return (target 0x830a370, site 0x82db756); 0x82db76a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); callee return (target 0x830a370, site 0x82db756); 0x82db7bc: memory content at 0x402447c (pokeable); 0x82db7d0: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db810: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db8ea: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x8309d30, site 0x82db8e2)",
+    "by": "Task CO",
+    "date": "2026-12-14",
+    "results": "decomp/cwork/results-band3.json"
+   }
   },
   "0x082db91c": {
    "address": 137214236,

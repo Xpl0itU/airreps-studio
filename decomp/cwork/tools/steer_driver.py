@@ -20,6 +20,10 @@ def main():
     lst = json.loads((D / sys.argv[1]).read_text())
     out_path = D / sys.argv[2]
     timeout = int(sys.argv[3]) if len(sys.argv) > 3 else 1200
+    baseline = sys.argv[4] if len(sys.argv) > 4 else \
+        "cwork/baseline-uncovered-ca.json"
+    merged = sys.argv[5] if len(sys.argv) > 5 else \
+        "cwork/results-band2.json"
     res = json.loads(out_path.read_text()) if out_path.exists() else {}
     for a in lst:
         if a in res and "verdict" in res[a]:
@@ -27,8 +31,8 @@ def main():
         try:
             r = subprocess.run(
                 [PY, str(D / "cwork/tools/steer_recovery.py"), a,
-                 "--baseline-uncovered",
-                 str(D / "cwork/baseline-uncovered-ca.json")],
+                 "--baseline-uncovered", str(D / baseline),
+                 "--merged", merged],
                 capture_output=True, text=True, timeout=timeout,
                 cwd=str(D))
             if r.returncode == 0:

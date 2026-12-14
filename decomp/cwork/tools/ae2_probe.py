@@ -240,7 +240,16 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
         mem[f"win_{wbase:08x}"] = bytes(uc.mem_read(wbase, wsize))
     for page, kind in demand.items():
         if kind == "data":
-            mem[f"page_{page:08x}"] = bytes(uc.mem_read(page, PAGE))
+            content = bytes(uc.mem_read(page, PAGE))
+            # Task CO: a demand page whose content is still the
+            # seeded bytes was only read, never written — its
+            # presence in the dict is not observable state. The
+            # compiler may legitimately sink/elide a dead load the
+            # original performs (0x081ff3cc's count byte), so
+            # page-presence alone must not fail the differential.
+            # A written page differs from seed and still compares.
+            if content != _seeded_page(page, case):
+                mem[f"page_{page:08x}"] = content
     return (regs_out, sp, mem), None, None
 
 

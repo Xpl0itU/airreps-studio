@@ -68,8 +68,9 @@ def gen_cases(addr, cases):
 def main():
     addr = int(sys.argv[1], 16)
     cases = int(sys.argv[2]) if len(sys.argv) > 2 else 32
-    merged = json.loads((DECOMP / "cwork/results-band2.json")
-                        .read_text())["functions"]
+    mpath = sys.argv[3] if len(sys.argv) > 3 else \
+        "cwork/results-band2.json"
+    merged = json.loads((DECOMP / mpath).read_text())["functions"]
     rec = merged[f"0x{addr:08x}"]
     img = IMAGE.read_bytes()
     size = rec["size"]

@@ -251,6 +251,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--merged", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--dispositions",
+                    default="cwork/dispositions-band2.json")
     ap.add_argument("--addrs", default=None,
                     help="JSON list of addresses to restrict the run to")
     args = ap.parse_args()
@@ -259,7 +261,7 @@ def main():
     md.detail = True
     merged = json.loads(Path(args.merged).read_text())
     disp = {}
-    dispp = DECOMP / "cwork/dispositions-band2.json"
+    dispp = DECOMP / args.dispositions
     if dispp.exists():
         disp = json.loads(dispp.read_text())
     img = IMAGE.read_bytes()

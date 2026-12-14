@@ -1,0 +1,6719 @@
+{
+ "0x081fdd20": {
+  "address": "0x081fdd20",
+  "symbol": "func_081fdd20",
+  "blocks_total": 29,
+  "baseline_uncovered": [
+   "0x81fdd52",
+   "0x81fdd5c",
+   "0x81fdd6a",
+   "0x81fdd88",
+   "0x81fdd8c",
+   "0x81fdd90",
+   "0x81fdd96",
+   "0x81fdda0",
+   "0x81fdda2",
+   "0x81fddb0",
+   "0x81fddb6",
+   "0x81fddba",
+   "0x81fddd0",
+   "0x81fddd6",
+   "0x81fdde2",
+   "0x81fddf0",
+   "0x81fddfa",
+   "0x81fddfe",
+   "0x81fde08",
+   "0x81fde0c",
+   "0x81fde16",
+   "0x81fde1a",
+   "0x81fde26"
+  ],
+  "uncovered_after": [
+   "0x81fdd88",
+   "0x81fdd8c",
+   "0x81fdd90",
+   "0x81fdd96",
+   "0x81fdda0",
+   "0x81fdda2",
+   "0x81fddd0",
+   "0x81fddd6",
+   "0x81fdde2",
+   "0x81fddfa",
+   "0x81fddfe",
+   "0x81fde08",
+   "0x81fde26"
+  ],
+  "gating": {
+   "0x81fdd52": "argument r3; callee return (target 0x8221b84, site 0x81fdd24)",
+   "0x81fdd5c": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54)",
+   "0x81fdd6a": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54)",
+   "0x81fdd88": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fdd8c": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fdd90": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fdd96": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fdda0": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fdda2": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); callee return (target 0x82955e0, site 0x81fdd9c)",
+   "0x81fddb0": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fddb6": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fddba": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fddd0": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fddd6": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fdde2": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); callee return (target 0x81fde74, site 0x81fddda)",
+   "0x81fddf0": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fddfa": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fddfe": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fde08": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant); callee return (target 0x81fde74, site 0x81fddda)",
+   "0x81fde0c": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fde16": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fde1a": "argument r3; callee return (target 0x8221b84, site 0x81fdd24); callee return (target 0x81ff37c, site 0x81fdd54); memory content (seeded, address not constant)",
+   "0x81fde26": "argument r3; callee return (target 0x8221b84, site 0x81fdd24)"
+  },
+  "coverage_runs": 500,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x81fdd52[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd52[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd52[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd5c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd5c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd5c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd6a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd6a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd6a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd88[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd88[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd88[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd8c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd8c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd8c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd90[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd90[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd90[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd96[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd96[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdd96[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdda0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdda0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdda0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdda2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1,
+     "0x82955e0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdda2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295,
+     "0x82955e0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdda2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2,
+     "0x82955e0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddb0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddb0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddb0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddb6[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddb6[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddb6[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddba[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddba[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddba[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddd0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddd0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddd0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddd6[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddd6[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddd6[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdde2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1,
+     "0x81fde74": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdde2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295,
+     "0x81fde74": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fdde2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2,
+     "0x81fde74": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddf0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddf0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddf0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddfa[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddfa[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddfa[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddfe[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddfe[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fddfe[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde08[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1,
+     "0x81fde74": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde08[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295,
+     "0x81fde74": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde08[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2,
+     "0x81fde74": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde0c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde0c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde0c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde16[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde16[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde16[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde1a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 64,
+     "0x81ff37c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde1a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 65,
+     "0x81ff37c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde1a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8221b84": 63,
+     "0x81ff37c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde26[0]",
+    "by_key": {
+     "0x8221b84@0": 32
+    },
+    "by_target": {
+     "0x8221b84": 64
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde26[1]",
+    "by_key": {
+     "0x8221b84@0": 33
+    },
+    "by_target": {
+     "0x8221b84": 65
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fde26[2]",
+    "by_key": {
+     "0x8221b84@0": 31
+    },
+    "by_target": {
+     "0x8221b84": 63
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081ff8f0": {
+  "address": "0x081ff8f0",
+  "symbol": "func_081ff8f0",
+  "blocks_total": 26,
+  "baseline_uncovered": [
+   "0x81ff922",
+   "0x81ff930",
+   "0x81ff990",
+   "0x81ff99e",
+   "0x81ff9b2",
+   "0x81ff9c4",
+   "0x81ff9da",
+   "0x81ff9e2",
+   "0x81ff9f4",
+   "0x81ffa1a",
+   "0x81ffa32",
+   "0x81ffa44",
+   "0x81ffa4e"
+  ],
+  "uncovered_after": [
+   "0x81ff9c4",
+   "0x81ffa1a",
+   "0x81ffa44"
+  ],
+  "gating": {
+   "0x81ff922": "argument r0; callee return (target 0x820c214, site 0x81ff91a)",
+   "0x81ff930": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928)",
+   "0x81ff990": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c)",
+   "0x81ff99e": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ff9b2": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa)",
+   "0x81ff9c4": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa)",
+   "0x81ff9da": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ff9e2": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ff9f4": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ffa1a": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ffa32": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ffa44": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
+   "0x81ffa4e": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)"
+  },
+  "coverage_runs": 500,
+  "contributing": 5,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x81ff922[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff922[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff922[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff930[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff930[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff930[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff990[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff990[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff990[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff99e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff99e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff99e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9b2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9b2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9b2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9c4[0]",
+    "by_key": {
+     "0x81fed7c@0": 1
+    },
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9c4[1]",
+    "by_key": {
+     "0x81fed7c@0": 4294967295
+    },
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9c4[2]",
+    "by_key": {
+     "0x81fed7c@0": 2
+    },
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9da[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9da[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9da[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9e2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9e2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9e2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9f4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9f4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff9f4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa1a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa1a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa1a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa32[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa32[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa32[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa44[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa44[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa44[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa4e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x822002c": 1,
+     "0x8221b84": 48,
+     "0x81fed7c": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa4e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x822002c": 2,
+     "0x8221b84": 49,
+     "0x81fed7c": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ffa4e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x822002c": 0,
+     "0x8221b84": 0,
+     "0x81fed7c": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08214200": {
+  "address": "0x08214200",
+  "symbol": "func_08214200",
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x8214222",
+   "0x8214226",
+   "0x8214230",
+   "0x8214234",
+   "0x8214242",
+   "0x8214246",
+   "0x821425e",
+   "0x8214262",
+   "0x8214266",
+   "0x8214278",
+   "0x821427e"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8214222": "argument r2; argument r3",
+   "0x8214226": "argument r2; argument r3; argument r1",
+   "0x8214230": "argument r2; argument r3; argument r1",
+   "0x8214234": "argument r2; argument r3; argument r1",
+   "0x8214242": "argument r2; argument r3; argument r1",
+   "0x8214246": "argument r2; argument r3; argument r1",
+   "0x821425e": "argument r2; argument r3; argument r1",
+   "0x8214262": "argument r2; argument r3; argument r1; memory content at 0x14232d18 (pokeable)",
+   "0x8214266": "argument r2; argument r3; argument r1; memory content at 0x14232d18 (pokeable)",
+   "0x8214278": "argument r2; argument r3; argument r1; memory content at 0x14232d18 (pokeable)",
+   "0x821427e": "argument r2; argument r3; argument r1"
+  },
+  "coverage_runs": 340,
+  "contributing": 4,
+  "diff_runs": 18,
+  "diff_compared": 18,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8214222[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214222[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214222[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214226[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214226[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214226[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214230[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214230[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214230[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214234[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214234[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214234[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214242[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214242[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214242[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214246[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214246[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214246[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821425e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821425e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821425e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214262[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214262[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214262[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214266[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214266[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214266[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214278[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214278[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8214278[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821427e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821427e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821427e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0821c3f4": {
+  "address": "0x0821c3f4",
+  "symbol": "func_0821c3f4",
+  "blocks_total": 13,
+  "baseline_uncovered": [
+   "0x821c41c",
+   "0x821c44c",
+   "0x821c450",
+   "0x821c46a"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x821c41c": "argument r0; argument r1; callee return (target 0x8296754, site 0x821c414)",
+   "0x821c44c": "argument r0; argument r1; callee return (target 0x8296754, site 0x821c414); callee return (target 0x81fdb00, site 0x821c444)",
+   "0x821c450": "argument r0; argument r1; callee return (target 0x8296754, site 0x821c414); callee return (target 0x81fdb00, site 0x821c444); callee return (target 0x821e2d8, site 0x821c430)",
+   "0x821c46a": "argument r0; argument r1; callee return (target 0x8296754, site 0x821c414); callee return (target 0x81fdb00, site 0x821c444)"
+  },
+  "coverage_runs": 49,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x821c41c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c41c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c41c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c44c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 1,
+     "0x81fdb00": 64
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c44c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 4294967295,
+     "0x81fdb00": 65
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c44c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 2,
+     "0x81fdb00": 63
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c450[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 1,
+     "0x81fdb00": 64,
+     "0x821e2d8": 80
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c450[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 4294967295,
+     "0x81fdb00": 65,
+     "0x821e2d8": 81
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c450[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 2,
+     "0x81fdb00": 63,
+     "0x821e2d8": 79
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c46a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 1,
+     "0x81fdb00": 64
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c46a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 4294967295,
+     "0x81fdb00": 65
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821c46a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8296754": 2,
+     "0x81fdb00": 63
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082512ac": {
+  "address": "0x082512ac",
+  "symbol": "func_082512ac",
+  "blocks_total": 42,
+  "baseline_uncovered": [
+   "0x82512da",
+   "0x8251316",
+   "0x825131c",
+   "0x825136e",
+   "0x8251372",
+   "0x825137c",
+   "0x825138a",
+   "0x8251390",
+   "0x825139c",
+   "0x82513ae",
+   "0x82513be",
+   "0x82513ca",
+   "0x82513e4",
+   "0x82513e6",
+   "0x82513ea",
+   "0x82513f6",
+   "0x82513fa",
+   "0x8251402",
+   "0x8251408",
+   "0x825140c",
+   "0x8251412",
+   "0x8251416",
+   "0x825142a",
+   "0x8251430",
+   "0x8251436",
+   "0x825143c",
+   "0x8251446",
+   "0x825144c",
+   "0x825145a"
+  ],
+  "uncovered_after": [
+   "0x82513ea",
+   "0x8251402",
+   "0x8251408",
+   "0x825140c",
+   "0x8251412",
+   "0x8251416",
+   "0x825142a",
+   "0x8251430",
+   "0x8251436",
+   "0x825143c",
+   "0x8251446",
+   "0x825144c",
+   "0x825145a"
+  ],
+  "gating": {
+   "0x82512da": "argument r1; argument r2",
+   "0x8251316": "argument r1; argument r2",
+   "0x825131c": "argument r1; argument r2",
+   "0x825136e": "argument r1; argument r3; callee return (target 0x82536b0, site 0x8251384)",
+   "0x8251372": "argument r1; argument r3; callee return (target 0x82536b0, site 0x8251384)",
+   "0x825137c": "argument r1; argument r3",
+   "0x825138a": "argument r1",
+   "0x8251390": "argument r1; argument r2",
+   "0x825139c": "argument r1; argument r2",
+   "0x82513ae": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x82513be": "argument r1; argument r2",
+   "0x82513ca": "argument r1; argument r2",
+   "0x82513e4": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x82513e6": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x82513ea": "argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition",
+   "0x82513f6": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x82513fa": "argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition",
+   "0x8251402": "argument r1",
+   "0x8251408": "argument r1; argument r2",
+   "0x825140c": "argument r1; argument r2; argument r3",
+   "0x8251412": "argument r1; argument r2; argument r3; memory content (seeded, address not constant)",
+   "0x8251416": "argument r1; argument r2; argument r3; memory content (seeded, address not constant)",
+   "0x825142a": "argument r1",
+   "0x8251430": "argument r1; argument r2",
+   "0x8251436": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x825143c": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x8251446": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x825144c": "argument r1; argument r2; memory content (seeded, address not constant)",
+   "0x825145a": "argument r1; argument r2; memory content (seeded, address not constant); callee return (target 0x81ff2dc, site 0x8251452)"
+  },
+  "coverage_runs": 500,
+  "contributing": 8,
+  "diff_runs": 22,
+  "diff_compared": 22,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x82512da[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82512da[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82512da[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251316[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251316[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251316[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825131c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825131c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825131c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825136e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82536b0": 152
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x825136e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82536b0": 153
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x825136e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82536b0": 151
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8251372[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82536b0": 152
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8251372[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82536b0": 153
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8251372[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82536b0": 151
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x825137c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825137c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825137c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825138a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825138a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825138a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251390[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251390[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251390[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825139c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825139c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825139c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ae[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ae[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ae[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513be[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513be[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513be[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ca[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ca[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ca[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513e4[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513e4[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513e4[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513e6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513e6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513e6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ea[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ea[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513ea[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513f6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513f6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513f6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513fa[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513fa[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82513fa[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251402[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251402[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251402[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251408[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251408[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251408[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825140c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825140c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825140c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251412[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251412[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251412[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251416[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251416[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251416[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825142a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825142a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825142a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251430[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251430[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251430[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251436[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251436[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251436[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825143c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825143c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825143c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251446[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251446[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8251446[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825144c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825144c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825144c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x825145a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81ff2dc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x825145a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81ff2dc": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x825145a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81ff2dc": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08271b04": {
+  "address": "0x08271b04",
+  "symbol": "func_08271b04",
+  "blocks_total": 15,
+  "baseline_uncovered": [
+   "0x8271be0",
+   "0x8271bf0",
+   "0x8271c08",
+   "0x8271c1a",
+   "0x8271c20",
+   "0x8271c36",
+   "0x8271c46",
+   "0x8271c8c"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8271be0": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6)",
+   "0x8271bf0": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8)",
+   "0x8271c08": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8)",
+   "0x8271c1a": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8); memory content at 0x14241648 (pokeable)",
+   "0x8271c20": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8); memory content at 0x14241648 (pokeable)",
+   "0x8271c36": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x8271c2a)",
+   "0x8271c46": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x8271c2a)",
+   "0x8271c8c": "memory content at 0x14241674 (pokeable); callee return (target 0x8281a24, site 0x8271bc6); callee return (target 0x82828f4, site 0x8271be8); memory content at 0x14241648 (pokeable); callee return (target 0x82822e4, site 0x8271c2a); callee return (target 0x826bfb0, site 0x8271c82)"
+  },
+  "coverage_runs": 145,
+  "contributing": 4,
+  "diff_runs": 18,
+  "diff_compared": 18,
+  "diff_caveat_cases": 6,
+  "frame_delta": 1056,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8271be0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271be0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271be0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271bf0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271bf0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271bf0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c08[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c08[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c08[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c1a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c1a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c1a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c20[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c20[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c20[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c36[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 1,
+     "0x82822e4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c36[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 4294967295,
+     "0x82822e4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c36[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 2,
+     "0x82822e4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c46[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 1,
+     "0x82822e4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c46[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 4294967295,
+     "0x82822e4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c46[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 2,
+     "0x82822e4": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c8c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 1,
+     "0x82822e4": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c8c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 4294967295,
+     "0x82822e4": 4294967295,
+     "0x826bfb0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271c8c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a24": 0,
+     "0x82828f4": 2,
+     "0x82822e4": 2,
+     "0x826bfb0": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08272a9c": {
+  "address": "0x08272a9c",
+  "symbol": "func_08272a9c",
+  "blocks_total": 25,
+  "baseline_uncovered": [
+   "0x8272b12",
+   "0x8272b18",
+   "0x8272b1e",
+   "0x8272b24",
+   "0x8272b28",
+   "0x8272b2e",
+   "0x8272b42",
+   "0x8272b48",
+   "0x8272b4c",
+   "0x8272b5e",
+   "0x8272b7c",
+   "0x8272b84",
+   "0x8272b96"
+  ],
+  "uncovered_after": [
+   "0x8272b12",
+   "0x8272b18",
+   "0x8272b1e",
+   "0x8272b24",
+   "0x8272b28",
+   "0x8272b2e",
+   "0x8272b42",
+   "0x8272b48",
+   "0x8272b4c",
+   "0x8272b5e",
+   "0x8272b7c",
+   "0x8272b84",
+   "0x8272b96"
+  ],
+  "gating": {
+   "0x8272b12": "argument r3; argument r1",
+   "0x8272b18": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4)",
+   "0x8272b1e": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1",
+   "0x8272b24": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2",
+   "0x8272b28": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1",
+   "0x8272b2e": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable)",
+   "0x8272b42": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant)",
+   "0x8272b48": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); argument r2",
+   "0x8272b4c": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant)",
+   "0x8272b5e": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); callee return (target 0x826c668, site 0x8272b54)",
+   "0x8272b7c": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2",
+   "0x8272b84": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2",
+   "0x8272b96": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2"
+  },
+  "coverage_runs": 500,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8272b12[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b12[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b12[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b18[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b18[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b18[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b1e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b1e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b1e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b24[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b24[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b24[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b28[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b28[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b28[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b2e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b2e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b2e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b42[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b42[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b42[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b48[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b48[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b48[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b4c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b4c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b4c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b5e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0,
+     "0x826c668": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b5e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0,
+     "0x826c668": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b5e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0,
+     "0x826c668": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b7c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b7c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b7c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b84[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b84[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b84[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b96[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b96[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8272b96[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082743c4": {
+  "address": "0x082743c4",
+  "symbol": "func_082743c4",
+  "blocks_total": 38,
+  "baseline_uncovered": [
+   "0x827443e",
+   "0x8274458",
+   "0x827445c",
+   "0x8274462",
+   "0x8274468",
+   "0x8274478",
+   "0x8274498",
+   "0x827449e",
+   "0x82744b8",
+   "0x82744c4",
+   "0x82744ca",
+   "0x82744ec",
+   "0x82744f2",
+   "0x82744fe",
+   "0x8274502",
+   "0x8274508",
+   "0x8274522",
+   "0x8274528",
+   "0x827453a",
+   "0x8274554",
+   "0x8274560"
+  ],
+  "uncovered_after": [
+   "0x82744ec",
+   "0x82744f2",
+   "0x8274522",
+   "0x8274528",
+   "0x827453a",
+   "0x8274554",
+   "0x8274560"
+  ],
+  "gating": {
+   "0x827443e": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de)",
+   "0x8274458": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x827445c": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x8274462": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x8274468": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x8274478": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x8274498": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x827449e": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x82744b8": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); callee return (target 0x826c668, site 0x82744ae)",
+   "0x82744c4": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x82744ca": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x82744ec": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x82744f2": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x82744fe": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x8274502": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1",
+   "0x8274508": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x8274522": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x8274528": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x827453a": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x8274554": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
+   "0x8274560": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 500,
+  "contributing": 5,
+  "diff_runs": 19,
+  "diff_compared": 19,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x827443e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827443e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827443e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274458[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274458[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274458[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827445c[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827445c[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827445c[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274462[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274462[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274462[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274468[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274468[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274468[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274478[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274478[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274478[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274498[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274498[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274498[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827449e[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827449e[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827449e[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744b8[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1,
+     "0x826c668": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744b8[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295,
+     "0x826c668": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744b8[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2,
+     "0x826c668": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744c4[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744c4[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744c4[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744ca[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744ca[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744ca[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744ec[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744ec[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744ec[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744f2[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744f2[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744f2[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744fe[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744fe[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82744fe[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274502[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274502[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274502[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274508[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274508[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274508[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274522[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274522[1]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274522[2]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274528[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274528[1]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274528[2]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827453a[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827453a[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827453a[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274554[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274554[1]",
+    "by_key": {
+     "0x8281a7a@0": 1
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274554[2]",
+    "by_key": {
+     "0x8281a7a@0": 4294967295
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274560[0]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274560[1]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8274560[2]",
+    "by_key": {
+     "0x8281a7a@0": 0
+    },
+    "by_target": {
+     "0x8281a7a": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082754a0": {
+  "address": "0x082754a0",
+  "symbol": "func_082754a0",
+  "blocks_total": 19,
+  "baseline_uncovered": [
+   "0x82754de",
+   "0x827556e"
+  ],
+  "uncovered_after": [
+   "0x827556e"
+  ],
+  "gating": {
+   "0x82754de": "argument r1; flags set outside analysed span; argument r0",
+   "0x827556e": "argument r1; flags set outside analysed span; argument r0; callee return (target 0x8281ef2, site 0x82754fa); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 390,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 1,
+  "frame_delta": 1048,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x82754de[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82754de[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82754de[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827556e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827556e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827556e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827761c": {
+  "address": "0x0827761c",
+  "symbol": "func_0827761c",
+  "blocks_total": 9,
+  "baseline_uncovered": [
+   "0x8277666",
+   "0x82776a0",
+   "0x82776b0"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8277666": "argument r1; callee return (target 0x8281af0, site 0x827765e)",
+   "0x82776a0": "argument r1; callee return (target 0x8281af0, site 0x827765e); callee return (target 0x826c668, site 0x8277698)",
+   "0x82776b0": "argument r1; callee return (target 0x8281af0, site 0x827765e); callee return (target 0x826c668, site 0x8277698)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8277666[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277666[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277666[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82776a0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 1,
+     "0x826c668": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82776a0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 4294967295,
+     "0x826c668": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82776a0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 2,
+     "0x826c668": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82776b0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 1,
+     "0x826c668": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82776b0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 4294967295,
+     "0x826c668": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82776b0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 2,
+     "0x826c668": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827928c": {
+  "address": "0x0827928c",
+  "symbol": "func_0827928c",
+  "blocks_total": 25,
+  "baseline_uncovered": [
+   "0x82792e2",
+   "0x82792fc",
+   "0x827930e",
+   "0x827935e",
+   "0x8279430"
+  ],
+  "uncovered_after": [
+   "0x827935e",
+   "0x8279430"
+  ],
+  "gating": {
+   "0x82792e2": "argument r0; argument r2; memory content at 0x142086d1 (pokeable)",
+   "0x82792fc": "argument r0; argument r2; memory content at 0x142086d1 (pokeable); memory content at 0x142086d4 (pokeable)",
+   "0x827930e": "argument r0; argument r2; memory content at 0x142086d1 (pokeable); memory content at 0x142086d4 (pokeable)",
+   "0x827935e": "argument r0; argument r2; memory content at 0x142086d1 (pokeable); callee return (target 0x82828f4, site 0x827931e); constant-folded condition; memory content (seeded, address not constant)",
+   "0x8279430": "argument r0; memory content at 0x14241548 (pokeable); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 500,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x82792e2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82792e2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82792e2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82792fc[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82792fc[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82792fc[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827930e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827930e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827930e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827935e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827935e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82828f4": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827935e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82828f4": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8279430[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8279430[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8279430[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827ce58": {
+  "address": "0x0827ce58",
+  "symbol": "func_0827ce58",
+  "blocks_total": 17,
+  "baseline_uncovered": [
+   "0x827cea0"
+  ],
+  "uncovered_after": [
+   "0x827cea0"
+  ],
+  "gating": {
+   "0x827cea0": "argument r1; callee return (target 0x82752bc, site 0x827ce7c); memory content (seeded, address not constant); callee return (target 0x827a318, site 0x827ce96)"
+  },
+  "coverage_runs": 316,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x827cea0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 1,
+     "0x827a318": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827cea0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 4294967295,
+     "0x827a318": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827cea0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 2,
+     "0x827a318": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08287854": {
+  "address": "0x08287854",
+  "symbol": "func_08287854",
+  "blocks_total": 13,
+  "baseline_uncovered": [
+   "0x828788c",
+   "0x82878b8"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x828788c": "argument r1; argument r0; callee return (target 0x8286ad4, site 0x8287884)",
+   "0x82878b8": "argument r1; argument r0; callee return (target 0x8286550, site 0x82878b0)"
+  },
+  "coverage_runs": 25,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x828788c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8286ad4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828788c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8286ad4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828788c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8286ad4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82878b8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8286550": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82878b8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8286550": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82878b8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8286550": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0828c0f8": {
+  "address": "0x0828c0f8",
+  "symbol": "func_0828c0f8",
+  "blocks_total": 18,
+  "baseline_uncovered": [
+   "0x828c12e",
+   "0x828c170",
+   "0x828c212"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x828c12e": "argument r1; argument r0; callee return (target 0x8285900, site 0x828c126)",
+   "0x828c170": "argument r1; argument r0; callee return (target 0x828bc80, site 0x828c164); argument r2",
+   "0x828c212": "argument r1; argument r0; callee return (target 0x828bc80, site 0x828c164)"
+  },
+  "coverage_runs": 302,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x828c12e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8285900": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c12e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8285900": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c12e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8285900": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c170[0]",
+    "by_key": {},
+    "by_target": {
+     "0x828bc80": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c170[1]",
+    "by_key": {},
+    "by_target": {
+     "0x828bc80": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c170[2]",
+    "by_key": {},
+    "by_target": {
+     "0x828bc80": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c212[0]",
+    "by_key": {},
+    "by_target": {
+     "0x828bc80": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c212[1]",
+    "by_key": {},
+    "by_target": {
+     "0x828bc80": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828c212[2]",
+    "by_key": {},
+    "by_target": {
+     "0x828bc80": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08291f68": {
+  "address": "0x08291f68",
+  "symbol": "func_08291f68",
+  "blocks_total": 45,
+  "baseline_uncovered": [
+   "0x8291f9c",
+   "0x8291ff2",
+   "0x8292004",
+   "0x8292010",
+   "0x8292030",
+   "0x8292044",
+   "0x8292050",
+   "0x8292056",
+   "0x8292062",
+   "0x829206e",
+   "0x8292088",
+   "0x82920a8",
+   "0x82920c2",
+   "0x82920ca",
+   "0x82920d2",
+   "0x82920f6",
+   "0x829210c",
+   "0x8292114",
+   "0x8292116",
+   "0x829211e",
+   "0x8292124",
+   "0x8292188",
+   "0x829218e",
+   "0x829219a",
+   "0x82921a2",
+   "0x82921a6",
+   "0x82921ac",
+   "0x82921d8",
+   "0x82921da",
+   "0x82921e4",
+   "0x82921e8",
+   "0x82921f2",
+   "0x82921f8"
+  ],
+  "uncovered_after": [
+   "0x8291f9c",
+   "0x8291ff2",
+   "0x8292004",
+   "0x8292010",
+   "0x8292030",
+   "0x8292044",
+   "0x8292050",
+   "0x8292056",
+   "0x8292062",
+   "0x829206e",
+   "0x8292088",
+   "0x82920a8",
+   "0x82920c2",
+   "0x82920ca",
+   "0x82920d2",
+   "0x82920f6",
+   "0x829210c",
+   "0x8292114",
+   "0x8292116",
+   "0x829211e",
+   "0x8292124",
+   "0x8292188",
+   "0x829218e",
+   "0x829219a",
+   "0x82921a2",
+   "0x82921a6",
+   "0x82921ac",
+   "0x82921d8",
+   "0x82921da",
+   "0x82921e4",
+   "0x82921e8",
+   "0x82921f2",
+   "0x82921f8"
+  ],
+  "gating": {
+   "0x8291f9c": "memory content (seeded, address not constant)",
+   "0x8291ff2": "memory content (seeded, address not constant)",
+   "0x8292004": "memory content (seeded, address not constant); callee return (target 0x8283d60, site 0x8291ffa)",
+   "0x8292010": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4)",
+   "0x8292030": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028)",
+   "0x8292044": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028)",
+   "0x8292050": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046)",
+   "0x8292056": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046)",
+   "0x8292062": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4)",
+   "0x829206e": "memory content (seeded, address not constant); argument r1",
+   "0x8292088": "memory content (seeded, address not constant)",
+   "0x82920a8": "memory content (seeded, address not constant)",
+   "0x82920c2": "memory content (seeded, address not constant)",
+   "0x82920ca": "memory content (seeded, address not constant)",
+   "0x82920d2": "memory content (seeded, address not constant)",
+   "0x82920f6": "memory content (seeded, address not constant)",
+   "0x829210c": "memory content (seeded, address not constant); unknown provenance",
+   "0x8292114": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
+   "0x8292116": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x829211e": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
+   "0x8292124": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
+   "0x8292188": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
+   "0x829218e": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
+   "0x829219a": "memory content (seeded, address not constant); unknown provenance",
+   "0x82921a2": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921a6": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921ac": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921d8": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921da": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921e4": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921e8": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921f2": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
+   "0x82921f8": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)"
+  },
+  "coverage_runs": 500,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8291f9c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291f9c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291f9c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291ff2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291ff2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291ff2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8292004[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8283d60": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292004[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8283d60": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292004[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8283d60": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292010[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292010[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292010[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292030[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 0,
+     "0x82914b8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292030[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 1,
+     "0x82914b8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292030[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 4294967295,
+     "0x82914b8": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292044[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 0,
+     "0x82914b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292044[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 1,
+     "0x82914b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292044[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 4294967295,
+     "0x82914b8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292050[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 0,
+     "0x82914b8": 0,
+     "0x82914a8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292050[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 1,
+     "0x82914b8": 0,
+     "0x82914a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292050[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 4294967295,
+     "0x82914b8": 0,
+     "0x82914a8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292056[0]",
+    "by_key": {
+     "0x82914a8@0": 67108857
+    },
+    "by_target": {
+     "0x82917a8": 0,
+     "0x82914b8": 0,
+     "0x82914a8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292056[1]",
+    "by_key": {
+     "0x82914a8@0": 67108858
+    },
+    "by_target": {
+     "0x82917a8": 1,
+     "0x82914b8": 0,
+     "0x82914a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292056[2]",
+    "by_key": {
+     "0x82914a8@0": 67108856
+    },
+    "by_target": {
+     "0x82917a8": 4294967295,
+     "0x82914b8": 0,
+     "0x82914a8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292062[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292062[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292062[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917a8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829206e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829206e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829206e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8292088[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8292088[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8292088[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920a8[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920a8[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920a8[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920c2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920c2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920c2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920ca[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920ca[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920ca[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920d2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920d2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920d2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920f6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920f6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82920f6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829210c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829210c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829210c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8292114[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292114[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292114[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292116[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292116[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292116[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829211e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829211e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829211e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292124[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292124[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292124[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292188[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292188[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8292188[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829218e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829218e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829218e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829219a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829219a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829219a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82921a2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921a2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921a2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921a6[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921a6[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921a6[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921ac[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921ac[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921ac[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921d8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921d8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921d8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921da[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921da[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921da[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921e4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921e4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921e4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921e8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921e8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921e8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921f2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921f2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921f2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921f8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921f8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82921f8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82917ec": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0829552c": {
+  "address": "0x0829552c",
+  "symbol": "func_0829552c",
+  "blocks_total": 12,
+  "baseline_uncovered": [
+   "0x8295562",
+   "0x8295564",
+   "0x829556c",
+   "0x829557a",
+   "0x8295586",
+   "0x829558c",
+   "0x82955b2",
+   "0x82955b8"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8295562": "memory content at 0x14241944 (pokeable)",
+   "0x8295564": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540)",
+   "0x829556c": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540)",
+   "0x829557a": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540); callee return (target 0x8277440, site 0x8295572)",
+   "0x8295586": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540); callee return (target 0x8277440, site 0x8295572)",
+   "0x829558c": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540); callee return (target 0x8277440, site 0x8295572)",
+   "0x82955b2": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540); callee return (target 0x8277440, site 0x8295572); callee return (target 0x8277490, site 0x8295594)",
+   "0x82955b8": "memory content at 0x14241944 (pokeable); callee return (target 0x8282898, site 0x8295540); callee return (target 0x8277440, site 0x8295572); callee return (target 0x8277490, site 0x8295594)"
+  },
+  "coverage_runs": 121,
+  "contributing": 4,
+  "diff_runs": 18,
+  "diff_compared": 18,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295562[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295562[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295562[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8295564[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295564[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295564[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829556c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829556c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829556c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829557a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829557a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829557a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295586[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295586[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295586[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829558c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829558c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829558c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82955b2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0,
+     "0x8277490": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82955b2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0,
+     "0x8277490": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82955b2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0,
+     "0x8277490": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82955b8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0,
+     "0x8277490": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82955b8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0,
+     "0x8277490": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82955b8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8282898": 0,
+     "0x8277440": 0,
+     "0x8277490": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08295c10": {
+  "address": "0x08295c10",
+  "symbol": "func_08295c10",
+  "blocks_total": 23,
+  "baseline_uncovered": [
+   "0x8295c40",
+   "0x8295c78",
+   "0x8295c7e",
+   "0x8295ccc",
+   "0x8295cd2",
+   "0x8295cde",
+   "0x8295cee",
+   "0x8295d16",
+   "0x8295d28",
+   "0x8295d30",
+   "0x8295d3a"
+  ],
+  "uncovered_after": [
+   "0x8295cd2",
+   "0x8295cee",
+   "0x8295d16",
+   "0x8295d30"
+  ],
+  "gating": {
+   "0x8295c40": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26)",
+   "0x8295c78": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1",
+   "0x8295c7e": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295ccc": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1",
+   "0x8295cd2": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295cde": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295cee": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295d16": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295d28": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1",
+   "0x8295d30": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
+   "0x8295d3a": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance"
+  },
+  "coverage_runs": 500,
+  "contributing": 5,
+  "diff_runs": 19,
+  "diff_compared": 19,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295c40[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c40[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c40[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c78[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c78[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c78[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c7e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c7e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295c7e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295ccc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295ccc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295ccc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cd2[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cd2[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cd2[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cde[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cde[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cde[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cee[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cee[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295cee[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d16[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d16[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d16[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d28[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d28[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d28[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d30[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d30[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d30[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d3a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d3a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295d3a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08296418": {
+  "address": "0x08296418",
+  "symbol": "func_08296418",
+  "blocks_total": 32,
+  "baseline_uncovered": [
+   "0x82964ea",
+   "0x82964ee"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x82964ea": "flags set outside analysed span; argument r0; callee return (target 0x82757a0, site 0x82964ca); constant-folded condition",
+   "0x82964ee": "flags set outside analysed span; argument r0; callee return (target 0x82757a0, site 0x82964ca); constant-folded condition"
+  },
+  "coverage_runs": 298,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 12,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x82964ea[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82964ea[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82964ea[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82964ee[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82964ee[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82964ee[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082dabdc": {
+  "address": "0x082dabdc",
+  "symbol": "func_082dabdc",
+  "blocks_total": 39,
+  "baseline_uncovered": [
+   "0x82dacf4",
+   "0x82dad04",
+   "0x82dad16"
+  ],
+  "uncovered_after": [
+   "0x82dacf4"
+  ],
+  "gating": {
+   "0x82dacf4": "flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; memory content (seeded, address not constant); memory content at 0x14245cbe (pokeable)",
+   "0x82dad04": "flags set outside analysed span; argument r1; unknown provenance; constant-folded condition",
+   "0x82dad16": "flags set outside analysed span; argument r1; unknown provenance; constant-folded condition"
+  },
+  "coverage_runs": 410,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x82dacf4[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dacf4[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dacf4[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dad04[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dad04[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dad04[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dad16[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dad16[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82dad16[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08296290": {
+  "address": "0x08296290",
+  "symbol": "func_08296290",
+  "phaseA_runs": 328,
+  "phaseA_uncovered": [
+   "0x82962d0",
+   "0x8296312"
+  ],
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x82962d0",
+   "0x8296312"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x82962d0": "callee return (target 0x82757a0, site 0x82962a0); constant-folded condition",
+   "0x8296312": "callee return (target 0x82757a0, site 0x82962a0); constant-folded condition"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 9,
+  "diff_compared": 1,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": "case 1 plan diff rand 1: r0 differs (orig 0xB00071BA cand 0x00003C8F) (orig r0=0xB00071BA cand r0=0x00003C8F)",
+  "verdict": "stays asm: steered differential FAIL",
+  "directed_plans": [
+   {
+    "label": "directed->0x82962d0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82962d0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82962d0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296312[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296312[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296312[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ }
+}

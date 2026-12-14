@@ -1,0 +1,423 @@
+{
+ "adjudications": {
+  "0x081fde74": {
+   "address": "0x081fde74",
+   "symbol": "func_081fde74",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 35,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x081fdeaa",
+    "0x081fdecc",
+    "0x081fded2",
+    "0x081fdedc",
+    "0x081fdee2",
+    "0x081fdeec",
+    "0x081fdef0",
+    "0x081fdef8",
+    "0x081fdf04",
+    "0x081fdf08",
+    "0x081fdf0e",
+    "0x081fdf12",
+    "0x081fdf16",
+    "0x081fdf1c",
+    "0x081fdf2a",
+    "0x081fdf30",
+    "0x081fdf42",
+    "0x081fdf46",
+    "0x081fdf48",
+    "0x081fdf50",
+    "0x081fdf5e",
+    "0x081fdf66",
+    "0x081fdf76",
+    "0x081fdf8e",
+    "0x081fdfa6",
+    "0x081fdfbe"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 26/35 basic blocks unexercised by the coverage case set"
+  },
+  "0x081ffb0c": {
+   "address": "0x081ffb0c",
+   "symbol": "func_081ffb0c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 15,
+   "blocks_covered": 15,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x08213910": {
+   "address": "0x08213910",
+   "symbol": "func_08213910",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 30,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x08213926",
+    "0x08213946",
+    "0x0821394a",
+    "0x08213952",
+    "0x0821396e",
+    "0x08213970",
+    "0x08213972",
+    "0x0821399a",
+    "0x082139a0",
+    "0x082139a6",
+    "0x082139ae",
+    "0x082139ba",
+    "0x082139ca",
+    "0x082139ea",
+    "0x082139ec",
+    "0x082139fa",
+    "0x082139fe",
+    "0x08213a02",
+    "0x08213a06",
+    "0x08213a0e",
+    "0x08213a12",
+    "0x08213a16",
+    "0x08213a20",
+    "0x08213a24",
+    "0x08213a38",
+    "0x08213a44"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 26/30 basic blocks unexercised by the coverage case set"
+  },
+  "0x08219828": {
+   "address": "0x08219828",
+   "symbol": "func_08219828",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 5,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x0821985e",
+    "0x08219872",
+    "0x08219898"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/5 basic blocks unexercised by the coverage case set"
+  },
+  "0x08221b9c": {
+   "address": "0x08221b9c",
+   "symbol": "func_08221b9c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08221c2c",
+    "0x08221c38"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/12 basic blocks unexercised by the coverage case set"
+  },
+  "0x08271a3c": {
+   "address": "0x08271a3c",
+   "symbol": "func_08271a3c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 15,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x08271a64",
+    "0x08271a68",
+    "0x08271ab8"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/15 basic blocks unexercised by the coverage case set"
+  },
+  "0x082728c4": {
+   "address": "0x082728c4",
+   "symbol": "func_082728c4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 13,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x0827297a"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/13 basic blocks unexercised by the coverage case set"
+  },
+  "0x08273a44": {
+   "address": "0x08273a44",
+   "symbol": "func_08273a44",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0x20007FE0 cand r0=0x20007BC8)",
+   "blocks_total": 22,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x08273aa0",
+    "0x08273ae8",
+    "0x08273aec",
+    "0x08273b0e",
+    "0x08273b12",
+    "0x08273b18",
+    "0x08273b1a",
+    "0x08273b1e",
+    "0x08273b22",
+    "0x08273b28"
+   ],
+   "coverage_cases_completed": 127,
+   "frame_delta": 1048,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x082753e4": {
+   "address": "0x082753e4",
+   "symbol": "func_082753e4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x08275470"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set"
+  },
+  "0x08275d80": {
+   "address": "0x08275d80",
+   "symbol": "func_08275d80",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 23,
+   "blocks_covered": 14,
+   "blocks_uncovered": [
+    "0x08275daa",
+    "0x08275db0",
+    "0x08275db6",
+    "0x08275dc6",
+    "0x08275dcc",
+    "0x08275e12",
+    "0x08275e6c",
+    "0x08275e72",
+    "0x08275eac"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 9/23 basic blocks unexercised by the coverage case set"
+  },
+  "0x0827801c": {
+   "address": "0x0827801c",
+   "symbol": "func_0827801c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 15,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x08278058",
+    "0x08278084",
+    "0x082780c8",
+    "0x082780e6"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/15 basic blocks unexercised by the coverage case set"
+  },
+  "0x0827a8a0": {
+   "address": "0x0827a8a0",
+   "symbol": "func_0827a8a0",
+   "extended_verdict": "PASS",
+   "extended_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+   "blocks_total": 31,
+   "blocks_covered": 14,
+   "blocks_uncovered": [
+    "0x0827a8c0",
+    "0x0827a8c4",
+    "0x0827a8cc",
+    "0x0827a8d4",
+    "0x0827a8da",
+    "0x0827a8e0",
+    "0x0827a8e8",
+    "0x0827a8ec",
+    "0x0827a8ee",
+    "0x0827a8f4",
+    "0x0827a902",
+    "0x0827a93e",
+    "0x0827a944",
+    "0x0827a954",
+    "0x0827a958",
+    "0x0827a95a",
+    "0x0827a98a"
+   ],
+   "coverage_cases_completed": 127,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 17/31 basic blocks unexercised by the coverage case set"
+  },
+  "0x0827e8c8": {
+   "address": "0x0827e8c8",
+   "symbol": "func_0827e8c8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 31,
+   "blocks_covered": 16,
+   "blocks_uncovered": [
+    "0x0827e944",
+    "0x0827e952",
+    "0x0827e962",
+    "0x0827e97e",
+    "0x0827e99a",
+    "0x0827e9a0",
+    "0x0827e9ac",
+    "0x0827e9b4",
+    "0x0827e9b8",
+    "0x0827e9c0",
+    "0x0827e9c2",
+    "0x0827e9c6",
+    "0x0827e9cc",
+    "0x0827e9e0",
+    "0x0827e9ea"
+   ],
+   "coverage_cases_completed": 127,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 15/31 basic blocks unexercised by the coverage case set"
+  },
+  "0x08287854": {
+   "address": "0x08287854",
+   "symbol": "func_08287854",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 13,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x0828788c",
+    "0x082878b8"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/13 basic blocks unexercised by the coverage case set"
+  },
+  "0x0828c0f8": {
+   "address": "0x0828c0f8",
+   "symbol": "func_0828c0f8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 18,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x0828c12e",
+    "0x0828c170",
+    "0x0828c212"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/18 basic blocks unexercised by the coverage case set"
+  },
+  "0x08291f68": {
+   "address": "0x08291f68",
+   "symbol": "func_08291f68",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 45,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x08291f9c",
+    "0x08291ff2",
+    "0x08292004",
+    "0x08292010",
+    "0x08292030",
+    "0x08292044",
+    "0x08292050",
+    "0x08292056",
+    "0x08292062",
+    "0x0829206e",
+    "0x08292088",
+    "0x082920a8",
+    "0x082920c2",
+    "0x082920ca",
+    "0x082920d2",
+    "0x082920f6",
+    "0x0829210c",
+    "0x08292114",
+    "0x08292116",
+    "0x0829211e",
+    "0x08292124",
+    "0x08292188",
+    "0x0829218e",
+    "0x0829219a",
+    "0x082921a2",
+    "0x082921a6",
+    "0x082921ac",
+    "0x082921d8",
+    "0x082921da",
+    "0x082921e4",
+    "0x082921e8",
+    "0x082921f2",
+    "0x082921f8"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 33/45 basic blocks unexercised by the coverage case set"
+  },
+  "0x0829552c": {
+   "address": "0x0829552c",
+   "symbol": "func_0829552c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 12,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x08295562",
+    "0x08295564",
+    "0x0829556c",
+    "0x0829557a",
+    "0x08295586",
+    "0x0829558c",
+    "0x082955b2",
+    "0x082955b8"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/12 basic blocks unexercised by the coverage case set"
+  },
+  "0x08295c10": {
+   "address": "0x08295c10",
+   "symbol": "func_08295c10",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 96 case(s) (not gated, see model note)",
+   "blocks_total": 23,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x08295c40",
+    "0x08295c78",
+    "0x08295c7e",
+    "0x08295ccc",
+    "0x08295cd2",
+    "0x08295cde",
+    "0x08295cee",
+    "0x08295d16",
+    "0x08295d28",
+    "0x08295d30",
+    "0x08295d3a"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 11/23 basic blocks unexercised by the coverage case set"
+  },
+  "0x08296418": {
+   "address": "0x08296418",
+   "symbol": "func_08296418",
+   "extended_verdict": "PASS",
+   "extended_detail": "116 seeded input cases (12 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 45 case(s) (not gated, see model note)",
+   "blocks_total": 32,
+   "blocks_covered": 30,
+   "blocks_uncovered": [
+    "0x082964ea",
+    "0x082964ee"
+   ],
+   "coverage_cases_completed": 117,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/32 basic blocks unexercised by the coverage case set"
+  },
+  "0x082dabdc": {
+   "address": "0x082dabdc",
+   "symbol": "func_082dabdc",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 39,
+   "blocks_covered": 36,
+   "blocks_uncovered": [
+    "0x082dacf4",
+    "0x082dad04",
+    "0x082dad16"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/39 basic blocks unexercised by the coverage case set"
+  }
+ }
+}

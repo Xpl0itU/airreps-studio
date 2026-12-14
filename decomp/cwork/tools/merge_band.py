@@ -17,6 +17,10 @@ def main():
     ap.add_argument("--nat", required=True)
     ap.add_argument("--sim", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--nat-manifest",
+                    default="cwork/band-nat-manifest.json")
+    ap.add_argument("--sim-manifest",
+                    default="cwork/band-sim-manifest.json")
     args = ap.parse_args()
     def load(path):
         d = json.loads(Path(path).read_text())
@@ -26,13 +30,21 @@ def main():
     nat = load(args.nat)
     sim = load(args.sim)
     rv = {}
-    for mp in ("cwork/band-nat-manifest.json",
-               "cwork/band-sim-manifest.json"):
+    extent = {}
+    for mp in (args.nat_manifest, args.sim_manifest):
         try:
             for f in json.loads(Path(mp).read_text())["functions"]:
                 rv[f["address"]] = f.get("returns_value", True)
+                if f.get("extent_extended"):
+                    extent[f["address"]] = f
         except FileNotFoundError:
             pass
+    for table in (nat, sim):
+        for addr, rec in table.items():
+            if addr in extent:
+                rec.setdefault("ledger_size",
+                               extent[addr].get("ledger_size"))
+                rec.setdefault("extent_extended", True)
     for table in (nat, sim):
         for addr, rec in table.items():
             rec.setdefault("returns_value", rv.get(addr, True))
@@ -58,6 +70,8 @@ def main():
             "semantic_build": win.get("semantic_build"),
             "semantic_detail": win.get("semantic_detail"),
             "detail": win.get("tier_detail"),
+            "ledger_size": win.get("ledger_size"),
+            "extent_extended": win.get("extent_extended", False),
             "both": {c["backend"]: c["tier"] for c in cands},
         }
     import collections

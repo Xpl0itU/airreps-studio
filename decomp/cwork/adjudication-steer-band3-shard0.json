@@ -1,0 +1,4655 @@
+{
+ "0x081fa67c": {
+  "address": "0x081fa67c",
+  "symbol": "func_081fa67c",
+  "blocks_total": 12,
+  "baseline_uncovered": [
+   "0x81fa70c",
+   "0x81fa71a",
+   "0x81fa720"
+  ],
+  "uncovered_after": [
+   "0x81fa70c",
+   "0x81fa71a",
+   "0x81fa720"
+  ],
+  "gating": {
+   "0x81fa70c": "memory content at 0x142318c8 (pokeable); argument r1",
+   "0x81fa71a": "memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712)",
+   "0x81fa720": "memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712)"
+  },
+  "coverage_runs": 500,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x81fa70c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa70c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa70c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa71a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fa390": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa71a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fa390": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa71a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fa390": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa720[0]",
+    "by_key": {
+     "0x81fa390@0": 67108858
+    },
+    "by_target": {
+     "0x81fa390": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa720[1]",
+    "by_key": {
+     "0x81fa390@0": 67108859
+    },
+    "by_target": {
+     "0x81fa390": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81fa720[2]",
+    "by_key": {
+     "0x81fa390@0": 67108857
+    },
+    "by_target": {
+     "0x81fa390": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x081ff3cc": {
+  "address": "0x081ff3cc",
+  "symbol": "func_081ff3cc",
+  "blocks_total": 23,
+  "baseline_uncovered": [
+   "0x81ff3fe",
+   "0x81ff44a",
+   "0x81ff458",
+   "0x81ff47a",
+   "0x81ff4fc"
+  ],
+  "uncovered_after": [
+   "0x81ff458",
+   "0x81ff47a",
+   "0x81ff4fc"
+  ],
+  "gating": {
+   "0x81ff3fe": "argument r0; callee return (target 0x820c214, site 0x81ff3f6)",
+   "0x81ff44a": "argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); callee return (target 0x81fed7c, site 0x81ff442)",
+   "0x81ff458": "argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438)",
+   "0x81ff47a": "argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); constant-folded condition",
+   "0x81ff4fc": "argument r0; callee return (target 0x820c214, site 0x81ff3f6); callee return (target 0x820c214, site 0x81ff438); constant-folded condition; memory content at 0x14231f50 (pokeable); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 354,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x81ff3fe[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff3fe[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff3fe[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff44a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 1,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff44a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 4294967295,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff44a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x820c214": 2,
+     "0x81fed7c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff458[0]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff458[1]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff458[2]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff47a[0]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff47a[1]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff47a[2]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff4fc[0]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff4fc[1]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x81ff4fc[2]",
+    "by_key": {
+     "0x820c214@0": 0
+    },
+    "by_target": {
+     "0x820c214": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08213910": {
+  "address": "0x08213910",
+  "symbol": "func_08213910",
+  "blocks_total": 30,
+  "baseline_uncovered": [
+   "0x8213926",
+   "0x8213946",
+   "0x821394a",
+   "0x8213952",
+   "0x821396e",
+   "0x8213970",
+   "0x8213972",
+   "0x821399a",
+   "0x82139a0",
+   "0x82139a6",
+   "0x82139ae",
+   "0x82139ba",
+   "0x82139ca",
+   "0x82139ea",
+   "0x82139ec",
+   "0x82139fa",
+   "0x82139fe",
+   "0x8213a02",
+   "0x8213a06",
+   "0x8213a0e",
+   "0x8213a12",
+   "0x8213a16",
+   "0x8213a20",
+   "0x8213a24",
+   "0x8213a38",
+   "0x8213a44"
+  ],
+  "uncovered_after": [
+   "0x8213952",
+   "0x821396e",
+   "0x82139fa",
+   "0x82139fe",
+   "0x8213a02",
+   "0x8213a06",
+   "0x8213a38"
+  ],
+  "gating": {
+   "0x8213926": "argument r0",
+   "0x8213946": "argument r0; callee return (target 0x81fdb00, site 0x821391a)",
+   "0x821394a": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213952": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x821396e": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213970": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213972": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x821399a": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x82139a0": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition",
+   "0x82139a6": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant)",
+   "0x82139ae": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6)",
+   "0x82139ba": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6)",
+   "0x82139ca": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4)",
+   "0x82139ea": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition",
+   "0x82139ec": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; callee return (target 0x820e492, site 0x821397a)",
+   "0x82139fa": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x82139fe": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213a02": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213a06": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213a0e": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213a12": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
+   "0x8213a16": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant)",
+   "0x8213a20": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4)",
+   "0x8213a24": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a)",
+   "0x8213a38": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08)",
+   "0x8213a44": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08)"
+  },
+  "coverage_runs": 500,
+  "contributing": 5,
+  "diff_runs": 19,
+  "diff_compared": 19,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8213926[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8213926[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8213926[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8213946[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213946[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213946[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821394a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821394a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821394a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213952[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213952[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213952[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821396e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821396e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821396e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213970[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213970[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213970[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213972[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213972[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213972[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821399a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821399a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x821399a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139a0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139a0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139a0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139a6[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139a6[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139a6[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ae[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ae[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ae[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ba[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ba[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ba[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ca[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 1,
+     "0x820e4ae": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ca[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 4294967295,
+     "0x820e4ae": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ca[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 2,
+     "0x820e4ae": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ea[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ea[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ea[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ec[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x820e492": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ec[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x820e492": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139ec[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x820e492": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139fa[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139fa[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139fa[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139fe[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139fe[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82139fe[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a02[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a02[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a02[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a06[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a06[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a06[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a0e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a0e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a0e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a12[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a12[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a12[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a16[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a16[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a16[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a20[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 1,
+     "0x820e4ae": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a20[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 4294967295,
+     "0x820e4ae": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a20[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 2,
+     "0x820e4ae": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a24[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 1,
+     "0x820e4ae": 1,
+     "0x820e492": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a24[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 4294967295,
+     "0x820e4ae": 4294967295,
+     "0x820e492": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a24[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 2,
+     "0x820e4ae": 2,
+     "0x820e492": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a38[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 1,
+     "0x820e4ae": 1,
+     "0x820e492": 0,
+     "0x820e4b2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a38[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 4294967295,
+     "0x820e4ae": 4294967295,
+     "0x820e492": 1,
+     "0x820e4b2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a38[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 2,
+     "0x820e4ae": 2,
+     "0x820e492": 4294967295,
+     "0x820e4b2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a44[0]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 32,
+     "0x8295e70": 1,
+     "0x820e4ae": 1,
+     "0x820e492": 0,
+     "0x820e4b2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a44[1]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 33,
+     "0x8295e70": 4294967295,
+     "0x820e4ae": 4294967295,
+     "0x820e492": 1,
+     "0x820e4b2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213a44[2]",
+    "by_key": {},
+    "by_target": {
+     "0x81fdb00": 31,
+     "0x8295e70": 2,
+     "0x820e4ae": 2,
+     "0x820e492": 4294967295,
+     "0x820e4b2": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08219828": {
+  "address": "0x08219828",
+  "symbol": "func_08219828",
+  "blocks_total": 5,
+  "baseline_uncovered": [
+   "0x821985e",
+   "0x8219872",
+   "0x8219898"
+  ],
+  "uncovered_after": [
+   "0x821985e",
+   "0x8219872",
+   "0x8219898"
+  ],
+  "gating": {
+   "0x821985e": "memory content (seeded, address not constant)",
+   "0x8219872": "memory content (seeded, address not constant)",
+   "0x8219898": "memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 304,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x821985e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821985e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x821985e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8219872[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8219872[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8219872[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8219898[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8219898[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8219898[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08221b9c": {
+  "address": "0x08221b9c",
+  "symbol": "func_08221b9c",
+  "blocks_total": 12,
+  "baseline_uncovered": [
+   "0x8221c2c",
+   "0x8221c38"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8221c2c": "callee return (target 0x83056a8, site 0x8221bb4)",
+   "0x8221c38": "callee return (target 0x83056a8, site 0x8221bb4); callee return (target 0x83056a8, site 0x8221bce); callee return (target 0x83056a8, site 0x8221bf6); memory content at 0x14234839 (pokeable)"
+  },
+  "coverage_runs": 4,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8221c2c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x83056a8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8221c2c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x83056a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8221c2c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x83056a8": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8221c38[0]",
+    "by_key": {},
+    "by_target": {
+     "0x83056a8": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8221c38[1]",
+    "by_key": {
+     "0x83056a8@0": 0
+    },
+    "by_target": {
+     "0x83056a8": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8221c38[2]",
+    "by_key": {
+     "0x83056a8@0": 0
+    },
+    "by_target": {
+     "0x83056a8": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08271a3c": {
+  "address": "0x08271a3c",
+  "symbol": "func_08271a3c",
+  "blocks_total": 15,
+  "baseline_uncovered": [
+   "0x8271a64",
+   "0x8271a68",
+   "0x8271ab8"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8271a64": "argument r1; memory content at 0x14241646 (pokeable)",
+   "0x8271a68": "argument r1; memory content at 0x14241646 (pokeable); memory content (seeded, address not constant)",
+   "0x8271ab8": "argument r1; memory content at 0x14241646 (pokeable); memory content at 0x1424154c (pokeable); callee return (target 0x8281984, site 0x8271aa6); memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 293,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8271a64[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271a64[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271a64[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271a68[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271a68[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271a68[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8271ab8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281984": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271ab8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281984": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8271ab8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281984": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082728c4": {
+  "address": "0x082728c4",
+  "symbol": "func_082728c4",
+  "blocks_total": 13,
+  "baseline_uncovered": [
+   "0x827297a"
+  ],
+  "uncovered_after": [
+   "0x827297a"
+  ],
+  "gating": {
+   "0x827297a": "argument r1; memory content (seeded, address not constant); memory content at 0x14241648 (pokeable)"
+  },
+  "coverage_runs": 302,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x827297a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827297a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x827297a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08273a44": {
+  "address": "0x08273a44",
+  "symbol": "func_08273a44",
+  "blocks_total": 22,
+  "baseline_uncovered": [
+   "0x8273aa0",
+   "0x8273ae8",
+   "0x8273aec",
+   "0x8273b0e",
+   "0x8273b12",
+   "0x8273b18",
+   "0x8273b1a",
+   "0x8273b1e",
+   "0x8273b22",
+   "0x8273b28"
+  ],
+  "uncovered_after": [
+   "0x8273aa0",
+   "0x8273aec",
+   "0x8273b18",
+   "0x8273b1a",
+   "0x8273b22",
+   "0x8273b28"
+  ],
+  "gating": {
+   "0x8273aa0": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant)",
+   "0x8273ae8": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant)",
+   "0x8273aec": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant)",
+   "0x8273b0e": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+   "0x8273b12": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+   "0x8273b18": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+   "0x8273b1a": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+   "0x8273b1e": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+   "0x8273b22": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)",
+   "0x8273b28": "argument r2; callee return (target 0x8281ef2, site 0x8273a7e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273af8)"
+  },
+  "coverage_runs": 500,
+  "contributing": 3,
+  "diff_runs": 17,
+  "diff_compared": 17,
+  "diff_caveat_cases": 6,
+  "frame_delta": 1048,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8273aa0[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273aa0[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273aa0[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273ae8[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273ae8[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273ae8[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273aec[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273aec[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273aec[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b0e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b0e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b0e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b12[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b12[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b12[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b18[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b18[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b18[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b1a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b1a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b1a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b1e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b1e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b1e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b22[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b22[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b22[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b28[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b28[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8273b28[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x826bfb0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082753e4": {
+  "address": "0x082753e4",
+  "symbol": "func_082753e4",
+  "blocks_total": 9,
+  "baseline_uncovered": [
+   "0x8275470"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8275470": "argument r0; callee return (target 0x8281ef2, site 0x827540e); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8275468)"
+  },
+  "coverage_runs": 18,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8275470[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275470[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x826bfb0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8275470[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x826bfb0": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082772e0": {
+  "address": "0x082772e0",
+  "symbol": "func_082772e0",
+  "blocks_total": 6,
+  "baseline_uncovered": [
+   "0x8277320",
+   "0x8277362",
+   "0x8277370"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8277320": "callee return (target 0x8281af0, site 0x8277318)",
+   "0x8277362": "callee return (target 0x8281af0, site 0x8277318); callee return (target 0x826c668, site 0x827735a)",
+   "0x8277370": "callee return (target 0x8281af0, site 0x8277318); callee return (target 0x826c668, site 0x827735a)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8277320[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277320[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277320[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277362[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 1,
+     "0x826c668": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277362[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 4294967295,
+     "0x826c668": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277362[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 2,
+     "0x826c668": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277370[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 1,
+     "0x826c668": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277370[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 4294967295,
+     "0x826c668": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8277370[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281af0": 2,
+     "0x826c668": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082789a0": {
+  "address": "0x082789a0",
+  "symbol": "func_082789a0",
+  "blocks_total": 16,
+  "baseline_uncovered": [
+   "0x8278a02",
+   "0x8278a42"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8278a02": "callee return (target 0x82757a0, site 0x82789b0)",
+   "0x8278a42": "callee return (target 0x82757a0, site 0x82789b0); memory content at 0x1424145c (pokeable); constant-folded condition; callee return (target 0x82828f4, site 0x8278a3a)"
+  },
+  "coverage_runs": 25,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 7,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8278a02[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8278a02[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8278a02[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8278a42[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0,
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8278a42[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0,
+     "0x82828f4": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8278a42[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82757a0": 0,
+     "0x82828f4": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x0827caa4": {
+  "address": "0x0827caa4",
+  "symbol": "func_0827caa4",
+  "blocks_total": 16,
+  "baseline_uncovered": [
+   "0x827caf4"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x827caf4": "memory content (seeded, address not constant); callee return (target 0x827a574, site 0x827cadc); callee return (target 0x827a784, site 0x827caee)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 8,
+  "diff_compared": 7,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": "case 0 plan diff rand 0: r0 differs (orig 0x00000005 cand 0x00000000) (orig r0=0x00000005 cand r0=0x00000000)",
+  "verdict": "stays asm: steered differential FAIL",
+  "directed_plans": [
+   {
+    "label": "directed->0x827caf4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x827a574": 0,
+     "0x827a784": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827caf4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x827a574": 0,
+     "0x827a784": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x827caf4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x827a574": 0,
+     "0x827a784": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082828f4": {
+  "address": "0x082828f4",
+  "symbol": "func_082828f4",
+  "blocks_total": 7,
+  "baseline_uncovered": [
+   "0x828295e"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x828295e": "argument r0; callee return (target 0x8281ef2, site 0x828292c)"
+  },
+  "coverage_runs": 1,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x828295e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828295e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x828295e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08288c94": {
+  "address": "0x08288c94",
+  "symbol": "func_08288c94",
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x8288cb0",
+   "0x8288cea",
+   "0x8288cfc"
+  ],
+  "uncovered_after": [
+   "0x8288cb0",
+   "0x8288cea"
+  ],
+  "gating": {
+   "0x8288cb0": "argument r0; memory content (seeded, address not constant)",
+   "0x8288cea": "argument r0; memory content (seeded, address not constant); constant-folded condition",
+   "0x8288cfc": "argument r0; memory content (seeded, address not constant); constant-folded condition; callee return (target 0x827bd10, site 0x8288cf6)"
+  },
+  "coverage_runs": 352,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 15,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8288cb0[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cb0[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cb0[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cea[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cea[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cea[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cfc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cfc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8288cfc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082914c8": {
+  "address": "0x082914c8",
+  "symbol": "func_082914c8",
+  "blocks_total": 25,
+  "baseline_uncovered": [
+   "0x829151e",
+   "0x8291526",
+   "0x8291528",
+   "0x8291530",
+   "0x8291538",
+   "0x829153c",
+   "0x8291540",
+   "0x829154c",
+   "0x8291550",
+   "0x8291564",
+   "0x8291596",
+   "0x829159e",
+   "0x82915a8",
+   "0x82915bc",
+   "0x82915c6"
+  ],
+  "uncovered_after": [
+   "0x829151e",
+   "0x8291526",
+   "0x8291528",
+   "0x8291530",
+   "0x8291538",
+   "0x829153c",
+   "0x8291540",
+   "0x829154c",
+   "0x8291550",
+   "0x8291564",
+   "0x8291596",
+   "0x829159e",
+   "0x82915a8",
+   "0x82915bc",
+   "0x82915c6"
+  ],
+  "gating": {
+   "0x829151e": "memory content (seeded, address not constant)",
+   "0x8291526": "memory content (seeded, address not constant)",
+   "0x8291528": "memory content (seeded, address not constant)",
+   "0x8291530": "memory content (seeded, address not constant)",
+   "0x8291538": "memory content (seeded, address not constant)",
+   "0x829153c": "memory content (seeded, address not constant)",
+   "0x8291540": "memory content (seeded, address not constant)",
+   "0x829154c": "memory content (seeded, address not constant)",
+   "0x8291550": "memory content (seeded, address not constant)",
+   "0x8291564": "memory content (seeded, address not constant)",
+   "0x8291596": "memory content (seeded, address not constant)",
+   "0x829159e": "memory content (seeded, address not constant)",
+   "0x82915a8": "memory content (seeded, address not constant)",
+   "0x82915bc": "memory content (seeded, address not constant); callee return (target 0x8291a60, site 0x82915a0)",
+   "0x82915c6": "memory content (seeded, address not constant)"
+  },
+  "coverage_runs": 500,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x829151e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829151e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829151e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291526[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291526[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291526[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291528[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291528[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291528[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291530[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291530[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291530[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291538[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291538[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291538[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829153c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829153c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829153c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291540[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291540[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291540[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829154c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829154c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829154c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291550[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291550[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291550[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291564[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291564[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291564[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291596[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291596[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8291596[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829159e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829159e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829159e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82915a8[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82915a8[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82915a8[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82915bc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8291a60": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82915bc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8291a60": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82915bc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8291a60": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82915c6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82915c6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82915c6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08293718": {
+  "address": "0x08293718",
+  "symbol": "func_08293718",
+  "blocks_total": 16,
+  "baseline_uncovered": [
+   "0x829376a",
+   "0x82937bc",
+   "0x82937de",
+   "0x8293836"
+  ],
+  "uncovered_after": [
+   "0x82937bc",
+   "0x82937de",
+   "0x8293836"
+  ],
+  "gating": {
+   "0x829376a": "argument r0; callee return (target 0x827bd10, site 0x8293764)",
+   "0x82937bc": "argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition; memory content (seeded, address not constant)",
+   "0x82937de": "argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition",
+   "0x8293836": "argument r0; callee return (target 0x827bd10, site 0x8293764); constant-folded condition"
+  },
+  "coverage_runs": 370,
+  "contributing": 1,
+  "diff_runs": 15,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x829376a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829376a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829376a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82937bc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82937bc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82937bc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82937de[0]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82937de[1]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82937de[2]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8293836[0]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8293836[1]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8293836[2]",
+    "by_key": {},
+    "by_target": {
+     "0x827bd10": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08295b50": {
+  "address": "0x08295b50",
+  "symbol": "func_08295b50",
+  "blocks_total": 14,
+  "baseline_uncovered": [
+   "0x8295b74",
+   "0x8295bcc"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8295b74": "memory content at 0x14241944 (pokeable); argument r0; callee return (target 0x82752bc, site 0x8295b6c)",
+   "0x8295bcc": "memory content at 0x14241944 (pokeable); argument r0; callee return (target 0x82752bc, site 0x8295b6c); callee return (target 0x8281ef2, site 0x8295bc2)"
+  },
+  "coverage_runs": 25,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 16,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8295b74[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295b74[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295b74[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295bcc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 1,
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295bcc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 4294967295,
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8295bcc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82752bc": 2,
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08296038": {
+  "address": "0x08296038",
+  "symbol": "func_08296038",
+  "blocks_total": 30,
+  "baseline_uncovered": [
+   "0x8296086",
+   "0x8296088",
+   "0x829608a",
+   "0x82960cc",
+   "0x82960d2",
+   "0x82960d4",
+   "0x82960dc",
+   "0x82960fc",
+   "0x8296108",
+   "0x8296110",
+   "0x8296118",
+   "0x829611e",
+   "0x829612a",
+   "0x829612e",
+   "0x8296136",
+   "0x829613c",
+   "0x8296142"
+  ],
+  "uncovered_after": [
+   "0x8296086",
+   "0x8296088",
+   "0x829608a",
+   "0x82960cc",
+   "0x82960d2",
+   "0x82960d4",
+   "0x82960dc",
+   "0x82960fc",
+   "0x8296108",
+   "0x8296110",
+   "0x8296118",
+   "0x829611e",
+   "0x829612a",
+   "0x829612e",
+   "0x8296136",
+   "0x829613c",
+   "0x8296142"
+  ],
+  "gating": {
+   "0x8296086": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant)",
+   "0x8296088": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1",
+   "0x829608a": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1",
+   "0x82960cc": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); callee return (target 0x8281ef2, site 0x829605a); constant-folded condition; memory content at 0x14241940 (pokeable); callee return (target 0x82953fc, site 0x82960c0); memory content at 0x1424194c (pokeable)",
+   "0x82960d2": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1",
+   "0x82960d4": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a)",
+   "0x82960dc": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953b0, site 0x82960d4)",
+   "0x82960fc": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953b0, site 0x82960d4)",
+   "0x8296108": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a)",
+   "0x8296110": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x8296118": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x829611e": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x829612a": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x829612e": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x8296136": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x829613c": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)",
+   "0x8296142": "memory content at 0x14241944 (pokeable); memory content (seeded, address not constant); argument r1; callee return (target 0x8281ef2, site 0x829605a); callee return (target 0x82953fc, site 0x829610a)"
+  },
+  "coverage_runs": 500,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x8296086[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8296086[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8296086[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8296088[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8296088[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8296088[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829608a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829608a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x829608a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82960cc[0]",
+    "by_key": {
+     "0x8281ef2@0": 1
+    },
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960cc[1]",
+    "by_key": {
+     "0x8281ef2@0": 4294967295
+    },
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960cc[2]",
+    "by_key": {
+     "0x8281ef2@0": 2
+    },
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960d2[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82960d2[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82960d2[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82960d4[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960d4[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960d4[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960dc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953b0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960dc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953b0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960dc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953b0": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960fc[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953b0": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960fc[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953b0": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82960fc[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 0,
+     "0x82953b0": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296108[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296108[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296108[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296110[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296110[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296110[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296118[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296118[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296118[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829611e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829611e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829611e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 2
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829612a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829612a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829612a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829612e[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829612e[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829612e[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296136[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296136[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296136[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829613c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829613c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x829613c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296142[0]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 1,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296142[1]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 4294967295,
+     "0x82953fc": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8296142[2]",
+    "by_key": {},
+    "by_target": {
+     "0x8281ef2": 2,
+     "0x82953fc": 0
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x082ca914": {
+  "address": "0x082ca914",
+  "symbol": "func_082ca914",
+  "blocks_total": 29,
+  "baseline_uncovered": [
+   "0x82ca954",
+   "0x82ca95a",
+   "0x82ca962",
+   "0x82ca97c",
+   "0x82ca984",
+   "0x82ca98c",
+   "0x82ca99c",
+   "0x82ca9b8",
+   "0x82ca9c8",
+   "0x82ca9d0",
+   "0x82ca9d6",
+   "0x82ca9de",
+   "0x82ca9e6",
+   "0x82caa48",
+   "0x82caa50",
+   "0x82caa58",
+   "0x82caa5e",
+   "0x82caa7c"
+  ],
+  "uncovered_after": [
+   "0x82ca954",
+   "0x82ca95a",
+   "0x82ca962",
+   "0x82ca97c",
+   "0x82ca984",
+   "0x82ca98c",
+   "0x82ca99c",
+   "0x82ca9b8",
+   "0x82ca9c8",
+   "0x82ca9d0",
+   "0x82ca9d6",
+   "0x82ca9de",
+   "0x82ca9e6",
+   "0x82caa48",
+   "0x82caa50",
+   "0x82caa58",
+   "0x82caa5e",
+   "0x82caa7c"
+  ],
+  "gating": {
+   "0x82ca954": "memory content (seeded, address not constant)",
+   "0x82ca95a": "memory content (seeded, address not constant)",
+   "0x82ca962": "memory content (seeded, address not constant)",
+   "0x82ca97c": "memory content (seeded, address not constant)",
+   "0x82ca984": "memory content (seeded, address not constant)",
+   "0x82ca98c": "memory content (seeded, address not constant)",
+   "0x82ca99c": "memory content (seeded, address not constant)",
+   "0x82ca9b8": "memory content (seeded, address not constant)",
+   "0x82ca9c8": "memory content (seeded, address not constant)",
+   "0x82ca9d0": "memory content (seeded, address not constant)",
+   "0x82ca9d6": "memory content (seeded, address not constant)",
+   "0x82ca9de": "memory content (seeded, address not constant)",
+   "0x82ca9e6": "memory content (seeded, address not constant)",
+   "0x82caa48": "memory content (seeded, address not constant)",
+   "0x82caa50": "memory content (seeded, address not constant)",
+   "0x82caa58": "memory content (seeded, address not constant)",
+   "0x82caa5e": "memory content (seeded, address not constant)",
+   "0x82caa7c": "memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82ca9f2)"
+  },
+  "coverage_runs": 500,
+  "contributing": 0,
+  "diff_runs": 14,
+  "diff_compared": 14,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "stays asm: coverage incomplete",
+  "directed_plans": [
+   {
+    "label": "directed->0x82ca954[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca954[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca954[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca95a[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca95a[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca95a[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca962[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca962[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca962[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca97c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca97c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca97c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca984[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca984[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca984[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca98c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca98c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca98c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca99c[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca99c[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca99c[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9b8[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9b8[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9b8[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9c8[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9c8[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9c8[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9d0[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9d0[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9d0[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9d6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9d6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9d6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9de[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9de[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9de[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9e6[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9e6[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82ca9e6[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa48[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa48[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa48[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa50[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa50[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa50[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa58[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa58[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa58[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa5e[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa5e[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa5e[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa7c[0]",
+    "by_key": {},
+    "by_target": {
+     "0x82abd14": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa7c[1]",
+    "by_key": {},
+    "by_target": {
+     "0x82abd14": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x82caa7c[2]",
+    "by_key": {},
+    "by_target": {
+     "0x82abd14": 4294967295
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ },
+ "0x08213b1c": {
+  "address": "0x08213b1c",
+  "symbol": "func_08213b1c",
+  "phaseA_runs": 328,
+  "phaseA_uncovered": [
+   "0x8213b52",
+   "0x8213b82",
+   "0x8213b8a",
+   "0x8213b96"
+  ],
+  "blocks_total": 16,
+  "baseline_uncovered": [
+   "0x8213b52",
+   "0x8213b82",
+   "0x8213b8a",
+   "0x8213b96"
+  ],
+  "uncovered_after": [],
+  "gating": {
+   "0x8213b52": "flags set outside analysed span; constant-folded condition",
+   "0x8213b82": "flags set outside analysed span; constant-folded condition; callee return (target 0x821329c, site 0x8213b7a)",
+   "0x8213b8a": "flags set outside analysed span; constant-folded condition; callee return (target 0x821329c, site 0x8213b7a); callee return (target 0x8213220, site 0x8213b82)",
+   "0x8213b96": "flags set outside analysed span; constant-folded condition; callee return (target 0x821329c, site 0x8213b7a); callee return (target 0x8213220, site 0x8213b82)"
+  },
+  "coverage_runs": 97,
+  "contributing": 2,
+  "diff_runs": 16,
+  "diff_compared": 7,
+  "diff_caveat_cases": 0,
+  "frame_delta": null,
+  "diff_fail": null,
+  "verdict": "recovered C-semantic",
+  "directed_plans": [
+   {
+    "label": "directed->0x8213b52[0]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b52[1]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b52[2]",
+    "by_key": {},
+    "by_target": {},
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b82[0]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b82[1]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b82[2]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b8a[0]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0,
+     "0x8213220": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b8a[1]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0,
+     "0x8213220": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b8a[2]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0,
+     "0x8213220": 0
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b96[0]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0,
+     "0x8213220": 1
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b96[1]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0,
+     "0x8213220": 4294967295
+    },
+    "default": null
+   },
+   {
+    "label": "directed->0x8213b96[2]",
+    "by_key": {},
+    "by_target": {
+     "0x821329c": 0,
+     "0x8213220": 2
+    },
+    "default": null
+   }
+  ],
+  "generic_plans_tried": [
+   "const 0x0",
+   "const 0x1",
+   "const 0x2",
+   "const 0x3",
+   "const 0x4",
+   "const 0x5",
+   "const 0x8",
+   "const 0x10",
+   "const 0x20",
+   "const 0x40",
+   "const 0x100",
+   "const 0x400",
+   "const 0xffffffff",
+   "const 0xfffffffe",
+   "const 0x80000000",
+   "const 0x7fffffff",
+   "const 0x3fffffa",
+   "const 0x3fffffb",
+   "rand targets 0",
+   "rand targets 1",
+   "rand targets 2",
+   "rand targets 3",
+   "rand targets 4",
+   "rand targets 5",
+   "rand targets 6",
+   "rand targets 7",
+   "rand targets 8",
+   "rand targets 9",
+   "rand targets 10",
+   "rand targets 11",
+   "rand targets 12",
+   "rand targets 13",
+   "rand targets 14",
+   "rand targets 15",
+   "rand targets 16",
+   "rand targets 17",
+   "rand targets 18",
+   "rand targets 19",
+   "rand targets 20",
+   "rand targets 21",
+   "rand targets 22",
+   "rand targets 23",
+   "rand occ 0",
+   "rand occ 1",
+   "rand occ 2",
+   "rand occ 3",
+   "rand occ 4",
+   "rand occ 5",
+   "rand occ 6",
+   "rand occ 7"
+  ]
+ }
+}
