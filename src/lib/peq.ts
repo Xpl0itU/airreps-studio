@@ -735,31 +735,12 @@ export function upsertPeqSubsetNvkey(
     };
   }
 
-  const dv = new DataView(
-    existing.buffer,
-    existing.byteOffset,
-    existing.byteLength,
-  );
-  const numSets = dv.getUint16(0, true);
-  let pos = 2;
-  for (let idx = 0; idx < numSets; idx++) {
-    if (pos + 2 > existing.length) throw new Error("Incomplete EQ preset list.");
-    const numPhases = dv.getUint16(pos, true);
-    pos += 2;
-    for (let p = 0; p < numPhases; p++) {
-      if (pos + 4 > existing.length) throw new Error("Incomplete EQ preset list.");
-      const coefKey = dv.getUint16(pos + 2, true);
-      if (coefKey === (targetCoefNvkey & 0xffff)) {
-        return {
-          bytes: new Uint8Array(existing),
-          groupIndex: idx + 1,
-          added: false,
-        };
-      }
-      pos += 4;
-    }
+  const match = findPeqGroupIndex(existing, targetCoefNvkey);
+  if (match !== undefined) {
+    return { bytes: new Uint8Array(existing), groupIndex: match, added: false };
   }
 
+  const numSets = new DataView(existing.buffer, existing.byteOffset, existing.byteLength).getUint16(0, true);
   const next = new Uint8Array(existing.length + 6);
   next.set(existing, 0);
   const nextDv = new DataView(next.buffer);
@@ -770,6 +751,33 @@ export function upsertPeqSubsetNvkey(
     groupIndex: numSets + 1,
     added: true,
   };
+}
+
+/** Validate the entire group list, even if the first phase matches. */
+export function findPeqGroupIndex(existing: Uint8Array, targetCoefNvkey: number): number | undefined {
+  if (existing.length < 2) throw new Error("Incomplete EQ preset list.");
+  const dv = new DataView(
+    existing.buffer,
+    existing.byteOffset,
+    existing.byteLength,
+  );
+  const numSets = dv.getUint16(0, true);
+  let match: number | undefined;
+  let pos = 2;
+  for (let idx = 0; idx < numSets; idx++) {
+    if (pos + 2 > existing.length) throw new Error("Incomplete EQ preset list.");
+    const numPhases = dv.getUint16(pos, true);
+    pos += 2;
+    for (let p = 0; p < numPhases; p++) {
+      if (pos + 4 > existing.length) throw new Error("Incomplete EQ preset list.");
+      const coefKey = dv.getUint16(pos + 2, true);
+      // A match is only usable once every declared group and phase has been read.
+      if (coefKey === (targetCoefNvkey & 0xffff)) match ??= idx + 1;
+      pos += 4;
+    }
+  }
+
+  return match;
 }
 
 /**
@@ -917,6 +925,30 @@ export class PeqController {
    * `groupIndex` and whether hardware activation (`0x0900`) succeeded.
    */
   async saveCustomSlotDetailed(
+    slot: number,
+    bands: EqBand[],
+    masterGainDb?: number,
+    options?: SaveCustomSlotOptions,
+  ): Promise<SaveCustomSlotResult> {
+    return this.withPresetWrite(() => this.writeCustomSlot(slot, bands, masterGainDb, options));
+  }
+
+  private presetWriteInProgress = false;
+
+  // RACE serializes individual commands, but saves and restores share a read-modify-write.
+  async withPresetWrite<T>(write: () => Promise<T>): Promise<T> {
+    if (this.presetWriteInProgress) {
+      throw new Error("An EQ save or restore is already in progress. Try again when it finishes.");
+    }
+    this.presetWriteInProgress = true;
+    try {
+      return await write();
+    } finally {
+      this.presetWriteInProgress = false;
+    }
+  }
+
+  private async writeCustomSlot(
     slot: number,
     bands: EqBand[],
     masterGainDb?: number,

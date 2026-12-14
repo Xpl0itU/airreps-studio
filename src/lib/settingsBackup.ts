@@ -26,6 +26,7 @@ import {
 } from "./dspControls";
 import { isFactoryName } from "./identityGuard";
 import {
+  findPeqGroupIndex,
   getPeqNvkeyMap,
   preparePeqGroupUpdate,
   readPeqGroupCount,
@@ -661,6 +662,20 @@ export async function restoreYfySettingsBackup(
   peq: PeqController,
   options: RestoreBackupOptions = {},
 ): Promise<RestoreBackupResult> {
+  const restore = () => restoreSettings(snapshot, yfy, race, peq, options);
+  const writesSlots = options.restoreCustomPeq !== false && snapshot.customPeqSlots?.length;
+  return writesSlots || snapshot.settings.eqPresetIndex !== undefined
+    ? peq.withPresetWrite(restore)
+    : restore();
+}
+
+async function restoreSettings(
+  snapshot: SettingsBackupSnapshot,
+  yfy: YfyDevice,
+  race: RaceClient,
+  peq: PeqController,
+  options: RestoreBackupOptions,
+): Promise<RestoreBackupResult> {
   let current = await yfy.readSettings();
   if (!current) {
     throw new Error("Could not read current settings from earbuds.");
@@ -718,6 +733,8 @@ export async function restoreYfySettingsBackup(
   const targetFamily = await peq.resolveChipFamily();
 
   const registeredGroups = new Set<number>();
+  let firstUnbackedGroup = Infinity;
+  let slotFailed = false;
 
   // 1. Restore custom PEQ slots BEFORE selecting eqPresetIndex so registered custom slots exist.
   if (
@@ -732,9 +749,17 @@ export async function restoreYfySettingsBackup(
       );
     } else {
       const map = getPeqNvkeyMap(targetFamily);
+      let missingRegistration = false;
+      let groupList: Uint8Array | undefined;
       for (const entry of snapshot.customPeqSlots) {
         assertConnected();
         const label = `Custom EQ Slot ${entry.slot}`;
+        // Later additions could take the missing slot's group index.
+        if (missingRegistration) {
+          skipped.push(label);
+          continue;
+        }
+        let registeredLocally = false;
         try {
           const coefBytes = hexToBytes(entry.coefHex);
           if (!isValidAirohaPeqBlob(coefBytes)) {
@@ -744,6 +769,8 @@ export async function restoreYfySettingsBackup(
           const existingCoef = await race.readNvkey(nvkey, 1200).catch(() => null);
           const updatedSubset = await preparePeqGroupUpdate(race, map, nvkey);
           const { subsetNvkey } = updatedSubset;
+          registeredLocally = !updatedSubset.added;
+          groupList = updatedSubset.bytes;
 
           if (bytesEqual(existingCoef, coefBytes) && !updatedSubset.added) {
             registeredGroups.add(updatedSubset.groupIndex);
@@ -771,6 +798,7 @@ export async function restoreYfySettingsBackup(
                 `Earbuds rejected PEQ group NVKEY 0x${subsetNvkey.toString(16)}`,
               );
             }
+            registeredLocally = true;
             if (peer) {
               await race.relayFrame(
                 buildWriteNvkeyFrame(subsetNvkey, updatedSubset.bytes),
@@ -785,10 +813,21 @@ export async function restoreYfySettingsBackup(
           restored.push(label);
         } catch (e) {
           assertConnected();
+          slotFailed = true;
+          missingRegistration = !registeredLocally;
           failed.push({
             item: label,
             error: e instanceof Error ? e.message : String(e),
           });
+        }
+      }
+
+      // A manual save before retry can shift every backed-up group by one.
+      if (groupList && !slotFailed) {
+        for (let slot = 1; slot <= 4; slot++) {
+          if (snapshot.customPeqSlots.some((entry) => entry.slot === slot)) continue;
+          const index = findPeqGroupIndex(groupList, map.customCoefBase + slot - 1);
+          if (index !== undefined) firstUnbackedGroup = Math.min(firstUnbackedGroup, index);
         }
       }
     }
@@ -1122,14 +1161,20 @@ export async function restoreYfySettingsBackup(
     const refreshedBeforeEq = await yfy.readSettings().catch(() => current);
     if (refreshedBeforeEq) current = refreshedBeforeEq;
     const eqIdx = s.eqPresetIndex;
-    // A newly registered group may not be reflected in the preset count yet.
-    let inRange = eqIdx === 0 || eqIdx < current.eqPresetCount || registeredGroups.has(eqIdx);
-    // Nor may a group registered earlier, which is all there is to go on when the custom
-    // slots were not restored in this run: ask the earbuds' own list. An unreadable list
-    // vouches for nothing.
-    if (!inRange) {
-      const count = await readPeqGroupCount(race, getPeqNvkeyMap(targetFamily));
-      inRange = count !== null && eqIdx <= count;
+    // Backups have no source group map. Reject detected reordering on retry,
+    // but allow multiple phases of one group to reference different slots.
+    const groups = [...registeredGroups];
+    const reordered = groups.some((group, i) => i > 0 && group < groups[i - 1]);
+    const unsafeSelection =
+      slotFailed || eqIdx >= firstUnbackedGroup || (registeredGroups.has(eqIdx) && reordered);
+    let inRange = eqIdx === 0;
+    if (!inRange && !unsafeSelection) {
+      inRange = eqIdx < current.eqPresetCount || registeredGroups.has(eqIdx);
+      // A settings-only restore can select a group already on the earbuds.
+      if (!inRange) {
+        const count = await readPeqGroupCount(race, getPeqNvkeyMap(targetFamily));
+        inRange = count !== null && eqIdx <= count;
+      }
     }
     await runSetting(
       "Active EQ Preset",
