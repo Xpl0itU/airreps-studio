@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { XtensaCore, XtensaSparseMemory, loadXtensaElf, SR } from "./xtensa";
+import { XtensaCore, XtensaSparseMemory, loadXtensaElf, SR, xtensaCycleCost } from "./xtensa";
 import { Ab1571Soc } from "./soc";
 import { Ab1571Machine } from "./machine";
 
@@ -1100,5 +1100,137 @@ describe("xtensa fault model", () => {
     expect(used).toBeLessThanOrEqual(3 + 2);
     expect(core.status().cycles).toBe(used);
     expect(SR.CCOUNT).toBe(234);
+  });
+});
+
+describe("xtensa MAC16 muls group (Task DK — stock MAC16, xspe mac16.lisp)", () => {
+  // MAC16 word: op0=4, t=bits[7:4], s=bits[11:8], r=bits[15:12],
+  // op1=bits[19:16] (= 4*opn + half; opn: umul 0, mul 1, mula 2,
+  // muls 3), op2=bits[23:20] (family / load form). muls semantics
+  // (xspe mac16-op :muls): ACC := ACC - sext16(a) * sext16(b).
+  const mac16 = (op2: number, op1: number, r: number, s: number, t: number) =>
+    (((op2 << 20) | (op1 << 16) | (r << 12) | (s << 8) | (t << 4) | 4) >>> 0);
+  const bytes3 = (w: number) => new Uint8Array([w & 0xff, (w >> 8) & 0xff, (w >> 16) & 0xff]);
+
+  function stepMac(w: number, setup: (core: XtensaCore) => void): XtensaCore {
+    const core = new XtensaCore();
+    core.memory.loadBytes(0x1000, bytes3(w));
+    setup(core);
+    core.pc = 0x1000;
+    core.stepOne();
+    expect(core.faultInfo).toBeNull();
+    return core;
+  }
+  const setAcc = (core: XtensaCore, v: bigint) => {
+    core.setSR(SR.ACCLO, Number(v & 0xffffffffn));
+    core.setSR(SR.ACCHI, Number((v >> 32n) & 0xffffffffn));
+  };
+  const getAcc = (core: XtensaCore): bigint =>
+    ((BigInt(core.getSR(SR.ACCHI)) << 32n) | BigInt(core.getSR(SR.ACCLO))) & ((1n << 64n) - 1n);
+  const sextAcc = (core: XtensaCore): bigint => {
+    const u = getAcc(core);
+    return u >= (1n << 63n) ? u - (1n << 64n) : u;
+  };
+
+  it("decodes every muls form (op1 12..15) across all families and load forms", () => {
+    const core = new XtensaCore();
+    const halves = ["ll", "hl", "lh", "hh"];
+    const fams: [number, string][] = [[7, "aa"], [3, "ad"], [6, "da"], [2, "dd"]];
+    for (const [op2, fam] of fams) {
+      for (let h = 0; h < 4; h++) {
+        core.memory.loadBytes(0x1000, bytes3(mac16(op2, 12 + h, 0, 2, 3)));
+        expect(core.decodeAt(0x1000).mnemonic).toBe(`muls.${fam}.${halves[h]}`);
+      }
+    }
+    for (const [op2, fam, ld] of [[4, "da", "ldinc"], [5, "da", "lddec"], [0, "dd", "ldinc"], [1, "dd", "lddec"]] as [number, string, string][]) {
+      for (let h = 0; h < 4; h++) {
+        core.memory.loadBytes(0x1000, bytes3(mac16(op2, 12 + h, 0, 2, 3)));
+        expect(core.decodeAt(0x1000).mnemonic).toBe(`muls.${fam}.${halves[h]}.${ld}`);
+      }
+    }
+    // The vivid module's wall word itself: 0x4FFC24 = muls.da.hh.ldinc.
+    core.memory.loadBytes(0x1000, bytes3(0x4ffc24));
+    expect(core.decodeAt(0x1000).mnemonic).toBe("muls.da.hh.ldinc");
+    expect(xtensaCycleCost("muls.da.hh.ldinc")).toBe(2);
+    expect(xtensaCycleCost("muls.aa.ll")).toBe(2);
+  });
+
+  it("muls.aa: ACC -= sext16(a_s half) * sext16(a_t half), all half selects", () => {
+    // a2 = hi 1 | lo 2, a3 = hi 3 | lo 4; ACC starts at 1000.
+    const setup = (core: XtensaCore) => { core.setA(2, 0x00010002); core.setA(3, 0x00030004); setAcc(core, 1000n); };
+    expect(sextAcc(stepMac(mac16(7, 12, 0, 2, 3), setup))).toBe(1000n - 2n * 4n); // ll
+    expect(sextAcc(stepMac(mac16(7, 13, 0, 2, 3), setup))).toBe(1000n - 1n * 4n); // hl
+    expect(sextAcc(stepMac(mac16(7, 14, 0, 2, 3), setup))).toBe(1000n - 2n * 3n); // lh
+    expect(sextAcc(stepMac(mac16(7, 15, 0, 2, 3), setup))).toBe(1000n - 1n * 3n); // hh
+    // Sign extension: lo half 0xFFFF is -1, not 65535.
+    const neg = (core: XtensaCore) => { core.setA(2, 0x0000ffff); core.setA(3, 5); setAcc(core, 100n); };
+    expect(sextAcc(stepMac(mac16(7, 12, 0, 2, 3), neg))).toBe(100n - (-1n) * 5n);
+    // The core's MAC16 operand latch side effect (M1 := a half, M2 := b half) holds for muls too.
+    const c = stepMac(mac16(7, 15, 0, 2, 3), setup);
+    expect(c.getSR(SR.M0 + 1)).toBe(1);
+    expect(c.getSR(SR.M0 + 2)).toBe(3);
+  });
+
+  it("muls.ad: second operand is M[2+y], y = bit 6", () => {
+    const setup = (core: XtensaCore) => {
+      core.setA(2, 7); core.setSR(SR.M0 + 2, 0x00000006); core.setSR(SR.M0 + 3, 0x00000009); setAcc(core, 100n);
+    };
+    // t bit6 = 0 -> y=0 -> M2 (=6): 100 - 7*6
+    expect(sextAcc(stepMac(mac16(3, 12, 0, 2, 0), setup))).toBe(100n - 42n);
+    // t bit6 = 1 -> y=1 -> M3 (=9): 100 - 7*9
+    expect(sextAcc(stepMac(mac16(3, 12, 0, 2, 4), setup))).toBe(100n - 63n);
+  });
+
+  it("muls.da: first operand is M[x], x = bit 14", () => {
+    const setup = (core: XtensaCore) => {
+      core.setA(3, 5); core.setSR(SR.M0 + 0, 11); core.setSR(SR.M0 + 1, 13); setAcc(core, 200n);
+    };
+    // r bit14 = 0 -> x=0 -> M0 (=11): 200 - 11*5
+    expect(sextAcc(stepMac(mac16(6, 12, 0, 2, 3), setup))).toBe(200n - 55n);
+    // r bit14 = 1 -> x=1 -> M1 (=13): 200 - 13*5
+    expect(sextAcc(stepMac(mac16(6, 12, 4, 2, 3), setup))).toBe(200n - 65n);
+  });
+
+  it("muls.dd: operands are M[x] and M[2+y]", () => {
+    const setup = (core: XtensaCore) => {
+      core.setSR(SR.M0 + 0, 3); core.setSR(SR.M0 + 1, 4);
+      core.setSR(SR.M0 + 2, 5); core.setSR(SR.M0 + 3, 6); setAcc(core, 50n);
+    };
+    // x=1 (M1=4), y=1 (M3=6): 50 - 24
+    expect(sextAcc(stepMac(mac16(2, 12, 4, 0, 4), setup))).toBe(50n - 24n);
+    // x=0 (M0=3), y=0 (M2=5): 50 - 15
+    expect(sextAcc(stepMac(mac16(2, 12, 0, 0, 0), setup))).toBe(50n - 15n);
+  });
+
+  it("muls.da.hh.ldinc (the vivid word 0x4FFC24): subtracts, loads M[w], writes the pointer back", () => {
+    const BUF = 0x2000;
+    const core = stepMac(0x4ffc24, (c) => {
+      c.memory.loadBytes(BUF, new Uint8Array([0xdd, 0xcc, 0xbb, 0xaa]));
+      c.setA(12, BUF - 4);           // s=12: pre-biased pointer (the kernel/vivid idiom)
+      c.setA(2, 0x00050000);         // t=2: b operand, hi half 5
+      c.setSR(SR.M0 + 1, 0x00020000); // x=bit14=1 -> M1, hi half 2
+      setAcc(c, 1000n);
+    });
+    expect(sextAcc(core)).toBe(1000n - 2n * 5n);       // ACC -= 2*5
+    expect(core.getSR(SR.M0 + 3)).toBe(0xaabbccdd);    // w = r&3 = 3 -> M3 := mem32[BUF]
+    expect(core.A(12)).toBe(BUF);                      // a12 := (BUF-4) + 4
+  });
+
+  it("muls.da.ll.lddec and muls.dd.ldinc load forms", () => {
+    const BUF = 0x2000;
+    const dec = stepMac(mac16(5, 12, 1, 12, 3), (c) => {
+      c.memory.loadBytes(BUF, new Uint8Array([0x44, 0x33, 0x22, 0x11]));
+      c.setA(12, BUF + 4); c.setA(3, 2); c.setSR(SR.M0 + 0, 3); setAcc(c, 10n);
+    });
+    expect(sextAcc(dec)).toBe(10n - 3n * 2n);          // M0 lo (3) * a3 lo (2)
+    expect(dec.getSR(SR.M0 + 1)).toBe(0x11223344);     // w = r&3 = 1 -> M1 := mem32[BUF]
+    expect(dec.A(12)).toBe(BUF);                       // a12 := (BUF+4) - 4
+    const inc = stepMac(mac16(0, 12, 2, 9, 0), (c) => {
+      c.memory.loadBytes(BUF, new Uint8Array([0x88, 0x77, 0x66, 0x55]));
+      c.setA(9, BUF - 4); c.setSR(SR.M0 + 0, 4); c.setSR(SR.M0 + 2, 5); setAcc(c, 100n);
+    });
+    expect(sextAcc(inc)).toBe(100n - 4n * 5n);         // M0 lo (4) * M2 lo (5)
+    expect(inc.getSR(SR.M0 + 2)).toBe(0x55667788);     // w = r&3 = 2 -> M2 := mem32[BUF] (after the multiply read it)
+    expect(inc.A(9)).toBe(BUF);
   });
 });

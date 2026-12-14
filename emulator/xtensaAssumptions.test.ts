@@ -392,7 +392,7 @@ describe.skipIf(!haveSeg)("xtensa assumption track — real-image distances (ASS
     expect(M.read(0x08067650, 4) & 0xffffff).toBe(0xfe860f);
   }, 120_000);
 
-  it("stream_init passes maddn.s and the vivid FE word, stopping at the MAC16 muls-group word (278,686)", () => {
+  it("stream_init passes maddn.s, the vivid FE word and the MAC16 muls group, and RETURNS (278,932)", () => {
     const { core, bytes } = segCore(true);
     void bytes;
     core.boot(3_000_000);
@@ -434,18 +434,25 @@ describe.skipIf(!haveSeg)("xtensa assumption track — real-image distances (ASS
     // result is dead at this site, so the formula choice cannot
     // matter here), the vivid module's FE word 0xFE820F executes
     // once under A5 (identity — its result is not observably
-    // consumed in the following window), and stream_init runs
+    // consumed in the following window), and stream_init ran
     // 278,686 instructions, stopping at the very next word at RAM
     // 0x04698E1E: 0x4FFC24, a stock MAC16 muls-group encoding
-    // (op2=4, op1=15) the core has never implemented — a
-    // verified-track gap the assumption track surfaces, NOT an
-    // assumption item. stream_init does NOT complete.
+    // (op2=4, op1=15) the core had never implemented — a
+    // verified-track gap the assumption track surfaced, NOT an
+    // assumption item.
+    // Task DK closed that gap on the verified track (MAC16 muls
+    // group implemented from the public tables; pins in
+    // emulator/xtensa.test.ts). stream_init now runs past
+    // 0x04698E1E, executes one r=9 density word under A2 along the
+    // way, and RETURNS (return value 1) after 278,932
+    // instructions. This is assumption-track data: the completion
+    // rests on A3 (maddn.s, dead at its site), A5 (FE identity)
+    // and A2 — it is not audit evidence and supports no D-claim.
     expect(core.assumptionExecCounts.maddnS).toBe(1);
     expect(core.assumptionExecCounts.feVendor).toBe(1);
-    expect(rs.status).toBe("fault");
-    expect(rs.instructions - insS).toBe(278_686);
-    expect(core.lastFault?.pc).toBe(0x04698e1e);
-    expect(core.lastFault?.mnemonic).toBe("unknown");
+    expect(rs.status).toBe("returned");
+    expect(rs.returnValue).toBe(1);
+    expect(rs.instructions - insS).toBe(278_932);
     expect(M.read(0x04698e1e, 4) & 0xffffff).toBe(0x4ffc24);
     expect(M.read(0x0456c9dc, 4)).toBe(0x04563020); // work-buffer guard installed
   }, 300_000);

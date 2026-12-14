@@ -179,11 +179,15 @@ DI (`encoding-research.md`) is that research; Task DJ applies it
   it claims nothing about the kernel body past its store. This
   is the register's weakest assumption, labelled as such
   wherever its results are reported.
-- **Unblocks:** the vivid path passes its wall (the stream_init
-  continuation then stops at the following word — a core gap,
-  not this family); the kernel body advances three instructions
-  to its store. **No audio frame runs under A5, and none is
-  claimed.**
+- **Unblocks:** the vivid path passes its wall (the following
+  word was a verified-track core gap — the MAC16 muls group —
+  closed in Task DK; stream_init now returns, see distances
+  below); the kernel body advances three instructions to its
+  store. **No audio frame runs under A5, and none is claimed.**
+  The family's full site census is in
+  `dsp-emu/docs/fe-family-census.md` (Task DK): exactly two
+  boundary-confirmed sites — the two above — and a pattern
+  proposal recorded there, not implemented.
 
 ### A6 — the trace-hook word 0x0B74A0 at RAM 0x046829E8 (Task DJ)
 
@@ -287,15 +291,20 @@ richer state.
 - **stream_init (A3 + A5):** from the Task BZ completed-load
   state: [verified: fault at maddn.s, 78,586 insns] maddn.s
   executes (×1, result dead at the site) and the vivid module's
-  FE word 0xFE820F executes (×1, A5 identity) — stream_init runs
-  **278,686 instructions**, stopping at the very next word at
-  RAM **0x04698E1E**: **0x4FFC24**, a stock MAC16 muls-group
-  encoding (op2=4, op1=15) the core has never implemented. That
-  is a verified-track core gap the assumption track surfaces —
-  NOT an assumption item, and it stays fail-loud on both
-  tracks. **stream_init does NOT complete** on the assumption
-  track. (library_load's drive no longer waits at the
-  trace-hook word under A6; in the test recipe it ends on a
+  FE word 0xFE820F executes (×1, A5 identity). Task DJ measured
+  278,686 instructions to the very next word at RAM
+  **0x04698E1E**: **0x4FFC24**, a stock MAC16 muls-group
+  encoding (op2=4, op1=15) the core had never implemented — a
+  verified-track core gap, NOT an assumption item. **Task DK
+  closed that gap on the verified track** (MAC16 muls group
+  implemented from the public tables; pins in
+  `emulator/xtensa.test.ts`): stream_init now runs past
+  0x04698E1E, executes one r=9 density word under A2 along the
+  way, and **RETURNS (return value 1) after 278,932
+  instructions**. The completion is assumption-track data: it
+  rests on A3 (dead at its site), A5 (identity) and A2, and
+  supports no D-claim. (library_load's drive no longer waits at
+  the trace-hook word under A6; in the test recipe it ends on a
   `cust0` through a null vector, with all seven stream-table
   slots installed, as before.)
 - **ANC process kernel (A4 + A5):** with the labelled constructed

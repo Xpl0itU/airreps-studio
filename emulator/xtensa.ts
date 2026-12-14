@@ -324,7 +324,7 @@ export function xtensaCycleCost(mnemonic: string): number {
   if (hit !== undefined) return hit;
   const c = XTENSA_CYCLE_MODEL[mnemonic];
   const cost = c !== undefined ? c
-    : (mnemonic.startsWith("mul.") || mnemonic.startsWith("mula.") || mnemonic.startsWith("umul.")) ? 2
+    : (mnemonic.startsWith("mul.") || mnemonic.startsWith("mula.") || mnemonic.startsWith("muls.") || mnemonic.startsWith("umul.")) ? 2
     : 1;
   cycleCostCache.set(mnemonic, cost);
   return cost;
@@ -1214,15 +1214,24 @@ export class XtensaCore implements EmulatorCore {
         }
         const famByOp2: Record<number, number> = { 7: 0, 3: 1, 6: 2, 2: 3, 4: 2, 5: 2, 0: 3, 1: 3 };
         const fam = famByOp2[op2];
-        if (fam === undefined || op1 > 11) break;
-        const famName = ["aa", "ad", "da", "dd"][fam];
-        const kind = op1 <= 3 ? (fam === 0 ? "umul" : "unknown") : op1 <= 7 ? "mul" : "mula";
+        if (fam === undefined) break;
+        // Op groups by op1 = 4*opn + half (xspe mac16.lisp
+        // *mac16-ops*: umul opn 0, mul opn 1, mula opn 2, muls
+        // opn 3; the same layout is in binutils' xtensa opcode
+        // tables). The muls group (op1 12..15) is stock MAC16 —
+        // mac16-op :muls: ACC := ACC - sext16(a)*sext16(b) — and
+        // was simply never implemented here; the vivid module's
+        // word 0x4FFC24 (muls.da.hh.ldinc) surfaced the gap
+        // (Task DJ). The combined .ldinc/.lddec forms follow the
+        // same family treatment as mul/mula above.
+        const kind = op1 <= 3 ? (fam === 0 ? "umul" : "unknown") : op1 <= 7 ? "mul" : op1 <= 11 ? "mula" : "muls";
         if (kind === "unknown") break;
+        const famName = ["aa", "ad", "da", "dd"][fam];
         const suffix = ["ll", "hl", "lh", "hh"][op1 & 3];
         const ld = op2 === 4 || op2 === 0 ? ".ldinc" : op2 === 5 || op2 === 1 ? ".lddec" : "";
         ins.mnemonic = `${kind}.${famName}.${suffix}${ld}`;
         ins.sr = fam;
-        ins.imm = (kind === "mula" ? 1 : 0) | (kind === "umul" ? 2 : 0) | ((op1 & 1) << 4) | (((op1 >> 1) & 1) << 5);
+        ins.imm = (kind === "mula" ? 1 : 0) | (kind === "umul" ? 2 : 0) | (kind === "muls" ? 4 : 0) | ((op1 & 1) << 4) | (((op1 >> 1) & 1) << 5);
         ins.literalAddress = ld === ".ldinc" ? 4 : ld === ".lddec" ? -4 : 0;
         ins.r = (w >> 12) & 3; // mw load-destination M register (ld variants)
         break;
@@ -1584,11 +1593,12 @@ export class XtensaCore implements EmulatorCore {
     }
     if (SYNC_OPS.has(m) || CACHE_OPS.has(m) || m === "nop" || m === "nop.n") return;
 
-    // MAC16 family (mnemonics mul./mula./umul. with .ldinc/.lddec forms)
-    if (m.startsWith("mul.") || m.startsWith("mula.") || m.startsWith("umul.")) {
+    // MAC16 family (mnemonics mul./mula./muls./umul. with .ldinc/.lddec forms)
+    if (m.startsWith("mul.") || m.startsWith("mula.") || m.startsWith("muls.") || m.startsWith("umul.")) {
       const fam = ins.sr;
       const accumulate = (ins.imm & 1) !== 0;
       const unsigned = (ins.imm & 2) !== 0;
+      const subtract = (ins.imm & 4) !== 0; // muls group: ACC := ACC - prod (xspe mac16-op :muls)
       const aHigh = (ins.imm & 16) !== 0;
       const bHigh = (ins.imm & 32) !== 0;
       const bit14 = (ins.raw >> 14) & 1;
@@ -1603,7 +1613,7 @@ export class XtensaCore implements EmulatorCore {
       const prod = unsigned
         ? BigInt(aHalf) * BigInt(bHalf)
         : BigInt(sext(aHalf, 16)) * BigInt(sext(bHalf, 16));
-      this.setAcc(accumulate ? this.getAcc() + prod : prod);
+      this.setAcc(accumulate ? this.getAcc() + prod : subtract ? this.getAcc() - prod : prod);
       this.sr[SR.M0 + 1] = aHalf;
       this.sr[SR.M0 + 2] = bHalf;
       if (ins.literalAddress !== 0) {

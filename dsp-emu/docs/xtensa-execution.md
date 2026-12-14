@@ -936,6 +936,43 @@ pass:
   (which addresses the image at its post-TLB VMA directly) is the
   honest ceiling.
 
+## Window-spill stop at 0x0469158A (Task DK) — no core defect
+
+The assumption-track standalone boot stops at RAM 0x0469158A with a
+store through spill base 0xFFFFFFF1. Root-caused instruction by
+instruction; the verdict is that the core's window/exception
+machinery is correct and the stop is firmware state.
+
+- The faulting instruction is `s32i.n a5, a3, 4` with
+  a3 = 0xFFFFFFF1, inside the firmware's own `xthal_window_spill`
+  body (RAM 0x04691524), entered through its wrapper at 0x0468A444
+  (saves PS, clears WOE, `callx0` into the body). It is not itself a
+  window-overflow handler path.
+- The same spill function completed **3 times** earlier in this
+  boot; 32 window overflows and 25 underflows complete overall, and
+  exception delivery (EPC1/EXCCAUSE, the RAM vector region, RFWU)
+  works throughout. The core's shift machinery the function relies
+  on (SLL/SSL/SSR funnel semantics, NSAU) was checked instruction
+  by instruction against the public xspe model (`alu.lisp`) and is
+  ISA-exact; the function computes WB := lowest-set-bit position
+  and the normalised WINDOWSTART mask exactly as designed.
+- The 4th call walks live windows {0, 14}. Group 14 is a fresh
+  task's fabricated initial frame, built coherently by the RTOS's
+  own task-create/switch path during this boot (restored via an
+  underflow fill + RFWU; its stack save area holds a coherent saved
+  PS and arena-consistent stack pointers). Its bottom frame has
+  a0 = 0 — callinc 0, no successor frame. The spill walk's call8
+  path derives its spill base from "the next frame's a1", read in
+  the rotated view from a stale slot of a long-dead frame
+  (value 0x00000001), giving base 1 − 16 = 0xFFFFFFF1 and the
+  unaligned store. On hardware the same store to the same invalid
+  address takes a load/store error: the state is firmware-created,
+  not emulator-created.
+- In the integrated SoC the DSP's trajectory diverges (CM4
+  doorbell traffic) and this exact switch sequence is not reached
+  in measured runs. Boot distance under the assumption track is
+  unchanged: **541,424 instructions**. No core fix; no pin moves.
+
 ## Cycle model
 
 MODELLED per-class costs in the DSP clock domain (loads/stores 2,
