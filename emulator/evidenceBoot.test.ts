@@ -51,13 +51,20 @@
  *     the calibration chain completes on genuine items; the
  *     state-restore loader completes all nine restores,
  *     20F5/20F6 included; host-init completes; the boot runs
- *     into runtime (105,526 channel sends) and stops at
- *     instruction 248,925,385 on a BusFault — a memchr
- *     string-field measure (0x081CB1A0, faulting load at
- *     0x081CB202, caller 0x08305F68) walking off the end of
- *     the flash array at 0x800000. D1 is NOT claimed: no
- *     steady state is characterised, and the fully genuine
- *     completing boot still waits on the exact 0x1A3 byte.
+ *     into runtime and the channel sends plateau at 105,532.
+ *     Task CS dissected the wall this run first stopped at
+ *     (a BusFault at instruction 248,925,385 on a read at
+ *     phys 0x800000): the printf core's %s measure of an
+ *     alias-addressed argument (0x0000012C) ran the length
+ *     of the array because the flash masked-alias byte path
+ *     served 0xFF for segment content. The alias now serves
+ *     the same bytes as the XIP form; the measure returns at
+ *     once (the byte at phys 0x12C is 0x00) and the run ends
+ *     in the thread-mode poll (pc 0x081CBC86, ipsr 0, no
+ *     fault event) — a characterised quiescent state, though
+ *     D1's steady-state wording is the audit's to settle.
+ *     The fully genuine completing boot still waits on the
+ *     exact 0x1A3 byte.
  *
  * The evidence itself lives outside the repo (corpus
  * evidence directory) and is never a build input; this file
@@ -160,6 +167,32 @@ function directoryMarkers(m: Ab1571Machine): number {
 }
 
 describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
+  it("flash masked alias serves the same bytes as the XIP form (Task CS)", () => {
+    const m = new Ab1571Machine();
+    m.loadImage(new Uint8Array(readFileSync(PKG_865)), new Uint8Array(readFileSync(RAW_865)));
+    m.setBootRegion(new Uint8Array(readFileSync(BUILT)));
+    const { area1, area0 } = evidenceAreas();
+    m.setNvdmArea(area1);
+    m.setNvdmArea0(area0);
+    // Segment content, the boot region, both NVDM areas and an
+    // uncovered gap read identically through both address forms.
+    for (const phys of [0x12c, 0x14000, 0x1ca000, 0x200000, 0x408000, 0x46f000, 0x7f0000, 0x100000]) {
+      for (const size of [1, 2, 4] as const) {
+        expect(m.read(phys, size).value).toBe(m.read(FLASH_XIP_BASE + phys, size).value);
+      }
+    }
+    // The byte the genuine boot's %s measure reads first: the
+    // boot region's zero word at phys 0x12C, so the measure of
+    // the alias-addressed argument 0x0000012C ends immediately.
+    expect(m.read(0x12c, 1).value).toBe(0x00);
+    const r = m.core.callFunction(0x081cb1a0, [0x12c, 0, 0xffffffff], { sp: 0x04030000, maxCycles: 100000 });
+    expect(r.r0).toBe(0x12c);
+    // A program write through one form is visible in the other.
+    m.write(FLASH_XIP_BASE + 0x408100, 1, 0x5a);
+    expect(m.read(0x408100, 1).value).toBe(0x5a);
+  });
+
+
   it("setNvdmArea0 mechanics: off by default, verbatim service, program overlay above it, length-checked", () => {
     const { area0 } = evidenceAreas();
     const m = new Ab1571Machine();
@@ -376,7 +409,7 @@ describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
   );
 
   it(
-    "run C: + the 0x1A3 property byte — chain and loader complete; the memchr wall at 0x800000",
+    "run C: + the 0x1A3 property byte — chain and loader complete; sends plateau, no fault (Task CS)",
     async () => {
       const { area1, area0 } = evidenceAreas();
       const regs = reconstructSecurityRegisters(genuineItems(parseNvdmArea(area1)));
@@ -403,16 +436,23 @@ describe.skipIf(!haveAll)("evidence arrival (Task CR)", () => {
       const f5 = m.breakHits.find((h) => h.pc === VERIFY_A && h.regs[0] === 0x20f5)!;
       expect(f5.instructions).toBe(18_771_317);
       // Host-init completed into runtime; no host, so Phase 3 stays silent.
-      expect(m.breakCount(SEND)).toBe(105_526);
+      expect(m.breakCount(SEND)).toBe(105_532);
       for (const pc of PHASE3) expect(m.breakCount(pc)).toBe(0);
-      // The wall: one BusFault, a read at the first address past the flash.
-      expect(m.faultEvents.length).toBe(1);
-      expect(m.faultEvents[0].exc).toBe(5);
-      expect(m.faultEvents[0].addr).toBe(0x800000);
-      expect(m.faultEvents[0].cycle).toBe(502_430_294);
-      expect(m.core.instructions).toBe(303_738_557);
-      expect(m.core.pc).toBe(0x081cbc7e);
-      expect(m.core.ipsr).toBe(5);
+      // Task CS: the former wall (a BusFault on a read at phys
+      // 0x800000, cycle 502,430,294, insn 248,925,385) is gone —
+      // it was the flash masked-alias byte path serving 0xFF for
+      // segment content, so the printf core's %s measure of the
+      // alias-addressed argument 0x0000012C (the boot region's
+      // zero word; the byte there is 0x00) scanned the array's
+      // full length. With the alias serving the same bytes as
+      // the XIP form, the measure returns at once, the sends
+      // climb six past the old stop and plateau at 105,532, and
+      // the trajectory settles into the thread-mode poll at
+      // 0x081CBC7E (ipsr 0, no fault) for the rest of the budget.
+      expect(m.faultEvents.length).toBe(0);
+      expect(m.core.instructions).toBe(304_186_361);
+      expect(m.core.pc).toBe(0x081cbc86);
+      expect(m.core.ipsr).toBe(0);
       expect(m.syntheticFactoryState).toBe(false);
     },
     900_000,

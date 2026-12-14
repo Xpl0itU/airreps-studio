@@ -160,9 +160,12 @@ export class Ab1571Machine implements Bus {
    * the flat paths (bootRawFlat / a directly assigned rawImage —
    * the function-bench mode), which keep the flat mapping they are
    * defined on. Phys offsets not covered by any segment read as
-   * erased flash, as do the masked-alias addresses below
-   * FLASH_XIP_BASE (no observed trajectory reads segment content
-   * through the alias; it keeps its historical erased read).
+   * erased flash. The masked-alias addresses below FLASH_XIP_BASE
+   * serve the same bytes as their XIP form (Task CS: the genuine
+   * boot's printf core measures a %s argument addressed in alias
+   * form — 0x0000012C, the boot region's zero word — and the
+   * historical erased read sent that scan the length of the
+   * array; see docs/fault-model.md, Task CS addendum).
    */
   private flashSegments: { phys: number; length: number; rawOff: number }[] | null = null;
   private flashOverlay = new Map<number, Uint8Array>(); // phys page index -> 4 KiB
@@ -526,10 +529,12 @@ export class Ab1571Machine implements Bus {
   }
 
   private flashByte(addr: number): number {
-    if (this.bootRegionImage && addr >= 0x08000000 && addr < 0x08014000) {
-      return this.bootRegionImage[addr - 0x08000000];
+    // Phys offset: the XIP form (0x08000000 + phys) and the masked
+    // alias form (phys itself) name the same byte (Task CS).
+    const phys = (addr >= FLASH_XIP_BASE ? addr - FLASH_XIP_BASE : addr) >>> 0;
+    if (this.bootRegionImage && phys < 0x14000) {
+      return this.bootRegionImage[phys];
     }
-    const phys = (addr - FLASH_XIP_BASE) >>> 0;
     // Fast path (Task BE): with no overlay pages the Map lookup can
     // only miss, so go straight to the backing store. Same result.
     if (this.flashOverlay.size !== 0) {
@@ -541,21 +546,21 @@ export class Ab1571Machine implements Bus {
     // already had its say, so program writes win over it.
     if (
       this.nvdmAreaImage &&
-      addr >= FLASH_XIP_BASE + NVDM_AREA_PHYS &&
-      addr < FLASH_XIP_BASE + NVDM_AREA_PHYS + NVDM_AREA_LENGTH
+      phys >= NVDM_AREA_PHYS &&
+      phys < NVDM_AREA_PHYS + NVDM_AREA_LENGTH
     ) {
       return this.nvdmAreaImage[phys - NVDM_AREA_PHYS];
     }
     if (
       this.nvdmArea0Image &&
-      addr >= FLASH_XIP_BASE + NVDM_AREA0_PHYS &&
-      addr < FLASH_XIP_BASE + NVDM_AREA0_PHYS + NVDM_AREA0_LENGTH
+      phys >= NVDM_AREA0_PHYS &&
+      phys < NVDM_AREA0_PHYS + NVDM_AREA0_LENGTH
     ) {
       return this.nvdmArea0Image[phys - NVDM_AREA0_PHYS];
     }
     const raw = this.rawImage;
     if (!raw) return 0xff;
-    if (this.flashSegments && addr >= FLASH_XIP_BASE) {
+    if (this.flashSegments) {
       // Segment-accurate placement (Task BR): the byte at its
       // segment's mover destination; a phys offset no segment
       // covers reads as erased flash.
@@ -564,7 +569,7 @@ export class Ab1571Machine implements Bus {
       }
       return 0xff;
     }
-    const off = (addr - this.imageXipBase) >>> 0;
+    const off = (FLASH_XIP_BASE + phys - this.imageXipBase) >>> 0;
     if (off >= raw.length) return 0xff;
     return raw[off];
   }
@@ -578,39 +583,38 @@ export class Ab1571Machine implements Bus {
    * identical.
    */
   private flashRead(addr: number, size: number): number {
+    const phys = (addr >= FLASH_XIP_BASE ? addr - FLASH_XIP_BASE : addr) >>> 0; // XIP and alias forms (Task CS)
     if (this.flashOverlay.size === 0) {
-      if (this.bootRegionImage && addr >= 0x08000000 && addr + size <= 0x08014000) {
+      if (this.bootRegionImage && phys + size <= 0x14000) {
         let v = 0;
-        const o = addr - 0x08000000;
-        for (let i = 0; i < size; i++) v |= this.bootRegionImage[o + i] << (8 * i);
+        for (let i = 0; i < size; i++) v |= this.bootRegionImage[phys + i] << (8 * i);
         return v >>> 0;
       }
       if (
         this.nvdmAreaImage &&
-        addr >= FLASH_XIP_BASE + NVDM_AREA_PHYS &&
-        addr + size <= FLASH_XIP_BASE + NVDM_AREA_PHYS + NVDM_AREA_LENGTH
+        phys >= NVDM_AREA_PHYS &&
+        phys + size <= NVDM_AREA_PHYS + NVDM_AREA_LENGTH
       ) {
         let v = 0;
-        const o = addr - FLASH_XIP_BASE - NVDM_AREA_PHYS;
+        const o = phys - NVDM_AREA_PHYS;
         for (let i = 0; i < size; i++) v |= this.nvdmAreaImage[o + i] << (8 * i);
         return v >>> 0;
       }
       if (
         this.nvdmArea0Image &&
-        addr >= FLASH_XIP_BASE + NVDM_AREA0_PHYS &&
-        addr + size <= FLASH_XIP_BASE + NVDM_AREA0_PHYS + NVDM_AREA0_LENGTH
+        phys >= NVDM_AREA0_PHYS &&
+        phys + size <= NVDM_AREA0_PHYS + NVDM_AREA0_LENGTH
       ) {
         let v = 0;
-        const o = addr - FLASH_XIP_BASE - NVDM_AREA0_PHYS;
+        const o = phys - NVDM_AREA0_PHYS;
         for (let i = 0; i < size; i++) v |= this.nvdmArea0Image[o + i] << (8 * i);
         return v >>> 0;
       }
       const raw = this.rawImage;
-      if (raw && this.flashSegments && addr >= FLASH_XIP_BASE) {
+      if (raw && this.flashSegments) {
         // Segment-accurate placement (Task BR): a range wholly
         // inside one segment reads from that segment's raw slice;
         // anything else falls back to the per-byte path.
-        const phys = (addr - FLASH_XIP_BASE) >>> 0;
         for (const s of this.flashSegments) {
           if (phys >= s.phys && phys + size <= s.phys + s.length) {
             const o = s.rawOff + (phys - s.phys);
@@ -620,7 +624,7 @@ export class Ab1571Machine implements Bus {
           }
         }
       } else if (raw) {
-        const off = (addr - this.imageXipBase) >>> 0;
+        const off = (FLASH_XIP_BASE + phys - this.imageXipBase) >>> 0;
         if (off + size <= raw.length) {
           let v = 0;
           for (let i = 0; i < size; i++) v |= raw[off + i] << (8 * i);
@@ -633,7 +637,7 @@ export class Ab1571Machine implements Bus {
     return v >>> 0;
   }
   private flashWriteByte(addr: number, v: number): void {
-    const phys = (addr - FLASH_XIP_BASE) >>> 0;
+    const phys = (addr >= FLASH_XIP_BASE ? addr - FLASH_XIP_BASE : addr) >>> 0; // XIP and alias forms (Task CS)
     const page = phys >>> 12;
     let ov = this.flashOverlay.get(page);
     if (!ov) {

@@ -2911,3 +2911,107 @@ genuine in every input except that byte's two nibble
 fields, as labelled. Pins: the new configuration's pins
 live in `emulator/evidenceBoot.test.ts`; no prior pin
 moves.
+
+## Task CS — the memchr wall dissected: the flash masked alias served erased bytes; the scan was genuine, the window was not (2026-12-14)
+
+Task CR's new furthest point — run C's BusFault at cycle
+502,430,294 (instruction 248,925,385), a read at phys
+0x800000 from the memchr tail loop — is dissected here from
+Run C machine state, reproduced exactly before any change
+(fault event identical: exc 5, addr 0x800000, same cycle).
+
+**Provenance (measured, not inferred).** The caller chain
+is the firmware's printf core: entry 0x08305D80 (worker
+0x08305CA4), called from the wrapper at 0x08308404 (return
+0x08308409), itself called from 0x08315DA2. The %s handler
+at 0x08305F5A walks a cursor over a RAM argument array: it
+loads the slot value as the string pointer and the stream
+struct's field +4 (0x402FD18 + 4) as the length, calls
+memchr(value, 0, length) at 0x08305F68, and clamps the
+stored length to the NUL offset when one is found. At the
+faulting call (entered memchr at instruction 206,983,840 —
+the run's only phys-form call) the state is: slot at RAM
+0x402FF60, value **0x0000012C**; length **0xFFFFFFFF** —
+the formatter's precision for a spec with no precision
+given (-1), not a stored length from any record; spec
+character 's' (r7 = 0x73); argument index 9 (r11). Sibling
+calls of the same print family at instructions 206,833,148
+and 206,981,849 measure the XIP strings at 0x0830E487
+("MPLOG") and 0x08329DF5 ("warning") and return normally.
+The measured field is therefore a runtime logging
+argument — the word 300 in a %s slot — not an NVDM record
+field.
+
+**Mechanism.** memchr (0x081CB1A0) opens with
+`cmp r2, #0x10; blt` — signed — so length 0xFFFFFFFF takes
+the byte-at-a-time tail loop at 0x081CB200 directly, never
+the word loop. The loop scanned **0x7EFFD0 bytes** (r0
+0x12C → 0x800001, post-incremented at the raise; tail-loop
+state sampled at instruction 248,598,964: r0 = 0x7F00FC,
+r2 = 0xFF81002F, last byte read 0xFF) at ~5 instructions
+per byte, and found no 0x00 — because in the emulator's
+flash byte path there was none to find: scanning the
+machine's own byte view over [0x12C, 0x800000) yields one
+constant run of 0xFF, segment content, NVDM areas and
+boot region notwithstanding.
+
+**Root cause — an emulator model gap.** `flashByte`,
+`flashRead` and `flashWriteByte` computed the phys offset
+as `addr − FLASH_XIP_BASE`, which wraps for masked-alias
+addresses (addr < 0x08000000); every backing-store check
+then required the XIP form, so an alias read fell through
+to the erased return. The region decoder has always
+routed the alias to the flash region; the backing never
+served it. Task BR recorded the assumption this rested on
+— "no observed trajectory reads segment content through
+the alias; it keeps its historical erased read" — and
+this trajectory falsifies it: the genuine firmware
+addresses a string through the alias in normal runtime
+logging. (The Task AH strlen(0) walk had the same
+signature but a decoder-bug provenance; this one is a
+genuine call on a genuine trajectory.)
+
+**Redaction verdict: not an artefact.** The measured
+value is a runtime RAM word, the length is the
+formatter's own default, and no redacted record stands
+anywhere in the chain (CR §4 already showed the boot path
+consumes no redacted record; this call is post-host-init
+logging besides). The byte the genuine layout serves at
+phys 0x12C — in the source-built, capture-verified boot
+region — is **0x00, the first byte**: on genuine bytes
+the measure ends immediately, returning length 0. What
+the real XIP window returns at phys 0x800000 itself is
+**unsettled and now moot for this wall**: no evidence in
+the repo describes the window past the array (the
+dumper's reads are device-side storage reads, not the
+core window), and with the alias serving genuine bytes
+the scan never approaches it. The observation that would
+settle it is a deliberate core-window read past the array
+on hardware; nothing in this run needs it.
+
+**Fix (minimal, model-side).** The three flash paths now
+normalise the phys offset — XIP form subtracts
+FLASH_XIP_BASE, alias form passes through — so both
+address forms serve the same backing (segments, boot
+region, both NVDM areas, overlay above all). Pins
+(`emulator/evidenceBoot.test.ts`): alias ≡ XIP reads at
+sizes 1/2/4 across segments, boot region, both areas and
+a gap; a program write through one form visible in the
+other; the genuine memchr called directly on
+(0x12C, 0, 0xFFFFFFFF) returns 0x12C at once.
+
+**New furthest point (run C, same configuration).** No
+fault event in 600M cycles and no assert; the loader and
+all nine restores are unchanged; the channel sends climb
+six past the old stop and **plateau at 105,532** (frozen
+from before cycle 450M through the budget end in sampled
+runs), and the trajectory settles into the thread-mode
+poll at 0x081CBC7E–86 (ipsr 0 — the same loop body the
+fault parks used, here reached with no fault) for the
+remaining ~150M cycles: budget-bound total 304,186,361
+instructions, end pc 0x081CBC86. That is a characterised
+quiescent state — no host has connected, so nothing
+further is expected to move — but D1's steady-state
+wording remains the audit's to settle, and the fully
+genuine completing boot still waits on the exact 0x1A3
+byte (run C's one labelled invented byte, unchanged).
