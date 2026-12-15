@@ -26,9 +26,10 @@ import {
 } from "./dspControls";
 import { isFactoryName } from "./identityGuard";
 import {
+  findPeqGroupIndex,
   getPeqNvkeyMap,
-  parsePeqAudioPathSubsetKey,
-  upsertPeqSubsetNvkey,
+  preparePeqGroupUpdate,
+  readPeqGroupCount,
   type PeqChipFamily,
   type PeqController,
 } from "./peq";
@@ -661,6 +662,20 @@ export async function restoreYfySettingsBackup(
   peq: PeqController,
   options: RestoreBackupOptions = {},
 ): Promise<RestoreBackupResult> {
+  const restore = () => restoreSettings(snapshot, yfy, race, peq, options);
+  const writesSlots = options.restoreCustomPeq !== false && snapshot.customPeqSlots?.length;
+  return writesSlots || snapshot.settings.eqPresetIndex !== undefined
+    ? peq.withPresetWrite(restore)
+    : restore();
+}
+
+async function restoreSettings(
+  snapshot: SettingsBackupSnapshot,
+  yfy: YfyDevice,
+  race: RaceClient,
+  peq: PeqController,
+  options: RestoreBackupOptions,
+): Promise<RestoreBackupResult> {
   let current = await yfy.readSettings();
   if (!current) {
     throw new Error("Could not read current settings from earbuds.");
@@ -717,6 +732,10 @@ export async function restoreYfySettingsBackup(
   const peer = await race.getPeerDestination();
   const targetFamily = await peq.resolveChipFamily();
 
+  const registeredGroups = new Set<number>();
+  let firstUnbackedGroup = Infinity;
+  let slotFailed = false;
+
   // 1. Restore custom PEQ slots BEFORE selecting eqPresetIndex so registered custom slots exist.
   if (
     options.restoreCustomPeq !== false &&
@@ -730,17 +749,17 @@ export async function restoreYfySettingsBackup(
       );
     } else {
       const map = getPeqNvkeyMap(targetFamily);
-      let audioPathRaw: Uint8Array | null = null;
-      try {
-        audioPathRaw = await race.readNvkey(map.audioPath, 1500);
-      } catch {
-        audioPathRaw = null;
-      }
-      const subsetNvkey = parsePeqAudioPathSubsetKey(audioPathRaw, map.groupBase);
-
+      let missingRegistration = false;
+      let groupList: Uint8Array | undefined;
       for (const entry of snapshot.customPeqSlots) {
         assertConnected();
         const label = `Custom EQ Slot ${entry.slot}`;
+        // Later additions could take the missing slot's group index.
+        if (missingRegistration) {
+          skipped.push(label);
+          continue;
+        }
+        let registeredLocally = false;
         try {
           const coefBytes = hexToBytes(entry.coefHex);
           if (!isValidAirohaPeqBlob(coefBytes)) {
@@ -748,10 +767,13 @@ export async function restoreYfySettingsBackup(
           }
           const nvkey = map.customCoefBase + (entry.slot - 1);
           const existingCoef = await race.readNvkey(nvkey, 1200).catch(() => null);
-          const subsetRaw = await race.readNvkey(subsetNvkey, 1500).catch(() => null);
-          const updatedSubset = upsertPeqSubsetNvkey(subsetRaw, nvkey);
+          const updatedSubset = await preparePeqGroupUpdate(race, map, nvkey);
+          const { subsetNvkey } = updatedSubset;
+          registeredLocally = !updatedSubset.added;
+          groupList = updatedSubset.bytes;
 
           if (bytesEqual(existingCoef, coefBytes) && !updatedSubset.added) {
+            registeredGroups.add(updatedSubset.groupIndex);
             unchanged.push(label);
             continue;
           }
@@ -776,6 +798,7 @@ export async function restoreYfySettingsBackup(
                 `Earbuds rejected PEQ group NVKEY 0x${subsetNvkey.toString(16)}`,
               );
             }
+            registeredLocally = true;
             if (peer) {
               await race.relayFrame(
                 buildWriteNvkeyFrame(subsetNvkey, updatedSubset.bytes),
@@ -786,13 +809,25 @@ export async function restoreYfySettingsBackup(
             }
           }
 
+          registeredGroups.add(updatedSubset.groupIndex);
           restored.push(label);
         } catch (e) {
           assertConnected();
+          slotFailed = true;
+          missingRegistration = !registeredLocally;
           failed.push({
             item: label,
             error: e instanceof Error ? e.message : String(e),
           });
+        }
+      }
+
+      // A manual save before retry can shift every backed-up group by one.
+      if (groupList && !slotFailed) {
+        for (let slot = 1; slot <= 4; slot++) {
+          if (snapshot.customPeqSlots.some((entry) => entry.slot === slot)) continue;
+          const index = findPeqGroupIndex(groupList, map.customCoefBase + slot - 1);
+          if (index !== undefined) firstUnbackedGroup = Math.min(firstUnbackedGroup, index);
         }
       }
     }
@@ -1126,7 +1161,21 @@ export async function restoreYfySettingsBackup(
     const refreshedBeforeEq = await yfy.readSettings().catch(() => current);
     if (refreshedBeforeEq) current = refreshedBeforeEq;
     const eqIdx = s.eqPresetIndex;
-    const inRange = eqIdx === 0 || eqIdx < current.eqPresetCount || (snapshot.customPeqSlots?.length ?? 0) > 0;
+    // Backups have no source group map. Reject detected reordering on retry,
+    // but allow multiple phases of one group to reference different slots.
+    const groups = [...registeredGroups];
+    const reordered = groups.some((group, i) => i > 0 && group < groups[i - 1]);
+    const unsafeSelection =
+      slotFailed || eqIdx >= firstUnbackedGroup || (registeredGroups.has(eqIdx) && reordered);
+    let inRange = eqIdx === 0;
+    if (!inRange && !unsafeSelection) {
+      inRange = eqIdx < current.eqPresetCount || registeredGroups.has(eqIdx);
+      // A settings-only restore can select a group already on the earbuds.
+      if (!inRange) {
+        const count = await readPeqGroupCount(race, getPeqNvkeyMap(targetFamily));
+        inRange = count !== null && eqIdx <= count;
+      }
+    }
     await runSetting(
       "Active EQ Preset",
       inRange,
@@ -1148,11 +1197,14 @@ export async function restoreYfySettingsBackup(
   ) {
     assertConnected();
     try {
-      const { records } = await yfy.readNameRecords();
+      const { peer, records } = await yfy.readNameRecords();
       const targetName = snapshot.device.bluetoothName;
+      // A single-unit AirPods Max has no partner copy to compare.
       const alreadySynced =
         records.length > 0 &&
-        records.every((r) => r.agent === targetName && r.partner === targetName);
+        records.every(
+          (r) => r.agent === targetName && (peer === null || r.partner === targetName),
+        );
       if (alreadySynced) {
         unchanged.push("Bluetooth Name");
       } else {

@@ -79,9 +79,11 @@ export class VirtualTbDevice implements ByteTransport {
   readonly peerNvkeys = new Map<number, Uint8Array>();
   // Index 36 (EMP_MULTIPOINT) is 0xFF, matching the real 865.10/705.59
   // profile: this firmware exposes no multipoint switch (multipoint is
-  // built in), so YfyDevice.readSettings() falls back to the live EMP
-  // status in NVKEY 0xF204 (seeded [1] below) — the path Studio v1.10.2
-  // added. DemoTransport seeds the same 0xFF for every profile but 865.8.
+  // built in), so readSettings() reports empEnabled = null on this
+  // profile. Upstream v1.10.5 (#28/5ca382c) removed the v1.10.2 fallback
+  // that read NVKEY 0xF204 as EMP status: 0xF204 is the AAC codec enable
+  // flag (YFY_NVKEY.AAC_ENABLE), seeded [1] below. DemoTransport seeds
+  // the same 0xFF for every profile but 865.8.
   readonly settings = new Uint8Array([
     0x0a, 0x01, 0x00, 0x00, 0x02, 0x01, 0x02, 0x02, 0x01, 0x02, 0x50, 0x00,
     0x01, 0x01, 0x01, 0x01, 0x01, 0x4b, 0x4b, 0x20, 0x01, 0x00, 0x01, 0x01,
@@ -112,7 +114,18 @@ export class VirtualTbDevice implements ByteTransport {
     this.nvkeys.set(0xf203, enc.encode("AirPods Pro 3"));
     this.nvkeys.set(0xf202, enc.encode("AirPods Pro 3"));
     this.nvkeys.set(0x3901, enc.encode("AirPods Pro 3"));
-    this.nvkeys.set(0xf204, new Uint8Array([1])); // EMP live status (1 = multipoint on); read-only to the host
+    this.nvkeys.set(0xf204, new Uint8Array([1])); // AAC codec enable (YFY_NVKEY.AAC_ENABLE); NOT multipoint — upstream v1.10.5 correction
+    // iPhone identity set (upstream v1.10.5, src/lib/iphoneIdentity.ts):
+    // the S865 firmware loads eight records as one set at boot; if any is
+    // missing, or 0xFB00 (Apple mode) holds 0, the buds never send their
+    // device-information message to an iPhone. Seed the four records the
+    // identity check needs beyond the serials/model above, at the same
+    // stored lengths as a fully provisioned unit (1/10/8/2 bytes); the
+    // host check reads presence + length only (plus the mode byte).
+    this.nvkeys.set(0xfb00, new Uint8Array([1])); // Apple mode switch: on
+    this.nvkeys.set(0xfb07, enc.encode("Apple Inc.")); // maker (10 bytes)
+    this.nvkeys.set(0xfb19, enc.encode("BLD0865\0")); // build (8 bytes)
+    this.nvkeys.set(0xfb24, new Uint8Array([0x01, 0x00])); // extra (2 bytes)
     // Pro DSP Controls (Studio v1.6.0, src/lib/dspControls.ts) stock seeds —
     // without these the UI's initial reads fail and it reports the control
     // "unsupported", even though generic NVKEY write/read-back would work.

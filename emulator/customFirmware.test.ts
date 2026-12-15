@@ -54,6 +54,10 @@ describe("custom firmware — virtual-device smoke flash", () => {
         const stages: string[] = [];
         const { commit } = await flashTwsFota(race, pkg, 90, 90, {
           onProgress: (p) => stages.push(p.stage),
+          // Upstream v1.10.5 (#28): an unknown device project is a refusal,
+          // never a pass — the UI passes the connected buds' version, and
+          // this smoke flash does the same with the seeded stock version.
+          expectedDeviceVersion: c.stock,
         });
         expect(stages).toContain("ready-to-commit");
         await commit();

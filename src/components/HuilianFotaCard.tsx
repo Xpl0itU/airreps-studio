@@ -17,6 +17,7 @@ import {
   FileUp,
   FlaskConical,
   HardDriveDownload,
+  History,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
@@ -31,11 +32,13 @@ import {
 } from "../lib/otaClient";
 import {
   HUILIAN_MIN_BATTERY_PERCENT,
+  HUILIAN_PARTIAL_DUMP_FAMILY,
   buildDemoHuilianUpPackage,
   checkHuilianOtaPreflight,
   checkHuilianSafetyGates,
   dumpHuilianFirmware,
   flashHuilianOta,
+  huilianDumpDeviceId,
   isHuilianVersionDateOk,
   normalizeHuilianProductMode,
   parseHuilianUpPackage,
@@ -50,7 +53,9 @@ import {
   type HuilianUpPackageInfo,
 } from "../lib/huilianFota";
 import type { CommunityFirmwareEntry } from "../lib/models";
+import { partialDumps, type ResumeEvent } from "../lib/partialDump";
 import { Button, Card, CheckItem, ProgressBar, Spinner } from "./ui";
+import { PostFlashChecklist } from "./PostFlashChecklist";
 import { copyText, cx, formatBytes, hex16, hex32 } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
 
@@ -95,8 +100,10 @@ function downloadBlob(bytes: Uint8Array, filename: string): void {
 
 export function HuilianFotaCard({
   catalogPackage,
+  catalogLoading = false,
   onClearCatalogPackage,
 }: {
+  catalogLoading?: boolean;
   catalogPackage?: HuilianCatalogPackage | null;
   onClearCatalogPackage?: () => void;
 } = {}) {
@@ -109,7 +116,7 @@ export function HuilianFotaCard({
   const [pkg, setPkg] = useState<HuilianUpPackageInfo | null>(null);
   const [loadedCatalogEntry, setLoadedCatalogEntry] =
     useState<CommunityFirmwareEntry | null>(null);
-  const [parsing, setParsing] = useState(false);
+  const [parsingFile, setParsingFile] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [ack, setAck] = useState(false);
@@ -143,11 +150,19 @@ export function HuilianFotaCard({
   const [dumpResult, setDumpResult] =
     useState<HuilianFirmwareDumpResult | null>(null);
   const [dumpError, setDumpError] = useState<string | null>(null);
+  // "Resumed at X %" or why a kept partial dump was thrown away.
+  const [dumpResumeNote, setDumpResumeNote] = useState<string | null>(null);
+  // Re-render after a dump so the kept partial dump (module state) is picked up.
+  const [, setPartialTick] = useState(0);
+  const dumpDeviceId = huilian ? huilianDumpDeviceId(huilian.info) : null;
+  const partialDump = partialDumps.forDevice(HUILIAN_PARTIAL_DUMP_FAMILY, dumpDeviceId);
 
   const abortRef = useRef<AbortController | null>(null);
   const dumpAbortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const appliedCatalogAtRef = useRef<number | null>(null);
+  const [appliedCatalogAt, setAppliedCatalogAt] = useState<number | null>(null);
+  const catalogPending = Boolean(catalogPackage && appliedCatalogAt !== catalogPackage.loadedAt);
+  const parsing = parsingFile || catalogPending;
 
   const busy = flash.phase === "flashing" || dumping;
   useEffect(() => {
@@ -197,6 +212,9 @@ export function HuilianFotaCard({
     setLiveTableError(null);
     setDumpResult(null);
     setDumpError(null);
+    setDumpResumeNote(null);
+    // Back after a disconnect with a cut-off dump: show Resume / Start over right away.
+    if (partialDump) setDumpOpen(true);
     if (!sessionId) {
       setPreflight(null);
       return;
@@ -209,12 +227,9 @@ export function HuilianFotaCard({
   // 1-click Load & Verify from the catalog in FirmwareTab
   const connectedProductModel = huilian?.info.productModel ?? null;
   useEffect(() => {
-    if (!catalogPackage || !huilian) return;
-    if (appliedCatalogAtRef.current === catalogPackage.loadedAt) return;
-    appliedCatalogAtRef.current = catalogPackage.loadedAt;
+    if (!catalogPackage || !catalogPending || busy) return;
     let cancelled = false;
     void (async () => {
-      setParsing(true);
       setParseError(null);
       setFlash({ phase: "idle" });
       setAck(false);
@@ -258,14 +273,14 @@ export function HuilianFotaCard({
         }
       } finally {
         if (!cancelled) {
-          setParsing(false);
+          setAppliedCatalogAt(catalogPackage.loadedAt);
         }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [catalogPackage, huilian, connectedProductModel]);
+  }, [catalogPackage, catalogPending, busy, connectedProductModel]);
 
   const checkStarfunOta = async () => {
     if (!huilian || busy || otaChecking) return;
@@ -292,15 +307,16 @@ export function HuilianFotaCard({
       const bytes = await downloadOtaBinary(res.file.proxyPath, (loaded, total) =>
         setOtaDownloading({ loaded, total }),
       );
-      await loadFile(
+      const loaded = await loadFile(
         new File([bytes], res.file.filename, {
           type: "application/octet-stream",
         }),
       );
+      if (!loaded) return;
       toast({
         tone: "success",
         title: `Official StarFun ${res.latestVersion ?? ""} .up loaded`,
-        body: "Parsed & CRC/SHA-256 verified locally.",
+        body: "The package passed local integrity checks.",
       });
     } catch (e) {
       toast({
@@ -322,15 +338,16 @@ export function HuilianFotaCard({
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
-    setParsing(true);
+    setParsingFile(true);
     try {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const parsed = await parseHuilianUpPackage(bytes);
       setPkg(parsed);
+      return parsed;
     } catch (e) {
       setParseError(errorMessage(e));
     } finally {
-      setParsing(false);
+      setParsingFile(false);
     }
   };
 
@@ -399,7 +416,9 @@ export function HuilianFotaCard({
   const modelChipLockOk = Boolean(
     safetyGates?.productModeOk && safetyGates?.chipLockOk,
   );
+  const packageLoading = catalogLoading || Boolean(otaDownloading) || parsing;
   const allOk =
+    !busy && !packageLoading &&
     Boolean(huilian) &&
     bothConnected &&
     batteryOk &&
@@ -527,13 +546,27 @@ export function HuilianFotaCard({
     }
   };
 
-  const startDump = async (mode: HuilianDumpMode) => {
+  const resumeNoteFor = (e: ResumeEvent): string => {
+    if (e.kind === "resumed") {
+      return t("huilianDump.resumedAt", { percent: e.percent });
+    }
+    const key: Record<typeof e.reason, MessageKey> = {
+      identity: "huilianDump.discardedIdentity",
+      layout: "huilianDump.discardedLayout",
+      verify: "huilianDump.discardedVerify",
+      "no-identity": "huilianDump.discardedNoIdentity",
+    };
+    return t(key[e.reason]);
+  };
+
+  const startDump = async (mode: HuilianDumpMode, resume = true) => {
     if (!huilian || busy) return;
     const ctrl = new AbortController();
     dumpAbortRef.current = ctrl;
     setDumping(true);
     setDumpError(null);
     setDumpResult(null);
+    setDumpResumeNote(null);
     setDumpProgress({
       bytesRead: 0,
       bytesTotal: 200,
@@ -547,6 +580,9 @@ export function HuilianFotaCard({
         chipModel: huilian.info.chipModel,
         productModel: huilian.info.productModel,
         firmwareVersion: huilian.info.firmwareVersion,
+        deviceId: dumpDeviceId,
+        resume,
+        onResume: (e) => setDumpResumeNote(resumeNoteFor(e)),
         signal: ctrl.signal,
         onProgress: (p) => setDumpProgress(p),
       });
@@ -566,6 +602,7 @@ export function HuilianFotaCard({
     } finally {
       dumpAbortRef.current = null;
       setDumping(false);
+      setPartialTick((n) => n + 1);
     }
   };
 
@@ -1103,7 +1140,7 @@ export function HuilianFotaCard({
               type="checkbox"
               className="mt-0.5 size-4 flex-none accent-[#f0b44c]"
               checked={ack}
-              disabled={busy}
+              disabled={busy || packageLoading}
               onChange={(e) => setAck(e.target.checked)}
             />
             <span>
@@ -1238,6 +1275,7 @@ export function HuilianFotaCard({
                   </span>
                 </div>
               )}
+              <PostFlashChecklist family="huilian" />
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -1289,6 +1327,11 @@ export function HuilianFotaCard({
                 Advanced · Dump Huilian Firmware (C0 83)
               </span>
               <span className="badge badge-neutral">Read-Only</span>
+              {partialDump && !dumping && (
+                <span className="badge badge-warn" data-partial-dump>
+                  {t("huilianDump.partialBadge")}
+                </span>
+              )}
             </div>
             <span className="text-[11.5px] text-ink-3">
               {dumpOpen ? "Hide" : "For Pro 3 V7 / 377H3 & community modding"}
@@ -1361,6 +1404,65 @@ export function HuilianFotaCard({
                 </Button>
               </div>
 
+              {partialDump && !dumping && (
+                <div
+                  className="notice notice-warn mt-3 text-[12px]"
+                  data-partial-dump-panel
+                >
+                  <History size={14} className="mt-0.5 flex-none" />
+                  <div className="min-w-0 flex-1">
+                    <div className="font-medium text-ink">
+                      {t("huilianDump.partialTitle", {
+                        percent: Math.floor((partialDump.done / partialDump.total) * 100),
+                      })}
+                    </div>
+                    <p className="mt-0.5 leading-relaxed">
+                      {t("huilianDump.partialBody", {
+                        region: t(
+                          partialDump.mode === "tone-eq"
+                            ? "huilianDump.regionToneEq"
+                            : "huilianDump.regionFull",
+                        ),
+                        bytes: formatBytes(partialDump.done),
+                      })}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Button
+                        size="sm"
+                        variant="teal"
+                        icon={History}
+                        disabled={busy}
+                        onClick={() =>
+                          void startDump(partialDump.mode as HuilianDumpMode, true)
+                        }
+                      >
+                        {t("huilianDump.resume")}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        icon={RefreshCw}
+                        disabled={busy}
+                        onClick={() =>
+                          void startDump(partialDump.mode as HuilianDumpMode, false)
+                        }
+                      >
+                        {t("huilianDump.startOver")}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {dumpResumeNote && (dumping || dumpResult) && (
+                <div
+                  className="mt-3 text-[12px] text-ink-2"
+                  data-dump-resume-note
+                >
+                  {dumpResumeNote}
+                </div>
+              )}
+
               {dumping && dumpProgress && (
                 <div className="mt-3 space-y-2">
                   <div className="flex items-baseline justify-between gap-2 text-[12px] text-ink-2">
@@ -1393,7 +1495,12 @@ export function HuilianFotaCard({
               {dumpError && (
                 <div className="notice notice-bad mt-3 text-[12px]">
                   <ShieldAlert size={14} className="mt-0.5 flex-none" />
-                  <span>{dumpError}</span>
+                  <span>
+                    {dumpError}
+                    {!dumpDeviceId && (
+                      <> {t("huilianDump.noResumeHint")}</>
+                    )}
+                  </span>
                 </div>
               )}
 

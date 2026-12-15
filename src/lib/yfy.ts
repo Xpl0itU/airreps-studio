@@ -168,7 +168,18 @@ export const YFY_NVKEY = {
   BT_LE_NAME: 0xf202,
   /** Name the Apple-emulation ("Newton") layer reports to iPhones/Macs over AACP. */
   APPLE_NAME: 0x3901,
-  EMP_ENABLE: 0xf204,
+  /**
+   * AAC codec enable flag — NOT multipoint. FlyCC's Airoha SDK reads this key in
+   * `MmiStageGetNV_AACEnabled` (`FieldTrialRelatedNV.setIsAACEnabled(data[0] == 1)`), and
+   * 865.10 reads it once at BT init to build the A2DP codec capability list. Never treat it as
+   * an EMP / multipoint flag and never write it from a multipoint control.
+   */
+  AAC_ENABLE: 0xf204,
+  /**
+   * YFY user-config record (10 bytes) that backs settings 17/18 (press sensitivity) and
+   * 20 (spatial / head tracking, byte 5) on 865.10 (`0x0825b00c` persists ctx+40..49 here).
+   */
+  USER_CONFIG: 0xfb05,
   SERIAL_MAIN: 0xfb01,
   MODEL_NUMBER: 0xfb02,
   SERIAL_LEFT: 0xfb17,
@@ -177,6 +188,73 @@ export const YFY_NVKEY = {
 } as const;
 
 export const SERIAL_MAX_LEN = 30;
+
+/**
+ * `0x2100/0x0F` setting IDs that the 865.10 (S865, Pro 3 V7 TB) firmware ACKs but ignores.
+ * Decoded from the SET_SETTING jump table at `0x081f9e66` (`tbb` on `id - 1`, default case
+ * `0x081f9e96` = ACK only). IDs above 38 (FlyCC gyro calibrate 100 / sync 101) also fall
+ * through to the ACK-only default on this build.
+ */
+export const YFY_865_10_NOOP_SETTING_IDS: readonly number[] = [
+  YFY_SETTING_ID.DOUBLE_TAP_L,
+  YFY_SETTING_ID.DOUBLE_TAP_R,
+  YFY_SETTING_ID.TRIPLE_TAP_L,
+  YFY_SETTING_ID.TRIPLE_TAP_R,
+  YFY_SETTING_ID.FIVE_TAP_L,
+  YFY_SETTING_ID.FIVE_TAP_R,
+  YFY_SETTING_ID.EMP_MODE,
+  YFY_SETTING_ID.DIGITAL_CROWN,
+  YFY_SETTING_ID.ANC_BUTTON,
+  YFY_SETTING_ID.MAX_COLOR,
+  YFY_SETTING_ID.ADAPTIVE_ANC,
+  YFY_SETTING_ID.VIVID_TRANSPARENCY,
+  YFY_SETTING_ID.IN_EAR_SENSITIVITY_L,
+  YFY_SETTING_ID.IN_EAR_SENSITIVITY_R,
+  YFY_SETTING_ID.LEFT_RIGHT_ADAPT,
+  YFY_SETTING_ID.EMP_MULTIPOINT,
+  YFY_SETTING_ID.EXTENDED_FLAGS,
+  YFY_SETTING_ID.GYRO_CALIBRATE,
+  YFY_SETTING_ID.GYRO_SYNC,
+];
+
+/** True when `firmwareVersion` is the 865.10 build whose YFY handler was decoded above. */
+export function isYfy86510(firmwareVersion: string | null | undefined): boolean {
+  return /865\.10\b/.test(firmwareVersion ?? "");
+}
+
+/**
+ * 865.10 implements "Fixed" spatial audio (setting 20 = 3) by switching the DSP PEQ group
+ * rather than starting a spatializer (`0x0825f0b0`, mode 3 path). Given the PEQ group count
+ * (`eqPresetCount`, high nibble of setting 10) and the 0-based preset that was active,
+ * this returns the 0-based preset index the firmware jumps to:
+ *   count > 3: group 4 (index 3), or group 3 (index 2) when group 4 was already active
+ *   count = 3: group 3 (index 2), or group 2 (index 1) when group 3 was already active
+ *   count = 2: group 2 (index 1), or group 1 (index 0) when group 2 was already active
+ */
+export function spatialEqSlotIndex(count: number, currentIndex: number): number | null {
+  if (count > 3) return currentIndex === 3 ? 2 : 3;
+  if (count === 3) return currentIndex === 2 ? 1 : 2;
+  if (count === 2) return currentIndex === 1 ? 0 : 1;
+  return null;
+}
+
+/**
+ * Inverse of `spatialEqSlotIndex`: the preset that was active before "Fixed" when it can be
+ * derived from the slot the firmware picked, otherwise `null` (any other preset was possible).
+ */
+export function inferPreSpatialEqIndex(count: number, spatialIndex: number): number | null {
+  if (count > 3) return spatialIndex === 2 ? 3 : null;
+  if (count === 3) return spatialIndex === 1 ? 2 : null;
+  if (count === 2) return spatialIndex === 0 ? 1 : null;
+  return null;
+}
+
+function isPlausibleSpatialEqSlot(count: number, index: number): boolean {
+  if (count > 3) return index === 3 || index === 2;
+  if (count === 3) return index === 2 || index === 1;
+  if (count === 2) return index === 1 || index === 0;
+  return false;
+}
 
 export type AncMode = "off" | "anc" | "transparency" | "adaptive";
 export type HeadTrackingMode = "off" | "head-tracked" | "fixed";
@@ -449,6 +527,22 @@ export function parseYfyGyroCalEvent(
   };
 }
 
+/**
+ * Parse unsolicited `0x2100/0x0D` subtype `0x03` head-tracking wear status
+ * (FlyCC `SettingFragment.UpdateOtherPacketListener`, `bArr[7] == 3`):
+ * `payload[2] === 0x11` means both buds are in-ear, so the stored head-tracking mode is live.
+ * Any other value means FlyCC shows "Off" (tracking suspended) while keeping the stored mode.
+ * This push never carries the mode itself; setting 20 only reports it via `0x0A`.
+ */
+export function parseYfyHeadTrackingWearEvent(
+  payload: Uint8Array,
+): { bothInEar: boolean; raw: number } | null {
+  if (payload.length < 3 || payload[0] !== YFY_SUB.STATUS || payload[1] !== 0x03) {
+    return null;
+  }
+  return { bothInEar: payload[2] === 0x11, raw: payload[2] };
+}
+
 /** Build a verified `RACE_FIND_ME` (0x2C01) frame matching `MmiStageFindMe.java` & `AB158xDeviceControl.java`. */
 export function buildFindMeFrame(
   enable: boolean,
@@ -698,6 +792,31 @@ function decodeName(bytes: Uint8Array | null): string | null {
   return new TextDecoder().decode(bytes).replace(/\0+$/, "").trim() || null;
 }
 
+/** iPhone identity records (serials, model, Apple mode switch): 0xFB00–0xFB24. */
+export function isIdentityNvkey(key: number | null | undefined): boolean {
+  return typeof key === "number" && key >= 0xfb00 && key <= 0xfb24;
+}
+
+function bytesEqual(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+/**
+ * A Lab NVKEY write. `partner`:
+ * - `not-relayed`: relay was off (or the connected bud refused, `ok: false`);
+ * - `no-partner`: relay was on but no partner bud was connected;
+ * - `verified`: the partner reads back the written value;
+ * - `mismatch`: the partner reads back something else;
+ * - `unreadable`: the partner could not be read back;
+ * - `relay-failed`: the partner refused or did not answer the relayed write.
+ */
+export interface CustomNvkeyWriteResult {
+  ok: boolean;
+  partner: "not-relayed" | "no-partner" | "verified" | "mismatch" | "unreadable" | "relay-failed";
+}
+
 export class YfyDevice {
   private requiresAppleName = false;
   private verifiedYfy = false;
@@ -707,6 +826,14 @@ export class YfyDevice {
   private _capabilities: YfyCapabilities | null = null;
   private lastFirmwareVersion: string | null = null;
   private lastPeer: PeerDestination | null = null;
+  /** SDK / build / FOTA module strings from the handshake, for chip detection. */
+  private chipHint = "";
+  /** EQ preset that was active before "Fixed" moved the PEQ group (this session only). */
+  private preSpatialEqIndex: number | null = null;
+  /** EQ preset the firmware switched to when "Fixed" was applied (this session only). */
+  private spatialEqIndex: number | null = null;
+  /** Set once a "Fixed" write was seen to move the EQ preset on this connection. */
+  private spatialViaEqObserved = false;
 
   constructor(public readonly race: RaceClient) {}
 
@@ -716,6 +843,19 @@ export class YfyDevice {
 
   get capabilities(): YfyCapabilities | null {
     return this._capabilities;
+  }
+
+  /**
+   * A single-unit AB1561M AirPods Max (H20 / H23 / H230, project 0x80): one chip, so there
+   * is never a partner. The dual-cup H25 (project 0x81, AB1562AE) is not single-unit.
+   */
+  get isSingleUnitHeadset(): boolean {
+    const caps = this.capabilities;
+    if (caps?.projectId === YFY_PROJECT_MAX_2MIC) return false;
+    return (
+      caps?.projectId === YFY_PROJECT_MAX_1MIC ||
+      (/AB1561/i.test(this.chipHint) && caps?.isAirPodsMax !== false)
+    );
   }
 
   /**
@@ -766,6 +906,7 @@ export class YfyDevice {
     }
     const peer = await this.race.getPeerDestination(1800);
     const battery = initialBattery ?? await readRoleBatteries(this.race);
+    this.chipHint = [chipHint, fotaModule ?? ""].join(" ");
 
     const resolvedSettings: YfySettings = settings;
 
@@ -830,15 +971,10 @@ export class YfyDevice {
         2000,
       );
       const parsed = parseYfySettings(resp.payload, this._capabilities);
-      if (parsed) {
-        this.lastRawSettings = parsed.raw.slice();
-        if (!parsed.empSwitchSupported) {
-          const empRaw = await this.safeReadNvkey(YFY_NVKEY.EMP_ENABLE);
-          if (empRaw && empRaw.length >= 1 && (empRaw[0] === 0 || empRaw[0] === 1)) {
-            parsed.empEnabled = empRaw[0] === 1;
-          }
-        }
-      }
+      // No NVKEY fallback for multipoint: 0xF204 is the AAC codec flag, and 865.10 hard-codes
+      // setting 21 = 0 / setting 36 = 0xFF, clears CHECK_DEVICE flags2 bit 2, and ignores
+      // writes to both IDs. Unknown stays `null` instead of a guessed state.
+      if (parsed) this.lastRawSettings = parsed.raw.slice();
       return parsed;
     } catch {
       return null;
@@ -887,6 +1023,17 @@ export class YfyDevice {
       if (frame.cmd !== RACE_CMD.YFY_VENDOR) return;
       const patch = parseYfyStatusEvent(frame.payload);
       if (patch) callback(patch);
+    });
+  }
+
+  /** Listen for unsolicited 0x2100/0x0D subtype 0x03 head-tracking wear status (both buds in-ear). */
+  onHeadTrackingWear(
+    callback: (status: { bothInEar: boolean; raw: number }) => void,
+  ): () => void {
+    return this.race.onFrame((frame) => {
+      if (frame.cmd !== RACE_CMD.YFY_VENDOR) return;
+      const status = parseYfyHeadTrackingWearEvent(frame.payload);
+      if (status) callback(status);
     });
   }
 
@@ -1038,21 +1185,78 @@ export class YfyDevice {
     return result;
   }
 
+  /**
+   * Setting 20 (FlyCC `headTrackingSelect`): `[0x0F, 20, 0, 0, mode, 0]`, 1 = Off,
+   * 2 = Head Tracked, 3 = Fixed. FlyCC never reads back after this write.
+   *
+   * 865.10 (`set_head_tracking` @ `0x0825b91c`) stores the mode in RAM + NVKEY 0xFB05 before
+   * it ACKs, so the `0x0A` readback is already current. On that build "Fixed" is implemented by
+   * switching the PEQ group to a reserved slot (see `spatialEqSlotIndex`); Off / Head Tracked
+   * only restore the previous group from a RAM copy, and skip the restore when that copy is 0
+   * (after the buds reboot or go back in the case). The EQ then stays on the spatial slot and
+   * audio stays muffled. This method restores the EQ preset itself when that happens.
+   */
   async setHeadTracking(mode: HeadTrackingMode): Promise<YfySettings> {
     this.assertVerified();
     const code = mode === "head-tracked" ? 2 : mode === "fixed" ? 3 : 1;
+    const before = await this.readSettings();
+    if (mode === "fixed" && before && before.headTracking !== "fixed") {
+      this.preSpatialEqIndex = before.eqPresetIndex;
+      this.spatialEqIndex = null;
+    }
     await this.sendSettingCommand(YFY_SETTING_ID.SPATIAL_HEAD_TRACKING, code);
-    // Spatial / IMU transitions can lag slightly behind the 0x0F ACK; poll briefly.
-    for (const delayMs of [100, 220]) {
+    // Other builds may apply the IMU / DSP change after the ACK; poll like setAncMode.
+    let current: YfySettings | null = null;
+    for (const delayMs of [120, 260, 380]) {
       await new Promise((r) => setTimeout(r, delayMs));
-      const refreshed = await this.readSettings();
-      if (refreshed && refreshed.headTracking === mode) return refreshed;
+      current = (await this.readSettings()) ?? current;
+      if (current?.headTracking === mode) break;
     }
-    const finalRead = await this.readSettings();
-    if (!finalRead) {
-      throw new Error("Could not read back updated settings from earbuds.");
+    if (!current) {
+      current = await this.readSettings();
+      if (!current) {
+        throw new Error("Could not read back updated settings from earbuds.");
+      }
     }
-    return finalRead;
+    if (current.headTracking !== mode) return current;
+
+    if (mode === "fixed") {
+      if (before && current.eqPresetIndex !== before.eqPresetIndex) {
+        this.spatialEqIndex = current.eqPresetIndex;
+        this.spatialViaEqObserved = true;
+      }
+      return current;
+    }
+    if (before?.headTracking === "fixed") {
+      return this.restoreEqAfterSpatial(before, current);
+    }
+    return current;
+  }
+
+  /** Put the EQ preset back when the firmware left it on the "Fixed" spatial slot. */
+  private async restoreEqAfterSpatial(
+    whileFixed: YfySettings,
+    after: YfySettings,
+  ): Promise<YfySettings> {
+    const preferred = this.preSpatialEqIndex;
+    const known = this.spatialEqIndex;
+    this.preSpatialEqIndex = null;
+    this.spatialEqIndex = null;
+    if (!this.spatialViaEqObserved && !isYfy86510(this.lastFirmwareVersion)) return after;
+
+    const count = after.eqPresetCount;
+    const spatialIndex = known ?? whileFixed.eqPresetIndex;
+    if (after.eqPresetIndex !== spatialIndex) return after; // firmware restored it already
+    if (known === null && !isPlausibleSpatialEqSlot(count, spatialIndex)) return after;
+
+    let target =
+      preferred !== null && preferred !== spatialIndex && preferred < count
+        ? preferred
+        : inferPreSpatialEqIndex(count, spatialIndex);
+    if (target === null) target = spatialIndex === 0 ? 1 : 0;
+    if (target === spatialIndex || target >= count) return after;
+
+    return this.setSetting(YFY_SETTING_ID.EQ_PRESET, target & 0x0f);
   }
 
   async setHeadGestures(
@@ -1086,7 +1290,10 @@ export class YfyDevice {
     return this.setSetting(YFY_SETTING_ID.HEAD_GESTURES, (currentRaw & 0xf0) | (shake ? 1 : 0));
   }
 
-  /** Re-zero the head-tracking gyros (FlyCC "Gyro calibration"). Keep the buds still. */
+  /**
+   * Re-zero the head-tracking gyros (FlyCC "Gyro calibration"). Keep the buds still.
+   * 865.10 ACKs IDs 100/101 without acting on them (see `YFY_865_10_NOOP_SETTING_IDS`).
+   */
   async calibrateGyro(): Promise<YfySettings> {
     return this.setSetting(YFY_SETTING_ID.GYRO_CALIBRATE, 0);
   }
@@ -1264,26 +1471,44 @@ export class YfyDevice {
     return this.race.readNvkey(nvkey);
   }
 
+  /**
+   * Write one NVKEY on the connected bud and, when asked, relay the write to the partner.
+   * A relayed write is read back from the partner, so the result says what the partner
+   * really holds instead of assuming the relay worked.
+   */
   async writeCustomNvkey(
     nvkey: number,
     value: Uint8Array,
     relayToPeer = true,
-  ): Promise<boolean> {
+  ): Promise<CustomNvkeyWriteResult> {
     this.assertVerified();
     const ok = await this.race.writeNvkey(nvkey, value);
-    if (!ok) return false;
-    if (relayToPeer) {
-      const peer = await this.race.getPeerDestination();
-      if (peer) {
-        await this.race.relayFrame(
-          buildWriteNvkeyFrame(nvkey, value),
-          peer,
-          RACE_CMD.NVKEY_WRITE,
-          2000,
-        );
-      }
+    if (!ok) return { ok: false, partner: "not-relayed" };
+    if (!relayToPeer) return { ok: true, partner: "not-relayed" };
+    const peer = await this.race.getPeerDestination();
+    if (!peer) return { ok: true, partner: "no-partner" };
+    let relayFailed = false;
+    try {
+      await this.race.relayFrame(
+        buildWriteNvkeyFrame(nvkey, value),
+        peer,
+        RACE_CMD.NVKEY_WRITE,
+        2000,
+      );
+    } catch {
+      relayFailed = true;
     }
-    return true;
+    let readBack: Uint8Array | null;
+    try {
+      readBack = await this.race.readPeerNvkey(nvkey, peer, 2500, {
+        privateReply: isIdentityNvkey(nvkey),
+      });
+    } catch {
+      return { ok: true, partner: relayFailed ? "relay-failed" : "unreadable" };
+    }
+    if (readBack && bytesEqual(readBack, value)) return { ok: true, partner: "verified" };
+    if (!readBack) return { ok: true, partner: relayFailed ? "relay-failed" : "unreadable" };
+    return { ok: true, partner: relayFailed ? "relay-failed" : "mismatch" };
   }
 
   /**
@@ -1300,15 +1525,34 @@ export class YfyDevice {
     await this.race.sendRaw(buildFindMeFrame(enable, target, blink));
   }
 
-  /** Read both copies before writing. Older models may lack optional name records. */
-  async readNameRecords() {
+  /**
+   * Read both copies before writing. Older models may lack optional name records.
+   * A single-unit AB1561M AirPods Max has no partner: only its own copy is read, and
+   * `partner` is `null` in every record.
+   */
+  async readNameRecords(): Promise<{
+    peer: PeerDestination | null;
+    records: Array<{ key: number; agent: string | null; partner: string | null }>;
+  }> {
     this.assertVerified();
     let peer = await this.race.getPeerDestination();
     for (let retry = 0; !peer && retry < 2; retry++) {
       await new Promise((resolve) => setTimeout(resolve, 200));
       peer = await this.race.getPeerDestination();
     }
-    if (!peer) throw new Error("Both earbuds must be connected to verify the name.");
+    if (!peer) {
+      if (!this.isSingleUnitHeadset) {
+        throw new Error("Both earbuds must be connected to verify the name.");
+      }
+      const records: Array<{ key: number; agent: string | null; partner: null }> = [];
+      for (const key of NAME_KEYS) {
+        const agent = await this.race.readNvkey(key);
+        if (!agent) throw new Error("Incomplete name response from the headset.");
+        if (!agent.length && key !== YFY_NVKEY.BT_DEVICE_NAME && !this.requiresAppleName) continue;
+        records.push({ key, agent: decodeName(agent), partner: null });
+      }
+      return { peer: null, records };
+    }
     const records = [];
     for (const key of NAME_KEYS) {
       const agent = await this.race.readNvkey(key);
@@ -1333,9 +1577,18 @@ export class YfyDevice {
       if (agent !== clean && !(await this.race.writeNvkey(key, bytes))) {
         throw new Error("Primary earbud rejected the name.");
       }
-      if (partner !== clean) {
+      if (peer && partner !== clean) {
         await this.race.relayFrame(buildWriteNvkeyFrame(key, bytes), peer, RACE_CMD.NVKEY_WRITE);
       }
+    }
+    if (!peer) {
+      // Single-unit headset: verify its own copy only.
+      for (const { key } of records) {
+        if (decodeName(await this.race.readNvkey(key)) !== clean) {
+          throw new Error(`Name verification failed on the headset (0x${key.toString(16)}).`);
+        }
+      }
+      return true;
     }
     for (const { key } of records) {
       const agent = decodeName(await this.race.readNvkey(key));

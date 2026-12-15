@@ -65,7 +65,8 @@ export function classifyAirohaChipFamily(
 ): AirohaChipFamily {
   if (!chip) return "unknown";
   const u = chip.toUpperCase();
-  if (/AB157\d|AB158\d/.test(u)) return "AB157x";
+  // "AB157X" covers what the earbuds themselves report in build info ("ab157x_evk").
+  if (/AB157[\dX]|AB158[\dX]/.test(u)) return "AB157x";
   if (/AB156[58]|MT\d{4}/.test(u)) return "AB1568";
   if (/AB156[123]/.test(u)) return "AB1562";
   if (/AB155\d/.test(u)) return "AB155x";
@@ -139,6 +140,23 @@ export interface FotaProjectMatch {
   deviceProject: string | null;
   pkgProject: string | null;
   reason?: string;
+  /**
+   * Set when the only problem is that the earbuds did not report a project while the
+   * package names one. The caller may then offer the recovery override: the owner types
+   * this exact project code to state which model they are recovering.
+   */
+  recoveryToken?: string;
+  /** True when `ok` comes from the typed recovery confirmation, not from a device match. */
+  viaRecoveryOverride?: boolean;
+}
+
+/** Compare a typed recovery confirmation against the code it must name (case-insensitive). */
+export function matchesRecoveryConfirmation(
+  typed: string | null | undefined,
+  token: string | null | undefined,
+): boolean {
+  if (!typed || !token) return false;
+  return typed.trim().toUpperCase() === token.trim().toUpperCase();
 }
 
 /**
@@ -149,19 +167,51 @@ export interface FotaProjectMatch {
  * `fallbackPkgHint` (e.g. the loaded filename or official OTA project code) is only used
  * when older AB1562 packages omit a real version in TLV `0x0013` (storing the placeholder
  * `"version_string"` instead).
+ *
+ * An unknown device project is a refusal, never a pass: the three AB1571AM models (S865,
+ * S705, S605) carry identical chip and board identifiers, so the project code is the only
+ * thing that separates their packages. Earbuds that cannot report a version (for example
+ * after an interrupted or wrong update) stay recoverable through `recoveryConfirmation`:
+ * the owner types the project code the package is for. That names one model, it is not a
+ * general bypass, and it never overrides a mismatch the earbuds did report.
  */
 export function checkFotaProjectMatch(
   deviceVersion: string | null | undefined,
   pkgVersion: string | null | undefined,
   fallbackPkgHint?: string | null,
   deviceCompanyHint?: string | null,
+  recoveryConfirmation?: string | null,
 ): FotaProjectMatch {
   const deviceProject =
     extractProjectCode(deviceCompanyHint) ?? extractProjectCode(deviceVersion);
   const pkgProject =
     extractProjectCode(pkgVersion) ?? extractProjectCode(fallbackPkgHint);
   if (!deviceProject) {
-    return { ok: true, deviceProject: null, pkgProject };
+    if (!pkgProject) {
+      return {
+        ok: false,
+        deviceProject: null,
+        pkgProject: null,
+        reason:
+          "Neither the earbuds nor this package report a model code, so Studio cannot check that they belong together. Nothing was written.",
+      };
+    }
+    if (matchesRecoveryConfirmation(recoveryConfirmation, pkgProject)) {
+      return {
+        ok: true,
+        deviceProject: null,
+        pkgProject,
+        recoveryToken: pkgProject,
+        viaRecoveryOverride: true,
+      };
+    }
+    return {
+      ok: false,
+      deviceProject: null,
+      pkgProject,
+      recoveryToken: pkgProject,
+      reason: `The earbuds did not report their model, so Studio cannot confirm that this ${pkgProject} package is for them. Nothing was written.`,
+    };
   }
   if (!pkgProject) {
     return {
@@ -319,13 +369,30 @@ function readAscii(bytes: Uint8Array): string {
   return s.trim();
 }
 
-/**
- * Parse and cryptographically verify an Airoha AB157x FOTA `.bin` file.
- * Header[0..32] must match SHA-256(file[0x100..]).
- */
-export async function parseFotaPackage(
-  data: Uint8Array,
-): Promise<FotaPackageInfo> {
+// Payload hashes from the AB1562AE iCloud beta withdrawn in cd70531.
+// The supported chime packs use the same base versions but different payloads.
+const WITHDRAWN_ICLOUD_PAYLOADS = new Set([
+  // H25, left and right
+  "30a22cd1b4d8459f9d88e3fe0e55355bb6812d829367447621829b7cec6f264c",
+  "777e22579b7ce0a12049111de61030ce1e58c5860b8db6882fc63293d84d2e4a",
+  // S505, left and right
+  "7d50a27fba3383dea640adb41f68256d1dd9a994e7c5a5ea5b886734af680284",
+  "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
+]);
+
+/** Shared by file import and flash preflight, including previously downloaded files. */
+export async function parseFotaPackage(data: Uint8Array): Promise<FotaPackageInfo> {
+  const pkg = await inspectFotaPackage(data);
+  if (WITHDRAWN_ICLOUD_PAYLOADS.has(pkg.computedSha256)) {
+    throw new Error(
+      "This iCloud Connect beta was withdrawn after reports of device problems. Choose a current package from the firmware catalog.",
+    );
+  }
+  return pkg;
+}
+
+/** Read-only inspection for the offline build verifier. Does not authorize installation. */
+export async function inspectFotaPackage(data: Uint8Array): Promise<FotaPackageInfo> {
   if (data.length < 0x1100) {
     throw new Error("File is too small to be a valid Airoha FOTA package.");
   }
@@ -423,6 +490,81 @@ export function parseFlyccFotaManifest(xml: string): Record<string, string> {
   return entries;
 }
 
+/** Chip and download folder per FlyCC project, as the vendor's own tree names them. */
+const FLYCC_PROJECT_CHIPS: Record<string, { chip: string; baseDir: string }> = {
+  S865: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
+  S705: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
+  S605: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
+  F01: { chip: "AB1571", baseDir: "tws_fota_bin/AB157x/" },
+  S505: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
+  S62: { chip: "AB1563E", baseDir: "tws_fota_bin/" },
+  S65: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
+  H25: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
+  S305: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
+  S45: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
+  S235: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
+  H230: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+  H23: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+  H22: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+  H21: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+  H20: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
+};
+
+/** The chip a FlyCC project is built on, or null for a project this app has no record of. */
+export function knownChipForProject(
+  project: string | null | undefined,
+): string | null {
+  if (!project) return null;
+  return FLYCC_PROJECT_CHIPS[project.trim().toUpperCase()]?.chip ?? null;
+}
+
+export interface DeviceChipEvidence {
+  /**
+   * Strings the connected device itself sent: SDK version, build info lines and the
+   * FOTA module name. Each is classified on its own, never as one joined blob.
+   */
+  reported: ReadonlyArray<string | null | undefined>;
+  /** FlyCC project the device reported, or null when it reported none. */
+  project: string | null | undefined;
+}
+
+export interface DeviceChipVerdict {
+  family: AirohaChipFamily;
+  /** Where the answer came from; "none" means nothing identified the chip. */
+  source: "device" | "project" | "none";
+}
+
+/**
+ * Work out which Airoha family the connected device is.
+ *
+ * What the device says about itself comes first. When it names no chip, the project it
+ * reported decides, through the same table the vendor download paths use. A model card's
+ * display label is never an input: one card can cover projects on different chips (the
+ * AirPods 4 card covers S605 on AB1571AM and S62/S65 on AB156x), and parsing its label
+ * made every S62 and S65 look like an AB1571 device, so no package could pass the chip check.
+ *
+ * Device strings that name two different families cancel out and the project decides.
+ */
+export function resolveDeviceChipFamily(
+  evidence: DeviceChipEvidence,
+): DeviceChipVerdict {
+  const reported = new Set<AirohaChipFamily>();
+  for (const text of evidence.reported) {
+    const family = classifyAirohaChipFamily(text);
+    if (family !== "unknown") reported.add(family);
+  }
+  if (reported.size === 1) {
+    return { family: [...reported][0], source: "device" };
+  }
+  const fromProject = classifyAirohaChipFamily(
+    knownChipForProject(evidence.project),
+  );
+  if (fromProject !== "unknown") {
+    return { family: fromProject, source: "project" };
+  }
+  return { family: "unknown", source: "none" };
+}
+
 /**
  * Derive the official FlyCC FOTA server URLs for a given YFY firmware version
  * (e.g. `V310.1.865.8` → `S865/AB1571AM`, `31.6.505.109` → `S505/AB1562AE`).
@@ -441,25 +583,7 @@ export function getFlyccFotaUrls(
   if (!project) return null;
   const dotted = /V?(\d+)\.(\d+)\.(\d+)\.(\d+)/i.exec(currentVersion.trim());
   const minor = dotted?.[2] ?? "";
-  const knownChipByProject: Record<string, { chip: string; baseDir: string }> = {
-    S865: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
-    S705: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
-    S605: { chip: "AB1571AM", baseDir: "tws_fota_bin/AB157x/" },
-    F01: { chip: "AB1571", baseDir: "tws_fota_bin/AB157x/" },
-    S505: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
-    S62: { chip: "AB1563E", baseDir: "tws_fota_bin/" },
-    S65: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
-    H25: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
-    S305: { chip: "AB1562AE", baseDir: "tws_fota_bin/" },
-    S45: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
-    S235: { chip: "AB1562E", baseDir: "tws_fota_bin/" },
-    H230: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
-    H23: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
-    H22: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
-    H21: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
-    H20: { chip: "AB1561M", baseDir: "headset_fota_bin/" },
-  };
-  const known = knownChipByProject[project];
+  const known = FLYCC_PROJECT_CHIPS[project];
   const chip =
     known?.chip ?? (minor.startsWith("77") ? "AB1577S" : "AB1571AM");
   const baseDir = known?.baseDir ?? "tws_fota_bin/AB157x/";
@@ -543,6 +667,19 @@ export interface FlashOptions {
   /** Optional filename/OTA hint used when official AB1561M/AB1562 packages store `"version_string"` in TLV 0x0013. */
   fallbackPkgHint?: string | null;
   /**
+   * Recovery override for earbuds that cannot report their version: the project code the
+   * owner typed. It must equal the package's project and is ignored when the device
+   * project is known.
+   */
+  recoveryProjectConfirmation?: string | null;
+  /**
+   * Which model gate protects this flash. The default `"yfy-project"` compares FlyCC
+   * project codes and refuses when the device project is unknown. `"hr-board"` may only
+   * be passed by `flashHrTwsFota`, which has already applied the HR board gate: BullSuper
+   * packages and devices carry no FlyCC project code to compare.
+   */
+  modelGate?: "yfy-project" | "hr-board";
+  /**
    * Optional distinct firmware image for the Partner bud (used by HR / BullSuper dual-file
    * L+R FOTA packages on AB1568/AB157x). Defaults to `fotaData` when omitted.
    */
@@ -559,6 +696,52 @@ export interface FlashOptions {
    * returns the 2-byte `[0x00, 0x00]` zero-count reply).
    */
   singleProtocol?: "auto" | "ab1562" | "ab1568";
+}
+
+/** Shared by every Airoha flasher: an unknown device project is a refusal. */
+export function requireProjectMatch(pkg: FotaPackageInfo, options: FlashOptions): void {
+  const projectMatch = checkFotaProjectMatch(
+    options.expectedDeviceVersion,
+    pkg.version,
+    options.fallbackPkgHint,
+    options.expectedDeviceCompany,
+    options.recoveryProjectConfirmation,
+  );
+  if (!projectMatch.ok) {
+    throw new Error(
+      projectMatch.reason ??
+        `Project mismatch: package ${projectMatch.pkgProject ?? "unknown"} != device ${projectMatch.deviceProject ?? "unknown"}.`,
+    );
+  }
+}
+
+/**
+ * Battery gate shared by every flasher. A level that could not be read is unknown,
+ * never a pass: a bud that browns out during the commit cannot be rescued from the app.
+ */
+export function requireBatteryLevels(
+  levels: Array<{ label: string; value: number | null }>,
+  minBatteryPercent: number,
+  unit: "earbuds" | "headset",
+): void {
+  const shown = levels
+    .map((l) => `${l.label}: ${l.value === null ? "unknown" : `${l.value}%`}`)
+    .join(", ");
+  if (levels.some((l) => l.value === null)) {
+    throw new Error(
+      `Battery level could not be read (${shown}). Nothing was written. ` +
+        (unit === "headset"
+          ? "Wake the headset, refresh the battery reading and try again."
+          : "Take both earbuds out of the case, refresh the battery reading and try again."),
+    );
+  }
+  if (levels.some((l) => (l.value as number) < minBatteryPercent)) {
+    throw new Error(
+      unit === "headset"
+        ? `Battery too low (${shown}). Charge the headset above ${minBatteryPercent}% before flashing.`
+        : `Battery too low (${shown}). Charge both earbuds above ${minBatteryPercent}% before flashing.`,
+    );
+  }
 }
 
 /**
@@ -815,29 +998,15 @@ export async function flashTwsFota(
       `Target chip mismatch: package is for "${pkg.targetChip ?? "unknown"}", expected AB1571*.`,
     );
   }
-  if (options.expectedDeviceVersion) {
-    const projectMatch = checkFotaProjectMatch(
-      options.expectedDeviceVersion,
-      pkg.version,
-      options.fallbackPkgHint,
-      options.expectedDeviceCompany,
-    );
-    if (!projectMatch.ok) {
-      throw new Error(
-        projectMatch.reason ??
-          `Project mismatch: package ${projectMatch.pkgProject ?? "unknown"} != device ${projectMatch.deviceProject ?? "unknown"}.`,
-      );
-    }
-  }
-  if (
-    (batteryAgent !== null && batteryAgent < minBatteryPercent) ||
-    (batteryPartner !== null && batteryPartner < minBatteryPercent)
-  ) {
-    throw new Error(
-      `Battery too low (Agent: ${batteryAgent ?? "?"}%, Partner: ${batteryPartner ?? "?"}%). ` +
-        `Charge both earbuds above ${minBatteryPercent}% before flashing.`,
-    );
-  }
+  if (options.modelGate !== "hr-board") requireProjectMatch(pkg, options);
+  requireBatteryLevels(
+    [
+      { label: "Agent", value: batteryAgent },
+      { label: "Partner", value: batteryPartner },
+    ],
+    minBatteryPercent,
+    "earbuds",
+  );
 
   const peer = await race.getPeerDestination();
   if (!peer) {
@@ -1611,6 +1780,16 @@ export async function flashSingle1562Fota(
   fotaData: Uint8Array,
   battery: number | null,
   options: FlashOptions,
+): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
+  return runSingle1562Fota(race, fotaData, battery, options);
+}
+
+// Only the internal dispatcher may reuse the package it just validated.
+async function runSingle1562Fota(
+  race: RaceClient,
+  fotaData: Uint8Array,
+  battery: number | null,
+  options: FlashOptions,
   preverifiedPkg?: FotaPackageInfo,
 ): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
   const { onProgress, signal, minBatteryPercent = 20 } = options;
@@ -1655,23 +1834,12 @@ export async function flashSingle1562Fota(
         "FOTA package failed SHA-256 integrity check — file may be corrupt.",
       );
     }
-    if (options.expectedDeviceVersion) {
-      const projectMatch = checkFotaProjectMatch(
-        options.expectedDeviceVersion,
-        pkg.version,
-      );
-      if (!projectMatch.ok) {
-        throw new Error(
-          projectMatch.reason ??
-            `Project mismatch: package ${projectMatch.pkgProject ?? "unknown"} != device ${projectMatch.deviceProject ?? "unknown"}.`,
-        );
-      }
-    }
-    if (battery !== null && battery < minBatteryPercent) {
-      throw new Error(
-        `Battery too low (${battery}%). Charge the headset above ${minBatteryPercent}% before flashing.`,
-      );
-    }
+    requireProjectMatch(pkg, options);
+    requireBatteryLevels(
+      [{ label: "Headset", value: battery }],
+      minBatteryPercent,
+      "headset",
+    );
   }
 
   onProgress({
@@ -2146,25 +2314,12 @@ export async function flashSingleFota(
       `Target chip mismatch: package is for "${pkg.targetChip ?? "unknown"}", expected AB1571*.`,
     );
   }
-  if (options.expectedDeviceVersion) {
-    const projectMatch = checkFotaProjectMatch(
-      options.expectedDeviceVersion,
-      pkg.version,
-      options.fallbackPkgHint,
-      options.expectedDeviceCompany,
-    );
-    if (!projectMatch.ok) {
-      throw new Error(
-        projectMatch.reason ??
-          `Project mismatch: package ${projectMatch.pkgProject ?? "unknown"} != device ${projectMatch.deviceProject ?? "unknown"}.`,
-      );
-    }
-  }
-  if (battery !== null && battery < minBatteryPercent) {
-    throw new Error(
-      `Battery too low (${battery}%). Charge the headset above ${minBatteryPercent}% before flashing.`,
-    );
-  }
+  requireProjectMatch(pkg, options);
+  requireBatteryLevels(
+    [{ label: "Headset", value: battery }],
+    minBatteryPercent,
+    "headset",
+  );
 
   const versionIndicates1561M = /^V?152\./i.test(
     pkg.version ?? options.expectedDeviceVersion ?? "",
@@ -2174,7 +2329,7 @@ export async function flashSingleFota(
     (singleProtocol === "auto" &&
       (pkg.chipFamily === "AB1562" || versionIndicates1561M))
   ) {
-    return flashSingle1562Fota(race, fotaData, battery, options, pkg);
+    return runSingle1562Fota(race, fotaData, battery, options, pkg);
   }
 
   onProgress({
@@ -2198,7 +2353,7 @@ export async function flashSingleFota(
     partResp.payload[0] === 0 &&
     partResp.payload[1] === 0
   ) {
-    return flashSingle1562Fota(race, fotaData, battery, options, pkg);
+    return runSingle1562Fota(race, fotaData, battery, options, pkg);
   }
   if (partResp.payload.length < 11) {
     throw new Error(

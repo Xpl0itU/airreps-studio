@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   NVKEY_A2DP_LATENCY,
   NVKEY_ANC_STATUS,
@@ -15,8 +15,9 @@ import {
   PeqController,
   buildSavePeqCoefPayload,
   createDefaultBands,
+  upsertPeqSubsetNvkey,
 } from "./peq";
-import { RaceClient } from "./race";
+import { RACE_CMD, RaceClient } from "./race";
 import {
   SETTINGS_BACKUP_FORMAT,
   captureYfySettingsBackup,
@@ -26,7 +27,7 @@ import {
   serializeSettingsBackup,
 } from "./settingsBackup";
 import { DemoTransport } from "./transport";
-import { YfyDevice } from "./yfy";
+import { YfyDevice, YFY_PROJECT_MAX_1MIC, type YfyCapabilities } from "./yfy";
 
 describe("Pre-flash settings backup & post-flash restore", () => {
   it("captures, validates, and restores YFY settings, DSP NVKEYs, custom PEQ, and BT name after NVDM reset", async () => {
@@ -185,6 +186,213 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     await race.close();
   });
 
+  async function slotBackup(count: number) {
+    const race = new RaceClient(new DemoTransport("865.8"));
+    const yfy = new YfyDevice(race);
+    const peq = new PeqController(race, "ab157x");
+    const { info } = await yfy.handshakeAndRead();
+    for (let slot = 1; slot <= count; slot++) await peq.saveCustomSlot(slot, createDefaultBands());
+    const backup = await captureYfySettingsBackup(yfy, race, peq, info);
+    return { race, yfy, peq, backup };
+  }
+
+  async function resetToFactoryGroups(race: RaceClient) {
+    let groups: Uint8Array | null = null;
+    for (let i = 0; i < 4; i++) {
+      groups = upsertPeqSubsetNvkey(groups, PEQ_NVKEY_AB157X.coefBase + i).bytes;
+    }
+    await race.writeNvkey(PEQ_NVKEY_AB157X.groupBase, groups!);
+    return groups;
+  }
+
+  it("can activate a newly registered group beyond the reported preset count", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(1);
+    backup.settings = { eqPresetIndex: 5 };
+
+    // Four factory groups, with the fifth group added during restore.
+    await resetToFactoryGroups(race);
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.restored).toContain("Active EQ Preset");
+    expect(result.settings.eqPresetIndex).toBe(5);
+    await race.close();
+  });
+
+  it("selects a group that is already registered when the custom slots are not restored", async () => {
+    const race = new RaceClient(new DemoTransport("865.8"));
+    const yfy = new YfyDevice(race);
+    const peq = new PeqController(race, "ab157x");
+    const { info } = await yfy.handshakeAndRead();
+    const backup = await captureYfySettingsBackup(yfy, race, peq, info);
+    // Four factory groups plus a custom one registered before this restore.
+    let groups: Uint8Array | null = null;
+    for (let i = 0; i < 4; i++) {
+      groups = upsertPeqSubsetNvkey(groups, PEQ_NVKEY_AB157X.coefBase + i).bytes;
+    }
+    groups = upsertPeqSubsetNvkey(groups, PEQ_NVKEY_AB157X.customCoefBase).bytes;
+    await race.writeNvkey(PEQ_NVKEY_AB157X.groupBase, groups);
+    const write = vi.spyOn(race, "writeNvkey");
+
+    backup.settings = { eqPresetIndex: 5 };
+    const known = await restoreYfySettingsBackup(backup, yfy, race, peq, {
+      restoreCustomPeq: false,
+    });
+    expect(known.restored).toContain("Active EQ Preset");
+    expect(known.settings.eqPresetIndex).toBe(5);
+
+    // A group the earbuds' list does not hold stays refused.
+    backup.settings = { eqPresetIndex: 6 };
+    const unknown = await restoreYfySettingsBackup(backup, yfy, race, peq, {
+      restoreCustomPeq: false,
+    });
+    expect(unknown.skipped).toContain("Active EQ Preset");
+    expect(unknown.settings.eqPresetIndex).toBe(5);
+    expect(write).not.toHaveBeenCalledWith(PEQ_NVKEY_AB157X.groupBase, expect.anything());
+    await race.close();
+  });
+
+  async function partialRestore() {
+    const { race, yfy, peq, backup } = await slotBackup(2);
+    backup.settings = { eqPresetIndex: 5 };
+    const groups = await resetToFactoryGroups(race);
+    const read = race.readNvkey.bind(race);
+    let fail = true;
+    vi.spyOn(race, "readNvkey").mockImplementation((id) => {
+      if (fail && id === PEQ_NVKEY_AB157X.audioPath) {
+        fail = false;
+        return Promise.reject(new Error("Timeout"));
+      }
+      return read(id);
+    });
+
+    const partial = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(partial.skipped).toContain("Custom EQ Slot 2");
+    expect(partial.skipped).toContain("Active EQ Preset");
+    expect(await read(PEQ_NVKEY_AB157X.groupBase)).toEqual(groups);
+    return { race, yfy, peq, backup };
+  }
+
+  it("keeps a failed slot's position free until restore can retry in order", async () => {
+    const { race, yfy, peq, backup } = await partialRestore();
+    const retry = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(retry.settings.eqPresetIndex).toBe(5);
+    const list = await race.readNvkey(PEQ_NVKEY_AB157X.groupBase);
+    expect(upsertPeqSubsetNvkey(list, PEQ_NVKEY_AB157X.customCoefBase)).toMatchObject({
+      groupIndex: 5, added: false,
+    });
+    await race.close();
+  });
+
+  it("skips an ambiguous selection if a manual save took the missing group before retry", async () => {
+    const { race, yfy, peq, backup } = await partialRestore();
+    const saved = await peq.saveCustomSlotDetailed(2, createDefaultBands());
+    expect(saved.groupIndex).toBe(5);
+    const select = vi.spyOn(peq, "setGroupIndex");
+    const retry = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(retry.skipped).toContain("Active EQ Preset");
+    expect(select).not.toHaveBeenCalled();
+    const list = await race.readNvkey(PEQ_NVKEY_AB157X.groupBase);
+    expect(upsertPeqSubsetNvkey(list, PEQ_NVKEY_AB157X.customCoefBase)).toMatchObject({
+      groupIndex: 6, added: false,
+    });
+    await race.close();
+  });
+
+  it("skips a numeric selection shifted by an unrelated slot before retry", async () => {
+    const { race, yfy, peq, backup } = await partialRestore();
+    backup.settings.eqPresetIndex = 6;
+    await peq.saveCustomSlot(3, createDefaultBands());
+    const retry = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(retry.skipped).toContain("Active EQ Preset");
+    expect(retry.settings.eqPresetIndex).not.toBe(6);
+    await race.close();
+  });
+
+  it("counts interleaved phases of the same group only once", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(3);
+    backup.settings = { eqPresetIndex: 1 };
+    await race.writeNvkey(PEQ_NVKEY_AB157X.groupBase, new Uint8Array([
+      2, 0,
+      2, 0, 0, 0, 0x2c, 0xe4, 1, 0, 0x2e, 0xe4,
+      1, 0, 0, 0, 0x2d, 0xe4,
+    ]));
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.skipped).not.toContain("Active EQ Preset");
+    expect(result.settings.eqPresetIndex).toBe(1);
+    await race.close();
+  });
+
+  it("keeps restoring later slots after a locally committed group fails to relay", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(2);
+    backup.settings = { eqPresetIndex: 5 };
+    await resetToFactoryGroups(race);
+    const relay = race.relayFrame.bind(race);
+    const spy = vi.spyOn(race, "relayFrame").mockImplementation((...args) => {
+      if (args[2] === RACE_CMD.NVKEY_WRITE) {
+        spy.mockRestore();
+        return Promise.reject(new Error("Partner rejected the setting."));
+      }
+      return relay(...args);
+    });
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.failed).toContainEqual(expect.objectContaining({ item: "Custom EQ Slot 1" }));
+    expect(result.restored).toContain("Custom EQ Slot 2");
+    expect(result.skipped).toContain("Active EQ Preset");
+    await race.close();
+  });
+
+  it("only allows a shared group after both phases restore successfully", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(2);
+    backup.settings = { eqPresetIndex: 1 };
+    const map = PEQ_NVKEY_AB157X;
+    await race.writeNvkey(map.groupBase, new Uint8Array([
+      1, 0, 2, 0, 0, 0, 0x2c, 0xe4, 1, 0, 0x2d, 0xe4,
+    ]));
+    const read = race.readNvkey.bind(race);
+    let paths = 0;
+    vi.spyOn(race, "readNvkey").mockImplementation((id) =>
+      id === map.audioPath && ++paths === 2 ? Promise.resolve(null) : read(id),
+    );
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.unchanged).toContain("Custom EQ Slot 1");
+    expect(result.failed).toContainEqual(expect.objectContaining({ item: "Custom EQ Slot 2" }));
+    expect(result.skipped).toContain("Active EQ Preset");
+
+    const retry = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(retry.skipped).not.toContain("Active EQ Preset");
+    expect(retry.settings.eqPresetIndex).toBe(1);
+    await race.close();
+  });
+
+  it("prevents a save from overwriting an overlapping restore and releases the guard", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(1);
+    const restore = restoreYfySettingsBackup(backup, yfy, race, peq);
+    await expect(peq.saveCustomSlot(2, createDefaultBands())).rejects.toThrow(/in progress/i);
+    await restore;
+    expect(await peq.saveCustomSlot(2, createDefaultBands())).toBe(true);
+    await race.close();
+  });
+
+  it("reports an unreadable EQ group without replacing it or blocking other settings", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(1);
+    backup.settings = { caseChime: false, eqPresetIndex: 15 };
+    const activate = vi.spyOn(peq, "setGroupIndex");
+    const select = vi.spyOn(yfy, "setEqPreset");
+    const read = race.readNvkey.bind(race);
+    vi.spyOn(race, "readNvkey").mockImplementation((id) =>
+      id === PEQ_NVKEY_AB157X.groupBase ? Promise.resolve(null) : read(id),
+    );
+    const write = vi.spyOn(race, "writeNvkey");
+
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.failed).toContainEqual(expect.objectContaining({ item: "Custom EQ Slot 1" }));
+    expect(result.restored).toContain("Case Chime");
+    expect(write).not.toHaveBeenCalledWith(PEQ_NVKEY_AB157X.groupBase, expect.anything());
+    expect(activate).not.toHaveBeenCalled();
+    expect(select).not.toHaveBeenCalled();
+    expect(result.skipped).toContain("Active EQ Preset");
+    await race.close();
+  });
+
   it("reports silent firmware rejections (e.g. unpatched 865.10 popup) in failed[] instead of restored[]", async () => {
     const transport = new DemoTransport("865.10");
     const race = new RaceClient(transport);
@@ -264,5 +472,38 @@ describe("Pre-flash settings backup & post-flash restore", () => {
         }),
       ),
     ).toThrow(/Airoha binary header validation/);
+  });
+});
+
+describe("Backup name restore on a single-unit AirPods Max", () => {
+  it("restores the name without a partner, then reports it unchanged", async () => {
+    const srcRace = new RaceClient(new DemoTransport("865.8"));
+    const srcYfy = new YfyDevice(srcRace);
+    const srcPeq = new PeqController(srcRace, "ab157x");
+    const { info } = await srcYfy.handshakeAndRead();
+    const backup = await captureYfySettingsBackup(srcYfy, srcRace, srcPeq, {
+      ...info,
+      bluetoothName: "Studio Max",
+    });
+    await srcRace.close();
+
+    const dstRace = new RaceClient(new DemoTransport("865.8"));
+    const dstYfy = new YfyDevice(dstRace);
+    const dstPeq = new PeqController(dstRace, "ab157x");
+    await dstYfy.handshakeAndRead();
+    const caps = {
+      ...(dstYfy.capabilities ?? {}),
+      projectId: YFY_PROJECT_MAX_1MIC,
+      isAirPodsMax: true,
+    } as YfyCapabilities;
+    vi.spyOn(dstYfy, "capabilities", "get").mockReturnValue(caps);
+    vi.spyOn(dstRace, "getPeerDestination").mockResolvedValue(null);
+
+    const first = await restoreYfySettingsBackup(backup, dstYfy, dstRace, dstPeq);
+    expect(first.failed.map((f) => f.item)).not.toContain("Bluetooth Name");
+    expect(first.bluetoothNameRestored).toBe("Studio Max");
+    const second = await restoreYfySettingsBackup(backup, dstYfy, dstRace, dstPeq);
+    expect(second.unchanged).toContain("Bluetooth Name");
+    await dstRace.close();
   });
 });
