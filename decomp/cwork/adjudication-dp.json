@@ -1,0 +1,124 @@
+{
+ "adjudications": {
+  "0x08219a4c": {
+   "address": "0x08219a4c",
+   "symbol": "func_08219a4c",
+   "span": 22,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x082652f0": {
+   "address": "0x082652f0",
+   "symbol": "func_082652f0",
+   "span": 10,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x082752d4": {
+   "address": "0x082752d4",
+   "symbol": "func_082752d4",
+   "span": 26,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x0827607c": {
+   "address": "0x0827607c",
+   "symbol": "func_0827607c",
+   "span": 30,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x08281984": {
+   "address": "0x08281984",
+   "symbol": "func_08281984",
+   "span": 30,
+   "extended_verdict": "PASS",
+   "extended_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 126,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x082d5528": {
+   "address": "0x082d5528",
+   "symbol": "func_082d5528",
+   "span": 26,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x0830ad10": {
+   "address": "0x0830ad10",
+   "symbol": "func_0830ad10",
+   "span": 34,
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r4 differs (orig r0=0xFFFFFFC2 cand r0=0xFFFFFFC2)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "STAYS: differential FAIL"
+  },
+  "0x0830c488": {
+   "address": "0x0830c488",
+   "symbol": "func_0830c488",
+   "span": 46,
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r4 differs (orig r0=0x0000002C cand r0=0x0000002C)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "STAYS: differential FAIL"
+  },
+  "0x0832c258": {
+   "address": "0x0832c258",
+   "symbol": "func_0832c258",
+   "span": 222,
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 1)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 125,
+   "adjudication": "STAYS: differential INCONCLUSIVE"
+  },
+  "0x08341dfc": {
+   "address": "0x08341dfc",
+   "symbol": "func_08341dfc",
+   "span": 48,
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r4 differs (orig r0=0x00000014 cand r0=0x00000014)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "STAYS: differential FAIL"
+  }
+ }
+}

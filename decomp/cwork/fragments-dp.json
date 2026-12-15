@@ -1,0 +1,497 @@
+{
+ "note": "Task DP fragment dispositions. fragments-do.json is the DO census (82 rows). Combined-unit adjudication was attempted on the four smallest enclosing rows (0x0830ad10, 0x0830c488, 0x08341dfc, 0x0832c258): all four are non-code regions, so the re-extent premise fails for ledger region rows in general -- they are identified/bounded region extents, not function extents.",
+ "fragments": [
+  {
+   "frag": "0x081ca190",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x081ca424",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x081ca444",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x081ca468",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x081cad0c",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082184f8",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08218500",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082194d8",
+   "shape": "shared tail",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08219a4c",
+   "shape": "other",
+   "enclosing": null,
+   "dp_disposition": "converted (Task DP): standalone mini-function, std differential PASS, full coverage"
+  },
+  {
+   "frag": "0x08221b84",
+   "shape": "shared tail",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082505ac",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0825262c",
+   "shape": "shared tail",
+   "enclosing": "0x08252600",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08261b1c",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082652f0",
+   "shape": "other",
+   "enclosing": null,
+   "dp_disposition": "converted (Task DP): standalone mini-function, std differential PASS, full coverage"
+  },
+  {
+   "frag": "0x08270a10",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08275274",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082752bc",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082752d4",
+   "shape": "other",
+   "enclosing": null,
+   "dp_disposition": "converted (Task DP): standalone mini-function, std differential PASS, full coverage"
+  },
+  {
+   "frag": "0x0827601c",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0827607c",
+   "shape": "other",
+   "enclosing": null,
+   "dp_disposition": "converted (Task DP): standalone mini-function, std differential PASS, full coverage"
+  },
+  {
+   "frag": "0x08281984",
+   "shape": "other",
+   "enclosing": null,
+   "dp_disposition": "converted (Task DP): standalone mini-function, std differential PASS, full coverage"
+  },
+  {
+   "frag": "0x08282898",
+   "shape": "shared tail",
+   "enclosing": "0x08281b94",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08282c98",
+   "shape": "other",
+   "enclosing": "0x08281b94",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x0828331c",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08281b94",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x0828a434",
+   "shape": "shared tail",
+   "enclosing": "0x0828a3dc",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x0829179c",
+   "shape": "shared tail",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x082954b4",
+   "shape": "other",
+   "enclosing": "0x082953a8",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x0829597c",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x082953a8",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08296218",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x082953a8",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08296228",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x082953a8",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x082d4834",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x082d447c",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x082d4838",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x082d447c",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x082d483c",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x082d447c",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x082d5528",
+   "shape": "other",
+   "enclosing": null,
+   "dp_disposition": "converted (Task DP): standalone mini-function, std differential PASS, full coverage"
+  },
+  {
+   "frag": "0x082d5550",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08306678",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08305484",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08306788",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830ac14",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830acfa",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830ad1a",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0830ad10",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x0830c498",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0830c488",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x0830c4a0",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0830c488",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x0830c4ae",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0830c488",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x0830e48c",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830e848",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830e856",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830f6f0",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0830f7a4",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x083101f6",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0830ff98",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x083117ec",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08315c2e",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x083175be",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x083179e6",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08318558",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0831841a",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08319d32",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0831a2be",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0831bc3e",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0831c2c4",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0831f040",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08320bae",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0832121a",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x083210ea",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08322304",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x083222fe",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x08322306",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x083222fe",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x083241f8",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0832925a",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x0832c318",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0832c258",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x0832cf10",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0832c388",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x0832e538",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x0832de2c",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x0832f6c0",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08330a98",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08333834",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08340384",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x083402ce",
+   "dp_disposition": "deferred: enclosing ledger row is not a function extent (region row); combined conversion needs a prologue-scan re-extent of the true enclosing function (next tranche method)"
+  },
+  {
+   "frag": "0x08340850",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x083411fe",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x08341b74",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08341b50",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x08341e0e",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08341dfc",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x08341e10",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08341dfc",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x08341e12",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08341dfc",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x08341e14",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08341dfc",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x08341e16",
+   "shape": "fall-through mid-body",
+   "enclosing": "0x08341dfc",
+   "dp_disposition": "not code: enclosing ledger row is a data/literal region shredded by the census (repeated-pattern decodes; combined-unit differential FAIL/INCONCLUSIVE in adjudication-dp.json); fragment has no independent function body"
+  },
+  {
+   "frag": "0x083421e4",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  },
+  {
+   "frag": "0x083421fc",
+   "shape": "fall-through mid-body",
+   "enclosing": null,
+   "dp_disposition": "deferred: standalone continuation fragment; conversion requires identifying its true enclosing function body by prologue scan from the preceding function boundary (next tranche method)"
+  }
+ ]
+}
