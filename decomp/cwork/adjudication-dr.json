@@ -1,0 +1,168 @@
+{
+ "task": "DR (C-conversion tranche 6)",
+ "date": "2026-12-15",
+ "runner": "cwork/tools/verify_dr.py (gen_dp candidates, dn directed runner, cap 300000 unless noted)",
+ "sim_changes": "gen_band.py: word-table jump support (ldr pc,[rb,ri,lsl#2]); predicated-pop/pop-pc and predicated bx descent fall-through with IT-arm tracking; successors() fall-through for predicated return-form endings; IT-block flag suppression for 16-bit data-processing insns (cmp/cmn/tst/teq exempt); rrx rendering. Regression gate: promoted TBH dispatcher 0x082db53c (span 968) renders byte-identical pre/post change and its DQ ladder passes unchanged.",
+ "promotions": {
+  "0x0828a3dc": {
+   "kind": "unit",
+   "span": 2256,
+   "blocks": "131/131",
+   "rows": 26,
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 94,
+   "failures": 0
+  },
+  "0x082d447c": {
+   "kind": "unit",
+   "span": 1018,
+   "blocks": "44/44",
+   "rows": 4,
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 38,
+   "failures": 0
+  },
+  "0x08282898": {
+   "kind": "fragment-true-entry",
+   "span": 20,
+   "blocks": "1/1",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "failures": 0
+  },
+  "0x08282c98": {
+   "kind": "fragment-true-entry",
+   "span": 28,
+   "blocks": "3/3",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "failures": 0
+  },
+  "0x0828331c": {
+   "kind": "fragment-true-entry",
+   "span": 4,
+   "blocks": "1/1",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "failures": 0
+  },
+  "0x08275c98": {
+   "kind": "single",
+   "span": 106,
+   "blocks": "8/8",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 5,
+   "failures": 0
+  },
+  "0x08205ce8": {
+   "kind": "single",
+   "span": 558,
+   "blocks": "36/36",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 5,
+   "failures": 0
+  },
+  "0x082c68cc": {
+   "kind": "single",
+   "span": 562,
+   "blocks": "24/24",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 8,
+   "failures": 0
+  },
+  "0x08305498": {
+   "kind": "single",
+   "span": 520,
+   "blocks": "45/45",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 10,
+   "failures": 0
+  },
+  "0x0828cd14": {
+   "kind": "single-extent-corrected",
+   "span": 676,
+   "ledger_size": 584,
+   "blocks": "52/52",
+   "std": "PASS",
+   "gen": 148,
+   "gen2": 96,
+   "bespoke": 11,
+   "failures": 0
+  },
+  "0x08206fc4": {
+   "kind": "single-walk",
+   "span": 558,
+   "blocks": "28/28",
+   "std": "PASS",
+   "gen": "75 @ cap 3000000",
+   "gen2": "89 @ cap 10000000",
+   "failures": 0
+  }
+ },
+ "stays": {
+  "0x08252600": {
+   "blocks": "58/158",
+   "failures": 0,
+   "class": "coverage-partial, deep case bodies"
+  },
+  "0x081ca1ac": {
+   "blocks": "40/41",
+   "failures": 0,
+   "class": "provably unreachable block 0x081ca3b2 (DQ 0x08273894 precedent)"
+  },
+  "0x081ca424": {
+   "class": "tail-branch wrapper cluster, multi-entry candidates needed"
+  },
+  "0x081ca42e": {
+   "class": "tail-branch wrapper cluster"
+  },
+  "0x081ca444": {
+   "class": "tail-branch wrapper cluster fragment"
+  },
+  "0x081ca44e": {
+   "class": "tail-branch wrapper cluster"
+  },
+  "0x081ca468": {
+   "class": "tail-branch wrapper cluster fragment"
+  },
+  "0x0829598c": {
+   "blocks": "13/13",
+   "failures": 0,
+   "class": "std INCONCLUSIVE (fixed 40000-insn harness cap); full coverage at raised cap"
+  },
+  "0x0827a380": {
+   "blocks": "6/6 bespoke-only",
+   "failures": 0,
+   "class": "harness throughput: generic corpora walk demand-mapped memory to cap"
+  },
+  "0x081ce0e0": {
+   "blocks": "25/27",
+   "failures": 0,
+   "class": "coverage-partial, compound seeded-state blocks"
+  },
+  "0x0822b20c": {
+   "blocks": "47/59",
+   "class": "std INCONCLUSIVE + coverage-partial"
+  }
+ },
+ "batch_base_ladder": "see RESULTS-DR.md table (18 records, std PASS, generic 244 compared zero failures, bespoke not attempted)",
+ "totals": {
+  "before": "286 C-byte + 410 C-semantic + 236 asm + 67 unattempted = 999 (+4 out-of-census)",
+  "after": "286 C-byte + 423 C-semantic + 230 asm + 60 unattempted = 999 (+4 out-of-census = 1003 accounted)"
+ }
+}

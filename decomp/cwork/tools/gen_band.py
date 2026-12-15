@@ -84,6 +84,8 @@ class Func:
         self.insns = {}          # addr -> insn
         self.tbb_targets = {}    # tbb/tbh addr -> [case targets]
         self.tbb_index = {}      # tbb/tbh addr -> index register
+        self.wtab_targets = {}   # ldr pc,[rb,ri,lsl#2] addr -> targets
+        self.wtab_index = {}     # ldr pc word-table addr -> index reg
         self.eff_cc = {}         # addr -> effective condition (IT arms)
         self.blocks = {}         # start addr -> [insn]
         self._decode(md)
@@ -103,6 +105,7 @@ class Func:
         while work:
             a = work.pop()
             prev = []            # linear-run predecessors (tbb guard)
+            it_arms = 0          # IT arms remaining in this run
             while self.addr <= a < self.end and a not in seen:
                 got = list(md.disasm(img_bytes(a, min(4, self.end - a))
                                      if False else
@@ -114,6 +117,15 @@ class Func:
                 self.insns[a] = i
                 nxt = a + i.size
                 m = base_mnemonic(i)
+                # IT arms arrive with cc=AL (see _apply_it_conditions);
+                # track the state machine inside the linear run so a
+                # predicated return-form insn is not mistaken for an
+                # unconditional exit.
+                predicated = it_arms > 0
+                if predicated:
+                    it_arms -= 1
+                if i.mnemonic.replace(".w", "") in IT_MNS:
+                    it_arms = len(i.mnemonic.replace(".w", "")) - 1
                 if m in ("tbb", "tbh"):
                     # Jump table: the bytes after the instruction
                     # are the table, never code. Case targets are
@@ -138,10 +150,29 @@ class Func:
                     a = nxt
                     continue
                 if i.mnemonic == "bx":
-                    break
+                    if not predicated:
+                        break
+                    a = nxt
+                    continue
                 if base_mnemonic(i) == "pop" and has_pc(i):
-                    break
+                    if not predicated:
+                        break
+                    a = nxt
+                    continue
                 if is_load_pc(i):
+                    # A word-table computed jump (ldr pc,
+                    # [rb, ri, lsl #2] over an absolute-address
+                    # table) has in-span case bodies as its
+                    # successors; any other load into pc keeps
+                    # the return treatment.
+                    try:
+                        tgts = self._wtab_table(i, prev)
+                    except Unsupported:
+                        tgts = None
+                    if tgts:
+                        for tgt in tgts:
+                            if self.addr <= tgt < self.end:
+                                work.append(tgt)
                     break
                 a = nxt
 
@@ -196,6 +227,116 @@ class Func:
         self.tbb_index[i.address] = idx
         return targets
 
+    def _wtab_table(self, i, prev):
+        """Case targets of a word-table computed jump:
+        ldr.w pc, [rb, ri, lsl #2] over a table of absolute
+        (thumb-bit) addresses — the compiler's position-dependent
+        switch idiom. Table length from the guarding cmp/bhi pair
+        on the index register (same convention as _tbb_table);
+        the table base is the value the base register is
+        materialised with inside this linear run (adr / add-pc /
+        ldr-literal / movw[+movt] / mov from a materialised reg).
+        Anything less determined raises Unsupported — a guessed
+        base or length would silently invent/drop cases."""
+        from capstone.arm import (ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM,
+                                  ARM_SFT_LSL)
+        if base_mnemonic(i) != "ldr":
+            raise Unsupported("word-table jump is not a word load")
+        mo = next((o for o in i.operands if o.type == ARM_OP_MEM),
+                  None)
+        if mo is None or not mo.mem.index or mo.mem.disp:
+            raise Unsupported("word-table jump without index/disp")
+        if mo.shift.type != ARM_SFT_LSL or mo.shift.value != 2:
+            raise Unsupported("word-table index not lsl #2")
+        if i.reg_name(mo.mem.base) == "pc":
+            raise Unsupported("word-table jump with pc base")
+        idx = reg_name_idx(i.reg_name(mo.mem.index))
+        rb = reg_name_idx(i.reg_name(mo.mem.base))
+
+        def const_of(reg, upto, seen=()):
+            """Value reg is materialised with in prev[:upto], from
+            its last write in that window; None when not a
+            compile-time constant there."""
+            if reg in seen:
+                return None
+            for j in range(upto - 1, -1, -1):
+                p = prev[j]
+                if not p.operands or p.operands[0].type != ARM_OP_REG \
+                        or reg_idx(p, p.operands[0]) != reg:
+                    continue
+                pm = base_mnemonic(p)
+                if pm == "adr" and len(p.operands) == 2 and \
+                        p.operands[1].type == ARM_OP_IMM:
+                    return ((p.address + 4) & ~3) + p.operands[1].imm
+                if pm == "add" and len(p.operands) == 3 and \
+                        reg_idx(p, p.operands[1]) == 15 and \
+                        p.operands[2].type == ARM_OP_IMM:
+                    return ((p.address + 4) & ~3) + p.operands[2].imm
+                if pm == "ldr":
+                    pmo = next((o for o in p.operands
+                                if o.type == ARM_OP_MEM), None)
+                    if pmo is not None and \
+                            p.reg_name(pmo.mem.base) == "pc":
+                        return pool_word(((p.address + 4) & ~3)
+                                         + pmo.mem.disp)
+                    return None
+                if pm == "movw" and len(p.operands) == 2 and \
+                        p.operands[1].type == ARM_OP_IMM:
+                    v = p.operands[1].imm & 0xFFFF
+                    for q in prev[j + 1:upto]:
+                        if q.operands and \
+                                q.operands[0].type == ARM_OP_REG and \
+                                reg_idx(q, q.operands[0]) == reg:
+                            if base_mnemonic(q) == "movt" and \
+                                    len(q.operands) == 2 and \
+                                    q.operands[1].type == ARM_OP_IMM:
+                                v |= (q.operands[1].imm & 0xFFFF) << 16
+                            break
+                    return v
+                if pm == "mov" and len(p.operands) == 2:
+                    if p.operands[1].type == ARM_OP_IMM:
+                        return p.operands[1].imm
+                    if p.operands[1].type == ARM_OP_REG:
+                        return const_of(reg_idx(p, p.operands[1]),
+                                        j, seen + (reg,))
+                    return None
+                if pm in ("cmp", "cmn", "tst", "teq", "str", "strb",
+                          "strh", "push"):
+                    continue    # reads reg, does not write it
+                return None     # any other write: not a constant
+            return None
+
+        table = const_of(rb, len(prev))
+        if table is None:
+            raise Unsupported("word-table base not constant in run")
+        count = None
+        for j in range(len(prev) - 1, 0, -1):
+            b = prev[j]
+            if b.mnemonic.replace(".w", "") not in ("bhi", "bhs"):
+                continue
+            c = prev[j - 1]
+            if base_mnemonic(c) == "cmp" and len(c.operands) == 2 \
+                    and reg_idx(c, c.operands[0]) == idx and \
+                    c.operands[1].type == ARM_OP_IMM:
+                n = c.operands[1].imm
+                count = n + 1 if b.mnemonic.startswith("bhi") else n
+                break
+        if count is None:
+            raise Unsupported("word-table jump without cmp/bhi guard")
+        targets = []
+        for k in range(count):
+            entry = struct.unpack(
+                "<I", img_bytes(table + 4 * k, 4))[0]
+            tgt = entry & ~1
+            if not (self.addr <= tgt < self.end) or \
+                    table <= tgt < table + 4 * count:
+                raise Unsupported(
+                    f"word-table case target 0x{tgt:08x} out of span")
+            targets.append(tgt)
+        self.wtab_targets[i.address] = targets
+        self.wtab_index[i.address] = idx
+        return targets
+
     # capstone only propagates IT conditions when disassembling a
     # stream; this decoder works one instruction at a time, so the
     # arm instructions arrive with cc=AL and the bare mnemonic.
@@ -245,6 +386,10 @@ class Func:
                     leaders.add(t)
                 if a + i.size in self.insns:
                     leaders.add(a + i.size)
+            if a in self.wtab_targets:
+                for t in self.wtab_targets[a]:
+                    if t in self.insns:
+                        leaders.add(t)
             if i.mnemonic == "bx" or (base_mnemonic(i) == "pop"
                                       and has_pc(i)) or is_load_pc(i):
                 if a + i.size in self.insns:
@@ -279,10 +424,15 @@ class Func:
                 out.append(t)
             if fall in self.blocks:
                 out.append(fall)
+        elif last.address in self.wtab_targets:
+            out.extend(t for t in self.wtab_targets[last.address]
+                       if t in self.blocks)
         elif last.mnemonic == "bx" or (base_mnemonic(last) == "pop"
                                        and has_pc(last)) or \
                 is_load_pc(last):
-            pass
+            # a predicated return-form insn also falls through
+            if self.cc_of(last) not in (0, 15) and fall in self.blocks:
+                out.append(fall)
         else:
             if fall in self.blocks:
                 out.append(fall)
@@ -293,7 +443,7 @@ _ALU_STEMS = ("mov", "add", "sub", "ldr", "str", "ldrb", "strb",
               "ldrh", "strh", "mul", "and", "orr", "eor", "bic",
               "lsl", "lsr", "asr", "cmp", "ldrsb", "ldrsh", "uxtb",
               "uxth", "sxtb", "sxth", "mvn", "adc", "sbc", "rsb",
-              "orn", "udiv", "sdiv")
+              "orn", "udiv", "sdiv", "rrx")
 
 
 def base_mnemonic(i):
@@ -435,6 +585,8 @@ static inline uint32_t sh_asr(uint32_t v, uint32_t n)
     if (n == 0) { _shc = -1; return (uint32_t)(int32_t)v; }
     if (n < 32) { _shc = (int)(((int32_t)v >> (n - 1)) & 1); return (uint32_t)((int32_t)v >> n); }
     _shc = (int)((v >> 31) & 1u); return (uint32_t)((int32_t)v >> 31); }
+static inline uint32_t sh_rrx(uint32_t v, uint32_t c)
+{   _shc = (int)(v & 1u); return (c << 31) | (v >> 1); }
 static inline uint32_t sh_ror(uint32_t v, uint32_t n)
 {   uint32_t m;
     n &= 0xFFu;
@@ -512,6 +664,13 @@ class Sim:
                     before = d
                     d2 = self._sp_effect(i, d)
                     if d2 != before:
+                        # Exception: a predicated pop {..., pc} is
+                        # a conditional return — the taken arm
+                        # leaves the function, so the sp change
+                        # never propagates and the fall-through
+                        # path keeps the incoming delta.
+                        if base_mnemonic(i) == "pop" and has_pc(i):
+                            continue
                         raise Unsupported("predicated sp-changing insn")
                     continue
                 d = self._sp_effect(i, d)
@@ -639,6 +798,19 @@ class Sim:
         ops = i.operands
         L = []
         sf = sets_flags(i)
+        if sf and i.address in self.fn.eff_cc and i.size == 2 and \
+                m not in ("cmp", "cmn", "tst", "teq"):
+            # Inside an IT block, a 16-bit data-processing
+            # instruction does not update the flags (only the
+            # compare/test class does); a 32-bit encoding carries
+            # an explicit S bit and updates normally. The
+            # one-insn-at-a-time decode reports the standalone
+            # update_flags, which is wrong in IT context for the
+            # 16-bit forms — capstone's stream decode and the
+            # hardware both suppress it (Task DR, func_081ca1ac:
+            # 16-bit rsb at 0x081ca1e0 vs 32-bit lsrs.w at
+            # 0x081ca2be).
+            sf = False
 
         def val(o):
             return self.op_val(i, o)
@@ -688,6 +860,16 @@ class Sim:
                 (reg_idx(i, ops[1]) == 13 or
                  (len(ops) == 2 and ops[1].type == ARM_OP_IMM)):
             return []  # pure sp adjustment: tracked, no code
+        if i.address in self.fn.wtab_targets:
+            idx = self.fn.wtab_index[i.address]
+            L.append(f"switch ({self.rv(idx)}) {{")
+            for k, tgt in enumerate(self.fn.wtab_targets[i.address]):
+                L.append(f"case {k}: goto L{tgt:08x};")
+            # Out-of-table index: unreachable under the cmp/bhi
+            # guard that sized the table (same treatment as
+            # tbb/tbh above).
+            L.append("default: return r0; }")
+            return wrap(L)
         if m in LOADS or m in STORES or m in ("ldrd", "strd"):
             return wrap(self.render_mem(i, delta))
         if m in ("ldm", "stm"):
@@ -1070,6 +1252,17 @@ class Sim:
             # op_val applies.
             rd = reg_idx(i, ops[0])
             L.append(f"{self.rv(rd)} = {val(ops[1])};")
+            return L
+        if m == "rrx":
+            # Rotate right through carry by one (Task DR):
+            # rd = (C << 31) | (rm >> 1); the S form's carry-out
+            # is rm bit 0, delivered via the shifter helper.
+            rd = reg_idx(i, ops[0])
+            self._need_helpers = True
+            L.append(f"{self.rv(rd)} = sh_rrx({val(ops[1])}, fC);")
+            if sf:
+                self.lines = L
+                self.emit_logical_flags(self.rv(rd), "helper")
             return L
         if m == "adr":
             # PC-relative address materialisation (Task DQ):
