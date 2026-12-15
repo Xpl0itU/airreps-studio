@@ -4752,3 +4752,66 @@ B-1/B-2 PASS BY MAINTAINER ACCEPTANCE; headline 8 of 17). No
 model change follows from the acceptance; the unknown is recorded,
 not modelled away. B-5's remaining gap is the lifecycle work
 itself, now attemptable from the accepted steady state.
+
+## Task DX addendum — the boot-region acceptance pin was a fifth
+## instance of Task CW's mechanism (2026-12-15)
+
+The boot-region acceptance test (emulator/bootregion.test.ts,
+source-built boot region on the stock S865 image) had been
+failing since Task CW at its Task CM pin: furthest point
+56,107,034 instructions against the pinned 63,814,595, pc no
+longer 0x081CBC84. Bisect over 0028d60..833775f convicts
+exactly one commit: efc2041 (Task CW, model 5b). No other
+input moved — the built boot region (2026-12-14 artifact), the
+stock package, the corpus raw and the emulator sources around
+the pin are unchanged, and the failure reproduces identically
+at 833775f.
+
+Mechanism, measured: this is the same completion-poll
+completion Task DA re-characterised for the four cm4.test.ts
+boots, in a fifth configuration. The trajectory is identical
+to the pinned run up to the line-501 assert (entry at
+instruction 17,307,263, the Task CM value; the single fault
+event — the deliberate 0xFFFFFFF1 store, exc 6, cycle
+37,198,443 — unchanged). The assert's handler ends in the
+waiter at 0x081CBC74, polling the subsystem block's +0x20
+bit 16. The firmware arms kind 1 itself during bring-up:
+watchpoints on the block record the reset helper's clears
+(+0x20 = 0 at 0x081CC366, +0x48 = 0 at 0x081CC374,
+instructions 3,064,684/3,064,691) and the profile setter's
+arm (+0x48 = 0x177 at 0x081CC1F0, instruction 3,064,852 —
+bit 8 set). Under model 5b the completion bit posts 10 µs
+later and latches (readbacks of +0x20 return 0x10000 from
+cycle ~10M on), so the handler's wait returns at once and
+the handler cycles its full service body in the UsageFault
+context (ipsr 6 throughout) until the 120M-cycle budget
+ends; the service passes re-run the reset/arm cycle (next
+arm at instruction 17,608,199), so the wait keeps
+completing. Post-assert steady rate ~2,358,410 instructions
+per 5M cycles — the handler-body rate Task DA measured on
+the mapped configuration (47,168,188 per 100M cycles).
+Budget-end phase: pc 0x14201DCA (RAM2-alias service code),
+cycles 120,000,022. A ten-sample continuation (1M cycles
+each) visits 7 distinct pcs across sysram, flash service
+functions and RAM2-alias code, never the waiter loop —
+the cycle is live, the single fault stands, halted stays
+null.
+
+Verdict: legitimate model change, not a defect. The pre-5b
+"park" at 0x081CBC84 was the store-only +0x20 model's
+artefact, the same artefact class Task CU/CW removed for
+the genuine boot; the end state now matches the shape of
+the accepted idle (Task DL) — a fault context running
+periodic service passes. Task CW's addendum recorded the
+totals moving for the four cm4 boots and Task DA
+re-characterised those; this fifth pin sat in a different
+file behind the skip-if-absent corpus gate and was missed
+by that pass. The test is re-pinned DA-style: total +
+cycles, budget-end phase pc, the posted-bit fingerprint
+(+0x20 = 0x10000), the assert-entry pin (17,307,263), all
+prior qualitative pins unchanged, plus the liveness
+continuation. The file's other two tests (setBootRegion
+validation; mapped/unmapped reads) carry no trajectory
+pins and are unaffected, as are the erased-configuration
+pins in cm4.test.ts (different handler path, re-pinned by
+Task DA, green).

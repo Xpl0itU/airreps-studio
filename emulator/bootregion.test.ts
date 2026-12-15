@@ -133,6 +133,25 @@
  *     instruction indices and the budget-bound total are
  *     re-pinned with reasons inline (assert entry now at
  *     17,253,287; total 63,824,827).
+ *   - Task DX: the furthest-point pin moved once more —
+ *     Task CW's model 5b completes this configuration's
+ *     handler poll too, the fifth boot to show the
+ *     mechanism Task DA re-characterised for the four
+ *     cm4.test.ts boots. The line-501 assert's handler
+ *     ends in the same waiter (0x081CBC74) polling the
+ *     subsystem block's +0x20 bit 16, and the firmware
+ *     arms kind 1 itself during bring-up (the profile
+ *     setter's +0x48 write, value 0x177 at instruction
+ *     3,064,852), so under the modelled completion
+ *     contract the bit posts and the wait returns: the
+ *     handler never parks, it cycles its full service
+ *     body in the UsageFault context (ipsr 6) until the
+ *     budget ends — the same end-state shape as the
+ *     genuine boot's accepted idle (Task DL). The
+ *     pre-5b park at 0x081CBC84 was the store-only +0x20
+ *     model's artefact. Re-pinned below with the phase
+ *     identity and a liveness continuation, Task DA
+ *     style. See docs/fault-model.md (Task DX addendum).
  *
  * The erased configuration's pins stay in cm4.test.ts; Task AZ
  * re-pinned its end state there for the same model-1 reason
@@ -187,7 +206,7 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     expect(m.read(0x08000210, 4).value).toBe(0x4d4d5544);
   });
 
-  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, NVDM directory fully built, furthest point is the fatal assert (Tasks AZ/BI/BK/BM, re-pinned by BR)", () => {
+  it("boot acceptance: index builds, search(3) found, op block crossed, storage probe completes, host-init reached, NVDM directory fully built, furthest point is the fatal assert, whose handler cycles its service body (Tasks AZ/BI/BK/BM, re-pinned by BR, re-characterised by DX)", () => {
     const m = bootedMachine();
     m.addBreak(0x081e5a68, 16); // registry search entries
     m.addBreak(0x08267e20, 4); // assert entry
@@ -366,13 +385,68 @@ describe.skipIf(!haveAll)("boot region (source-built, mapped)", () => {
     // assert (count 1), same single fault event, 16 searches,
     // 9 sends, host-init entry 1, log-level byte 4, full NVDM
     // directory.
-    expect(m.core.instructions).toBe(63_814_595);
-    expect(m.core.pc).toBe(0x081cbc84);
+    // RE-CHARACTERISED by Task DX (was 63,814,595 /
+    // pc 0x081CBC84): Task CW's model 5b (commit
+    // efc2041) completes this handler's +0x20
+    // completion poll, exactly as it did for the four
+    // cm4.test.ts boots Task DA re-characterised. The
+    // firmware arms kind 1 during bring-up — the
+    // profile setter at 0x081CC1F0 writes 0x177 to
+    // +0x48 (bit 8 set) at instruction 3,064,852,
+    // after the reset helper at 0x081CC366/0x081CC374
+    // clears +0x20 and +0x48 — so the completion bit
+    // (bit 16) posts 10 µs later and latches. When
+    // the line-501 assert's handler reaches the
+    // waiter at 0x081CBC74 the wait returns at once,
+    // and the handler cycles its full service body
+    // (sysram, RAM2-alias code, flash service
+    // functions) in the UsageFault context until the
+    // budget ends; the service passes re-run the
+    // reset/arm cycle (next arm at instruction
+    // 17,608,199), so the wait keeps completing.
+    // Steady rate after the assert: ~2,358,410
+    // instructions per 5M cycles — the handler-body
+    // rate Task DA measured on the mapped
+    // configuration. Every qualitative pin is
+    // unchanged: same assert (count 1, entry
+    // 17,307,263 — pinned below), same single fault
+    // event, 16 searches, 9 sends, host-init entry 1,
+    // log-level byte 4, full NVDM directory. The
+    // total and pc below are the deterministic phase
+    // at the budget cut; the posted-bit fingerprint
+    // and the continuation prove the mechanism and
+    // the cycle's liveness.
+    expect(m.core.instructions).toBe(56_107_034);
+    expect(m.core.cycles).toBe(120_000_022);
+    expect(m.core.pc).toBe(0x14201dca);
     expect(m.core.ipsr).toBe(6);
+    expect(m.read(0xa0040020, 4).value).toBe(0x10000);
+    expect(
+      m.breakHits.filter((h) => h.pc === 0x08267e20)[0].instructions,
+    ).toBe(17_307_263);
     expect(m.faultEvents.length).toBe(1);
     expect(m.faultEvents[0].exc).toBe(6);
     expect(m.faultEvents[0].addr).toBe(0xfffffff1);
     expect(m.breakCount(0x04000120)).toBe(1);
     expect(m.read(0x0428fcdc, 1).value).toBe(4);
+    // Liveness continuation (Task DA pattern): ten
+    // 1M-cycle samples visit the handler's service
+    // body (7 distinct pcs in the characterisation
+    // run: sysram 0x040005F8–0x0400097E, flash
+    // 0x081CFCxx–0x081E50A0, RAM2 0x14201DCA), never
+    // the waiter loop, still in the UsageFault
+    // context with the single fault.
+    const phases = new Set<number>();
+    for (let i = 0; i < 10; i++) {
+      m.runCycles(1_000_000);
+      phases.add(m.core.pc);
+    }
+    expect(phases.size).toBeGreaterThanOrEqual(3);
+    expect(
+      [...phases].every((p) => p >= 0x081cbc74 && p <= 0x081cbc8c),
+    ).toBe(false);
+    expect(m.faultEvents.length).toBe(1);
+    expect(m.core.ipsr).toBe(6);
+    expect(m.core.halted).toBeNull();
   }, 300_000);
 });
