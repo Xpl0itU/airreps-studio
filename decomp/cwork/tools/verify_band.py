@@ -49,7 +49,8 @@ VMA_SENTINEL = ae2.VMA_SENTINEL
 PAGE = ae2.PAGE
 
 
-def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit):
+def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
+             lo=None):
     """ae2._run_vma twin with a code hook recording executed PCs."""
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
@@ -98,7 +99,8 @@ def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit):
         return False
 
     uc.hook_add(UC_HOOK_MEM_INVALID, hook)
-    span_lo, span_hi = addr, addr + len(code)
+    span_lo, span_hi = (addr if lo is None else lo), \
+        addr + len(code)
 
     def chook(uc, address, size, _):
         if span_lo <= address < span_hi:

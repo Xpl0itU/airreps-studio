@@ -52,7 +52,7 @@ SRC = {"0x0827928c": "cwork/band3/band-sim/func_0827928c__0827928c.c",
 
 
 def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
-              pokes=None, call_model=None, cap=40000):
+              pokes=None, call_model=None, cap=40000, lo=None):
     """dn_run twin + PC visit counter inside the span."""
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
@@ -75,9 +75,6 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     uc.mem_write(ae2.VMA_SCRATCH, scratch_in)
     uc.mem_map(ae2.VMA_SENTINEL, ae2.PAGE)
     uc.mem_write(ae2.VMA_SENTINEL, b"\x70\x47" * (ae2.PAGE // 2))
-    if pokes:
-        for paddr, data in pokes.items():
-            uc.mem_write(paddr, data)
     demand = {}
 
     def hook(uc, access, address, sz, value, _):
@@ -101,7 +98,22 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
         return False
 
     uc.hook_add(UC_HOOK_MEM_INVALID, hook)
-    span_lo, span_hi = addr, addr + len(code)
+    if pokes:
+        for paddr, data in pokes.items():
+            try:
+                uc.mem_write(paddr, data)
+            except UcError:
+                # Task DW: a poke into a not-yet-mapped demand
+                # page (e.g. an MMIO window the original reads)
+                # maps the page with its seeded content first,
+                # exactly as the access hook would, then writes.
+                page = paddr & ~(ae2.PAGE - 1)
+                uc.mem_map(page, ae2.PAGE)
+                uc.mem_write(page, ae2._seeded_page(page, case))
+                demand[page] = "data"
+                uc.mem_write(paddr, data)
+    span_lo, span_hi = (addr if lo is None else lo), \
+        addr + len(code)
     calls = {}
     visits = Counter()
     total = [0]
@@ -157,7 +169,8 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 
 def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
-               pokes=None, call_model=None, hit=None, cap=40000):
+               pokes=None, call_model=None, hit=None, cap=40000,
+               lo=None):
     """vdn.dn_run twin with a configurable instruction cap.
     Task DP item 1 root cause: DO's 'candidate did not return'
     cases are cap artefacts — the originals return at
@@ -191,9 +204,6 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     uc.mem_write(ae2.VMA_SCRATCH, scratch_in)
     uc.mem_map(ae2.VMA_SENTINEL, ae2.PAGE)
     uc.mem_write(ae2.VMA_SENTINEL, b"\x70\x47" * (ae2.PAGE // 2))
-    if pokes:
-        for paddr, data in pokes.items():
-            uc.mem_write(paddr, data)
     demand = {}
 
     def hook(uc, access, address, sz, value, _):
@@ -217,7 +227,22 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
         return False
 
     uc.hook_add(UC_HOOK_MEM_INVALID, hook)
-    span_lo, span_hi = addr, addr + len(code)
+    if pokes:
+        for paddr, data in pokes.items():
+            try:
+                uc.mem_write(paddr, data)
+            except UcError:
+                # Task DW: a poke into a not-yet-mapped demand
+                # page (e.g. an MMIO window the original reads)
+                # maps the page with its seeded content first,
+                # exactly as the access hook would, then writes.
+                page = paddr & ~(ae2.PAGE - 1)
+                uc.mem_map(page, ae2.PAGE)
+                uc.mem_write(page, ae2._seeded_page(page, case))
+                demand[page] = "data"
+                uc.mem_write(paddr, data)
+    span_lo, span_hi = (addr if lo is None else lo), \
+        addr + len(code)
     calls = {}
 
     def chook(uc, address, sz, _):
@@ -277,17 +302,18 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 
 def directed_run_cap(orig, cand, addr, cases, cap=300000,
-                     returns_value=True):
+                     returns_value=True, lo=None):
     hit = set()
     compared = 0
     for idx, cs in enumerate(cases):
         kw = dict(cs)
         kw.pop("regs")
         o, oe, _ = dn_run_cap(orig, addr, cs["regs"], cap=cap, hit=hit,
-                              **kw)
+                              lo=lo, **kw)
         if o is None:
             continue
-        c, ce, _ = dn_run_cap(cand, addr, cs["regs"], cap=cap, **kw)
+        c, ce, _ = dn_run_cap(cand, addr, cs["regs"], cap=cap, lo=lo,
+                              **kw)
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit

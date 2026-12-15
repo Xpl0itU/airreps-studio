@@ -1,0 +1,1444 @@
+{
+ "0x0829598c": {
+  "address": "0x0829598c",
+  "span": 118,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "std_cap": 3000000,
+  "std_completed": 84,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 8,
+   "fail": null
+  },
+  "blocks": "13/13",
+  "uncovered": []
+ },
+ "0x081ca42e": {
+  "address": "0x081ca42e",
+  "span": 636,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "6/12",
+  "uncovered": [
+   "0x081ca316",
+   "0x081ca33c",
+   "0x081ca344",
+   "0x081ca348",
+   "0x081ca366",
+   "0x081ca37e"
+  ]
+ },
+ "0x0822b20c": {
+  "address": "0x0822b20c",
+  "span": 574,
+  "std": "PASS",
+  "std_detail": "74 seeded input cases (54 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 74 case(s) (not gated, see model note)",
+  "std_cap": 3000000,
+  "std_completed": 51,
+  "gen": {
+   "compared": 99,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 84,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 6,
+   "fail": null
+  },
+  "blocks": "59/59",
+  "uncovered": []
+ },
+ "0x081ca424": {
+  "address": "0x081ca424",
+  "span": 646,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "7/13",
+  "uncovered": [
+   "0x081ca316",
+   "0x081ca33c",
+   "0x081ca344",
+   "0x081ca348",
+   "0x081ca366",
+   "0x081ca37e"
+  ]
+ },
+ "0x081ca44e": {
+  "address": "0x081ca44e",
+  "span": 604,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "6/12",
+  "uncovered": [
+   "0x081ca316",
+   "0x081ca33c",
+   "0x081ca344",
+   "0x081ca348",
+   "0x081ca366",
+   "0x081ca37e"
+  ]
+ },
+ "0x081ca444": {
+  "address": "0x081ca444",
+  "span": 614,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "7/13",
+  "uncovered": [
+   "0x081ca316",
+   "0x081ca33c",
+   "0x081ca344",
+   "0x081ca348",
+   "0x081ca366",
+   "0x081ca37e"
+  ]
+ },
+ "0x081ca468": {
+  "address": "0x081ca468",
+  "span": 578,
+  "std": "FAIL",
+  "std_detail": "case 0: r0 differs (orig r0=0x00000000 cand r0=0xE0000000)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 1,
+   "fail": "case 1: r0 differs (orig 0x00000000 cand 0x20000000)"
+  },
+  "blocks": "10/15",
+  "uncovered": [
+   "0x081ca33c",
+   "0x081ca344",
+   "0x081ca348",
+   "0x081ca366",
+   "0x081ca37e"
+  ]
+ },
+ "0x081ce0e0": {
+  "address": "0x081ce0e0",
+  "span": 574,
+  "std": "PASS",
+  "std_detail": "82 seeded input cases (46 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 50 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 72,
+  "gen": {
+   "compared": 97,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 41,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 26,
+   "fail": null
+  },
+  "blocks": "27/27",
+  "uncovered": []
+ },
+ "0x08263328": {
+  "address": "0x08263328",
+  "span": 582,
+  "std": "FAIL",
+  "std_detail": "case 0: r0 differs (orig r0=0x20007F68 cand r0=0x20007B40)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 19,
+   "fail": "case 19: r0 differs (orig 0x20007F68 cand 0x20007B40)"
+  },
+  "blocks": "30/33",
+  "uncovered": [
+   "0x0826342e",
+   "0x0826343c",
+   "0x08263454"
+  ]
+ },
+ "0x082914c8": {
+  "address": "0x082914c8",
+  "span": 268,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 7,
+   "fail": null
+  },
+  "blocks": "25/25",
+  "uncovered": []
+ },
+ "0x0829a12c": {
+  "address": "0x0829a12c",
+  "span": 604,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "3/5",
+  "uncovered": [
+   "0x0829a156",
+   "0x0829a16e"
+  ]
+ },
+ "0x08296038": {
+  "address": "0x08296038",
+  "span": 294,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 8,
+   "fail": null
+  },
+  "blocks": "30/30",
+  "uncovered": []
+ },
+ "0x0827e8c8": {
+  "address": "0x0827e8c8",
+  "span": 330,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 10,
+   "fail": null
+  },
+  "blocks": "31/31",
+  "uncovered": []
+ },
+ "0x08202668": {
+  "address": "0x08202668",
+  "span": 578,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "30/30",
+  "uncovered": []
+ },
+ "0x08348554": {
+  "address": "0x08348554",
+  "span": 578,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "16/49",
+  "uncovered": [
+   "0x083485a8",
+   "0x083485bc",
+   "0x083485c6",
+   "0x083485e2",
+   "0x08348606",
+   "0x0834860a",
+   "0x08348624",
+   "0x0834862c",
+   "0x08348632",
+   "0x08348636",
+   "0x0834863c",
+   "0x08348642",
+   "0x08348644",
+   "0x0834864c",
+   "0x08348654",
+   "0x0834865c",
+   "0x08348660",
+   "0x0834867a",
+   "0x083486a6",
+   "0x083486b2",
+   "0x083486e8",
+   "0x083486fa",
+   "0x08348700",
+   "0x08348706",
+   "0x08348728",
+   "0x0834872e",
+   "0x08348738",
+   "0x08348750",
+   "0x0834875c",
+   "0x08348772",
+   "0x0834877c",
+   "0x08348786",
+   "0x0834878a"
+  ]
+ },
+ "0x0826c668": {
+  "address": "0x0826c668",
+  "span": 580,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "35/57",
+  "uncovered": [
+   "0x0826c69e",
+   "0x0826c6a6",
+   "0x0826c6c2",
+   "0x0826c6f0",
+   "0x0826c704",
+   "0x0826c714",
+   "0x0826c71e",
+   "0x0826c766",
+   "0x0826c7a2",
+   "0x0826c7d6",
+   "0x0826c7ea",
+   "0x0826c83c",
+   "0x0826c84c",
+   "0x0826c854",
+   "0x0826c860",
+   "0x0826c86c",
+   "0x0826c876",
+   "0x0826c87a",
+   "0x0826c880",
+   "0x0826c88c",
+   "0x0826c898",
+   "0x0826c8a6"
+  ]
+ },
+ "0x0820a0f4": {
+  "address": "0x0820a0f4",
+  "span": 586,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "6/34",
+  "uncovered": [
+   "0x0820a122",
+   "0x0820a13c",
+   "0x0820a170",
+   "0x0820a176",
+   "0x0820a17e",
+   "0x0820a198",
+   "0x0820a1a6",
+   "0x0820a1c8",
+   "0x0820a1d0",
+   "0x0820a1dc",
+   "0x0820a1e2",
+   "0x0820a1ec",
+   "0x0820a1f6",
+   "0x0820a1fc",
+   "0x0820a206",
+   "0x0820a21e",
+   "0x0820a228",
+   "0x0820a23c",
+   "0x0820a25c",
+   "0x0820a260",
+   "0x0820a274",
+   "0x0820a27a",
+   "0x0820a282",
+   "0x0820a296",
+   "0x0820a2b2",
+   "0x0820a322",
+   "0x0820a328",
+   "0x0820a332"
+  ]
+ },
+ "0x081d8f20": {
+  "address": "0x081d8f20",
+  "span": 592,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "31/57",
+  "uncovered": [
+   "0x081d8fd2",
+   "0x081d8fe2",
+   "0x081d8fe4",
+   "0x081d8fe8",
+   "0x081d8ff8",
+   "0x081d8ffc",
+   "0x081d9000",
+   "0x081d9004",
+   "0x081d9008",
+   "0x081d9024",
+   "0x081d904c",
+   "0x081d906e",
+   "0x081d9080",
+   "0x081d909c",
+   "0x081d90aa",
+   "0x081d90fe",
+   "0x081d910a",
+   "0x081d9112",
+   "0x081d9116",
+   "0x081d911a",
+   "0x081d911e",
+   "0x081d9122",
+   "0x081d9126",
+   "0x081d9132",
+   "0x081d9148",
+   "0x081d915e"
+  ]
+ },
+ "0x082a3b30": {
+  "address": "0x082a3b30",
+  "span": 594,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "25/58",
+  "uncovered": [
+   "0x082a3b76",
+   "0x082a3b80",
+   "0x082a3b92",
+   "0x082a3bbe",
+   "0x082a3bc2",
+   "0x082a3bc6",
+   "0x082a3bd6",
+   "0x082a3be0",
+   "0x082a3bf6",
+   "0x082a3c0a",
+   "0x082a3c10",
+   "0x082a3c1a",
+   "0x082a3c20",
+   "0x082a3c28",
+   "0x082a3c3a",
+   "0x082a3c48",
+   "0x082a3c54",
+   "0x082a3c76",
+   "0x082a3c90",
+   "0x082a3cb4",
+   "0x082a3cbe",
+   "0x082a3d0c",
+   "0x082a3d1a",
+   "0x082a3d22",
+   "0x082a3d28",
+   "0x082a3d2e",
+   "0x082a3d34",
+   "0x082a3d3a",
+   "0x082a3d3e",
+   "0x082a3d46",
+   "0x082a3d52",
+   "0x082a3d5a",
+   "0x082a3d6c"
+  ]
+ },
+ "0x08274788": {
+  "address": "0x08274788",
+  "span": 598,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "9/36",
+  "uncovered": [
+   "0x082747bc",
+   "0x082747cc",
+   "0x08274820",
+   "0x0827483c",
+   "0x0827483e",
+   "0x08274860",
+   "0x0827488c",
+   "0x08274898",
+   "0x082748b2",
+   "0x082748c4",
+   "0x082748fe",
+   "0x0827491c",
+   "0x08274930",
+   "0x08274934",
+   "0x08274936",
+   "0x0827494a",
+   "0x08274954",
+   "0x0827495a",
+   "0x0827495e",
+   "0x08274970",
+   "0x08274976",
+   "0x08274982",
+   "0x08274998",
+   "0x082749aa",
+   "0x082749b0",
+   "0x082749c6",
+   "0x082749dc"
+  ]
+ },
+ "0x082d9840": {
+  "address": "0x082d9840",
+  "span": 604,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "33/50",
+  "uncovered": [
+   "0x082d98da",
+   "0x082d98e2",
+   "0x082d98ee",
+   "0x082d994e",
+   "0x082d99c0",
+   "0x082d99ca",
+   "0x082d99d0",
+   "0x082d99da",
+   "0x082d99ee",
+   "0x082d99f6",
+   "0x082d99fa",
+   "0x082d9a02",
+   "0x082d9a06",
+   "0x082d9a16",
+   "0x082d9a6c",
+   "0x082d9a74",
+   "0x082d9a82"
+  ]
+ },
+ "0x081fde74": {
+  "address": "0x081fde74",
+  "span": 342,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "9/35",
+  "uncovered": [
+   "0x081fdeaa",
+   "0x081fdecc",
+   "0x081fded2",
+   "0x081fdedc",
+   "0x081fdee2",
+   "0x081fdeec",
+   "0x081fdef0",
+   "0x081fdef8",
+   "0x081fdf04",
+   "0x081fdf08",
+   "0x081fdf0e",
+   "0x081fdf12",
+   "0x081fdf16",
+   "0x081fdf1c",
+   "0x081fdf2a",
+   "0x081fdf30",
+   "0x081fdf42",
+   "0x081fdf46",
+   "0x081fdf48",
+   "0x081fdf50",
+   "0x081fdf5e",
+   "0x081fdf66",
+   "0x081fdf76",
+   "0x081fdf8e",
+   "0x081fdfa6",
+   "0x081fdfbe"
+  ]
+ },
+ "0x08274a30": {
+  "address": "0x08274a30",
+  "span": 392,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "11/26",
+  "uncovered": [
+   "0x08274a8a",
+   "0x08274a9a",
+   "0x08274b3c",
+   "0x08274b40",
+   "0x08274b44",
+   "0x08274b7e",
+   "0x08274b8c",
+   "0x08274b90",
+   "0x08274b96",
+   "0x08274b9a",
+   "0x08274ba0",
+   "0x08274ba4",
+   "0x08274baa",
+   "0x08274bae",
+   "0x08274bb4"
+  ]
+ },
+ "0x08201284": {
+  "address": "0x08201284",
+  "span": 410,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "11/32",
+  "uncovered": [
+   "0x082012de",
+   "0x082012e6",
+   "0x082012f0",
+   "0x082012fe",
+   "0x08201302",
+   "0x0820130e",
+   "0x08201312",
+   "0x08201342",
+   "0x08201346",
+   "0x08201352",
+   "0x08201380",
+   "0x08201398",
+   "0x0820139e",
+   "0x082013aa",
+   "0x082013b6",
+   "0x082013ce",
+   "0x082013d2",
+   "0x082013ea",
+   "0x082013ee",
+   "0x08201404",
+   "0x08201408"
+  ]
+ },
+ "0x08295798": {
+  "address": "0x08295798",
+  "span": 444,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "9/36",
+  "uncovered": [
+   "0x082957d8",
+   "0x082957ea",
+   "0x082957fa",
+   "0x08295846",
+   "0x0829584a",
+   "0x08295850",
+   "0x08295856",
+   "0x08295866",
+   "0x08295878",
+   "0x08295880",
+   "0x08295882",
+   "0x08295888",
+   "0x0829588a",
+   "0x082958ae",
+   "0x082958b4",
+   "0x082958be",
+   "0x082958c8",
+   "0x082958dc",
+   "0x082958ea",
+   "0x082958f6",
+   "0x082958fe",
+   "0x0829590c",
+   "0x08295914",
+   "0x08295924",
+   "0x08295928",
+   "0x0829594c",
+   "0x08295950"
+  ]
+ },
+ "0x082745ac": {
+  "address": "0x082745ac",
+  "span": 456,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "3/43",
+  "uncovered": [
+   "0x082745c6",
+   "0x082745d8",
+   "0x082745e4",
+   "0x082745ee",
+   "0x082745f0",
+   "0x082745f6",
+   "0x08274602",
+   "0x0827460a",
+   "0x0827460e",
+   "0x0827461c",
+   "0x0827462c",
+   "0x08274648",
+   "0x0827465a",
+   "0x08274668",
+   "0x0827466e",
+   "0x08274676",
+   "0x0827467e",
+   "0x08274688",
+   "0x08274694",
+   "0x0827469e",
+   "0x082746a8",
+   "0x082746b4",
+   "0x082746bc",
+   "0x082746e0",
+   "0x08274704",
+   "0x0827470a",
+   "0x0827470e",
+   "0x08274712",
+   "0x08274718",
+   "0x0827471c",
+   "0x08274726",
+   "0x08274730",
+   "0x0827473c",
+   "0x08274740",
+   "0x08274746",
+   "0x0827474c",
+   "0x08274750",
+   "0x08274752",
+   "0x0827475c",
+   "0x0827475e"
+  ]
+ },
+ "0x081dce68": {
+  "address": "0x081dce68",
+  "span": 516,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "26/51",
+  "uncovered": [
+   "0x081dce9a",
+   "0x081dcf0a",
+   "0x081dcf0e",
+   "0x081dcf14",
+   "0x081dcf18",
+   "0x081dcf50",
+   "0x081dcf56",
+   "0x081dcf92",
+   "0x081dcf96",
+   "0x081dcfa6",
+   "0x081dcfaa",
+   "0x081dcfae",
+   "0x081dcfc4",
+   "0x081dcfd0",
+   "0x081dcfe4",
+   "0x081dcfe8",
+   "0x081dcff6",
+   "0x081dcffc",
+   "0x081dd002",
+   "0x081dd01a",
+   "0x081dd034",
+   "0x081dd03a",
+   "0x081dd04a",
+   "0x081dd04e",
+   "0x081dd068"
+  ]
+ },
+ "0x082e61a4": {
+  "address": "0x082e61a4",
+  "span": 518,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "12/44",
+  "uncovered": [
+   "0x082e61de",
+   "0x082e61e0",
+   "0x082e61e6",
+   "0x082e61ee",
+   "0x082e61f8",
+   "0x082e6238",
+   "0x082e625c",
+   "0x082e6264",
+   "0x082e626a",
+   "0x082e6270",
+   "0x082e6274",
+   "0x082e6276",
+   "0x082e6278",
+   "0x082e6286",
+   "0x082e628e",
+   "0x082e6292",
+   "0x082e62c0",
+   "0x082e62c4",
+   "0x082e62c8",
+   "0x082e62d0",
+   "0x082e62d8",
+   "0x082e62fc",
+   "0x082e630a",
+   "0x082e6314",
+   "0x082e6326",
+   "0x082e6328",
+   "0x082e6360",
+   "0x082e6368",
+   "0x082e636e",
+   "0x082e6376",
+   "0x082e638e",
+   "0x082e6392"
+  ]
+ },
+ "0x08295158": {
+  "address": "0x08295158",
+  "span": 522,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "8/44",
+  "uncovered": [
+   "0x08295196",
+   "0x082951c2",
+   "0x082951ca",
+   "0x082951e2",
+   "0x08295200",
+   "0x0829520e",
+   "0x0829521c",
+   "0x08295230",
+   "0x08295234",
+   "0x0829523c",
+   "0x08295240",
+   "0x08295254",
+   "0x0829525c",
+   "0x08295260",
+   "0x0829526a",
+   "0x08295270",
+   "0x08295278",
+   "0x0829528c",
+   "0x08295294",
+   "0x08295298",
+   "0x0829529c",
+   "0x082952b4",
+   "0x082952b6",
+   "0x082952cc",
+   "0x082952e2",
+   "0x082952f6",
+   "0x08295304",
+   "0x08295308",
+   "0x0829530a",
+   "0x08295312",
+   "0x08295316",
+   "0x0829531c",
+   "0x08295336",
+   "0x08295340",
+   "0x08295346",
+   "0x0829535e"
+  ]
+ },
+ "0x082c5dec": {
+  "address": "0x082c5dec",
+  "span": 528,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "24/43",
+  "uncovered": [
+   "0x082c5e4a",
+   "0x082c5e9c",
+   "0x082c5ea2",
+   "0x082c5eae",
+   "0x082c5edc",
+   "0x082c5ee2",
+   "0x082c5eea",
+   "0x082c5ef2",
+   "0x082c5f06",
+   "0x082c5f0e",
+   "0x082c5f32",
+   "0x082c5f36",
+   "0x082c5f56",
+   "0x082c5f66",
+   "0x082c5f68",
+   "0x082c5f94",
+   "0x082c5fc2",
+   "0x082c5fd0",
+   "0x082c5fe6"
+  ]
+ },
+ "0x0824d5d4": {
+  "address": "0x0824d5d4",
+  "span": 530,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "8/35",
+  "uncovered": [
+   "0x0824d5f0",
+   "0x0824d5f6",
+   "0x0824d60a",
+   "0x0824d60e",
+   "0x0824d64a",
+   "0x0824d654",
+   "0x0824d65c",
+   "0x0824d664",
+   "0x0824d670",
+   "0x0824d67a",
+   "0x0824d6a6",
+   "0x0824d6ae",
+   "0x0824d6be",
+   "0x0824d6da",
+   "0x0824d716",
+   "0x0824d742",
+   "0x0824d762",
+   "0x0824d768",
+   "0x0824d76c",
+   "0x0824d782",
+   "0x0824d78e",
+   "0x0824d7ae",
+   "0x0824d7b0",
+   "0x0824d7bc",
+   "0x0824d7c0",
+   "0x0824d7c4",
+   "0x0824d7da"
+  ]
+ },
+ "0x082934ac": {
+  "address": "0x082934ac",
+  "span": 532,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "29/43",
+  "uncovered": [
+   "0x082934ec",
+   "0x082934fe",
+   "0x08293502",
+   "0x08293506",
+   "0x08293512",
+   "0x08293528",
+   "0x08293530",
+   "0x0829358c",
+   "0x082935b6",
+   "0x082935c6",
+   "0x082935fc",
+   "0x0829361e",
+   "0x08293624",
+   "0x08293670"
+  ]
+ },
+ "0x08350ed4": {
+  "address": "0x08350ed4",
+  "span": 534,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "25/52",
+  "uncovered": [
+   "0x08350f14",
+   "0x08350f20",
+   "0x08350f2e",
+   "0x08350f34",
+   "0x08350f38",
+   "0x08350f40",
+   "0x08350f48",
+   "0x08350f4e",
+   "0x08350f56",
+   "0x08350f68",
+   "0x08350fb2",
+   "0x08350fe4",
+   "0x08350fe8",
+   "0x08350fee",
+   "0x08350ff4",
+   "0x08351004",
+   "0x08351010",
+   "0x08351030",
+   "0x08351034",
+   "0x0835103a",
+   "0x08351044",
+   "0x0835104e",
+   "0x08351088",
+   "0x08351096",
+   "0x083510a6",
+   "0x083510b2",
+   "0x083510b8"
+  ]
+ },
+ "0x082f94c0": {
+  "address": "0x082f94c0",
+  "span": 536,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "5/34",
+  "uncovered": [
+   "0x082f94d6",
+   "0x082f94e8",
+   "0x082f9504",
+   "0x082f950a",
+   "0x082f9512",
+   "0x082f953a",
+   "0x082f9542",
+   "0x082f955e",
+   "0x082f956e",
+   "0x082f9588",
+   "0x082f958c",
+   "0x082f9594",
+   "0x082f95a4",
+   "0x082f95c0",
+   "0x082f95d0",
+   "0x082f95da",
+   "0x082f95fe",
+   "0x082f9600",
+   "0x082f9604",
+   "0x082f960a",
+   "0x082f963a",
+   "0x082f9656",
+   "0x082f965a",
+   "0x082f9664",
+   "0x082f96a0",
+   "0x082f96ac",
+   "0x082f96ba",
+   "0x082f96be",
+   "0x082f96ce"
+  ]
+ },
+ "0x082388a0": {
+  "address": "0x082388a0",
+  "span": 540,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "9/59",
+  "uncovered": [
+   "0x082388e6",
+   "0x082388ec",
+   "0x082388f0",
+   "0x082388fe",
+   "0x08238904",
+   "0x08238906",
+   "0x0823890c",
+   "0x0823891e",
+   "0x08238924",
+   "0x08238928",
+   "0x0823892e",
+   "0x08238932",
+   "0x0823894c",
+   "0x08238954",
+   "0x08238958",
+   "0x08238962",
+   "0x08238966",
+   "0x08238980",
+   "0x08238988",
+   "0x0823898e",
+   "0x08238992",
+   "0x082389aa",
+   "0x082389b2",
+   "0x082389b8",
+   "0x082389bc",
+   "0x082389c4",
+   "0x082389de",
+   "0x082389e6",
+   "0x082389ea",
+   "0x082389ee",
+   "0x082389f6",
+   "0x082389fa",
+   "0x082389fe",
+   "0x08238a02",
+   "0x08238a06",
+   "0x08238a0e",
+   "0x08238a28",
+   "0x08238a30",
+   "0x08238a34",
+   "0x08238a38",
+   "0x08238a42",
+   "0x08238a46",
+   "0x08238a4a",
+   "0x08238a52",
+   "0x08238a6c",
+   "0x08238a74",
+   "0x08238a82",
+   "0x08238a8c",
+   "0x08238aa6",
+   "0x08238aae"
+  ]
+ },
+ "0x08348098": {
+  "address": "0x08348098",
+  "span": 550,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "8/50",
+  "uncovered": [
+   "0x083480b8",
+   "0x083480ea",
+   "0x083480f8",
+   "0x083480fc",
+   "0x08348102",
+   "0x08348118",
+   "0x08348140",
+   "0x08348146",
+   "0x0834814c",
+   "0x0834816c",
+   "0x0834818e",
+   "0x08348194",
+   "0x083481a0",
+   "0x083481a2",
+   "0x083481ae",
+   "0x083481b8",
+   "0x083481d4",
+   "0x083481e0",
+   "0x083481e4",
+   "0x083481e8",
+   "0x083481ea",
+   "0x083481ec",
+   "0x083481f0",
+   "0x08348202",
+   "0x08348206",
+   "0x08348232",
+   "0x08348236",
+   "0x0834823c",
+   "0x0834825e",
+   "0x08348264",
+   "0x08348268",
+   "0x0834826e",
+   "0x08348284",
+   "0x08348288",
+   "0x0834828c",
+   "0x08348290",
+   "0x0834829c",
+   "0x083482a0",
+   "0x083482a4",
+   "0x083482a6",
+   "0x083482ac",
+   "0x083482b4"
+  ]
+ },
+ "0x082c744c": {
+  "address": "0x082c744c",
+  "span": 556,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "20/39",
+  "uncovered": [
+   "0x082c749e",
+   "0x082c74ac",
+   "0x082c74b2",
+   "0x082c74ce",
+   "0x082c74d4",
+   "0x082c74e4",
+   "0x082c750c",
+   "0x082c752c",
+   "0x082c753e",
+   "0x082c754c",
+   "0x082c7586",
+   "0x082c75a0",
+   "0x082c75b0",
+   "0x082c75ec",
+   "0x082c761a",
+   "0x082c762e",
+   "0x082c7632",
+   "0x082c7644",
+   "0x082c7658"
+  ]
+ },
+ "0x082d1b4c": {
+  "address": "0x082d1b4c",
+  "span": 560,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "26/40",
+  "uncovered": [
+   "0x082d1c22",
+   "0x082d1c28",
+   "0x082d1c32",
+   "0x082d1c58",
+   "0x082d1c76",
+   "0x082d1c7c",
+   "0x082d1c9c",
+   "0x082d1ca6",
+   "0x082d1cb0",
+   "0x082d1cb4",
+   "0x082d1cbe",
+   "0x082d1cc2",
+   "0x082d1cca",
+   "0x082d1cde"
+  ]
+ },
+ "0x08200e04": {
+  "address": "0x08200e04",
+  "span": 576,
+  "std": "PASS",
+  "std_detail": "109 seeded input cases (19 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 109 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 108,
+  "gen": {
+   "compared": 129,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 83,
+   "fail": null
+  },
+  "blocks": "27/36",
+  "uncovered": [
+   "0x08200eb2",
+   "0x08200ef8",
+   "0x08200f06",
+   "0x08200f10",
+   "0x08200f16",
+   "0x08200f32",
+   "0x08200f38",
+   "0x08200f3a",
+   "0x0820103c"
+  ]
+ }
+}

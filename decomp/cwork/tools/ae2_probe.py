@@ -153,7 +153,7 @@ def _seeded_window(wbase: int, wsize: int, case: int) -> bytes:
 
 
 def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
-             zero_ram: bool = False):
+             zero_ram: bool = False, cap: int = 40000, lo: int = None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -202,7 +202,10 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
         return False
 
     uc.hook_add(UC_HOOK_MEM_INVALID, hook)
-    span_lo, span_hi = addr, addr + len(code)
+    # Task DW: lo = descent floor for multi-entry candidates
+    # (a wrapper entry whose body tail-branches below addr);
+    # execution in [lo, addr) is in-function, not a callee.
+    span_lo, span_hi = (addr if lo is None else lo), addr + len(code)
 
     def chook(uc, address, size, _):
         if span_lo <= address < span_hi or \
@@ -223,7 +226,7 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     uc.reg_write(UC_ARM_REG_SP, sp0)
     uc.reg_write(UC_ARM_REG_LR, VMA_SENTINEL | 1)
     try:
-        uc.emu_start(addr | 1, VMA_SENTINEL, count=40000)
+        uc.emu_start(addr | 1, VMA_SENTINEL, count=cap)
     except UcError as e:
         # Reaching the sentinel PC is the return condition even if
         # Unicorn reports it as an exception on some paths.
@@ -254,9 +257,14 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
 
 
 def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
-                       returns_value: bool = True):
+                       returns_value: bool = True, cap: int = 40000,
+                       lo: int = None):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
-    Compares AAPCS-observable state only (see model note above)."""
+    Compares AAPCS-observable state only (see model note above).
+    cap: per-case instruction cap (Task DW: the default 40000 is
+    the historical standard; walk-shaped records whose originals
+    complete but whose candidates need more are re-verdicted at a
+    raised cap — the case set and comparison are unchanged)."""
     cmp_regs = ([0] if returns_value else []) + list(range(4, 12))
     rng_master = random.Random(addr)
     compared = skipped = 0
@@ -288,12 +296,12 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                 else:
                     regs.append(VMA_SCRATCH + rng.randrange(0, 0x1000))
         o, oerr, _ = _run_vma(orig, addr, regs, scratch, case,
-                              zero_ram=zero_ram)
+                              zero_ram=zero_ram, cap=cap, lo=lo)
         if o is None:
             skipped += 1
             continue
         c, cerr, _ = _run_vma(cand, addr, regs, scratch, case,
-                              zero_ram=zero_ram)
+                              zero_ram=zero_ram, cap=cap, lo=lo)
         if c is None:
             return "INCONCLUSIVE", \
                 f"candidate {cerr} where original completed (case {case})"

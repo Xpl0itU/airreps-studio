@@ -19,11 +19,11 @@ OUT = DECOMP / "cwork" / "dp"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-def gen(addr, size):
+def gen(addr, size, lo=None):
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
     md.detail = True
-    fn = gen_band.Func(addr, size, md)
+    fn = gen_band.Func(addr, size, md, lo=lo)
     name = f"func_{addr:08x}"
     sim = gen_band.Sim(fn)
     body, helpers = sim.render(name)

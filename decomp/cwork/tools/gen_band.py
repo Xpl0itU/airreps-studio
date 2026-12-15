@@ -77,10 +77,17 @@ def pool_word(addr):
 # ---------------------------------------------------------------- CFG build
 
 class Func:
-    def __init__(self, addr, size, md):
+    def __init__(self, addr, size, md, lo=None):
         self.addr = addr
         self.size = size
         self.end = addr + size
+        # Task DW: descent floor. Default = the entry itself
+        # (historical behaviour). A lower floor lets a wrapper
+        # entry's descent follow a backward tail-branch into a
+        # shared body below the entry (multi-entry candidates);
+        # the entry stays `addr`, only the reachable-range floor
+        # moves.
+        self.lo = addr if lo is None else lo
         self.insns = {}          # addr -> insn
         self.tbb_targets = {}    # tbb/tbh addr -> [case targets]
         self.tbb_index = {}      # tbb/tbh addr -> index register
@@ -106,7 +113,7 @@ class Func:
             a = work.pop()
             prev = []            # linear-run predecessors (tbb guard)
             it_arms = 0          # IT arms remaining in this run
-            while self.addr <= a < self.end and a not in seen:
+            while self.lo <= a < self.end and a not in seen:
                 got = list(md.disasm(img_bytes(a, min(4, self.end - a))
                                      if False else
                                      img_bytes(a, self.end - a), a, count=1))
@@ -131,13 +138,13 @@ class Func:
                     # are the table, never code. Case targets are
                     # the successors; there is no fall-through.
                     for tgt in self._tbb_table(i, prev):
-                        if self.addr <= tgt < self.end:
+                        if self.lo <= tgt < self.end:
                             work.append(tgt)
                     break
                 prev.append(i)
                 if is_branch(i):
                     t = i.operands[-1].imm
-                    if self.addr <= t < self.end:
+                    if self.lo <= t < self.end:
                         work.append(t)
                     if i.cc == 15 or m == "b" and i.cc == 15:
                         break  # unconditional: no fall-through
@@ -145,7 +152,7 @@ class Func:
                     continue
                 if i.mnemonic in ("cbz", "cbnz"):
                     t = i.operands[-1].imm
-                    if self.addr <= t < self.end:
+                    if self.lo <= t < self.end:
                         work.append(t)
                     a = nxt
                     continue
@@ -171,7 +178,7 @@ class Func:
                         tgts = None
                     if tgts:
                         for tgt in tgts:
-                            if self.addr <= tgt < self.end:
+                            if self.lo <= tgt < self.end:
                                 work.append(tgt)
                     break
                 a = nxt
@@ -208,7 +215,7 @@ class Func:
             targets = []
             for k in range(256):
                 tgt = base + 2 * entry(k)
-                if not (self.addr <= tgt < self.end) or \
+                if not (self.lo <= tgt < self.end) or \
                         base <= tgt < base + (2 if half else 1) * (k + 1):
                     break
                 targets.append(tgt)
@@ -219,7 +226,7 @@ class Func:
         targets = [base + 2 * entry(k) for k in range(count)]
         tab_end = base + (2 if half else 1) * count
         for tgt in targets:
-            if not (self.addr <= tgt < self.end) or \
+            if not (self.lo <= tgt < self.end) or \
                     base <= tgt < tab_end:
                 raise Unsupported(
                     f"tbb/tbh case target 0x{tgt:08x} out of span")
@@ -328,7 +335,7 @@ class Func:
             entry = struct.unpack(
                 "<I", img_bytes(table + 4 * k, 4))[0]
             tgt = entry & ~1
-            if not (self.addr <= tgt < self.end) or \
+            if not (self.lo <= tgt < self.end) or \
                     table <= tgt < table + 4 * count:
                 raise Unsupported(
                     f"word-table case target 0x{tgt:08x} out of span")
@@ -889,7 +896,11 @@ class Sim:
                          "(r0, r1, r2, r3);")
             return wrap(L)
         if m == "bx":
-            return ["return r0;"]
+            # Task DW: a predicated bx (IT arm) is a conditional
+            # return — wrap() applies the latched condition, as
+            # every other render path does. Unconditional bx
+            # renders exactly as before.
+            return wrap(["return r0;"])
         if is_branch(i):
             return self.render_branch(i)
         if m in ("tbb", "tbh"):
@@ -939,7 +950,7 @@ class Sim:
             cond = f"{self.rv(r)} == 0" if i.mnemonic == "cbz" \
                 else f"{self.rv(r)} != 0"
             t = ops[-1].imm
-            if self.fn.addr <= t < self.fn.end:
+            if self.fn.lo <= t < self.fn.end:
                 return [f"if ({cond}) goto L{t:08x};"]
             return [f"if ({cond}) {self.tail_exit(t)}"]
         if m in IT_MNS:
@@ -979,7 +990,7 @@ class Sim:
 
     def render_branch(self, i):
         t = i.operands[-1].imm
-        inside = self.fn.addr <= t < self.fn.end
+        inside = self.fn.lo <= t < self.fn.end
         if self.fn.cc_of(i) in (0, 15):
             return [f"goto L{t:08x};"] if inside else \
                 [self.tail_exit(t)]
