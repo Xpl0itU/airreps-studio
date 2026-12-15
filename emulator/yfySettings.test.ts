@@ -1,14 +1,18 @@
 /**
- * YFY settings semantics adopted from upstream v1.10.2, exercised against
- * VirtualTbDevice with Studio's own unmodified YfyDevice:
+ * YFY settings semantics adopted from upstream (v1.10.2, corrected by
+ * v1.10.5), exercised against VirtualTbDevice with Studio's own
+ * unmodified YfyDevice:
  *
  *   - EMP / multipoint status: on the 865.10 profile, setting 36
  *     (EMP_MULTIPOINT) reads 0xFF — the firmware exposes no switch
- *     (multipoint is built in) — so readSettings() falls back to the live
- *     EMP status byte in NVKEY 0xF204 (0/1). The host has no write path:
- *     setEmpMultipoint() refuses when the switch is not exposed, and
- *     0xF204 changes only firmware-side (simulated here by a raw NVKEY
- *     write, exactly as upstream's settings.test.ts does).
+ *     (multipoint is built in) — so readSettings() reports
+ *     empEnabled = null. Upstream v1.10.5 removed the v1.10.2 fallback
+ *     that read NVKEY 0xF204 as the EMP status byte: 0xF204 is the AAC
+ *     codec enable flag (YFY_NVKEY.AAC_ENABLE), and treating it as
+ *     multipoint was a data-loss-class misread (the Lab tab now labels
+ *     it "AAC codec" with an SBC-fallback caution). The host has no
+ *     multipoint write path on this profile either: setEmpMultipoint()
+ *     refuses when the switch is not exposed.
  *   - Spatial head tracking: v1.10.2 setHeadTracking() verifies the
  *     session and polls readSettings() until the new mode settles; the
  *     virtual device applies 0x0F setting writes synchronously, so the
@@ -31,20 +35,21 @@ function setup() {
   return { device, race, yfy };
 }
 
-describe("YFY settings — VirtualTbDevice (v1.10.2 semantics)", () => {
-  it("reads live EMP status from NVKEY 0xF204 when setting 36 is 0xFF", async () => {
+describe("YFY settings — VirtualTbDevice (v1.10.5 semantics)", () => {
+  it("reports EMP unknown when setting 36 is 0xFF; NVKEY 0xF204 is the AAC flag, not EMP", async () => {
     const { device, race, yfy } = setup();
     expect(device.settings[36]).toBe(0xff);
 
     const { settings } = await yfy.handshakeAndRead();
     expect(settings.empSwitchSupported).toBe(false);
-    expect(settings.empEnabled).toBe(true); // seeded 0xF204 = [1]
+    expect(settings.empEnabled).toBeNull();
 
-    // Firmware-side flip of the status byte is picked up on re-read.
+    // Flipping the AAC codec flag (0xF204, seeded [1]) must not move the
+    // EMP reading — the v1.10.2 fallback that read it as EMP is gone.
     await race.writeNvkey(0xf204, new Uint8Array([0x00]));
     const refreshed = await yfy.readSettings();
     expect(refreshed?.empSwitchSupported).toBe(false);
-    expect(refreshed?.empEnabled).toBe(false);
+    expect(refreshed?.empEnabled).toBeNull();
 
     // No host write path: the switch setter refuses on this profile.
     await expect(yfy.setEmpMultipoint(true)).rejects.toThrow(

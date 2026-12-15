@@ -37,17 +37,24 @@ import {
 } from "../lib/fota";
 import {
   DemoHrRaceTransport,
+  assessHrBoard,
   buildDemoHrFotaPackage,
   checkHrFotaCompatibility,
   clearHrOtaRecovery,
   flashHrTwsFota,
   getBullSuperOtaLookup,
+  hrConsentKey,
+  hrForeignImagesFromCatalog,
+  hrKnownImagesFromCatalog,
+  hrProbeBatteryFor,
+  isHrBoardCleared,
   loadHrOtaRecovery,
   probeHrRaceChannel,
   restoreHrOtaRecovery,
   saveHrOtaRecovery,
   type HrFotaProbe,
   type HrOtaRecoverySnapshot,
+  type HrPackageSource,
 } from "../lib/hrFota";
 import { RaceClient } from "../lib/race";
 import {
@@ -58,11 +65,22 @@ import {
 } from "../lib/transport";
 import { LocalBridgeTransport, probeLocalBridge } from "../lib/bridge";
 import { Button, Card, CheckItem, ProgressBar } from "./ui";
+import { PostFlashChecklist } from "./PostFlashChecklist";
 import { copyText, cx, formatBytes } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
-import type { CommunityFirmwareEntry } from "../lib/models";
+import {
+  COMMUNITY_FIRMWARES,
+  WITHHELD_FIRMWARES,
+  type CommunityFirmwareEntry,
+} from "../lib/models";
 
 const MIN_BATTERY = 20;
+const HR_KNOWN_IMAGES = hrKnownImagesFromCatalog(COMMUNITY_FIRMWARES);
+// Builds for the other product families, and withheld ones: never flashable from here.
+const HR_FOREIGN_IMAGES = hrForeignImagesFromCatalog([
+  ...COMMUNITY_FIRMWARES,
+  ...WITHHELD_FIRMWARES,
+]);
 
 export interface HrCatalogPackage {
   entry: CommunityFirmwareEntry;
@@ -78,6 +96,10 @@ interface LoadedBin {
   data: Uint8Array;
   pkg: FotaPackageInfo;
   sideHint: "left" | "right" | null;
+  /** Decides how the board check treats this package. */
+  source: HrPackageSource;
+  /** Board profile the vendor lookup was made for (`vendor-lookup` only). */
+  lookedUpFor?: string;
 }
 
 type FlashState =
@@ -107,8 +129,10 @@ function stepIndex(stage: FotaProgress["stage"]): number {
 
 export function HrFotaCard({
   catalogPackage,
+  catalogLoading = false,
   onClearCatalogPackage,
 }: {
+  catalogLoading?: boolean;
   catalogPackage?: HrCatalogPackage | null;
   onClearCatalogPackage?: () => void;
 } = {}) {
@@ -125,7 +149,7 @@ export function HrFotaCard({
   const [loadedCatalogEntry, setLoadedCatalogEntry] =
     useState<CommunityFirmwareEntry | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
-  const [parsing, setParsing] = useState(false);
+  const [parsingFile, setParsingFile] = useState(false);
 
   const [raceClient, setRaceClient] = useState<RaceClient | null>(null);
   const [raceProbe, setRaceProbe] = useState<HrFotaProbe | null>(null);
@@ -134,7 +158,11 @@ export function HrFotaCard({
   >(null);
   const [raceError, setRaceError] = useState<string | null>(null);
 
-  const [ack, setAck] = useState(false);
+  const [ackRaw, setAck] = useState(false);
+  // Typed board confirmation for packages the catalog cannot vouch for.
+  const [boardConfirmRaw, setBoardConfirm] = useState("");
+  // Which selection (mode and exact images) the two values above were given for.
+  const [consentFor, setConsentFor] = useState<string | null>(null);
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
   const [recovery, setRecovery] = useState<HrOtaRecoverySnapshot | null>(() =>
     loadHrOtaRecovery(),
@@ -183,18 +211,18 @@ export function HrFotaCard({
     };
   }, [setFotaLock, closeRaceChannel]);
 
-  const appliedCatalogAtRef = useRef<number | null>(null);
+  const [appliedCatalogAt, setAppliedCatalogAt] = useState<number | null>(null);
+  const catalogPending = Boolean(catalogPackage && appliedCatalogAt !== catalogPackage.loadedAt);
+  const parsing = parsingFile || catalogPending;
   const hrOtaVersion = hr?.info.otaVersion ?? null;
   useEffect(() => {
-    if (!catalogPackage || !hr) return;
-    if (appliedCatalogAtRef.current === catalogPackage.loadedAt) return;
-    appliedCatalogAtRef.current = catalogPackage.loadedAt;
+    if (!catalogPackage || !catalogPending || busy) return;
     let cancelled = false;
     void (async () => {
-      setParsing(true);
       setParseError(null);
       setFlash({ phase: "idle" });
       setAck(false);
+      setBoardConfirm("");
       try {
         const connectedDeviceType =
           getBullSuperOtaLookup(hrOtaVersion)?.deviceType ?? null;
@@ -229,6 +257,7 @@ export function HrFotaCard({
           data: catalogPackage.bytes,
           pkg,
           sideHint: detectFotaSideHint(file.name, pkg),
+          source: "file",
         });
         setLoadedCatalogEntry(catalogPackage.entry);
       } catch (e) {
@@ -237,14 +266,14 @@ export function HrFotaCard({
         }
       } finally {
         if (!cancelled) {
-          setParsing(false);
+          setAppliedCatalogAt(catalogPackage.loadedAt);
         }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [catalogPackage, hr, hrOtaVersion]);
+  }, [catalogPackage, catalogPending, busy, hrOtaVersion]);
 
   if (!hr) return null;
 
@@ -271,6 +300,21 @@ export function HrFotaCard({
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
+    setBoardConfirm("");
+    const parseDownload = async (bytes: Uint8Array<ArrayBuffer>, filename: string) => {
+      const loaded: LoadedBin = {
+        ...(await parseFile(
+          new File([bytes], filename, { type: "application/octet-stream" }),
+        )),
+        // The vendor's server chose these files for the board profile in the lookup.
+        source: "vendor-lookup",
+        lookedUpFor: res.deviceType,
+      };
+      if (!loaded.pkg.sha256Valid) {
+        throw new Error(`${filename} failed SHA-256 verification.`);
+      }
+      return loaded;
+    };
     try {
       const leftFile = res.files.find((f) => f.role === "left");
       const rightFile = res.files.find((f) => f.role === "right");
@@ -284,16 +328,8 @@ export function HrFotaCard({
           setOtaDownloading({ label: "Right bud (.bin)", loaded, total }),
         );
         const [lLoaded, rLoaded] = await Promise.all([
-          parseFile(
-            new File([lBytes], leftFile.filename, {
-              type: "application/octet-stream",
-            }),
-          ),
-          parseFile(
-            new File([rBytes], rightFile.filename, {
-              type: "application/octet-stream",
-            }),
-          ),
+          parseDownload(lBytes, leftFile.filename),
+          parseDownload(rBytes, rightFile.filename),
         ]);
         setMode("dual");
         setLeftBin(lLoaded);
@@ -309,11 +345,7 @@ export function HrFotaCard({
         const bytes = await downloadOtaBinary(primary.proxyPath, (loaded, total) =>
           setOtaDownloading({ label: primary.filename, loaded, total }),
         );
-        const loaded = await parseFile(
-          new File([bytes], primary.filename, {
-            type: "application/octet-stream",
-          }),
-        );
+        const loaded = await parseDownload(bytes, primary.filename);
         setMode("unified");
         setUnifiedBin(loaded);
         toast({
@@ -341,6 +373,7 @@ export function HrFotaCard({
       data: bytes,
       pkg,
       sideHint: detectFotaSideHint(f.name, pkg),
+      source: "file",
     };
   };
 
@@ -349,10 +382,11 @@ export function HrFotaCard({
     f: File,
   ) => {
     if (busy) return;
-    setParsing(true);
+    setParsingFile(true);
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
+    setBoardConfirm("");
     setLoadedCatalogEntry(null);
     onClearCatalogPackage?.();
     try {
@@ -363,20 +397,23 @@ export function HrFotaCard({
     } catch (e) {
       setParseError(errorMessage(e));
     } finally {
-      setParsing(false);
+      setParsingFile(false);
     }
   };
 
   const handleDropSlot =
     (slot: "left" | "right" | "unified") => (e: DragEvent) => {
       e.preventDefault();
+      if (busy || parsing) return;
       const files = Array.from(e.dataTransfer.files ?? []);
       if (files.length === 0) return;
       if (slot !== "unified" && files.length >= 2) {
         // Smart auto-assign if user drops both L + R files at once!
         void (async () => {
-          setParsing(true);
+          setParsingFile(true);
           setParseError(null);
+          setAck(false);
+          setBoardConfirm("");
           try {
             const [a, b] = await Promise.all([
               parseFile(files[0]),
@@ -392,7 +429,7 @@ export function HrFotaCard({
           } catch (err) {
             setParseError(errorMessage(err));
           } finally {
-            setParsing(false);
+            setParsingFile(false);
           }
         })();
         return;
@@ -402,7 +439,7 @@ export function HrFotaCard({
 
   const loadDemoPackages = async () => {
     if (busy) return;
-    setParsing(true);
+    setParsingFile(true);
     setParseError(null);
     try {
       const chip = raceProbe?.chipName || hr.info.chipModel || "AB1562AE";
@@ -425,8 +462,20 @@ export function HrFotaCard({
         parseFotaPackage(rBytes),
       ]);
       setMode("dual");
-      setLeftBin({ file: lFile, data: lBytes, pkg: lPkg, sideHint: "left" });
-      setRightBin({ file: rFile, data: rBytes, pkg: rPkg, sideHint: "right" });
+      setLeftBin({
+        file: lFile,
+        data: lBytes,
+        pkg: lPkg,
+        sideHint: "left",
+        source: "demo",
+      });
+      setRightBin({
+        file: rFile,
+        data: rBytes,
+        pkg: rPkg,
+        sideHint: "right",
+        source: "demo",
+      });
       toast({
         tone: "info",
         title: "Demo HR L + R packages loaded",
@@ -435,7 +484,7 @@ export function HrFotaCard({
     } catch (e) {
       setParseError(errorMessage(e));
     } finally {
-      setParsing(false);
+      setParsingFile(false);
     }
   };
 
@@ -550,27 +599,75 @@ export function HrFotaCard({
     ((leftBin?.sideHint === "right" && rightBin?.sideHint !== "right") ||
       (rightBin?.sideHint === "left" && leftBin?.sideHint !== "left"));
 
-  const battL =
-    hr.info.batteryLeft ??
-    (raceProbe?.agentSide === "left"
-      ? raceProbe.batteryAgent
-      : raceProbe?.batteryPartner) ??
-    null;
-  const battR =
-    hr.info.batteryRight ??
-    (raceProbe?.agentSide === "right"
-      ? raceProbe.batteryAgent
-      : raceProbe?.batteryPartner) ??
-    null;
+  // Same rule as the flasher: a probe reading is only assigned to a side it belongs to.
+  const battL = hr.info.batteryLeft ?? hrProbeBatteryFor("left", raceProbe);
+  const battR = hr.info.batteryRight ?? hrProbeBatteryFor("right", raceProbe);
+  // An unread battery level is not a pass: a bud that dies mid-write is the failure
+  // this check exists to prevent, so both levels must be known and high enough.
+  const batteryKnown = battL !== null && battR !== null;
   const batteryOk =
-    (battL === null || battL >= MIN_BATTERY) &&
-    (battR === null || battR >= MIN_BATTERY);
+    battL !== null &&
+    battR !== null &&
+    battL >= MIN_BATTERY &&
+    battR >= MIN_BATTERY;
 
   const raceReady = Boolean(raceClient && raceProbe);
   const peerLinked = Boolean(raceProbe?.peer);
   const sideOk = mode === "unified" || Boolean(raceProbe?.agentSide);
 
-  const allOk = packagesLoaded && packagesOk && raceReady && peerLinked && sideOk && batteryOk;
+  // Board check: is this package known to be for the connected board?
+  const activeBins: LoadedBin[] =
+    mode === "dual"
+      ? leftBin && rightBin
+        ? [leftBin, rightBin]
+        : []
+      : unifiedBin
+        ? [unifiedBin]
+        : [];
+  // The typed confirmation and the risk acknowledgement count for one selection only.
+  // Switching between a single image and a pair, or changing an image, voids both, so a
+  // confirmation given for one package can never clear a different one.
+  const selectionKey = hrConsentKey(
+    mode,
+    activeBins.map((b) => b.pkg.headerSha256),
+  );
+  const consentCurrent = consentFor === selectionKey;
+  const boardConfirm = consentCurrent ? boardConfirmRaw : "";
+  const ack = consentCurrent && ackRaw;
+  const connectedDeviceType = otaLookup?.deviceType ?? null;
+  const boardSource: HrPackageSource =
+    isDemo && activeBins.every((b) => b.source === "demo")
+      ? "demo"
+      : connectedDeviceType !== null &&
+          activeBins.every(
+            (b) =>
+              b.source === "vendor-lookup" &&
+              b.lookedUpFor?.toUpperCase() === connectedDeviceType.toUpperCase(),
+          )
+        ? "vendor-lookup"
+        : "file";
+  const boardGate = {
+    connectedDeviceType,
+    knownImages: HR_KNOWN_IMAGES,
+    foreignImages: HR_FOREIGN_IMAGES,
+    source: boardSource,
+  };
+  const boardVerdict =
+    activeBins.length > 0
+      ? assessHrBoard(
+          activeBins.map((b) => b.pkg),
+          boardGate,
+        )
+      : null;
+  const boardOk = Boolean(
+    boardVerdict && isHrBoardCleared(boardVerdict, boardConfirm),
+  );
+
+  const packageLoading = catalogLoading || Boolean(otaDownloading) || parsing;
+  const allOk =
+    !busy && !packageLoading &&
+    packagesLoaded && packagesOk && raceReady && peerLinked && sideOk &&
+    batteryOk && boardOk;
 
   const startFlash = async () => {
     if (!allOk || !ack || !raceClient || !raceProbe) return;
@@ -609,6 +706,7 @@ export function HrFotaCard({
           minBatteryPercent: MIN_BATTERY,
           hrChipModel: hr.info.chipModel,
           probe: raceProbe,
+          boardGate: { ...boardGate, confirmation: boardConfirm },
           onProgress: (p) => {
             setFlash((prev) =>
               prev.phase === "committing"
@@ -739,6 +837,8 @@ export function HrFotaCard({
                 onClearCatalogPackage?.();
               }
               setFlash({ phase: "idle" });
+              setAck(false);
+              setBoardConfirm("");
             }}
           >
             {t("common.clear")}
@@ -1220,9 +1320,11 @@ export function HrFotaCard({
               ok={batteryOk}
               title={t("hrFota.checkBattery", { min: MIN_BATTERY })}
               detail={
-                battL !== null || battR !== null
-                  ? `L ${battL ?? "?"}% · R ${battR ?? "?"}%`
-                  : t("hrFota.batteryNotReported")
+                batteryKnown
+                  ? `L ${battL}% · R ${battR}%`
+                  : battL !== null || battR !== null
+                    ? `L ${battL ?? "?"}% · R ${battR ?? "?"}% · ${t("hrFota.batteryUnknownBlocks")}`
+                    : t("hrFota.batteryUnknownBlocks")
               }
             />
             <CheckItem
@@ -1242,15 +1344,100 @@ export function HrFotaCard({
                       t("firmware.projectMismatch"))
               }
             />
+            <CheckItem
+              ok={boardOk}
+              waiting={!boardVerdict}
+              title={t("hrFota.checkBoard")}
+              detail={
+                !boardVerdict
+                  ? t("hrFota.boardWaiting")
+                  : boardVerdict.status === "verified"
+                    ? boardVerdict.via === "catalog"
+                      ? t("hrFota.boardViaCatalog", {
+                          board: connectedDeviceType ?? "",
+                        })
+                      : boardVerdict.via === "vendor-lookup"
+                        ? t("hrFota.boardViaVendor", {
+                            board: connectedDeviceType ?? "",
+                          })
+                        : t("hrFota.boardViaDemo")
+                    : boardVerdict.status === "blocked"
+                      ? t(
+                          boardVerdict.kind === "not-hr"
+                            ? "hrFota.boardNotHr"
+                            : "hrFota.boardTwoBoards",
+                        )
+                      : boardOk
+                        ? t("hrFota.boardConfirmedByYou", {
+                            token: boardVerdict.token,
+                          })
+                        : t("hrFota.boardNeedsConfirm")
+              }
+            />
           </ul>
+
+          {boardVerdict?.status === "needs-confirmation" && !busy && (
+            <div className="notice notice-warn mt-3 block">
+              <div className="flex items-start gap-2.5">
+                <TriangleAlert size={16} className="mt-0.5 flex-none" />
+                <div className="min-w-0 text-[12.5px]">
+                  <div className="text-[13px] font-medium text-[#f6d48f]">
+                    {t("hrFota.boardConfirmTitle")}
+                  </div>
+                  <p className="mt-1 leading-relaxed">
+                    {boardVerdict.kind === "other-board"
+                      ? boardVerdict.connectedDeviceType
+                        ? t("hrFota.boardOtherBoard", {
+                            pkgBoard: boardVerdict.packageDeviceType ?? "",
+                            board: boardVerdict.connectedDeviceType,
+                          })
+                        : t("hrFota.boardOtherBoardUnknown", {
+                            pkgBoard: boardVerdict.packageDeviceType ?? "",
+                          })
+                      : boardVerdict.kind === "unlisted"
+                        ? t("hrFota.boardUnlisted", {
+                            board: boardVerdict.connectedDeviceType ?? "",
+                          })
+                        : t("hrFota.boardNothingKnown")}
+                  </p>
+                  <p className="mt-1 leading-relaxed">
+                    {t("hrFota.boardConfirmRisk")}
+                  </p>
+                  <label className="mt-2.5 block font-medium">
+                    {t("hrFota.boardConfirmPrompt", {
+                      token: boardVerdict.token,
+                    })}
+                    <input
+                      className="input mt-1.5 font-mono uppercase"
+                      value={boardConfirm}
+                      spellCheck={false}
+                      autoComplete="off"
+                      aria-label={t("hrFota.boardConfirmInputLabel")}
+                      disabled={packageLoading}
+                      onChange={(e) => {
+                        setBoardConfirm(e.target.value);
+                        setAck(false);
+                        setConsentFor(selectionKey);
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          )}
 
           <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-well px-3.5 py-3 text-[13px] text-ink-2">
             <input
               type="checkbox"
               className="mt-0.5 size-4 flex-none accent-[#ec645d]"
               checked={ack}
-              disabled={busy}
-              onChange={(e) => setAck(e.target.checked)}
+              disabled={busy || packageLoading}
+              onChange={(e) => {
+                // Anything typed for an earlier selection does not carry over.
+                if (!consentCurrent) setBoardConfirm("");
+                setAck(e.target.checked);
+                setConsentFor(selectionKey);
+              }}
             />
             <span>{t("hrFota.ackBody")}</span>
           </label>
@@ -1347,9 +1534,12 @@ export function HrFotaCard({
           )}
 
           {flash.phase === "done" && (
-            <div className="notice notice-ok mt-4">
-              <CircleCheck size={16} className="mt-0.5 flex-none" />
-              <span>{flash.progress.message}</span>
+            <div className="mt-4 grid gap-2.5">
+              <div className="notice notice-ok">
+                <CircleCheck size={16} className="mt-0.5 flex-none" />
+                <span>{flash.progress.message}</span>
+              </div>
+              <PostFlashChecklist family="hr" />
             </div>
           )}
 

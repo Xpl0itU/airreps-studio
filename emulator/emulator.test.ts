@@ -131,7 +131,7 @@ describe("Layer B — VirtualTbDevice (RACE endpoint)", () => {
     const device = new VirtualTbDevice();
     const race = new RaceClient(device);
     const stages: string[] = [];
-    const { commit } = await flashTwsFota(race, pkg, 90, 90, { onProgress: (p) => stages.push(p.stage) });
+    const { commit } = await flashTwsFota(race, pkg, 90, 90, { onProgress: (p) => stages.push(p.stage), expectedDeviceVersion: device.firmwareVersion });
     expect(stages).toContain("ready-to-commit");
     await commit();
     expect(stages).toContain("complete");

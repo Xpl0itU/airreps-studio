@@ -91,8 +91,9 @@ describe("ANC mode — byte-exact end-to-end (YfyDevice → VirtualTbDevice → 
       // 3) Device-side state: the full 38-byte settings array, byte-exact.
       // The device's seed differs from FACTORY_SETTINGS at index 36 by
       // design: EMP_MULTIPOINT is 0xFF on the real 865.10/705.59 profile
-      // (the host falls back to NVKEY 0xF204; see virtualDevice.ts and
-      // yfySettings.test.ts, which pins settings[36] === 0xFF). Task BE:
+      // (no multipoint switch exposed; NVKEY 0xF204 is the AAC codec flag,
+      // not EMP status — upstream v1.10.5 correction; see virtualDevice.ts
+      // and yfySettings.test.ts, which pins settings[36] === 0xFF). Task BE:
       // account for that documented seed difference here; the comparison
       // below still covers all 38 bytes exactly.
       const expected = FACTORY_SETTINGS.slice();
