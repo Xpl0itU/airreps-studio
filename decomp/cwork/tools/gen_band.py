@@ -1071,6 +1071,16 @@ class Sim:
             rd = reg_idx(i, ops[0])
             L.append(f"{self.rv(rd)} = {val(ops[1])};")
             return L
+        if m == "adr":
+            # PC-relative address materialisation (Task DQ):
+            # rd = Align(PC, 4) + imm, a compile-time constant in
+            # the sim since the image address is fixed. Capstone
+            # reports the offset as the imm operand.
+            rd = reg_idx(i, ops[0])
+            base = (i.address + 4) & ~3
+            val32 = (base + ops[1].imm) & 0xFFFFFFFF
+            L.append(f"{self.rv(rd)} = 0x{val32:08x}u;")
+            return L
         # three/two-operand arithmetic
         if len(ops) == 3:
             rd, a, b = reg_idx(i, ops[0]), val(ops[1]), val(ops[2])

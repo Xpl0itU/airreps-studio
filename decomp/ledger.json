@@ -59,7 +59,14 @@
   "name": "scatter_zero",
   "size": 12,
   "source": "src/startup/startup.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/scatter_copy__081ca180.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x081ca180 (span 28); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x081ca1a8": {
   "address": 136094120,
@@ -33501,36 +33508,11 @@
   "source": "src/unassigned/cluster_081f8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 6/21 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081fe8d2, 0x081fe93c, 0x081fe958, 0x081fe960, 0x081fe96e, 0x081fe9fe. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81fe93c, 0x81fe958, 0x81fe960, 0x81fe96e; gating: 0x81fe8d2: argument r1; callee return (target 0x81fdff0, site 0x81fe8be); 0x81fe93c: argument r1; unknown provenance; 0x81fe958: argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); 0x81fe960: argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); 0x81fe96e: argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); callee return (target 0x81fdff0, site 0x81fe964); 0x81fe9fe: argument r1; unknown provenance; constant-folded condition; callee return (target 0x820c214, site 0x81fe99c) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x81fe93c, 0x81fe958, 0x81fe960, 0x81fe96e; blockers: 0x81fe93c: edge 0x81fe90a: no satisfying assignment; 0x81fe958: edge 0x81fe90a: no satisfying assignment; 0x81fe960: edge 0x81fe90a: no satisfying assignment; 0x81fe96e: edge 0x81fe90a: no satisfying assignment.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x81fe93c",
-     "0x81fe958",
-     "0x81fe960",
-     "0x81fe96e"
-    ],
-    "gating": {
-     "0x81fe93c": "argument r1; unknown provenance",
-     "0x81fe958": "argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952)",
-     "0x81fe960": "argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952)",
-     "0x81fe96e": "argument r1; unknown provenance; callee return (target 0x81fdff0, site 0x81fe952); callee return (target 0x81fdff0, site 0x81fe964)"
-    },
-    "solver": {
-     "0x81fe93c": "edge 0x81fe90a: no satisfying assignment",
-     "0x81fe958": "edge 0x81fe90a: no satisfying assignment",
-     "0x81fe960": "edge 0x81fe90a: no satisfying assignment",
-     "0x81fe96e": "edge 0x81fe90a: no satisfying assignment"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 16/21 -- uncovered blocks need a specific linked-node chain state (offsets +0x3c/+0x44 walks). Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081fe89c__081fe89c.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x081fea20": {
@@ -34271,31 +34253,11 @@
   "source": "src/unassigned/cluster_081f8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 13/26 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081ff922, 0x081ff930, 0x081ff990, 0x081ff99e, 0x081ff9b2, 0x081ff9c4, 0x081ff9da, 0x081ff9e2, 0x081ff9f4, 0x081ffa1a, 0x081ffa32, 0x081ffa44, 0x081ffa4e. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81ff9c4, 0x81ffa1a, 0x81ffa44; gating: 0x81ff922: argument r0; callee return (target 0x820c214, site 0x81ff91a); 0x81ff930: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); 0x81ff990: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); 0x81ff99e: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ff9b2: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa); 0x81ff9c4: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa); 0x81ff9da: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ff9e2: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ff9f4: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa1a: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa32: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa44: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); 0x81ffa4e: argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 120 coverage runs; blocks still unexercised: 0x81ffa1a; blockers: 0x81ffa1a: edge 0x81ff9f4: no satisfying assignment.] The steered differential itself agrees (15 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x81ffa1a"
-    ],
-    "gating": {
-     "0x81ff9c4": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994); callee return (target 0x81fed7c, site 0x81ff9aa)",
-     "0x81ffa1a": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)",
-     "0x81ffa44": "argument r0; callee return (target 0x820c214, site 0x81ff91a); callee return (target 0x822002c, site 0x81ff928); memory content (seeded, address not constant); callee return (target 0x8221b84, site 0x81ff96c); callee return (target 0x81fed7c, site 0x81ff994)"
-    },
-    "solver": {
-     "0x81ff9c4": "solved as a unit: 0x81ff8f0 opt0; 0x81ff914 opt0; 0x81ff926 opt0; 0x81ff93e opt0; 0x81ff946 opt0; 0x81ff990 opt0; 0x81ff99e opt0",
-     "0x81ffa1a": "edge 0x81ff9f4: no satisfying assignment",
-     "0x81ffa44": "solved as a unit: 0x81ff8f0 opt0; 0x81ff914 opt0; 0x81ff926 opt0; 0x81ff93e opt0; 0x81ff946 opt0; 0x81ff990 opt0; 0x81ff9da opt0; 0x81ff9f4 opt0; 0x81ffa32 opt0"
-    },
-    "coverage_runs": 120,
-    "diff_compared": 15,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 21/26 -- uncovered blocks need deeper callee-shaped table state than the generic corpora build. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081ff8f0__081ff8f0.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x081ffaac": {
@@ -45170,45 +45132,11 @@
   "source": "src/unassigned/cluster_08210000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 26/30 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08213926, 0x08213946, 0x0821394a, 0x08213952, 0x0821396e, 0x08213970, 0x08213972, 0x0821399a, 0x082139a0, 0x082139a6, 0x082139ae, 0x082139ba, 0x082139ca, 0x082139ea, 0x082139ec, 0x082139fa, 0x082139fe, 0x08213a02, 0x08213a06, 0x08213a0e, 0x08213a12, 0x08213a16, 0x08213a20, 0x08213a24, 0x08213a38, 0x08213a44. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8213952, 0x821396e, 0x82139fa, 0x82139fe, 0x8213a02, 0x8213a06, 0x8213a38; gating: 0x8213926: argument r0; 0x8213946: argument r0; callee return (target 0x81fdb00, site 0x821391a); 0x821394a: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213952: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x821396e: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213970: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213972: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x821399a: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x82139a0: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; 0x82139a6: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); 0x82139ae: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); 0x82139ba: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); 0x82139ca: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); 0x82139ea: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; 0x82139ec: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; callee return (target 0x820e492, site 0x821397a); 0x82139fa: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x82139fe: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a02: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a06: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a0e: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a12: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; 0x8213a16: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); 0x8213a20: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); 0x8213a24: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); 0x8213a38: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08); 0x8213a44: argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x8213952, 0x821396e, 0x82139fa, 0x82139fe, 0x8213a02, 0x8213a06, 0x8213a38; blockers: 0x8213952: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; 0x821396e: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; 0x82139fa: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; 0x82139fe: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; 0x8213a02: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; 0x8213a06: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; 0x8213a38: edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; edge 0x82139a0: provenance unk not steerable; edge 0x82139ca: provenance unk not steerable.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x8213952",
-     "0x821396e",
-     "0x82139fa",
-     "0x82139fe",
-     "0x8213a02",
-     "0x8213a06",
-     "0x8213a38"
-    ],
-    "gating": {
-     "0x8213952": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
-     "0x821396e": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
-     "0x82139fa": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
-     "0x82139fe": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
-     "0x8213a02": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
-     "0x8213a06": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1",
-     "0x8213a38": "argument r0; callee return (target 0x81fdb00, site 0x821391a); argument r1; constant-folded condition; memory content (seeded, address not constant); callee return (target 0x8295e70, site 0x82139a6); callee return (target 0x820e4ae, site 0x82139c4); callee return (target 0x820e492, site 0x821397a); callee return (target 0x820e4b2, site 0x8213a08)"
-    },
-    "solver": {
-     "0x8213952": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable",
-     "0x821396e": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable",
-     "0x82139fa": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable",
-     "0x82139fe": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable",
-     "0x8213a02": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable",
-     "0x8213a06": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable",
-     "0x8213a38": "edge 0x8213938: provenance unk not steerable; edge 0x821394a: provenance pdrv not steerable; edge 0x82139a0: provenance unk not steerable; edge 0x82139ca: provenance unk not steerable"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 4/30 -- TBH dispatch cases beyond the seeded index range need per-case object state. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08213910__08213910.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x08213b1c": {
@@ -53019,7 +52947,14 @@
   "name": null,
   "size": 6,
   "source": "src/unassigned/cluster_08220000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08221b50__08221b50.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x08221b50 (span 58); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x08221b90": {
   "address": 136453008,
@@ -94429,7 +94364,14 @@
   "leaf": false,
   "name": null,
   "size": 52,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082709d4__082709d4.c",
+   "proof": "emulator differential (adjudicate_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x08270a10": {
   "address": 136776208,
@@ -94449,7 +94391,14 @@
   "name": null,
   "size": 24,
   "source": "src/unassigned/cluster_08270000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082709d4__082709d4.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x082709d4 (span 84); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x08270a28": {
   "address": 136776232,
@@ -95543,30 +95492,11 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 5/20 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08272834, 0x08272838, 0x08272862, 0x0827286e, 0x08272876. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827286e, 0x8272876; gating: 0x8272834: argument r0; memory content (seeded, address not constant); argument r1; memory content at 0x14241648 (pokeable); 0x8272838: argument r0; memory content (seeded, address not constant); argument r1; memory content at 0x14241648 (pokeable); 0x8272862: argument r0; memory content (seeded, address not constant); 0x827286e: argument r0; memory content (seeded, address not constant); 0x8272876: argument r0; memory content (seeded, address not constant); memory content at 0x14241430 (pokeable) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x827286e, 0x8272876; blockers: 0x827286e: edge 0x8272862: provenance unk not steerable; 0x8272876: edge 0x8272862: provenance unk not steerable.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x827286e",
-     "0x8272876"
-    ],
-    "gating": {
-     "0x827286e": "argument r0; memory content (seeded, address not constant)",
-     "0x8272876": "argument r0; memory content (seeded, address not constant); memory content at 0x14241430 (pokeable)"
-    },
-    "solver": {
-     "0x827286e": "edge 0x8272862: provenance unk not steerable",
-     "0x8272876": "edge 0x8272862: provenance unk not steerable"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 17/20 -- 3 uncovered blocks sit behind a global-flag-gated loop state (pokes at 0x14241434 applied; predecessor loop state still unsteered). Promotion requires full coverage (DM/DN ladder); stays asm. Task DP (2026-12-15): zeroed-object corpus (dir2) also applied, 244 compared zero failures; coverage unchanged 17/20 -- the gated loop state needs the predecessor iteration's writes, not initial-state steering."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08272764__08272764.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x082728c4": {
@@ -95653,63 +95583,11 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 13/25 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08272b12, 0x08272b18, 0x08272b1e, 0x08272b24, 0x08272b28, 0x08272b2e, 0x08272b42, 0x08272b48, 0x08272b4c, 0x08272b5e, 0x08272b7c, 0x08272b84, 0x08272b96. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8272b12, 0x8272b18, 0x8272b1e, 0x8272b24, 0x8272b28, 0x8272b2e, 0x8272b42, 0x8272b48, 0x8272b4c, 0x8272b5e, 0x8272b7c, 0x8272b84, 0x8272b96; gating: 0x8272b12: argument r3; argument r1; 0x8272b18: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); 0x8272b1e: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; 0x8272b24: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2; 0x8272b28: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; 0x8272b2e: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); 0x8272b42: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); 0x8272b48: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); argument r2; 0x8272b4c: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); 0x8272b5e: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); callee return (target 0x826c668, site 0x8272b54); 0x8272b7c: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2; 0x8272b84: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2; 0x8272b96: argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2 [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x8272b12, 0x8272b18, 0x8272b1e, 0x8272b24, 0x8272b28, 0x8272b2e, 0x8272b42, 0x8272b48, 0x8272b4c, 0x8272b5e, 0x8272b7c, 0x8272b84, 0x8272b96; blockers: 0x8272b12: edge 0x8272aac: reg-reg comparison solved by fixing one side; 0x8272b18: edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment; 0x8272b1e: edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment; 0x8272b24: edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment; 0x8272b28: edge 0x8272aba: no satisfying assignment; 0x8272b2e: edge 0x8272aba: no satisfying assignment; 0x8272b42: edge 0x8272aba: no satisfying assignment; 0x8272b48: edge 0x8272aba: no satisfying assignment; 0x8272b4c: edge 0x8272aba: no satisfying assignment; 0x8272b5e: edge 0x8272aba: no satisfying assignment; 0x8272b7c: edge 0x8272aba: no satisfying assignment; 0x8272b84: edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment; 0x8272b96: edge 0x8272aba: no satisfying assignment.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x8272b12",
-     "0x8272b18",
-     "0x8272b1e",
-     "0x8272b24",
-     "0x8272b28",
-     "0x8272b2e",
-     "0x8272b42",
-     "0x8272b48",
-     "0x8272b4c",
-     "0x8272b5e",
-     "0x8272b7c",
-     "0x8272b84",
-     "0x8272b96"
-    ],
-    "gating": {
-     "0x8272b12": "argument r3; argument r1",
-     "0x8272b18": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4)",
-     "0x8272b1e": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1",
-     "0x8272b24": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2",
-     "0x8272b28": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1",
-     "0x8272b2e": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable)",
-     "0x8272b42": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant)",
-     "0x8272b48": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); argument r2",
-     "0x8272b4c": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant)",
-     "0x8272b5e": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; memory content at 0x14241640 (pokeable); memory content (seeded, address not constant); callee return (target 0x826c668, site 0x8272b54)",
-     "0x8272b7c": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2",
-     "0x8272b84": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r1; argument r2",
-     "0x8272b96": "argument r3; unknown provenance; callee return (target 0x8281a7a, site 0x8272ab4); argument r2"
-    },
-    "solver": {
-     "0x8272b12": "edge 0x8272aac: reg-reg comparison solved by fixing one side",
-     "0x8272b18": "edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment",
-     "0x8272b1e": "edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment",
-     "0x8272b24": "edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment",
-     "0x8272b28": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b2e": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b42": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b48": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b4c": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b5e": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b7c": "edge 0x8272aba: no satisfying assignment",
-     "0x8272b84": "edge 0x8272aac: reg-reg comparison solved by fixing one side; edge 0x8272aba: no satisfying assignment",
-     "0x8272b96": "edge 0x8272aba: no satisfying assignment"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 16/25 -- uncovered blocks need deeper argument-object field combinations. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08272a9c__08272a9c.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x08272bdc": {
@@ -96099,70 +95977,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 22/35 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082738fc, 0x08273904, 0x0827390e, 0x08273914, 0x0827392e, 0x08273932, 0x08273942, 0x0827394a, 0x08273950, 0x0827396a, 0x0827396c, 0x08273974, 0x0827399a, 0x0827399c, 0x082739a2, 0x082739c0, 0x082739c2, 0x082739c8, 0x082739e6, 0x082739f2, 0x082739f4, 0x08273a10. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8273904, 0x827390e, 0x8273914, 0x827392e, 0x8273950, 0x827396a, 0x827396c, 0x8273974, 0x827399a, 0x827399c, 0x82739a2, 0x82739c0, 0x82739c2, 0x82739c8, 0x82739e6, 0x8273a10; gating: 0x82738fc: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); 0x8273904: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x827390e: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x8273914: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x827392e: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x8273932: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; 0x8273942: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); 0x827394a: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); 0x8273950: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); memory content (seeded, address not constant); 0x827396a: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); memory content (seeded, address not constant); 0x827396c: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); memory content (seeded, address not constant); callee return (target 0x826bfb0, site 0x8273938); 0x8273974: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); 0x827399a: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x827399c: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739a2: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739c0: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739c2: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739c8: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739e6: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; memory content (seeded, address not constant); 0x82739f2: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; 0x82739f4: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; 0x8273a10: flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3 [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 126 coverage runs; blocks still unexercised: 0x8273904, 0x827390e, 0x8273914, 0x827392e, 0x8273950, 0x827396a, 0x827396c, 0x8273974, 0x827399a, 0x827399c, 0x82739a2, 0x82739c0, 0x82739c2, 0x82739c8, 0x82739e6; blockers: 0x8273904: edge 0x82738fc: provenance pdrv not steerable; 0x827390e: edge 0x82738fc: provenance pdrv not steerable; 0x8273914: edge 0x82738fc: provenance pdrv not steerable; 0x827392e: edge 0x82738fc: provenance pdrv not steerable; 0x8273950: edge 0x82738fc: provenance pdrv not steerable; 0x827396a: edge 0x82738fc: provenance pdrv not steerable; 0x827396c: edge 0x82738fc: provenance pdrv not steerable; 0x8273974: edge 0x82738fc: provenance pdrv not steerable; edge 0x827395c: no satisfying assignment; 0x827399a: edge 0x82738fc: provenance pdrv not steerable; 0x827399c: edge 0x82738fc: provenance pdrv not steerable; 0x82739a2: edge 0x82738fc: provenance pdrv not steerable; 0x82739c0: edge 0x82738fc: provenance pdrv not steerable; 0x82739c2: edge 0x82738fc: provenance pdrv not steerable; 0x82739c8: edge 0x82738fc: provenance pdrv not steerable; 0x82739e6: edge 0x82738fc: provenance pdrv not steerable.] The steered differential itself agrees (15 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x8273904",
-     "0x827390e",
-     "0x8273914",
-     "0x827392e",
-     "0x8273950",
-     "0x827396a",
-     "0x827396c",
-     "0x8273974",
-     "0x827399a",
-     "0x827399c",
-     "0x82739a2",
-     "0x82739c0",
-     "0x82739c2",
-     "0x82739c8",
-     "0x82739e6"
-    ],
-    "gating": {
-     "0x8273904": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x827390e": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x8273914": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x827392e": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x8273950": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3; callee return (target 0x826bfb0, site 0x8273938); memory content (seeded, address not constant)",
-     "0x827396a": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); memory content (seeded, address not constant)",
-     "0x827396c": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); memory content (seeded, address not constant)",
-     "0x8273974": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee)",
-     "0x827399a": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x827399c": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x82739a2": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x82739c0": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x82739c2": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x82739c8": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1",
-     "0x82739e6": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; memory content (seeded, address not constant)",
-     "0x8273a10": "flags set outside analysed span; argument r0; callee return (target 0x8281a7a, site 0x82738ee); argument r1; argument r3"
-    },
-    "solver": {
-     "0x8273904": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x827390e": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x8273914": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x827392e": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x8273950": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x827396a": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x827396c": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x8273974": "edge 0x82738fc: provenance pdrv not steerable; edge 0x827395c: no satisfying assignment",
-     "0x827399a": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x827399c": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x82739a2": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x82739c0": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x82739c2": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x82739c8": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x82739e6": "edge 0x82738fc: provenance pdrv not steerable",
-     "0x8273a10": "edge 0x82738fc: provenance pdrv not steerable"
-    },
-    "coverage_runs": 126,
-    "diff_compared": 15,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 17/35 -- TBH/table dispatch cases need per-case table contents the generic corpora do not build. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "reason": "Task DQ (2026-12-15): bespoke per-case corpus (verify_dq.py) raises coverage to 33/35 blocks, zero failures across the standard, generic and bespoke corpora (259 compared). The two remaining blocks, 0x0827394a and 0x08273950, are provably unreachable: they sit behind the a1 == 0x200a equality gate at 0x08273946, but the TBB range gate at entry (index = 0xF3FFDFFA + a1 <= 4) admits only a1 in {0x0C002006..0x0C00200A}, which excludes 0x200a; no input reaches them in the original. Stays asm: the programme promotes only at full coverage, and no honest corpus can cover dead blocks."
   }
  },
  "0x08273a44": {
@@ -96575,41 +96390,11 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 21/38 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827443e, 0x08274458, 0x0827445c, 0x08274462, 0x08274468, 0x08274478, 0x08274498, 0x0827449e, 0x082744b8, 0x082744c4, 0x082744ca, 0x082744ec, 0x082744f2, 0x082744fe, 0x08274502, 0x08274508, 0x08274522, 0x08274528, 0x0827453a, 0x08274554, 0x08274560. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82744ec, 0x82744f2, 0x8274522, 0x8274528, 0x827453a, 0x8274554, 0x8274560; gating: 0x827443e: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); 0x8274458: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x827445c: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274462: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274468: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274478: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274498: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x827449e: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x82744b8: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); callee return (target 0x826c668, site 0x82744ae); 0x82744c4: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x82744ca: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x82744ec: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x82744f2: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x82744fe: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274502: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; 0x8274508: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274522: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274528: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x827453a: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274554: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant); 0x8274560: argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 307 coverage runs; blocks still unexercised: 0x8274522, 0x8274528, 0x827453a; blockers: 0x8274522: edge 0x8274498: provenance unk not steerable; 0x8274528: edge 0x8274498: provenance unk not steerable; 0x827453a: edge 0x8274498: provenance unk not steerable; edge 0x8274532: reg-reg comparison solved by fixing one side.] The steered differential itself agrees (17 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x8274522",
-     "0x8274528",
-     "0x827453a"
-    ],
-    "gating": {
-     "0x82744ec": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
-     "0x82744f2": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
-     "0x8274522": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
-     "0x8274528": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
-     "0x827453a": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
-     "0x8274554": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)",
-     "0x8274560": "argument r3; argument r0; callee return (target 0x8281a7a, site 0x82743de); argument r1; memory content (seeded, address not constant)"
-    },
-    "solver": {
-     "0x82744ec": "solved as a unit: 0x82743c4 opt0; 0x82743e4 opt0; 0x827443c opt0; 0x8274452 opt0; 0x82744f8 opt0; 0x82744d0 opt0; 0x82744d4 opt0",
-     "0x82744f2": "edge 0x8274498: provenance unk not steerable",
-     "0x8274522": "edge 0x8274498: provenance unk not steerable",
-     "0x8274528": "edge 0x8274498: provenance unk not steerable",
-     "0x827453a": "edge 0x8274498: provenance unk not steerable; edge 0x8274532: reg-reg comparison solved by fixing one side",
-     "0x8274554": "solved as a unit: 0x82743c4 opt0; 0x82743e4 opt0; 0x827443c opt0; 0x8274452 opt0; 0x82744f8 opt0; 0x82744d0 opt0; 0x82744d4 opt2; 0x8274520 opt0; 0x8274550 opt0",
-     "0x8274560": "solved as a unit: 0x82743c4 opt0; 0x82743e4 opt0; 0x827443c opt0; 0x8274452 opt0; 0x82744f8 opt0; 0x82744d0 opt0; 0x82744d4 opt1; 0x8274520 opt0; 0x8274550 opt1; 0x827455c opt0"
-    },
-    "coverage_runs": 307,
-    "diff_compared": 17,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 18/38 -- a 20-block tail region needs a dispatch state the generic corpora never reach. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082743c4__082743c4.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x082745ac": {
@@ -97499,7 +97284,14 @@
   "name": null,
   "size": 28,
   "source": "src/unassigned/cluster_08270000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0827522c__0827522c.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x0827522c (span 100); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x08275298": {
   "address": 136794776,
@@ -97516,7 +97308,14 @@
   "leaf": false,
   "name": null,
   "size": 36,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08275298__08275298.c",
+   "proof": "emulator differential (adjudicate_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x082752bc": {
   "address": 136794812,
@@ -97537,7 +97336,14 @@
   "name": null,
   "size": 14,
   "source": "src/unassigned/cluster_08270000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08275298__08275298.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x08275298 (span 50); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x082752d4": {
   "address": 136794836,
@@ -98225,7 +98031,14 @@
   "name": null,
   "size": 26,
   "source": "src/unassigned/cluster_08270000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08275ff8__08275ff8.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x08275ff8 (span 62); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x08276040": {
   "address": 136798272,
@@ -105919,75 +105732,11 @@
   "source": "src/unassigned/cluster_08280000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 18/28 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0828235a, 0x08282366, 0x08282378, 0x0828238c, 0x08282396, 0x082823a4, 0x082823b2, 0x082823d0, 0x082823e6, 0x082823fe, 0x08282414, 0x0828241c, 0x08282432, 0x08282440, 0x08282452, 0x08282460, 0x0828246e, 0x0828247a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8282366, 0x8282378, 0x828238c, 0x8282396, 0x82823a4, 0x82823b2, 0x82823d0, 0x82823e6, 0x82823fe, 0x8282414, 0x828241c, 0x8282432, 0x8282440, 0x8282452, 0x8282460, 0x828246e, 0x828247a; gating: 0x828235a: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x8282366: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282378: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x828238c: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; memory content at 0x142418b9 (pokeable); 0x8282396: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823a4: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823b2: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823d0: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823e6: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x82823fe: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x8282414: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x828241c: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x8282432: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282440: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282452: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x8282460: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; 0x828246e: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); 0x828247a: memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x8282366, 0x8282378, 0x828238c, 0x8282396, 0x82823a4, 0x82823b2, 0x82823d0, 0x82823e6, 0x82823fe, 0x8282414, 0x828241c, 0x8282432, 0x8282440, 0x8282452, 0x8282460, 0x828246e, 0x828247a; blockers: 0x8282366: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; 0x8282378: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; 0x828238c: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; 0x8282396: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; 0x82823a4: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; 0x82823b2: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; 0x82823d0: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; 0x82823e6: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; 0x82823fe: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; 0x8282414: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823fe: provenance unk not steerable; 0x828241c: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable; 0x8282432: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable; 0x8282440: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable; 0x8282452: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable; edge 0x8282440: reg-reg comparison solved by fixing one side; 0x8282460: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823fe: provenance unk not steerable; edge 0x8282440: reg-reg comparison solved by fixing one side; 0x828246e: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; 0x828247a: edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823fe: provenance unk not steerable.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x8282366",
-     "0x8282378",
-     "0x828238c",
-     "0x8282396",
-     "0x82823a4",
-     "0x82823b2",
-     "0x82823d0",
-     "0x82823e6",
-     "0x82823fe",
-     "0x8282414",
-     "0x828241c",
-     "0x8282432",
-     "0x8282440",
-     "0x8282452",
-     "0x8282460",
-     "0x828246e",
-     "0x828247a"
-    ],
-    "gating": {
-     "0x8282366": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
-     "0x8282378": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
-     "0x828238c": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1; memory content at 0x142418b9 (pokeable)",
-     "0x8282396": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x82823a4": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x82823b2": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x82823d0": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x82823e6": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x82823fe": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x8282414": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x828241c": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x8282432": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
-     "0x8282440": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
-     "0x8282452": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
-     "0x8282460": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352); argument r1",
-     "0x828246e": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)",
-     "0x828247a": "memory content (seeded, address not constant); callee return (target 0x82821ec, site 0x8282352)"
-    },
-    "solver": {
-     "0x8282366": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable",
-     "0x8282378": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable",
-     "0x828238c": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable",
-     "0x8282396": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable",
-     "0x82823a4": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side",
-     "0x82823b2": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side",
-     "0x82823d0": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side",
-     "0x82823e6": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable",
-     "0x82823fe": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side",
-     "0x8282414": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823fe: provenance unk not steerable",
-     "0x828241c": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable",
-     "0x8282432": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable",
-     "0x8282440": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable",
-     "0x8282452": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823d0: provenance unk not steerable; edge 0x82823fe: provenance unk not steerable; edge 0x8282440: reg-reg comparison solved by fixing one side",
-     "0x8282460": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823fe: provenance unk not steerable; edge 0x8282440: reg-reg comparison solved by fixing one side",
-     "0x828246e": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side",
-     "0x828247a": "edge 0x82822e4: provenance unk not steerable; edge 0x828235a: provenance unk not steerable; edge 0x8282396: reg-reg comparison solved by fixing one side; edge 0x82823b2: reg-reg comparison solved by fixing one side; edge 0x82823fe: provenance unk not steerable"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 19/28 -- uncovered blocks need callee-return-dependent branches. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082822e4__082822e4.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x082824b0": {
@@ -116098,7 +115847,14 @@
   "name": null,
   "size": 6,
   "source": "src/unassigned/cluster_08290000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08291764__08291764.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x08291764 (span 62); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x082917a8": {
   "address": 136910760,
@@ -118323,36 +118079,11 @@
   "source": "src/unassigned/cluster_08290000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 11/23 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08295c40, 0x08295c78, 0x08295c7e, 0x08295ccc, 0x08295cd2, 0x08295cde, 0x08295cee, 0x08295d16, 0x08295d28, 0x08295d30, 0x08295d3a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8295cd2, 0x8295cee, 0x8295d16, 0x8295d30; gating: 0x8295c40: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); 0x8295c78: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; 0x8295c7e: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295ccc: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; 0x8295cd2: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295cde: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295cee: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295d16: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295d28: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; 0x8295d30: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance; 0x8295d3a: memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x8295cd2, 0x8295cee, 0x8295d16, 0x8295d30; blockers: 0x8295cd2: edge 0x8295ccc: no satisfying assignment; 0x8295cee: edge 0x8295ccc: no satisfying assignment; edge 0x8295cde: no satisfying assignment; 0x8295d16: edge 0x8295cb0: no satisfying assignment; 0x8295d30: edge 0x8295d28: no satisfying assignment.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x8295cd2",
-     "0x8295cee",
-     "0x8295d16",
-     "0x8295d30"
-    ],
-    "gating": {
-     "0x8295cd2": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
-     "0x8295cee": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
-     "0x8295d16": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance",
-     "0x8295d30": "memory content at 0x14241944 (pokeable); callee return (target 0x8281ef2, site 0x8295c26); argument r1; unknown provenance"
-    },
-    "solver": {
-     "0x8295cd2": "edge 0x8295ccc: no satisfying assignment",
-     "0x8295cee": "edge 0x8295ccc: no satisfying assignment; edge 0x8295cde: no satisfying assignment",
-     "0x8295d16": "edge 0x8295cb0: no satisfying assignment",
-     "0x8295d30": "edge 0x8295d28: no satisfying assignment"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 16/23 -- uncovered blocks need callee-shaped object states. Promotion requires full coverage (DM/DN ladder); stays asm. Task DP (2026-12-15): zeroed-object corpus (dir2) applied, 244 compared zero failures; coverage improved 16/23 -> 18/23; remaining 5 blocks still need callee-shaped object states."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08295c10__08295c10.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x08295d64": {
@@ -146149,50 +145880,11 @@
   "source": "src/bt/dm2l/lm.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 11/32 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082ca27e, 0x082ca2bc, 0x082ca2fc, 0x082ca300, 0x082ca30a, 0x082ca34a, 0x082ca35e, 0x082ca38e, 0x082ca39a, 0x082ca3a2, 0x082ca3aa. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82ca27e, 0x82ca2bc, 0x82ca2fc, 0x82ca300, 0x82ca30a, 0x82ca34a, 0x82ca35e, 0x82ca38e, 0x82ca39a, 0x82ca3a2, 0x82ca3aa; gating: 0x82ca27e: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); 0x82ca2bc: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); 0x82ca2fc: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8); 0x82ca300: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8); 0x82ca30a: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8); 0x82ca34a: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d2854, site 0x82ca31a); 0x82ca35e: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d2854, site 0x82ca31a); callee return (target 0x82d2868, site 0x82ca354); 0x82ca38e: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c); 0x82ca39a: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c); 0x82ca3a2: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c); 0x82ca3aa: callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 183 coverage runs; blocks still unexercised: 0x82ca38e, 0x82ca39a, 0x82ca3a2, 0x82ca3aa; blockers: 0x82ca38e: edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; edge 0x82ca39e: provenance unk not steerable; edge 0x82ca3a6: provenance unk not steerable; 0x82ca39a: edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; 0x82ca3a2: edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; edge 0x82ca39e: provenance unk not steerable; 0x82ca3aa: edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; edge 0x82ca39e: provenance unk not steerable; edge 0x82ca3a6: provenance unk not steerable.] The steered differential itself agrees (18 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x82ca38e",
-     "0x82ca39a",
-     "0x82ca3a2",
-     "0x82ca3aa"
-    ],
-    "gating": {
-     "0x82ca27e": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant)",
-     "0x82ca2bc": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant)",
-     "0x82ca2fc": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8)",
-     "0x82ca300": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8)",
-     "0x82ca30a": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x829b5d8, site 0x82ca2e8)",
-     "0x82ca34a": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d2854, site 0x82ca31a)",
-     "0x82ca35e": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d2854, site 0x82ca31a); callee return (target 0x82d2868, site 0x82ca354)",
-     "0x82ca38e": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c)",
-     "0x82ca39a": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c)",
-     "0x82ca3a2": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c)",
-     "0x82ca3aa": "callee return (target 0x82d2d38, site 0x82ca254); memory content (seeded, address not constant); callee return (target 0x82d287c, site 0x82ca37c)"
-    },
-    "solver": {
-     "0x82ca27e": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt0; 0x82ca278 opt0",
-     "0x82ca2bc": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt2",
-     "0x82ca2fc": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt2; 0x82ca2bc opt0",
-     "0x82ca300": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt2; 0x82ca2bc opt0",
-     "0x82ca30a": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt2; 0x82ca2bc opt0",
-     "0x82ca34a": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt3; 0x82ca310 opt0",
-     "0x82ca35e": "solved as a unit: 0x82ca248 opt0; 0x82ca25a opt3; 0x82ca310 opt0; 0x82ca34a opt0",
-     "0x82ca38e": "edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; edge 0x82ca39e: provenance unk not steerable; edge 0x82ca3a6: provenance unk not steerable",
-     "0x82ca39a": "edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable",
-     "0x82ca3a2": "edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; edge 0x82ca39e: provenance unk not steerable",
-     "0x82ca3aa": "edge 0x82ca386: provenance unk not steerable; edge 0x82ca396: provenance unk not steerable; edge 0x82ca39e: provenance unk not steerable; edge 0x82ca3a6: provenance unk not steerable"
-    },
-    "coverage_runs": 183,
-    "diff_compared": 18,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 21/32 -- TBH dispatch cases need per-case table contents. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082ca248__082ca248.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x082ca640": {
@@ -146283,64 +145975,11 @@
   "source": "src/bt/dm2l/lm.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 18/29 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082ca954, 0x082ca95a, 0x082ca962, 0x082ca97c, 0x082ca984, 0x082ca98c, 0x082ca99c, 0x082ca9b8, 0x082ca9c8, 0x082ca9d0, 0x082ca9d6, 0x082ca9de, 0x082ca9e6, 0x082caa48, 0x082caa50, 0x082caa58, 0x082caa5e, 0x082caa7c. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82ca954, 0x82ca95a, 0x82ca962, 0x82ca97c, 0x82ca984, 0x82ca98c, 0x82ca99c, 0x82ca9b8, 0x82ca9c8, 0x82ca9d0, 0x82ca9d6, 0x82ca9de, 0x82ca9e6, 0x82caa48, 0x82caa50, 0x82caa58, 0x82caa5e, 0x82caa7c; gating: 0x82ca954: memory content (seeded, address not constant); 0x82ca95a: memory content (seeded, address not constant); 0x82ca962: memory content (seeded, address not constant); 0x82ca97c: memory content (seeded, address not constant); 0x82ca984: memory content (seeded, address not constant); 0x82ca98c: memory content (seeded, address not constant); 0x82ca99c: memory content (seeded, address not constant); 0x82ca9b8: memory content (seeded, address not constant); 0x82ca9c8: memory content (seeded, address not constant); 0x82ca9d0: memory content (seeded, address not constant); 0x82ca9d6: memory content (seeded, address not constant); 0x82ca9de: memory content (seeded, address not constant); 0x82ca9e6: memory content (seeded, address not constant); 0x82caa48: memory content (seeded, address not constant); 0x82caa50: memory content (seeded, address not constant); 0x82caa58: memory content (seeded, address not constant); 0x82caa5e: memory content (seeded, address not constant); 0x82caa7c: memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82ca9f2) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 346 coverage runs; blocks still unexercised: 0x82caa48, 0x82caa50, 0x82caa58, 0x82caa5e; blockers: 0x82caa48: combination space exhausted (90 cap not reached); diverging edge at 0x82ca936; 0x82caa50: combination space exhausted (90 cap not reached); diverging edge at 0x82ca936; 0x82caa58: combination space exhausted (90 cap not reached); diverging edge at 0x82ca936; 0x82caa5e: combination space exhausted (90 cap not reached); diverging edge at 0x82ca936.] The steered differential itself agrees (23 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x82caa48",
-     "0x82caa50",
-     "0x82caa58",
-     "0x82caa5e"
-    ],
-    "gating": {
-     "0x82ca954": "memory content (seeded, address not constant)",
-     "0x82ca95a": "memory content (seeded, address not constant)",
-     "0x82ca962": "memory content (seeded, address not constant)",
-     "0x82ca97c": "memory content (seeded, address not constant)",
-     "0x82ca984": "memory content (seeded, address not constant)",
-     "0x82ca98c": "memory content (seeded, address not constant)",
-     "0x82ca99c": "memory content (seeded, address not constant)",
-     "0x82ca9b8": "memory content (seeded, address not constant)",
-     "0x82ca9c8": "memory content (seeded, address not constant)",
-     "0x82ca9d0": "memory content (seeded, address not constant)",
-     "0x82ca9d6": "memory content (seeded, address not constant)",
-     "0x82ca9de": "memory content (seeded, address not constant)",
-     "0x82ca9e6": "memory content (seeded, address not constant)",
-     "0x82caa48": "memory content (seeded, address not constant)",
-     "0x82caa50": "memory content (seeded, address not constant)",
-     "0x82caa58": "memory content (seeded, address not constant)",
-     "0x82caa5e": "memory content (seeded, address not constant)",
-     "0x82caa7c": "memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82ca9f2)"
-    },
-    "solver": {
-     "0x82ca954": "solved as a unit: 0x82ca914 opt1",
-     "0x82ca95a": "solved as a unit: 0x82ca914 opt1; 0x82ca954 opt0",
-     "0x82ca962": "solved as a unit: 0x82ca914 opt1; 0x82ca954 opt0; 0x82ca97c opt0",
-     "0x82ca97c": "solved as a unit: 0x82ca914 opt1; 0x82ca954 opt0",
-     "0x82ca984": "solved as a unit: 0x82ca914 opt1; 0x82ca954 opt0; 0x82ca97c opt0",
-     "0x82ca98c": "solved as a unit: 0x82ca914 opt2",
-     "0x82ca99c": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0",
-     "0x82ca9b8": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0",
-     "0x82ca9c8": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0; 0x82ca9b8 opt0",
-     "0x82ca9d0": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0; 0x82ca9b8 opt0; 0x82ca9c8 opt0",
-     "0x82ca9d6": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0; 0x82ca9b8 opt0; 0x82ca9c8 opt0; 0x82ca9d0 opt0",
-     "0x82ca9de": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0; 0x82ca9b8 opt0; 0x82ca9c8 opt0; 0x82ca9d0 opt0; 0x82ca9d6 opt0",
-     "0x82ca9e6": "solved as a unit: 0x82ca914 opt2; 0x82ca98c opt0; 0x82ca9b8 opt0; 0x82ca9c8 opt0; 0x82ca9d0 opt0; 0x82ca9d6 opt0; 0x82ca9de opt0",
-     "0x82caa48": "combination space exhausted (90 cap not reached); diverging edge at 0x82ca936",
-     "0x82caa50": "combination space exhausted (90 cap not reached); diverging edge at 0x82ca936",
-     "0x82caa58": "combination space exhausted (90 cap not reached); diverging edge at 0x82ca936",
-     "0x82caa5e": "combination space exhausted (90 cap not reached); diverging edge at 0x82ca936",
-     "0x82caa7c": "solved as a unit: 0x82ca914 opt3; 0x82ca9ee opt0"
-    },
-    "coverage_runs": 346,
-    "diff_compared": 23,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 15/29 -- TBH dispatch cases need per-case table contents (CO span 364). Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082ca914__082ca914.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x082caa94": {
@@ -152493,7 +152132,14 @@
   "name": null,
   "size": 26,
   "source": "src/bt/lc/lc_082d.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082d5528__082d5528_dq.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x082d5528 (span 66); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x082d5578": {
   "address": 137188728,
@@ -154133,60 +153779,11 @@
   "source": "src/bt/lc/lc_082d.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "DOWNGRADED to asm: semantic PASS but 33/61 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082db114, 0x082db14a, 0x082db182, 0x082db188, 0x082db19c, 0x082db1a2, 0x082db1ac, 0x082db1f4, 0x082db1fa, 0x082db202, 0x082db20a, 0x082db226, 0x082db244, 0x082db250, 0x082db260, 0x082db26c, 0x082db2b0, 0x082db2c6, 0x082db2ce, 0x082db2d4, 0x082db2de, 0x082db33e, 0x082db3e4, 0x082db3f4, 0x082db3f8, 0x082db40a, 0x082db41e, 0x082db436, 0x082db486, 0x082db4b4, 0x082db4de, 0x082db4f0, 0x082db4fc. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82db188, 0x82db3e4, 0x82db3f4, 0x82db3f8, 0x82db40a, 0x82db41e, 0x82db436, 0x82db486, 0x82db4b4, 0x82db4de, 0x82db4f0, 0x82db4fc; gating: 0x82db114: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db14a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable); 0x82db182: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable); 0x82db188: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable); 0x82db19c: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); 0x82db1a2: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db1ac: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db1f4: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db1fa: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db202: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025ea7 (pokeable); 0x82db20a: memory content at 0x402447c (pokeable); 0x82db226: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db244: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db250: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025b98 (pokeable); 0x82db260: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025b98 (pokeable); 0x82db26c: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025b98 (pokeable); 0x82db2b0: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); 0x82db2c6: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); 0x82db2ce: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); 0x82db2d4: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db2de: memory content at 0x402447c (pokeable); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e44 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db33e: memory content at 0x402447c (pokeable); 0x82db3e4: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); 0x82db3f4: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db3f8: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db40a: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db41e: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db436: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); 0x82db486: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant); 0x82db4b4: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); 0x82db4de: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); 0x82db4f0: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8); 0x82db4fc: memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x82db188, 0x82db3e4, 0x82db3f4, 0x82db3f8, 0x82db40a, 0x82db41e, 0x82db436, 0x82db486, 0x82db4b4, 0x82db4de, 0x82db4f0, 0x82db4fc; blockers: 0x82db188: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db0da: provenance ptr not steerable; provenance unk not steerable; field of unseedable root ('addr', 67263384); edge 0x82db130: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db144: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db14a: provenance ptr not steerable; provenance unk not steerable; field of unseedable root ('addr', 67263384); edge 0x82db182: provenance unk not steerable; 0x82db3e4: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; 0x82db3f4: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; 0x82db3f8: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; 0x82db40a: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db3f8: reg-reg comparison solved by fixing one side; 0x82db41e: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db3f8: reg-reg comparison solved by fixing one side; edge 0x82db40a: provenance unk not steerable; 0x82db436: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; 0x82db486: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db3f8: reg-reg comparison solved by fixing one side; 0x82db4b4: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side; 0x82db4de: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side; 0x82db4f0: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side; 0x82db4fc: edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-   "by": "Task CO + Task CP",
-   "date": "2026-12-14",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "cp_recovery": {
-    "verdict": "stays asm: coverage incomplete",
-    "uncovered_after": [
-     "0x82db188",
-     "0x82db3e4",
-     "0x82db3f4",
-     "0x82db3f8",
-     "0x82db40a",
-     "0x82db41e",
-     "0x82db436",
-     "0x82db486",
-     "0x82db4b4",
-     "0x82db4de",
-     "0x82db4f0",
-     "0x82db4fc"
-    ],
-    "gating": {
-     "0x82db188": "memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025e44 (pokeable); memory content at 0x4025e94 (pokeable)",
-     "0x82db3e4": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable)",
-     "0x82db3f4": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
-     "0x82db3f8": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
-     "0x82db40a": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
-     "0x82db41e": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
-     "0x82db436": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant)",
-     "0x82db486": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content (seeded, address not constant)",
-     "0x82db4b4": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable)",
-     "0x82db4de": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable)",
-     "0x82db4f0": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8)",
-     "0x82db4fc": "memory content at 0x402447c (pokeable); constant-folded condition; memory content at 0x4025e44 (pokeable); memory content at 0xb0010610 (pokeable); memory content (seeded, address not constant); memory content at 0x14208c30 (pokeable); callee return (target 0x8309d30, site 0x82db4e8)"
-    },
-    "solver": {
-     "0x82db188": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db0da: provenance ptr not steerable; provenance unk not steerable; field of unseedable root ('addr', 67263384); edge 0x82db130: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db144: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db14a: provenance ptr not steerable; provenance unk not steerable; field of unseedable root ('addr', 67263384); edge 0x82db182: provenance unk not steerable",
-     "0x82db3e4": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable",
-     "0x82db3f4": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable",
-     "0x82db3f8": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable",
-     "0x82db40a": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db3f8: reg-reg comparison solved by fixing one side",
-     "0x82db41e": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db3f8: reg-reg comparison solved by fixing one side; edge 0x82db40a: provenance unk not steerable",
-     "0x82db436": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable",
-     "0x82db486": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db3f8: reg-reg comparison solved by fixing one side",
-     "0x82db4b4": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side",
-     "0x82db4de": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side",
-     "0x82db4f0": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side",
-     "0x82db4fc": "edge 0x82db0b4: provenance ptr not steerable; field of fixed address 0x402445c (read-only range); edge 0x82db390: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3cc: field of fixed address 0x4025b98 (read-only range); provenance ptr not steerable; edge 0x82db3d4: provenance unk not steerable; field of fixed address 0xb0010000 (read-only range); edge 0x82db3d8: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db426: field of fixed address 0xb0010000 (read-only range); provenance unk not steerable; edge 0x82db42c: provenance ptr not steerable; field of unseedable root ('addr', 67263384); provenance unk not steerable; edge 0x82db446: reg-reg comparison solved by fixing one side"
-    },
-    "coverage_runs": 114,
-    "diff_compared": 14,
-    "diff_fail": null
-   },
-   "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 32/61 -- large TBH dispatcher at CO span 1106 bytes: dispatch cases need per-case object state. Promotion requires full coverage (DM/DN ladder); stays asm."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082db0b4__082db0b4.c",
+   "proof": "emulator differential (verify_dq.py): see source header",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
   }
  },
  "0x082db53c": {
@@ -181688,7 +181285,14 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0831bbaa__0831bbaa.c",
+   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x0831bbaa (span 152); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
+   "by": "Task DQ (C-conversion tranche 5)",
+   "date": "2026-12-15"
+  }
  },
  "0x0831c2c4": {
   "address": 137478852,

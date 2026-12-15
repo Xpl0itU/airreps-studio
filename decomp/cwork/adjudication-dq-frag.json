@@ -1,0 +1,310 @@
+{
+ "0x082184f8": {
+  "address": "0x082184f8",
+  "span": 14,
+  "std": "FAIL",
+  "std_detail": "case 0: r7 differs (orig r0=0x00000001 cand r0=0x00000001)",
+  "blocks": null
+ },
+ "0x081ca180": {
+  "address": "0x081ca180",
+  "span": 28,
+  "std": "PASS",
+  "std_detail": "113 seeded input cases (15 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 113 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 140,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 90,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": []
+ },
+ "0x081ca42e": {
+  "address": "0x081ca42e",
+  "span": 32,
+  "std": "FAIL",
+  "std_detail": "case 0: r4 differs (orig r0=0x00000079 cand r0=0x00000079)",
+  "blocks": null
+ },
+ "0x08275298": {
+  "address": "0x08275298",
+  "span": 50,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "5/5",
+  "uncovered": []
+ },
+ "0x083411d0": {
+  "address": "0x083411d0",
+  "span": 52,
+  "error": "Unsupported: undecodable at 0x083411ea"
+ },
+ "0x081ca44e": {
+  "address": "0x081ca44e",
+  "span": 56,
+  "std": "FAIL",
+  "std_detail": "case 0: r4 differs (orig r0=0x000000C1 cand r0=0x000000C1)",
+  "blocks": null
+ },
+ "0x08221b50": {
+  "address": "0x08221b50",
+  "span": 58,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": []
+ },
+ "0x08275ff8": {
+  "address": "0x08275ff8",
+  "span": 62,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": []
+ },
+ "0x08291764": {
+  "address": "0x08291764",
+  "span": 62,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": []
+ },
+ "0x082d5528": {
+  "address": "0x082d5528",
+  "span": 66,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": []
+ },
+ "0x0831a282": {
+  "address": "0x0831a282",
+  "span": 70,
+  "error": "Unsupported: undecodable at 0x0831a2a0"
+ },
+ "0x082709d4": {
+  "address": "0x082709d4",
+  "span": 84,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "6/6",
+  "uncovered": []
+ },
+ "0x0828a3dc": {
+  "address": "0x0828a3dc",
+  "span": 2256,
+  "error": "Unsupported: load into r15"
+ },
+ "0x0827522c": {
+  "address": "0x0827522c",
+  "span": 100,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "4/4",
+  "uncovered": []
+ },
+ "0x08261abc": {
+  "address": "0x08261abc",
+  "span": 110,
+  "std": "INCONCLUSIVE",
+  "std_detail": "only 0 comparable cases completed (128 skipped)",
+  "blocks": null
+ },
+ "0x0831bbaa": {
+  "address": "0x0831bbaa",
+  "span": 152,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": []
+ },
+ "0x0830f6f0": {
+  "address": "0x0830f6f0",
+  "span": 184,
+  "error": "Unsupported: undecodable at 0x0830f6f4"
+ },
+ "0x082504f4": {
+  "address": "0x082504f4",
+  "span": 192,
+  "std": "INCONCLUSIVE",
+  "std_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+  "blocks": null
+ },
+ "0x08315b08": {
+  "address": "0x08315b08",
+  "span": 308,
+  "error": "Unsupported: undecodable at 0x08315b32"
+ },
+ "0x0831ee86": {
+  "address": "0x0831ee86",
+  "span": 450,
+  "error": "Unsupported: undecodable at 0x0831ee98"
+ },
+ "0x083210ea": {
+  "address": "0x083210ea",
+  "span": 492,
+  "error": "Unsupported: undecodable at 0x0832118c"
+ },
+ "0x08319af2": {
+  "address": "0x08319af2",
+  "span": 580,
+  "error": "Unsupported: undecodable at 0x08319afc"
+ },
+ "0x081ca1ac": {
+  "address": "0x081ca1ac",
+  "span": 642,
+  "error": "Unsupported: predicated sp-changing insn"
+ },
+ "0x082d447c": {
+  "address": "0x082d447c",
+  "span": 1018,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "14/44",
+  "uncovered": [
+   "0x082d44da",
+   "0x082d44e4",
+   "0x082d44fe",
+   "0x082d4514",
+   "0x082d453a",
+   "0x082d4546",
+   "0x082d455a",
+   "0x082d4564",
+   "0x082d456c",
+   "0x082d457c",
+   "0x082d45ba",
+   "0x082d45c6",
+   "0x082d4666",
+   "0x082d4678",
+   "0x082d4684",
+   "0x082d4690",
+   "0x082d46c6",
+   "0x082d46d2",
+   "0x082d475c",
+   "0x082d4762",
+   "0x082d47a8",
+   "0x082d47ba",
+   "0x082d47d2",
+   "0x082d47e2",
+   "0x082d47ee",
+   "0x082d4800",
+   "0x082d4814",
+   "0x082d4816",
+   "0x082d4820",
+   "0x082d4870"
+  ]
+ },
+ "0x0831841a": {
+  "address": "0x0831841a",
+  "span": 1566,
+  "std": "INCONCLUSIVE",
+  "std_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "blocks": null
+ },
+ "0x0831bc3e": {
+  "address": "0x0831bc3e",
+  "span": 1700,
+  "error": "Unsupported: undecodable at 0x0831bc42"
+ },
+ "0x08252600": {
+  "address": "0x08252600",
+  "span": 2668,
+  "error": "Unsupported: load into r15"
+ },
+ "0x083326d4": {
+  "address": "0x083326d4",
+  "span": 4452,
+  "error": "Unsupported: undecodable at 0x08332836"
+ },
+ "0x08281b94": {
+  "address": "0x08281b94",
+  "span": 6224,
+  "std": "PASS",
+  "std_detail": "56 seeded input cases (72 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 56 case(s) (not gated, see model note)",
+  "gen": {
+   "compared": 7,
+   "fail": "case 41: memory writes differ (['win_14000000'])"
+  },
+  "blocks": "7/9",
+  "uncovered": [
+   "0x08281bc6",
+   "0x08281bcc"
+  ]
+ }
+}
