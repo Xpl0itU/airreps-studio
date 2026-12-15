@@ -602,3 +602,262 @@ already ours in superset form.
   source), and the Gate-2 oracle baseline (v1.5.0 vs the new
   module) needs a conscious decision, since the module envelope
   now legitimately differs from v1.5.0 by the D3 additions.
+
+## 14. Addendum (2026-12-15): ULTRA v1.7.0 — Studio v1.11.0
+
+Upstream Studio v1.11.0 (fork merge `833775f`) ships ULTRA
+**v1.7.0** for S865 only, as the recommended Pro 3 V7 TB build;
+v1.5.0 stays in the catalog as the rollback. The shipped package
+is **revision 5** (whole-file SHA-256
+`a850748433a7964193827d4a6d7c744f2268cc19f2bb91d478219970c91ad252`,
+1,615,360 B; corpus copy `V310.1.865.10_ultra_v170_fota.bin`).
+Measured with the repo unpacker; header SHA-256 and every
+per-segment SHA-256 verified after decryption (all valid).
+Identity is from the package itself, not the catalog text:
+header TLV 0x0013 reads `V310.1.865.10.ULTRA.v1.7.0` and the
+target-chip TLV reads `AB1571AM_Earbuds` — S865 / AB1571AM.
+The mover table is identical to v1.5.0/stock. An earlier internal
+test build reports the same version string with a different CM4;
+identification is by hash, as the catalog itself does.
+
+**Revisions.** v1.7.0 went through (at least) revisions 1, 4 and
+5 in the merge history. CM4 and NVDM are **byte-identical across
+all three revisions** (CM4 `6268a8a6…`, NVDM `d46d0050…`); only
+ROFS changes: rev 1 → rev 4 replaces the four Slide prompt
+contents (the "AirPods-style volume swipe ticks"), rev 4 → rev 5
+replaces exactly three prompt contents (§14.5). Everything below
+about CM4/NVDM is therefore a single v1.5.0 → v1.7.0 step.
+
+### 14.1 Segment delta (S865)
+
+| Segment | vs v1.5.0 | vs v1.6.0 | vs stock |
+|---|---|---|---|
+| DSP0 (688,128 B) | **byte-identical** | **byte-identical** | **byte-identical** (`3fcca1fd…`) |
+| CM4 (1,691,648 B) | 110 ranges, 3,128 B | 137 ranges, 4,840 B | 145 ranges, 8,044 B |
+| NVDM (131,072 B) | 2 B (FC06 digit + checksum) | 2 B (FC06 digit + checksum) | the v1.5.0 four-record delta (§5) |
+| ROFS (204,800 B) | new chime encode set (§14.5) | differs (v1.6.0 ROFS was v1.5.0's) | the §6 set, re-encoded (§14.5) |
+
+NVDM in detail (record-level parse, 320 live records on every
+image): v1.7.0 vs v1.5.0 and vs v1.6.0 differ in exactly one
+payload byte — the FC06 version digit (`5`→`7`, resp. `6`→`7`)
+— plus that record's checksum byte. **No NVDM default changed
+in v1.7.0.** Against stock, the delta is v1.5.0's exactly
+(3901/F202/F203 name records + FC06).
+
+CM4 against stock is the §3 + §4 v1.5.0 delta (gate stub at
+0x08263B0C, popup fallbacks, swipe re-route, name rodata — all
+byte-identical to v1.5.0 at those sites) plus the new hook layer
+of §14.2. The release claim "iCloud Connect, the popup and
+audio are the same as v1.5.0" is verified for popup (sites
+unchanged) and audio (DSP0 identical; ROFS is assets, §14.5);
+for iCloud Connect see §14.3(a).
+
+### 14.2 CM4 delta vs v1.5.0 — the cave recompile + six new hooks
+
+Of the 3,128 diff bytes, **3,088 B are inside the module cave**
+and **40 B are 20 outside-cave ranges**. Inside the cave:
+
+- `0x0822F300–0x0822F6D0` and `0x0822F6D6–0x0822F7A4` are
+  **byte-identical to v1.5.0** — this span carries the CID 0x0030
+  session dispatcher (§14.3(a)).
+- `0x0822F7A4–0x08230418` is recompiled: it shares **no** ≥32 B
+  identical span with v1.6.0's compiled code (the first
+  v1.6.0/v1.7.0 common span is the stock tail at 0x08230634).
+  v1.7.0's module is a new compile on the v1.5.0 lineage, not a
+  continuation of v1.6.0's.
+- The tail `0x08230418–0x08231280` is shared stock code, as in
+  both earlier generations.
+
+Outside the cave, nine sites are the known v1.5.0 hook set with
+encodings retargeted to the new cave layout (AACP send-0031
+B.W at 0x0825AA72 → 0x08230250; BL at 0x0825AE30 → 0x0822FEE8;
+literal bytes at 0x0825AFCA / 0x0825BAE2 / 0x0827B5F2; the
+0x0825F67E halfword; ATCI pointer words at 0x083118D0 /
+0x08311950 → 0x0823004D). The remaining sites are **new in
+v1.7.0** — none of them exists in v1.5.0 or v1.6.0:
+
+| Site | Stock → v1.7.0 | Target | What it is |
+|---|---|---|---|
+| 0x0821E720 / 0x0821E724 (table words) | `0x0821E74D` / `0x0821E66D` → `0x082300D1` / `0x08230079` | cave | Two-entry function-pointer table: v1.5.0 hooked only entry 1; v1.7.0 hooks both. Entry 0's target (0x082300D0) is a table search by 6-byte address (memcmp of 6 B against entry+0xDA) — the link-key table lookup (§14.4) |
+| 0x08219038 (in fn 0x08219020) | BL 0x08218F68 → BL 0x08230408 | wrapper → cave 0x08230360 | Stock record-read on the GAP link-key path (§14.4) |
+| 0x08219246 (in fn 0x082191D8) | BL 0x082191A8 → BL 0x08230412 | wrapper → cave 0x082303B4 | Stock byte-getter on the same path (§14.4) |
+| 0x08259C9E (in fn 0x08259C64) | BL 0x08259AE4 → BL 0x082302D4 | cave | AACP-area predicate: the replacement calls two function pointers and tests `(result & 0x1FF0) == 0x100`. The caller first consults the §3.1 gate getter and walks a GAP list — a feature/capability predicate by construction; which named feature is not proven from the binary |
+| 0x0825CEF8 (in fn 0x0825CEEC) | BL 0x0825BF00 → BL 0x08230130 | cave | First callee of the settings/identity init function (the one that loads NVKEY 0xFE00 / 0xFB05 / 0xFB06 into the device object and calls the 0x0825E9EC… init battery). The replacement is a full module function with its own persistent state byte |
+| 0x081E59B8 (in the 0x081E597C dispatcher loop) | BL 0x08231268 → BL 0x0823024C | cave stub `movs r0,#1; bx lr` | One dispatch case's call replaced by a constant-true stub. The stock callee (tail-region stock code) is an NVKEY-record processing routine (reads via the 0x081E6320 helper, builds a record, calls 0x0822B200 / the 0x081E77B8–0x081E79F0 NVKEY helpers); its return was discarded by the caller, so the stub removes the routine's side effects, not a checked result |
+
+### 14.3 The three headline claims
+
+**(a) Session exposure — the v1.6.0 rewrite is GONE; v1.7.0
+keeps the v1.5.0 wire protocol.** Proven at byte level: the
+cave span carrying the CID 0x0030 dispatcher
+(`0x0822F300–0x0822F6D0`, which contains the dispatcher
+Task AP localised at 0x0822F600) is byte-identical to
+v1.5.0's. v1.6.0's dispatcher at the same address opens with
+the version-gate load (`ldrb r2,[r3]; cmp r2,#1` — dispatch on
+`payload[1]`); v1.7.0 has v1.5.0's bytes there, i.e. the
+op-first dispatcher, the `{0xFF, 0x01, code}` status PDU and
+the original status numbering. No compiled segment is shared
+with v1.6.0 beyond the stock tail, so no other part of the
+rewrite (Msg2/Msg3 construction, KDF3 inputs, `send_cid30`
+headroom) can be present either. **Disposition:
+guardrail-relevant — the standing guardrail (adopt no part of
+the v1.6.0 session rewrite) needs no action; our module is
+already on this framing, and v1.7.0 is upstream converging
+back to it. Catalogued as the regression's closure.**
+
+**(b) Mac-start pairing — claimed, mechanism not identifiable
+from the binary; lead.** The release text claims "pairing
+that can start on a Mac". v1.6.0's Mac-first mechanism was
+provisioning accumulation inside the SendKeys handler
+(§13.3(a)); that compiled code is **not** in v1.7.0 (no shared
+segments), and the SendKeys/DeleteKeys handlers sit inside
+v1.7.0's recompiled span `0x0822F7A4–0x08230418`, whose
+function-level behaviour cannot be read off a binary diff
+alone. None of the six new stock-side hooks is in the AACP
+provisioning path; the identity-path hooks of §14.4 are
+adjacent to the claim but are link-key machinery, not
+provisioning. **Disposition: lead for the MagicPairing track
+— our Mac-first locus A stays open on v1.5.0-lineage evidence;
+the settling observation is the fork's Unicorn harness run
+against v1.7.0's cave with the P1–P4 Mac-first provisioning
+vectors (accKey-only / accHint-only / split-TLV cases), which
+reads the behaviour directly instead of inferring it.**
+
+**(c) Forget This Device — claimed ("a working Forget This
+Device"), rotation not proven from the binary; lead.** Same
+evidentiary position as (b): the DeleteKeys handler is in the
+recompiled span. What the binary does prove is that v1.7.0's
+identity path changed substantially (§14.4) — but a
+counter/checksum on link-key records is not identity
+rotation, and the two must not be conflated. Whether a full
+DeleteKeys regenerates IRK + EncKey and rotates the RPA (the
+F3 behaviour our module already implements) is decidable by
+the same harness run as (b), observing FC20 writes and the
+`ah()` call on a full-delete vector. **Disposition: lead for
+the MagicPairing track; our F3 stands unchanged either way.**
+
+### 14.4 The real identity-path change: link-key record counter + checksum
+
+The tranche of new code the hooks of §14.2 serve is a
+mechanism on the stock GAP link-key table (the same stock
+helpers — 0x082186B0 / 0x082186B8 — that the module's own
+link-key hook has always fronted):
+
+- Records are located by their 6-byte address (entry+0xDA)
+  via the hooked lookup (cave 0x082300D0, also the E720 table
+  entry).
+- Each record carries a **use counter at +0x136** and a
+  **checksum byte at +0x137**: a rolling hash (seed 0x5A,
+  `h = h*31 + byte`, low byte kept) over the 6 address bytes.
+- The hooked record-read (cave 0x08230360, replacing stock
+  0x08218F68) increments the counter and rewrites the
+  checksum after a successful read.
+- The hooked getter (cave 0x082303B4, replacing stock
+  0x082191A8) recomputes the checksum and only returns the
+  record's value when it matches; on mismatch it falls back
+  to the caller's original value.
+
+So v1.7.0 adds integrity + usage accounting over cached link
+keys where v1.5.0 (and v1.6.0) had none. Which failure this
+fixes is not stated in the release text; it sits on the path
+of all three headline claims (iCloud-connected swipe fix,
+Mac-start, Forget) without being identical to any of them.
+**Disposition: lead for the MagicPairing/session track —
+catalogued mechanism; adoption is a separate gated decision,
+and our cache-first link-key hook (Task AP §4) is untouched
+by it.**
+
+### 14.5 Chimes — the ring-out change is ROFS data only
+
+ROFS content-level compare (35 entries on every ULTRA image;
+entry records/layout shift with contents, contents compared by
+hash):
+
+- **rev 4 → rev 5 (the shipped step): exactly three contents
+  change** — `YFY_NT_Connect_or_InEar.mp3` (9,360 → 10,248 B),
+  `YFY_NT_Disconnected.mp3` (9,120 → 9,912 B),
+  `YFY_NT_Noise_Trans.mp3` (7,872 → 7,344 B) — the claimed
+  natural-decay tails on Connect, Disconnect and Transparency.
+  CM4, NVDM and DSP0 are byte-identical between rev 4 and
+  rev 5, so **the ring-out change lives entirely in the ROFS
+  samples; no playback code changed.**
+- rev 1 → rev 4: only the four Slide contents change
+  (`Slide_Up` / `Slide_Normal` / `Slide_Min` / `Slide_Max`,
+  same sizes, new encodes) — the rev-4 swipe ticks.
+- v1.5.0 → v1.7.0 (any revision): a **new encode set** — 23 of
+  the 35 contents differ, including every `YFY_NT_*` prompt,
+  the Doorbell/Failed/Pressed/Successed prompts, both gyro
+  prompts, the game and incoming-call prompts and the three
+  mic-test prompts, mostly at unchanged sizes (the "quieter
+  chimes" of the release text). Identical to v1.5.0: `Double`,
+  `Twc_Incoming_Call`, `Touch_Up`, `leakage-detection`,
+  `ui.lz4`, `ui.nvr`, `vpConfig.bin`, and the two language
+  files (those two are v1.5.0-era changes already).
+  **Disposition: catalogued-only (assets are never a build
+  input; our ROFS is generated from our own recipe).**
+
+### 14.6 Case sounds — upstream's D3 surface is absent again
+
+Both v1.6.0 D3 hook sites hold **stock bytes** in v1.7.0
+(0x0825AA46 = `01f0e3fb`, the stock BL; 0x0825AB06 =
+`31490097`, the stock displaced instructions). v1.7.0 places
+neither the post-registration push nor the 0x0009 write hook,
+matching its release text's stated limit ("no Case Sounds").
+Our module keeps the D3 surface adopted in the v1.9.x union —
+a deliberate divergence, unchanged by this catalogue.
+**Disposition: catalogued-only.**
+
+### 14.7 Dispositions
+
+- Session (§14.3(a)): **guardrail-relevant, closed** — the
+  v1.6.0 rewrite is absent from v1.7.0; nothing to adopt,
+  nothing to defend against. No separate v170 analysis doc
+  was needed: the question collapsed to byte identity.
+- Mac-start (§14.3(b)) and Forget (§14.3(c)): **leads for the
+  MagicPairing track**, one harness run settles both; locus A
+  and F3 are otherwise unchanged.
+- Link-key counter + checksum (§14.4): **lead for the
+  MagicPairing/session track** — catalogued mechanism, no
+  adoption without a gated decision.
+- The AACP predicate hook and the settings-init hook
+  (§14.2): **catalogued-only** — mechanisms described;
+  attribution to the "unknown model" / swipe claims is
+  plausible but unproven, and neither is on a path our
+  module hooks.
+- The stubbed NVKEY-record routine (§14.2): **catalogued-only**
+  — a side-effect removal in a dispatcher loop; flagged here
+  because stubbing stock routines is the class of change the
+  safety review reads first. Its stock routine remains in
+  the image (tail region), uncalled from that case.
+- Chimes (§14.5): **catalogued-only.**
+- `models.ts` `sha256` for the v1.7.0 entry is again the
+  package **header SHA field** (`9b81948c…`), not the
+  whole-file SHA-256 (`a8507484…`) — the v1.8.0 quirk
+  persists upstream, and the catalog block carries the file
+  hash separately (`S865_ULTRA_V170_BUILD`), as with v1.6.0.
+- CUSTOM builds are unaffected: they build from stock + our
+  source only; v1.7.0 is a behavioural reference, never a
+  build input.
+
+### 14.8 Per-delta recommendations (standing adoption rule, 2026-12-15)
+
+Per the maintainer's rule — implement new ULTRA changes in our
+code by default, unless they would remove our changes we know
+work — each v1.7.0 delta carries one disposition. The
+implementation task is scoped from this table.
+
+| Delta (§) | Recommendation | Reason |
+|---|---|---|
+| Session layer = v1.5.0 framing; v1.6.0 rewrite absent (§14.3(a)) | **KEEP-OURS** | No delta to port: upstream converged back to the framing our module already runs (v1.5.0 lineage + P1–P6, harness-proven). The v1.6.0 rewrite stays out, per the standing guardrail |
+| Link-key record counter + checksum (§14.4) | **PORT** | Genuinely new behaviour, absent from our module, displaces nothing of ours: implement in our source on the link-key cache path (our cache-first hook stays as-is), gated by the Unicorn harness |
+| Mac-start pairing (§14.3(b)) | **PORT — identify first** | Mechanism not identifiable from the binary. Run the harness identification (§14.3(b)); port whatever exceeds our behaviour. If it proves to be the accumulation design of §13.3(a), this collapses to KEEP-OURS (our P1–P6 is the superset) |
+| Forget This Device (§14.3(c)) | **KEEP-OURS** | Our F3 already implements full-delete identity rotation (IRK + EncKey regeneration, RPA rotation) and is proven; upstream's claim is unverified from the binary and would at best duplicate it |
+| Case sounds: upstream D3 surface absent (§14.6) | **KEEP-OURS** | v1.7.0 removes a surface our module carries and we know works (D3 as adopted in the v1.9.x union). The canonical exception: their removal does not displace ours |
+| Chime encode set, "quieter chimes" (§14.5) | **CATALOGUE-ONLY** | Binary assets are never a build input (independence rule); our ROFS is generated from our own recipe |
+| Rev-4 Slide swipe ticks (§14.5) | **CATALOGUE-ONLY** | Same as above — sample data, not code |
+| Rev-5 natural-decay tails (§14.5) | **CATALOGUE-ONLY** | Sample data. (The *idea* — decay tails instead of cut-off — is noted for our own chime recipe; that is a recipe change of ours, not a port of their assets) |
+| AACP-area predicate hook (§14.2, 0x08259C9E) | **CATALOGUE-ONLY** | Attribution unproven (feature/capability predicate by construction, named feature unknown); not on a path our module hooks. Revisit if a harness or hardware observation identifies it |
+| Settings/identity-init hook (§14.2, 0x0825CEF8) | **CATALOGUE-ONLY** | A full replacement function whose semantics are not identifiable from the diff; cannot port unknown semantics. Lead only |
+| NVKEY-record routine stubbed (§14.2, 0x081E59B8) | **CATALOGUE-ONLY** | A side-effect removal against a stock routine we have not characterised; porting a blind stub is exactly what the safety review exists to stop. Revisit only with a characterised mechanism |
+| NVDM FC06 version digit (§14.1) | **CATALOGUE-ONLY** | Their build's version tag; our builds carry their own tags. No behavioural content |
+| §3/§4 patch sites (gate, popup, swipe, name) | — | No delta: byte-identical to v1.5.0. Nothing to port, nothing displaced |
