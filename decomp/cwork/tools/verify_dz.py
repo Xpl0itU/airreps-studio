@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""verify_dz — Task DZ: the func_082b506c FAIL root-caused
+(orphan helper clones dropped by candidate extraction; fix =
+gen_band always_inline helpers + cprobe extraction tripwires),
+the harness-completion class (0x081d9428: a self-armed poll
+flag cleared by the environment — modelled via the Task DZ
+call_model/abs_writes environment model in the std runner and
+the directed runners), the gen_asm_vma ledger reader fix, and
+the next coverage-partial steering batch.
+
+Modes: run <addr> [--no-bespoke] [--std-cap N] [--mine]
+Output: adjudication-dz.json (incremental, one entry per run).
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DECOMP = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(DECOMP / "tools"))
+
+
+def _load(name, fn):
+    spec = importlib.util.spec_from_file_location(name, HERE / fn)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+import cprobe  # noqa: E402
+import gen_band  # noqa: E402
+vdn = _load("verify_dn", "verify_dn.py")
+vdo = _load("verify_do", "verify_do.py")
+vdp = _load("verify_dp", "verify_dp.py")
+vdr = _load("verify_dr", "verify_dr.py")
+vdw = _load("verify_dw", "verify_dw.py")
+gdp = _load("gen_dp", "gen_dp.py")
+ae2 = vdp.ae2
+
+IMG = cprobe.IMAGE.read_bytes()
+LED = json.loads((DECOMP / "ledger.json").read_text())
+import os
+OUT = Path(os.environ["DZ_OUT"]) if "DZ_OUT" in os.environ \
+    else DECOMP / "cwork/adjudication-dz.json"
+
+BUILDERS = {}
+for _m in (vdn, vdo, vdp, vdr, vdw):
+    BUILDERS.update(getattr(_m, "BUILDERS", {}))
+
+SPAN = {}
+for _m in (vdp, vdr, vdw):
+    SPAN.update(getattr(_m, "SPAN", {}))
+for _a, _e in vdn.ENTRIES.items():
+    SPAN[_a] = _e[4]
+# verify_dq's span table lives in spans-do.json (present in the
+# work tree; verify_dq itself does not load in the fork tree).
+for _p in (DECOMP / "cwork/spans-do.json",
+           DECOMP.parent.parent / "work/decomp/cwork/spans-do.json"):
+    if _p.exists():
+        for _a, _v in json.loads(_p.read_text()).items():
+            SPAN.setdefault(_a, _v["span"])
+        break
+LO = dict(getattr(vdw, "LO", {}))
+CAPS = dict(getattr(vdw, "CAPS", {}))
+STD_CAPS = dict(getattr(vdw, "STD_CAPS", {}))
+# Task DZ: 0x081d9428 arms a flag byte in the struct at
+# G = 0x1420A264 (literal at flash 0x081d9694) and polls it,
+# calling ext_081d9250 (a wait/yield) every iteration; in the
+# firmware the peer task clears the flag while it waits. The
+# environment model below is that peer: every ext_081d9250 call
+# clears the eight flag bytes G+0x108..G+0x10F. Declared per
+# record, applied identically to original and candidate, in
+# the std runner (semantic_check_vma call_model) and the
+# directed corpora (merged into each case's call_model).
+G_081D9428 = 0x1420A264
+ENV_MODEL = {
+    "0x081d9428": {
+        0x081D9250: [{"ret": 0,
+                      "abs_writes": [(G_081D9428 + 0x108,
+                                      b"\x00" * 8)]}],
+    },
+}
+
+# Task DZ: the second completion-class shape — a delay loop
+# over a free-running environment counter (0x0834328e watches
+# the word at [r0+0x18]). env_advance = (regidx, off, step)
+# for the std runner; the directed corpora get the same model
+# as an absolute {"addr", "step"} per case, resolved from
+# each case's own r0.
+ENV_ADVANCE = {"0x0834328e": (0, 0x18, 1 << 22)}
+
+# Records adjudicated under the frame-pointer relativization
+# rule (item 2). Membership is explicit and per-record: the
+# rule stays off everywhere else.
+RELATIVIZE = set()
+
+# Records whose bespoke corpus is seed-mined (item 4): a
+# deterministic random search over the standard corpus's
+# register families, keeping the cases that cover new blocks
+# (greedy set cover over the base ladder's hit set). The
+# mined specs are recorded in the adjudication output, so
+# the corpus is reproducible exactly.
+MINE = set()
+
+
+def span_of(addr_s):
+    if addr_s in SPAN:
+        return SPAN[addr_s]
+    return LED[addr_s]["size"]
+
+
+def mine_cases(addr, span, orig, cand, base_hit, lo=None, cap=150000,
+               budget=260, barren_stop=60):
+    """Deterministic seed mining: random cases from the
+    standard corpus's register families; a case is kept if
+    the original completes, the candidate matches (strict
+    compare; a mismatch is a real failure and aborts), and
+    its hit set covers at least one block the running set
+    lacks. Stops early after `barren_stop` consecutive
+    cases add nothing. Returns (cases, fail, hit)."""
+    import random as _r
+    S = ae2.VMA_SCRATCH
+    rng = _r.Random(addr * 7919 + 0xD15E)
+    have = set(base_hit)
+    kept, kept_specs = [], []
+    fail = None
+    barren = 0
+    for n in range(budget):
+        if barren >= barren_stop:
+            break
+        family = n % 3
+        if family == 0:
+            regs = [rng.randrange(0, 256) for _ in range(13)]
+        elif family == 1:
+            base = S + 0x100
+            offs = sorted(rng.randrange(0, 0x40) * 4 for _ in range(4))
+            regs = [base + o for o in offs] + \
+                [rng.randrange(0, 256) for _ in range(9)]
+        else:
+            regs = []
+            for _ in range(13):
+                kind = rng.randrange(4)
+                if kind == 0:
+                    regs.append(rng.randrange(0, 64))
+                elif kind == 1:
+                    regs.append(S + rng.randrange(0, 0x800) * 4)
+                elif kind == 2:
+                    regs.append(rng.randrange(0, 2 ** 32))
+                else:
+                    regs.append(S + rng.randrange(0, 0x1000))
+        zero_ram = (n % 4 == 3)
+        scratch = b"\x00" * 0x10000 if zero_ram else \
+            bytes(rng.randrange(256) for _ in range(4096)) + \
+            b"\x00" * (0x10000 - 4096)
+        case = {"regs": regs, "scratch_in": scratch,
+                "case": 20000 + n, "zero_ram": zero_ram,
+                "pokes": None, "call_model": None}
+        h = set()
+        o, oe, _ = vdp.dn_run_cap(orig, addr, regs, scratch,
+                                  20000 + n, zero_ram=zero_ram,
+                                  hit=h, cap=cap, lo=lo)
+        if o is None:
+            barren += 1
+            continue
+        new_blocks = h - have
+        if not new_blocks:
+            barren += 1
+            continue
+        barren = 0
+        c, ce, _ = vdp.dn_run_cap(cand, addr, regs, scratch,
+                                  20000 + n, zero_ram=zero_ram,
+                                  cap=cap, lo=lo)
+        if c is None:
+            fail = f"mined case {n}: candidate {ce} where " \
+                   "original completed"
+            break
+        why = vdn.compare(o, c, True)
+        if why:
+            fail = f"mined case {n}: {why}"
+            break
+        kept.append(case)
+        kept_specs.append({"regs": regs, "case": 20000 + n,
+                           "zero_ram": zero_ram,
+                           "scratch": "zero" if zero_ram
+                           else "rng4096"})
+        have |= h
+    return kept, kept_specs, fail, have
+
+
+def run_unit(addr_s, bespoke=True, std_cap=None):
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+    addr = int(addr_s, 16)
+    span = span_of(addr_s)
+    orig = IMG[addr - cprobe.FLASH_OF_RAW0:
+               addr - cprobe.FLASH_OF_RAW0 + span]
+    lo = LO.get(addr_s)
+    gdp.gen(addr, span, lo=lo)
+    cand = vdn.build_cand(
+        f"func_{addr:08x}", f"cwork/dp/func_{addr:08x}__{addr:08x}.c",
+        addr, span, False)
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    fn = gen_band.Func(addr, span, md, lo=lo)
+    rel = addr_s in RELATIVIZE
+    out = {"address": addr_s, "span": span}
+    if rel:
+        out["relativize_frame"] = True
+    hit = set()
+    scap = std_cap if std_cap is not None else STD_CAPS.get(addr_s, 40000)
+    env = ENV_MODEL.get(addr_s)
+    verdict, detail = ae2.semantic_check_vma(
+        orig, cand, addr, cases=128, returns_value=True, cap=scap,
+        lo=lo, relativize_frame=rel, call_model=env,
+        env_advance=ENV_ADVANCE.get(addr_s))
+    out["std"] = verdict
+    out["std_detail"] = detail
+    out["std_cap"] = scap
+    shit, comp = vdn.std_coverage_hit(fn, orig)
+    hit |= shit
+    out["std_completed"] = comp
+    cap = CAPS.get(addr_s, 300000)
+    for name, cases in (("gen", vdo.generic_cases(addr, span)),
+                        ("gen2", vdo.generic_cases2(addr, span))):
+        if env:
+            cases = [dict(c, call_model={**env,
+                                         **(c.get("call_model")
+                                            or {})})
+                     for c in cases]
+        if addr_s in ENV_ADVANCE:
+            _, eoff, estep = ENV_ADVANCE[addr_s]
+            cases = [dict(c, env_advance={
+                "addr": (c["regs"][0] + eoff) & 0xFFFFFFFF,
+                "step": estep}) for c in cases]
+        vdn.frame_deltas_used.clear()
+        comp, fail, h = vdp.directed_run_cap(
+            orig, cand, addr, cases, cap=cap, lo=lo,
+            relativize_frame=rel)
+        out[name] = {"compared": comp, "fail": fail}
+        if rel and vdn.frame_deltas_used:
+            out[name]["frame_deltas"] = sorted(
+                {hex(d) for d in vdn.frame_deltas_used})
+        hit |= h
+        if fail:
+            break
+    if addr_s in MINE and \
+            out.get("gen", {}).get("fail") is None and \
+            out.get("gen2", {}).get("fail") is None:
+        kept, specs, mfail, mhit = mine_cases(addr, span, orig,
+                                              cand, hit, lo=lo,
+                                              cap=cap)
+        out["mined"] = {"compared": len(kept), "fail": mfail,
+                        "cases": specs}
+        hit |= mhit
+    if bespoke and addr_s in BUILDERS and \
+            out.get("gen", {}).get("fail") is None and \
+            out.get("gen2", {}).get("fail") is None:
+        vdn.frame_deltas_used.clear()
+        comp, fail, h = vdp.directed_run_cap(
+            orig, cand, addr, BUILDERS[addr_s](), cap=cap, lo=lo,
+            relativize_frame=rel)
+        out["bespoke"] = {"compared": comp, "fail": fail}
+        if rel and vdn.frame_deltas_used:
+            out["bespoke"]["frame_deltas"] = sorted(
+                {hex(d) for d in vdn.frame_deltas_used})
+        hit |= h
+    covered, uncovered = vdn.blocks_of(fn, hit)
+    out["blocks"] = f"{len(covered)}/{len(fn.blocks)}"
+    out["uncovered"] = [f"0x{b:08x}" for b in uncovered]
+    print(json.dumps(out))
+    data = {}
+    if OUT.exists():
+        data = json.loads(OUT.read_text())
+    data[addr_s] = out
+    OUT.write_text(json.dumps(data, indent=1) + "\n")
+    return out
+
+
+# ---------------------------------------------------------- item 1 scan
+
+def _eff_sets_flags(fn, i):
+    """render_insn's flag-suppression rule, replicated: does
+    this arm's render write the live flags?"""
+    sf = gen_band.sets_flags(i)
+    if sf and i.address in fn.eff_cc and i.size == 2 and \
+            gen_band.base_mnemonic(i) not in ("cmp", "cmn", "tst",
+                                              "teq"):
+        sf = False
+    return sf
+
+
+def it_blocks(fn):
+    """Yield (it_addr, [arm insns]) for each IT block in the
+    decoded map."""
+    addrs = sorted(fn.insns)
+    idx = {a: k for k, a in enumerate(addrs)}
+    for a in addrs:
+        i = fn.insns[a]
+        m = i.mnemonic.replace(".w", "")
+        if m in gen_band.IT_MNS:
+            n = len(m) - 1
+            arms = []
+            for k in range(1, n + 1):
+                if idx[a] + k < len(addrs):
+                    arms.append(fn.insns[addrs[idx[a] + k]])
+            yield a, arms
+
+
+def scan_it():
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    promoted = [a for a, fn in sorted(LED.items())
+                if (fn.get("c_conversion") or {}).get("form")
+                in ("C-semantic", "C-byte")]
+    affected, it_bearing, undecodable = [], [], []
+    for addr_s in promoted:
+        addr = int(addr_s, 16)
+        span = span_of(addr_s)
+        try:
+            fn = gen_band.Func(addr, span, md, lo=LO.get(addr_s))
+        except Exception as e:
+            undecodable.append((addr_s, str(e)))
+            continue
+        blocks = list(it_blocks(fn))
+        if not blocks:
+            continue
+        it_bearing.append(addr_s)
+        for it_addr, arms in blocks:
+            if any(_eff_sets_flags(fn, arm) for arm in arms[:-1]):
+                affected.append({
+                    "address": addr_s,
+                    "it_block": f"0x{it_addr:08x}",
+                    "flag_arm": f"0x{next(arm.address for arm in arms[:-1] if _eff_sets_flags(fn, arm)):08x}",
+                })
+                break
+    print(json.dumps({"promoted_scanned": len(promoted),
+                      "it_bearing": it_bearing,
+                      "affected": affected,
+                      "undecodable": undecodable}, indent=1))
+
+
+def cases_08200e04():
+    """0x08200e04 (span 576): DW base ladder 27/36, mining
+    +1. The uncovered chain hangs off block 0x08200eca with
+    r7 == 0 (r7 = a2): -> ef8 (ext_081ff740 on a frame
+    buffer) -> cbz f3a / else f06 -> f10 -> the f32/f16
+    counted loop -> f38. Gates: byte[P1] >= a0 at entry
+    (P1 = word[0x14231f4c], poked to scratch); the
+    ext_0822002c result must be exactly 2 — otherwise block
+    0x08200e4c runs and clobbers byte[P2] with r4, forcing
+    the e74 compare equal and the fc4/bhs exit; fp =
+    ext_08221b84 modelled 0x41 so the e7e arithmetic leaves
+    fp = 0 and the loop count [sp+0x10] = byte[P1+1] = 7.
+    ext_081ff740's three calls (e7e, eca, ef8) take the
+    spec list in order. Block 0x0820103c: byte[P2] < r4 at
+    e74 (P2 = word[0x14231f50], poked; the ==2 path skips
+    the clobber) -> fc8 -> fda with sl = a3 = 1 -> fee ->
+    ffa -> ext_0820c214 == 0 -> cbz."""
+    import struct as _st
+    S = ae2.VMA_SCRATCH
+    P1V, P2V = 0x14231F4C, 0x14231F50
+    OBJ, OBJ2, A1 = S + 0x2000, S + 0x2800, S + 0x3000
+
+    def mk(a0, a3, cm, b0=0, b1=7, p2=3, seed=37001):
+        base = {0x08221B84: [0x41], 0x081FF2DC: [0],
+                0x0822002C: [2]}
+        base.update(cm or {})
+        return vdw._case(
+            vdw._regs(a0, A1, 0, a3), seed=seed, call_model=base,
+            pokes={P1V: _st.pack("<I", OBJ),
+                   P2V: _st.pack("<I", OBJ2)},
+            scratch=vdw.scr_with(vdw.B(OBJ - S, b0),
+                                 vdw.B(OBJ - S + 1, b1),
+                                 vdw.B(OBJ2 - S, p2)))
+
+    out = []
+    out.append(mk(0, 0, {0x081FF740: [0, 0, 0]}))       # f3a path
+    out.append(mk(0, 0, {0x081FF740: [0, 0, 5]},
+                  seed=37002))                          # f06 path
+    out.append(mk(0xFF, 1, {0x0820C214: [0]}, b0=0xFF,
+                  seed=37003))                          # 0x0820103c
+    return out
+
+
+def cases_08252600_r3():
+    """0x08252600 round 3 (on top of DR's rounds 1-2): the
+    remaining blocks are the per-message case bodies, each
+    gated on field state of the object ext_081f424a returns.
+    Sweep the dispatch set x several found-object contents
+    patterns (zero, ones, graded, three seeded-random), both
+    byte gates for a subset. The DR builder's FND layout
+    (S+0x3800) and message layout are reused."""
+    import random as _r
+    S = ae2.VMA_SCRATCH
+    OBJ, AUX1, AUX2, FND = S + 0x2000, S + 0x2800, S + 0x3000, \
+        S + 0x3800
+    out = []
+    seed = 38001
+    hws = (0x2C15, 0x2C16, 0x2C17, 0x2C18, 0x2C40, 0x2C7F,
+           0x2C80, 0x2C81, 0x2C82, 0x2C83, 0x2C84, 0x2C85)
+
+    def pattern(k):
+        if k == 0:
+            return bytes(0x100)
+        if k == 1:
+            return b"\xff" * 0x100
+        if k == 2:
+            return bytes((i * 7 + 3) & 0xFF for i in range(0x100))
+        rng = _r.Random(9000 + k)
+        return bytes(rng.randrange(256) for _ in range(0x100))
+
+    for hw in hws:
+        for k in range(6):
+            scr = bytearray(0x10000)
+            scr[OBJ - S + 1] = 0x5A
+            scr[OBJ - S + 4:OBJ - S + 6] = hw.to_bytes(2, "little")
+            scr[FND - S:FND - S + 0x100] = pattern(k)
+            out.append(vdw._case(
+                vdw._regs(OBJ, AUX1, AUX2, 0), seed=seed,
+                call_model={0x081F424A: [FND]},
+                scratch=bytes(scr)))
+            seed += 1
+    for hw in (0x2C15, 0x2C17, 0x2C80, 0x2C83):
+        for k in (0, 3):
+            scr = bytearray(0x10000)
+            scr[OBJ - S + 1] = 0x5C
+            scr[OBJ - S + 4:OBJ - S + 6] = hw.to_bytes(2, "little")
+            scr[FND - S:FND - S + 0x100] = pattern(k)
+            out.append(vdw._case(
+                vdw._regs(OBJ, AUX1, AUX2, 0), seed=seed,
+                call_model={0x081F424A: [FND]},
+                scratch=bytes(scr)))
+            seed += 1
+    return out
+
+
+DY_BUILDERS = {"0x08200e04": cases_08200e04,
+               "0x08252600": lambda: vdr.BUILDERS["0x08252600"]()
+               + cases_08252600_r3()}
+BUILDERS.update(DY_BUILDERS)
+
+
+def cases_081d9428():
+    """0x081d9428 (span 614): command-code dispatcher + self-
+    armed poll loop (RESULTS-DZ §2). One case per dispatch
+    arm: a0 = command code, a3 = 1 (enter the dispatch); the
+    environment model (ENV_MODEL, merged under each case's own
+    model) clears the armed flag at the first ext_081d9250
+    yield, so the poll loop exits on its second check.
+    ext_081d6c00's first return steers the r6 gate (<= K =
+    0x2615F: the 0x2202/0x2402/0x2702 commands take the r6=1
+    path; > K: the 0x081d9498 r6=0 arm). The delayed case
+    keeps the flag armed for 1000 yields so the sl == 1000
+    reporting path (0x081d9666..9680) executes before the
+    clear lands."""
+    S = ae2.VMA_SCRATCH
+    A1, A2 = S + 0x2000, S + 0x2800
+    CLEAR = {"ret": 0,
+             "abs_writes": [(G_081D9428 + 0x108, b"\x00" * 8)]}
+
+    def cm(first_ret, delayed=False):
+        y = ([{"ret": 0}] * 1000 + [CLEAR]) if delayed else [CLEAR]
+        return {0x081D6C00: [first_ret, 0],
+                0x081D6B70: [0],
+                0x081D92F8: [0],
+                0x081D9250: y,
+                0x08309260: [0],
+                0x081E0CC4: [0],
+                0x08267E20: [0]}
+
+    out = []
+    seed = 39001
+    arms = [0x2202, 0x2402, 0x2702,
+            0x0010,
+            0x0027, 0x0028,
+            0x0200, 0x0201, 0x2201, 0x2203,
+            0x0300, 0x0301, 0x0308, 0x0309,
+            0x0400, 0x0401, 0x0407, 0x0408,
+            0x0600, 0x0601, 0x0620,
+            0x0700, 0x0701, 0x0780, 0x0781,
+            0x0D05,
+            0x2302, 0x2303, 0x2401, 0x2403,
+            0x2602, 0x2603, 0x2701, 0x2703,
+            0x2782, 0x2783,
+            0x1000]
+    for a0 in arms:
+        out.append(vdw._case(vdw._regs(a0, A1, A2, 1), seed=seed,
+                             call_model=cm(0)))
+        seed += 1
+    out.append(vdw._case(vdw._regs(0x2202, A1, A2, 1), seed=seed,
+                         call_model=cm(0x2615F + 1)))   # r6=0 gate
+    seed += 1
+    out.append(vdw._case(vdw._regs(0x2202, A1, A2, 0), seed=seed,
+                         call_model=cm(0)))             # a3 == 0
+    seed += 1
+    out.append(vdw._case(vdw._regs(0x0028, A1, A2, 1), seed=seed,
+                         call_model=cm(0, delayed=True)))
+    return out
+
+
+def cases_0834328e():
+    """0x0834328e (span 16): delay loop over the environment
+    counter at [r0+0x18] (RESULTS-DZ §2). env_advance models
+    the free-running counter; step 1 with small limits makes
+    the final counter value an exact read-count check on both
+    sides."""
+    S = ae2.VMA_SCRATCH
+    OBJ = S + 0x2000
+    out = []
+    seed = 39501
+    for a1, step in ((0, 1), (1, 1), (5, 1), (1000, 1),
+                     (0x100000, 1 << 10)):
+        out.append(dict(
+            vdw._case(vdw._regs(OBJ, a1, 0, 0), seed=seed),
+            env_advance={"addr": OBJ + 0x18, "step": step}))
+        seed += 1
+    return out
+
+
+DZ_BUILDERS = {"0x081d9428": cases_081d9428,
+               "0x0834328e": cases_0834328e}
+BUILDERS.update(DZ_BUILDERS)
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run":
+        sc = None
+        if "--std-cap" in sys.argv:
+            sc = int(sys.argv[sys.argv.index("--std-cap") + 1])
+        if "--mine" in sys.argv:
+            MINE.add(sys.argv[2])
+        run_unit(sys.argv[2], bespoke="--no-bespoke" not in sys.argv,
+                 std_cap=sc)
+    elif sys.argv[1] == "scan-it":
+        scan_it()

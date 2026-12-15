@@ -153,7 +153,8 @@ def _seeded_window(wbase: int, wsize: int, case: int) -> bytes:
 
 
 def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
-             zero_ram: bool = False, cap: int = 40000, lo: int = None):
+             zero_ram: bool = False, cap: int = 40000, lo: int = None,
+             call_model=None, env_advance=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -206,13 +207,38 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     # (a wrapper entry whose body tail-branches below addr);
     # execution in [lo, addr) is in-function, not a callee.
     span_lo, span_hi = (addr if lo is None else lo), addr + len(code)
+    calls = {}
 
     def chook(uc, address, size, _):
         if span_lo <= address < span_hi or \
                 VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return
         # execution left the function body: abstract the callee —
-        # resume at the return address with registers unchanged
+        # resume at the return address with registers unchanged.
+        # Task DZ: an opt-in call_model (default None — the pure
+        # abstraction above) may give a modelled callee a return
+        # value and memory side effects, with verify_dn.dn_run's
+        # dict-spec semantics ({"ret", "writes", "abs_writes"});
+        # it models the ENVIRONMENT around the function (e.g. the
+        # peer that clears a poll flag), identically for original
+        # and candidate.
+        if call_model:
+            key = address if address in call_model else \
+                ("indirect" if "indirect" in call_model else None)
+            if key is not None:
+                vals = call_model[key]
+                n = calls.get(key, 0)
+                calls[key] = n + 1
+                spec = vals[min(n, len(vals) - 1)]
+                if isinstance(spec, dict):
+                    for regidx, off, data in spec.get("writes", []):
+                        base = uc.reg_read(reg_ids[regidx])
+                        uc.mem_write(base + off, data)
+                    for aaddr, data in spec.get("abs_writes", []):
+                        uc.mem_write(aaddr, data)
+                    uc.reg_write(UC_ARM_REG_R0, spec.get("ret", 0))
+                else:
+                    uc.reg_write(UC_ARM_REG_R0, spec)
         uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
 
     uc.hook_add(UC_HOOK_CODE, chook)
@@ -220,6 +246,30 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
                UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
                UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
                UC_ARM_REG_R12]
+    if env_advance is not None:
+        # Task DZ: env_advance = (regidx, off, step) — the word
+        # at [regs_in[regidx] + off] is a free-running counter
+        # owned by the environment (e.g. func_0834328e's delay
+        # timer); it advances by step on every read of that
+        # word, identically for original and candidate. Without
+        # it the watched word is static and a delay/poll loop
+        # over it can never complete in the model.
+        from unicorn import UC_HOOK_MEM_READ
+        wreg, woff, wstep = env_advance
+        waddr = (regs_in[wreg] + woff) & 0xFFFFFFFF
+
+        def ahook(uc, access, address, size, value, _):
+            if address <= waddr and waddr + 4 <= address + size or \
+                    address == waddr:
+                try:
+                    cur = int.from_bytes(uc.mem_read(waddr, 4),
+                                         "little")
+                    uc.mem_write(waddr, ((cur + wstep) & 0xFFFFFFFF)
+                                 .to_bytes(4, "little"))
+                except UcError:
+                    pass
+
+        uc.hook_add(UC_HOOK_MEM_READ, ahook)
     for rid, val in zip(reg_ids, regs_in):
         uc.reg_write(rid, val)
     sp0 = VMA_STACK + 0x8000
@@ -312,7 +362,8 @@ def frame_delta_explains(o, c, cmp_regs):
 
 def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                        returns_value: bool = True, cap: int = 40000,
-                       lo: int = None, relativize_frame: bool = False):
+                       lo: int = None, relativize_frame: bool = False,
+                       call_model=None, env_advance=None):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
     Compares AAPCS-observable state only (see model note above).
     cap: per-case instruction cap (Task DW: the default 40000 is
@@ -351,12 +402,16 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                 else:
                     regs.append(VMA_SCRATCH + rng.randrange(0, 0x1000))
         o, oerr, _ = _run_vma(orig, addr, regs, scratch, case,
-                              zero_ram=zero_ram, cap=cap, lo=lo)
+                              zero_ram=zero_ram, cap=cap, lo=lo,
+                              call_model=call_model,
+                              env_advance=env_advance)
         if o is None:
             skipped += 1
             continue
         c, cerr, _ = _run_vma(cand, addr, regs, scratch, case,
-                              zero_ram=zero_ram, cap=cap, lo=lo)
+                              zero_ram=zero_ram, cap=cap, lo=lo,
+                              call_model=call_model,
+                              env_advance=env_advance)
         if c is None:
             return "INCONCLUSIVE", \
                 f"candidate {cerr} where original completed (case {case})"
@@ -396,6 +451,17 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                     "(Task DY compare rule: every difference a "
                     "stack-window pointer translated by one "
                     "constant delta)")
+    if call_model:
+        rel_note += ("; environment call model active for "
+                     f"{sorted(hex(a) for a in call_model)} "
+                     "(Task DZ: modelled callee return values + "
+                     "side effects, identical for both sides)")
+    if env_advance is not None:
+        rel_note += ("; environment advance model active "
+                     f"(Task DZ: word at [r{env_advance[0]}+"
+                     f"0x{env_advance[1]:x}] += "
+                     f"0x{env_advance[2]:x} per read, identical "
+                     "for both sides)")
     return "PASS", f"{compared} seeded input cases ({skipped} skipped): " \
                    "registers + non-stack memory writes identical " \
                    f"(callee-stub model); {stack_note}{rel_note}"

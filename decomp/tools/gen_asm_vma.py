@@ -537,7 +537,11 @@ def priority_order():
     for sub, items in tags["subsystems"].items():
         for it in items:
             groups.setdefault(int(it["address"], 16), set()).add(sub)
-    led = json.loads(P.LEDGER.read_text())["functions"]
+    # Task DZ: the ledger's top level IS the address-keyed row
+    # mapping (the old {"functions": {...}} wrapper is gone);
+    # rows still carry "tier" — same fix class as Task DV's
+    # build_segment reader.
+    led = json.loads(P.LEDGER.read_text())
 
     def group_of(subs):
         if subs & {"rho-role-switch", "bt-connection-manager"}:

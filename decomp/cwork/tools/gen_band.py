@@ -573,28 +573,36 @@ def cond_expr(cc, p="f"):
 # ---------------------------------------------------------------- SIM backend
 
 FRAME_PAD = 1024
+# Task DZ: the helpers MUST inline at every call site. At -Os
+# GCC otherwise emits out-of-line clones (sh_lsl.constprop.0) as
+# separate .text.* sections; the candidate extraction returns
+# only the function's own section, so a call to a clone lands
+# past the candidate blob and the harness's callee abstraction
+# silently no-ops it (the func_082b506c case-104 FAIL, see
+# RESULTS-DZ §1). cprobe's extraction tripwires now also raise
+# if any candidate still branches into an orphan section.
 HELPERS = """
 static int _shc;
-static inline uint32_t sh_lsl(uint32_t v, uint32_t n)
+static inline __attribute__((always_inline)) uint32_t sh_lsl(uint32_t v, uint32_t n)
 {   n &= 0xFFu;
     if (n == 0) { _shc = -1; return v; }
     if (n < 32) { _shc = (int)((v >> (32 - n)) & 1u); return v << n; }
     if (n == 32) { _shc = (int)(v & 1u); return 0; }
     _shc = 0; return 0; }
-static inline uint32_t sh_lsr(uint32_t v, uint32_t n)
+static inline __attribute__((always_inline)) uint32_t sh_lsr(uint32_t v, uint32_t n)
 {   n &= 0xFFu;
     if (n == 0) { _shc = -1; return v; }
     if (n < 32) { _shc = (int)((v >> (n - 1)) & 1u); return v >> n; }
     if (n == 32) { _shc = (int)((v >> 31) & 1u); return 0; }
     _shc = 0; return 0; }
-static inline uint32_t sh_asr(uint32_t v, uint32_t n)
+static inline __attribute__((always_inline)) uint32_t sh_asr(uint32_t v, uint32_t n)
 {   n &= 0xFFu;
     if (n == 0) { _shc = -1; return (uint32_t)(int32_t)v; }
     if (n < 32) { _shc = (int)(((int32_t)v >> (n - 1)) & 1); return (uint32_t)((int32_t)v >> n); }
     _shc = (int)((v >> 31) & 1u); return (uint32_t)((int32_t)v >> 31); }
-static inline uint32_t sh_rrx(uint32_t v, uint32_t c)
+static inline __attribute__((always_inline)) uint32_t sh_rrx(uint32_t v, uint32_t c)
 {   _shc = (int)(v & 1u); return (c << 31) | (v >> 1); }
-static inline uint32_t sh_ror(uint32_t v, uint32_t n)
+static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_t n)
 {   uint32_t m;
     n &= 0xFFu;
     if (n == 0) { _shc = -1; return v; }

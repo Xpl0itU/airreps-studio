@@ -38,6 +38,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -104,6 +105,104 @@ def compile_obj(cfg, src: Path, opt: str, tag: str) -> Path:
     return obj
 
 
+# ---------------------------------------------------------- Task DZ tripwire
+#
+# Root cause of the func_082b506c case-104 FAIL (RESULTS-DZ §1):
+# with -ffunction-sections, GCC may emit an out-of-line clone of
+# a render helper (e.g. sh_lsl.constprop.0) as its OWN .text.*
+# section and call it from the candidate body. The extraction
+# paths below return only .text.<symbol>, so the clone's body is
+# dropped while its call sites remain; in the harness the call
+# lands just past the candidate blob and the callee-abstraction
+# hook silently replaces it with a no-op (registers unchanged),
+# corrupting the executed candidate. The gen_band helpers are
+# now always_inline (the fix), and these checks make the hazard
+# loud if it ever recurs: a candidate whose extracted section
+# branches or relocates into any OTHER section defined by its
+# own object is a tooling error, never a silent wrong verdict.
+
+def _readelf(cfg):
+    nm = cfg["nm"]
+    if nm.endswith("nm"):
+        cand = nm[:-2] + "readelf"
+        if Path(cand).exists() or shutil.which(cand):
+            return cand
+    for name in ("llvm-readelf", "arm-none-eabi-readelf"):
+        w = shutil.which(name)
+        if w:
+            return w
+    raise RuntimeError("no readelf available for the Task DZ "
+                       "orphan-section tripwire")
+
+
+def _check_obj_orphans(cfg, obj: Path, symbol: str):
+    """Object-mode check: .text.<symbol>'s relocations must not
+    reference any other text symbol defined by the same object
+    (undefined ext_* symbols are the designed callee surface)."""
+    r = subprocess.run([cfg["nm"], str(obj)], capture_output=True,
+                       text=True)
+    defined = set()
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[-2] in ("t", "T"):
+            defined.add(parts[-1])
+    defined.discard(symbol)
+    if not defined:
+        return
+    r = subprocess.run([_readelf(cfg), "-r", "-W", str(obj)],
+                       capture_output=True, text=True)
+    cur = None
+    for line in r.stdout.splitlines():
+        m = re.search(r"Relocation section '([^']+)'", line)
+        if m:
+            cur = m.group(1)
+            continue
+        if cur and (cur.endswith(f".text.{symbol}")
+                    or cur in (".rel.text", ".rela.text")):
+            parts = line.split()
+            if len(parts) >= 5 and parts[4] in defined:
+                raise RuntimeError(
+                    f"candidate {symbol} calls into orphan section "
+                    f"symbol {parts[4]} (out-of-line helper clone "
+                    f"dropped by extraction — Task DZ tripwire)")
+
+
+def _check_vma_orphans(cfg, elf: Path, symbol: str, addr: int,
+                       data: bytes):
+    """VMA-mode check: no branch/call in the extracted bytes may
+    target any other PROGBITS .text.* section the linker placed
+    (orphan helper clones land immediately after the function)."""
+    r = subprocess.run([_readelf(cfg), "-S", "-W", str(elf)],
+                       capture_output=True, text=True)
+    orphans = []
+    for line in r.stdout.splitlines():
+        m = re.search(r"\]\s+(\.text\.\S+)\s+PROGBITS\s+"
+                      r"([0-9a-f]+)\s+[0-9a-f]+\s+([0-9a-f]+)", line)
+        if m and m.group(1) != f".text.{symbol}":
+            lo = int(m.group(2), 16)
+            orphans.append((m.group(1), lo, lo + int(m.group(3), 16)))
+    if not orphans:
+        return
+    from capstone import (Cs, CS_ARCH_ARM, CS_MODE_THUMB,
+                          CS_MODE_MCLASS, CS_GRP_JUMP, CS_GRP_CALL)
+    from capstone.arm import ARM_OP_IMM
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    for insn in md.disasm(data, addr):
+        if not (set(insn.groups) & {CS_GRP_JUMP, CS_GRP_CALL}):
+            continue
+        for op in insn.operands:
+            if op.type == ARM_OP_IMM:
+                for name, lo, hi in orphans:
+                    if lo <= op.imm < hi:
+                        raise RuntimeError(
+                            f"candidate {symbol} branches into "
+                            f"orphan section {name} at "
+                            f"0x{op.imm:08x} (out-of-line helper "
+                            f"clone dropped by extraction — "
+                            f"Task DZ tripwire)")
+
+
 def section_bytes(cfg, obj: Path, symbol: str, tag: str) -> bytes:
     out = BUILD / f"{tag}.bin"
     run([cfg["objcopy"], "-O", "binary", f"--only-section=.text.{symbol}",
@@ -114,6 +213,7 @@ def section_bytes(cfg, obj: Path, symbol: str, tag: str) -> bytes:
         # section does not exist (wrong symbol name in the source);
         # that is a tooling error, not a 0-byte candidate.
         raise RuntimeError(f"section .text.{symbol} empty/not found in object")
+    _check_obj_orphans(cfg, obj, symbol)
     return data
 
 
@@ -143,6 +243,7 @@ def vma_bytes(cfg, obj: Path, symbol: str, addr: int, span: int, tag: str) -> by
     # AE2 fix: a length mismatch is a byte-compare FAIL with a
     # classification, not a tool error — return the bytes and let
     # the caller record cand_len + class.
+    _check_vma_orphans(cfg, elf, symbol, addr, data)
     return data
 
 

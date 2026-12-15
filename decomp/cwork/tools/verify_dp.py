@@ -137,6 +137,10 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
                     for regidx, off, data in spec.get("writes", []):
                         b = uc.reg_read(reg_ids[regidx])
                         uc.mem_write(b + off, data)
+                    # Task DZ: absolute-address side effects
+                    # (see verify_dn.dn_run's note).
+                    for aaddr, data in spec.get("abs_writes", []):
+                        uc.mem_write(aaddr, data)
                     uc.reg_write(UC_ARM_REG_R0, spec.get("ret", 0))
                 else:
                     uc.reg_write(UC_ARM_REG_R0, spec)
@@ -170,7 +174,7 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                pokes=None, call_model=None, hit=None, cap=40000,
-               lo=None):
+               lo=None, env_advance=None):
     """vdn.dn_run twin with a configurable instruction cap.
     Task DP item 1 root cause: DO's 'candidate did not return'
     cases are cap artefacts — the originals return at
@@ -264,6 +268,10 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                     for regidx, off, data in spec.get("writes", []):
                         b = uc.reg_read(reg_ids[regidx])
                         uc.mem_write(b + off, data)
+                    # Task DZ: absolute-address side effects
+                    # (see verify_dn.dn_run's note).
+                    for aaddr, data in spec.get("abs_writes", []):
+                        uc.mem_write(aaddr, data)
                     uc.reg_write(UC_ARM_REG_R0, spec.get("ret", 0))
                 else:
                     uc.reg_write(UC_ARM_REG_R0, spec)
@@ -276,6 +284,25 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
                UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10,
                UC_ARM_REG_R11, UC_ARM_REG_R12]
+    if env_advance is not None:
+        # Task DZ: env_advance = {"addr", "step"} (see
+        # verify_dn.dn_run's note).
+        from unicorn import UC_HOOK_MEM_READ
+        waddr = env_advance["addr"] & 0xFFFFFFFF
+        wstep = env_advance["step"]
+
+        def ahook(uc, access, address, size, value, _):
+            if address <= waddr and waddr + 4 <= address + size or \
+                    address == waddr:
+                try:
+                    cur = int.from_bytes(uc.mem_read(waddr, 4),
+                                         "little")
+                    uc.mem_write(waddr, ((cur + wstep) & 0xFFFFFFFF)
+                                 .to_bytes(4, "little"))
+                except UcError:
+                    pass
+
+        uc.hook_add(UC_HOOK_MEM_READ, ahook)
     for rid, val in zip(reg_ids, regs_in):
         uc.reg_write(rid, val)
     uc.reg_write(UC_ARM_REG_SP, ae2.VMA_STACK + 0x8000)
