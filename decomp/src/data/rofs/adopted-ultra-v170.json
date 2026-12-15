@@ -1,0 +1,378 @@
+{
+ "comment": "Adopted ULTRA v1.7.0 chime set \u2014 DATA adopted under the maintainer's adoption rule (2026-12-15: ULTRA deltas, code and data, are adopted by default; proven in-house work wins conflicts). These are the reference firmware's prompt sounds, carried as committed data files next to this record and consumed by decomp/tools/rofs_build.py. Provenance is part of the record: source package, its hashes (catalogue \u00a714.0), and a SHA-256 per file, all re-verified on every build. NOT adopted: YFY_NT_Slide_Up.mp3 (our own synthesised up-click) and the two prompt tables (generated in-tree from prompt-tables.json; they byte-match the reference tables, verified by the build). The non-audio ROFS contents (ui.lz4, ui.nvr, vpConfig.bin) are identical between stock and the reference and stay stock.",
+ "adopted_from": {
+  "package": "V310.1.865.10_ultra_v170_fota.bin",
+  "package_sha256": "a850748433a7964193827d4a6d7c744f2268cc19f2bb91d478219970c91ad252",
+  "version_tag": "V310.1.865.10.ULTRA.v1.7.0",
+  "rofs_segment_sha256": "b35fefee1f0e331f6d7f15c7e66da4100707d0816d1f22da52c1f0067d41dd7a",
+  "catalogue": "docs/ultra-delta-catalogue.md \u00a714.0, \u00a714.5, \u00a714.8"
+ },
+ "files": [
+  {
+   "name": "Doorbell.mp3",
+   "rid": "0xf4",
+   "size": 11328,
+   "sha256": "af65725705e07e44810b9b94e97d34fa43ab2db3f30ad5d01751f718a0c13a3a",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 59,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "Double.mp3",
+   "rid": "0xf5",
+   "size": 1619,
+   "sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 16,
+   "id3_tag": true,
+   "vs_stock": "identical-to-stock"
+  },
+  {
+   "name": "Failed.mp3",
+   "rid": "0xf6",
+   "size": 4992,
+   "sha256": "7ae0a8e25000c2f73fb21f48cee8aaee83d9af7c4e5a811d3c4d96fae9a7b8d3",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 26,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "Pressed.mp3",
+   "rid": "0xfb",
+   "size": 851,
+   "sha256": "8b0ef91b97d4fe6fd0cfc77c203082870ab3c3ec6bc82b733874c72f8edb5f38",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 8,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "Successed.mp3",
+   "rid": "0xfc",
+   "size": 2003,
+   "sha256": "21d644a1bce9a843af9b9c9f689f24392ee8fe9e9511c9b6df6a08b7c198482b",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 20,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "Twc_Incoming_Call.mp3",
+   "rid": "0xfd",
+   "size": 1713,
+   "sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 16,
+   "id3_tag": true,
+   "vs_stock": "identical-to-stock"
+  },
+  {
+   "name": "YFY_Gyro_Action_Accept.mp3",
+   "rid": "0xf0",
+   "size": 4506,
+   "sha256": "e8e659203bb53ab363e09808d61ed501463aa18128ae9e913e5f70d6bdcfaccd",
+   "bitrate_kbps": [
+    32,
+    40
+   ],
+   "sample_rate_hz": 24000,
+   "frames": 43,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_Gyro_Action_Reject.mp3",
+   "rid": "0xf1",
+   "size": 3470,
+   "sha256": "fea0fff7bcdaa2f8ea78a581767a837fcb52997fa5bc094e481d7666b34e5f13",
+   "bitrate_kbps": [
+    32,
+    40
+   ],
+   "sample_rate_hz": 24000,
+   "frames": 33,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Connect_or_InEar.mp3",
+   "rid": "0xf2",
+   "size": 10248,
+   "sha256": "174c533c171d39712fb09b4d89630c38cb40c6ab643bf5c4b1019b90594ccecb",
+   "bitrate_kbps": [
+    56
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 61,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Disconnected.mp3",
+   "rid": "0xf3",
+   "size": 9912,
+   "sha256": "3c21ad1513b04ff5a36bbad81155e969235cabab06b4f78ed4a990e466591000",
+   "bitrate_kbps": [
+    56
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 59,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Game_Off.mp3",
+   "rid": "0xff",
+   "size": 4057,
+   "sha256": "53eff5a7534374e1ae8781dafecf69cd597b6d0fefc00e482710a7376333e131",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 42,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Game_On.mp3",
+   "rid": "0x100",
+   "size": 3577,
+   "sha256": "f09587e8c91d80b129ba1a6bc4bbef4aa5f25d87290d97ab7706788120689d5d",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 37,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Incoming_Call.mp3",
+   "rid": "0x101",
+   "size": 6265,
+   "sha256": "f246c4f8dfe9f064825227839cce14553602293a9132b3d3db3260dd50c474e4",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 65,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Low_Bat.mp3",
+   "rid": "0x102",
+   "size": 9216,
+   "sha256": "3edd21eee0534c3093876982c77b22abc893399998ffee692629a12000aa6341",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 48,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Noise_Adaptive.mp3",
+   "rid": "0x103",
+   "size": 10752,
+   "sha256": "fbd1c3eb7ad49f44c35211f09ec5bc5e637e30cd4ee549b4bbdff2cf2d6e84ce",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 56,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Noise_Anc_Off.mp3",
+   "rid": "0x104",
+   "size": 8256,
+   "sha256": "86d86cbe3de07393c3422eff58a72fad192b21316fd1c0933aac1c1d92576f20",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 43,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Noise_Anc_On.mp3",
+   "rid": "0x105",
+   "size": 8448,
+   "sha256": "f6bc05d4e3421268677cabbe2589871e9e2d75a7cfea0014cbd0f3c4a03fcd48",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 44,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Noise_Trans.mp3",
+   "rid": "0x106",
+   "size": 7344,
+   "sha256": "3320b4c71bb753b1309452d6283235be41f871f84d64e5e26fa94b7723a89166",
+   "bitrate_kbps": [
+    48
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 51,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Slide_Max.mp3",
+   "rid": "0x107",
+   "size": 2400,
+   "sha256": "660ed0e7c167eff22f361a97fa9cebaa0ab9fe3e18e9bdfafb315b58aab1521d",
+   "bitrate_kbps": [
+    80
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 10,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Slide_Min.mp3",
+   "rid": "0x108",
+   "size": 2400,
+   "sha256": "d930bbd4d380391f60574bf3e926b96e55319edfd1368cace0207d3f198ceaee",
+   "bitrate_kbps": [
+    80
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 10,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Slide_Normal.mp3",
+   "rid": "0x109",
+   "size": 2400,
+   "sha256": "4972b89f16ae9a511093f28de551b5c048a871342f0f50a87d80e8a10140e4e9",
+   "bitrate_kbps": [
+    80
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 10,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Touch_Down.mp3",
+   "rid": "0x10a",
+   "size": 2304,
+   "sha256": "5cb91e35de616ac74b41858e6ef4e1cd6a0a0caea3a67ad0c1e43e22542952ff",
+   "bitrate_kbps": [
+    128
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 6,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Touch_Down_And_Up.mp3",
+   "rid": "0x10b",
+   "size": 3481,
+   "sha256": "f00e6ee87a397c474c93e8ab531a37372cc9aa8d0256cbaaa0aeb3eab043f355",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 18,
+   "id3_tag": true,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "YFY_NT_Touch_Up.mp3",
+   "rid": "0x10c",
+   "size": 1536,
+   "sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0",
+   "bitrate_kbps": [
+    128
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 4,
+   "id3_tag": false,
+   "vs_stock": "identical-to-stock"
+  },
+  {
+   "name": "leakage-detection.mp3",
+   "rid": "0xf7",
+   "size": 28320,
+   "sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 295,
+   "id3_tag": false,
+   "vs_stock": "identical-to-stock"
+  },
+  {
+   "name": "mic-close-16kHz-16bit.mp3",
+   "rid": "0xf8",
+   "size": 3648,
+   "sha256": "2a133558222deb4fce29107a927e875348eca068b45c51f833049704e0bc8d44",
+   "bitrate_kbps": [
+    64
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 19,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "mic-open-16kHz-16bit.mp3",
+   "rid": "0xf9",
+   "size": 1920,
+   "sha256": "ce426ed5b65d4ee89e062ccc5d710b5c78f9cd4621fbc22fac4a6780982da3f1",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 20,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  },
+  {
+   "name": "not-connected-16k-16bit.mp3",
+   "rid": "0xfa",
+   "size": 7488,
+   "sha256": "d7babee67e6f7f6c0e9a9974b6a6375de2ce63e04fda4e3c0792bed14a620123",
+   "bitrate_kbps": [
+    32
+   ],
+   "sample_rate_hz": 48000,
+   "frames": 78,
+   "id3_tag": false,
+   "vs_stock": "replaces-stock"
+  }
+ ]
+}

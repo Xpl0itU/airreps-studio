@@ -57,6 +57,30 @@ mp_aws_rx_trampoline:
     ldr     r3, .Laws_resume
     bx      r3
 
+/* Entry from the record-modify function's stock record-read call
+ * (catalogue §14.4 hooks): the stock read takes (addr, out, len) in
+ * r0-r2 and ignores the rest; the caller keeps its field selector in
+ * r4 and the new-value pointer in r5. The C hook takes the selector
+ * as its 4th argument (r3) and the value pointer as its 5th (stack)
+ * argument — the pushed r5 slot is exactly that stack slot. */
+.thumb_func
+.global mp_lk_read_trampoline
+mp_lk_read_trampoline:
+    push    {r5, lr}
+    mov     r3, r4
+    bl      mp_lk_read_hook
+    pop     {r5, pc}
+
+/* Entry from the record get function's stock byte-getter call: the
+ * caller keeps the record address in r4; the stock getter ignores
+ * its r1, the C hook takes the address there. Tail branch: the hook
+ * returns directly to the get function. */
+.thumb_func
+.global mp_lk_getter_trampoline
+mp_lk_getter_trampoline:
+    mov     r1, r4
+    b.w     mp_lk_getter_hook
+
 .align 2
 .Lfree_exit:   .word AACP_FREE_EXIT
 .Lunk_resume:  .word AACP_UNK_RESUME

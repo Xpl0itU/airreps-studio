@@ -2,41 +2,55 @@
 """ROFS assembly for the custom build — our own data segment.
 
 The ROFS segment of the custom firmware is assembled here (the M4
-assembly step for ROFS) from exactly two inputs:
+assembly step for ROFS) from exactly three inputs:
 
   * the STOCK segment's entry records and the contents of every
-    file we do not change (stock is a build input; entry records
-    are kept verbatim except their offset/size fields, which the
-    repack recomputes);
-  * OUR replacement contents for the 16 files the feature set
-    touches, all of which live in the source tree:
-      - 14 chimes/clicks in decomp/src/data/rofs/, synthesised
-        from chime-spec.json by generate_chimes.py (provenance
-        and SHA-256s recorded in that directory's manifest.json,
-        re-verified here on every build), and
+    file no other input replaces (stock is a build input; entry
+    records are kept verbatim except their offset/size fields,
+    which the repack recomputes);
+  * OUR replacement contents, all of which live in the source tree:
+      - the one chime we still generate, YFY_NT_Slide_Up.mp3 in
+        decomp/src/data/rofs/, synthesised from chime-spec.json
+        by generate_chimes.py (provenance and SHA-256 recorded in
+        that directory's manifest.json, re-verified here on every
+        build), and
       - the two voice-prompt tables, generated at build time from
         decomp/src/data/prompt-tables.json (stock entries
-        transcribed in source form + our prompt 0x2E insertion).
+        transcribed in source form + our prompt 0x2E insertion);
+  * the ADOPTED ULTRA v1.7.0 chime set: the reference firmware's
+    28 prompt sounds, carried as committed data files in
+    decomp/src/data/rofs/ under the maintainer's adoption rule
+    (2026-12-15 — ULTRA data deltas adopt by default, proven
+    in-house work wins conflicts). Provenance is recorded in that
+    directory's adopted-ultra-v170.json (source package, its
+    hashes from catalogue §14.0, a SHA-256 per file) and every
+    file is re-verified against it here on every build. No ULTRA
+    package is opened: the adopted data is in-tree, like the rest.
 
 The one structural change vs stock is the added file
 YFY_NT_Slide_Up.mp3 (rid 0x010E, the up-click our directional
 swipe speaks): its entry record is the stock Slide_Normal record
 with rid and name replaced, inserted immediately before
 vpConfig.bin so resource IDs stay sorted — the construction the
-catalogue documents (docs/ultra-delta-catalogue.md §6).
+catalogue documents (docs/ultra-delta-catalogue.md §6). Slide_Up
+stays ours: the reference's own Slide_Up content is NOT adopted.
 
 Repack layout (the firmware's own format, catalogue §6): 16-byte
 header ("ROFS", used, used, count — used = content end rounded up
 to 4 KiB), 72-byte entry records, contents 4-byte aligned, 0xFF
-fill. Nothing here reads a ULTRA segment.
+fill.
 
 Verification built into the assembly (any failure aborts):
   * every generated prompt table, with our inserted entry removed,
     byte-equals the stock table in the stock image (the source
     transcription is faithful; the insertion is the only delta);
-  * every one of our chimes parses as whole MPEG-1 Layer III
-    frames at 48 kHz mono at its specced constant bitrate, with
-    no ID3 tag — the format the prompt player expects;
+  * our generated chime parses as whole MPEG-1 Layer III frames
+    at 48 kHz mono at its specced constant bitrate, with no ID3
+    tag — the format the prompt player expects;
+  * every adopted file byte-matches its provenance record and
+    parses as whole MP3 frames (MPEG-1 or MPEG-2 Layer III, one
+    sample rate, mono, the recorded frame count and bitrate set —
+    the reference's own encodes, two of them 24 kHz VBR);
   * the assembled inventory (rid, name, order) equals the stock
     inventory plus the Slide_Up insertion, and the segment fits
     its bounds.
@@ -100,6 +114,52 @@ def parse_mp3_frames(data):
         i += fsize
     require(i == len(data), "trailing bytes after last frame")
     return frames
+
+
+_BITRATES_V2 = [None, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112,
+                128, 144, 160, None]
+_SR_V2 = [22050, 24000, 16000]
+
+
+def parse_mp3_frames_any(data):
+    """Parse an ADOPTED prompt file: an optional ID3v2 tag, then
+    whole MP3 frames (MPEG-1 or MPEG-2 Layer III — the reference's
+    encodes use both). Returns (frame count, sorted bitrate set,
+    sample rate, id3_present). Raises unless the whole input is
+    the tag plus frames, every frame mono at one sample rate."""
+    off = 0
+    if data.startswith(b"ID3"):
+        require(len(data) >= 10, "truncated ID3 header")
+        size = 0
+        for b in data[6:10]:
+            size = (size << 7) | (b & 0x7F)
+        off = 10 + size + (10 if data[5] & 0x10 else 0)
+    frames, bitrates, rates = 0, set(), set()
+    i = off
+    while i < len(data):
+        require(i + 4 <= len(data), "truncated frame header")
+        require(data[i] == 0xFF and (data[i + 1] & 0xE0) == 0xE0,
+                f"no frame sync at offset {i}")
+        ver = (data[i + 1] >> 3) & 3
+        layer = (data[i + 1] >> 1) & 3
+        bri = (data[i + 2] >> 4) & 0xF
+        sri = (data[i + 2] >> 2) & 3
+        pad = (data[i + 2] >> 1) & 1
+        chan = (data[i + 3] >> 6) & 3
+        require(ver in (2, 3) and layer == 1 and bri not in (0, 15)
+                and sri != 3,
+                f"not an MPEG-1/2 Layer III frame at offset {i}")
+        require(chan == 3, f"not mono at offset {i}")
+        br = (_BITRATES_V1 if ver == 3 else _BITRATES_V2)[bri]
+        sr = (_SR_V1 if ver == 3 else _SR_V2)[sri]
+        i += (144 if ver == 3 else 72) * br * 1000 // sr + pad
+        frames += 1
+        bitrates.add(br)
+        rates.add(sr)
+    require(i == len(data), "trailing bytes after last frame")
+    require(frames > 0, "no frames")
+    require(len(rates) == 1, "mixed sample rates")
+    return frames, sorted(bitrates), rates.pop(), off > 0
 
 
 def verify_chime_format(data, bitrate_kbps, name):
@@ -223,6 +283,34 @@ def our_chime_contents():
     return out
 
 
+def adopted_provenance():
+    """The provenance record for the adopted ULTRA v1.7.0 chime
+    set (decomp/src/data/rofs/adopted-ultra-v170.json)."""
+    return json.loads((ASSETS / "adopted-ultra-v170.json").read_text())
+
+
+def adopted_contents():
+    """Load the adopted chime set, verifying every file against
+    the provenance record (SHA-256) and its recorded MP3 shape
+    (frame count, bitrate set, sample rate, ID3 presence).
+    Returns {file name: bytes}."""
+    prov = adopted_provenance()
+    out = {}
+    for f in prov["files"]:
+        data = (ASSETS / f["name"]).read_bytes()
+        require(hashlib.sha256(data).hexdigest() == f["sha256"],
+                f"{f['name']}: bytes differ from the adopted-set "
+                f"provenance record")
+        require(len(data) == f["size"],
+                f"{f['name']}: size drift vs provenance record")
+        frames, bitrates, rate, id3 = parse_mp3_frames_any(data)
+        require(frames == f["frames"] and bitrates == f["bitrate_kbps"]
+                and rate == f["sample_rate_hz"] and id3 == f["id3_tag"],
+                f"{f['name']}: MP3 shape drift vs provenance record")
+        out[f["name"]] = data
+    return out
+
+
 def build_rofs(stock_raw, bounds):
     """Assemble the custom ROFS segment. stock_raw is the full
     stock raw image; bounds the model's segment bounds. Returns
@@ -235,7 +323,12 @@ def build_rofs(stock_raw, bounds):
                     if name.endswith(b".bin") and b"Config" not in name}
     tables = build_prompt_tables(stock_tables)
     chimes = our_chime_contents()
+    adopted = adopted_contents()
+    require(not (set(adopted) & set(chimes)),
+            "a file is both generated and adopted — the sets must "
+            "stay disjoint (Slide_Up is ours, never adopted)")
     replacements = {name: data for name, (data, _n) in chimes.items()}
+    replacements.update(adopted)
     replacements.update(tables)
 
     files = []

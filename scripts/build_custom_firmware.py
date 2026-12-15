@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Build + audit + manifest for OUR custom firmware — independent
-of the ULTRA firmware (Task AK).
+of the ULTRA firmware in code (Task AK), with ULTRA data adopted
+under the maintainer's adoption rule (2026-12-15).
 
 The maintainer's direction: the custom firmware must not depend on
-the ULTRA firmware — it implements the same changes, but every byte
-of it traces to the STOCK firmware (the baseline input) or to
-source in this repo. ULTRA survives only as a behavioural
-reference in the docs and in non-gating oracle checks; no ULTRA
-package, segment, file content, or byte range is a build input,
-and this build runs to completion with the ULTRA packages absent.
+the ULTRA firmware for code — it implements the same changes, but
+every code byte traces to the STOCK firmware (the baseline input)
+or to source in this repo, and no ULTRA package, segment, or byte
+range is a build input. DATA is the one exception, by the
+maintainer's explicit adoption rule: ULTRA's chime set is adopted
+as committed in-tree data files with a recorded provenance (see
+decomp/src/data/rofs/adopted-ultra-v170.json), so this build still
+runs to completion with the ULTRA packages absent.
 
 What this produces (per model, S865 / S705 / S605):
 
@@ -24,11 +27,12 @@ What this produces (per model, S865 / S705 / S605):
         source defines rewritten (decomp/tools/nvdm_assemble.py,
         driven by decomp/src/data/nvdm-defaults.json);
       - ROFS: assembled by decomp/tools/rofs_build.py — stock
-        entry records and untouched stock contents, our own
-        synthesised chime set (decomp/src/data/rofs/, generated
-        from chime-spec.json), our prompt tables generated from
-        decomp/src/data/prompt-tables.json, and the added
-        Slide_Up prompt;
+        entry records and untouched stock contents, the adopted
+        ULTRA v1.7.0 chime set (committed data files in
+        decomp/src/data/rofs/ with their provenance record), our
+        prompt tables generated from
+        decomp/src/data/prompt-tables.json, and our added
+        Slide_Up prompt (still our own synthesised file);
       - DSP0: stock, byte-identical.
   * a version tag that is plainly ours — the stock tag plus the
     model's own ".CUSTOM" suffix (v2 for S865/S705, v1 for S605's
@@ -65,10 +69,12 @@ no manifest is written):
     SHA-256s == recomputed per-segment SHA-256s; pack/unpack
     round-trips exactly; DSP0 byte-identical to stock; the NVDM
     record set differs from stock in exactly the three name
-    records and the FC06 version record; the ROFS inventory is
-    the stock inventory plus the Slide_Up insertion, and every
-    one of our chime files in the packaged segment passes the
-    MP3 format check.
+    records and the FC06 version record; the ROFS is in exactly
+    the expected state — the stock inventory plus the Slide_Up
+    insertion, every content accounted for as stock, our
+    generated file (format-checked), our prompt tables, or an
+    adopted chime whose SHA-256 matches the provenance record.
+    Any other ROFS divergence fails the audit.
 
 FOTA_KEY_HEX / FOTA_IV_HEX come from the environment (locally:
 source the gitignored fota-keys.env; in CI: Actions secrets).
@@ -112,13 +118,15 @@ import nvdm_assemble as nv  # noqa: E402
 import rofs_build as rb  # noqa: E402
 import unpack_tb  # noqa: E402
 
-TAG_SUFFIX = ".CUSTOM.v2"
+TAG_SUFFIX = ".CUSTOM.v3"
 CHIP = "AB1571AM_Earbuds"
 STATUS_LINE = "Emulator-verified — not tested on real hardware."
 
 # Per-model build parameters. tag_suffix is per model: the suffix
 # counts the model's own custom-build generations — S865/S705 are
-# at v2, S605's first custom build is v1. The manifest's top-level
+# at v3, S605 at v2 (its first custom build was v1). The v3/v2
+# generation adds the §14.4 link-key record counter port and the
+# adopted ULTRA v1.7.0 chime set. The manifest's top-level
 # tagSuffix records the founding models' suffix (TAG_SUFFIX); each
 # model entry's versionTag is the authoritative tag the UI renders.
 MODELS = {
@@ -126,21 +134,21 @@ MODELS = {
         "model_name": "S865",
         "model_id": "pro3-v7-tb",
         "entry_id": "s865-865.10-custom",
-        "tag_suffix": ".CUSTOM.v2",
+        "tag_suffix": ".CUSTOM.v3",
         "nvdm_records": 320,
     },
     "705": {
         "model_name": "S705",
         "model_id": "pro2-v53-tb",
         "entry_id": "s705-705.59-custom",
-        "tag_suffix": ".CUSTOM.v2",
+        "tag_suffix": ".CUSTOM.v3",
         "nvdm_records": 320,
     },
     "605": {
         "model_name": "S605",
         "model_id": "airpods4-v3-tb",
         "entry_id": "s605-605.27-custom",
-        "tag_suffix": ".CUSTOM.v1",
+        "tag_suffix": ".CUSTOM.v2",
         "nvdm_records": 357,
     },
 }
@@ -157,7 +165,7 @@ CHANGES = [
         "items": [
             "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree — promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
             "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue — its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue — its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
-            "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data — see the chime/prompt section below.",
+            "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data — see the chime/prompt section below.",
         ],
     },
     {
@@ -171,11 +179,12 @@ CHANGES = [
         ],
     },
     {
-        "title": "Our own chime and prompt set",
+        "title": "Chime and prompt set — adopted ULTRA v1.7.0 data, our Slide_Up and tables",
         "items": [
-            "The 14 chimes and clicks are synthesised in this repo from the recipes in decomp/src/data/rofs/chime-spec.json (original sine-tone note choices per prompt) and encoded by our own path (generate_chimes.py) in the format the prompt player expects: MPEG-1 Layer III, 48 kHz, mono, constant bitrate, whole frames, silence-padded to a frame boundary with every envelope ending at zero. No audio is copied from any shipped firmware.",
-            "The added YFY_NT_Slide_Up.mp3 (rid 0x010E) is our +1-semitone up-click, the counterpart of the stock down-click the swipe handler speaks for down-swipes.",
-            "The voice-prompt tables (en-US / zh-TW) are generated from decomp/src/data/prompt-tables.json — the stock tables transcribed in source form plus our one insertion: prompt 0x2E, mapped in en-US to the Slide_Up file. The build mechanically verifies the transcription against the stock tables (generated-minus-insertion must byte-equal stock).",
+            "The prompt sounds are the ULTRA v1.7.0 chime set, adopted as DATA under the maintainer's adoption rule (2026-12-15): the 28 prompt files the reference firmware carries, byte-for-byte from its package — 24 of them differ from the stock contents, 4 are byte-identical to stock. Provenance is recorded per file (source package, its SHA-256, a SHA-256 per file) in decomp/src/data/rofs/adopted-ultra-v170.json and re-verified on every build; the manifest carries the same record. This is data adoption only — the ROFS is still assembled by our own builder from stock entry records, and no ULTRA code or segment is a build input.",
+            "The added YFY_NT_Slide_Up.mp3 (rid 0x010E) stays ours: our synthesised +1-semitone up-click (decomp/src/data/rofs/chime-spec.json, generate_chimes.py), the counterpart of the down-click the swipe handler speaks for down-swipes. The reference's own Slide_Up content is not adopted.",
+            "The voice-prompt tables (en-US / zh-TW) stay ours, generated from decomp/src/data/prompt-tables.json — the stock tables transcribed in source form plus our one insertion: prompt 0x2E, mapped in en-US to the Slide_Up file. The build mechanically verifies the transcription against the stock tables (generated-minus-insertion must byte-equal stock); the resulting tables also byte-match the reference firmware's, verified against its package.",
+            "Earlier builds shipped our own synthesised 14-chime set in these slots; it is superseded by the adopted set under the rule above. The synthesis recipes remain in git history.",
         ],
     },
     {
@@ -199,6 +208,16 @@ CHANGES = [
             "The host's ratchet TLV is adopted on provisioning; Ping (0xF0) and Ratchet (0x04) on CID 0x0030 are answered, and unknown opcodes get a proper INVALID_PARAMETERS response instead of silence.",
             "DeleteKeys is scoped per key class (the F3 full-clear behaviour is preserved and verified non-regressed).",
             "A diagnostics build variant (not this build) can mirror provisioning events into a scratch NVKEY ring record for field diagnosis.",
+        ],
+    },
+    {
+        "title": "The reference firmware's v1.7.0 set \u2014 adopted under the maintainer's rule",
+        "items": [
+            "Link-key record counter + checksum (catalogue \u00a714.4), ported into our module as source: two spare bytes at the end of the module's link-key cache now track, for the Apple-vendor peer the stock gates identify, a use counter and a rolling-hash checksum (seed 0x5A, \u00d731) of its 6-byte address. Our read hook at the stock record-modify site rewrites them (counter = the record's presented value + 1, checksum recomputed) in the one case the reference hooks \u2014 the hooked read returning the stock function's 0 code at that site, selector 0, presented value not above the stock count byte \u2014 and our getter hook returns counter \u2212 1 only when the stored checksum still matches the address and the stock count byte has not moved past it. Wired like our other hooks (two BL trampolines per model, stock addresses in airoha_targets.h) and covered by its own harness group: increments on a qualifying read, checksum verifies, a different address is detected, DeleteKeys clears both bytes.",
+            "Mac-start pairing: identified by running this repo's Unicorn harness against the reference v1.7.0 module (catalogue \u00a714.3(b)'s named settler). Its SendKeys handler accumulates provisioning TLVs across packets \u2014 an accKey-only packet persists the key unprovisioned, a later accHint-only packet completes provisioning \u2014 which is the accumulation design of catalogue \u00a713.3(a), the design our P1\u2013P6 already implements as the superset. KEEP-OURS: nothing to port, the lead is closed.",
+            "Forget-Device rotation: the same harness run shows the reference v1.7.0 module rotates identity on a full (type-less) DeleteKeys \u2014 IRK and EncKey regenerated, cloud/FC/master material cleared, RPA re-registered \u2014 materially our F3 behaviour. Its scoped deletes are cruder than ours (any typed packet clears key + hint + link-key cache; no per-class scoping), so there is nothing better to adopt. KEEP-OURS: our F3 + P4 scoping stands, the lead is closed.",
+            "Session framing: v1.7.0 is back on the v1.5.0 lineage our module implements (the v1.6.0 rewrite stays rejected, per docs/v160-regression-analysis.md). KEEP-OURS, unchanged.",
+            "The remaining v1.7.0 hooks (an AACP-area predicate, a settings/identity-init replacement, one stubbed dispatch case) are catalogue-only per \u00a714.8: their features are not identifiable from the binary, and nothing unidentifiable is ported.",
         ],
     },
     {
@@ -230,8 +249,8 @@ CHANGES = [
         "items": [
             "Stock-confinement: the built CM4 differs from stock only inside our declared change set (the native-form feature functions, the MagicPairing module slot and its hook/pointer sites, the name rodata) — checked mechanically by the segment build and re-checked independently at packaging time; zero ranges outside (per-model numbers are in this manifest's audit section).",
             "Functional proofs on every build: the MagicPairing Unicorn harness battery (crypto vectors, provisioning/session flow, F3/F5 fixed behaviour, the P1–P6 any-device set, the D3 case-sounds set) passes against the module this build compiled, and the integrated emulator's boot trace for this package is identical in full to the stock package's (the boot path does not reach the changed code in the emulator's current model — the harness battery is the functional proof for the changed code itself).",
-            "Package audit: header and per-segment SHA-256s recomputed and verified; pack/unpack round-trips exactly; NVDM record diff vs stock is exactly the name records plus the version record; the ROFS inventory is the stock inventory plus our Slide_Up file.",
-            "ULTRA is a behavioural reference only: no byte of any ULTRA package is a build input, and the build is regularly run with the ULTRA packages absent. Emulator-verified only: this firmware has not been tested on real hardware.",
+            "Package audit: header and per-segment SHA-256s recomputed and verified; pack/unpack round-trips exactly; NVDM record diff vs stock is exactly the name records plus the version record; the ROFS inventory is the stock inventory plus our Slide_Up file, and every ROFS content is accounted for — stock, our generated Slide_Up, our prompt tables, or an adopted chime matching its provenance hash. Any other ROFS divergence fails the audit.",
+            "ULTRA code is never a build input: no byte of ULTRA code, and no ULTRA package, is opened by the build. ULTRA DATA — the chime set — is adopted under the maintainer's rule as committed in-tree files with recorded provenance, so the build runs with the ULTRA packages absent. Emulator-verified only: this firmware has not been tested on real hardware.",
         ],
     },
 ]
@@ -245,7 +264,8 @@ FEATURES = [
     "Popup restored & defaults ON",
     "Directional up/down volume clicks",
     "Default name fixed (AirPods Pro / AirPods)",
-    "Our own synthesised 48 kHz chime set",
+    "ULTRA v1.7.0 chime set (adopted data, provenance recorded)",
+    "Link-key record counter + checksum (§14.4 port)",
 ]
 
 
@@ -344,7 +364,7 @@ def run_harness(model, seg_dir):
          "--elf", str(seg_dir / "mp-module" / "module.elf"),
          "--expect-deletekeys", "fixed",
          "--expect-f5", "fixed",
-         "--anydevice", "--case-sounds"],
+         "--anydevice", "--case-sounds", "--linkkey-counter"],
         capture_output=True, text=True, env=env)
     require(proc.returncode == 0
             and "RESULT: all checks passed" in proc.stdout,
@@ -477,25 +497,63 @@ def build_model(model, out_dir, work_dir, do_boot):
     audit["nvdmRecordDiffVsStock"] = sorted(
         k.decode("ascii", "replace") for k in changed)
 
-    # ROFS: the packaged segment is the assembled one, its
-    # inventory is stock + Slide_Up, and our chimes in it pass
-    # the format check at their specced bitrates.
+    # ROFS: exact-state audit. The packaged segment is the
+    # assembled one, its inventory is stock + Slide_Up, and every
+    # packaged content is accounted for against an independent
+    # anchor: an adopted chime must hash to its provenance
+    # record, our generated chime must hash to the generated
+    # manifest (and pass the format check at its specced
+    # bitrate), the prompt tables must equal the tables generated
+    # from the stock transcription, and every other content must
+    # be byte-identical to stock. Any other divergence fails.
     require(seg_hashes["ROFS"] == sha256(rofs_segment),
             "package ROFS is not the assembled segment")
     packaged_inv = rb.inventory(raw[bounds[3]:bounds[4]])
     require([(r, n) for r, n, _s, _h in packaged_inv]
             == [(r, n) for r, n, _s, _h in rofs_inv],
             "packaged ROFS inventory differs from the assembly")
-    spec = json.loads((rb.ASSETS / "chime-spec.json").read_text())
-    bitrates = {f["name"]: f["bitrate_kbps"]
-                for f in spec["files"]}
     contents = {name.decode(): content for _entry, content in
                 rb.rofs_entries(raw[bounds[3]:bounds[4]])
                 for _rid, name in [rb.entry_key(_entry)]}
-    for name, br in bitrates.items():
-        rb.verify_chime_format(contents[name], br, name)
+    stock_contents = {name.decode(): content for _entry, content in
+                      rb.rofs_entries(stock_raw[bounds[3]:bounds[4]])
+                      for _rid, name in [rb.entry_key(_entry)]}
+    prov = rb.adopted_provenance()
+    adopted_hashes = {f["name"]: f["sha256"] for f in prov["files"]}
+    gen_manifest = json.loads((rb.ASSETS / "manifest.json").read_text())
+    generated = {f["name"]: f for f in gen_manifest["files"]}
+    stock_tables = {n: c for n, c in stock_contents.items()
+                    if n.endswith(".bin") and "Config" not in n}
+    tables = rb.build_prompt_tables(stock_tables)
+    n_adopted = n_ours = 0
+    for name, data in contents.items():
+        if name in adopted_hashes:
+            require(sha256(data) == adopted_hashes[name],
+                    f"ROFS {name}: packaged content does not match "
+                    f"the adopted-set provenance hash")
+            n_adopted += 1
+        elif name in generated:
+            require(sha256(data) == generated[name]["sha256"],
+                    f"ROFS {name}: packaged content is not our "
+                    f"generated file")
+            rb.verify_chime_format(
+                data, generated[name]["bitrate_kbps"], name)
+            n_ours += 1
+        elif name in tables:
+            require(data == tables[name],
+                    f"ROFS {name}: packaged table differs from "
+                    f"the generated prompt table")
+            n_ours += 1
+        else:
+            require(data == stock_contents[name],
+                    f"ROFS {name}: packaged content diverges from "
+                    f"stock and is neither ours nor adopted")
+    require(n_adopted == len(adopted_hashes),
+            "not every adopted chime is in the packaged ROFS")
     audit["rofsFiles"] = len(packaged_inv)
-    audit["rofsOurFiles"] = len(bitrates) + 2  # chimes + 2 tables
+    audit["rofsOurFiles"] = n_ours
+    audit["rofsAdoptedFiles"] = n_adopted
+    audit["rofsAdoptionSource"] = prov["adopted_from"]["package"]
 
     # Functional proof 1: the harness battery on the module this
     # build compiled (not skippable).
@@ -547,6 +605,7 @@ def build_model(model, out_dir, work_dir, do_boot):
 
 
 def manifest_doc(models, verified):
+    prov = rb.adopted_provenance()
     return {
         "schema": 1,
         "kind": "airreps-custom-firmware",
@@ -557,6 +616,23 @@ def manifest_doc(models, verified):
         "builtBy": "scripts/build_custom_firmware.py",
         "features": FEATURES,
         "changes": CHANGES,
+        "rofsAdoption": {
+            "rule": "Maintainer's adoption rule (2026-12-15): ULTRA "
+                    "deltas — code and data — are adopted by "
+                    "default; proven in-house work wins conflicts. "
+                    "This block records the adopted DATA. No ULTRA "
+                    "code is a build input.",
+            "source": prov["adopted_from"],
+            "files": [{"name": f["name"], "sha256": f["sha256"],
+                       "vsStock": f["vs_stock"]}
+                      for f in prov["files"]],
+            "notAdopted": [
+                "YFY_NT_Slide_Up.mp3 — our own synthesised "
+                "up-click stays ours",
+                "the two prompt tables — generated in-tree; they "
+                "byte-match the reference tables",
+            ],
+        },
         "models": models,
         "followUps": [
             "S605 (AirPods 4 V3 TB) coverage: it builds in the "

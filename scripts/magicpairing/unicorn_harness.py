@@ -69,6 +69,7 @@ from unicorn import (  # noqa: E402
 )
 from unicorn.arm_const import (  # noqa: E402
     UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
+    UC_ARM_REG_R4, UC_ARM_REG_R5,
     UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC,
 )
 
@@ -83,6 +84,8 @@ STOCK = {
         find_acl=0x08275274, alloc_pkt=0x08281AF0, l2cap_send=0x0827A9B4,
         write_u32le=0x08281B3C, newton_send=0x08259EF4, newton_init=0x0825E02C,
         orig_link_key=0x0821E66C, aws_send=0x0825A348, ble_set_raddr=0x08273CDC,
+        lk_read=0x08218F68, lk_getter=0x082191A8, lk_gate_dm=0x0821ED08,
+        lk_gate_did=0x0821F954, lk_gate_peer=0x08259C64, lk_count_byte=0x08225E6C,
         l2cap_list=0x1424150E, adv_buf=0x14208183, stock_enc_key=0x08317FCA,
         atci_fields=[0x083118D0, 0x08311950],
     ),
@@ -93,6 +96,8 @@ STOCK = {
         find_acl=0x082714EC, alloc_pkt=0x0827DD68, l2cap_send=0x08276C2C,
         write_u32le=0x0827DDB4, newton_send=0x08256A08, newton_init=0x0825A720,
         orig_link_key=0x0821E64C, aws_send=0x08256E5C, ble_set_raddr=0x0826FF54,
+        lk_read=0x08218F48, lk_getter=0x08219188, lk_gate_dm=0x0821ECE8,
+        lk_gate_did=0x0821F934, lk_gate_peer=0x08256778, lk_count_byte=0x08225E4C,
         l2cap_list=0x1424102A, adv_buf=0x14208513, stock_enc_key=0x0830FEC6,
         atci_fields=[0x08309A54, 0x08309AD4],
     ),
@@ -109,6 +114,8 @@ STOCK = {
         find_acl=0x0827364C, alloc_pkt=0x0827FEC8, l2cap_send=0x08278D8C,
         write_u32le=0x0827FF14, newton_send=0x08258A70, newton_init=0x0825C87C,
         orig_link_key=0x0821F16C, aws_send=0x08258EC4, ble_set_raddr=0x082720B4,
+        lk_read=0x08219A68, lk_getter=0x08219CA8, lk_gate_dm=0x0821F808,
+        lk_gate_did=0x08220454, lk_gate_peer=0x082587E0, lk_count_byte=0x08226978,
         l2cap_list=0x1424100A, adv_buf=0x14207F13, stock_enc_key=0x08313DE2,
         atci_fields=[0x0830D8CC],
     ),
@@ -256,6 +263,20 @@ class Harness:
         self.sent_aws = []     # (event, bytes)
         self.rpa_log = []      # 6-byte addresses
         self.orig_link_key_calls = 0
+        # link-key record counter mock state (§14.4): stock defaults —
+        # the record read reports "record present" (1), the byte getter
+        # returns a sentinel the hook must not confuse with a count,
+        # all three eligibility gates pass, the DID vendor is Apple's
+        # and the stock count byte is at its maximum.
+        self.lk_read_result = 1
+        self.lk_read_calls = []
+        self.lk_getter_result = 0x42
+        self.lk_getter_calls = 0
+        self.lk_gate_dm_result = 1
+        self.lk_gate_did_result = 0
+        self.lk_did_vendor = 0x004C
+        self.lk_gate_peer_result = 1
+        self.lk_count_byte_value = 0xFF
         self.failures = []
         self._install_hooks()
 
@@ -286,6 +307,12 @@ class Harness:
             cfg["orig_link_key"]: self._stub_orig_link_key,
             cfg["aws_send"]: self._stub_aws_send,
             cfg["ble_set_raddr"]: self._stub_ble_raddr,
+            cfg["lk_read"]: self._stub_lk_read,
+            cfg["lk_getter"]: self._stub_lk_getter,
+            cfg["lk_gate_dm"]: self._stub_lk_gate_dm,
+            cfg["lk_gate_did"]: self._stub_lk_gate_did,
+            cfg["lk_gate_peer"]: self._stub_lk_gate_peer,
+            cfg["lk_count_byte"]: self._stub_lk_count_byte,
         }
         for addr, fn in table.items():
             self.uc.hook_add(UC_HOOK_CODE, self._make_hook(fn),
@@ -372,11 +399,48 @@ class Harness:
     def _stub_ble_raddr(self, uc):
         self.rpa_log.append(bytes(uc.mem_read(uc.reg_read(UC_ARM_REG_R0), 6)))
 
+    # -- link-key record counter mocks (catalogue §14.4) ------------------
+    def _stub_lk_read(self, uc):
+        self.lk_read_calls.append(
+            (uc.reg_read(UC_ARM_REG_R0), uc.reg_read(UC_ARM_REG_R2)))
+        uc.reg_write(UC_ARM_REG_R0, self.lk_read_result)
+
+    def _stub_lk_getter(self, uc):
+        self.lk_getter_calls += 1
+        uc.reg_write(UC_ARM_REG_R0, self.lk_getter_result)
+
+    def _stub_lk_gate_dm(self, uc):
+        uc.reg_write(UC_ARM_REG_R0, self.lk_gate_dm_result)
+
+    def _stub_lk_gate_did(self, uc):
+        buf = uc.reg_read(UC_ARM_REG_R1)
+        uc.mem_write(buf, b"\x00\x00" + struct.pack("<H", self.lk_did_vendor)
+                     + b"\x27\x20")
+        uc.reg_write(UC_ARM_REG_R0, self.lk_gate_did_result)
+
+    def _stub_lk_gate_peer(self, uc):
+        uc.reg_write(UC_ARM_REG_R0, self.lk_gate_peer_result)
+
+    def _stub_lk_count_byte(self, uc):
+        uc.reg_write(UC_ARM_REG_R0, self.lk_count_byte_value)
+
     # -- calling helpers ----------------------------------------------------
     def call(self, sym, *args):
         uc = self.uc
         addr = self.cfg["module_base"] + self.symbols[sym]
         for reg, val in zip((UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3), args):
+            uc.reg_write(reg, val)
+        uc.reg_write(UC_ARM_REG_SP, 0x20080000)
+        uc.reg_write(UC_ARM_REG_LR, TRAP | 1)
+        uc.emu_start(addr | 1, TRAP, count=4_000_000)
+        return uc.reg_read(UC_ARM_REG_R0)
+
+    def call_regs(self, sym, regs):
+        """Call a module symbol with an explicit register file (the
+        link-key trampolines take caller-saved r4/r5 inputs)."""
+        uc = self.uc
+        addr = self.cfg["module_base"] + self.symbols[sym]
+        for reg, val in regs.items():
             uc.reg_write(reg, val)
         uc.reg_write(UC_ARM_REG_SP, 0x20080000)
         uc.reg_write(UC_ARM_REG_LR, TRAP | 1)
@@ -634,6 +698,87 @@ class Harness:
         self.check("gap_get_link_key returns KDF3 key, type 0x05",
                    got[6:22] == ref_kdf3(host_rand2, acc_rand) and got[22] == 0x05
                    and self.orig_link_key_calls == 0)
+
+    def test_linkkey_counter(self):
+        print("== link-key record counter + checksum (§14.4 adoption) ==")
+        rec = self._nv_record()
+        if not rec:
+            print("  (skipped — no state; run after handshake test)")
+            return
+        B = self.buf
+        addr_at, out_at, val_at = B + 0x800, B + 0x820, B + 0x840
+        host = bytes([0x10, 0x22, 0x33, 0x44, 0x55, 0x66])
+        self.put(host, addr_at)
+
+        def ref_hash(a):
+            h = 0x5A
+            for b in a:
+                h = (h * 31 + b) & 0xFF
+            return h
+
+        def tracked():
+            # mp_state_t: lk_use_counter / lk_addr_checksum sit right
+            # after lk_cache (offsets 310 / 311 in the C struct).
+            head = struct.unpack("<I", self.get(self.cfg["l2cap_list"], 4))[0]
+            return self.get(head + 310, 2)
+
+        def do_read(selector, value, result):
+            self.put(bytes([value]), val_at)
+            self.lk_read_result = result
+            return self.call_regs("mp_lk_read_trampoline", {
+                UC_ARM_REG_R0: addr_at, UC_ARM_REG_R1: out_at,
+                UC_ARM_REG_R2: 12, UC_ARM_REG_R4: selector,
+                UC_ARM_REG_R5: val_at})
+
+        def do_get(a=addr_at):
+            return self.call_regs("mp_lk_getter_trampoline", {
+                UC_ARM_REG_R0: 1, UC_ARM_REG_R4: a})
+
+        self.check("getter before any tracked read returns stock value",
+                   do_get() == self.lk_getter_result)
+        rc = do_read(0, 7, 0)
+        self.check("read hook passes the stock result through", rc == 0)
+        self.check("counter = value + 1 after a qualifying read",
+                   tracked() == bytes([8, ref_hash(host)]))
+        self.check("getter returns counter - 1 while checksum matches",
+                   do_get() == 7)
+        do_read(0, 9, 0)
+        self.check("counter updates on the next qualifying read",
+                   do_get() == 9 and tracked()[0] == 10)
+        bad = bytearray(host)
+        bad[5] ^= 0xFF
+        bad_at = B + 0x860
+        self.put(bytes(bad), bad_at)
+        self.check("getter for a different address returns stock value "
+                   "(checksum mismatch)", do_get(bad_at) == self.lk_getter_result)
+        self.lk_count_byte_value = 3
+        self.check("getter bounded by the stock count byte",
+                   do_get() == self.lk_getter_result)
+        self.lk_count_byte_value = 0xFF
+        do_read(1, 20, 0)
+        self.check("selector != 0 read does not retrack", do_get() == 9)
+        do_read(0, 30, 1)
+        self.check("record-present read does not retrack", do_get() == 9)
+        self.lk_count_byte_value = 10
+        do_read(0, 20, 0)
+        self.check("value above the stock count byte does not track",
+                   do_get() == 9)
+        self.lk_count_byte_value = 0xFF
+        self.lk_did_vendor = 0x0094
+        do_read(0, 40, 0)
+        self.lk_did_vendor = 0x004C
+        self.check("non-Apple DID vendor is not tracked", do_get() == 9)
+        self._deletekeys()
+        self.check("DeleteKeys clears counter + checksum with the cache",
+                   tracked() == b"\x00\x00")
+        self.check("getter after DeleteKeys returns stock value",
+                   do_get() == self.lk_getter_result)
+        # Restore the provisioned state the later groups expect.
+        self._sendkeys([(0x0008, bytes(range(0x40, 0x50))),
+                        (0x0010, bytes(range(0x50, 0x60)))])
+        rec = self._nv_record()
+        self.check("re-provisioned for later tests",
+                   rec and rec["has_cloud"] == 1)
 
     def _ref_siv_decrypt(self, key32, siv_ct):
         if len(siv_ct) < 16:
@@ -1030,6 +1175,10 @@ def load_symbols(elf, base_addr=None):
             syms[p[3]] = int(p[0], 16)
             if base is None and p[3] == "xor16":
                 base = int(p[0], 16)
+        elif len(p) == 3 and p[1] in "tT":
+            # Size-less text symbols (the assembly trampolines carry
+            # no .size directive): address, type, name.
+            syms[p[2]] = int(p[0], 16)
     if base is None:
         raise SystemExit(f"xor16 not found in {elf} and no base given")
     return {k: v - base for k, v in syms.items()}
@@ -1059,6 +1208,11 @@ def main():
                          "these assert the NEW behaviour and fail "
                          "against the shipped module by design — omit "
                          "for shipped-behaviour characterisation runs")
+    ap.add_argument("--linkkey-counter", action="store_true",
+                    help="also run the link-key record counter + "
+                         "checksum vectors (catalogue §14.4 adoption); "
+                         "new behaviour, fails against the shipped "
+                         "module by design")
     ap.add_argument("--case-sounds", action="store_true",
                     help="also run the charging-case-sounds vectors "
                          "(case-analysis D3/B1) and the pre-feature "
@@ -1089,6 +1243,8 @@ def main():
     h.test_crypto()
     h.test_siv_large(args.expect_f5 or args.expect_deletekeys)
     h.test_handshake()
+    if args.linkkey_counter:
+        h.test_linkkey_counter()
     if args.anydevice:
         h.test_anydevice()
     if args.case_sounds:
