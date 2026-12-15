@@ -21,6 +21,7 @@ import {
 } from "./Earbuds";
 import { CHIP_THEME, ChipBadge, ChipLogo } from "./Chipset";
 import { cx } from "../util";
+import { ReportThisButton } from "../report/ReportDialog";
 import { useI18n, type MessageKey } from "../i18n";
 
 const FIND_ME_MS = 8000;
@@ -340,8 +341,41 @@ export function DeviceHero() {
               )}
             </div>
             <h1 className="mt-3 text-[26px] leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-[30px]">
-              {view.modelName}
+              {view.unrecognizedModelCode === null
+                ? view.modelName
+                : view.chipset === "hr"
+                  ? view.unrecognizedModelCode
+                    ? t("hero.hrUnknownModel", { code: view.unrecognizedModelCode })
+                    : t("hero.hrUnknownModelNoCode")
+                  : view.unrecognizedModelCode
+                    ? t("hero.huilianUnknownModel", { code: view.unrecognizedModelCode })
+                    : t("hero.huilianUnknownModelNoCode")}
             </h1>
+            {view.unrecognizedModelCode !== null && (
+              <div
+                className="notice notice-info mt-3 block text-[12.5px] leading-snug"
+                data-unrecognized-model
+              >
+                <p>
+                  {t(
+                    view.chipset === "hr"
+                      ? "hero.hrUnknownNote"
+                      : "hero.huilianUnknownNote",
+                  )}
+                </p>
+                <ReportThisButton
+                  variant="link"
+                  className="mt-1.5"
+                  source={view.chipset === "hr" ? "hr-unknown-model" : "huilian-unknown-model"}
+                  category="connect"
+                  message={
+                    view.chipset === "hr"
+                      ? `Unrecognised HR board profile: "${view.unrecognizedModelCode}"`
+                      : `Unrecognised Huilian product mode: "${view.unrecognizedModelCode}"`
+                  }
+                />
+              </div>
+            )}
             <div className="mt-3 flex flex-wrap gap-1.5">
               <span className="chip">
                 <b>{t("hero.fw")}</b>
