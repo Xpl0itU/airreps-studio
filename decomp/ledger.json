@@ -34933,8 +34933,13 @@
   "source": "src/unassigned/cluster_08200000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task DZ (2026-12-15): re-adjudicated individually (verify_dz.py, span 666): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 31/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "decomp/src/unassigned/func_08202988__08202988.c",
+   "proof": "Task EE (2026-12-15), verify_ee.py fresh run: span 666; standard seeded differential PASS (128 cases); generic directed corpora 148+96 compared, zero failures; bespoke corpus 6 hand-built steering cases, zero failures; block coverage 44/44. All gates are callee returns, modelled per call in order; mode argument arms a2 == 1 / a2 == 2 both covered; flag byte and pointer variable steered via the function's own literal slots. DZ base ladder was 31/44.",
+   "coverage": "44/44",
+   "by": "Task EE",
+   "date": "2026-12-15",
+   "results": "decomp/cwork/RESULTS-EE.md"
   }
  },
  "0x08202c6c": {
@@ -103793,8 +103798,13 @@
   "source": "src/unassigned/cluster_08280000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm (coverage-partial) -- all corpora PASS (standard 128 cases; generic directed 148+96, zero failures); block coverage 34/41. Gate analysis of the 7 uncovered blocks (a heap block-manager path): six need the level byte at 0x142416F8 == 4 plus a coherent fake heap (block-pointer table at 0x142418A8, table cell at 0x142416FC, header size/flag fields satisfying the split/merge inequalities at 0x08282634/0x082826D0 and the assert arms at 0x0828265A/0x082826B8/0x082826F4); the seventh, 0x08282624, sits between complementary bhs/blo branches on one compare and reads as a compiler-dead assert remnant (proven-unreachable candidate, not formally proven this tranche). Named next step: one bespoke heap-construction corpus."
+   "form": "C-semantic",
+   "source": "decomp/src/unassigned/func_082824b0__082824b0.c",
+   "proof": "Task EE (2026-12-15), verify_ee.py fresh run: span 696; standard seeded differential PASS (128 cases, 127 completed, 1 skipped); generic directed corpora 148+96 compared, zero failures; bespoke corpus 1 hand-built steering case (heap/level state: level byte 0x142416F8 == 4, fake heap chain), zero failures; block coverage 40/41 at the proven-reachable set: block 0x08282624 is proven unreachable -- fall-through between the paired branches at 0x0828261a (cmp r3, r2; bhs -> 0x08282690; blo -> 0x08282634) whose conditions partition all values (0x08273894 / 0x081ca3b2 precedent). DZ base ladder had 34/41; the bespoke case covers 2568/265a/26b8/26d0/26f4/2702.",
+   "coverage": "40/41 (0x08282624 proven unreachable)",
+   "by": "Task EE",
+   "date": "2026-12-15",
+   "results": "decomp/cwork/RESULTS-EE.md"
   }
  },
  "0x082827a8": {
@@ -136127,8 +136137,13 @@
   "source": "src/bt/dm2l/ll.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task DZ (2026-12-15): re-adjudicated individually (verify_dz.py, span 692): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 40/54. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "decomp/src/unassigned/func_082b7028__082b7028.c",
+   "proof": "Task EE (2026-12-15), verify_ee.py fresh run: span 692; standard seeded differential PASS; generic directed corpora compared, zero failures; bespoke corpus 7 hand-built steering cases, zero failures; block coverage 54/54. TBH state machine (0x082b506c family): states 0/1/2/4/6 steered with per-call callee-return models and literal-slot flag bytes/objects in harness scratch. DZ base ladder was 40/54.",
+   "coverage": "54/54",
+   "by": "Task EE",
+   "date": "2026-12-15",
+   "results": "decomp/cwork/RESULTS-EE.md"
   }
  },
  "0x082b72f4": {
@@ -152294,8 +152309,13 @@
   "source": "src/bt/lc/lc_082d.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task DZ (2026-12-15): re-adjudicated individually (verify_dz.py, span 664): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 35/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "decomp/src/unassigned/func_082df6c8__082df6c8.c",
+   "proof": "Task EE (2026-12-15), verify_ee.py fresh run: span 664; standard seeded differential PASS (128 cases); generic directed corpora 148+96 compared, zero failures; bespoke corpus 3 hand-built steering cases, zero failures; block coverage 44/44. Bespoke steering: two-table walk state in harness scratch via the function's own literal slots; first-table double mismatch drives the cleanup chain, clean first table + flagged second-table entry drives the tail/release chain (flag byte 0). DZ base ladder was 35/44.",
+   "coverage": "44/44",
+   "by": "Task EE",
+   "date": "2026-12-15",
+   "results": "decomp/cwork/RESULTS-EE.md"
   }
  },
  "0x082df998": {
