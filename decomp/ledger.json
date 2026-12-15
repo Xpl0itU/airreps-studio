@@ -29612,32 +29612,12 @@
    "source": "src/unassigned/cluster_081f8000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/12 basic blocks unexercised by the coverage case set; uncovered blocks: 0x081fa70c, 0x081fa71a, 0x081fa720. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x81fa70c, 0x81fa71a, 0x81fa720; gating: 0x81fa70c: memory content at 0x142318c8 (pokeable); argument r1; 0x81fa71a: memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712); 0x81fa720: memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x81fa70c, 0x81fa71a, 0x81fa720; blockers: 0x81fa70c: combination search hit the run budget; last divergence at 0x81fa70c; 0x81fa71a: combination search hit the run budget; last divergence at 0x81fa71a; 0x81fa720: combination search hit the run budget; last divergence at 0x81fa720.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x81fa70c",
-      "0x81fa71a",
-      "0x81fa720"
-     ],
-     "gating": {
-      "0x81fa70c": "memory content at 0x142318c8 (pokeable); argument r1",
-      "0x81fa71a": "memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712)",
-      "0x81fa720": "memory content at 0x142318c8 (pokeable); argument r1; callee return (target 0x81fa390, site 0x81fa712)"
-     },
-     "solver": {
-      "0x81fa70c": "combination search hit the run budget; last divergence at 0x81fa70c",
-      "0x81fa71a": "combination search hit the run budget; last divergence at 0x81fa71a",
-      "0x81fa720": "combination search hit the run budget; last divergence at 0x81fa720"
-     },
-     "coverage_runs": 114,
-     "diff_compared": 14,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_081fa67c__081fa67c.c",
+    "proof": "128-case VMA differential PASS; directed corpus 5/5 PASS steering the global bitmask clear/test paths (single-bit lo/hi masks, callee-return variants incl. the literal-compare exit); block coverage 12/12.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x081fa8f8": {
@@ -43962,10 +43942,11 @@
    "tier": "byte-identical-recompiled",
    "c_conversion": {
     "form": "asm",
-    "reason": "Ladder verdict C-semantic is NOT accepted for this function. The candidate is a knowingly partial rendering: the TBH case bodies for 27 of 28 event indices lie outside the function's 160-byte span and are not reproduced, and the seeded input families effectively only reach the out-of-range/default path, so the differential has no coverage of the dispatched cases. A pass without coverage is not a proof; the function stays asm until the full span (incl. case bodies) is modelled and exercised.",
-    "by": "Task AE2",
-    "date": "2026-12-13",
-    "results": "decomp/cwork/results-ae2.json"
+    "reason": "STAYS asm: candidate correctness, not coverage",
+    "justification": "Full-extent candidate generated this tranche at the CO-extended span (2368 bytes, 152 blocks) FAILS the directed differential: on event index 10 it executes into its own literal data (invalid instruction at its span tail) where the original completes through the 0x08211c6e case body; the 28-event sweep exercises only 58/152 blocks. The 160-byte ledger-extent candidate remains a knowingly partial TBH rendering (AE2). Needs a candidate-correctness pass (hand translation of the dispatch), not steering.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08211f48": {
@@ -46589,44 +46570,12 @@
    "source": "src/unassigned/cluster_08210000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 7/21 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08216ba2, 0x08216ba6, 0x08216ba8, 0x08216bba, 0x08216bc2, 0x08216bce, 0x08216bd2. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8216ba2, 0x8216ba6, 0x8216ba8, 0x8216bba, 0x8216bc2, 0x8216bce, 0x8216bd2; gating: 0x8216ba2: memory content (seeded, address not constant); 0x8216ba6: memory content (seeded, address not constant); 0x8216ba8: memory content (seeded, address not constant); 0x8216bba: memory content (seeded, address not constant); 0x8216bc2: memory content (seeded, address not constant); 0x8216bce: memory content (seeded, address not constant); 0x8216bd2: memory content (seeded, address not constant) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 144 coverage runs; blocks still unexercised: 0x8216ba2, 0x8216ba6, 0x8216ba8, 0x8216bba, 0x8216bc2, 0x8216bce, 0x8216bd2; blockers: 0x8216ba2: combination search hit the run budget; last divergence at 0x8216b92; 0x8216ba6: combination search hit the run budget; last divergence at 0x8216ba2; 0x8216ba8: combination search hit the run budget; last divergence at 0x8216bc2; 0x8216bba: combination search hit the run budget; last divergence at 0x8216bb2; 0x8216bc2: combination search hit the run budget; last divergence at 0x8216bba; 0x8216bce: combination search hit the run budget; last divergence at 0x8216bc6; 0x8216bd2: combination search hit the run budget; last divergence at 0x8216bce.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x8216ba2",
-      "0x8216ba6",
-      "0x8216ba8",
-      "0x8216bba",
-      "0x8216bc2",
-      "0x8216bce",
-      "0x8216bd2"
-     ],
-     "gating": {
-      "0x8216ba2": "memory content (seeded, address not constant)",
-      "0x8216ba6": "memory content (seeded, address not constant)",
-      "0x8216ba8": "memory content (seeded, address not constant)",
-      "0x8216bba": "memory content (seeded, address not constant)",
-      "0x8216bc2": "memory content (seeded, address not constant)",
-      "0x8216bce": "memory content (seeded, address not constant)",
-      "0x8216bd2": "memory content (seeded, address not constant)"
-     },
-     "solver": {
-      "0x8216ba2": "combination search hit the run budget; last divergence at 0x8216b92",
-      "0x8216ba6": "combination search hit the run budget; last divergence at 0x8216ba2",
-      "0x8216ba8": "combination search hit the run budget; last divergence at 0x8216bc2",
-      "0x8216bba": "combination search hit the run budget; last divergence at 0x8216bb2",
-      "0x8216bc2": "combination search hit the run budget; last divergence at 0x8216bba",
-      "0x8216bce": "combination search hit the run budget; last divergence at 0x8216bc6",
-      "0x8216bd2": "combination search hit the run budget; last divergence at 0x8216bce"
-     },
-     "coverage_runs": 144,
-     "diff_compared": 14,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_08216b64__08216b64.c",
+    "proof": "128-case VMA differential PASS; directed corpus 9/9 PASS over the object-pair table (all three stored (word, halfword) pairs, mismatches, absent head pointer, non-0xFF control bytes); block coverage 21/21.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08216c04": {
@@ -48449,51 +48398,12 @@
    "source": "src/unassigned/cluster_08218000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/5 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0821985e, 0x08219872, 0x08219898. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x821985e, 0x8219872, 0x8219898; gating: 0x821985e: memory content (seeded, address not constant); 0x8219872: memory content (seeded, address not constant); 0x8219898: memory content (seeded, address not constant) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x821985e, 0x8219872, 0x8219898; blockers: 0x821985e: edge 0x8219828: field of unseedable root ('stk',); provenance ptr not steerable; 0x8219872: edge 0x8219828: field of unseedable root ('stk',); provenance ptr not steerable; 0x8219898: edge 0x8219828: field of unseedable root ('stk',); provenance ptr not steerable.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x821985e",
-      "0x8219872",
-      "0x8219898"
-     ],
-     "gating": {
-      "0x821985e": "memory content (seeded, address not constant)",
-      "0x8219872": "memory content (seeded, address not constant)",
-      "0x8219898": "memory content (seeded, address not constant)"
-     },
-     "solver": {
-      "0x821985e": "edge 0x8219828: field of unseedable root ('stk',); provenance ptr not steerable",
-      "0x8219872": "edge 0x8219828: field of unseedable root ('stk',); provenance ptr not steerable",
-      "0x8219898": "edge 0x8219828: field of unseedable root ('stk',); provenance ptr not steerable"
-     },
-     "coverage_runs": 114,
-     "diff_compared": 14,
-     "diff_fail": null
-    },
-    "cq_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "blocks_total": 5,
-     "uncovered_after": [
-      "0x821985e",
-      "0x8219872",
-      "0x8219898"
-     ],
-     "coverage_runs": 264,
-     "diff_compared": 14,
-     "diff_fail": null,
-     "cq_stats": {
-      "pruned": 0,
-      "self_conflict": 0,
-      "conflicts": 0,
-      "backjumps": 0
-     },
-     "record": "cwork/adjudication-cq-residuals.json"
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_08219828__08219828.c",
+    "proof": "128-case VMA differential PASS; directed corpus 3/3 PASS with the entry callee modelled filling the caller-frame out-slot byte (0/1/3 iterations of the record walk); block coverage 5/5.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x082198f4": {
@@ -76281,62 +76191,12 @@
    "source": "src/unassigned/cluster_08250000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 29/42 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082512da, 0x08251316, 0x0825131c, 0x0825136e, 0x08251372, 0x0825137c, 0x0825138a, 0x08251390, 0x0825139c, 0x082513ae, 0x082513be, 0x082513ca, 0x082513e4, 0x082513e6, 0x082513ea, 0x082513f6, 0x082513fa, 0x08251402, 0x08251408, 0x0825140c, 0x08251412, 0x08251416, 0x0825142a, 0x08251430, 0x08251436, 0x0825143c, 0x08251446, 0x0825144c, 0x0825145a. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82513ea, 0x8251402, 0x8251408, 0x825140c, 0x8251412, 0x8251416, 0x825142a, 0x8251430, 0x8251436, 0x825143c, 0x8251446, 0x825144c, 0x825145a; gating: 0x82512da: argument r1; argument r2; 0x8251316: argument r1; argument r2; 0x825131c: argument r1; argument r2; 0x825136e: argument r1; argument r3; callee return (target 0x82536b0, site 0x8251384); 0x8251372: argument r1; argument r3; callee return (target 0x82536b0, site 0x8251384); 0x825137c: argument r1; argument r3; 0x825138a: argument r1; 0x8251390: argument r1; argument r2; 0x825139c: argument r1; argument r2; 0x82513ae: argument r1; argument r2; memory content (seeded, address not constant); 0x82513be: argument r1; argument r2; 0x82513ca: argument r1; argument r2; 0x82513e4: argument r1; argument r2; memory content (seeded, address not constant); 0x82513e6: argument r1; argument r2; memory content (seeded, address not constant); 0x82513ea: argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition; 0x82513f6: argument r1; argument r2; memory content (seeded, address not constant); 0x82513fa: argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition; 0x8251402: argument r1; 0x8251408: argument r1; argument r2; 0x825140c: argument r1; argument r2; argument r3; 0x8251412: argument r1; argument r2; argument r3; memory content (seeded, address not constant); 0x8251416: argument r1; argument r2; argument r3; memory content (seeded, address not constant); 0x825142a: argument r1; 0x8251430: argument r1; argument r2; 0x8251436: argument r1; argument r2; memory content (seeded, address not constant); 0x825143c: argument r1; argument r2; memory content (seeded, address not constant); 0x8251446: argument r1; argument r2; memory content (seeded, address not constant); 0x825144c: argument r1; argument r2; memory content (seeded, address not constant); 0x825145a: argument r1; argument r2; memory content (seeded, address not constant); callee return (target 0x81ff2dc, site 0x8251452) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 264 coverage runs; blocks still unexercised: 0x82513ea, 0x8251402, 0x8251408, 0x825140c, 0x8251412, 0x8251416, 0x825142a, 0x8251430, 0x8251436, 0x825143c, 0x8251446, 0x825144c, 0x825145a; blockers: 0x82513ea: edge 0x82513e6: provenance unk not steerable; 0x8251402: combination space exhausted (90 cap not reached); diverging edge at 0x82512ba; 0x8251408: combination space exhausted (90 cap not reached); diverging edge at 0x8251402; 0x825140c: combination space exhausted (90 cap not reached); diverging edge at 0x8251402; 0x8251412: combination space exhausted (90 cap not reached); diverging edge at 0x8251402; 0x8251416: combination space exhausted (90 cap not reached); diverging edge at 0x825142a; 0x825142a: combination space exhausted (90 cap not reached); diverging edge at 0x82512ba; 0x8251430: combination space exhausted (90 cap not reached); diverging edge at 0x825142a; 0x8251436: combination space exhausted (90 cap not reached); diverging edge at 0x825142a; 0x825143c: combination space exhausted (90 cap not reached); diverging edge at 0x825142a; 0x8251446: combination space exhausted (90 cap not reached); diverging edge at 0x825142a; 0x825144c: combination space exhausted (90 cap not reached); diverging edge at 0x825142a; 0x825145a: combination space exhausted (90 cap not reached); diverging edge at 0x825142a.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x82513ea",
-      "0x8251402",
-      "0x8251408",
-      "0x825140c",
-      "0x8251412",
-      "0x8251416",
-      "0x825142a",
-      "0x8251430",
-      "0x8251436",
-      "0x825143c",
-      "0x8251446",
-      "0x825144c",
-      "0x825145a"
-     ],
-     "gating": {
-      "0x82513ea": "argument r1; argument r2; memory content (seeded, address not constant); constant-folded condition",
-      "0x8251402": "argument r1",
-      "0x8251408": "argument r1; argument r2",
-      "0x825140c": "argument r1; argument r2; argument r3",
-      "0x8251412": "argument r1; argument r2; argument r3; memory content (seeded, address not constant)",
-      "0x8251416": "argument r1; argument r2; argument r3; memory content (seeded, address not constant)",
-      "0x825142a": "argument r1",
-      "0x8251430": "argument r1; argument r2",
-      "0x8251436": "argument r1; argument r2; memory content (seeded, address not constant)",
-      "0x825143c": "argument r1; argument r2; memory content (seeded, address not constant)",
-      "0x8251446": "argument r1; argument r2; memory content (seeded, address not constant)",
-      "0x825144c": "argument r1; argument r2; memory content (seeded, address not constant)",
-      "0x825145a": "argument r1; argument r2; memory content (seeded, address not constant); callee return (target 0x81ff2dc, site 0x8251452)"
-     },
-     "solver": {
-      "0x82513ea": "edge 0x82513e6: provenance unk not steerable",
-      "0x8251402": "combination space exhausted (90 cap not reached); diverging edge at 0x82512ba",
-      "0x8251408": "combination space exhausted (90 cap not reached); diverging edge at 0x8251402",
-      "0x825140c": "combination space exhausted (90 cap not reached); diverging edge at 0x8251402",
-      "0x8251412": "combination space exhausted (90 cap not reached); diverging edge at 0x8251402",
-      "0x8251416": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a",
-      "0x825142a": "combination space exhausted (90 cap not reached); diverging edge at 0x82512ba",
-      "0x8251430": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a",
-      "0x8251436": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a",
-      "0x825143c": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a",
-      "0x8251446": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a",
-      "0x825144c": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a",
-      "0x825145a": "combination space exhausted (90 cap not reached); diverging edge at 0x825142a"
-     },
-     "coverage_runs": 264,
-     "diff_compared": 14,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_082512ac__082512ac.c",
+    "proof": "converted at the CO-extended span (432 bytes; the 228-byte ledger extent truncates the TBB case bodies). 128-case VMA differential PASS at that span; directed matrix 242/242 PASS (all 15 case indices x sub-dispatch values, object-field and literal-compare variants, callee-return models); block coverage 42/42.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08251738": {
@@ -95699,50 +95559,12 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 10/19 basic blocks unexercised by the coverage case set; uncovered blocks: 0x0827245e, 0x08272464, 0x0827248e, 0x08272496, 0x08272498, 0x082724a0, 0x082724b2, 0x082724ba, 0x082724c2, 0x082724ca. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x827245e, 0x8272464, 0x827248e, 0x8272496, 0x8272498, 0x82724a0, 0x82724b2, 0x82724ba, 0x82724c2, 0x82724ca; gating: 0x827245e: argument r1; 0x8272464: argument r1; 0x827248e: argument r1; 0x8272496: argument r1; 0x8272498: argument r1; callee return (target 0x8281a7a, site 0x8272450); 0x82724a0: argument r1; callee return (target 0x8281a7a, site 0x8272450); memory content at 0x14241648 (pokeable); 0x82724b2: argument r1; callee return (target 0x8281a7a, site 0x8272450); memory content at 0x14241648 (pokeable); 0x82724ba: argument r1; callee return (target 0x8281a7a, site 0x8272450); 0x82724c2: argument r1; 0x82724ca: argument r1 [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 123 coverage runs; blocks still unexercised: 0x827248e, 0x8272496, 0x8272498, 0x82724a0, 0x82724b2, 0x82724ba, 0x82724ca; blockers: 0x827248e: combination search hit the run budget; last divergence at 0x8272488; 0x8272496: combination search hit the run budget; last divergence at 0x8272464; 0x8272498: combination search hit the run budget; last divergence at 0x8272496; 0x82724a0: combination search hit the run budget; last divergence at 0x8272498; 0x82724b2: combination search hit the run budget; last divergence at 0x82724a0; 0x82724ba: combination search hit the run budget; last divergence at 0x82724b2; 0x82724ca: combination space exhausted (90 cap not reached); diverging edge at 0x827245e.] The steered differential itself agrees (16 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x827248e",
-      "0x8272496",
-      "0x8272498",
-      "0x82724a0",
-      "0x82724b2",
-      "0x82724ba",
-      "0x82724ca"
-     ],
-     "gating": {
-      "0x827245e": "argument r1",
-      "0x8272464": "argument r1",
-      "0x827248e": "argument r1",
-      "0x8272496": "argument r1",
-      "0x8272498": "argument r1; callee return (target 0x8281a7a, site 0x8272450)",
-      "0x82724a0": "argument r1; callee return (target 0x8281a7a, site 0x8272450); memory content at 0x14241648 (pokeable)",
-      "0x82724b2": "argument r1; callee return (target 0x8281a7a, site 0x8272450); memory content at 0x14241648 (pokeable)",
-      "0x82724ba": "argument r1; callee return (target 0x8281a7a, site 0x8272450)",
-      "0x82724c2": "argument r1",
-      "0x82724ca": "argument r1"
-     },
-     "solver": {
-      "0x827245e": "solved as a unit: 0x8272404 opt0; 0x827244e opt0; 0x827245c opt0",
-      "0x8272464": "solved as a unit: 0x8272404 opt0; 0x827244e opt0; 0x827245c opt0; 0x827245e opt0",
-      "0x827248e": "combination search hit the run budget; last divergence at 0x8272488",
-      "0x8272496": "combination search hit the run budget; last divergence at 0x8272464",
-      "0x8272498": "combination search hit the run budget; last divergence at 0x8272496",
-      "0x82724a0": "combination search hit the run budget; last divergence at 0x8272498",
-      "0x82724b2": "combination search hit the run budget; last divergence at 0x82724a0",
-      "0x82724ba": "combination search hit the run budget; last divergence at 0x82724b2",
-      "0x82724c2": "solved as a unit: 0x8272404 opt0; 0x827244e opt0",
-      "0x82724ca": "combination space exhausted (90 cap not reached); diverging edge at 0x827245e"
-     },
-     "coverage_runs": 123,
-     "diff_compared": 16,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_08272404__08272404.c",
+    "proof": "128-case VMA differential PASS; directed corpus 8/8 PASS over the literal-keyed dispatcher (both stored keys, the +0x1c07 and +0x3b key offsets, the gated global slot zero/nonzero, callee-return variants); block coverage 19/19.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08272514": {
@@ -99611,12 +99433,12 @@
    "source": "src/unassigned/cluster_08270000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "gen_band produced no candidate: sim: sp arithmetic with non-imm operand. Stays asm until the generator grows support for this shape.",
-    "justification": "Not attempted this tranche: gen_band produced no candidate (dynamic sp arithmetic, sub.w sp,sp,r3 alloca-style frame); hand translation deferred to the next tranche.",
-    "by": "Task DM",
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082779e0__082779e0.c",
+    "proof": "hand translation from the listing (packed frame struct + C99 VLA of exactly (3*count+8) & ~7, the listing's own bound); 128-case VMA differential: every comparable case identical except r0 = the function's own alloca frame address, offset by a constant frame delta (+4) in all 109 coverage cases - the frame-address caveat class; block coverage 4/4.",
+    "by": "Task DN",
     "date": "2026-12-15",
-    "results": "decomp/cwork/results-band2.json"
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08277a68": {
@@ -100012,33 +99834,12 @@
    "source": "src/unassigned/cluster_08278000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 4/15 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08278058, 0x08278084, 0x082780c8, 0x082780e6. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8278058, 0x8278084, 0x82780c8, 0x82780e6; gating: 0x8278058: argument r2; 0x8278084: argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable); 0x82780c8: argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable); callee return (target 0x8295434, site 0x82780be); memory content (seeded, address not constant); 0x82780e6: argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 117 coverage runs; blocks still unexercised: 0x8278084, 0x82780c8; blockers: 0x8278084: combination search hit the run budget; last divergence at 0x8278084; 0x82780c8: edge 0x8278098: provenance unk not steerable.] The steered differential itself agrees (15 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x8278084",
-      "0x82780c8"
-     ],
-     "gating": {
-      "0x8278058": "argument r2",
-      "0x8278084": "argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable)",
-      "0x82780c8": "argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable); callee return (target 0x8295434, site 0x82780be); memory content (seeded, address not constant)",
-      "0x82780e6": "argument r2; memory content at 0x142416d4 (pokeable); memory content at 0x142416a8 (pokeable)"
-     },
-     "solver": {
-      "0x8278058": "solved as a unit: 0x827801c opt0; 0x8278038 opt1; 0x8278038 opt0",
-      "0x8278084": "combination search hit the run budget; last divergence at 0x8278084",
-      "0x82780c8": "edge 0x8278098: provenance unk not steerable",
-      "0x82780e6": "edge 0x8278098: provenance unk not steerable"
-     },
-     "coverage_runs": 117,
-     "diff_compared": 15,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_0827801c__0827801c.c",
+    "proof": "128-case VMA differential PASS; directed corpus 4/4 PASS over the global current-object state machine (match + timer armed, match + pending clear, foreign object, NULL argument); block coverage 15/15.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x0827811c": {
@@ -106041,12 +105842,12 @@
    "source": "src/unassigned/cluster_08280000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "STAYS asm: differentials PASS but blocks unexercised: 0x08281f06. Extended: 30 seeded input cases (98 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 30 case(s) (not gated, see model note); uncovered blocks: 0x08281f06",
-    "justification": "Coverage-bound: DM fresh run PASSes on all 30 comparable seeded cases (98 skipped \u2014 the argument must be a valid object of a specific shape), but block 0x08281f06 stays unexercised; a valid-object directed case for that block is the named next step.",
-    "by": "Task DM",
+    "form": "C-semantic",
+    "source": "src/unassigned/func_08281ef2__08281ef2.c",
+    "proof": "128-case VMA differential PASS (30 comparable); directed circular-list corpus 7/7 PASS (callee-modelled predicate: all-zero walk to wrap, NULL-terminated, self-loop, match at head/second node, empty list) closing block 0x08281f06, unreachable under the callee-stub model; block coverage 6/6.",
+    "by": "Task DN",
     "date": "2026-12-15",
-    "results": "decomp/cwork/adjudication-dm-batch.json"
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08281f12": {
@@ -116741,104 +116542,12 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 33/45 basic blocks unexercised by the coverage case set; uncovered blocks: 0x08291f9c, 0x08291ff2, 0x08292004, 0x08292010, 0x08292030, 0x08292044, 0x08292050, 0x08292056, 0x08292062, 0x0829206e, 0x08292088, 0x082920a8, 0x082920c2, 0x082920ca, 0x082920d2, 0x082920f6, 0x0829210c, 0x08292114, 0x08292116, 0x0829211e, 0x08292124, 0x08292188, 0x0829218e, 0x0829219a, 0x082921a2, 0x082921a6, 0x082921ac, 0x082921d8, 0x082921da, 0x082921e4, 0x082921e8, 0x082921f2, 0x082921f8. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x8291f9c, 0x8291ff2, 0x8292004, 0x8292010, 0x8292030, 0x8292044, 0x8292050, 0x8292056, 0x8292062, 0x829206e, 0x8292088, 0x82920a8, 0x82920c2, 0x82920ca, 0x82920d2, 0x82920f6, 0x829210c, 0x8292114, 0x8292116, 0x829211e, 0x8292124, 0x8292188, 0x829218e, 0x829219a, 0x82921a2, 0x82921a6, 0x82921ac, 0x82921d8, 0x82921da, 0x82921e4, 0x82921e8, 0x82921f2, 0x82921f8; gating: 0x8291f9c: memory content (seeded, address not constant); 0x8291ff2: memory content (seeded, address not constant); 0x8292004: memory content (seeded, address not constant); callee return (target 0x8283d60, site 0x8291ffa); 0x8292010: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); 0x8292030: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); 0x8292044: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); 0x8292050: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046); 0x8292056: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046); 0x8292062: memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); 0x829206e: memory content (seeded, address not constant); argument r1; 0x8292088: memory content (seeded, address not constant); 0x82920a8: memory content (seeded, address not constant); 0x82920c2: memory content (seeded, address not constant); 0x82920ca: memory content (seeded, address not constant); 0x82920d2: memory content (seeded, address not constant); 0x82920f6: memory content (seeded, address not constant); 0x829210c: memory content (seeded, address not constant); unknown provenance; 0x8292114: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x8292116: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x829211e: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x8292124: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x8292188: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x829218e: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c); 0x829219a: memory content (seeded, address not constant); unknown provenance; 0x82921a2: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921a6: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921ac: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921d8: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921da: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921e4: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921e8: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921f2: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a); 0x82921f8: memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 233 coverage runs; blocks still unexercised: 0x82920ca, 0x82920d2, 0x829210c, 0x8292114, 0x8292116, 0x829211e, 0x8292124, 0x8292188, 0x829218e, 0x82921a2, 0x82921ac, 0x82921e4, 0x82921e8, 0x82921f2, 0x82921f8; blockers: 0x82920ca: combination space exhausted (90 cap not reached); diverging edge at 0x8291f8c; 0x82920d2: combination space exhausted (90 cap not reached); diverging edge at 0x8291f8c; 0x829210c: edge 0x82920f6: no satisfying assignment; 0x8292114: edge 0x82920f6: no satisfying assignment; 0x8292116: edge 0x82920f6: no satisfying assignment; 0x829211e: edge 0x82920f6: no satisfying assignment; 0x8292124: edge 0x82920f6: no satisfying assignment; edge 0x829211e: provenance unk not steerable; 0x8292188: edge 0x82920f6: no satisfying assignment; edge 0x829211e: provenance unk not steerable; 0x829218e: edge 0x82920f6: no satisfying assignment; edge 0x829211e: provenance unk not steerable; edge 0x8292188: provenance unk not steerable; 0x82921a2: edge 0x82920f6: no satisfying assignment; 0x82921ac: edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; 0x82921e4: edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; 0x82921e8: edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; edge 0x82921e4: provenance unk not steerable; 0x82921f2: edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; edge 0x82921e4: provenance unk not steerable; 0x82921f8: edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; edge 0x82921e4: provenance unk not steerable; edge 0x82921f2: provenance unk not steerable.] The steered differential itself agrees (21 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x82920ca",
-      "0x82920d2",
-      "0x829210c",
-      "0x8292114",
-      "0x8292116",
-      "0x829211e",
-      "0x8292124",
-      "0x8292188",
-      "0x829218e",
-      "0x82921a2",
-      "0x82921ac",
-      "0x82921e4",
-      "0x82921e8",
-      "0x82921f2",
-      "0x82921f8"
-     ],
-     "gating": {
-      "0x8291f9c": "memory content (seeded, address not constant)",
-      "0x8291ff2": "memory content (seeded, address not constant)",
-      "0x8292004": "memory content (seeded, address not constant); callee return (target 0x8283d60, site 0x8291ffa)",
-      "0x8292010": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4)",
-      "0x8292030": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028)",
-      "0x8292044": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028)",
-      "0x8292050": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046)",
-      "0x8292056": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4); callee return (target 0x82914b8, site 0x8292028); callee return (target 0x82914a8, site 0x8292046)",
-      "0x8292062": "memory content (seeded, address not constant); callee return (target 0x82917a8, site 0x8291fc4)",
-      "0x829206e": "memory content (seeded, address not constant); argument r3",
-      "0x8292088": "memory content (seeded, address not constant)",
-      "0x82920a8": "memory content (seeded, address not constant)",
-      "0x82920c2": "memory content (seeded, address not constant)",
-      "0x82920ca": "memory content (seeded, address not constant)",
-      "0x82920d2": "memory content (seeded, address not constant)",
-      "0x82920f6": "memory content (seeded, address not constant)",
-      "0x829210c": "memory content (seeded, address not constant); unknown provenance",
-      "0x8292114": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
-      "0x8292116": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x829211e": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
-      "0x8292124": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
-      "0x8292188": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
-      "0x829218e": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829210c)",
-      "0x829219a": "memory content (seeded, address not constant); unknown provenance",
-      "0x82921a2": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921a6": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921ac": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921d8": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921da": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921e4": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921e8": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921f2": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)",
-      "0x82921f8": "memory content (seeded, address not constant); unknown provenance; callee return (target 0x82917ec, site 0x829219a)"
-     },
-     "solver": {
-      "0x8291f9c": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt0",
-      "0x8291ff2": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt3; 0x8291fee opt0",
-      "0x8292004": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt3; 0x8291fee opt0; 0x8291ff2 opt0",
-      "0x8292010": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt0; 0x8291faa opt0; 0x8291fce opt0",
-      "0x8292030": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt0; 0x8291faa opt0; 0x8291fce opt0; 0x8292010 opt0",
-      "0x8292044": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt0; 0x8291faa opt0; 0x8291fce opt0; 0x8292010 opt0",
-      "0x8292050": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt0; 0x8291faa opt0; 0x8291fce opt0; 0x8292010 opt0; 0x8292044 opt0",
-      "0x8292056": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt0; 0x8291faa opt0; 0x8291fce opt0; 0x8292010 opt0; 0x8292044 opt0; 0x8292050 opt0",
-      "0x8292062": "solved as a unit: 0x8291f68 opt1; 0x8291f98 opt1; 0x8291fee opt2; 0x8291faa opt0",
-      "0x829206e": "solved as a unit: 0x8291f68 opt0; 0x829206c opt0",
-      "0x8292088": "solved as a unit: 0x8291f68 opt2",
-      "0x82920a8": "solved as a unit: 0x8291f68 opt2; 0x8292088 opt0",
-      "0x82920c2": "solved as a unit: 0x8291f68 opt2; 0x8292088 opt0",
-      "0x82920ca": "combination space exhausted (90 cap not reached); diverging edge at 0x8291f8c",
-      "0x82920d2": "combination space exhausted (90 cap not reached); diverging edge at 0x8291f8c",
-      "0x82920f6": "solved as a unit: 0x8291f68 opt3",
-      "0x829210c": "edge 0x82920f6: no satisfying assignment",
-      "0x8292114": "edge 0x82920f6: no satisfying assignment",
-      "0x8292116": "edge 0x82920f6: no satisfying assignment",
-      "0x829211e": "edge 0x82920f6: no satisfying assignment",
-      "0x8292124": "edge 0x82920f6: no satisfying assignment; edge 0x829211e: provenance unk not steerable",
-      "0x8292188": "edge 0x82920f6: no satisfying assignment; edge 0x829211e: provenance unk not steerable",
-      "0x829218e": "edge 0x82920f6: no satisfying assignment; edge 0x829211e: provenance unk not steerable; edge 0x8292188: provenance unk not steerable",
-      "0x829219a": "edge 0x82920f6: no satisfying assignment",
-      "0x82921a2": "edge 0x82920f6: no satisfying assignment",
-      "0x82921a6": "edge 0x82920f6: no satisfying assignment",
-      "0x82921ac": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable",
-      "0x82921d8": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable",
-      "0x82921da": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable",
-      "0x82921e4": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable",
-      "0x82921e8": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; edge 0x82921e4: provenance unk not steerable",
-      "0x82921f2": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; edge 0x82921e4: provenance unk not steerable",
-      "0x82921f8": "edge 0x82920f6: no satisfying assignment; edge 0x82921a6: provenance unk not steerable; edge 0x82921d8: provenance unk not steerable; edge 0x82921e4: provenance unk not steerable; edge 0x82921f2: provenance unk not steerable"
-     },
-     "coverage_runs": 233,
-     "diff_compared": 21,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_08291f68__08291f68.c",
+    "proof": "converted at the CO-extended span (666 bytes; the 134-byte ledger extent truncates the TBB case bodies). 128-case VMA differential PASS at that span (124 comparable); directed matrix 174/174 PASS (message types 0-9, callee-return models, object bit-field variants, the chained byte dispatch 0x00/0x30/0x31/0x7c/other, the [arg1+4]==4 error path); block coverage 45/45.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08292244": {
@@ -119656,11 +119365,12 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "stays asm: steered differential FAIL; gating: 0x82962d0: callee return (target 0x82757a0, site 0x82962a0); constant-folded condition; 0x8296312: callee return (target 0x82757a0, site 0x82962a0); constant-folded condition; steered differential: case 1 plan diff rand 1: r0 differs (orig 0xB00071BA cand 0x00003C8F) (orig r0=0xB00071BA cand r0=0x00003C8F)",
-    "by": "Task CO",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/results-band3.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/func_08296290__08296290.c",
+    "proof": "the seeded 128-case families yield 0 comparable cases by construction (the entry callee must fill the caller's entry array before any path can return); directed corpus 4/4 PASS under that documented callee contract (counts 0/1/2/3 with entry-array writes, incl. the -0x23 sentinel entry); block coverage 14/14. CP's earlier steered FAIL does not reproduce: it traced to CP's demand-page pointer seed, where DN's deterministic window contents agree on both sides.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08296330": {
@@ -119940,29 +119650,12 @@
    "source": "src/unassigned/cluster_08290000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 4/11 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082966d6, 0x082966ea, 0x0829670e, 0x0829673c. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x829670e, 0x829673c; gating: 0x82966d6: constant-folded condition; 0x82966ea: constant-folded condition; callee return (target 0x8296680, site 0x82966e2); 0x829670e: constant-folded condition; 0x829673c: constant-folded condition; unknown provenance [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x829670e, 0x829673c; blockers: 0x829670e: edge 0x82966d2: known-constant side but the other side is not steerable; edge 0x829670a: no satisfying assignment; 0x829673c: edge 0x82966d2: known-constant side but the other side is not steerable.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x829670e",
-      "0x829673c"
-     ],
-     "gating": {
-      "0x829670e": "constant-folded condition",
-      "0x829673c": "constant-folded condition; unknown provenance"
-     },
-     "solver": {
-      "0x829670e": "edge 0x82966d2: known-constant side but the other side is not steerable; edge 0x829670a: no satisfying assignment",
-      "0x829673c": "edge 0x82966d2: known-constant side but the other side is not steerable"
-     },
-     "coverage_runs": 114,
-     "diff_compared": 14,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_082966b8__082966b8.c",
+    "proof": "128-case VMA differential PASS; directed corpus 4/4 PASS with the entry callee modelled (count 0 with the follow-up probe returning 0 / nonzero; count 1 with the -0x23 sentinel entry and with a plain entry, walking the 13-slot role table); block coverage 11/11.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x08296754": {
@@ -154664,29 +154357,12 @@
    "source": "src/bt/lc/lc_082d.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 19/41 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082db59a, 0x082db63c, 0x082db642, 0x082db64a, 0x082db6ac, 0x082db6b2, 0x082db6ee, 0x082db704, 0x082db70a, 0x082db710, 0x082db718, 0x082db722, 0x082db72a, 0x082db75e, 0x082db76a, 0x082db7bc, 0x082db7d0, 0x082db810, 0x082db8ea. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82db75e, 0x82db8ea; gating: 0x82db59a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db63c: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); callee return (target 0x82dabdc, site 0x82db628); 0x82db642: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); callee return (target 0x82dabdc, site 0x82db628); memory content at 0x4025e98 (pokeable); 0x82db64a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); callee return (target 0x82dabdc, site 0x82db628); memory content at 0x4025e98 (pokeable); 0x82db6ac: memory content at 0x402447c (pokeable); 0x82db6b2: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db6ee: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db704: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db70a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); 0x82db710: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db718: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); memory content at 0x4025e98 (pokeable); 0x82db722: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db72a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); 0x82db75e: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); callee return (target 0x830a370, site 0x82db756); 0x82db76a: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); callee return (target 0x830a370, site 0x82db756); 0x82db7bc: memory content at 0x402447c (pokeable); 0x82db7d0: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db810: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); 0x82db8ea: memory content at 0x402447c (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x8309d30, site 0x82db8e2) [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x82db75e, 0x82db8ea; blockers: 0x82db75e: edge 0x82db53c: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db6ac: provenance unk not steerable; provenance ptr not steerable; field of unseedable root ('addr', 67263384); edge 0x82db704: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db722: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); 0x82db8ea: edge 0x82db53c: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db868: provenance unk not steerable; provenance ptr not steerable; field of unseedable root ('addr', 67263384); edge 0x82db88e: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db8c4: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range).] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x82db75e",
-      "0x82db8ea"
-     ],
-     "gating": {
-      "0x82db75e": "memory content at 0x402447c (pokeable); memory content (seeded, address not constant); memory content at 0x4025ea5 (pokeable); callee return (target 0x830a370, site 0x82db756)",
-      "0x82db8ea": "memory content at 0x402447c (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x8309d30, site 0x82db8e2)"
-     },
-     "solver": {
-      "0x82db75e": "edge 0x82db53c: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db6ac: provenance unk not steerable; provenance ptr not steerable; field of unseedable root ('addr', 67263384); edge 0x82db704: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range); edge 0x82db722: provenance ptr not steerable; field of fixed address 0x4025b98 (read-only range)",
-      "0x82db8ea": "edge 0x82db53c: field of fixed address 0x402445c (read-only range); provenance ptr not steerable; edge 0x82db868: provenance unk not steerable; provenance ptr not steerable; field of unseedable root ('addr', 67263384); edge 0x82db88e: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82db8c4: provenance ptr not steerable; field of fixed address 0xb0010000 (read-only range)"
-     },
-     "coverage_runs": 114,
-     "diff_compared": 14,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_082db53c__082db53c.c",
+    "proof": "converted at the CO-extended span (968 bytes; the 184-byte ledger extent truncates the TBH case bodies). 128-case VMA differential PASS at that span; directed matrix 22/22 PASS (state byte 0-4 + out-of-range, object-field profiles, callee-return variants incl. both fatal-stub log paths); block coverage 41/41.",
+    "by": "Task DN",
+    "date": "2026-12-15",
+    "results": "decomp/cwork/adjudication-dn.json"
    }
   },
   "0x082db91c": {
