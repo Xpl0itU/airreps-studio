@@ -256,9 +256,63 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     return (regs_out, sp, mem), None, None
 
 
+def frame_delta_explains(o, c, cmp_regs):
+    """Task DY: frame-pointer relativization. If the ONLY
+    differences between two run results are values pointing
+    into the VMA stack window that differ by one constant
+    delta, return that delta; else None. Rationale: a function
+    that returns (or stores, or leaves in a callee-saved
+    register) a pointer into its own stack frame produces
+    values tied to the frame's absolute depth; the compiled
+    candidate's frame sits at a different depth than the
+    original's, so every escaped frame pointer is translated
+    by the same constant (for func_08263328: 0x428, the
+    spacings between the returned &[sp+0x50]/[sp+0x80]/
+    [sp+0xa0] pointers identical on both sides). Soundness
+    conditions, all required: sp itself matches exactly;
+    every differing compared register and every differing
+    aligned memory word (outside the ungated stack region)
+    has both values inside the stack window and differs by
+    exactly the one delta. Any other difference returns
+    None and the strict comparison stands."""
+    if o[1] != c[1]:
+        return None
+    delta = None
+
+    def check(ov, cv):
+        nonlocal delta
+        d = (ov - cv) & 0xFFFFFFFF
+        if not (VMA_STACK <= ov < VMA_STACK + 0x10000 and
+                VMA_STACK <= cv < VMA_STACK + 0x10000):
+            return False
+        if delta is None:
+            delta = d
+        return d == delta
+
+    for i in cmp_regs:
+        if o[0][i] != c[0][i] and not check(o[0][i], c[0][i]):
+            return None
+    o_mem = {k: v for k, v in o[2].items() if k != "stack"}
+    c_mem = {k: v for k, v in c[2].items() if k != "stack"}
+    if set(o_mem) != set(c_mem):
+        return None
+    for k in o_mem:
+        ob, cb = o_mem[k], c_mem[k]
+        if ob == cb:
+            continue
+        if len(ob) != len(cb) or len(ob) % 4:
+            return None
+        for off in range(0, len(ob), 4):
+            ow = int.from_bytes(ob[off:off + 4], "little")
+            cw = int.from_bytes(cb[off:off + 4], "little")
+            if ow != cw and not check(ow, cw):
+                return None
+    return delta
+
+
 def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                        returns_value: bool = True, cap: int = 40000,
-                       lo: int = None):
+                       lo: int = None, relativize_frame: bool = False):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
     Compares AAPCS-observable state only (see model note above).
     cap: per-case instruction cap (Task DW: the default 40000 is
@@ -269,6 +323,7 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
     rng_master = random.Random(addr)
     compared = skipped = 0
     stack_diff_cases = 0
+    frame_deltas = set()
     for case in range(cases):
         rng = random.Random(rng_master.randrange(1 << 30) + case)
         zero_ram = (case % 4 == 3)
@@ -312,6 +367,11 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
         c_mem = {k: v for k, v in c[2].items() if k != "stack"}
         diffs = [i for i in cmp_regs if o[0][i] != c[0][i]]
         if diffs or o[1] != c[1] or o_mem != c_mem:
+            if relativize_frame:
+                d = frame_delta_explains(o, c, cmp_regs)
+                if d is not None:
+                    frame_deltas.add(d)
+                    continue
             if diffs:
                 why = f"r{diffs[0]} differs"
             elif o[1] != c[1]:
@@ -328,9 +388,17 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                   if stack_diff_cases == 0 else
                   f"frame-private stack bytes differed in "
                   f"{stack_diff_cases} case(s) (not gated, see model note)")
+    rel_note = ""
+    if frame_deltas:
+        rel_note = ("; frame-pointer relativized in "
+                    f"{len(frame_deltas)} delta class(es) "
+                    f"{sorted(hex(d) for d in frame_deltas)} "
+                    "(Task DY compare rule: every difference a "
+                    "stack-window pointer translated by one "
+                    "constant delta)")
     return "PASS", f"{compared} seeded input cases ({skipped} skipped): " \
                    "registers + non-stack memory writes identical " \
-                   f"(callee-stub model); {stack_note}"
+                   f"(callee-stub model); {stack_note}{rel_note}"
 
 
 # ---------------------------------------------------------------- probe

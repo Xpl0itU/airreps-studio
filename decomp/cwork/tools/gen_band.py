@@ -825,12 +825,21 @@ class Sim:
         def wrap(stmts):
             cc = self.fn.cc_of(i)
             if cc not in (0, 15):
-                # IT arms: the condition is latched from the flags
-                # as they were at the IT instruction; an arm that
-                # sets flags must not change whether later arms
-                # execute (Task AR find via func_0821ff1c).
-                p = "_itf" if i.address in self.fn.eff_cc else "f"
-                return [f"if ({cond_expr(cc, p)}) {{"] + \
+                # IT arms: the condition is evaluated against
+                # the LIVE flags as they stand when the arm
+                # executes — a flag-setting arm (compare/test
+                # class, or a 32-bit S form, per the suppression
+                # rule in render_insn) updates the flags and
+                # later arms see the new values. Proven by Task
+                # DW's Unicorn PC trace on func_081ca468: the
+                # andsne arm at 0x081ca478 sets Z=1 and the
+                # teqne/eorne/bxne arms are then skipped in
+                # the original. This supersedes the Task AR
+                # latch reading (a snapshot taken at the IT
+                # instruction, via func_0821ff1c); that record
+                # was re-verified under live semantics in the
+                # Task DY sweep with no verdict change.
+                return [f"if ({cond_expr(cc, 'f')}) {{"] + \
                     [f"    {s}" for s in stmts] + ["}"]
             return stmts
 
@@ -954,7 +963,9 @@ class Sim:
                 return [f"if ({cond}) goto L{t:08x};"]
             return [f"if ({cond}) {self.tail_exit(t)}"]
         if m in IT_MNS:
-            return ["_itfN = fN; _itfZ = fZ; _itfC = fC; _itfV = fV;"]
+            return [f"/* {i.mnemonic}: IT block — the arm "
+                    "conditions below evaluate against the live "
+                    "flags (Task DY) */"]
         if m in ("nop", "yield", "dmb", "dsb", "isb", "cpsid", "cpsie",
                  "sev", "wfe", "wfi"):
             return [f"/* {i.mnemonic} (no observable effect in model) */"]
@@ -1415,9 +1426,6 @@ class Sim:
         src.append("    uint32_t lr_ = 0, _res = 0;")
         src.append("    uintptr_t _ea = 0; (void)_ea;")
         src.append("    int fN = 0, fZ = 0, fC = 0, fV = 0;")
-        if fn.eff_cc:
-            src.append("    int _itfN = 0, _itfZ = 0, _itfC = 0, "
-                       "_itfV = 0;")
         # Zero-initialised (Task CO): the harness stack window is
         # zero, and functions that read back callee-filled stack
         # buffers (abstracted callee fills nothing) otherwise read
@@ -1450,7 +1458,7 @@ class Sim:
 class Nat:
     def __init__(self, fn):
         if fn.eff_cc:
-            raise Unsupported("IT block in nat (flag latching is "
+            raise Unsupported("IT block in nat (IT semantics are "
                               "only modelled by the sim backend)")
         self.fn = fn
         self.exprs = {}       # reg -> C expr string

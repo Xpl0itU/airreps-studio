@@ -195,23 +195,35 @@ def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     return (regs_out, sp, mem), None, calls
 
 
-def compare(o, c, returns_value=True):
+# Task DY: deltas consumed by the frame-pointer relativization
+# in compare() (one entry per relativized case); runners clear
+# and read this to record the evidence.
+frame_deltas_used = []
+
+
+def compare(o, c, returns_value=True, relativize_frame=False):
     cmp_regs = ([0] if returns_value else []) + list(range(4, 12))
     diffs = [i for i in cmp_regs if o[0][i] != c[0][i]]
+    om = {k: v for k, v in o[2].items() if k != "stack"}
+    cm = {k: v for k, v in c[2].items() if k != "stack"}
+    if not diffs and o[1] == c[1] and om == cm:
+        return None
+    if relativize_frame:
+        d = ae2.frame_delta_explains(o, c, cmp_regs)
+        if d is not None:
+            frame_deltas_used.append(d)
+            return None
     if diffs:
         return f"r{diffs[0]} differs (orig 0x{o[0][diffs[0]]:08X} " \
                f"cand 0x{c[0][diffs[0]]:08X})"
     if o[1] != c[1]:
         return "sp differs"
-    om = {k: v for k, v in o[2].items() if k != "stack"}
-    cm = {k: v for k, v in c[2].items() if k != "stack"}
-    if om != cm:
-        keys = [k for k in om if om.get(k) != cm.get(k)]
-        return f"memory writes differ ({keys[:2]})"
-    return None
+    keys = [k for k in om if om.get(k) != cm.get(k)]
+    return f"memory writes differ ({keys[:2]})"
 
 
-def directed_run(orig, cand, addr, cases, returns_value=True):
+def directed_run(orig, cand, addr, cases, returns_value=True,
+                 relativize_frame=False):
     """cases: list of dicts for dn_run. Returns (compared, fail, hit)."""
     hit = set()
     compared = 0
@@ -225,7 +237,8 @@ def directed_run(orig, cand, addr, cases, returns_value=True):
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit
-        why = compare(o, c, returns_value)
+        why = compare(o, c, returns_value,
+                      relativize_frame=relativize_frame)
         if why:
             return compared, f"case {idx}: {why}", hit
         compared += 1

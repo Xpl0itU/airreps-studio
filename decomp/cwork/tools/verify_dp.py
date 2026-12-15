@@ -302,7 +302,8 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 
 def directed_run_cap(orig, cand, addr, cases, cap=300000,
-                     returns_value=True, lo=None):
+                     returns_value=True, lo=None,
+                     relativize_frame=False):
     hit = set()
     compared = 0
     for idx, cs in enumerate(cases):
@@ -317,7 +318,8 @@ def directed_run_cap(orig, cand, addr, cases, cap=300000,
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit
-        why = vdn.compare(o, c, returns_value)
+        why = vdn.compare(o, c, returns_value,
+                          relativize_frame=relativize_frame)
         if why:
             return compared, f"case {idx}: {why}", hit
         compared += 1
