@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "airreps-custom-firmware",
  "name": "AirReps Custom Firmware",
- "tagSuffix": ".CUSTOM.v2",
+ "tagSuffix": ".CUSTOM.v3",
  "status": "Emulator-verified \u2014 not tested on real hardware.",
  "auditStatus": "verified",
  "builtBy": "scripts/build_custom_firmware.py",
@@ -15,7 +15,8 @@
   "Popup restored & defaults ON",
   "Directional up/down volume clicks",
   "Default name fixed (AirPods Pro / AirPods)",
-  "Our own synthesised 48 kHz chime set"
+  "ULTRA v1.7.0 chime set (adopted data, provenance recorded)",
+  "Link-key record counter + checksum (\u00a714.4 port)"
  ],
  "changes": [
   {
@@ -23,7 +24,7 @@
    "items": [
     "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
     "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue \u2014 its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue \u2014 its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
-    "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data \u2014 see the chime/prompt section below."
+    "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data \u2014 see the chime/prompt section below."
    ]
   },
   {
@@ -37,11 +38,12 @@
    ]
   },
   {
-   "title": "Our own chime and prompt set",
+   "title": "Chime and prompt set \u2014 adopted ULTRA v1.7.0 data, our Slide_Up and tables",
    "items": [
-    "The 14 chimes and clicks are synthesised in this repo from the recipes in decomp/src/data/rofs/chime-spec.json (original sine-tone note choices per prompt) and encoded by our own path (generate_chimes.py) in the format the prompt player expects: MPEG-1 Layer III, 48 kHz, mono, constant bitrate, whole frames, silence-padded to a frame boundary with every envelope ending at zero. No audio is copied from any shipped firmware.",
-    "The added YFY_NT_Slide_Up.mp3 (rid 0x010E) is our +1-semitone up-click, the counterpart of the stock down-click the swipe handler speaks for down-swipes.",
-    "The voice-prompt tables (en-US / zh-TW) are generated from decomp/src/data/prompt-tables.json \u2014 the stock tables transcribed in source form plus our one insertion: prompt 0x2E, mapped in en-US to the Slide_Up file. The build mechanically verifies the transcription against the stock tables (generated-minus-insertion must byte-equal stock)."
+    "The prompt sounds are the ULTRA v1.7.0 chime set, adopted as DATA under the maintainer's adoption rule (2026-12-15): the 28 prompt files the reference firmware carries, byte-for-byte from its package \u2014 24 of them differ from the stock contents, 4 are byte-identical to stock. Provenance is recorded per file (source package, its SHA-256, a SHA-256 per file) in decomp/src/data/rofs/adopted-ultra-v170.json and re-verified on every build; the manifest carries the same record. This is data adoption only \u2014 the ROFS is still assembled by our own builder from stock entry records, and no ULTRA code or segment is a build input.",
+    "The added YFY_NT_Slide_Up.mp3 (rid 0x010E) stays ours: our synthesised +1-semitone up-click (decomp/src/data/rofs/chime-spec.json, generate_chimes.py), the counterpart of the down-click the swipe handler speaks for down-swipes. The reference's own Slide_Up content is not adopted.",
+    "The voice-prompt tables (en-US / zh-TW) stay ours, generated from decomp/src/data/prompt-tables.json \u2014 the stock tables transcribed in source form plus our one insertion: prompt 0x2E, mapped in en-US to the Slide_Up file. The build mechanically verifies the transcription against the stock tables (generated-minus-insertion must byte-equal stock); the resulting tables also byte-match the reference firmware's, verified against its package.",
+    "Earlier builds shipped our own synthesised 14-chime set in these slots; it is superseded by the adopted set under the rule above. The synthesis recipes remain in git history."
    ]
   },
   {
@@ -65,6 +67,16 @@
     "The host's ratchet TLV is adopted on provisioning; Ping (0xF0) and Ratchet (0x04) on CID 0x0030 are answered, and unknown opcodes get a proper INVALID_PARAMETERS response instead of silence.",
     "DeleteKeys is scoped per key class (the F3 full-clear behaviour is preserved and verified non-regressed).",
     "A diagnostics build variant (not this build) can mirror provisioning events into a scratch NVKEY ring record for field diagnosis."
+   ]
+  },
+  {
+   "title": "The reference firmware's v1.7.0 set \u2014 adopted under the maintainer's rule",
+   "items": [
+    "Link-key record counter + checksum (catalogue \u00a714.4), ported into our module as source: two spare bytes at the end of the module's link-key cache now track, for the Apple-vendor peer the stock gates identify, a use counter and a rolling-hash checksum (seed 0x5A, \u00d731) of its 6-byte address. Our read hook at the stock record-modify site rewrites them (counter = the record's presented value + 1, checksum recomputed) in the one case the reference hooks \u2014 the hooked read returning the stock function's 0 code at that site, selector 0, presented value not above the stock count byte \u2014 and our getter hook returns counter \u2212 1 only when the stored checksum still matches the address and the stock count byte has not moved past it. Wired like our other hooks (two BL trampolines per model, stock addresses in airoha_targets.h) and covered by its own harness group: increments on a qualifying read, checksum verifies, a different address is detected, DeleteKeys clears both bytes.",
+    "Mac-start pairing: identified by running this repo's Unicorn harness against the reference v1.7.0 module (catalogue \u00a714.3(b)'s named settler). Its SendKeys handler accumulates provisioning TLVs across packets \u2014 an accKey-only packet persists the key unprovisioned, a later accHint-only packet completes provisioning \u2014 which is the accumulation design of catalogue \u00a713.3(a), the design our P1\u2013P6 already implements as the superset. KEEP-OURS: nothing to port, the lead is closed.",
+    "Forget-Device rotation: the same harness run shows the reference v1.7.0 module rotates identity on a full (type-less) DeleteKeys \u2014 IRK and EncKey regenerated, cloud/FC/master material cleared, RPA re-registered \u2014 materially our F3 behaviour. Its scoped deletes are cruder than ours (any typed packet clears key + hint + link-key cache; no per-class scoping), so there is nothing better to adopt. KEEP-OURS: our F3 + P4 scoping stands, the lead is closed.",
+    "Session framing: v1.7.0 is back on the v1.5.0 lineage our module implements (the v1.6.0 rewrite stays rejected, per docs/v160-regression-analysis.md). KEEP-OURS, unchanged.",
+    "The remaining v1.7.0 hooks (an AACP-area predicate, a settings/identity-init replacement, one stubbed dispatch case) are catalogue-only per \u00a714.8: their features are not identifiable from the binary, and nothing unidentifiable is ported."
    ]
   },
   {
@@ -96,45 +108,201 @@
    "items": [
     "Stock-confinement: the built CM4 differs from stock only inside our declared change set (the native-form feature functions, the MagicPairing module slot and its hook/pointer sites, the name rodata) \u2014 checked mechanically by the segment build and re-checked independently at packaging time; zero ranges outside (per-model numbers are in this manifest's audit section).",
     "Functional proofs on every build: the MagicPairing Unicorn harness battery (crypto vectors, provisioning/session flow, F3/F5 fixed behaviour, the P1\u2013P6 any-device set, the D3 case-sounds set) passes against the module this build compiled, and the integrated emulator's boot trace for this package is identical in full to the stock package's (the boot path does not reach the changed code in the emulator's current model \u2014 the harness battery is the functional proof for the changed code itself).",
-    "Package audit: header and per-segment SHA-256s recomputed and verified; pack/unpack round-trips exactly; NVDM record diff vs stock is exactly the name records plus the version record; the ROFS inventory is the stock inventory plus our Slide_Up file.",
-    "ULTRA is a behavioural reference only: no byte of any ULTRA package is a build input, and the build is regularly run with the ULTRA packages absent. Emulator-verified only: this firmware has not been tested on real hardware."
+    "Package audit: header and per-segment SHA-256s recomputed and verified; pack/unpack round-trips exactly; NVDM record diff vs stock is exactly the name records plus the version record; the ROFS inventory is the stock inventory plus our Slide_Up file, and every ROFS content is accounted for \u2014 stock, our generated Slide_Up, our prompt tables, or an adopted chime matching its provenance hash. Any other ROFS divergence fails the audit.",
+    "ULTRA code is never a build input: no byte of ULTRA code, and no ULTRA package, is opened by the build. ULTRA DATA \u2014 the chime set \u2014 is adopted under the maintainer's rule as committed in-tree files with recorded provenance, so the build runs with the ULTRA packages absent. Emulator-verified only: this firmware has not been tested on real hardware."
    ]
   }
  ],
+ "rofsAdoption": {
+  "rule": "Maintainer's adoption rule (2026-12-15): ULTRA deltas \u2014 code and data \u2014 are adopted by default; proven in-house work wins conflicts. This block records the adopted DATA. No ULTRA code is a build input.",
+  "source": {
+   "package": "V310.1.865.10_ultra_v170_fota.bin",
+   "package_sha256": "a850748433a7964193827d4a6d7c744f2268cc19f2bb91d478219970c91ad252",
+   "version_tag": "V310.1.865.10.ULTRA.v1.7.0",
+   "rofs_segment_sha256": "b35fefee1f0e331f6d7f15c7e66da4100707d0816d1f22da52c1f0067d41dd7a",
+   "catalogue": "docs/ultra-delta-catalogue.md \u00a714.0, \u00a714.5, \u00a714.8"
+  },
+  "files": [
+   {
+    "name": "Doorbell.mp3",
+    "sha256": "af65725705e07e44810b9b94e97d34fa43ab2db3f30ad5d01751f718a0c13a3a",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "Double.mp3",
+    "sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba",
+    "vsStock": "identical-to-stock"
+   },
+   {
+    "name": "Failed.mp3",
+    "sha256": "7ae0a8e25000c2f73fb21f48cee8aaee83d9af7c4e5a811d3c4d96fae9a7b8d3",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "Pressed.mp3",
+    "sha256": "8b0ef91b97d4fe6fd0cfc77c203082870ab3c3ec6bc82b733874c72f8edb5f38",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "Successed.mp3",
+    "sha256": "21d644a1bce9a843af9b9c9f689f24392ee8fe9e9511c9b6df6a08b7c198482b",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "Twc_Incoming_Call.mp3",
+    "sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c",
+    "vsStock": "identical-to-stock"
+   },
+   {
+    "name": "YFY_Gyro_Action_Accept.mp3",
+    "sha256": "e8e659203bb53ab363e09808d61ed501463aa18128ae9e913e5f70d6bdcfaccd",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_Gyro_Action_Reject.mp3",
+    "sha256": "fea0fff7bcdaa2f8ea78a581767a837fcb52997fa5bc094e481d7666b34e5f13",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Connect_or_InEar.mp3",
+    "sha256": "174c533c171d39712fb09b4d89630c38cb40c6ab643bf5c4b1019b90594ccecb",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Disconnected.mp3",
+    "sha256": "3c21ad1513b04ff5a36bbad81155e969235cabab06b4f78ed4a990e466591000",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Game_Off.mp3",
+    "sha256": "53eff5a7534374e1ae8781dafecf69cd597b6d0fefc00e482710a7376333e131",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Game_On.mp3",
+    "sha256": "f09587e8c91d80b129ba1a6bc4bbef4aa5f25d87290d97ab7706788120689d5d",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Incoming_Call.mp3",
+    "sha256": "f246c4f8dfe9f064825227839cce14553602293a9132b3d3db3260dd50c474e4",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Low_Bat.mp3",
+    "sha256": "3edd21eee0534c3093876982c77b22abc893399998ffee692629a12000aa6341",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Noise_Adaptive.mp3",
+    "sha256": "fbd1c3eb7ad49f44c35211f09ec5bc5e637e30cd4ee549b4bbdff2cf2d6e84ce",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Noise_Anc_Off.mp3",
+    "sha256": "86d86cbe3de07393c3422eff58a72fad192b21316fd1c0933aac1c1d92576f20",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Noise_Anc_On.mp3",
+    "sha256": "f6bc05d4e3421268677cabbe2589871e9e2d75a7cfea0014cbd0f3c4a03fcd48",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Noise_Trans.mp3",
+    "sha256": "3320b4c71bb753b1309452d6283235be41f871f84d64e5e26fa94b7723a89166",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Slide_Max.mp3",
+    "sha256": "660ed0e7c167eff22f361a97fa9cebaa0ab9fe3e18e9bdfafb315b58aab1521d",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Slide_Min.mp3",
+    "sha256": "d930bbd4d380391f60574bf3e926b96e55319edfd1368cace0207d3f198ceaee",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Slide_Normal.mp3",
+    "sha256": "4972b89f16ae9a511093f28de551b5c048a871342f0f50a87d80e8a10140e4e9",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Touch_Down.mp3",
+    "sha256": "5cb91e35de616ac74b41858e6ef4e1cd6a0a0caea3a67ad0c1e43e22542952ff",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Touch_Down_And_Up.mp3",
+    "sha256": "f00e6ee87a397c474c93e8ab531a37372cc9aa8d0256cbaaa0aeb3eab043f355",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "YFY_NT_Touch_Up.mp3",
+    "sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0",
+    "vsStock": "identical-to-stock"
+   },
+   {
+    "name": "leakage-detection.mp3",
+    "sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6",
+    "vsStock": "identical-to-stock"
+   },
+   {
+    "name": "mic-close-16kHz-16bit.mp3",
+    "sha256": "2a133558222deb4fce29107a927e875348eca068b45c51f833049704e0bc8d44",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "mic-open-16kHz-16bit.mp3",
+    "sha256": "ce426ed5b65d4ee89e062ccc5d710b5c78f9cd4621fbc22fac4a6780982da3f1",
+    "vsStock": "replaces-stock"
+   },
+   {
+    "name": "not-connected-16k-16bit.mp3",
+    "sha256": "d7babee67e6f7f6c0e9a9974b6a6375de2ce63e04fda4e3c0792bed14a620123",
+    "vsStock": "replaces-stock"
+   }
+  ],
+  "notAdopted": [
+   "YFY_NT_Slide_Up.mp3 \u2014 our own synthesised up-click stays ours",
+   "the two prompt tables \u2014 generated in-tree; they byte-match the reference tables"
+  ]
+ },
  "models": [
   {
    "model": "S865",
    "modelId": "pro3-v7-tb",
    "entryId": "s865-865.10-custom",
    "stockVersion": "V310.1.865.10",
-   "versionTag": "V310.1.865.10.CUSTOM.v2",
+   "versionTag": "V310.1.865.10.CUSTOM.v3",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.865.10_custom_fota.bin",
-   "packageBytes": 1598976,
-   "packageSha256": "c02c74f3380426a1fa4b4a24a8bd251b6607b0e0a274053299d4d40ed37bf63d",
-   "headerSha256": "e704d1ea8e1ca7c728dcb58426829706fc75ae101497d1d9d2d5d5987f9880dc",
+   "packageBytes": 1616128,
+   "packageSha256": "032b10df7a0f3622592dbbfe47bced448d2b41140386f8aaf853256fbc347f22",
+   "headerSha256": "7cf4586a73f0354169447fd0ad7a4ec75cdd7b5fe369b3af8985508550583bc5",
    "segments": {
     "cm4": {
      "addr": 1875968,
      "length": 1691648,
-     "sha256": "1e51b0badad12879230fbd4962bb836dceb976e8ed61d93210094fb981debf90"
+     "sha256": "3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148"
     },
     "rofs": {
      "addr": 4648960,
      "length": 204800,
-     "sha256": "a6b041b8920936b242ddfd4e15d868f59e6fec5a103caceebcfbc72a50cc6687"
+     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
     },
     "dsp0Sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
-    "nvdmSha256": "1a8a05f4c2ada96f1ac84230fb4ab4537c1418abb70ffd1b88a45a822b155cad"
+    "nvdmSha256": "3a98d9f739f5e08a5ea1f04f481e4d9067b3f20d91dd27244680932638ad6811"
    },
    "audit": {
     "roundTripExact": true,
     "headerSha256Valid": true,
     "segmentSha256Recomputed": true,
     "stockConfinementPass": true,
-    "changeSetRegions": 15,
-    "cm4DiffVsStockRanges": 142,
-    "cm4DiffVsStockBytes": 8014,
+    "changeSetRegions": 17,
+    "cm4DiffVsStockRanges": 153,
+    "cm4DiffVsStockBytes": 8012,
     "cm4DiffRangesOutsideChangeSet": 0,
     "nvdmRecordDiffVsStock": [
      "AB15\u00003901\u0000",
@@ -143,21 +311,23 @@
      "AB15\u0000FC06\u0000"
     ],
     "rofsFiles": 35,
-    "rofsOurFiles": 16,
-    "mpHarnessChecks": 79,
+    "rofsOurFiles": 3,
+    "rofsAdoptedFiles": 28,
+    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
+    "mpHarnessChecks": 93,
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 28079134,
-     "cycles": 50000000,
+     "instructions": 24002595,
+     "cycles": 50000001,
      "stopReason": "budget",
-     "pc": "0x81cbc80"
+     "pc": "0x4000920"
     },
     "bootTraceStock": {
-     "instructions": 28079134,
-     "cycles": 50000000,
+     "instructions": 24002595,
+     "cycles": 50000001,
      "stopReason": "budget",
-     "pc": "0x81cbc80"
+     "pc": "0x4000920"
     }
    }
   },
@@ -166,33 +336,33 @@
    "modelId": "pro2-v53-tb",
    "entryId": "s705-705.59-custom",
    "stockVersion": "V310.1.705.59",
-   "versionTag": "V310.1.705.59.CUSTOM.v2",
+   "versionTag": "V310.1.705.59.CUSTOM.v3",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.705.59_custom_fota.bin",
-   "packageBytes": 1576960,
-   "packageSha256": "d202a61f59f2ecc9f2faa54829b0f5df3f49aa6ee156d2d95653e9ca766f7a2f",
-   "headerSha256": "aaa929dda06ab4865b30d328fc83a55b18d9a32168379f86f61c3a086e2e44c7",
+   "packageBytes": 1594368,
+   "packageSha256": "b63d2eb8438a07993020d9ae7c00b0379d8ce7de26c65e9c0ce0d59165c9038f",
+   "headerSha256": "38064acc70b749f696d3383c6efb7451452dabd188dac7c3c3b29ca58568bf94",
    "segments": {
     "cm4": {
      "addr": 1875968,
      "length": 1658880,
-     "sha256": "a0c63c45a4ba47c70b2050b47f05a315206f08343c0b1fb2d5cd1338eff10457"
+     "sha256": "c34efeb20466718c977d5ddead0cb4aae355b1bd9325fac78694142bbc37f056"
     },
     "rofs": {
      "addr": 4648960,
      "length": 204800,
-     "sha256": "a6b041b8920936b242ddfd4e15d868f59e6fec5a103caceebcfbc72a50cc6687"
+     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
     },
     "dsp0Sha256": "086610e8652ce79a5e42d9844d87deb5eef22dd8e286760d10e9abf482bce16b",
-    "nvdmSha256": "8afb9e855315070b903cc3ae004194174befd67520247d931b928e4058418f2e"
+    "nvdmSha256": "cf5c366b65c9d60fe3fd5c41ec1a21b91e9436cee972b76f2e65fb127e50940b"
    },
    "audit": {
     "roundTripExact": true,
     "headerSha256Valid": true,
     "segmentSha256Recomputed": true,
     "stockConfinementPass": true,
-    "changeSetRegions": 15,
-    "cm4DiffVsStockRanges": 145,
+    "changeSetRegions": 17,
+    "cm4DiffVsStockRanges": 153,
     "cm4DiffVsStockBytes": 8011,
     "cm4DiffRangesOutsideChangeSet": 0,
     "nvdmRecordDiffVsStock": [
@@ -202,21 +372,23 @@
      "AB15\u0000FC06\u0000"
     ],
     "rofsFiles": 35,
-    "rofsOurFiles": 16,
-    "mpHarnessChecks": 79,
+    "rofsOurFiles": 3,
+    "rofsAdoptedFiles": 28,
+    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
+    "mpHarnessChecks": 93,
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 28077895,
+     "instructions": 24000464,
      "cycles": 50000000,
      "stopReason": "budget",
-     "pc": "0x81cbc82"
+     "pc": "0x40005b4"
     },
     "bootTraceStock": {
-     "instructions": 28077895,
+     "instructions": 24000464,
      "cycles": 50000000,
      "stopReason": "budget",
-     "pc": "0x81cbc82"
+     "pc": "0x40005b4"
     }
    }
   },
@@ -225,34 +397,34 @@
    "modelId": "airpods4-v3-tb",
    "entryId": "s605-605.27-custom",
    "stockVersion": "V310.1.605.27",
-   "versionTag": "V310.1.605.27.CUSTOM.v1",
+   "versionTag": "V310.1.605.27.CUSTOM.v2",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.605.27_custom_fota.bin",
-   "packageBytes": 1652992,
-   "packageSha256": "3c8cc31208017625e1172b2cd4556ea9c3843dc3702a2b7a81bcd41dbfc88349",
-   "headerSha256": "4d1268e66de4a98e735349521f9723a4d1d9363e3a70248d0a7983820d55b902",
+   "packageBytes": 1670656,
+   "packageSha256": "0f19df7b5b0efccae70d633336f81c73e2666f7438f656c4c135919ea2ab626e",
+   "headerSha256": "fe46eb6571fb5e023424be623e4ea15dec9aa78f9990c19fc58fb9bf3a4be470",
    "segments": {
     "cm4": {
      "addr": 1875968,
      "length": 1675264,
-     "sha256": "fdb476c430eeea2283033b54f74214e421d8e648da1f87c125133a59d276dcb7"
+     "sha256": "e34ddece8c44ddc09260fcd4525b974160c750a23a4850d916198f1d8d60568d"
     },
     "rofs": {
      "addr": 4648960,
      "length": 204800,
-     "sha256": "a6b041b8920936b242ddfd4e15d868f59e6fec5a103caceebcfbc72a50cc6687"
+     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
     },
     "dsp0Sha256": "32cb741d7707f8aa9418193008b1053e0010a557fb71fc84f0f0d58f42a0a1aa",
-    "nvdmSha256": "1f3a867f21589e1fbd477464d535f36e87218ba6decf3a4aea81a7663fa1338f"
+    "nvdmSha256": "557b5d1f735448aa3608cb394f7c551b383cd6d38ca9a6e7b413ae9dd1ef9228"
    },
    "audit": {
     "roundTripExact": true,
     "headerSha256Valid": true,
     "segmentSha256Recomputed": true,
     "stockConfinementPass": true,
-    "changeSetRegions": 19,
-    "cm4DiffVsStockRanges": 141,
-    "cm4DiffVsStockBytes": 6992,
+    "changeSetRegions": 21,
+    "cm4DiffVsStockRanges": 135,
+    "cm4DiffVsStockBytes": 7008,
     "cm4DiffRangesOutsideChangeSet": 0,
     "nvdmRecordDiffVsStock": [
      "AB15\u00003901\u0000",
@@ -261,21 +433,23 @@
      "AB15\u0000FC06\u0000"
     ],
     "rofsFiles": 35,
-    "rofsOurFiles": 16,
-    "mpHarnessChecks": 79,
+    "rofsOurFiles": 3,
+    "rofsAdoptedFiles": 28,
+    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
+    "mpHarnessChecks": 93,
     "mpHarnessPass": true,
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 28080108,
+     "instructions": 24004493,
      "cycles": 50000001,
      "stopReason": "budget",
-     "pc": "0x81cbc7e"
+     "pc": "0x40005f4"
     },
     "bootTraceStock": {
-     "instructions": 28080108,
+     "instructions": 24004493,
      "cycles": 50000001,
      "stopReason": "budget",
-     "pc": "0x81cbc7e"
+     "pc": "0x40005f4"
     }
    }
   }

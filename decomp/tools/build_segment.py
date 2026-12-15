@@ -460,7 +460,9 @@ def realise_in_span_sites(promoted, carve, work):
 def promoted_865():
     """(addr, span, source_rel, section) for ledger byte-PASS rows."""
     manifest = json.loads((SRC / "modules.json").read_text())["functions"]
-    ledger = json.loads(P.LEDGER.read_text())["functions"]
+    # The ledger is an address-keyed mapping at top level (the DP-era
+    # shape); its rows carry byte_compare/tier under the manifest keys.
+    ledger = json.loads(P.LEDGER.read_text())
     census = {f["address"]: f
               for f in json.loads(P.CENSUS.read_text())["functions"]}
     out, skipped = [], []
