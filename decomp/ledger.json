@@ -8675,7 +8675,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 592): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 3 case(s) zero failures; block coverage 34/57. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 592): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 3 case(s) zero failures; block coverage 34/57. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081d9198": {
@@ -11491,7 +11491,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 516): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/51. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 516): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/51. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081dd0dc": {
@@ -32437,7 +32437,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 282): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 7/29. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 282): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; window callee(s) abstracted under the collision fix: 0x081fde74; block coverage 7/29. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081fde54": {
@@ -32483,7 +32483,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 342): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 342): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081fdff0": {
@@ -34327,7 +34327,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 410): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/32. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 410): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/32. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0820145c": {
@@ -38867,7 +38867,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 586): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 6/34. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 586): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 6/34. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0820a3b4": {
@@ -49151,7 +49151,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 392): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 13/25. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 392): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 13/25. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0821d97c": {
@@ -51068,7 +51068,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- standard corpus INCONCLUSIVE: the candidate did not return where the original completed (case 6); generic directed corpora 146+56 compared, zero failures; block coverage 33/42. Suspected same class as 0x082F50A0's proven Unicorn ITSTATE artefact (a predicated-off loop exit spins the candidate to the cap); not individually root-caused this tranche. Named next step: PC hit-count trace on case 6, the 0x082F50A0 method."
+   "reason": "Task EA/EB (2026-12-15): stays asm -- standard corpus INCONCLUSIVE under the ITSTATE guard: the Task DZ suspicion (same artefact class as 0x082F50A0) is NOT confirmed for this record. The record has no window callees, so the collision fix does not apply either. Generic directed corpora 146+56 compared, zero failures; block coverage 33/42. Trace evidence: the candidate spins ~2049 iterations in its entry loop where the original completes ~25k instructions overall, i.e. a genuinely divergent loop behaviour, not the phantom-predication signature. Named next step: per-block PC-sequence diff of the first divergence between original and candidate on the failing case."
   }
  },
  "0x082207cc": {
@@ -61293,7 +61293,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 540): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/59. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 540): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/59. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08238ad0": {
@@ -72419,12 +72419,12 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 602,
+  "size": 1928,
   "source": "src/unassigned/cluster_08248000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- the ledger extent truncates a TBH dispatcher (programme finding, Task DN): candidate generation at the ledger span (602) raises gen_band.Unsupported, TBH case target 0x0824C394 lies past the ledger end 0x0824C386; the next ledger record starts 1,326 bytes later, so the true extent is recoverable. The pre-DZ ledger reason (extended differential FAIL) came from an older extended-span attempt and is not reproducible at the ledger span, where no candidate can be built at all. Named unblock: an extent-correction adjudication (extend the span to the true function end, prove at that span, correct the ledger extent with the proof)."
+   "reason": "Task EA/EB (2026-12-15): stays asm (coverage-partial) -- EXTENT CORRECTION PROVEN and staged with this reason: ledger size 602 -> 1928 (the next ledger record starts 1,326 bytes past the old end; the TBH dispatch table and its 17 case blocks live in the recovered extent). Adjudication at span 1928 initially FAILED (standard case 114) -- root-caused to a second harness defect, the callee/window collision (RESULTS-EA section 2): the candidate blob (2,720 bytes) is larger than the span, so its bl sites to 0x0824C924 / 0x0824C928 land inside its own run window and the candidate executed its own bytes as the callee while the original's identical calls were abstracted. With the runners abstracting the original's external call targets ([0x0824C924, 0x0824C928, 0x0824CA10]) even in-window: standard seeded differential PASS (128 cases), generic directed corpora 148+96 compared, zero failures; block coverage 19/166. Stays for coverage only: the 17-case TBH dispatch needs a bespoke corpus over its case indices and payload shapes, the named next step."
   }
  },
  "0x0824c8b4": {
@@ -72814,7 +72814,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 530): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 530): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0824d954": {
@@ -90574,7 +90574,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 580): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 35/57. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 580): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 35/57. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0826c8e8": {
@@ -94846,7 +94846,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 456): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 3/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 456): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 3/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08274788": {
@@ -94883,7 +94883,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 598): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/36. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 598): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/36. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08274a30": {
@@ -94910,7 +94910,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 392): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/26. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 392): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/26. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08274bc8": {
@@ -108531,7 +108531,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- fresh standard seeded differential PASS (128 cases, run this tranche), superseding the pre-DZ ledger reason (an older extended differential FAIL that does not reproduce at standard caps). Full adjudication did not complete inside the tranche: the record's emulation is intrinsically slow (the standard corpus alone takes ~48 s; two full runs were cut off by session time limits during the generic corpora / mining phases, and one chain run died with the harness under parallel load). Block coverage from the partial runs: not recorded -- the coverage figure is not asserted rather than guessed. Named next step: one uninterrupted solo adjudication run (verify_dz.py run 0x08289b0c --mine, ~25 min budget)."
+   "reason": "Task EA/EB (2026-12-15): stays asm (coverage-partial) -- standard seeded differential PASS (128 cases, three independent runs including the run recorded by Task EA before it terminated); generic directed corpus diverges at case 107 (candidate did not return where the original completed), unchanged under both of this tranche's harness fixes (the ITSTATE guard and the callee/window collision fix; the record has no window callees); block coverage 43/60. Named next step: trace generic case 107 to the first diverging block."
   }
  },
  "0x08289d8c": {
@@ -113010,12 +113010,12 @@
   ],
   "leaf": false,
   "name": null,
-  "size": 636,
+  "size": 784,
   "source": "src/unassigned/cluster_08288000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- same TBH extent class as 0x0824C12c: candidate generation at the ledger span (636) raises gen_band.Unsupported, TBH case target 0x0828FDA4 equals the ledger end 0x0828FDA4 (the case block starts exactly where the ledger extent stops); the next ledger record starts 148 bytes later. Named unblock: an extent-correction adjudication, as for 0x0824C12c."
+   "reason": "Task EA/EB (2026-12-15): stays asm (coverage-partial) -- EXTENT CORRECTION PROVEN and staged with this reason: ledger size 636 -> 784 (the TBH case block that started exactly at the old ledger end is inside the recovered extent). Adjudication at span 784: standard seeded differential PASS (128 cases), generic directed corpora 148+96 compared, zero failures; block coverage 19/53. Stays for coverage only: the TBH dispatch needs a bespoke corpus over its case indices, the named next step."
   }
  },
  "0x0828fe38": {
@@ -114622,7 +114622,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 532): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 29/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 532): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 29/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08293718": {
@@ -115328,7 +115328,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 522): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 10/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 522): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 10/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082953a8": {
@@ -115728,7 +115728,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 444): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/36. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 444): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/36. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0829597c": {
@@ -118476,7 +118476,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- harness-completion class, second member named (RESULTS-DZ section 2). The original completes ZERO cases in every corpus (standard 0/128, generic 0+0 compared): it calls a RAM-resident function pointer (blx, argument 0x800) whose return value becomes the trip count of a loop over two further callees; under callee abstraction the return is unmodelled garbage and the count is effectively unbounded. Block coverage 4/49 is a consequence, not the blocker. Named unblock: environment-model the indirect callee's return (the runners support an 'indirect' call_model key) plus a bespoke dispatch corpus, the treatment that promoted 0x081d9428 this tranche."
+   "reason": "Task EA/EB (2026-12-15): stays asm (coverage-partial) -- the Task DZ named unblock was applied: the RAM-resident indirect callee's return (the phase loop counts) is environment-modelled (call_model 'indirect' key sweeping [0, 1, 2, 3], direct callees return 0; applied identically to original and candidate in every corpus and declared here). Standard seeded differential PASS (128 cases) under the model; generic directed corpora 24+17 compared, zero failures (reduced counts: generic patterns rarely form valid two-phase states); bespoke corpus 9 cases, zero failures; block coverage 47/49. The two uncovered blocks are corpus gaps, not proven unreachable: 0x082978F6 (the callback block) needs r7 != 0 at phase exit with a nonzero callback pointer installed, and 0x082979A4 is the phase-2 length-overflow fall-through. Named next step: extend the bespoke corpus to those two gates."
   }
  },
  "0x08297b3c": {
@@ -125298,7 +125298,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 594): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 26/58. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 594): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 26/58. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082a3d94": {
@@ -135142,8 +135142,11 @@
   "source": "src/bt/dm2l/ll.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm (coverage-partial), block coverage 24/42 -- but the Task DY standard-corpus FAIL is root-caused and FIXED. Root cause (RESULTS-DZ section 1): candidate-build/harness defect, not a candidate or generator-render defect. GCC 13 at -Os emitted the generated shift helper sh_lsl as a separate .constprop.0 section outside .text.func_082b506c; the harness extracted only the function's own section, so every bl sh_lsl landed on the first byte past the extracted blob and the callee-abstraction hook silently no-opped the shift (case 104: candidate stored byte-1 where the original stores (1 << (byte-1)) & 0xFF = 0). Fix: the five gen_band helpers are now always_inline, and cprobe gained orphan-section tripwires on both extraction paths (verified firing pre-fix). Fresh adjudication: standard seeded differential PASS (128 cases), generic directed corpora 148+96 compared zero failures, seed-mined corpus 1 case; DY-style regression sweep over all 754 exact-form promoted records: 749 candidates byte-identical pre/post fix, the 3 that differ re-verified PASS at unchanged coverage (0x081ca1ac, 0x081ca468, 0x0822b20c), 2 generator-unsupported records' hand sources untouched by construction. Stays for coverage only: the 18 uncovered blocks need per-record bespoke steering, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082b506c__082b506c.c",
+   "proof": "emulator differential (verify_ea.py): see source header",
+   "by": "Task EA/EB (C-conversion tranche 10)",
+   "date": "2026-12-15"
   }
  },
  "0x082b5304": {
@@ -142200,7 +142203,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 528): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 24/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 528): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 24/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082c600c": {
@@ -142429,7 +142432,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 556): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 20/39. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 556): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 20/39. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082c7780": {
@@ -146647,7 +146650,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 560): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/40. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 560): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/40. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082d1d94": {
@@ -154678,7 +154681,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 518): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 15/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 518): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 15/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082e63d4": {
@@ -158100,7 +158103,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- standard corpus FAIL case 0 root-caused to a HARNESS emulator artefact; the candidate is exonerated (RESULTS-DZ section 4). One written byte differs (window 0 offset 0x9d: original 0x4B, candidate 0x00; r0 agrees). Trace evidence: the candidate never reads the source byte's address (0xCB1E1670) and the load instruction at candidate+0x9E records zero executions while its neighbours record one each; the run's CPSR ITSTATE is stale (0x12) across the whole loop head -- the compiled candidate's dense IT-block sequence for the predicated odd-byte head leaves Unicorn's ITSTATE tracking wrong, and the pair-head load is predicated off. The candidate's own bytes executed in isolation (fresh emulator, clean ITSTATE) copy byte-exact. Generic directed corpora 8+5 compared, zero failures (the original completes few generic cases; the standard corpus is the discriminating one); block coverage 45/47. Named unblock: a Unicorn ITSTATE fix or an emulator swap; do not tweak the candidate."
+   "reason": "Task EA/EB (2026-12-15): stays asm (coverage-partial) -- the Task DZ standard-corpus FAIL is RESOLVED: root cause is the Unicorn/QEMU ITSTATE-residue artefact (RESULTS-EA section 1; Task EA's root-cause writeup, guard implemented and wired into all runners by Task EB). Under the guard the standard corpus PASSes (128 cases); generic directed corpora 8+5 compared, zero failures; block coverage 45/47. The candidate was never at fault and is unchanged. The two uncovered blocks (0x082F50F0, 0x082F5398: single-branch fall-throughs after the Duff's-device loop-exit compares, gated on r8 == 0 / r6 == -1 remainder states) are NOT proven unreachable, so the record stays. Named next step: a bespoke corpus forming those remainder states."
   }
  },
  "0x082f539c": {
@@ -159069,7 +159072,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 536): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 5/34. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 536): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 5/34. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082f97b0": {
@@ -162338,7 +162341,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DZ (2026-12-15): stays asm -- standard corpus INCONCLUSIVE: the candidate did not return where the original completed (case 30); generic directed corpora 36+42 compared, zero failures; block coverage 53/69. Suspected same class as 0x082F50A0's proven Unicorn ITSTATE artefact; not individually root-caused this tranche. Named next step: PC hit-count trace on case 30, the 0x082F50A0 method."
+   "reason": "Task EA/EB (2026-12-15): stays asm -- standard corpus INCONCLUSIVE under the ITSTATE guard: the Task DZ suspicion (same artefact class as 0x082F50A0) is NOT confirmed for this record. The record has no window callees, so the collision fix does not apply either. Generic directed corpora 36+42 compared, zero failures; seed-mined corpus 1 case; block coverage 53/69. Named next step: per-block PC-sequence diff of the first divergence between original and candidate on the failing case."
   }
  },
  "0x083062e0": {
@@ -196016,7 +196019,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 550): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/50. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 550): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/50. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x083482cc": {
@@ -196141,7 +196144,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 578): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 16/49. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 578): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 16/49. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x083487b0": {
@@ -198525,7 +198528,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task DY (2026-12-15): re-adjudicated individually (verify_dy.py, span 534): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 25/52. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 534): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 25/52. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08351104": {

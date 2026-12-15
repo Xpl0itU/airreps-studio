@@ -36,6 +36,7 @@ sys.path.insert(0, str(DECOMP / "tools"))
 
 import cprobe  # noqa: E402
 import gen_band  # noqa: E402
+import itstate_fix  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("ae2_probe",
                                                HERE / "ae2_probe.py")
@@ -81,7 +82,8 @@ def build_cand(symbol, src, addr, size, leaf):
 
 
 def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
-           pokes=None, call_model=None, hit=None, env_advance=None):
+           pokes=None, call_model=None, hit=None, env_advance=None,
+           callees=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -137,9 +139,17 @@ def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     uc.hook_add(UC_HOOK_MEM_INVALID, hook)
     span_lo, span_hi = addr, addr + len(code)
     calls = {}
+    # Task EB: known external call targets are abstracted
+    # even inside the run window (see ae2_probe._run_vma).
+    _callees = callees or ()
+    # Task EA: ITSTATE-residue guard (see itstate_fix.py).
+    it_guard = itstate_fix.make_guard(code, addr)
 
     def chook(uc, address, sz, _):
-        if span_lo <= address < span_hi:
+        if span_lo <= address < span_hi and \
+                address not in _callees:
+            if it_guard is not None:
+                it_guard(uc, address)
             if hit is not None:
                 hit.add(address)
             return

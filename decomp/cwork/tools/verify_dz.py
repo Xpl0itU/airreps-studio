@@ -112,7 +112,7 @@ def span_of(addr_s):
 
 
 def mine_cases(addr, span, orig, cand, base_hit, lo=None, cap=150000,
-               budget=260, barren_stop=60):
+               budget=260, barren_stop=60, callees=None):
     """Deterministic seed mining: random cases from the
     standard corpus's register families; a case is kept if
     the original completes, the candidate matches (strict
@@ -160,7 +160,8 @@ def mine_cases(addr, span, orig, cand, base_hit, lo=None, cap=150000,
         h = set()
         o, oe, _ = vdp.dn_run_cap(orig, addr, regs, scratch,
                                   20000 + n, zero_ram=zero_ram,
-                                  hit=h, cap=cap, lo=lo)
+                                  hit=h, cap=cap, lo=lo,
+                                  callees=callees)
         if o is None:
             barren += 1
             continue
@@ -171,7 +172,7 @@ def mine_cases(addr, span, orig, cand, base_hit, lo=None, cap=150000,
         barren = 0
         c, ce, _ = vdp.dn_run_cap(cand, addr, regs, scratch,
                                   20000 + n, zero_ram=zero_ram,
-                                  cap=cap, lo=lo)
+                                  cap=cap, lo=lo, callees=callees)
         if c is None:
             fail = f"mined case {n}: candidate {ce} where " \
                    "original completed"
@@ -205,6 +206,24 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
     fn = gen_band.Func(addr, span, md, lo=lo)
     rel = addr_s in RELATIVIZE
     out = {"address": addr_s, "span": span}
+    # Task EB: the original's external call targets (bl/blx
+    # immediates outside the span). The runners abstract
+    # these even when a longer compiled candidate's window
+    # covers the address (callee/window collision,
+    # RESULTS-EA). window_callees records the subset whose
+    # treatment actually changes (inside the candidate
+    # blob's range but outside the span).
+    _slo = lo if lo is not None else addr
+    callees = frozenset(
+        (i.operands[0].imm & ~1)
+        for i in fn.insns.values()
+        if i.mnemonic.replace(".w", "") in ("bl", "blx")
+        and i.operands and i.operands[0].type == 2
+        and not (_slo <= (i.operands[0].imm & ~1) < addr + span))
+    _coll = sorted(t for t in callees
+                   if addr + span <= t < addr + len(cand))
+    if _coll:
+        out["window_callees"] = [f"0x{t:08x}" for t in _coll]
     if rel:
         out["relativize_frame"] = True
     hit = set()
@@ -213,7 +232,7 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
     verdict, detail = ae2.semantic_check_vma(
         orig, cand, addr, cases=128, returns_value=True, cap=scap,
         lo=lo, relativize_frame=rel, call_model=env,
-        env_advance=ENV_ADVANCE.get(addr_s))
+        env_advance=ENV_ADVANCE.get(addr_s), callees=callees)
     out["std"] = verdict
     out["std_detail"] = detail
     out["std_cap"] = scap
@@ -236,7 +255,7 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         vdn.frame_deltas_used.clear()
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, cases, cap=cap, lo=lo,
-            relativize_frame=rel)
+            relativize_frame=rel, callees=callees)
         out[name] = {"compared": comp, "fail": fail}
         if rel and vdn.frame_deltas_used:
             out[name]["frame_deltas"] = sorted(
@@ -249,7 +268,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
             out.get("gen2", {}).get("fail") is None:
         kept, specs, mfail, mhit = mine_cases(addr, span, orig,
                                               cand, hit, lo=lo,
-                                              cap=cap)
+                                              cap=cap,
+                                              callees=callees)
         out["mined"] = {"compared": len(kept), "fail": mfail,
                         "cases": specs}
         hit |= mhit
@@ -259,7 +279,7 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         vdn.frame_deltas_used.clear()
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, BUILDERS[addr_s](), cap=cap, lo=lo,
-            relativize_frame=rel)
+            relativize_frame=rel, callees=callees)
         out["bespoke"] = {"compared": comp, "fail": fail}
         if rel and vdn.frame_deltas_used:
             out["bespoke"]["frame_deltas"] = sorted(

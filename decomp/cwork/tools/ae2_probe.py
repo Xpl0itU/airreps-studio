@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(DECOMP / "tools"))
 
 import cprobe  # noqa: E402
+import itstate_fix  # noqa: E402
 
 # AE2: system clang has no bare-metal libc headers; borrow the
 # GCC 13 toolchain's newlib includes so candidates that include
@@ -154,7 +155,7 @@ def _seeded_window(wbase: int, wsize: int, case: int) -> bytes:
 
 def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
              zero_ram: bool = False, cap: int = 40000, lo: int = None,
-             call_model=None, env_advance=None):
+             call_model=None, env_advance=None, callees=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -208,10 +209,25 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     # execution in [lo, addr) is in-function, not a callee.
     span_lo, span_hi = (addr if lo is None else lo), addr + len(code)
     calls = {}
+    # Task EB: the original's known external call targets
+    # (callees) are abstracted even when the address falls
+    # inside the run window: a compiled candidate longer
+    # than the function span would otherwise execute its
+    # own bytes as the callee (RESULTS-EA, 0x0824C12C).
+    _callees = callees or ()
+    # Task EA: ITSTATE-residue guard (see itstate_fix.py) —
+    # clears phantom IT state at in-span non-arm visits so a
+    # completed IT block cannot predicate off the first
+    # instruction of a successor translation block.
+    it_guard = itstate_fix.make_guard(code, addr)
 
     def chook(uc, address, size, _):
-        if span_lo <= address < span_hi or \
-                VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
+        if span_lo <= address < span_hi and \
+                address not in _callees:
+            if it_guard is not None:
+                it_guard(uc, address)
+            return
+        if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return
         # execution left the function body: abstract the callee —
         # resume at the return address with registers unchanged.
@@ -363,7 +379,7 @@ def frame_delta_explains(o, c, cmp_regs):
 def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                        returns_value: bool = True, cap: int = 40000,
                        lo: int = None, relativize_frame: bool = False,
-                       call_model=None, env_advance=None):
+                       call_model=None, env_advance=None, callees=None):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
     Compares AAPCS-observable state only (see model note above).
     cap: per-case instruction cap (Task DW: the default 40000 is
@@ -404,14 +420,16 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
         o, oerr, _ = _run_vma(orig, addr, regs, scratch, case,
                               zero_ram=zero_ram, cap=cap, lo=lo,
                               call_model=call_model,
-                              env_advance=env_advance)
+                              env_advance=env_advance,
+                              callees=callees)
         if o is None:
             skipped += 1
             continue
         c, cerr, _ = _run_vma(cand, addr, regs, scratch, case,
                               zero_ram=zero_ram, cap=cap, lo=lo,
                               call_model=call_model,
-                              env_advance=env_advance)
+                              env_advance=env_advance,
+                              callees=callees)
         if c is None:
             return "INCONCLUSIVE", \
                 f"candidate {cerr} where original completed (case {case})"
@@ -453,7 +471,7 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                     "constant delta)")
     if call_model:
         rel_note += ("; environment call model active for "
-                     f"{sorted(hex(a) for a in call_model)} "
+                     f"{sorted(hex(a) if isinstance(a, int) else a for a in call_model)} "
                      "(Task DZ: modelled callee return values + "
                      "side effects, identical for both sides)")
     if env_advance is not None:

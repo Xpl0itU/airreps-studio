@@ -27,6 +27,7 @@ sys.path.insert(0, str(DECOMP / "tools"))
 
 import cprobe  # noqa: E402
 import gen_band  # noqa: E402
+import itstate_fix  # noqa: E402
 
 
 def _load(name, fn):
@@ -52,7 +53,8 @@ SRC = {"0x0827928c": "cwork/band3/band-sim/func_0827928c__0827928c.c",
 
 
 def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
-              pokes=None, call_model=None, cap=40000, lo=None):
+              pokes=None, call_model=None, cap=40000, lo=None,
+              callees=None):
     """dn_run twin + PC visit counter inside the span."""
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
@@ -117,10 +119,18 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     calls = {}
     visits = Counter()
     total = [0]
+    # Task EB: known external call targets are abstracted
+    # even inside the run window (see ae2_probe._run_vma).
+    _callees = callees or ()
+    # Task EA: ITSTATE-residue guard (see itstate_fix.py).
+    it_guard = itstate_fix.make_guard(code, addr)
 
     def chook(uc, address, sz, _):
         total[0] += 1
-        if span_lo <= address < span_hi:
+        if span_lo <= address < span_hi and \
+                address not in _callees:
+            if it_guard is not None:
+                it_guard(uc, address)
             visits[address] += 1
             return
         if ae2.VMA_SENTINEL <= address < ae2.VMA_SENTINEL + ae2.PAGE:
@@ -174,7 +184,7 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                pokes=None, call_model=None, hit=None, cap=40000,
-               lo=None, env_advance=None):
+               lo=None, env_advance=None, callees=None):
     """vdn.dn_run twin with a configurable instruction cap.
     Task DP item 1 root cause: DO's 'candidate did not return'
     cases are cap artefacts — the originals return at
@@ -248,9 +258,17 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     span_lo, span_hi = (addr if lo is None else lo), \
         addr + len(code)
     calls = {}
+    # Task EB: known external call targets are abstracted
+    # even inside the run window (see ae2_probe._run_vma).
+    _callees = callees or ()
+    # Task EA: ITSTATE-residue guard (see itstate_fix.py).
+    it_guard = itstate_fix.make_guard(code, addr)
 
     def chook(uc, address, sz, _):
-        if span_lo <= address < span_hi:
+        if span_lo <= address < span_hi and \
+                address not in _callees:
+            if it_guard is not None:
+                it_guard(uc, address)
             if hit is not None:
                 hit.add(address)
             return
@@ -330,18 +348,18 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 def directed_run_cap(orig, cand, addr, cases, cap=300000,
                      returns_value=True, lo=None,
-                     relativize_frame=False):
+                     relativize_frame=False, callees=None):
     hit = set()
     compared = 0
     for idx, cs in enumerate(cases):
         kw = dict(cs)
         kw.pop("regs")
         o, oe, _ = dn_run_cap(orig, addr, cs["regs"], cap=cap, hit=hit,
-                              lo=lo, **kw)
+                              lo=lo, callees=callees, **kw)
         if o is None:
             continue
         c, ce, _ = dn_run_cap(cand, addr, cs["regs"], cap=cap, lo=lo,
-                              **kw)
+                              callees=callees, **kw)
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit

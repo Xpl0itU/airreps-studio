@@ -1,0 +1,3046 @@
+{
+ "0x081ca180": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081ca190": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081ca1ac": {
+  "cand_len": 746,
+  "window_callees": []
+ },
+ "0x081ca424": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x081ca42e": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x081ca444": {
+  "cand_len": 62,
+  "window_callees": []
+ },
+ "0x081ca44e": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x081ca468": {
+  "cand_len": 176,
+  "window_callees": []
+ },
+ "0x081cb170": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x081cb184": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081cc0c6": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x081cc1ca": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x081cc1d4": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081cc1e6": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x081cc200": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x081cc228": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x081cc234": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x081cc344": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081cc354": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x081ccebc": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x081cd37e": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x081cd3d0": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081cd8ec": {
+  "cand_len": 2788,
+  "window_callees": []
+ },
+ "0x081ce0e0": {
+  "cand_len": 784,
+  "window_callees": []
+ },
+ "0x081ce834": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081cee8c": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x081d035c": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x081d0362": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x081d20bc": {
+  "cand_len": 836,
+  "window_callees": []
+ },
+ "0x081d235c": {
+  "cand_len": 1052,
+  "window_callees": []
+ },
+ "0x081d4bb8": {
+  "cand_len": 82,
+  "window_callees": []
+ },
+ "0x081d4efc": {
+  "cand_len": 1872,
+  "window_callees": []
+ },
+ "0x081d9428": {
+  "cand_len": 936,
+  "window_callees": []
+ },
+ "0x081da740": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x081da7c6": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x081da7dc": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x081dbb10": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x081df340": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081df5c0": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x081df5ce": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x081e309c": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081e30ac": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x081e30bc": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x081e3964": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e4488": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e448c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e44b0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e44b4": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e4570": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e4588": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e458c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e479c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e4800": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x081e48e6": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x081e48ee": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x081e48f8": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x081e4960": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e4ab8": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x081e4e00": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x081e63e0": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x081e64c0": {
+  "cand_len": 130,
+  "window_callees": []
+ },
+ "0x081e68e0": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x081e934c": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x081e936a": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x081e9370": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x081e9376": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x081e937e": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x081e9540": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081e998a": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x081e9f08": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081eae90": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081ecc76": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x081ece56": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x081ece72": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x081ed034": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x081ed064": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x081ed06a": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x081f4e84": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081f6c78": {
+  "cand_len": 62,
+  "window_callees": []
+ },
+ "0x081f6c96": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x081f70b0": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x081fa0c8": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x081fa2c4": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x081fa320": {
+  "cand_len": 136,
+  "window_callees": []
+ },
+ "0x081fa390": {
+  "cand_len": 196,
+  "window_callees": []
+ },
+ "0x081fa404": {
+  "cand_len": 124,
+  "window_callees": []
+ },
+ "0x081fa448": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x081fa540": {
+  "cand_len": 260,
+  "window_callees": []
+ },
+ "0x081fa608": {
+  "cand_len": 192,
+  "window_callees": []
+ },
+ "0x081fa67c": {
+  "cand_len": 328,
+  "window_callees": []
+ },
+ "0x081fae08": {
+  "cand_len": 272,
+  "window_callees": []
+ },
+ "0x081fae88": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fae8c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081faf9c": {
+  "cand_len": 136,
+  "window_callees": []
+ },
+ "0x081fafec": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fb2ec": {
+  "cand_len": 74,
+  "window_callees": []
+ },
+ "0x081fb302": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x081fb320": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x081fb374": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x081fb3e8": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x081fc2e4": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x081fc310": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x081fc33c": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x081fc618": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fc7d8": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x081fc7fc": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x081fce88": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fd168": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fd2b0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fd30a": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x081fd314": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fd344": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x081fd6ec": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x081fd750": {
+  "cand_len": 124,
+  "window_callees": []
+ },
+ "0x081fdafc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fdb00": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fdb2e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081fe83c": {
+  "cand_len": 136,
+  "window_callees": []
+ },
+ "0x081fe89c": {
+  "cand_len": 596,
+  "window_callees": []
+ },
+ "0x081fea68": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081feb4c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081febf0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x081ff1cc": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x081ff2b0": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x081ff2dc": {
+  "cand_len": 176,
+  "window_callees": []
+ },
+ "0x081ff3cc": {
+  "cand_len": 500,
+  "window_callees": []
+ },
+ "0x081ff830": {
+  "cand_len": 192,
+  "window_callees": []
+ },
+ "0x081ff8a0": {
+  "cand_len": 156,
+  "window_callees": []
+ },
+ "0x081ff8f0": {
+  "cand_len": 624,
+  "window_callees": []
+ },
+ "0x081ffb0c": {
+  "cand_len": 344,
+  "window_callees": []
+ },
+ "0x08200e04": {
+  "cand_len": 864,
+  "window_callees": []
+ },
+ "0x0820145c": {
+  "cand_len": 300,
+  "window_callees": []
+ },
+ "0x08202230": {
+  "cand_len": 232,
+  "window_callees": []
+ },
+ "0x0820265c": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x08202668": {
+  "cand_len": 928,
+  "window_callees": []
+ },
+ "0x08202d5a": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08203004": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820300a": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08203e40": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08205ce8": {
+  "cand_len": 912,
+  "window_callees": []
+ },
+ "0x082060ec": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08206fc4": {
+  "cand_len": 908,
+  "window_callees": []
+ },
+ "0x0820c1ae": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0820c1e6": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820c1fc": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0820c214": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x0820c266": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0820c974": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820c97c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820cb74": {
+  "cand_len": 88,
+  "window_callees": []
+ },
+ "0x0820cbe8": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x0820cc20": {
+  "cand_len": 436,
+  "window_callees": []
+ },
+ "0x0820e268": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x0820e486": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820e48e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820e492": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x0820e4aa": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820e4ae": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820e4b2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0820e5f0": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08210ae8": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x08211064": {
+  "cand_len": 212,
+  "window_callees": []
+ },
+ "0x082111b0": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082115cc": {
+  "cand_len": 3640,
+  "window_callees": [
+   "0x082122d0",
+   "0x08212388",
+   "0x082123c4"
+  ],
+  "verdict": "PASS",
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+ },
+ "0x08212b4c": {
+  "cand_len": 120,
+  "window_callees": []
+ },
+ "0x08212b9c": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x08212e1c": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08213174": {
+  "cand_len": 132,
+  "window_callees": []
+ },
+ "0x0821338c": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x08213910": {
+  "cand_len": 556,
+  "window_callees": []
+ },
+ "0x08213b1c": {
+  "cand_len": 320,
+  "window_callees": []
+ },
+ "0x08214200": {
+  "cand_len": 200,
+  "window_callees": []
+ },
+ "0x0821477c": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x08215634": {
+  "cand_len": 140,
+  "window_callees": []
+ },
+ "0x082163d0": {
+  "cand_len": 172,
+  "window_callees": []
+ },
+ "0x08216b64": {
+  "cand_len": 216,
+  "window_callees": []
+ },
+ "0x082173c8": {
+  "cand_len": 176,
+  "window_callees": []
+ },
+ "0x082176e0": {
+  "cand_len": 92,
+  "window_callees": []
+ },
+ "0x08217706": {
+  "cand_len": 102,
+  "window_callees": []
+ },
+ "0x082186b0": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x082186b8": {
+  "cand_len": 580,
+  "window_callees": []
+ },
+ "0x08219828": {
+  "cand_len": 316,
+  "window_callees": []
+ },
+ "0x08219a4c": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x08219dd4": {
+  "cand_len": 92,
+  "window_callees": []
+ },
+ "0x0821c3f4": {
+  "cand_len": 304,
+  "window_callees": []
+ },
+ "0x0821c848": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x0821e0f4": {
+  "cand_len": 160,
+  "window_callees": []
+ },
+ "0x0821e264": {
+  "cand_len": 160,
+  "window_callees": []
+ },
+ "0x0821e338": {
+  "cand_len": 176,
+  "window_callees": []
+ },
+ "0x0821e390": {
+  "cand_len": 328,
+  "window_callees": []
+ },
+ "0x0821ece4": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x0821ff1c": {
+  "cand_len": 168,
+  "window_callees": []
+ },
+ "0x0821ff74": {
+  "cand_len": 156,
+  "window_callees": []
+ },
+ "0x0821ffc4": {
+  "cand_len": 192,
+  "window_callees": []
+ },
+ "0x08221a10": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x08221a30": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08221b50": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x08221b84": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08221b9c": {
+  "cand_len": 272,
+  "window_callees": []
+ },
+ "0x08221d94": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x0822b1f4": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x0822b20c": {
+  "cand_len": 860,
+  "window_callees": []
+ },
+ "0x0822b4a8": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0822c6c4": {
+  "cand_len": 952,
+  "window_callees": []
+ },
+ "0x0822e704": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x08230b68": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x082313de": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08231964": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082331d8": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x082339f8": {
+  "cand_len": 124,
+  "window_callees": []
+ },
+ "0x082358fc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08235c6c": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08235c7e": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x08235c82": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x08235ca8": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x08235cc0": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x08235cd2": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x08235cd8": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08235ce2": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x08235cf4": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x08235d06": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08235d16": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08235d1c": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08235d22": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08235d28": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08235d2e": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08235d34": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x08235d54": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08235d5a": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08235d60": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08235d64": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08235ed0": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08235ed6": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0823691c": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x08236922": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08238184": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0823818a": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x0823819c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082381a0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08238e90": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08239278": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08239288": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08239344": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0823b1f4": {
+  "cand_len": 1944,
+  "window_callees": []
+ },
+ "0x0823d970": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x0823fca8": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0823fcae": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x0823fcb2": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x082423f8": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08243cdc": {
+  "cand_len": 1168,
+  "window_callees": []
+ },
+ "0x08244428": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x08244de4": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x08245274": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082454c8": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x082455ba": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08246628": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08246f78": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08246f7c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08249f20": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x0824ea74": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x0824ef98": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x0824fe24": {
+  "cand_len": 146,
+  "window_callees": []
+ },
+ "0x082512ac": {
+  "cand_len": 632,
+  "window_callees": []
+ },
+ "0x08251a5c": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x082522b4": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08252500": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08253972": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08253976": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08255758": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08259b54": {
+  "cand_len": 172,
+  "window_callees": []
+ },
+ "0x0825b8f8": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x0825c4bc": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x0825cdb4": {
+  "cand_len": 184,
+  "window_callees": []
+ },
+ "0x08260404": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x08263328": {
+  "cand_len": 852,
+  "window_callees": []
+ },
+ "0x08263b0c": {
+  "cand_len": 144,
+  "window_callees": []
+ },
+ "0x08263b64": {
+  "cand_len": 1176,
+  "window_callees": []
+ },
+ "0x082644f0": {
+  "cand_len": 324,
+  "window_callees": []
+ },
+ "0x082651f4": {
+  "cand_len": 356,
+  "window_callees": []
+ },
+ "0x082652f0": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08265300": {
+  "cand_len": 116,
+  "window_callees": []
+ },
+ "0x082655a0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08265644": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08265648": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0826564c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08265650": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08265654": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08265bb0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08265bb4": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x08265ce0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082669e4": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08267054": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x082694a4": {
+  "cand_len": 6356,
+  "window_callees": []
+ },
+ "0x0826b1f0": {
+  "cand_len": 832,
+  "window_callees": []
+ },
+ "0x0826b9cc": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x0826b9d4": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0826b9e4": {
+  "cand_len": 92,
+  "window_callees": []
+ },
+ "0x0826ba2a": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0826ba2e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0826bba8": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0826bbac": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0826bbec": {
+  "cand_len": 184,
+  "window_callees": []
+ },
+ "0x0826bcb0": {
+  "cand_len": 176,
+  "window_callees": []
+ },
+ "0x0826bd08": {
+  "cand_len": 308,
+  "window_callees": []
+ },
+ "0x0826c5e0": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x0826df18": {
+  "cand_len": 204,
+  "window_callees": []
+ },
+ "0x0826e2a8": {
+  "cand_len": 116,
+  "window_callees": []
+ },
+ "0x0826e548": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0826e90c": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x082709d4": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x08270a10": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x08270a28": {
+  "cand_len": 128,
+  "window_callees": []
+ },
+ "0x08271178": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0827117c": {
+  "cand_len": 260,
+  "window_callees": []
+ },
+ "0x08271234": {
+  "cand_len": 132,
+  "window_callees": []
+ },
+ "0x0827127c": {
+  "cand_len": 696,
+  "window_callees": []
+ },
+ "0x0827161c": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x0827167c": {
+  "cand_len": 240,
+  "window_callees": []
+ },
+ "0x082717c8": {
+  "cand_len": 260,
+  "window_callees": []
+ },
+ "0x08271a3c": {
+  "cand_len": 352,
+  "window_callees": []
+ },
+ "0x08271b04": {
+  "cand_len": 628,
+  "window_callees": []
+ },
+ "0x08271d2c": {
+  "cand_len": 184,
+  "window_callees": []
+ },
+ "0x08272034": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x08272070": {
+  "cand_len": 196,
+  "window_callees": []
+ },
+ "0x08272104": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x08272404": {
+  "cand_len": 328,
+  "window_callees": []
+ },
+ "0x08272764": {
+  "cand_len": 444,
+  "window_callees": []
+ },
+ "0x082728c4": {
+  "cand_len": 296,
+  "window_callees": []
+ },
+ "0x08272a9c": {
+  "cand_len": 432,
+  "window_callees": []
+ },
+ "0x08272bdc": {
+  "cand_len": 328,
+  "window_callees": []
+ },
+ "0x08272dc8": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x08273894": {
+  "cand_len": 584,
+  "window_callees": []
+ },
+ "0x08273a44": {
+  "cand_len": 416,
+  "window_callees": []
+ },
+ "0x08273b50": {
+  "cand_len": 168,
+  "window_callees": []
+ },
+ "0x08273cdc": {
+  "cand_len": 168,
+  "window_callees": []
+ },
+ "0x08273e1c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08273e20": {
+  "cand_len": 168,
+  "window_callees": []
+ },
+ "0x08274398": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x082743c4": {
+  "cand_len": 688,
+  "window_callees": []
+ },
+ "0x08274bc8": {
+  "cand_len": 204,
+  "window_callees": []
+ },
+ "0x08274ccc": {
+  "cand_len": 164,
+  "window_callees": []
+ },
+ "0x08274ed0": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x08274edc": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08274eea": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08274ef8": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x08274f34": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x08275000": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08275004": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x0827502c": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x082750e0": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x082751e4": {
+  "cand_len": 120,
+  "window_callees": []
+ },
+ "0x0827522c": {
+  "cand_len": 120,
+  "window_callees": []
+ },
+ "0x08275274": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x08275298": {
+  "cand_len": 98,
+  "window_callees": []
+ },
+ "0x082752bc": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082752d4": {
+  "cand_len": 82,
+  "window_callees": []
+ },
+ "0x08275394": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x0827539c": {
+  "cand_len": 156,
+  "window_callees": []
+ },
+ "0x082753e4": {
+  "cand_len": 268,
+  "window_callees": []
+ },
+ "0x082754a0": {
+  "cand_len": 384,
+  "window_callees": []
+ },
+ "0x082755bc": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x082756cc": {
+  "cand_len": 100,
+  "window_callees": []
+ },
+ "0x0827570c": {
+  "cand_len": 228,
+  "window_callees": []
+ },
+ "0x082757a0": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x08275c34": {
+  "cand_len": 144,
+  "window_callees": []
+ },
+ "0x08275c98": {
+  "cand_len": 276,
+  "window_callees": []
+ },
+ "0x08275d80": {
+  "cand_len": 532,
+  "window_callees": []
+ },
+ "0x08275ee0": {
+  "cand_len": 116,
+  "window_callees": []
+ },
+ "0x08275ff8": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x0827601c": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x0827607c": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x08276b14": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08277240": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x082772e0": {
+  "cand_len": 280,
+  "window_callees": []
+ },
+ "0x082773ec": {
+  "cand_len": 132,
+  "window_callees": []
+ },
+ "0x08277440": {
+  "cand_len": 144,
+  "window_callees": []
+ },
+ "0x08277480": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08277490": {
+  "cand_len": 196,
+  "window_callees": []
+ },
+ "0x0827761c": {
+  "cand_len": 320,
+  "window_callees": []
+ },
+ "0x082776ec": {
+  "cand_len": 200,
+  "window_callees": []
+ },
+ "0x08277978": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x082779e0": {
+  "error": "Unsupported: sp arithmetic with non-imm operand"
+ },
+ "0x08277a68": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x08277b4c": {
+  "cand_len": 296,
+  "window_callees": []
+ },
+ "0x08277cfc": {
+  "cand_len": 82,
+  "window_callees": []
+ },
+ "0x08277d68": {
+  "cand_len": 108,
+  "window_callees": []
+ },
+ "0x08277db4": {
+  "cand_len": 120,
+  "window_callees": []
+ },
+ "0x08277e0c": {
+  "cand_len": 156,
+  "window_callees": []
+ },
+ "0x08277ef4": {
+  "cand_len": 140,
+  "window_callees": []
+ },
+ "0x0827801c": {
+  "cand_len": 344,
+  "window_callees": []
+ },
+ "0x082786cc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082786d0": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x082786e0": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x0827898c": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x082789a0": {
+  "cand_len": 364,
+  "window_callees": []
+ },
+ "0x08279140": {
+  "cand_len": 156,
+  "window_callees": []
+ },
+ "0x0827928c": {
+  "cand_len": 696,
+  "window_callees": []
+ },
+ "0x0827946c": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x082798b4": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08279c94": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x08279e8c": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08279e9e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08279fc0": {
+  "cand_len": 132,
+  "window_callees": []
+ },
+ "0x0827a5f0": {
+  "cand_len": 548,
+  "window_callees": []
+ },
+ "0x0827a830": {
+  "cand_len": 116,
+  "window_callees": []
+ },
+ "0x0827a868": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0827a8a0": {
+  "cand_len": 400,
+  "window_callees": []
+ },
+ "0x0827bcec": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x0827bd10": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x0827c5ae": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x0827c834": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x0827c848": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x0827c8b0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0827ca40": {
+  "cand_len": 148,
+  "window_callees": []
+ },
+ "0x0827caa4": {
+  "cand_len": 468,
+  "window_callees": []
+ },
+ "0x0827cbd8": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x0827cdac": {
+  "cand_len": 316,
+  "window_callees": []
+ },
+ "0x0827ce58": {
+  "cand_len": 408,
+  "window_callees": []
+ },
+ "0x0827e8c8": {
+  "cand_len": 572,
+  "window_callees": []
+ },
+ "0x0828170c": {
+  "cand_len": 160,
+  "window_callees": []
+ },
+ "0x082817f4": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0828196c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08281984": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x08281a08": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08281a24": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x08281a7a": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x08281a86": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x08281aa8": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x08281ac4": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x08281af0": {
+  "cand_len": 120,
+  "window_callees": []
+ },
+ "0x08281b34": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08281b4c": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x08281b58": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x08281ea4": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x08281eba": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x08281ee0": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x08281ee8": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08281ef2": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x08281f50": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x082822e4": {
+  "cand_len": 628,
+  "window_callees": []
+ },
+ "0x08282898": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x082828f4": {
+  "cand_len": 224,
+  "window_callees": []
+ },
+ "0x0828298c": {
+  "cand_len": 144,
+  "window_callees": []
+ },
+ "0x08282b40": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08282b50": {
+  "cand_len": 172,
+  "window_callees": []
+ },
+ "0x08282c98": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x08282cb4": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x08282d90": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x08282e60": {
+  "cand_len": 276,
+  "window_callees": []
+ },
+ "0x08283290": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08283292": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08283296": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0828329a": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0828329e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832a2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832a6": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832aa": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832ae": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832b2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832b6": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832ba": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832be": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082832d0": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x082832ec": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082832fc": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08283306": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08283310": {
+  "cand_len": 62,
+  "window_callees": []
+ },
+ "0x0828331c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08283348": {
+  "cand_len": 100,
+  "window_callees": []
+ },
+ "0x08283798": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08283808": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0828380c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08284138": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082853b0": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x082853b6": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08285804": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08285808": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08285900": {
+  "cand_len": 164,
+  "window_callees": []
+ },
+ "0x08287854": {
+  "cand_len": 256,
+  "window_callees": []
+ },
+ "0x08287984": {
+  "cand_len": 428,
+  "window_callees": []
+ },
+ "0x08287c7e": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08287cb0": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08288a30": {
+  "cand_len": 404,
+  "window_callees": []
+ },
+ "0x08288c94": {
+  "cand_len": 336,
+  "window_callees": []
+ },
+ "0x0828a3dc": {
+  "cand_len": 3028,
+  "window_callees": []
+ },
+ "0x0828a434": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0828a4e4": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x0828a4f8": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x0828a510": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0828a51a": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x0828a532": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x0828a53c": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0828a546": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x0828a550": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0828a55a": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x0828a56c": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x0828a57e": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x0828a588": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x0828a5a0": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x0828a5b8": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x0828a5d0": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0828a5da": {
+  "cand_len": 130,
+  "window_callees": []
+ },
+ "0x0828a61e": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x0828a636": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x0828a64e": {
+  "cand_len": 84,
+  "window_callees": []
+ },
+ "0x0828a670": {
+  "cand_len": 136,
+  "window_callees": []
+ },
+ "0x0828a6ae": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x0828a6c6": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x0828a6dc": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x0828a74c": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x0828b074": {
+  "cand_len": 88,
+  "window_callees": []
+ },
+ "0x0828b2e4": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x0828bc24": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x0828bc5c": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x0828bc80": {
+  "cand_len": 104,
+  "window_callees": []
+ },
+ "0x0828bd68": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x0828be3c": {
+  "cand_len": 128,
+  "window_callees": []
+ },
+ "0x0828be94": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x0828bf78": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x0828c0f8": {
+  "cand_len": 480,
+  "window_callees": []
+ },
+ "0x0828ca04": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x0828cd14": {
+  "cand_len": 960,
+  "window_callees": []
+ },
+ "0x0828d230": {
+  "cand_len": 88,
+  "window_callees": []
+ },
+ "0x0828d568": {
+  "cand_len": 372,
+  "window_callees": []
+ },
+ "0x0828d724": {
+  "cand_len": 124,
+  "window_callees": []
+ },
+ "0x0828d7dc": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x0828dad4": {
+  "cand_len": 200,
+  "window_callees": []
+ },
+ "0x0828db40": {
+  "cand_len": 252,
+  "window_callees": []
+ },
+ "0x0828dbe8": {
+  "cand_len": 168,
+  "window_callees": []
+ },
+ "0x0828dcac": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x0828e73a": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x0828e7c0": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x0828e9a0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0828e9c8": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0828ea78": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x0828f146": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x0828f14e": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08290f44": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x08291404": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08291408": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082914ac": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082914c4": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082914c8": {
+  "cand_len": 404,
+  "window_callees": []
+ },
+ "0x08291764": {
+  "cand_len": 100,
+  "window_callees": []
+ },
+ "0x0829179c": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082917cc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08291984": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x08291a60": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08291c2c": {
+  "cand_len": 188,
+  "window_callees": []
+ },
+ "0x08291f68": {
+  "cand_len": 960,
+  "window_callees": []
+ },
+ "0x0829271c": {
+  "cand_len": 200,
+  "window_callees": []
+ },
+ "0x08292f94": {
+  "cand_len": 296,
+  "window_callees": []
+ },
+ "0x082931a0": {
+  "cand_len": 292,
+  "window_callees": []
+ },
+ "0x08293718": {
+  "cand_len": 448,
+  "window_callees": []
+ },
+ "0x08293a88": {
+  "cand_len": 164,
+  "window_callees": []
+ },
+ "0x082950e8": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082950f2": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x08295124": {
+  "cand_len": 88,
+  "window_callees": []
+ },
+ "0x082953b0": {
+  "cand_len": 104,
+  "window_callees": []
+ },
+ "0x082953fc": {
+  "cand_len": 92,
+  "window_callees": []
+ },
+ "0x08295434": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x08295454": {
+  "cand_len": 80,
+  "window_callees": []
+ },
+ "0x0829548c": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082954dc": {
+  "cand_len": 144,
+  "window_callees": []
+ },
+ "0x0829552c": {
+  "cand_len": 280,
+  "window_callees": []
+ },
+ "0x082955e0": {
+  "cand_len": 348,
+  "window_callees": []
+ },
+ "0x082956ac": {
+  "cand_len": 196,
+  "window_callees": []
+ },
+ "0x0829572c": {
+  "cand_len": 152,
+  "window_callees": []
+ },
+ "0x0829598c": {
+  "cand_len": 180,
+  "window_callees": []
+ },
+ "0x08295a08": {
+  "cand_len": 172,
+  "window_callees": []
+ },
+ "0x08295a78": {
+  "cand_len": 320,
+  "window_callees": []
+ },
+ "0x08295b50": {
+  "cand_len": 256,
+  "window_callees": []
+ },
+ "0x08295c10": {
+  "cand_len": 512,
+  "window_callees": []
+ },
+ "0x08295d64": {
+  "cand_len": 260,
+  "window_callees": []
+ },
+ "0x08295e70": {
+  "cand_len": 124,
+  "window_callees": []
+ },
+ "0x08295eb0": {
+  "cand_len": 240,
+  "window_callees": []
+ },
+ "0x08295f44": {
+  "cand_len": 232,
+  "window_callees": []
+ },
+ "0x08295ff8": {
+  "cand_len": 104,
+  "window_callees": []
+ },
+ "0x08296038": {
+  "cand_len": 512,
+  "window_callees": []
+ },
+ "0x082961ac": {
+  "cand_len": 68,
+  "window_callees": []
+ },
+ "0x082961ce": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961d2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961d6": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961da": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961de": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961e2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961e6": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961ea": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961ee": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961f2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961f6": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961fa": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082961fe": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08296202": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08296206": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0829620a": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0829620e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08296212": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08296238": {
+  "cand_len": 172,
+  "window_callees": []
+ },
+ "0x08296290": {
+  "cand_len": 264,
+  "window_callees": []
+ },
+ "0x08296330": {
+  "cand_len": 216,
+  "window_callees": []
+ },
+ "0x082963c0": {
+  "cand_len": 120,
+  "window_callees": []
+ },
+ "0x08296418": {
+  "cand_len": 484,
+  "window_callees": []
+ },
+ "0x08296578": {
+  "cand_len": 188,
+  "window_callees": []
+ },
+ "0x08296600": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x08296654": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x08296680": {
+  "cand_len": 96,
+  "window_callees": []
+ },
+ "0x082966b8": {
+  "cand_len": 240,
+  "window_callees": []
+ },
+ "0x08296754": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x0829688c": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x082968cc": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x08296bbc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08296f04": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08297288": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0829728c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08297290": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972c4": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972c8": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972cc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972d2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972d8": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972dc": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972e0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972ec": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082972f2": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08297764": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x08297ea4": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08297eb0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08297fa0": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08298d5a": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08299624": {
+  "cand_len": 764,
+  "window_callees": []
+ },
+ "0x08299854": {
+  "cand_len": 848,
+  "window_callees": []
+ },
+ "0x08299b44": {
+  "cand_len": 860,
+  "window_callees": []
+ },
+ "0x0829a12c": {
+  "cand_len": 688,
+  "window_callees": []
+ },
+ "0x0829b5ce": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x0829b5d8": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0829b5de": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x082a35e4": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082a3794": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082a8124": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x082abd52": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x082abd62": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x082ac82c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082aeac8": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x082b02d4": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082b4748": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082b5480": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x082b5f34": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082b7c30": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082b9878": {
+  "cand_len": 82,
+  "window_callees": []
+ },
+ "0x082bb808": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x082c376c": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082c462c": {
+  "cand_len": 816,
+  "window_callees": []
+ },
+ "0x082c68cc": {
+  "cand_len": 880,
+  "window_callees": []
+ },
+ "0x082c6f90": {
+  "cand_len": 928,
+  "window_callees": []
+ },
+ "0x082c7780": {
+  "cand_len": 884,
+  "window_callees": []
+ },
+ "0x082ca248": {
+  "cand_len": 636,
+  "window_callees": []
+ },
+ "0x082ca914": {
+  "cand_len": 520,
+  "window_callees": []
+ },
+ "0x082cc06c": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x082cc2b8": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x082cd4d8": {
+  "cand_len": 996,
+  "window_callees": []
+ },
+ "0x082cf654": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x082cf6ec": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082d259e": {
+  "cand_len": 78,
+  "window_callees": []
+ },
+ "0x082d2604": {
+  "cand_len": 74,
+  "window_callees": []
+ },
+ "0x082d2d38": {
+  "cand_len": 180,
+  "window_callees": []
+ },
+ "0x082d2e0c": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082d2f80": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082d3114": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x082d3134": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x082d32a0": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082d3a9c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082d3aa0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082d3aa4": {
+  "cand_len": 42,
+  "window_callees": []
+ },
+ "0x082d3df0": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x082d447c": {
+  "cand_len": 1324,
+  "window_callees": []
+ },
+ "0x082d4834": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082d4838": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082d483c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082d5124": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082d5528": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x082d5550": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082d55d0": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x082d57ec": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x082d5d0c": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x082d7c08": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x082da360": {
+  "cand_len": 220,
+  "window_callees": []
+ },
+ "0x082dabdc": {
+  "cand_len": 540,
+  "window_callees": []
+ },
+ "0x082db0b4": {
+  "cand_len": 1660,
+  "window_callees": []
+ },
+ "0x082db53c": {
+  "cand_len": 1324,
+  "window_callees": []
+ },
+ "0x082dc204": {
+  "cand_len": 216,
+  "window_callees": []
+ },
+ "0x082e4706": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x082e4de0": {
+  "cand_len": 852,
+  "window_callees": []
+ },
+ "0x082e5fd8": {
+  "cand_len": 46,
+  "window_callees": []
+ },
+ "0x082e6088": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082e6582": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x082e660c": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082e6e00": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x082e8368": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x082e8ab2": {
+  "cand_len": 70,
+  "window_callees": []
+ },
+ "0x082e8ac8": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x082e8bb0": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x082ec3ac": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x082ec7dc": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x082ed6ae": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x082ee9d8": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x082f7846": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x08302b78": {
+  "cand_len": 76,
+  "window_callees": []
+ },
+ "0x08302bc0": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08302be8": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x08303ab0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x083046e8": {
+  "error": "Unsupported: alu vsqrt.f32"
+ },
+ "0x08305344": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0830547c": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08305498": {
+  "cand_len": 756,
+  "window_callees": []
+ },
+ "0x083056a8": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x083062e0": {
+  "cand_len": 144,
+  "window_callees": []
+ },
+ "0x08306388": {
+  "cand_len": 112,
+  "window_callees": []
+ },
+ "0x083063e0": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x083063e4": {
+  "cand_len": 62,
+  "window_callees": []
+ },
+ "0x083063fe": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x08306458": {
+  "cand_len": 72,
+  "window_callees": []
+ },
+ "0x08308b80": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x0831b23e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0831bbaa": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0831bc3e": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x0833a2ea": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x0833a4be": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0833d9bc": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0833d9d2": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x0833d9d8": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0833edd2": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x08343128": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x0834312a": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x083431a0": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x08343214": {
+  "cand_len": 36,
+  "window_callees": []
+ },
+ "0x0834328e": {
+  "cand_len": 54,
+  "window_callees": []
+ },
+ "0x0834580c": {
+  "cand_len": 34,
+  "window_callees": []
+ },
+ "0x08345ca0": {
+  "cand_len": 58,
+  "window_callees": []
+ },
+ "0x08346df4": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08346dfc": {
+  "cand_len": 48,
+  "window_callees": []
+ },
+ "0x083475ec": {
+  "cand_len": 60,
+  "window_callees": []
+ },
+ "0x0834aa1a": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x0834aa88": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x0834b5c0": {
+  "cand_len": 62,
+  "window_callees": []
+ },
+ "0x0834fa94": {
+  "cand_len": 38,
+  "window_callees": []
+ },
+ "0x0834faee": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x0835b028": {
+  "cand_len": 64,
+  "window_callees": []
+ },
+ "0x0835bec2": {
+  "cand_len": 74,
+  "window_callees": []
+ },
+ "0x0835eab4": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x083611d8": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x083611ee": {
+  "cand_len": 40,
+  "window_callees": []
+ },
+ "0x08361208": {
+  "cand_len": 50,
+  "window_callees": []
+ },
+ "0x0836121a": {
+  "cand_len": 62,
+  "window_callees": []
+ },
+ "0x08361230": {
+  "cand_len": 56,
+  "window_callees": []
+ },
+ "0x08362d34": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08364974": {
+  "cand_len": 52,
+  "window_callees": []
+ },
+ "0x08364cc4": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x083653dc": {
+  "cand_len": 44,
+  "window_callees": []
+ },
+ "0x08365890": {
+  "cand_len": 44,
+  "window_callees": []
+ }
+}

@@ -1,0 +1,2630 @@
+{
+ "0x081ca180": {
+  "detail": "113 seeded input cases (15 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 113 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ca190": {
+  "detail": "117 seeded input cases (11 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 117 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ca1ac": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ca42e": {
+  "it": false
+ },
+ "0x081cb170": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081cb184": {
+  "it": false
+ },
+ "0x081cc0c6": {
+  "it": false
+ },
+ "0x081cc1ca": {
+  "it": false
+ },
+ "0x081cc1d4": {
+  "it": false
+ },
+ "0x081cc1e6": {
+  "it": false
+ },
+ "0x081cc200": {
+  "it": false
+ },
+ "0x081cc228": {
+  "it": false
+ },
+ "0x081cc234": {
+  "it": false
+ },
+ "0x081cc344": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081cc354": {
+  "it": false
+ },
+ "0x081ccebc": {
+  "it": false
+ },
+ "0x081cd37e": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081cd3d0": {
+  "it": false
+ },
+ "0x081cd8ec": {
+  "it": false
+ },
+ "0x081ce0e0": {
+  "it": false
+ },
+ "0x081ce834": {
+  "it": false
+ },
+ "0x081cee8c": {
+  "it": false
+ },
+ "0x081d035c": {
+  "it": false
+ },
+ "0x081d0362": {
+  "it": false
+ },
+ "0x081d20bc": {
+  "it": false
+ },
+ "0x081d235c": {
+  "it": false
+ },
+ "0x081d4bb8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081d4efc": {
+  "it": false
+ },
+ "0x081d9428": {
+  "it": false
+ },
+ "0x081da740": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081da7c6": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081da7dc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081dbb10": {
+  "it": false
+ },
+ "0x081df340": {
+  "it": false
+ },
+ "0x081df5c0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081df5ce": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081e309c": {
+  "it": false
+ },
+ "0x081e30ac": {
+  "it": false
+ },
+ "0x081e30bc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081e3964": {
+  "it": false
+ },
+ "0x081e4488": {
+  "it": false
+ },
+ "0x081e448c": {
+  "it": false
+ },
+ "0x081e44b0": {
+  "it": false
+ },
+ "0x081e44b4": {
+  "it": false
+ },
+ "0x081e4570": {
+  "it": false
+ },
+ "0x081e4588": {
+  "it": false
+ },
+ "0x081e458c": {
+  "it": false
+ },
+ "0x081e479c": {
+  "it": false
+ },
+ "0x081e4800": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081e48e6": {
+  "it": false
+ },
+ "0x081e48ee": {
+  "it": false
+ },
+ "0x081e48f8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081e4960": {
+  "it": false
+ },
+ "0x081e4ab8": {
+  "it": false
+ },
+ "0x081e4e00": {
+  "it": false
+ },
+ "0x081e63e0": {
+  "it": false
+ },
+ "0x081e64c0": {
+  "detail": "62 seeded input cases (66 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 62 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081e68e0": {
+  "it": false
+ },
+ "0x081e934c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081e936a": {
+  "it": false
+ },
+ "0x081e9370": {
+  "it": false
+ },
+ "0x081e9376": {
+  "it": false
+ },
+ "0x081e937e": {
+  "it": false
+ },
+ "0x081e9540": {
+  "it": false
+ },
+ "0x081e998a": {
+  "it": false
+ },
+ "0x081e9f08": {
+  "it": false
+ },
+ "0x081eae90": {
+  "it": false
+ },
+ "0x081ecc76": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ece56": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ece72": {
+  "it": false
+ },
+ "0x081ed034": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ed064": {
+  "it": false
+ },
+ "0x081ed06a": {
+  "it": false
+ },
+ "0x081f4e84": {
+  "it": false
+ },
+ "0x081f6c78": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081f6c96": {
+  "it": false
+ },
+ "0x081f70b0": {
+  "it": false
+ },
+ "0x081fa0c8": {
+  "it": false
+ },
+ "0x081fa2c4": {
+  "it": false
+ },
+ "0x081fa320": {
+  "it": false
+ },
+ "0x081fa390": {
+  "it": false
+ },
+ "0x081fa404": {
+  "it": false
+ },
+ "0x081fa448": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081fa540": {
+  "it": false
+ },
+ "0x081fa608": {
+  "it": false
+ },
+ "0x081fa67c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081fae08": {
+  "it": false
+ },
+ "0x081fae88": {
+  "it": false
+ },
+ "0x081fae8c": {
+  "it": false
+ },
+ "0x081faf9c": {
+  "it": false
+ },
+ "0x081fafec": {
+  "it": false
+ },
+ "0x081fb2ec": {
+  "it": false
+ },
+ "0x081fb302": {
+  "it": false
+ },
+ "0x081fb320": {
+  "it": false
+ },
+ "0x081fb374": {
+  "it": false
+ },
+ "0x081fb3e8": {
+  "it": false
+ },
+ "0x081fc2e4": {
+  "it": false
+ },
+ "0x081fc310": {
+  "it": false
+ },
+ "0x081fc33c": {
+  "it": false
+ },
+ "0x081fc618": {
+  "it": false
+ },
+ "0x081fc7d8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081fc7fc": {
+  "it": false
+ },
+ "0x081fce88": {
+  "it": false
+ },
+ "0x081fd168": {
+  "it": false
+ },
+ "0x081fd2b0": {
+  "it": false
+ },
+ "0x081fd30a": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081fd314": {
+  "it": false
+ },
+ "0x081fd344": {
+  "it": false
+ },
+ "0x081fd6ec": {
+  "it": false
+ },
+ "0x081fd750": {
+  "it": false
+ },
+ "0x081fdafc": {
+  "it": false
+ },
+ "0x081fdb00": {
+  "it": false
+ },
+ "0x081fdb2e": {
+  "it": false
+ },
+ "0x081fe83c": {
+  "it": false
+ },
+ "0x081fe89c": {
+  "it": false
+ },
+ "0x081fea68": {
+  "it": false
+ },
+ "0x081feb4c": {
+  "it": false
+ },
+ "0x081febf0": {
+  "it": false
+ },
+ "0x081ff1cc": {
+  "it": false
+ },
+ "0x081ff2b0": {
+  "it": false
+ },
+ "0x081ff2dc": {
+  "it": false
+ },
+ "0x081ff3cc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ff830": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x081ff8a0": {
+  "it": false
+ },
+ "0x081ff8f0": {
+  "it": false
+ },
+ "0x081ffb0c": {
+  "it": false
+ },
+ "0x08200e04": {
+  "it": false
+ },
+ "0x0820145c": {
+  "it": false
+ },
+ "0x08202230": {
+  "it": false
+ },
+ "0x0820265c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08202668": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08202d5a": {
+  "it": false
+ },
+ "0x08203004": {
+  "it": false
+ },
+ "0x0820300a": {
+  "it": false
+ },
+ "0x08203e40": {
+  "it": false
+ },
+ "0x08205ce8": {
+  "it": false
+ },
+ "0x082060ec": {
+  "it": false
+ },
+ "0x08206fc4": {
+  "it": false
+ },
+ "0x0820c1ae": {
+  "it": false
+ },
+ "0x0820c1e6": {
+  "it": false
+ },
+ "0x0820c1fc": {
+  "it": false
+ },
+ "0x0820c214": {
+  "it": false
+ },
+ "0x0820c266": {
+  "it": false
+ },
+ "0x0820c974": {
+  "it": false
+ },
+ "0x0820c97c": {
+  "it": false
+ },
+ "0x0820cb74": {
+  "it": false
+ },
+ "0x0820cbe8": {
+  "it": false
+ },
+ "0x0820cc20": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0820e268": {
+  "it": false
+ },
+ "0x0820e486": {
+  "it": false
+ },
+ "0x0820e48e": {
+  "it": false
+ },
+ "0x0820e492": {
+  "it": false
+ },
+ "0x0820e4aa": {
+  "it": false
+ },
+ "0x0820e4ae": {
+  "it": false
+ },
+ "0x0820e4b2": {
+  "it": false
+ },
+ "0x0820e5f0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08210ae8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08211064": {
+  "it": false
+ },
+ "0x082111b0": {
+  "it": false
+ },
+ "0x082115cc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08212b4c": {
+  "it": false
+ },
+ "0x08212b9c": {
+  "it": false
+ },
+ "0x08212e1c": {
+  "it": false
+ },
+ "0x08213174": {
+  "it": false
+ },
+ "0x0821338c": {
+  "it": false
+ },
+ "0x08213910": {
+  "it": false
+ },
+ "0x08213b1c": {
+  "it": false
+ },
+ "0x08214200": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0821477c": {
+  "it": false
+ },
+ "0x08215634": {
+  "it": false
+ },
+ "0x082163d0": {
+  "it": false
+ },
+ "0x08216b64": {
+  "it": false
+ },
+ "0x082173c8": {
+  "it": false
+ },
+ "0x082176e0": {
+  "it": false
+ },
+ "0x08217706": {
+  "it": false
+ },
+ "0x082186b0": {
+  "it": false
+ },
+ "0x082186b8": {
+  "it": false
+ },
+ "0x08219828": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08219a4c": {
+  "it": false
+ },
+ "0x08219dd4": {
+  "it": false
+ },
+ "0x0821c3f4": {
+  "it": false
+ },
+ "0x0821c848": {
+  "it": false
+ },
+ "0x0821e0f4": {
+  "it": false
+ },
+ "0x0821e264": {
+  "it": false
+ },
+ "0x0821e338": {
+  "it": false
+ },
+ "0x0821e390": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0821ece4": {
+  "it": false
+ },
+ "0x0821ff1c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0821ff74": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0821ffc4": {
+  "it": false
+ },
+ "0x08221a10": {
+  "it": false
+ },
+ "0x08221a30": {
+  "it": false
+ },
+ "0x08221b50": {
+  "it": false
+ },
+ "0x08221b84": {
+  "it": false
+ },
+ "0x08221b9c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08221d94": {
+  "it": false
+ },
+ "0x0822b1f4": {
+  "it": false
+ },
+ "0x0822b4a8": {
+  "it": false
+ },
+ "0x0822c6c4": {
+  "detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0822e704": {
+  "it": false
+ },
+ "0x08230b68": {
+  "it": false
+ },
+ "0x082313de": {
+  "it": false
+ },
+ "0x08231964": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082331d8": {
+  "it": false
+ },
+ "0x082339f8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082358fc": {
+  "it": false
+ },
+ "0x08235c6c": {
+  "it": false
+ },
+ "0x08235c7e": {
+  "it": false
+ },
+ "0x08235c82": {
+  "it": false
+ },
+ "0x08235ca8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08235cc0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08235cd2": {
+  "it": false
+ },
+ "0x08235cd8": {
+  "it": false
+ },
+ "0x08235ce2": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08235cf4": {
+  "detail": "case 0: r0 differs (orig r0=0x657ED4BC cand r0=0x3DB9CD0B)",
+  "it": true,
+  "verdict": "FAIL",
+  "was": ""
+ },
+ "0x08235d06": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08235d16": {
+  "it": false
+ },
+ "0x08235d1c": {
+  "it": false
+ },
+ "0x08235d22": {
+  "it": false
+ },
+ "0x08235d28": {
+  "it": false
+ },
+ "0x08235d2e": {
+  "it": false
+ },
+ "0x08235d34": {
+  "it": false
+ },
+ "0x08235d54": {
+  "it": false
+ },
+ "0x08235d5a": {
+  "it": false
+ },
+ "0x08235d60": {
+  "it": false
+ },
+ "0x08235d64": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08235ed0": {
+  "it": false
+ },
+ "0x08235ed6": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0823691c": {
+  "it": false
+ },
+ "0x08236922": {
+  "it": false
+ },
+ "0x08238184": {
+  "it": false
+ },
+ "0x0823818a": {
+  "it": false
+ },
+ "0x0823819c": {
+  "it": false
+ },
+ "0x082381a0": {
+  "it": false
+ },
+ "0x08238e90": {
+  "it": false
+ },
+ "0x08239278": {
+  "it": false
+ },
+ "0x08239288": {
+  "it": false
+ },
+ "0x08239344": {
+  "it": false
+ },
+ "0x0823b1f4": {
+  "it": false
+ },
+ "0x0823d970": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0823fca8": {
+  "it": false
+ },
+ "0x0823fcae": {
+  "it": false
+ },
+ "0x0823fcb2": {
+  "it": false
+ },
+ "0x082423f8": {
+  "it": false
+ },
+ "0x08243cdc": {
+  "it": false
+ },
+ "0x08244428": {
+  "it": false
+ },
+ "0x08244de4": {
+  "it": false
+ },
+ "0x08245274": {
+  "it": false
+ },
+ "0x082454c8": {
+  "it": false
+ },
+ "0x082455ba": {
+  "it": false
+ },
+ "0x08246628": {
+  "it": false
+ },
+ "0x08246f78": {
+  "it": false
+ },
+ "0x08246f7c": {
+  "it": false
+ },
+ "0x08249f20": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0824ea74": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0824ef98": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0824fe24": {
+  "it": false
+ },
+ "0x082512ac": {
+  "it": false
+ },
+ "0x08251a5c": {
+  "it": false
+ },
+ "0x082522b4": {
+  "it": false
+ },
+ "0x08252500": {
+  "it": false
+ },
+ "0x08253972": {
+  "it": false
+ },
+ "0x08253976": {
+  "it": false
+ },
+ "0x08255758": {
+  "it": false
+ },
+ "0x08259b54": {
+  "it": false
+ },
+ "0x0825b8f8": {
+  "detail": "52 seeded input cases (76 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0825c4bc": {
+  "it": false
+ },
+ "0x0825cdb4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08260404": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08263b0c": {
+  "it": false
+ },
+ "0x08263b64": {
+  "it": false
+ },
+ "0x082644f0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082651f4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082652f0": {
+  "it": false
+ },
+ "0x08265300": {
+  "it": false
+ },
+ "0x082655a0": {
+  "it": false
+ },
+ "0x08265644": {
+  "it": false
+ },
+ "0x08265648": {
+  "it": false
+ },
+ "0x0826564c": {
+  "it": false
+ },
+ "0x08265650": {
+  "it": false
+ },
+ "0x08265654": {
+  "it": false
+ },
+ "0x08265bb0": {
+  "it": false
+ },
+ "0x08265bb4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08265ce0": {
+  "it": false
+ },
+ "0x082669e4": {
+  "it": false
+ },
+ "0x08267054": {
+  "it": false
+ },
+ "0x082694a4": {
+  "it": false
+ },
+ "0x0826b1f0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0826b9cc": {
+  "it": false
+ },
+ "0x0826b9d4": {
+  "it": false
+ },
+ "0x0826b9e4": {
+  "it": false
+ },
+ "0x0826ba2a": {
+  "it": false
+ },
+ "0x0826ba2e": {
+  "it": false
+ },
+ "0x0826bba8": {
+  "it": false
+ },
+ "0x0826bbac": {
+  "it": false
+ },
+ "0x0826bbec": {
+  "it": false
+ },
+ "0x0826bcb0": {
+  "it": false
+ },
+ "0x0826bd08": {
+  "it": false
+ },
+ "0x0826c5e0": {
+  "it": false
+ },
+ "0x0826df18": {
+  "detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0826e2a8": {
+  "it": false
+ },
+ "0x0826e548": {
+  "it": false
+ },
+ "0x0826e90c": {
+  "it": false
+ },
+ "0x082709d4": {
+  "it": false
+ },
+ "0x08270a10": {
+  "it": false
+ },
+ "0x08270a28": {
+  "it": false
+ },
+ "0x08271178": {
+  "it": false
+ },
+ "0x0827117c": {
+  "it": false
+ },
+ "0x08271234": {
+  "it": false
+ },
+ "0x0827127c": {
+  "it": false
+ },
+ "0x0827161c": {
+  "it": false
+ },
+ "0x0827167c": {
+  "it": false
+ },
+ "0x082717c8": {
+  "it": false
+ },
+ "0x08271a3c": {
+  "it": false
+ },
+ "0x08271b04": {
+  "it": false
+ },
+ "0x08271d2c": {
+  "it": false
+ },
+ "0x08272034": {
+  "it": false
+ },
+ "0x08272070": {
+  "it": false
+ },
+ "0x08272104": {
+  "it": false
+ },
+ "0x08272404": {
+  "it": false
+ },
+ "0x08272764": {
+  "it": false
+ },
+ "0x082728c4": {
+  "it": false
+ },
+ "0x08272a9c": {
+  "it": false
+ },
+ "0x08272bdc": {
+  "it": false
+ },
+ "0x08272dc8": {
+  "it": false
+ },
+ "0x08273894": {
+  "it": false
+ },
+ "0x08273a44": {
+  "it": false
+ },
+ "0x08273b50": {
+  "it": false
+ },
+ "0x08273cdc": {
+  "it": false
+ },
+ "0x08273e1c": {
+  "it": false
+ },
+ "0x08273e20": {
+  "it": false
+ },
+ "0x08274398": {
+  "it": false
+ },
+ "0x082743c4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08274bc8": {
+  "it": false
+ },
+ "0x08274ccc": {
+  "it": false
+ },
+ "0x08274ed0": {
+  "it": false
+ },
+ "0x08274edc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08274eea": {
+  "it": false
+ },
+ "0x08274ef8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08274f34": {
+  "it": false
+ },
+ "0x08275000": {
+  "it": false
+ },
+ "0x08275004": {
+  "it": false
+ },
+ "0x0827502c": {
+  "it": false
+ },
+ "0x082750e0": {
+  "it": false
+ },
+ "0x082751e4": {
+  "it": false
+ },
+ "0x0827522c": {
+  "it": false
+ },
+ "0x08275274": {
+  "it": false
+ },
+ "0x08275298": {
+  "it": false
+ },
+ "0x082752bc": {
+  "it": false
+ },
+ "0x082752d4": {
+  "it": false
+ },
+ "0x08275394": {
+  "it": false
+ },
+ "0x0827539c": {
+  "it": false
+ },
+ "0x082753e4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082754a0": {
+  "it": false
+ },
+ "0x082755bc": {
+  "it": false
+ },
+ "0x082756cc": {
+  "it": false
+ },
+ "0x0827570c": {
+  "it": false
+ },
+ "0x082757a0": {
+  "it": false
+ },
+ "0x08275c34": {
+  "it": false
+ },
+ "0x08275c98": {
+  "it": false
+ },
+ "0x08275d80": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08275ee0": {
+  "it": false
+ },
+ "0x08275ff8": {
+  "it": false
+ },
+ "0x0827601c": {
+  "it": false
+ },
+ "0x0827607c": {
+  "it": false
+ },
+ "0x08276b14": {
+  "it": false
+ },
+ "0x08277240": {
+  "it": false
+ },
+ "0x082772e0": {
+  "it": false
+ },
+ "0x082773ec": {
+  "it": false
+ },
+ "0x08277440": {
+  "it": false
+ },
+ "0x08277480": {
+  "it": false
+ },
+ "0x08277490": {
+  "it": false
+ },
+ "0x0827761c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082776ec": {
+  "it": false
+ },
+ "0x08277978": {
+  "it": false
+ },
+ "0x082779e0": {
+  "it": false
+ },
+ "0x08277a68": {
+  "it": false
+ },
+ "0x08277b4c": {
+  "it": false
+ },
+ "0x08277cfc": {
+  "it": false
+ },
+ "0x08277d68": {
+  "it": false
+ },
+ "0x08277db4": {
+  "it": false
+ },
+ "0x08277e0c": {
+  "it": false
+ },
+ "0x08277ef4": {
+  "it": false
+ },
+ "0x0827801c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082786cc": {
+  "it": false
+ },
+ "0x082786d0": {
+  "it": false
+ },
+ "0x082786e0": {
+  "it": false
+ },
+ "0x0827898c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082789a0": {
+  "it": false
+ },
+ "0x08279140": {
+  "it": false
+ },
+ "0x0827928c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0827946c": {
+  "it": false
+ },
+ "0x082798b4": {
+  "it": false
+ },
+ "0x08279c94": {
+  "it": false
+ },
+ "0x08279e8c": {
+  "it": false
+ },
+ "0x08279e9e": {
+  "it": false
+ },
+ "0x08279fc0": {
+  "it": false
+ },
+ "0x0827a5f0": {
+  "detail": "96 seeded input cases (32 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 96 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0827a830": {
+  "it": false
+ },
+ "0x0827a868": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0827a8a0": {
+  "it": false
+ },
+ "0x0827bcec": {
+  "it": false
+ },
+ "0x0827bd10": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0827c5ae": {
+  "it": false
+ },
+ "0x0827c834": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0827c848": {
+  "it": false
+ },
+ "0x0827c8b0": {
+  "it": false
+ },
+ "0x0827ca40": {
+  "it": false
+ },
+ "0x0827caa4": {
+  "it": false
+ },
+ "0x0827cbd8": {
+  "it": false
+ },
+ "0x0827cdac": {
+  "it": false
+ },
+ "0x0827ce58": {
+  "it": false
+ },
+ "0x0827e8c8": {
+  "it": false
+ },
+ "0x0828170c": {
+  "it": false
+ },
+ "0x082817f4": {
+  "it": false
+ },
+ "0x0828196c": {
+  "it": false
+ },
+ "0x08281984": {
+  "it": false
+ },
+ "0x08281a08": {
+  "it": false
+ },
+ "0x08281a24": {
+  "detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08281a7a": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08281a86": {
+  "it": false
+ },
+ "0x08281aa8": {
+  "it": false
+ },
+ "0x08281ac4": {
+  "it": false
+ },
+ "0x08281af0": {
+  "it": false
+ },
+ "0x08281b34": {
+  "it": false
+ },
+ "0x08281b4c": {
+  "it": false
+ },
+ "0x08281b58": {
+  "it": false
+ },
+ "0x08281ea4": {
+  "it": false
+ },
+ "0x08281eba": {
+  "it": false
+ },
+ "0x08281ee0": {
+  "it": false
+ },
+ "0x08281ee8": {
+  "it": false
+ },
+ "0x08281ef2": {
+  "it": false
+ },
+ "0x08281f50": {
+  "it": false
+ },
+ "0x082822e4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08282898": {
+  "it": false
+ },
+ "0x082828f4": {
+  "it": false
+ },
+ "0x0828298c": {
+  "it": false
+ },
+ "0x08282b40": {
+  "it": false
+ },
+ "0x08282b50": {
+  "it": false
+ },
+ "0x08282c98": {
+  "it": false
+ },
+ "0x08282cb4": {
+  "it": false
+ },
+ "0x08282d90": {
+  "it": false
+ },
+ "0x08282e60": {
+  "it": false
+ },
+ "0x08283290": {
+  "it": false
+ },
+ "0x08283292": {
+  "it": false
+ },
+ "0x08283296": {
+  "it": false
+ },
+ "0x0828329a": {
+  "it": false
+ },
+ "0x0828329e": {
+  "it": false
+ },
+ "0x082832a2": {
+  "it": false
+ },
+ "0x082832a6": {
+  "it": false
+ },
+ "0x082832aa": {
+  "it": false
+ },
+ "0x082832ae": {
+  "it": false
+ },
+ "0x082832b2": {
+  "it": false
+ },
+ "0x082832b6": {
+  "it": false
+ },
+ "0x082832ba": {
+  "it": false
+ },
+ "0x082832be": {
+  "it": false
+ },
+ "0x082832d0": {
+  "it": false
+ },
+ "0x082832ec": {
+  "it": false
+ },
+ "0x082832fc": {
+  "it": false
+ },
+ "0x08283306": {
+  "it": false
+ },
+ "0x08283310": {
+  "it": false
+ },
+ "0x0828331c": {
+  "it": false
+ },
+ "0x08283348": {
+  "it": false
+ },
+ "0x08283798": {
+  "it": false
+ },
+ "0x08283808": {
+  "it": false
+ },
+ "0x0828380c": {
+  "it": false
+ },
+ "0x08284138": {
+  "it": false
+ },
+ "0x082853b0": {
+  "it": false
+ },
+ "0x082853b6": {
+  "it": false
+ },
+ "0x08285804": {
+  "it": false
+ },
+ "0x08285808": {
+  "it": false
+ },
+ "0x08285900": {
+  "it": false
+ },
+ "0x08287854": {
+  "it": false
+ },
+ "0x08287984": {
+  "it": false
+ },
+ "0x08287c7e": {
+  "it": false
+ },
+ "0x08287cb0": {
+  "it": false
+ },
+ "0x08288a30": {
+  "it": false
+ },
+ "0x08288c94": {
+  "it": false
+ },
+ "0x0828a3dc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0828a434": {
+  "it": false
+ },
+ "0x0828a4e4": {
+  "it": false
+ },
+ "0x0828a4f8": {
+  "it": false
+ },
+ "0x0828a510": {
+  "it": false
+ },
+ "0x0828a51a": {
+  "it": false
+ },
+ "0x0828a532": {
+  "it": false
+ },
+ "0x0828a53c": {
+  "it": false
+ },
+ "0x0828a546": {
+  "it": false
+ },
+ "0x0828a550": {
+  "it": false
+ },
+ "0x0828a55a": {
+  "it": false
+ },
+ "0x0828a56c": {
+  "it": false
+ },
+ "0x0828a57e": {
+  "it": false
+ },
+ "0x0828a588": {
+  "it": false
+ },
+ "0x0828a5a0": {
+  "it": false
+ },
+ "0x0828a5b8": {
+  "it": false
+ },
+ "0x0828a5d0": {
+  "it": false
+ },
+ "0x0828a5da": {
+  "it": false
+ },
+ "0x0828a61e": {
+  "it": false
+ },
+ "0x0828a636": {
+  "it": false
+ },
+ "0x0828a64e": {
+  "it": false
+ },
+ "0x0828a670": {
+  "it": false
+ },
+ "0x0828a6ae": {
+  "it": false
+ },
+ "0x0828a6c6": {
+  "it": false
+ },
+ "0x0828a6dc": {
+  "it": false
+ },
+ "0x0828a74c": {
+  "it": false
+ },
+ "0x0828b074": {
+  "it": false
+ },
+ "0x0828b2e4": {
+  "it": false
+ },
+ "0x0828bc24": {
+  "it": false
+ },
+ "0x0828bc5c": {
+  "it": false
+ },
+ "0x0828bc80": {
+  "it": false
+ },
+ "0x0828bd68": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0828be3c": {
+  "it": false
+ },
+ "0x0828be94": {
+  "it": false
+ },
+ "0x0828bf78": {
+  "it": false
+ },
+ "0x0828c0f8": {
+  "it": false
+ },
+ "0x0828ca04": {
+  "it": false
+ },
+ "0x0828cd14": {
+  "it": false
+ },
+ "0x0828d230": {
+  "it": false
+ },
+ "0x0828d568": {
+  "it": false
+ },
+ "0x0828d724": {
+  "it": false
+ },
+ "0x0828d7dc": {
+  "it": false
+ },
+ "0x0828dad4": {
+  "it": false
+ },
+ "0x0828db40": {
+  "detail": "case 32: r0 differs (orig r0=0x20007FEC cand r0=0x20007BD4)",
+  "it": true,
+  "verdict": "FAIL",
+  "was": ""
+ },
+ "0x0828dbe8": {
+  "it": false
+ },
+ "0x0828dcac": {
+  "it": false
+ },
+ "0x0828e73a": {
+  "it": false
+ },
+ "0x0828e7c0": {
+  "it": false
+ },
+ "0x0828e9a0": {
+  "it": false
+ },
+ "0x0828e9c8": {
+  "it": false
+ },
+ "0x0828ea78": {
+  "it": false
+ },
+ "0x0828f146": {
+  "it": false
+ },
+ "0x0828f14e": {
+  "it": false
+ },
+ "0x08290f44": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08291404": {
+  "it": false
+ },
+ "0x08291408": {
+  "it": false
+ },
+ "0x082914ac": {
+  "it": false
+ },
+ "0x082914c4": {
+  "it": false
+ },
+ "0x082914c8": {
+  "it": false
+ },
+ "0x08291764": {
+  "it": false
+ },
+ "0x0829179c": {
+  "it": false
+ },
+ "0x082917cc": {
+  "it": false
+ },
+ "0x08291984": {
+  "it": false
+ },
+ "0x08291a60": {
+  "it": false
+ },
+ "0x08291c2c": {
+  "it": false
+ },
+ "0x08291f68": {
+  "it": false
+ },
+ "0x0829271c": {
+  "it": false
+ },
+ "0x08292f94": {
+  "it": false
+ },
+ "0x082931a0": {
+  "it": false
+ },
+ "0x08293718": {
+  "it": false
+ },
+ "0x08293a88": {
+  "it": false
+ },
+ "0x082950e8": {
+  "it": false
+ },
+ "0x082950f2": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08295124": {
+  "it": false
+ },
+ "0x082953b0": {
+  "it": false
+ },
+ "0x082953fc": {
+  "it": false
+ },
+ "0x08295434": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08295454": {
+  "it": false
+ },
+ "0x0829548c": {
+  "it": false
+ },
+ "0x082954dc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0829552c": {
+  "it": false
+ },
+ "0x082955e0": {
+  "it": false
+ },
+ "0x082956ac": {
+  "it": false
+ },
+ "0x0829572c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0829598c": {
+  "it": false
+ },
+ "0x08295a08": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08295a78": {
+  "it": false
+ },
+ "0x08295b50": {
+  "it": false
+ },
+ "0x08295c10": {
+  "it": false
+ },
+ "0x08295d64": {
+  "it": false
+ },
+ "0x08295e70": {
+  "it": false
+ },
+ "0x08295eb0": {
+  "it": false
+ },
+ "0x08295f44": {
+  "it": false
+ },
+ "0x08295ff8": {
+  "it": false
+ },
+ "0x08296038": {
+  "it": false
+ },
+ "0x082961ac": {
+  "it": false
+ },
+ "0x082961ce": {
+  "it": false
+ },
+ "0x082961d2": {
+  "it": false
+ },
+ "0x082961d6": {
+  "it": false
+ },
+ "0x082961da": {
+  "it": false
+ },
+ "0x082961de": {
+  "it": false
+ },
+ "0x082961e2": {
+  "it": false
+ },
+ "0x082961e6": {
+  "it": false
+ },
+ "0x082961ea": {
+  "it": false
+ },
+ "0x082961ee": {
+  "it": false
+ },
+ "0x082961f2": {
+  "it": false
+ },
+ "0x082961f6": {
+  "it": false
+ },
+ "0x082961fa": {
+  "it": false
+ },
+ "0x082961fe": {
+  "it": false
+ },
+ "0x08296202": {
+  "it": false
+ },
+ "0x08296206": {
+  "it": false
+ },
+ "0x0829620a": {
+  "it": false
+ },
+ "0x0829620e": {
+  "it": false
+ },
+ "0x08296212": {
+  "it": false
+ },
+ "0x08296238": {
+  "it": false
+ },
+ "0x08296290": {
+  "it": false
+ },
+ "0x08296330": {
+  "it": false
+ },
+ "0x082963c0": {
+  "it": false
+ },
+ "0x08296418": {
+  "it": false
+ },
+ "0x08296578": {
+  "it": false
+ },
+ "0x08296600": {
+  "it": false
+ },
+ "0x08296654": {
+  "it": false
+ },
+ "0x08296680": {
+  "it": false
+ },
+ "0x082966b8": {
+  "it": false
+ },
+ "0x08296754": {
+  "it": false
+ },
+ "0x0829688c": {
+  "it": false
+ },
+ "0x082968cc": {
+  "it": false
+ },
+ "0x08296bbc": {
+  "it": false
+ },
+ "0x08296f04": {
+  "it": false
+ },
+ "0x08297288": {
+  "it": false
+ },
+ "0x0829728c": {
+  "it": false
+ },
+ "0x08297290": {
+  "it": false
+ },
+ "0x082972c4": {
+  "it": false
+ },
+ "0x082972c8": {
+  "it": false
+ },
+ "0x082972cc": {
+  "it": false
+ },
+ "0x082972d2": {
+  "it": false
+ },
+ "0x082972d8": {
+  "it": false
+ },
+ "0x082972dc": {
+  "it": false
+ },
+ "0x082972e0": {
+  "it": false
+ },
+ "0x082972ec": {
+  "it": false
+ },
+ "0x082972f2": {
+  "it": false
+ },
+ "0x08297764": {
+  "it": false
+ },
+ "0x08297ea4": {
+  "it": false
+ },
+ "0x08297eb0": {
+  "it": false
+ },
+ "0x08297fa0": {
+  "it": false
+ },
+ "0x08298d5a": {
+  "it": false
+ },
+ "0x08299624": {
+  "detail": "52 seeded input cases (76 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 52 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08299854": {
+  "it": false
+ },
+ "0x08299b44": {
+  "it": false
+ },
+ "0x0829a12c": {
+  "it": false
+ },
+ "0x0829b5ce": {
+  "it": false
+ },
+ "0x0829b5d8": {
+  "it": false
+ },
+ "0x0829b5de": {
+  "it": false
+ },
+ "0x082a35e4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082a3794": {
+  "it": false
+ },
+ "0x082a8124": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082abd52": {
+  "it": false
+ },
+ "0x082abd62": {
+  "it": false
+ },
+ "0x082ac82c": {
+  "it": false
+ },
+ "0x082aeac8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082b02d4": {
+  "it": false
+ },
+ "0x082b4748": {
+  "it": false
+ },
+ "0x082b5480": {
+  "it": false
+ },
+ "0x082b5f34": {
+  "it": false
+ },
+ "0x082b7c30": {
+  "it": false
+ },
+ "0x082b9878": {
+  "it": false
+ },
+ "0x082bb808": {
+  "it": false
+ },
+ "0x082c376c": {
+  "it": false
+ },
+ "0x082c462c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082c68cc": {
+  "it": false
+ },
+ "0x082c6f90": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082c7780": {
+  "it": false
+ },
+ "0x082ca248": {
+  "it": false
+ },
+ "0x082ca914": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082cc06c": {
+  "it": false
+ },
+ "0x082cc2b8": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082cd4d8": {
+  "it": false
+ },
+ "0x082cf654": {
+  "it": false
+ },
+ "0x082cf6ec": {
+  "it": false
+ },
+ "0x082d259e": {
+  "it": false
+ },
+ "0x082d2604": {
+  "it": false
+ },
+ "0x082d2d38": {
+  "it": false
+ },
+ "0x082d2e0c": {
+  "it": false
+ },
+ "0x082d2f80": {
+  "it": false
+ },
+ "0x082d3114": {
+  "it": false
+ },
+ "0x082d3134": {
+  "it": false
+ },
+ "0x082d32a0": {
+  "it": false
+ },
+ "0x082d3a9c": {
+  "it": false
+ },
+ "0x082d3aa0": {
+  "it": false
+ },
+ "0x082d3aa4": {
+  "it": false
+ },
+ "0x082d3df0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082d447c": {
+  "it": false
+ },
+ "0x082d4834": {
+  "it": false
+ },
+ "0x082d4838": {
+  "it": false
+ },
+ "0x082d483c": {
+  "it": false
+ },
+ "0x082d5124": {
+  "it": false
+ },
+ "0x082d5528": {
+  "it": false
+ },
+ "0x082d5550": {
+  "it": false
+ },
+ "0x082d55d0": {
+  "it": false
+ },
+ "0x082d57ec": {
+  "it": false
+ },
+ "0x082d5d0c": {
+  "it": false
+ },
+ "0x082d7c08": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082da360": {
+  "it": false
+ },
+ "0x082dabdc": {
+  "it": false
+ },
+ "0x082db0b4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082db53c": {
+  "it": false
+ },
+ "0x082dc204": {
+  "it": false
+ },
+ "0x082e4706": {
+  "it": false
+ },
+ "0x082e4de0": {
+  "it": false
+ },
+ "0x082e5fd8": {
+  "it": false
+ },
+ "0x082e6088": {
+  "it": false
+ },
+ "0x082e6582": {
+  "it": false
+ },
+ "0x082e660c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x082e6e00": {
+  "it": false
+ },
+ "0x082e8368": {
+  "it": false
+ },
+ "0x082e8ab2": {
+  "it": false
+ },
+ "0x082e8ac8": {
+  "it": false
+ },
+ "0x082e8bb0": {
+  "it": false
+ },
+ "0x082ec3ac": {
+  "it": false
+ },
+ "0x082ec7dc": {
+  "it": false
+ },
+ "0x082ed6ae": {
+  "it": false
+ },
+ "0x082ee9d8": {
+  "it": false
+ },
+ "0x082f7846": {
+  "it": false
+ },
+ "0x08302b78": {
+  "it": false
+ },
+ "0x08302bc0": {
+  "detail": "115 seeded input cases (13 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 115 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08302be8": {
+  "it": false
+ },
+ "0x08303ab0": {
+  "it": false
+ },
+ "0x083046e8": {
+  "it": false
+ },
+ "0x08305344": {
+  "it": false
+ },
+ "0x0830547c": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08305498": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x083056a8": {
+  "it": false
+ },
+ "0x083062e0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08306388": {
+  "it": false
+ },
+ "0x083063e0": {
+  "it": false
+ },
+ "0x083063e4": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x083063fe": {
+  "it": false
+ },
+ "0x08306458": {
+  "it": false
+ },
+ "0x08308b80": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0831b23e": {
+  "it": false
+ },
+ "0x0831bbaa": {
+  "it": false
+ },
+ "0x0831bc3e": {
+  "it": false
+ },
+ "0x0833a2ea": {
+  "it": false
+ },
+ "0x0833a4be": {
+  "it": false
+ },
+ "0x0833d9bc": {
+  "it": false
+ },
+ "0x0833d9d2": {
+  "it": false
+ },
+ "0x0833d9d8": {
+  "it": false
+ },
+ "0x0833edd2": {
+  "it": false
+ },
+ "0x08343128": {
+  "it": false
+ },
+ "0x0834312a": {
+  "it": false
+ },
+ "0x083431a0": {
+  "it": false
+ },
+ "0x08343214": {
+  "it": false
+ },
+ "0x0834328e": {
+  "it": false
+ },
+ "0x0834580c": {
+  "it": false
+ },
+ "0x08345ca0": {
+  "it": false
+ },
+ "0x08346df4": {
+  "it": false
+ },
+ "0x08346dfc": {
+  "it": false
+ },
+ "0x083475ec": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0834aa1a": {
+  "it": false
+ },
+ "0x0834aa88": {
+  "it": false
+ },
+ "0x0834b5c0": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0834fa94": {
+  "it": false
+ },
+ "0x0834faee": {
+  "it": false
+ },
+ "0x0835b028": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x0835bec2": {
+  "it": false
+ },
+ "0x0835eab4": {
+  "it": false
+ },
+ "0x083611d8": {
+  "it": false
+ },
+ "0x083611ee": {
+  "it": false
+ },
+ "0x08361208": {
+  "it": false
+ },
+ "0x0836121a": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08361230": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08362d34": {
+  "it": false
+ },
+ "0x08364974": {
+  "it": false
+ },
+ "0x08364cc4": {
+  "it": false
+ },
+ "0x083653dc": {
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "it": true,
+  "verdict": "PASS",
+  "was": ""
+ },
+ "0x08365890": {
+  "it": false
+ },
+ "0x081ca424": {
+  "it": true,
+  "verdict": "PASS",
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "was": ""
+ },
+ "0x081ca444": {
+  "it": true,
+  "verdict": "PASS",
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "was": ""
+ },
+ "0x081ca44e": {
+  "it": true,
+  "verdict": "PASS",
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "was": ""
+ },
+ "0x081ca468": {
+  "it": true,
+  "verdict": "PASS",
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "was": ""
+ },
+ "0x0822b20c": {
+  "it": true,
+  "verdict": "PASS",
+  "detail": "74 seeded input cases (54 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 74 case(s) (not gated, see model note)",
+  "was": ""
+ },
+ "0x08263328": {
+  "it": true,
+  "verdict": "PASS",
+  "detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note); frame-pointer rela",
+  "was": ""
+ }
+}
