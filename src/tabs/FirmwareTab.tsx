@@ -2170,7 +2170,7 @@ export function FirmwareTab() {
                                     <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">
                                       Data segments:{" "}
                                       {audit?.nvdmRecordDiffVsStock
-                                        ? `NVDM records changed vs stock: ${audit.nvdmRecordDiffVsStock.join(", ")}; ROFS ${audit.rofsFiles} files (${audit.rofsOurFiles} ours: synthesised chimes + generated prompt tables)`
+                                        ? `NVDM records changed vs stock: ${audit.nvdmRecordDiffVsStock.join(", ")}; ROFS ${audit.rofsFiles} files (${audit.rofsOurFiles} ours: Slide_Up + generated prompt tables; ${audit.rofsAdoptedFiles} adopted ULTRA v1.7.0 chime data)`
                                         : "not yet recorded"}
                                     </li>
                                     <li className="text-[12px] leading-relaxed text-ink-2 before:mr-1.5 before:text-ink-3 before:content-['·']">

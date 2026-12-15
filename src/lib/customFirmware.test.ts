@@ -31,11 +31,12 @@ describe("custom firmware catalog entries", () => {
     expect(byId.get("s705-705.59-custom")?.modelId).toBe("pro2-v53-tb");
     expect(byId.get("s605-605.27-custom")?.modelId).toBe("airpods4-v3-tb");
     // The tag suffix counts each model's own custom-build
-    // generations: v2 for the founding models, v1 for S605's first.
+    // generations: v3 for the founding models (the v1.7.0
+    // adoption build), v2 for S605.
     const suffixById = new Map([
-      ["s865-865.10-custom", ".CUSTOM.v2"],
-      ["s705-705.59-custom", ".CUSTOM.v2"],
-      ["s605-605.27-custom", ".CUSTOM.v1"],
+      ["s865-865.10-custom", ".CUSTOM.v3"],
+      ["s705-705.59-custom", ".CUSTOM.v3"],
+      ["s605-605.27-custom", ".CUSTOM.v2"],
     ]);
     for (const e of CUSTOM_FIRMWARE_ENTRIES) {
       expect(e.chip).toBe("AB1571AM_Earbuds");
@@ -69,10 +70,13 @@ describe("custom firmware catalog entries", () => {
     expect(allItems).toContain("80 bytes");
     expect(allItems).toContain("NOT enabled in this build");
     expect(allItems).toContain("not been tested on real hardware");
-    // The independence framing: features are our implementations,
-    // the chimes are ours, and no ULTRA byte is a build input.
+    // The framing after the maintainer's adoption rule: features
+    // are our implementations and no ULTRA code is a build input;
+    // the chime data is adopted ULTRA v1.7.0 data, recorded as such.
     expect(titles).toContain("Feature set — our implementations");
-    expect(titles).toContain("Our own chime and prompt set");
+    expect(titles).toContain(
+      "Chime and prompt set — adopted ULTRA v1.7.0 data, our Slide_Up and tables",
+    );
     // The v1.6.0 scope update: case sounds (D3) landed as our source;
     // the other two behaviours were placeholders until the v1.6.0
     // catalogue (ultra-delta-catalogue.md §13) landed — it shows

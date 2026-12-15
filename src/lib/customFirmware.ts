@@ -39,6 +39,8 @@ export interface CustomModelAudit {
   nvdmRecordDiffVsStock: string[] | null;
   rofsFiles: number | null;
   rofsOurFiles: number | null;
+  rofsAdoptedFiles: number | null;
+  rofsAdoptionSource: string | null;
   mpHarnessChecks: number | null;
   mpHarnessPass: boolean | null;
   bootTraceMatchesStock: boolean | null;
@@ -108,10 +110,10 @@ export const CUSTOM_FIRMWARE_ENTRIES: CommunityFirmwareEntry[] =
       `Our own firmware for the ${m.model}, built from the stock ` +
       `firmware and this repo's decompiled source tree (whole-segment ` +
       `source build) — our own implementations of the feature set ` +
-      `(ULTRA is a behavioural reference only; no ULTRA byte is a ` +
-      `build input), MagicPairing iCloud Connect, our F3/F5 ` +
-      `MagicPairing fixes, the P1–P6 any-device pairing work, and ` +
-      `our own synthesised chime set. ${CUSTOM_MANIFEST.status}`,
+      `(no ULTRA code is a build input), MagicPairing iCloud Connect, ` +
+      `our F3/F5 MagicPairing fixes, the P1–P6 any-device pairing ` +
+      `work, and the ULTRA v1.7.0 chime set, adopted as data under ` +
+      `the maintainer's adoption rule. ${CUSTOM_MANIFEST.status}`,
     sha256: m.headerSha256 ?? undefined,
     activePartitions: {
       cm4: m.segments.cm4,
