@@ -18040,7 +18040,7 @@
    "source": "src/nvdm/nvdm_cksum.c",
    "tier": "semantically-verified-only",
    "c_conversion": {
-    "form": "C-semantic",
+    "form": "C-semantic (out-of-census)",
     "source": "src/nvdm/nvdm_cksum.c",
     "proof": "semantic PASS vs ground truth: 320/320 NVDM record checksums (registered harness); generic seeded check: FAIL: case 2: memory writes differ (orig r0=0x00007AE0 cand r0=0x00007AE0)",
     "by": "Task AE2",
@@ -33009,7 +33009,8 @@
      "coverage_runs": 503,
      "diff_compared": 3,
      "diff_fail": "case 1 plan cp-solved: memory writes differ (['win_14000000']) (orig r0=0x3000C000 cand r0=0x3000C000)"
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 7/29 -- uncovered blocks sit behind callee-filled queue/state objects the generic corpora do not construct. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x081fde54": {
@@ -33127,7 +33128,8 @@
      "coverage_runs": 352,
      "diff_compared": 22,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 9/35 -- uncovered blocks need multi-entry list states beyond the generic object patterns. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x081fdff0": {
@@ -33528,7 +33530,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 16/21 -- uncovered blocks need a specific linked-node chain state (offsets +0x3c/+0x44 walks). Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x081fea20": {
@@ -34292,7 +34295,8 @@
      "coverage_runs": 120,
      "diff_compared": 15,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 21/26 -- uncovered blocks need deeper callee-shaped table state than the generic corpora build. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x081ffaac": {
@@ -35139,7 +35143,8 @@
      "coverage_runs": 408,
      "diff_compared": 15,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 11/32 -- uncovered blocks need valid multi-object session state the generic corpora do not construct. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x0820145c": {
@@ -43941,12 +43946,11 @@
    "source": "src/unassigned/cluster_08210000.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "STAYS asm: candidate correctness, not coverage",
-    "justification": "Full-extent candidate generated this tranche at the CO-extended span (2368 bytes, 152 blocks) FAILS the directed differential: on event index 10 it executes into its own literal data (invalid instruction at its span tail) where the original completes through the 0x08211c6e case body; the 28-event sweep exercises only 58/152 blocks. The 160-byte ledger-extent candidate remains a knowingly partial TBH rendering (AE2). Needs a candidate-correctness pass (hand translation of the dispatch), not steering.",
-    "by": "Task DN",
-    "date": "2026-12-15",
-    "results": "decomp/cwork/adjudication-dn.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/hf_event_dispatch__082115cc.c",
+    "proof": "emulator differential (verify_do.py): see source header",
+    "by": "Task DO (C-conversion tranche 3)",
+    "date": "2026-12-15"
    }
   },
   "0x08211f48": {
@@ -45204,7 +45208,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 4/30 -- TBH dispatch cases beyond the seeded index range need per-case object state. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08213b1c": {
@@ -47682,7 +47687,8 @@
      "coverage_runs": 458,
      "diff_compared": 16,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 61/64 -- 3 uncovered blocks need the field-zero object variant at offsets +0x238/+0x240/+0x274 in the r3-rooted object, unsteered by the generic corpora. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08218890": {
@@ -50351,7 +50357,8 @@
      "coverage_runs": 32,
      "diff_compared": 1,
      "diff_fail": "case 2 plan cp-solved: memory writes differ (['scratch']) (orig r0=0x00000001 cand r0=0x00000001)"
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 13/25 -- uncovered blocks need callee-return-dependent state sequences. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x0821d97c": {
@@ -75581,7 +75588,7 @@
    "size": 92,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "C-semantic",
+    "form": "C-semantic (out-of-census)",
     "source": "src/ultra/865/stock/volume_swipe_prompts__0824fe24.c",
     "proof": "semantic PASS (llvm-et@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
     "by": "Task AE2",
@@ -83292,7 +83299,7 @@
    "size": 98,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "C-semantic",
+    "form": "C-semantic (out-of-census)",
     "source": "src/ultra/865/stock/popup_is_enabled__0825cdb4.c",
     "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
     "by": "Task AE2",
@@ -87858,7 +87865,7 @@
    "size": 70,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "C-semantic",
+    "form": "C-semantic (out-of-census)",
     "source": "src/ultra/865/stock/apple_mode_gate__08263b0c.c",
     "proof": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "by": "Task AE2",
@@ -95646,7 +95653,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 17/20 -- 3 uncovered blocks sit behind a global-flag-gated loop state (pokes at 0x14241434 applied; predecessor loop state still unsteered). Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082728c4": {
@@ -95788,7 +95796,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 16/25 -- uncovered blocks need deeper argument-object field combinations. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08272bdc": {
@@ -96240,7 +96249,8 @@
      "coverage_runs": 126,
      "diff_compared": 15,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 17/35 -- TBH/table dispatch cases need per-case table contents the generic corpora do not build. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08273a44": {
@@ -96686,7 +96696,8 @@
      "coverage_runs": 307,
      "diff_compared": 17,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 18/38 -- a 20-block tail region needs a dispatch state the generic corpora never reach. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082745ac": {
@@ -96844,7 +96855,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 3/43 -- TBH dispatch almost wholly unsteered: needs the dispatch index in a specific register/state form. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08274788": {
@@ -97027,7 +97039,8 @@
       "backjumps": 640
      },
      "record": "cwork/adjudication-cq-residuals.json"
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 11/26 -- uncovered blocks need callee-shaped buffer states. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08274bc8": {
@@ -100698,7 +100711,8 @@
      "coverage_runs": 147,
      "diff_compared": 15,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate does not return on cyclic-object walk case 19 where the original completes (loop-walk correctness unproven); coverage also partial at 23/25; std 128-case PASS. Stays asm."
    }
   },
   "0x0827946c": {
@@ -101607,7 +101621,8 @@
      "coverage_runs": 114,
      "diff_compared": 13,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 22/23 -- 1 uncovered block (0x0827a728) is the match-found exit of a callee-filled table scan; needs the table contract of ext_081fd9d0 modelled. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x0827a784": {
@@ -101789,7 +101804,8 @@
      "coverage_runs": 332,
      "diff_compared": 0,
      "diff_fail": "candidate did not return (instruction cap or wild branch) where original completed (case 1, plan cp-solved)"
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate does not return on cyclic-object walk case 108 where the original completes (loop-walk correctness unproven); coverage also partial at 14/31; std 128-case PASS. Stays asm."
    }
   },
   "0x0827a9b4": {
@@ -104162,7 +104178,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 16/31 -- uncovered blocks need multi-object field states beyond generic patterns. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x0827ea50": {
@@ -106118,7 +106135,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 19/28 -- uncovered blocks need callee-return-dependent branches. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082824b0": {
@@ -116132,7 +116150,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 10/25 -- uncovered blocks need deeper list/object states. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082915ec": {
@@ -117112,7 +117131,8 @@
      "coverage_runs": 301,
      "diff_compared": 15,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 244 cases, no failures) but block coverage incomplete at 13/16 -- TBH/byte-stream dispatch cases (0x0d-tagged records) need a valid record stream in the r5/r6 objects. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08293a58": {
@@ -118295,7 +118315,8 @@
      "coverage_runs": 117,
      "diff_compared": 15,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 9/36 -- uncovered blocks need a dispatch state the generic corpora never reach. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x0829597c": {
@@ -118499,7 +118520,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 16/23 -- uncovered blocks need callee-shaped object states. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08295d64": {
@@ -118780,7 +118802,8 @@
      "coverage_runs": 382,
      "diff_compared": 18,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 13/30 -- uncovered blocks need deeper argument-object field combinations. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x08296180": {
@@ -146337,7 +146360,8 @@
      "coverage_runs": 183,
      "diff_compared": 18,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 21/32 -- TBH dispatch cases need per-case table contents. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082ca640": {
@@ -146484,7 +146508,8 @@
      "coverage_runs": 346,
      "diff_compared": 23,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 15/29 -- TBH dispatch cases need per-case table contents (CO span 364). Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082caa94": {
@@ -154160,26 +154185,11 @@
    "source": "src/bt/lc/lc_082d.S",
    "tier": "byte-identical-recompiled",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: semantic PASS but 3/39 basic blocks unexercised by the coverage case set; uncovered blocks: 0x082dacf4, 0x082dad04, 0x082dad16. Steer recovery: stays asm: coverage incomplete; still uncovered: 0x82dacf4; gating: 0x82dacf4: flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; memory content (seeded, address not constant); memory content at 0x14245cbe (pokeable); 0x82dad04: flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; 0x82dad16: flags set outside analysed span; argument r1; unknown provenance; constant-folded condition [Task CP recovery (2026-12-14): re-adjudicated with valid-object seeds + combination-aware directed search over 114 coverage runs; blocks still unexercised: 0x82dacf4; blockers: 0x82dacf4: edge 0x82dac52: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82dac7c: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82dac9e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82dacb8: comparison against a non-constant register (reg-reg) \u2014 not directly solvable.] The steered differential itself agrees (14 compared cases) \u2014 coverage is the only remaining gap.",
-    "by": "Task CO + Task CP",
-    "date": "2026-12-14",
-    "results": "decomp/cwork/adjudication-cp.json",
-    "cp_recovery": {
-     "verdict": "stays asm: coverage incomplete",
-     "uncovered_after": [
-      "0x82dacf4"
-     ],
-     "gating": {
-      "0x82dacf4": "flags set outside analysed span; argument r1; unknown provenance; constant-folded condition; memory content (seeded, address not constant); memory content at 0x14245cbe (pokeable)"
-     },
-     "solver": {
-      "0x82dacf4": "edge 0x82dac52: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82dac7c: field of fixed address 0xb0010000 (read-only range); provenance ptr not steerable; edge 0x82dac9e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x82dacb8: comparison against a non-constant register (reg-reg) \u2014 not directly solvable"
-     },
-     "coverage_runs": 114,
-     "diff_compared": 14,
-     "diff_fail": null
-    }
+    "form": "C-semantic",
+    "source": "src/unassigned/func_082dabdc__082dabdc.c",
+    "proof": "emulator differential (verify_do.py): see source header",
+    "by": "Task DO (C-conversion tranche 3)",
+    "date": "2026-12-15"
    }
   },
   "0x082dad6c": {
@@ -154337,7 +154347,8 @@
      "coverage_runs": 114,
      "diff_compared": 14,
      "diff_fail": null
-    }
+    },
+    "justification": "Task DO (2026-12-15): candidate's differentials PASS everywhere compared (std 128-case PASS; directed 148 cases, no failures) but block coverage incomplete at 32/61 -- large TBH dispatcher at CO span 1106 bytes: dispatch cases need per-case object state. Promotion requires full coverage (DM/DN ladder); stays asm."
    }
   },
   "0x082db53c": {
