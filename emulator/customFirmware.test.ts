@@ -16,19 +16,19 @@ const CASES = [
   {
     model: "S865",
     stock: "V310.1.865.10",
-    tag: "V310.1.865.10.CUSTOM.v2",
+    tag: "V310.1.865.10.CUSTOM.v3",
     file: "V310.1.865.10_custom_fota.bin",
   },
   {
     model: "S705",
     stock: "V310.1.705.59",
-    tag: "V310.1.705.59.CUSTOM.v2",
+    tag: "V310.1.705.59.CUSTOM.v3",
     file: "V310.1.705.59_custom_fota.bin",
   },
   {
     model: "S605",
     stock: "V310.1.605.27",
-    tag: "V310.1.605.27.CUSTOM.v1",
+    tag: "V310.1.605.27.CUSTOM.v2",
     file: "V310.1.605.27_custom_fota.bin",
   },
 ] as const;
