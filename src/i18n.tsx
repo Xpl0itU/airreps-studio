@@ -78,6 +78,7 @@ const EN = {
   "tabs.firmware": "Firmware",
   "tabs.lab": "Advanced Lab",
   "tabs.labShort": "Advanced",
+  "tabs.eqShort": "EQ",
   "tabs.labTitle": "Advanced Lab: firmware dumper, NVKEY inspector, packet console",
   "tabs.fotaLockHint": "Finish or cancel the firmware update first",
   "tabs.needsDeviceTitle": "{tab} needs your earbuds",
@@ -105,9 +106,6 @@ const EN = {
   "connect.unsupportedBrowser":
     "Open Studio in Chrome or Edge on a computer or Android phone (or Bluefy on iOS) to connect earbuds. Equalizer and Firmware work in any browser.",
   "connect.iosBluefyTitle": "No computer? Try Bluefy on iPhone / iPad",
-  "connect.iosBluefyBody":
-    "Apple Safari blocks Web Bluetooth, so iPhone/iPad browsers can’t talk to earbuds directly. Download the free Bluefy Web BLE Browser from the App Store and open studio.airpodsreplicas.com inside it to connect TigerBuilder earbuds over BLE (experimental — desktop Chrome/Edge is still fastest for firmware updates). Huilian over BLE hasn’t been tested on hardware yet.",
-  "connect.iosBluefyCta": "Get Bluefy on the App Store",
   "connect.couldntConnect": "Couldn’t connect",
   "connect.connectingBle": "Connecting via BLE…",
   "connect.tryBle": "Try Connect via BLE (Beta)",
@@ -252,7 +250,7 @@ const EN = {
   "guide.iosDisconnectFirst":
     "Take the earbuds out of the case, then disconnect them in iOS Settings → Bluetooth (tap ⓘ, then Disconnect) before you tap Connect.",
   "guide.iosPickName":
-    "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row.",
+    "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
   "guide.iosHrComputer":
     "HR (BullSuper) earbuds need a computer with Chrome or Edge.",
   "guide.iosNoBtBrowsers":
@@ -260,6 +258,28 @@ const EN = {
   "guide.iosNothingFoundSummary":
     "Bluefy closed its list without finding earbuds it could use. On iPhone and iPad this usually means the earbuds are still connected to the phone or in the case, so they can’t be reached over Bluetooth LE.",
   "connect.iosPrepTitle": "Before you connect on iPhone or iPad",
+  "connect.findBuds": "Find my earbuds",
+  "connect.filteredHint": "Lists only devices that look like earbuds.",
+  "connect.showAllDevices": "Show all devices",
+  "connect.filteredMissed":
+    "That list only showed devices that look like earbuds. If yours weren’t in it, open the full list and pick the row that isn’t a speaker, a phone or genuine AirPods.",
+  "connect.iosGetBluefy": "Get Bluefy (free)",
+  "connect.iosBluefyBody":
+    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it. TigerBuilder works over BLE; Huilian over BLE hasn’t been tested on hardware yet.",
+  "connect.iosCopyLink": "Copy link",
+  "connect.iosTileBudsTitle": "Earbuds out",
+  "connect.iosTileBudsBody": "Both out of the case",
+  "connect.iosTileGenuineTitle": "Real AirPods away",
+  "connect.iosTileGenuineBody": "Genuine AirPods in their case",
+  "connect.iosTileDisconnectTitle": "Disconnect in iOS",
+  "connect.iosTileDisconnectBody": "Settings → Bluetooth → ⓘ → Disconnect",
+  "connect.iosTilePickTitle": "Pick the right row",
+  "connect.iosTilePickBody": "Not your Sonos, phone or real AirPods",
+  "connect.iosWhy": "Why these steps?",
+  "connect.step1AndroidTitle": "Turn on Bluetooth",
+  "connect.step1AndroidBody": "Allow nearby devices and Location when Android asks.",
+  "connect.step3AndroidBody": "Quit FlyCC, StarFun or BullSuper on this phone.",
+  "tabs.mobileNavAria": "Studio sections",
   "guide.bleUnavailableSummary":
     "The browser could not use Bluetooth, so no device list was shown.",
   "guide.btOn": "Make sure Bluetooth is switched on.",
@@ -1489,6 +1509,10 @@ const EN = {
     "A left and right pair is loaded, but the other side is not answering. Both sides must be linked so each one receives its own image.",
   "firmware.gateWithheldBuild":
     "This build has not been confirmed on real hardware yet, so it is not available to flash from this app. Load the official package or the chime pack for your model instead.",
+  "firmware.gateBleIos":
+    "Firmware updates are not available from an iPhone or iPad. Over Bluetooth LE the update can stall part-way, and the earbuds may then refuse to connect to Studio until they are reset. Open Studio in Chrome or Edge on a computer to update. Settings, EQ and the other tabs still work here.",
+  "firmware.checkTransport": "Connection suitable for flashing",
+  "firmware.transportBleIosDetail": "Not from an iPhone or iPad. Use a computer.",
 
   // After a flash (post-flash checklist on the three flash cards)
   "postFlash.title": "After the update: what to expect",
@@ -1536,6 +1560,53 @@ const EN = {
     "Primary OS firmware verified and ready for single-unit flashing.",
   "firmware.toastOfficialBody":
     "Official FlyCC firmware passed SHA-256 verification.",
+  "firmware.maxOverrideTitle": "Tester build: official {project} {version}",
+  "firmware.maxOverrideBadge": "Tester",
+  "firmware.maxOverrideIntro":
+    "The vendor didn't list your version ({current}) as an upgrade source for {version}, so the normal check offers nothing. {version} is the vendor's own, unmodified build, and its changelog says it adds support for the new iOS. Studio offers it here only to testers, and only after your headset's flash layout matches the package.",
+  "firmware.maxOverrideStep1": "1. Check the flash layout (read-only)",
+  "firmware.maxOverrideStep1Body":
+    "Reads the boot configuration, the firmware header and the update partition. Nothing is written.",
+  "firmware.maxOverrideRunCheck": "Check flash layout",
+  "firmware.maxOverrideChecking": "Reading layout…",
+  "firmware.maxOverridePassed": "Layout matches the package",
+  "firmware.maxOverrideFailed": "Layout does not match: don't flash",
+  "firmware.maxOverrideSendReport": "Send layout report",
+  "firmware.maxOverrideReportHint":
+    "Send the report first and give us its ID (AR-…) before you flash. The report includes this check, with no serial numbers or Bluetooth addresses.",
+  "firmware.maxOverrideStep2": "2. Confirm",
+  "firmware.maxOverrideOptIn":
+    "The vendor didn't list my version ({current}) for this update. I understand this is a tester build, and that a Max can't be recovered from a failed flash.",
+  "firmware.maxOverrideStep3": "3. Download the official package",
+  "firmware.maxOverrideDownload": "Download official {version}",
+  "firmware.maxOverrideLoaded": "Official {version} loaded (tester build)",
+  "firmware.maxOverrideLoadedBody":
+    "SHA-256 matches the vendor's file. The layout is checked again right before anything is erased.",
+  "firmware.maxOverrideCheckRunning":
+    "Wait for the iPhone identity check to finish, then check the layout.",
+  "firmware.maxCandidateTitle": "Tester build: {project} {version} with an iOS 27 patch",
+  "firmware.maxCandidateBadge": "Tester · untested",
+  "firmware.maxCandidateIntro":
+    "This is the vendor's official {version} with one byte changed for iOS 27: the same one-byte change the vendor made in its newer H230 build. It is untested on hardware, and nobody has confirmed that it fixes pairing on iOS 27. The version still reads {version} afterwards. Studio offers it here only to testers, and only after your headset's flash layout matches the package. Your headset is on {current}.",
+  "firmware.maxCandidateStep3": "3. Download the tester build",
+  "firmware.maxCandidateOptIn":
+    "My headset is on {current}. I understand this is an untested tester build (the official {version} with one byte changed for iOS 27), and that a Max can't be recovered from a failed flash.",
+  "firmware.maxCandidateDownload": "Download tester build {version}",
+  "firmware.maxCandidateLoaded": "Tester build {version} loaded (untested)",
+  "firmware.maxCandidateLoadedBody":
+    "SHA-256 matches the pinned tester file. The layout is checked again right before anything is erased.",
+  "firmware.checkMaxLayout": "Flash layout matches {version} (tester build)",
+  "firmware.maxLayoutNeedsTester":
+    "Your version isn't on the vendor's list for this package. Install it through the tester steps above.",
+  "firmware.maxLayoutNeedsCheck": "Run the layout check above first.",
+  "firmware.maxLayoutCheckHeaderIdentity": "Firmware header names this headset and version",
+  "firmware.maxLayoutCheckHeaderRecords": "Partition records match the package",
+  "firmware.maxLayoutCheckExtTable": "Secondary partition table matches",
+  "firmware.maxLayoutCheckBootConfig": "Boot configuration fits every package destination",
+  "firmware.maxLayoutCheckFotaPartition": "Update partition fits the package",
+  "firmware.maxLayoutNeedsOptIn": "Tick the confirmation above.",
+  "firmware.maxLayoutReady":
+    "Layout check passed. Studio checks it again before erasing anything.",
   "firmware.toastDownloadShaFailed": "Downloaded firmware failed SHA-256 check.",
   "firmware.toastOfficialDownloadFailed": "Official download failed",
   "firmware.toastHashCopied": "{label} SHA-256 copied",
@@ -1734,6 +1805,7 @@ const ZH: Record<MessageKey, string> = {
   "tabs.firmware": "固件刷机",
   "tabs.lab": "高级实验室",
   "tabs.labShort": "高级",
+  "tabs.eqShort": "均衡器",
   "tabs.labTitle": "高级实验室：固件提取、NVKEY 读写、蓝牙数据包控制台",
   "tabs.fotaLockHint": "请先完成或取消当前固件刷写",
   "tabs.needsDeviceTitle": "请先连接耳机以使用「{tab}」",
@@ -1760,9 +1832,6 @@ const ZH: Record<MessageKey, string> = {
   "connect.unsupportedBrowser":
     "请在电脑或安卓端使用 Chrome / Edge（或 iOS 端使用 Bluefy 浏览器）打开以连接耳机。均衡器 (EQ) 与固件库支持任意浏览器访问。",
   "connect.iosBluefyTitle": "没有电脑？可在 iPhone / iPad 上尝试 Bluefy",
-  "connect.iosBluefyBody":
-    "苹果 Safari 禁止了 Web Bluetooth，因此 iOS 自带浏览器无法直接连接耳机。你可以在 App Store 下载免费的 Bluefy Web BLE Browser，在其中打开 studio.airpodsreplicas.com 通过 BLE 连接悦虎耳机（实验性功能，刷写固件仍推荐使用电脑端 Chrome/Edge）。慧联耳机的 BLE 连接尚未在实机上测试。",
-  "connect.iosBluefyCta": "前往 App Store 获取 Bluefy",
   "connect.couldntConnect": "连接失败",
   "connect.connectingBle": "正在通过 BLE 连接…",
   "connect.tryBle": "尝试 BLE 连接 (Beta)",
@@ -1900,13 +1969,35 @@ const ZH: Record<MessageKey, string> = {
   "guide.iosDisconnectFirst":
     "先把耳机从充电盒中取出，然后在 iOS 设置 → 蓝牙中断开耳机（点 ⓘ，再点“断开连接”），再点“连接”。",
   "guide.iosPickName":
-    "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行。",
+    "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
   "guide.iosNoBtBrowsers":
     "iPhone 和 iPad 上的 Safari、Chrome 和 Firefox 都完全无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
     "Bluefy 关闭了列表，没有找到可用的耳机。在 iPhone 和 iPad 上，这通常表示耳机仍连接着手机或还在充电盒里，因此无法通过低功耗蓝牙 (BLE) 连接。",
   "connect.iosPrepTitle": "在 iPhone 或 iPad 上连接之前",
+  "connect.findBuds": "查找我的耳机",
+  "connect.filteredHint": "列表只显示看起来像耳机的设备。",
+  "connect.showAllDevices": "显示全部设备",
+  "connect.filteredMissed":
+    "刚才的列表只显示看起来像耳机的设备。如果没有你的耳机，请打开完整列表，选择不是音箱、手机或正品 AirPods 的那一行。",
+  "connect.iosGetBluefy": "获取 Bluefy（免费）",
+  "connect.iosBluefyBody":
+    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接。悦虎耳机可通过 BLE 连接；慧联耳机的 BLE 连接尚未在实机上测试。",
+  "connect.iosCopyLink": "复制链接",
+  "connect.iosTileBudsTitle": "取出耳机",
+  "connect.iosTileBudsBody": "左右耳都从充电盒取出",
+  "connect.iosTileGenuineTitle": "收起正品 AirPods",
+  "connect.iosTileGenuineBody": "把正品 AirPods 放回充电盒",
+  "connect.iosTileDisconnectTitle": "在 iOS 中断开",
+  "connect.iosTileDisconnectBody": "设置 → 蓝牙 → ⓘ → 断开连接",
+  "connect.iosTilePickTitle": "选对那一行",
+  "connect.iosTilePickBody": "不是 Sonos、手机或正品 AirPods",
+  "connect.iosWhy": "为什么要这样做？",
+  "connect.step1AndroidTitle": "打开蓝牙",
+  "connect.step1AndroidBody": "Android 询问时，允许“附近的设备”和位置权限。",
+  "connect.step3AndroidBody": "彻底退出这部手机上的 FlyCC、StarFun 或 BullSuper。",
+  "tabs.mobileNavAria": "Studio 功能分区",
   "guide.bleUnavailableSummary": "浏览器无法使用蓝牙，因此没有显示设备列表。",
   "guide.btOn": "确认蓝牙已打开。",
   "guide.btPermission":
@@ -3087,6 +3178,10 @@ const ZH: Record<MessageKey, string> = {
     "已加载成对的左右固件，但另一侧没有响应。两侧必须都已互联，才能各自写入对应的固件。",
   "firmware.gateWithheldBuild":
     "此版本尚未在真机上确认，因此不能通过本应用刷入。请改用对应机型的官方固件或提示音包。",
+  "firmware.gateBleIos":
+    "无法在 iPhone 或 iPad 上更新固件。通过蓝牙 LE 更新可能在中途卡住，之后耳机可能无法再连接 Studio，需要重置耳机。请在电脑上使用 Chrome 或 Edge 打开 Studio 进行更新。设置、均衡器等其他标签页在这里仍可使用。",
+  "firmware.checkTransport": "适合刷机的连接方式",
+  "firmware.transportBleIosDetail": "不能在 iPhone 或 iPad 上刷机，请使用电脑。",
 
   // After a flash (post-flash checklist on the three flash cards)
   "postFlash.title": "更新完成后：接下来会发生什么",
@@ -3127,6 +3222,47 @@ const ZH: Record<MessageKey, string> = {
     "左耳和右耳的 FlyCC 固件均已通过 SHA-256 校验。",
   "firmware.toastOfficialLoaded": "已加载官方 {version}",
   "firmware.toastOfficialSingleBody": "主系统固件已校验，可进行单机刷写。",
+  "firmware.maxOverrideTitle": "测试版本：官方 {project} {version}",
+  "firmware.maxOverrideBadge": "测试",
+  "firmware.maxOverrideIntro":
+    "厂商没有把你的版本（{current}）列为 {version} 的升级来源，所以常规检查不会提供更新。{version} 是厂商自己的原版固件，更新说明称它适配了新的 iOS 系统。Studio 只向测试者提供，并且要先确认耳机的闪存布局与固件包一致。",
+  "firmware.maxOverrideStep1": "1. 检查闪存布局（只读）",
+  "firmware.maxOverrideStep1Body": "读取启动配置、固件头和升级分区，不写入任何内容。",
+  "firmware.maxOverrideRunCheck": "检查闪存布局",
+  "firmware.maxOverrideChecking": "正在读取布局…",
+  "firmware.maxOverridePassed": "布局与固件包一致",
+  "firmware.maxOverrideFailed": "布局不一致：请不要刷写",
+  "firmware.maxOverrideSendReport": "发送布局报告",
+  "firmware.maxOverrideReportHint":
+    "刷写前请先发送报告，并把报告编号（AR-…）告诉我们。报告包含这次检查的结果，不含序列号或蓝牙地址。",
+  "firmware.maxOverrideStep2": "2. 确认",
+  "firmware.maxOverrideOptIn":
+    "厂商没有把我的版本（{current}）列入这次更新。我明白这是测试版本，并且 Max 刷写失败后无法恢复。",
+  "firmware.maxOverrideStep3": "3. 下载官方固件包",
+  "firmware.maxOverrideDownload": "下载官方 {version}",
+  "firmware.maxOverrideLoaded": "已载入官方 {version}（测试版本）",
+  "firmware.maxOverrideLoadedBody": "SHA-256 与厂商文件一致。擦除任何内容之前会再检查一次布局。",
+  "firmware.maxOverrideCheckRunning": "请等 iPhone 身份检查结束后再检查布局。",
+  "firmware.maxCandidateTitle": "测试版本：{project} {version}（含 iOS 27 补丁）",
+  "firmware.maxCandidateBadge": "测试 · 未经验证",
+  "firmware.maxCandidateIntro":
+    "这是厂商官方的 {version}，只改动了一个字节以适配 iOS 27：与厂商在较新的 H230 版本中所做的单字节改动相同。尚未在真机上测试，也没有人确认它能解决 iOS 27 的配对问题。刷写后版本号仍显示 {version}。Studio 只向测试者提供，并且要先确认耳机的闪存布局与固件包一致。你的耳机当前为 {current}。",
+  "firmware.maxCandidateStep3": "3. 下载测试版本",
+  "firmware.maxCandidateOptIn":
+    "我的耳机当前为 {current}。我明白这是未经验证的测试版本（官方 {version} 仅改动一个字节以适配 iOS 27），并且 Max 刷写失败后无法恢复。",
+  "firmware.maxCandidateDownload": "下载测试版本 {version}",
+  "firmware.maxCandidateLoaded": "已载入测试版本 {version}（未经验证）",
+  "firmware.maxCandidateLoadedBody": "SHA-256 与固定的测试文件一致。擦除任何内容之前会再检查一次布局。",
+  "firmware.checkMaxLayout": "闪存布局与 {version} 一致（测试版本）",
+  "firmware.maxLayoutNeedsTester": "你的版本不在厂商这个固件包的升级列表里。请通过上方的测试步骤安装。",
+  "firmware.maxLayoutNeedsCheck": "请先运行上方的布局检查。",
+  "firmware.maxLayoutCheckHeaderIdentity": "固件头与这台耳机及版本一致",
+  "firmware.maxLayoutCheckHeaderRecords": "分区记录与固件包一致",
+  "firmware.maxLayoutCheckExtTable": "次级分区表一致",
+  "firmware.maxLayoutCheckBootConfig": "启动配置能容纳固件包的每个写入位置",
+  "firmware.maxLayoutCheckFotaPartition": "升级分区能容纳固件包",
+  "firmware.maxLayoutNeedsOptIn": "请勾选上方的确认项。",
+  "firmware.maxLayoutReady": "布局检查已通过。擦除之前 Studio 会再检查一次。",
   "firmware.toastOfficialBody": "官方 FlyCC 固件已通过 SHA-256 校验。",
   "firmware.toastDownloadShaFailed": "下载的固件未通过 SHA-256 校验。",
   "firmware.toastOfficialDownloadFailed": "官方固件下载失败",
@@ -3392,7 +3528,7 @@ export function LanguageToggle({ className }: { className?: string }) {
         aria-pressed={locale === "en"}
         onClick={() => setLocale("en")}
         className={cx(
-          "cursor-pointer rounded-full px-2 py-1 font-medium transition-colors",
+          "cursor-pointer rounded-full px-2 py-1 font-medium transition-colors pointer-coarse:px-2.5 pointer-coarse:py-[9px]",
           locale === "en"
             ? "bg-white/[0.12] text-ink"
             : "text-ink-3 hover:text-ink-2",
@@ -3405,7 +3541,7 @@ export function LanguageToggle({ className }: { className?: string }) {
         aria-pressed={locale === "zh"}
         onClick={() => setLocale("zh")}
         className={cx(
-          "cursor-pointer rounded-full px-2 py-1 font-medium transition-colors",
+          "cursor-pointer rounded-full px-2 py-1 font-medium transition-colors pointer-coarse:px-2.5 pointer-coarse:py-[9px]",
           locale === "zh"
             ? "bg-white/[0.12] text-ink"
             : "text-ink-3 hover:text-ink-2",
