@@ -861,3 +861,195 @@ implementation task is scoped from this table.
 | NVKEY-record routine stubbed (§14.2, 0x081E59B8) | **CATALOGUE-ONLY** | A side-effect removal against a stock routine we have not characterised; porting a blind stub is exactly what the safety review exists to stop. Revisit only with a characterised mechanism |
 | NVDM FC06 version digit (§14.1) | **CATALOGUE-ONLY** | Their build's version tag; our builds carry their own tags. No behavioural content |
 | §3/§4 patch sites (gate, popup, swipe, name) | — | No delta: byte-identical to v1.5.0. Nothing to port, nothing displaced |
+
+## 15. Addendum (2026-12-16): ULTRA v1.7.0 for S705 — Studio v1.11.1
+
+Upstream Studio v1.11.1 ships ULTRA **v1.7.0** for S705
+(Pro 2 V5.3 TB); the S865 analysis is §14, this section is the
+same catalogue step for the second model. The shipped package
+(whole-file SHA-256
+`24dcbdd8f5d242f9708578276eb83927bc08bdd95dac3a97c091a7431d4b79c7`,
+1,593,600 B; corpus copy `V310.1.705.59_ultra_v1.7.0_fota.bin`)
+decrypts with the repo unpacker; header SHA-256
+(`b2d50976374b9a7a2c861a5e8c33248d39b90361c1720d16d9031869be91d6d3`)
+and every per-segment SHA-256 verified after decryption (all
+valid). Identity is from the package itself: header TLV 0x0013
+reads `V310.1.705.59.ULTRA.v1.7.0`, target chip
+`AB1571AM_Earbuds` — S705 / AB1571AM. No v1.6.0 package for
+S705 exists in the corpus (upstream's v1.6.0 was an S865
+episode; §13), so the comparisons are v1.5.0 and stock.
+Upstream now ships the v1.7.0 MagicPairing **source** in its
+repo (merged with v1.11.1); where the source states a mechanism
+and the binary can be checked, this section says which agrees.
+
+### 15.1 Segment delta (S705)
+
+| Segment | vs v1.5.0 | vs stock |
+|---|---|---|
+| DSP0 (688,128 B) | **byte-identical** | **byte-identical** (`086610e8…`) |
+| CM4 (1,658,880 B, `1790124e…`) | 109 ranges, 3,126 B | 145 ranges, 8,044 B |
+| NVDM (131,072 B) | 2 B (FC06 digit + checksum) | exactly the v1.5.0 delta — the v1.7.0-vs-stock and v1.5.0-vs-stock range lists are **identical** (114 ranges, 1,316 B) |
+| ROFS (204,800 B) | new encode set | differs — and the segment is **byte-identical to S865 v1.7.0's ROFS** (`b35fefee…`) |
+
+The CM4 counts are the S865 step's counts to within 2 bytes
+(§14.1: 110 ranges / 3,128 B vs v1.5.0; 145 / 8,044 vs stock):
+this is the same patch set compiled for the second model, not
+a second design. NVDM: **no default changed in v1.7.0**, and
+no S705-specific data delta exists outside ROFS (DSP0 is
+untouched; NVDM is v1.5.0's delta verbatim).
+
+### 15.2 CM4 delta vs v1.5.0 — same cave, same shape
+
+The module cave is `0x822F2E0–0x823125F`. Against v1.5.0:
+
+- `0x822F2E0–0x822F6AF` and `0x822F6B6–0x822F783` are
+  **byte-identical** (one 6-byte site at 0x822F6B0 aside) —
+  the head span carries the CID 0x0030 session dispatcher
+  (§15.3(a)).
+- `0x822F784–0x82303F7` is recompiled (a 3,188-byte span;
+  the whole v1.5.0 → v1.7.0 CM4 diff is 3,126 B) — the
+  SendKeys/DeleteKeys handlers plus the v1.7.0 additions,
+  whose shims sit at the very end of the span (the source's
+  `.mp_tail` placement: the last cave bytes before the
+  0xFF padding at 0x82303F8).
+- The tail `0x82303F8–0x823125F` is shared stock code, as on
+  S865.
+
+Outside the cave, the sites **new in v1.7.0** (stock bytes in
+v1.5.0 at every one) mirror §14.2 one-for-one:
+
+| Site | Stock → v1.7.0 | What it is |
+|---|---|---|
+| 0x0821E700 / 0x0821E704 (table words) | `0x0821E72D` / `0x0821E64D` → `0x082300B1` / `0x08230059` | The get-link-key function-pointer pair: v1.5.0 hooked entry 1 only; v1.7.0 hooks both, as on S865 |
+| 0x08219018 (in the level-store fn 0x08219000) | BL 0x08218F48 → BL 0x082303E8 | The (S) record-read hook (§15.4) |
+| 0x08219226 (in the level-read fn) | BL 0x08219188 → BL 0x082303F2 | The (S) default-level hook (§15.4) |
+| 0x082567B2 (in fn 0x08256778) | BL 0x082565F8 → BL 0x082302B4 | The (V) hook: replaces the stock "is Mac" test call inside the volume-pin predicate (§15.4) |
+| 0x081E59B0 (dispatcher loop) | B.W 0x08230A48 → B.W 0x0823022C | Cave stub `movs r0,#1; bx lr` (`01207047` verified at target) — the const-true stub of §14.2, same class |
+
+The remaining outside-cave ranges are the v1.5.0 hook set
+with encodings retargeted to the new cave layout, as on S865.
+
+### 15.3 Session, Mac-start, Forget — the S865 findings hold
+
+**(a) Session — v1.5.0 framing.** The cave span carrying the
+CID 0x0030 dispatcher is byte-identical to v1.5.0's (§15.2),
+and the shipped source's session code is the v1.5.0 lineage
+(the v1.7.0 changes in it are the lettered additions C1/C2/C3,
+S and V, all outside the session path). There is no S705
+v1.6.0 to converge back from. **Disposition: KEEP-OURS, as
+§14.8.**
+
+**(b) Mac-start — the accumulation design, now source-proven.**
+What §14.3(b) could not identify from the S865 binary, and
+the harness later settled there as the §13.3(a) accumulation
+design, upstream's own v1.7.0 source states outright (its C3
+block): a SendKeys handler that completes provisioning once a
+key and a hint are **held**, even when they arrived in
+separate packets ("Mac first"), where v1.5.0 stayed at
+KEY_NOT_FOUND. The source is one shared source for both
+models and the 705 cave's provisioning handlers sit in the
+recompiled span, consistent with it; source and binary agree
+where both can be checked (§15.4). **Disposition: KEEP-OURS —
+our P1–P6 is the superset; the lead is closed on source
+evidence, no harness run needed for 705.**
+
+**(c) Forget This Device — rotation, materially our F3.**
+The source's C2 block: a type-less DeleteKeys (6-byte packet,
+or 7 bytes with a zero count) additionally zeroes the FC
+cloud IRK + master address and **regenerates IRK + EncKey**;
+longer packets keep v1.5.0 behaviour. That is the F3
+behaviour our module already implements and the S865 harness
+run already measured (theirs rotates; its scoped delete is
+the sloppier one). Shared source, same verdict for 705.
+**Disposition: KEEP-OURS.**
+
+Case sounds (the source's C1 block): the source carries the
+D3 surface behind a compile switch; §14.6 showed S865's
+shipped binary compiled it out. The 705 hook sites were not
+separately site-checked in this catalogue — the disposition
+does not depend on it: our D3 surface stays either way
+(KEEP-OURS, §14.8).
+
+### 15.4 The §14.4 mechanism on S705 — present, byte-verified, and correctly identified
+
+The hooked read/getter pair exists on S705 at the analogous
+sites (§15.2) and disassembly of the cave targets verifies
+the mechanism instruction-for-instruction:
+
+- Read hook (cave 0x82303E8 shim → 0x8230340): the stock
+  record read runs first; the state update fires only when
+  it **returns 0**, the selector argument (`which`) is 0,
+  and the level byte is ≤ the stock maximum — the exact
+  condition DU's correction established from the S865 bytes.
+  The host gate follows (no stock link key for the address;
+  DID VendorID 0x004C; the volume-pin predicate holds).
+- On a qualifying read it stores level+1 at **state +310
+  (0x136)** and the address hash at **state +311 (0x137)**:
+  seed 0x5A, `h = h*31 + byte` over the 6 address bytes
+  (the disassembly's `rsb r3, r3, r3, lsl #5` loop, six
+  iterations) — identical layout, identical hash.
+- Getter hook (cave 0x82303F2 shim → 0x8230394): the stock
+  default is computed first; the remembered level is
+  returned only when the stored byte is non-zero and the
+  recomputed hash matches the stored one, bounded by the
+  stock maximum; otherwise the stock default stands.
+
+**Identification correction (applies to §14.4 as well):**
+upstream's in-repo source names this mechanism — it is
+**(S), stem-swipe volume memory for hosts that reach the buds
+only through the MagicPairing (iCloud) key**: the hooked
+stock functions are the per-host **volume-level** record read
+(705: 0x08218F48) and the level-default getter (705:
+0x08219188), and the two state bytes are a remembered swipe
+level (`s_level1`) and its host tag (`s_tag`) in the module's
+own state — not a use counter and integrity checksum on GAP
+link-key records, which is how §14.4 read the same code from
+the S865 binary alone. The (V) hook of §15.2 is the
+companion piece: it widens the "is Mac" test inside the
+volume-pin predicate by Class of Device, which is what
+§14.2's unidentified "AACP-area predicate" was. §14.4's
+byte-level facts (offsets, hash, update condition, getter
+fallback) all stand; its semantic label does not, and this
+section supersedes the label.
+
+**Adoption state:** our S705 .CUSTOM.v3 build already
+carries DU's port of this mechanism, wired at the 705 stock
+sites (record read 0x08218F48, getter 0x08219188, per
+`airoha_targets.h` TARGET_705) with the gates DU verified per
+model; its behaviour is the mechanism's behaviour, harness-
+pinned at exactly the conditions above. What the port does
+not carry is the name — its state fields are labelled as a
+link-key counter/checksum after §14.4. Renaming them to the
+(S) semantics is a cleanup-pass item, not an adoption gap.
+
+### 15.5 Chimes and data
+
+The ROFS segment is byte-identical to S865 v1.7.0's
+(`b35fefee…`, §15.1): the v1.7.0 chime encode set is one set
+for both models. DU's adoption took the contents from the
+S865 package into our generated ROFS with provenance; since
+the 705 package carries the identical segment, **the adopted
+set already covers S705 — no new data to adopt, no second
+provenance record needed.** NVDM carries nothing beyond
+§15.1. **Disposition: ALREADY-ADOPTED.**
+
+### 15.6 Per-delta recommendations (standing adoption rule, 2026-12-15)
+
+| Delta (§) | Recommendation | Reason |
+|---|---|---|
+| Session layer = v1.5.0 framing (§15.3(a)) | **KEEP-OURS** | No delta to port: the dispatcher span is byte-identical to v1.5.0 and our module already runs this framing (v1.5.0 lineage + P1–P6) |
+| (S) swipe-level memory — the §14.4 mechanism (§15.4) | **ALREADY-ADOPTED** | Present in the 705 binary with semantics identical to S865's (byte-verified: state +310/+311, seed 0x5A ×31 hash, return-0/selector-0/level-bound update condition, tag-verified getter fallback); our .CUSTOM.v3 S705 build already carries DU's port at the 705 sites. Only the port's field labels still say "link-key counter/checksum" — a cleanup rename, not a port |
+| (V) volume-pin "is Mac" widening (§15.2, §15.4) | **CATALOGUE-ONLY** | Identified (CoD-based Mac acceptance inside the gain-pin predicate) but it changes stock volume behaviour for a host class our module does not hook, and upstream's own source keeps its aggressive half (the 0x0001 ProductID rule) off pending a capture. Revisit with the audio/volume track, not the pairing track |
+| Mac-start pairing = accumulation design (§15.3(b)) | **KEEP-OURS** | Source-proven to be the §13.3(a) design our P1–P6 supersedes; the canonical exception — porting it would remove behaviour we know works |
+| Forget This Device rotation (§15.3(c)) | **KEEP-OURS** | Materially our F3, already implemented and proven; theirs adds nothing and its scoped delete is worse (S865 harness evidence) |
+| Case sounds: source carries C1 (§15.3) | **KEEP-OURS** | Our D3 surface stays regardless of whether the 705 build compiled theirs in (not site-checked; S865's did not) |
+| Chime encode set (§15.5) | **ALREADY-ADOPTED** | The ROFS segment is byte-identical to S865 v1.7.0's; DU's adopted contents + provenance already cover S705 |
+| Dispatcher-loop const-true stub (§15.2, 0x081E59B0) | **CATALOGUE-ONLY** | Same class as §14.8: a side-effect removal against an uncharacterised stock routine; no blind stubs |
+| NVDM FC06 version digit (§15.1) | **CATALOGUE-ONLY** | Their build's version tag; ours carry their own |
+| §3/§4 patch sites as compiled for 705 | — | No new delta: the v1.5.0 patch set at 705 addresses. Nothing to port, nothing displaced |
+
+**Follow-on: none.** Every S705 v1.7.0 delta is already
+adopted, deliberately kept-ours, or catalogued with a named
+revisit condition. The only residue is cosmetic — the (S)
+field labels in our module — which belongs to the cleanup
+pass, not to an implementation task.
