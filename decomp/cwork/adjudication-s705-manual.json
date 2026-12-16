@@ -1,0 +1,114 @@
+{
+ "adjudications": {
+  "0x081e57d0": {
+   "address": "0x081e57d0",
+   "symbol": "fn_081e57d0",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x081f4f80": {
+   "address": "0x081f4f80",
+   "symbol": "fn_081f4f80",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x081f4f94": {
+   "address": "0x081f4f94",
+   "symbol": "fn_081f4f94",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x081f7768": {
+   "address": "0x081f7768",
+   "symbol": "fn_081f7768",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x08243054": {
+   "address": "0x08243054",
+   "symbol": "fn_08243054",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x08258334": {
+   "address": "0x08258334",
+   "symbol": "fn_08258334",
+   "extended_verdict": "HARNESS-HANG",
+   "extended_detail": "verify_ek (verify_band) isolated run exceeded the 300 s bound without a verdict (exit 124); in-shard run segfaulted after this record; no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner hang/segfault (harness crash class, Task EK)"
+  },
+  "0x082756e4": {
+   "address": "0x082756e4",
+   "symbol": "fn_082756e4",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x0829356e": {
+   "address": "0x0829356e",
+   "symbol": "fn_0829356e",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x08293584": {
+   "address": "0x08293584",
+   "symbol": "fn_08293584",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  },
+  "0x082fe786": {
+   "address": "0x082fe786",
+   "symbol": "fn_082fe786",
+   "extended_verdict": "HARNESS-CRASH",
+   "extended_detail": "verify_ek (verify_band) segfaults in Unicorn native code on this record, reproduced in isolation (exit 139); no differential verdict taken",
+   "blocks_total": 0,
+   "blocks_covered": 0,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: verify runner segfault (harness crash class, Task EK)"
+  }
+ }
+}

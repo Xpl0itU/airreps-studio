@@ -1,0 +1,26 @@
+/*
+ * Conversion proof (Task EK, 2026-12-16): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
+ * Proof tools: decomp/cwork/tools/probe_ek.py (ae2_probe ladder, S705 image); record: decomp/cwork/results-s705-full.json.
+ * fn_08258d5c — S705 CM4 image, flash 0x08258D5C, 14 bytes.
+ * Module: unassigned [unassigned]. Names registry: census-s705.json.
+ * Candidate generated externally (Freebuff S705 batch) from the original disassembly and proof-gated by Task EK; candidate source: decomp/cwork/s705-batch/fn_08258d5c__08258d5c.c.
+ *
+ * Original disassembly:
+ *   cmp r0, #1
+ *   mov.w r1, #0
+ *   it ne
+ *   movne r0, #3
+ *   b.w ext_0824c6b4
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_0824c6b4(uint32_t, uint32_t, uint32_t, uint32_t);
+
+uint32_t fn_08258d5c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
+    r1 = 0;
+    if (r0 != 1) r0 = 3;
+    return ext_0824c6b4(r0, r1, r2, r3);
+}

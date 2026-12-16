@@ -37,7 +37,7 @@ ae2.IMAGE = S705_IMAGE
 # process; parallel shards OOM-killed repeatedly. The function is
 # pure, so a smaller cache changes memory only, never verdicts.
 import functools as _ft
-ae2._seeded_window = _ft.lru_cache(maxsize=4)(ae2._seeded_window.__wrapped__)
+ae2._seeded_window = _ft.lru_cache(maxsize=16)(ae2._seeded_window.__wrapped__)
 ae2.SYMBOL_OVERRIDES = {}
 ae2.SPAN_OVERRIDES = {}
 ae2.RETURNS_VALUE = {}

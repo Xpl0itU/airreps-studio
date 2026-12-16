@@ -25,7 +25,11 @@ _spec = importlib.util.spec_from_file_location("verify_band", HERE / "verify_ban
 vb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vb)
 
+import functools as _ft
+vb.ae2._seeded_window = _ft.lru_cache(maxsize=48)(
+    vb.ae2._seeded_window.__wrapped__)
 vb.IMAGE = S705_IMAGE
+vb.gen_band.IMAGE = S705_IMAGE
 vb.cprobe.IMAGE = S705_IMAGE
 vb.ae2.IMAGE = S705_IMAGE
 vb.ae2.SYMBOL_OVERRIDES = {}

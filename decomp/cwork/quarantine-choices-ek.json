@@ -1,0 +1,104 @@
+{
+ "0x0825ee0c": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier asm",
+  "quarantine_tier": "asm",
+  "out_tier": "C-semantic"
+ },
+ "0x0827f1a2": {
+  "winner": "quarantine",
+  "reason": "quarantine tier C-byte beats out/ tier C-semantic",
+  "quarantine_tier": "C-byte",
+  "out_tier": "C-semantic"
+ },
+ "0x0827f1b4": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x0827f1cc": {
+  "winner": "quarantine",
+  "reason": "quarantine tier C-byte beats out/ tier C-semantic",
+  "quarantine_tier": "C-byte",
+  "out_tier": "C-semantic"
+ },
+ "0x082cc4c8": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x082cc4dc": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x082cd848": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x082fca70": {
+  "winner": "out",
+  "reason": "out/ tier asm >= quarantine tier asm",
+  "quarantine_tier": "asm",
+  "out_tier": "asm"
+ },
+ "0x08337994": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x083379a2": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x0833dcf8": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ },
+ "0x0833e948": {
+  "winner": "quarantine",
+  "reason": "quarantine tier C-semantic beats out/ tier asm",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "asm"
+ },
+ "0x0833f198": {
+  "winner": "quarantine",
+  "reason": "quarantine tier C-byte beats out/ tier asm",
+  "quarantine_tier": "C-byte",
+  "out_tier": "asm"
+ },
+ "0x0833f270": {
+  "winner": "quarantine",
+  "reason": "quarantine tier C-byte beats out/ tier asm",
+  "quarantine_tier": "C-byte",
+  "out_tier": "asm"
+ },
+ "0x0833f3dc": {
+  "winner": "quarantine",
+  "reason": "quarantine tier C-byte beats out/ tier asm",
+  "quarantine_tier": "C-byte",
+  "out_tier": "asm"
+ },
+ "0x08347bcc": {
+  "winner": "out",
+  "reason": "out/ tier C-byte >= quarantine tier C-byte",
+  "quarantine_tier": "C-byte",
+  "out_tier": "C-byte"
+ },
+ "0x0835c5ec": {
+  "winner": "out",
+  "reason": "out/ tier C-semantic >= quarantine tier C-semantic",
+  "quarantine_tier": "C-semantic",
+  "out_tier": "C-semantic"
+ }
+}

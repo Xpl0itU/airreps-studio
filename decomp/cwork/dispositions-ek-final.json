@@ -1,0 +1,6 @@
+{
+ "0x082fd6d0": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EK): original is vldr.w d0,[pc,#4]; bx lr — its only effect is loading a double constant into VFP register d0, which the VMA differential runner does not observe; the candidate models the load as a volatile local and passes only because d0 is unobserved. Same refusal class as CV/CX VFP-artefact stays."
+ }
+}
