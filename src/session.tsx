@@ -48,6 +48,12 @@ import {
   type HrDeviceInfo,
   type HrSettings,
 } from "./lib/hr";
+import {
+  BluetrumClient,
+  BluetrumDemoTransport,
+  type BluetrumDeviceInfo,
+  type BluetrumSettings,
+} from "./lib/bluetrum";
 import { PeqController, detectPeqChipFamily } from "./lib/peq";
 import {
   createEmulatorTransport,
@@ -83,13 +89,14 @@ export const TAB_IDS: TabId[] = [
 /** The four friendly tabs shown in the main tab bar. */
 export const MAIN_TAB_IDS: TabId[] = ["controls", "eq", "identity", "firmware"];
 
-export type Chipset = "yfy" | "huilian" | "hr";
+export type Chipset = "yfy" | "huilian" | "hr" | "bluetrum";
 export type ConnectTarget = "airoha" | "spp" | "ble" | "bridge";
 export type DemoProfile =
   | DemoFirmwareProfile
   | "huilian-377h3"
   | "huilian-presets-only"
-  | "hr-v53";
+  | "hr-v53"
+  | "bluetrum-pro3-se";
 
 /**
  * Parse `?demo=...` from the URL query string for direct QA / recording access
@@ -116,6 +123,15 @@ export function parseDemoQuery(search: string): DemoProfile | null {
   }
   if (v === "hr" || v === "bullsuper" || v === "hr-v53") {
     return "hr-v53";
+  }
+  if (
+    v === "bluetrum" ||
+    v === "pro3-se" ||
+    v === "pro3se" ||
+    v === "xiaobai" ||
+    v === "bluetrum-pro3-se"
+  ) {
+    return "bluetrum-pro3-se";
   }
   if (v === "865.10") return "865.10";
   if (v === "865.10-patched" || v === "patched") return "865.10-patched";
@@ -157,10 +173,23 @@ export interface HrSession extends SessionBase {
   settings: HrSettings;
 }
 
-export type Session = YfySession | HuilianSession | HrSession;
+export interface BluetrumSession extends SessionBase {
+  chipset: "bluetrum";
+  bt: BluetrumClient;
+  info: BluetrumDeviceInfo;
+  settings: BluetrumSettings;
+}
 
-/** Packet log line — RACE, Huilian 0xC0, and HR AT frames share one console. */
-export type LogEntry = PacketLogEntry & { proto: "race" | "huilian" | "hr" };
+export type Session =
+  | YfySession
+  | HuilianSession
+  | HrSession
+  | BluetrumSession;
+
+/** Packet log line — RACE, Huilian 0xC0, HR AT, and Bluetrum SPP frames share one console. */
+export type LogEntry = PacketLogEntry & {
+  proto: "race" | "huilian" | "hr" | "bluetrum";
+};
 
 export type ToastTone = "success" | "error" | "info" | "warning";
 export interface Toast {
@@ -240,9 +269,12 @@ interface SessionContextValue {
   patchHlSettings(patch: Partial<HuilianSettings>): void;
   /** Merge HR settings after a confirmed write (no-op on non-HR sessions). */
   patchHrSettings(patch: Partial<HrSettings>): void;
+  /** Merge Bluetrum settings after a confirmed write (no-op on non-Bluetrum sessions). */
+  patchBluetrumSettings(patch: Partial<BluetrumSettings>): void;
   patchInfo(patch: Partial<DeviceInfo>): void;
   patchHlInfo(patch: Partial<HuilianDeviceInfo>): void;
   patchHrInfo(patch: Partial<HrDeviceInfo>): void;
+  patchBluetrumInfo(patch: Partial<BluetrumDeviceInfo>): void;
   refreshBattery(): Promise<void>;
   pending: Record<string, boolean>;
   act<T>(
@@ -377,6 +409,7 @@ const CHIPSET_NAME: Record<Chipset, string> = {
   yfy: "TigerBuilder (Airoha)",
   huilian: "Huilian (StarFun)",
   hr: "HR (BullSuper)",
+  bluetrum: "Bluetrum (Pro 3 SE)",
 };
 
 /** Narrow a session to TigerBuilder / Airoha YFY, or throw a friendly error. */
@@ -401,6 +434,14 @@ export function asHl(s: Session): HuilianSession {
 export function asHr(s: Session): HrSession {
   if (s.chipset !== "hr") {
     throw new Error("This control needs an HR (BullSuper) connection.");
+  }
+  return s;
+}
+
+/** Narrow a session to Bluetrum SPP, or throw a friendly error. */
+export function asBluetrum(s: Session): BluetrumSession {
+  if (s.chipset !== "bluetrum") {
+    throw new Error("This control needs a Bluetrum (Pro 3 SE) connection.");
   }
   return s;
 }
@@ -471,7 +512,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const isFotaLocked = useCallback(() => fotaLockRef.current, []);
   const [lastChipset, setLastChipset] = useState<Chipset | null>(() => {
     const v = readStore("airreps.chipset");
-    return v === "huilian" || v === "yfy" || v === "hr" ? v : null;
+    return v === "huilian" || v === "yfy" || v === "hr" || v === "bluetrum"
+      ? v
+      : null;
   });
 
   const setTab = useCallback((t: TabId) => {
@@ -633,6 +676,33 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           };
         };
 
+        /** Run the Bluetrum SPP (`EQ?#` + `ANC?` + `aec?` + `FOT`) handshake over `transport`. */
+        const openBluetrum = async (
+          transport: ByteTransport,
+          name: string,
+        ): Promise<BluetrumSession> => {
+          const bt = new BluetrumClient(transport);
+          bt.onLog((e) =>
+            pushLog({
+              ts: e.ts,
+              dir: e.dir === "TX" ? "tx" : "rx",
+              cmd: 0x4551,
+              type: 0,
+              hex: e.hex,
+              proto: "bluetrum",
+            }),
+          );
+          const { info, settings } = await bt.handshakeAndRead();
+          return {
+            ...base,
+            chipset: "bluetrum",
+            transportName: name,
+            bt,
+            info,
+            settings,
+          };
+        };
+
         /** Run the YFY 0x2100 handshake + compatibility gate over `transport`. */
         const openYfy = async (
           transport: ByteTransport,
@@ -680,6 +750,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             transport = new HrDemoTransport();
             closer = () => transport.close();
             next = await openHr(transport, transport.name);
+          } else if (profile === "bluetrum-pro3-se") {
+            transport = new BluetrumDemoTransport();
+            closer = () => transport.close();
+            next = await openBluetrum(transport, transport.name);
           } else {
             transport = new DemoTransport(profile as DemoFirmwareProfile);
             closer = () => transport.close();
@@ -724,7 +798,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           } else {
             const failures: string[] = [];
             let found: Session | null = null;
-            for (const chip of ["huilian", "hr", "yfy"] as Chipset[]) {
+            for (const chip of ["huilian", "hr", "bluetrum", "yfy"] as Chipset[]) {
               if (!bridgeTransport.connected) break;
               const lease = new LeasedTransport(bridgeTransport);
               try {
@@ -733,7 +807,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                     ? await openHuilian(lease, bridgeTransport.name)
                     : chip === "hr"
                       ? await openHr(lease, bridgeTransport.name)
-                      : await openYfy(lease, bridgeTransport.name);
+                      : chip === "bluetrum"
+                        ? await openBluetrum(lease, bridgeTransport.name)
+                        : await openYfy(lease, bridgeTransport.name);
                 break;
               } catch (e) {
                 lease.release();
@@ -742,7 +818,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             }
             if (!found) {
               throw new Error(
-                "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), or TigerBuilder (YFY).\n" +
+                "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), Bluetrum (Pro 3 SE), or TigerBuilder (YFY).\n" +
                   failures.join("\n"),
               );
             }
@@ -782,8 +858,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           linkOpened = true;
           const order: Chipset[] =
             auto.hint === "spp"
-              ? ["huilian", "hr", "yfy"]
-              : ["yfy", "huilian", "hr"];
+              ? ["huilian", "hr", "bluetrum", "yfy"]
+              : ["yfy", "huilian", "hr", "bluetrum"];
           const failures: string[] = [];
           let found: Session | null = null;
           for (const chip of order) {
@@ -795,7 +871,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                   ? await openHuilian(lease, "Bluetooth SPP · StarFun 0xC0")
                   : chip === "hr"
                     ? await openHr(lease, "Bluetooth SPP · BullSuper AT")
-                    : await openYfy(lease, "Bluetooth RFCOMM · Airoha RACE");
+                    : chip === "bluetrum"
+                      ? await openBluetrum(lease, "Bluetooth SPP · Bluetrum")
+                      : await openYfy(lease, "Bluetooth RFCOMM · Airoha RACE");
               break;
             } catch (e) {
               lease.release();
@@ -903,6 +981,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try {
       if (s.chipset === "huilian") await s.hl.close();
       else if (s.chipset === "hr") await s.hr.close();
+      else if (s.chipset === "bluetrum") await s.bt.close();
       else await s.race.close();
     } catch {
       // ignore
@@ -936,6 +1015,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [commitSession],
   );
 
+  const patchBluetrumSettings = useCallback(
+    (patch: Partial<BluetrumSettings>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "bluetrum") return;
+      commitSession({ ...s, settings: { ...s.settings, ...patch } });
+    },
+    [commitSession],
+  );
+
   const patchInfo = useCallback(
     (patch: Partial<DeviceInfo>) => {
       const s = sessionRef.current;
@@ -958,6 +1046,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     (patch: Partial<HrDeviceInfo>) => {
       const s = sessionRef.current;
       if (!s || s.chipset !== "hr") return;
+      commitSession({ ...s, info: { ...s.info, ...patch } });
+    },
+    [commitSession],
+  );
+
+  const patchBluetrumInfo = useCallback(
+    (patch: Partial<BluetrumDeviceInfo>) => {
+      const s = sessionRef.current;
+      if (!s || s.chipset !== "bluetrum") return;
       commitSession({ ...s, info: { ...s.info, ...patch } });
     },
     [commitSession],
@@ -1185,9 +1282,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setSettings,
       patchHlSettings,
       patchHrSettings,
+      patchBluetrumSettings,
       patchInfo,
       patchHlInfo,
       patchHrInfo,
+      patchBluetrumInfo,
       refreshBattery,
       pending,
       act,
@@ -1227,9 +1326,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setSettings,
       patchHlSettings,
       patchHrSettings,
+      patchBluetrumSettings,
       patchInfo,
       patchHlInfo,
       patchHrInfo,
+      patchBluetrumInfo,
       refreshBattery,
       pending,
       act,
