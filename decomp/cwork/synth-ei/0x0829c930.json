@@ -1,0 +1,361 @@
+{
+ "address": "0x0829c930",
+ "span": 654,
+ "lo": null,
+ "targets": {
+  "0x0829c97e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1"
+   ],
+   "cases": []
+  },
+  "0x0829c9a2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829c9a8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829c9ba": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0829c9c8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0829c9ce": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829c9d6": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829c9d8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829c9da": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0829ca06": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829ca0c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829ca0e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829ca14": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cabe": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0829cacc": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0829cad2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cada": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cadc": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cade": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0829cb48": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cb4e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cb50": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cb56": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; memory content at 0x14242af0 (pokeable); constant-folded condition; memory content at 0x14242af1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0829cb6a": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x0829cb06",
+    "combination space exhausted; last divergence at 0x0829cb06",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): callee return (target 0x829b5b2, site 0x829c93e); argument r1; constant-folded condition"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 228
+}

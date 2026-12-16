@@ -1,0 +1,273 @@
+{
+ "address": "0x0823e0a8",
+ "span": 680,
+ "lo": null,
+ "targets": {
+  "0x0823e160": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x0823e11c",
+    "combination space exhausted; last divergence at 0x0823e11c",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fbc (pokeable); callee return (target 0x8309850, site 0x823e138); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0823e1d6": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0823e1ea": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e1f0": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e208": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); callee return (target 0x8309850, site 0x823e202)"
+   ],
+   "cases": []
+  },
+  "0x0823e212": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); callee return (target 0x823dff0, site 0x823e262)"
+   ],
+   "cases": []
+  },
+  "0x0823e246": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e26c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); callee return (target 0x823dff0, site 0x823e262)"
+   ],
+   "cases": []
+  },
+  "0x0823e274": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); callee return (target 0x823dff0, site 0x823e262); memory content at 0x14239fcd (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e278": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); callee return (target 0x823dff0, site 0x823e262); memory content at 0x14239fcd (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e284": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); callee return (target 0x823dff0, site 0x823e262); memory content at 0x14239fcd (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e286": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0823e274: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x14239fcc (pokeable); memory content at 0x14239fd4 (pokeable); memory content at 0x14239fd8 (pokeable); memory content (seeded, address not constant); memory content at 0x1423a036 (pokeable); callee return (target 0x823dff0, site 0x823e262); memory content at 0x14239fcd (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e2ec": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e2f4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0823e2f8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0823e30e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); constant-folded condition; callee return (target 0x8309850, site 0x823e306)"
+   ],
+   "cases": []
+  },
+  "0x0823e326": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0823e32e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0823e340": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0823e346": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "edge 0x0823e2ec: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; memory content at 0x1423a036 (pokeable); memory content at 0x14239fe8 (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 222
+}

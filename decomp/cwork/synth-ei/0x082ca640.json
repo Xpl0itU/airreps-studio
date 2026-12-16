@@ -1,0 +1,181 @@
+{
+ "address": "0x082ca640",
+ "span": 698,
+ "lo": null,
+ "targets": {
+  "0x082ca742": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca662",
+    "combination space exhausted; last divergence at 0x082ca662",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca746": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca742",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca74e": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca742",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca754": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca796": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca742",
+    "combination space exhausted; last divergence at 0x082ca742",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca7a2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca79a",
+    "combination space exhausted; last divergence at 0x082ca79a",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca7c2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca662",
+    "combination space exhausted; last divergence at 0x082ca662",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca80a": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca7e2",
+    "combination space exhausted; last divergence at 0x082ca7e2",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca80e": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca662",
+    "combination space exhausted; last divergence at 0x082ca662",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082ca81e": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082ca80e",
+    "combination space exhausted; last divergence at 0x082ca80e",
+    "combination space exhausted; last divergence at 0x082ca830",
+    "combination space exhausted; last divergence at 0x082ca830",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82ac00c, site 0x82ca818)"
+   ],
+   "cases": []
+  },
+  "0x082ca822": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca84e": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca878": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca88e": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca8a6": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca8ac": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca8c6": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca8ce": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca8d6": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082ca8dc": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 306
+}

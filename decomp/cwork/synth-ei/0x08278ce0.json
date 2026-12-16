@@ -1,0 +1,44 @@
+{
+ "address": "0x08278ce0",
+ "span": 712,
+ "lo": null,
+ "targets": {
+  "0x08278e24": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; callee return (target 0x82752bc, site 0x8278e06); argument r2"
+   ],
+   "cases": []
+  },
+  "0x08278f3e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278f8c: provenance unk not steerable; edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x08278ee8: no satisfying assignment",
+    "fallback (CA tag provenance): argument r0; callee return (target 0x82752bc, site 0x8278e06); argument r2; constant-folded condition; callee return (target 0x8282d38, site 0x8278ebc); unknown provenance; callee return (target 0x82752bc, site 0x8278f36)"
+   ],
+   "cases": []
+  },
+  "0x08278f82": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x08278eac: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): argument r0; callee return (target 0x82752bc, site 0x8278e06); argument r2; constant-folded condition; callee return (target 0x8283808, site 0x8278f74)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 75
+}

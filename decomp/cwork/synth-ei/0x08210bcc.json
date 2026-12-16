@@ -1,0 +1,180 @@
+{
+ "address": "0x08210bcc",
+ "span": 658,
+ "lo": null,
+ "targets": {
+  "0x08210c9e": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r1; argument r0; constant-folded condition; callee return (target 0x8210830, site 0x8210c56); callee return (target 0x821af70, site 0x8210c88)"
+   ],
+   "cases": []
+  },
+  "0x08210ca0": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r1; argument r0; constant-folded condition; callee return (target 0x8210830, site 0x8210c56); callee return (target 0x821af70, site 0x8210c88); callee return (target 0x82221a8, site 0x8210c90)"
+   ],
+   "cases": []
+  },
+  "0x08210cac": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r1; argument r0; constant-folded condition; callee return (target 0x8210830, site 0x8210c56); callee return (target 0x821af70, site 0x8210c88)"
+   ],
+   "cases": []
+  },
+  "0x08210cb2": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r1; argument r0; constant-folded condition; callee return (target 0x8210830, site 0x8210c56); callee return (target 0x821af70, site 0x8210c88); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08210cbe": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210cc4": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210cca": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210ccc": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d1a": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d20": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d26": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d2c": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d34": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d3c": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d44": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d86": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d8c": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d94": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210d9a": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210da2": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x08210dac": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 324
+}

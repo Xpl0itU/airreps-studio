@@ -1,0 +1,150 @@
+{
+ "address": "0x082c61cc",
+ "span": 686,
+ "lo": null,
+ "targets": {
+  "0x082c62b6": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c62c2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c62f0": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c62f6": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c62fe": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c6306": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c6320": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c63a2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c6388",
+    "combination space exhausted; last divergence at 0x082c6388",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c63a6": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c63c2",
+    "combination space exhausted; last divergence at 0x082c63c2",
+    "combination space exhausted; last divergence at 0x082c6388",
+    "combination space exhausted; last divergence at 0x082c6388",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c63c2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c61e4",
+    "combination space exhausted; last divergence at 0x082c61e4",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c63cc": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c63f6": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c6408": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c6422": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c6432": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 270
+}

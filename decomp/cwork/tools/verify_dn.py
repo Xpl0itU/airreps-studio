@@ -35,6 +35,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(DECOMP / "tools"))
 
 import cprobe  # noqa: E402
+import frame_poke  # noqa: E402
 import gen_band  # noqa: E402
 import itstate_fix  # noqa: E402
 
@@ -83,7 +84,7 @@ def build_cand(symbol, src, addr, size, leaf):
 
 def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
            pokes=None, call_model=None, hit=None, env_advance=None,
-           callees=None):
+           callees=None, frame_pokes=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -187,6 +188,12 @@ def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
         uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
 
     uc.hook_add(UC_HOOK_CODE, chook)
+    if frame_pokes:
+        # Task EI: frame-poke model (frame_poke.py) —
+        # candidate-only; writes the case's formed frame
+        # state into the candidate's _frame after its
+        # entry zeroing.
+        frame_poke.FramePoker(frame_pokes).install(uc)
     reg_ids = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
                UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
                UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
@@ -272,10 +279,20 @@ def directed_run(orig, cand, addr, cases, returns_value=True,
     for idx, cs in enumerate(cases):
         kw = dict(cs)
         kw.pop("regs")
-        o, oe, _ = dn_run(orig, addr, cs["regs"], hit=hit, **kw)
+        # Task EI: frame_pokes are candidate-side state;
+        # the original receives them as absolute stack
+        # pokes (frame_poke.py).
+        fp = kw.pop("frame_pokes", None)
+        okw = dict(kw)
+        if fp:
+            merged = dict(okw.get("pokes") or {})
+            merged.update(frame_poke.absolute_pokes(fp))
+            okw["pokes"] = merged
+        o, oe, _ = dn_run(orig, addr, cs["regs"], hit=hit, **okw)
         if o is None:
             continue
-        c, ce, _ = dn_run(cand, addr, cs["regs"], **kw)
+        c, ce, _ = dn_run(cand, addr, cs["regs"],
+                          frame_pokes=fp, **kw)
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit

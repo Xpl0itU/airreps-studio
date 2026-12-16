@@ -188,7 +188,8 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                pokes=None, call_model=None, hit=None, cap=40000,
-               lo=None, env_advance=None, callees=None, sp_shift=0):
+               lo=None, env_advance=None, callees=None, sp_shift=0,
+               frame_pokes=None):
     """vdn.dn_run twin with a configurable instruction cap.
     Task DP item 1 root cause: DO's 'candidate did not return'
     cases are cap artefacts — the originals return at
@@ -306,6 +307,11 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
         uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
 
     uc.hook_add(UC_HOOK_CODE, chook)
+    if frame_pokes:
+        # Task EI: frame-poke model (frame_poke.py) —
+        # candidate-only; see verify_dn.dn_run's note.
+        import frame_poke as _fp
+        _fp.FramePoker(frame_pokes).install(uc)
     reg_ids = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
                UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
                UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10,
@@ -363,13 +369,23 @@ def directed_run_cap(orig, cand, addr, cases, cap=300000,
     for idx, cs in enumerate(cases):
         kw = dict(cs)
         kw.pop("regs")
+        # Task EI: frame_pokes are candidate-side state;
+        # the original receives them as absolute stack
+        # pokes (frame_poke.py).
+        import frame_poke as _fp
+        fp = kw.pop("frame_pokes", None)
+        okw = dict(kw)
+        if fp:
+            merged = dict(okw.get("pokes") or {})
+            merged.update(_fp.absolute_pokes(fp))
+            okw["pokes"] = merged
         o, oe, _ = dn_run_cap(orig, addr, cs["regs"], cap=cap, hit=hit,
-                              lo=lo, callees=callees, **kw)
+                              lo=lo, callees=callees, **okw)
         if o is None:
             continue
         c, ce, _ = dn_run_cap(cand, addr, cs["regs"], cap=cap, lo=lo,
                               callees=callees, sp_shift=cand_sp_shift,
-                              **kw)
+                              frame_pokes=fp, **kw)
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit

@@ -1,0 +1,127 @@
+{
+ "address": "0x082b3600",
+ "span": 610,
+ "lo": null,
+ "targets": {
+  "0x082b3734": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082b3744": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a)"
+   ],
+   "cases": []
+  },
+  "0x082b3756": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b3762": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b376c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b3786": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b3792": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b3796": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b37c0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  },
+  "0x082b37c4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "edge 0x082b376c: provenance unk not steerable; edge 0x082b3786: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82d2bc8, site 0x82b373a); callee return (target 0x82d2ac4, site 0x82b374e)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 90
+}
