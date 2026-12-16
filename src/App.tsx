@@ -127,7 +127,9 @@ function Header() {
                   ? t("chipset.huilian")
                   : session.chipset === "hr"
                     ? t("chipset.hr")
-                    : t("chipset.tigerbuilder")}
+                    : session.chipset === "bluetrum"
+                      ? t("chipset.bluetrum")
+                      : t("chipset.tigerbuilder")}
               </>
             )}
           </span>
@@ -393,6 +395,7 @@ function Shell() {
     setSettings,
     patchHlSettings,
     patchHrSettings,
+    patchBluetrumSettings,
     patchInfo,
   } = useSession();
   const { t } = useI18n();
@@ -402,6 +405,7 @@ function Shell() {
     setSettings,
     patchHlSettings,
     patchHrSettings,
+    patchBluetrumSettings,
     patchInfo,
   });
   mcpStateRef.current = {
@@ -410,6 +414,7 @@ function Shell() {
     setSettings,
     patchHlSettings,
     patchHrSettings,
+    patchBluetrumSettings,
     patchInfo,
   };
   useEffect(() => {
@@ -419,6 +424,7 @@ function Shell() {
       setYfySettings: (s) => mcpStateRef.current.setSettings(s),
       patchHlSettings: (p) => mcpStateRef.current.patchHlSettings(p),
       patchHrSettings: (p) => mcpStateRef.current.patchHrSettings(p),
+      patchBluetrumSettings: (p) => mcpStateRef.current.patchBluetrumSettings(p),
       patchYfyInfo: (p) => mcpStateRef.current.patchInfo(p),
     });
     return () => reg.cleanup();
