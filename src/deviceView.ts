@@ -211,6 +211,7 @@ export function describeSession(s: Session): DeviceView {
         ? "Bluetrum SPP + FOT_SUPER_TWS verified"
         : "Bluetrum EQ?# SPP handshake verified",
       isDemo: s.kind === "demo",
+      isEmulator: s.kind === "emulator",
       unrecognizedModelCode: null,
     };
   }
