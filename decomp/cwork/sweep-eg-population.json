@@ -1,0 +1,38 @@
+{
+ "A": {
+  "0x081e30bc": "max _frame offset 1024",
+  "0x082331d8": "max _frame offset 1024",
+  "0x08274ccc": "max _frame offset 1024",
+  "0x08282e60": "max _frame offset 1024",
+  "0x0828a434": "max _frame offset 1256",
+  "0x0828a4e4": "max _frame offset 1098",
+  "0x0828a4f8": "max _frame offset 1099",
+  "0x0828a510": "max _frame offset 1092",
+  "0x0828a51a": "max _frame offset 1099",
+  "0x0828a532": "max _frame offset 1092",
+  "0x0828a53c": "max _frame offset 1092",
+  "0x0828a546": "max _frame offset 1092",
+  "0x0828a550": "max _frame offset 1092",
+  "0x0828a55a": "max _frame offset 1100",
+  "0x0828a56c": "max _frame offset 1100",
+  "0x0828a57e": "max _frame offset 1092",
+  "0x0828a588": "max _frame offset 1099",
+  "0x0828a5a0": "max _frame offset 1099",
+  "0x0828a5b8": "max _frame offset 1099",
+  "0x0828a5d0": "max _frame offset 1092",
+  "0x0828a5da": "max _frame offset 1097",
+  "0x0828a61e": "max _frame offset 1099",
+  "0x0828a636": "max _frame offset 1099",
+  "0x0828a64e": "max _frame offset 1092",
+  "0x0828a670": "max _frame offset 1096",
+  "0x0828a6ae": "max _frame offset 1099",
+  "0x0828a6c6": "max _frame offset 1096",
+  "0x0828a6dc": "max _frame offset 1098",
+  "0x0828a74c": "max _frame offset 1092",
+  "0x082b5f34": "max _frame offset 1024",
+  "0x082d3114": "max _frame offset 1024"
+ },
+ "B": {
+  "0x082115cc": "window_callees"
+ }
+}

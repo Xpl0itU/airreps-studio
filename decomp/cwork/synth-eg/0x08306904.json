@@ -1,0 +1,226 @@
+{
+ "address": "0x08306904",
+ "span": 724,
+ "lo": null,
+ "targets": {
+  "0x083069fe": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x83079c8, site 0x8306924); memory content at 0x14247c28 (pokeable); callee return (target 0x8309010, site 0x8306960); callee return (target 0x8306388, site 0x830697c); memory content (seeded, address not constant); callee return (target 0x8306388, site 0x83069ba); callee return (target 0x8306388, site 0x83069f6)"
+   ],
+   "cases": []
+  },
+  "0x08306a18": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91010
+   ]
+  },
+  "0x08306a3c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x83079c8, site 0x8306924); memory content at 0x14247c28 (pokeable); callee return (target 0x8309010, site 0x8306960); callee return (target 0x8306388, site 0x830697c); memory content (seeded, address not constant); callee return (target 0x8306388, site 0x83069ba); callee return (target 0x8306388, site 0x83069f6)"
+   ],
+   "cases": []
+  },
+  "0x08306a6a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x83079c8, site 0x8306924); memory content at 0x14247c28 (pokeable); callee return (target 0x8309010, site 0x8306960); callee return (target 0x8306388, site 0x830697c); memory content (seeded, address not constant); callee return (target 0x8306388, site 0x83069ba); callee return (target 0x8306388, site 0x83069f6); callee return (target 0x8306388, site 0x8306a62)"
+   ],
+   "cases": []
+  },
+  "0x08306ab0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x83079c8, site 0x8306924); memory content at 0x14247c28 (pokeable); callee return (target 0x8309010, site 0x8306960); callee return (target 0x8306388, site 0x830697c); memory content (seeded, address not constant); callee return (target 0x8306388, site 0x83069ba); callee return (target 0x8306388, site 0x83069f6); callee return (target 0x8306388, site 0x8306a62); callee return (target 0x8306388, site 0x8306aa6)"
+   ],
+   "cases": []
+  },
+  "0x08306abc": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x83079c8, site 0x8306924); memory content at 0x14247c28 (pokeable); callee return (target 0x8309010, site 0x8306960); callee return (target 0x8306388, site 0x830697c); memory content (seeded, address not constant); callee return (target 0x8306388, site 0x83069ba); callee return (target 0x8306388, site 0x83069f6); callee return (target 0x8306388, site 0x8306a62); callee return (target 0x8306388, site 0x8306aa6)"
+   ],
+   "cases": []
+  },
+  "0x08306ac8": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08306ad2": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08306afc": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08306bae": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306b52: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "edge 0x08306984: provenance unk not steerable; edge 0x08306a22: provenance unk not steerable; edge 0x08306a2c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306a7c: provenance unk not steerable; edge 0x08306b80: provenance unk not steerable; edge 0x08306ba6: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x83079c8, site 0x8306924); memory content at 0x14247c28 (pokeable); callee return (target 0x8309010, site 0x8306960); callee return (target 0x8306388, site 0x830697c); memory content (seeded, address not constant); callee return (target 0x8306388, site 0x83069ba); callee return (target 0x8306388, site 0x83069f6); callee return (target 0x8306388, site 0x8306a62); unknown provenance"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91010,
+   "zero_ram": false,
+   "pokes": {
+    "0x14208d8c": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x14208df0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x14247c28": "01000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fa8": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c00030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x083079c8": [
+     805355520
+    ],
+    "0x083079d8": [
+     805355552
+    ],
+    "0x081cb170": [
+     0
+    ]
+   },
+   "target_block": "0x08306a18",
+   "condition_chain": [
+    {
+     "block": "0x08306910",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x0830694a",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 0,
+     "tested": [
+      "('fld', ('addr', 337935400), (), 0)",
+      "('ptr', ('addr', 337935400), (0,), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=0"
+    },
+    {
+     "block": "0x08306a10",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 0,
+     "tested": [
+      "('call', 136098160, 137390608)",
+      "('ptr', ('call', 136098160, 137390608), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=0"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x0830694a",
+     "channel": "('poke', 337935400, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08306a10",
+     "channel": "('plan', 136098160)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08306904",
+    "0x08306910",
+    "0x08306944",
+    "0x0830694a",
+    "0x08306a10",
+    "0x08306a18"
+   ]
+  }
+ ],
+ "confirming_runs": 55
+}

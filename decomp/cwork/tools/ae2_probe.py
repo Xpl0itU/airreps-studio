@@ -220,12 +220,16 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     # completed IT block cannot predicate off the first
     # instruction of a successor translation block.
     it_guard = itstate_fix.make_guard(code, addr)
+    # Task EG: abstraction re-entry guard (itstate_fix).
+    _arrival = itstate_fix.ArrivalTracker()
 
     def chook(uc, address, size, _):
         if span_lo <= address < span_hi and \
-                address not in _callees:
+                (address not in _callees or
+                 not _arrival.is_call_arrival(uc, address)):
             if it_guard is not None:
                 it_guard(uc, address)
+            _arrival.note(address)
             return
         if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return

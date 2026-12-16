@@ -92,6 +92,69 @@ def it_arm_addresses(code: bytes, addr: int) -> frozenset:
         return frozenset()
 
 
+class ArrivalTracker:
+    """Task EG: callee-abstraction re-entry guard.
+
+    The runners abstract an external call target (a
+    "callee" address) by forcing PC <- LR whenever the
+    hook visits it. That is sound for a genuine call
+    arrival, but a callee address can also be reached by
+    fall-through or by RETURN: when an abstracted call's
+    return address is itself a callee entry (a compiled
+    candidate whose `bl` to callee X happens to sit at
+    callee Y's address minus 4 — the layout coincidence
+    proven on 0x081e80fc, RESULTS-EG), the abstraction
+    fires again with the same stale LR and PC <- LR
+    loops forever: the candidate "never returns" and
+    the verdict is a harness artefact, not a divergence.
+
+    The tracker records the previously executed PC; an
+    in-window callee visit is a call arrival only when
+    the previous instruction was a call (bl / blx) whose
+    target is the visited address. Any other in-window
+    arrival at a callee address executes the window's
+    own instruction there. Out-of-window arrivals keep
+    the established semantics (always abstracted).
+    """
+
+    def __init__(self):
+        self.prev = None
+        self._md = None
+
+    def note(self, address):
+        self.prev = address
+
+    def is_call_arrival(self, uc, address):
+        if self.prev is None:
+            return False
+        if self._md is None:
+            from capstone import Cs, CS_ARCH_ARM, \
+                CS_MODE_THUMB, CS_MODE_MCLASS
+            md = Cs(CS_ARCH_ARM, CS_MODE_THUMB |
+                    CS_MODE_MCLASS)
+            md.detail = True
+            self._md = md
+        try:
+            raw = uc.mem_read(self.prev & ~1, 4)
+            insn = next(self._md.disasm(bytes(raw),
+                                        self.prev & ~1))
+        except Exception:
+            return True  # undecodable: old behaviour
+        m = insn.mnemonic.replace(".w", "")
+        if m == "bl":
+            return bool(insn.operands) and \
+                insn.operands[0].type == 2 and \
+                (insn.operands[0].imm & ~1) == address
+        if m == "blx":
+            if insn.operands and insn.operands[0].type == 2:
+                return (insn.operands[0].imm & ~1) == address
+            # register-indirect: a taken call lands on the
+            # register value; a not-taken predicated call
+            # falls through to prev + size.
+            return address != (self.prev & ~1) + insn.size
+        return False
+
+
 def make_guard(code: bytes, addr: int):
     """Return guard(uc, address) for a runner's code hook,
     or None if the span has no IT blocks (guard inert —

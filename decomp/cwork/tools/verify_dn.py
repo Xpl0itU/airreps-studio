@@ -144,14 +144,18 @@ def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     _callees = callees or ()
     # Task EA: ITSTATE-residue guard (see itstate_fix.py).
     it_guard = itstate_fix.make_guard(code, addr)
+    # Task EG: abstraction re-entry guard (itstate_fix).
+    _arrival = itstate_fix.ArrivalTracker()
 
     def chook(uc, address, sz, _):
         if span_lo <= address < span_hi and \
-                address not in _callees:
+                (address not in _callees or
+                 not _arrival.is_call_arrival(uc, address)):
             if it_guard is not None:
                 it_guard(uc, address)
             if hit is not None:
                 hit.add(address)
+            _arrival.note(address)
             return
         if ae2.VMA_SENTINEL <= address < ae2.VMA_SENTINEL + ae2.PAGE:
             return

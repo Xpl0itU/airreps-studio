@@ -1444,8 +1444,18 @@ class Sim:
         src.append(f"    uint8_t _frame[{FRAME_PAD * 2}];")
         # volatile loop: a {0} initialiser synthesises a memset
         # call, which the VMA link cannot bind.
+        # Task EG: only the function's own frame extent
+        # (_frame[0, FRAME_PAD)) is zeroed. The region at and
+        # above FRAME_PAD models caller memory (the incoming
+        # stack arguments): the original never zeroes it --
+        # the harness window supplies zeros there, or the
+        # caller's poked values under frame-base alignment
+        # (RESULTS-EG, the 0x082eca14 audit: the candidate
+        # read its argH slot as 0 on every steering case
+        # because the old full-array zeroing clobbered the
+        # modelled argument area).
         src.append("    for (volatile uint8_t *_p = _frame; "
-                   "_p < _frame + sizeof(_frame); _p++) *_p = 0;")
+                   f"_p < _frame + {FRAME_PAD}; _p++) *_p = 0;")
         src.append("    (void)_frame; (void)lr_;")
         src.append(f"    goto L{fn.addr:08x};")
         for lines in blocks_out:

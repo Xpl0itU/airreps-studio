@@ -96,6 +96,16 @@ ENV_ADVANCE = {"0x0834328e": (0, 0x18, 1 << 22)}
 # rule stays off everywhere else.
 RELATIVIZE = set()
 
+# Task EG: records adjudicated under frame-base alignment
+# (directed corpora only): the candidate's compiled frame
+# is larger than the render model's, so caller-placed
+# stack arguments land inside the candidate's zeroed
+# _frame at a constant displacement; the candidate runs
+# with its stack base shifted by the declared delta so
+# the argument addresses coincide (RESULTS-EG, the
+# 0x082eca14 audit). Explicit per-record, like RELATIVIZE.
+SP_SHIFT = {}
+
 # Records whose bespoke corpus is seed-mined (item 4): a
 # deterministic random search over the standard corpus's
 # register families, keeping the cases that cover new blocks
@@ -205,7 +215,10 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
     md.detail = True
     fn = gen_band.Func(addr, span, md, lo=lo)
     rel = addr_s in RELATIVIZE
+    sps = SP_SHIFT.get(addr_s, 0)
     out = {"address": addr_s, "span": span}
+    if sps:
+        out["sp_shift"] = sps
     # Task EB: the original's external call targets (bl/blx
     # immediates outside the span). The runners abstract
     # these even when a longer compiled candidate's window
@@ -255,7 +268,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         vdn.frame_deltas_used.clear()
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, cases, cap=cap, lo=lo,
-            relativize_frame=rel, callees=callees)
+            relativize_frame=rel, callees=callees,
+            cand_sp_shift=sps)
         out[name] = {"compared": comp, "fail": fail}
         if rel and vdn.frame_deltas_used:
             out[name]["frame_deltas"] = sorted(
@@ -279,7 +293,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         vdn.frame_deltas_used.clear()
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, BUILDERS[addr_s](), cap=cap, lo=lo,
-            relativize_frame=rel, callees=callees)
+            relativize_frame=rel, callees=callees,
+            cand_sp_shift=sps)
         out["bespoke"] = {"compared": comp, "fail": fail}
         if rel and vdn.frame_deltas_used:
             out["bespoke"]["frame_deltas"] = sorted(

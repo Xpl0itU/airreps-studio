@@ -1,0 +1,385 @@
+{
+ "address": "0x08246728",
+ "span": 614,
+ "lo": null,
+ "targets": {
+  "0x082467ee": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0824683a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x0824683e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08246846": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x0824685a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08246862": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08246866": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08246874": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246862: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x0824687a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable; edge 0x08246846: no satisfying assignment; edge 0x0824685a: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x0824687e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08246880": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x0824688a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246880: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246880: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08246890": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082468b2": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082468b8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x082468c8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment; edge 0x0824683e: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x082468ce": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x082468d2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246880: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246880: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x082468de": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082468e4": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082468ea": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082468f4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082468fa": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246900": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246906": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08246910": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08246918": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0824691e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0824693c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246944": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0824694a": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0824694e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08246952": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0824695a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0824695e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08246962": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0824696e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08246976": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0824697e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "edge 0x082467e2: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082467f4: no satisfying assignment; edge 0x08246830: no satisfying assignment",
+    "fallback (CA tag provenance): memory content at 0x1423abf4 (pokeable); constant-folded condition; memory content (seeded, address not constant); memory content at 0x1423a67c (pokeable); memory content at 0x1423abf9 (pokeable); memory content at 0x1423a69b (pokeable); unknown provenance; memory content at 0x1423abfe (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246984": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 207
+}

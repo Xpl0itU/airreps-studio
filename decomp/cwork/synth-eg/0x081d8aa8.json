@@ -1,0 +1,572 @@
+{
+ "address": "0x081d8aa8",
+ "span": 618,
+ "lo": null,
+ "targets": {
+  "0x081d8ae2": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91001
+   ]
+  },
+  "0x081d8ae6": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91002
+   ]
+  },
+  "0x081d8aec": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91003
+   ]
+  },
+  "0x081d8b20": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x081d8b24": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8b6a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r2"
+   ],
+   "cases": []
+  },
+  "0x081d8b80": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r2"
+   ],
+   "cases": []
+  },
+  "0x081d8bf0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8ccc: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8ccc: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8bf6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8c70: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8c70: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8bfa": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r2"
+   ],
+   "cases": []
+  },
+  "0x081d8c1c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8c24": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8c28": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8c3e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8c4c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side; edge 0x081d8c24: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8c54": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x081d8c58": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8c60": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8c64": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8c70": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8cc0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8c70: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8c70: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3; memory content at 0x1420a162 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x081d8ccc": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8cda": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8ccc: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8ccc: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8ce6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c1c: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8cec": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8ccc: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8ccc: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3"
+   ],
+   "cases": []
+  },
+  "0x081d8cf0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8d00": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment",
+    "edge 0x081d8aec: no satisfying assignment",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081d8d0e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8c70: provenance unk not steerable",
+    "edge 0x081d8aec: no satisfying assignment; edge 0x081d8c58: reg-reg comparison solved by fixing one side; edge 0x081d8c60: reg-reg comparison solved by fixing one side; edge 0x081d8c64: provenance unk not steerable; edge 0x081d8c70: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r1; constant-folded condition; unknown provenance; memory content (seeded, address not constant); argument r3; memory content at 0x1420a162 (pokeable)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805306624,
+    0,
+    1,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91001,
+   "zero_ram": false,
+   "pokes": {
+    "0x1420a14e": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007dc8": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x081d8ae2",
+   "condition_chain": [
+    {
+     "block": "0x081d8aa8",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": 3,
+     "tested": [
+      "('arg', 1)",
+      "('ptr', ('arg', 1), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ls imm=3"
+    },
+    {
+     "block": "0x081d8ad4",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": 1,
+     "tested": [
+      "('drv', ('arg', 2), 'add', 4294967295)",
+      "('ptr', ('arg', 2), (), -1)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ls imm=1"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x081d8aa8",
+     "channel": "('arg', 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x081d8ad4",
+     "channel": "('arg', 2)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x081d8aa8",
+    "0x081d8acc",
+    "0x081d8ad4",
+    "0x081d8ae2",
+    "0x081d8aec",
+    "0x081d8b20",
+    "0x081d8b24",
+    "0x081d8b6a",
+    "0x081d8b80",
+    "0x081d8bf0",
+    "0x081d8bf6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    0,
+    1,
+    128,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91002,
+   "zero_ram": false,
+   "pokes": {
+    "0x1420a14e": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007dc8": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x081d8ae6",
+   "condition_chain": [
+    {
+     "block": "0x081d8aa8",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": 3,
+     "tested": [
+      "('arg', 1)",
+      "('ptr', ('arg', 1), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ls imm=3"
+    },
+    {
+     "block": "0x081d8ad4",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": 1,
+     "tested": [
+      "('drv', ('arg', 2), 'add', 4294967295)",
+      "('ptr', ('arg', 2), (), -1)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ls imm=1"
+    },
+    {
+     "block": "0x081d8ae2",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 24,
+     "tested": [
+      "('arg', 3)",
+      "('ptr', ('arg', 3), (), 0)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=24"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x081d8aa8",
+     "channel": "('arg', 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x081d8ad4",
+     "channel": "('arg', 2)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x081d8ae2",
+     "channel": "('arg', 3)",
+     "value": 128
+    }
+   ],
+   "hit_blocks": [
+    "0x081d8aa8",
+    "0x081d8ac2",
+    "0x081d8acc",
+    "0x081d8ad4",
+    "0x081d8ae2",
+    "0x081d8ae6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    0,
+    1,
+    0,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91003,
+   "zero_ram": false,
+   "pokes": {
+    "0x1420a14e": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007dc8": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x081d8aec",
+   "condition_chain": [
+    {
+     "block": "0x081d8aa8",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": 3,
+     "tested": [
+      "('arg', 1)",
+      "('ptr', ('arg', 1), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ls imm=3"
+    },
+    {
+     "block": "0x081d8ad4",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": 1,
+     "tested": [
+      "('drv', ('arg', 2), 'add', 4294967295)",
+      "('ptr', ('arg', 2), (), -1)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ls imm=1"
+    },
+    {
+     "block": "0x081d8ae2",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 24,
+     "tested": [
+      "('arg', 3)",
+      "('ptr', ('arg', 3), (), 0)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=24"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x081d8aa8",
+     "channel": "('arg', 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x081d8ad4",
+     "channel": "('arg', 2)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x081d8ae2",
+     "channel": "('arg', 3)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x081d8aa8",
+    "0x081d8acc",
+    "0x081d8ad4",
+    "0x081d8ae2",
+    "0x081d8aec",
+    "0x081d8b20",
+    "0x081d8b24",
+    "0x081d8b6a",
+    "0x081d8b80",
+    "0x081d8bf0",
+    "0x081d8bf6"
+   ]
+  }
+ ],
+ "confirming_runs": 228
+}

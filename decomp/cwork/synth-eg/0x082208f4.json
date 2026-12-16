@@ -1,0 +1,2447 @@
+{
+ "address": "0x082208f4",
+ "span": 738,
+ "lo": null,
+ "targets": {
+  "0x08220960": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91001
+   ]
+  },
+  "0x0822096e": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91002
+   ]
+  },
+  "0x0822099e": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91003
+   ]
+  },
+  "0x082209b6": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91004
+   ]
+  },
+  "0x082209ba": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91005
+   ]
+  },
+  "0x082209c0": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91006
+   ]
+  },
+  "0x082209cc": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91007
+   ]
+  },
+  "0x082209ce": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91008
+   ]
+  },
+  "0x082209d2": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91009
+   ]
+  },
+  "0x082209dc": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91010
+   ]
+  },
+  "0x082209e4": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91011
+   ]
+  },
+  "0x08220a0e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08220a66": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08220a6c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220a72": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220a8a": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": [
+    91054
+   ]
+  },
+  "0x08220a90": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08220aa6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08220aae": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": [
+    91079
+   ]
+  },
+  "0x08220ab4": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": [
+    91086
+   ]
+  },
+  "0x08220ab8": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": [
+    91093
+   ]
+  },
+  "0x08220ac4": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+   ],
+   "cases": [
+    91100
+   ]
+  },
+  "0x08220ace": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x08220ad8": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91110
+   ]
+  },
+  "0x08220ae6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08220afe": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b22": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b4c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b4e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b52": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b58": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b62": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+   ],
+   "cases": [
+    91180
+   ]
+  },
+  "0x08220b6c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220b72": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+   ],
+   "cases": []
+  },
+  "0x08220bae": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+   ],
+   "cases": [
+    91205
+   ]
+  },
+  "0x08220bc6": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "edge 0x082209e4: no satisfying assignment; edge 0x08220a8a: no satisfying assignment; edge 0x08220aae: no satisfying assignment; edge 0x08220a66: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+   ],
+   "cases": [
+    91212
+   ]
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91001,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     0
+    ],
+    "0x08220054": [
+     1
+    ]
+   },
+   "target_block": "0x08220960",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220954",
+     "channel": "('plan', 137402416)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220960",
+    "0x0822096e"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91002,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     0
+    ],
+    "0x08220054": [
+     1
+    ]
+   },
+   "target_block": "0x0822096e",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220954",
+     "channel": "('plan', 137402416)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220960",
+    "0x0822096e"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91003,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x0822099e",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x0822096e",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209ba",
+    "0x082209c0",
+    "0x082209cc",
+    "0x082209ce"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91004,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209b6",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x0822096e",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209b6",
+    "0x082209ba",
+    "0x082209c0"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91005,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209ba",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x0822096e",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209b6",
+    "0x082209ba",
+    "0x082209c0"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91006,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209c0",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x0822096e",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209b6",
+    "0x082209ba",
+    "0x082209c0"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91007,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209cc",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x0822096e",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209ba",
+    "0x082209c0",
+    "0x082209cc",
+    "0x082209ce"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91008,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209ce",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    },
+    {
+     "block": "0x082209cc",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x082209cc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x0822096e",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209ba",
+    "0x082209c0",
+    "0x082209cc",
+    "0x082209ce"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91009,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209d2",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    },
+    {
+     "block": "0x082209cc",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209cc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220bae"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91010,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209dc",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    },
+    {
+     "block": "0x082209cc",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209cc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220bae"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91011,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x082209e4",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    },
+    {
+     "block": "0x082209cc",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x082209dc",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp ls imm=None"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209cc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209dc",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x082209dc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220bae"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91054,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x08220a8a",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220a8a[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91079,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x08220aae",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220aae[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91086,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x08220ab4",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220ab4[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91093,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ],
+    "0x083056a8": [
+     0
+    ]
+   },
+   "target_block": "0x08220ab8",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220ab8[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x083056a8)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91100,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ],
+    "0x083056a8": [
+     0
+    ]
+   },
+   "target_block": "0x08220ac4",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220ac4[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x083056a8)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805355520,
+    805355552,
+    805355584,
+    805355696,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91110,
+   "zero_ram": false,
+   "pokes": {
+    "0x20007f70": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08220334": [
+     805355760
+    ],
+    "0x08309830": [
+     805355792
+    ],
+    "0x08220054": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ]
+   },
+   "target_block": "0x08220ad8",
+   "condition_chain": [
+    {
+     "block": "0x082208f4",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220954",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08220972",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x0822099e",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 3,
+     "cc_name": "cs",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp cs imm=None"
+    },
+    {
+     "block": "0x082209cc",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x082209dc",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 10,
+     "cc_name": "ls",
+     "imm": null,
+     "tested": [
+      "('fld', ('call', 137402416, 136448344), (), 8)",
+      "('ptr', ('call', 137402416, 136448344), (8,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [
+      "('fld', ('arg', 3), (), 0)",
+      "('fld', ('stk',), (), -76)",
+      "('ptr', ('arg', 3), (0,), 0)",
+      "('ptr', ('stk',), (-76,), 0)"
+     ],
+     "condition": "cmp ls imm=None"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082208f4",
+     "channel": "('plan', 136446036)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08220972",
+     "channel": "('plan', 136447948)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x0822099e",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209cc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209dc",
+     "channel": "('seed', ('arg', 3), (), 0, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082209dc",
+     "channel": "('seed', ('call', 137402416, 136448344), (), 8, 1)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x08220ad8"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91180,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ],
+    "0x083056a8": [
+     0
+    ]
+   },
+   "target_block": "0x08220b62",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220b62[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x083056a8)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91205,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ],
+    "0x083056a8": [
+     0
+    ]
+   },
+   "target_block": "0x08220bae",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220bae[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x083056a8)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91212,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x08220054": [
+     1
+    ],
+    "0x08309830": [
+     1
+    ],
+    "0x082207cc": [
+     0
+    ],
+    "0x083056a8": [
+     0
+    ]
+   },
+   "target_block": "0x08220bc6",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8220bc6[0]",
+     "gating": "callee return (target 0x8220054, site 0x8220940); callee return (target 0x8309830, site 0x8220958); callee return (target 0x82207cc, site 0x8220984); memory content (seeded, address not constant); unknown provenance; callee return (target 0x83056a8, site 0x8220aec); constant-folded condition"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('plan', 0x08220054)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x082207cc)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x083056a8)",
+     "value": 0
+    },
+    {
+     "channel": "('plan', 0x08309830)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082208f4",
+    "0x0822094e",
+    "0x08220954",
+    "0x08220972",
+    "0x0822099e",
+    "0x082209cc",
+    "0x082209d2",
+    "0x082209dc",
+    "0x082209e4",
+    "0x08220a8a",
+    "0x08220aae",
+    "0x08220ab4",
+    "0x08220ab8",
+    "0x08220ac4",
+    "0x08220b62",
+    "0x08220bae",
+    "0x08220bc6"
+   ]
+  }
+ ],
+ "confirming_runs": 212
+}

@@ -1,0 +1,426 @@
+{
+ "address": "0x081e87d8",
+ "span": 614,
+ "lo": null,
+ "targets": {
+  "0x081e8840": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8850": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x081e8884": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e888c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x081e889e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88a4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88ae": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88c2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e88ae: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e88ae: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88c8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88d2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88e6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88ea": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable; edge 0x081e8956: reg-reg comparison solved by fixing one side; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable; edge 0x081e8956: reg-reg comparison solved by fixing one side; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e88fc": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8900": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8928": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e894c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e894e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89ce: reg-reg comparison solved by fixing one side",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89ce: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8954": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8956": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e88a4: provenance unk not steerable; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e88e6: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e896c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8976": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e897e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e896c: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8988": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e899c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8836: provenance unk not steerable; edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e89a0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable; edge 0x081e89b4: reg-reg comparison solved by fixing one side; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable; edge 0x081e89b4: reg-reg comparison solved by fixing one side; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e89b4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e899c: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e89ca": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e89ce": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x081e8a10": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89e0: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89e0: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89e0: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e887e: no satisfying assignment; edge 0x081e88fc: known-constant side but the other side is not steerable; edge 0x081e8900: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89e0: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89e0: known-constant side but the other side is not steerable",
+    "edge 0x081e8824: reg-reg comparison solved by fixing one side; edge 0x081e8878: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x081e889e: no satisfying assignment; edge 0x081e890a: known-constant side but the other side is not steerable; edge 0x081e8924: known-constant side but the other side is not steerable; edge 0x081e89e0: known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): unknown provenance; constant-folded condition; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 261
+}

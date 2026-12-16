@@ -44,7 +44,7 @@ uint32_t func_08295124(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
     uintptr_t _ea = 0; (void)_ea;
     int fN = 0, fZ = 0, fC = 0, fV = 0;
     uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + sizeof(_frame); _p++) *_p = 0;
+    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
     (void)_frame; (void)lr_;
     goto L08295124;
 L08295124:

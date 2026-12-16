@@ -1,0 +1,317 @@
+{
+ "address": "0x082c61cc",
+ "span": 686,
+ "lo": null,
+ "targets": {
+  "0x082c623e": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91002
+   ]
+  },
+  "0x082c6294": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91007
+   ]
+  },
+  "0x082c62b6": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c62c2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c62f0": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c62f6": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c62fe": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c6306": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c6320": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "combination space exhausted; last divergence at 0x082c62ae",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); callee return (target 0x82abd14, site 0x82c62ba)"
+   ],
+   "cases": []
+  },
+  "0x082c63a2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c6388",
+    "combination space exhausted; last divergence at 0x082c6388",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c63a6": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c63c2",
+    "combination space exhausted; last divergence at 0x082c63c2",
+    "combination space exhausted; last divergence at 0x082c6388",
+    "combination space exhausted; last divergence at 0x082c6388",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c63c2": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x082c61e4",
+    "combination space exhausted; last divergence at 0x082c61e4",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082c63cc": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c63f6": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c6408": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c6422": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  },
+  "0x082c6432": {
+   "status": "not-attempted",
+   "notes": [
+    "confirming-run budget (260) exhausted"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805356240,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91002,
+   "zero_ram": false,
+   "pokes": {
+    "0x142423d0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x14242dcc": "00c0003000000000000000000000000000000000000000000000000000000000",
+    "0x20007fe0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b0c20030000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082abd14": [
+     805356304
+    ]
+   },
+   "target_block": "0x082c623e",
+   "condition_chain": [
+    {
+     "block": "0x082c61cc",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 9,
+     "cc_name": "hi",
+     "imm": 14,
+     "tested": [
+      "('fld', ('arg', 0), (), 0)",
+      "('ptr', ('arg', 0), (0,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp hi imm=14"
+    },
+    {
+     "block": "0x082c6236",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 1,
+     "tested": [
+      "('fld', ('addr', 337915340), (0,), 552)",
+      "('ptr', ('addr', 337915340), (0, 552), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=1"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082c61cc",
+     "channel": "('seed', ('arg', 0), (), 0, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082c6236",
+     "channel": "('seed', ('addr', 337915340), (0,), 552, 1)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x082c61cc",
+    "0x082c61e4",
+    "0x082c6236",
+    "0x082c623e",
+    "0x082c625c",
+    "0x082c6272"
+   ]
+  },
+  {
+   "regs": [
+    805356240,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91007,
+   "zero_ram": false,
+   "pokes": {
+    "0x142423d0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x14242dcc": "00c0003000000000000000000000000000000000000000000000000000000000",
+    "0x20007fe0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b0c20030000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082abd14": [
+     805356304
+    ]
+   },
+   "target_block": "0x082c6294",
+   "condition_chain": [
+    {
+     "block": "0x082c61cc",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 9,
+     "cc_name": "hi",
+     "imm": 14,
+     "tested": [
+      "('fld', ('arg', 0), (), 0)",
+      "('ptr', ('arg', 0), (0,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp hi imm=14"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082c61cc",
+     "channel": "('seed', ('arg', 0), (), 0, 1)",
+     "value": 4
+    }
+   ],
+   "hit_blocks": [
+    "0x082c61cc",
+    "0x082c61e4",
+    "0x082c622c",
+    "0x082c6232",
+    "0x082c6272",
+    "0x082c6294",
+    "0x082c62aa"
+   ]
+  }
+ ],
+ "confirming_runs": 277
+}

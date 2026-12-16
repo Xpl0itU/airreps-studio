@@ -1,0 +1,206 @@
+{
+ "0x081e30bc": {
+  "address": "0x081e30bc",
+  "span": 24,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "4/4",
+  "uncovered": [],
+  "sweep_unchanged": true,
+  "sweep_why": "max _frame offset 1024"
+ },
+ "0x082331d8": {
+  "address": "0x082331d8",
+  "span": 14,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "sweep_unchanged": true,
+  "sweep_why": "max _frame offset 1024"
+ },
+ "0x08274ccc": {
+  "address": "0x08274ccc",
+  "span": 86,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "6/6",
+  "uncovered": [],
+  "sweep_unchanged": true,
+  "sweep_why": "max _frame offset 1024"
+ },
+ "0x08282e60": {
+  "address": "0x08282e60",
+  "span": 176,
+  "std": "PASS",
+  "std_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 125,
+  "gen": {
+   "compared": 144,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 95,
+   "fail": null
+  },
+  "blocks": "16/16",
+  "uncovered": [],
+  "sweep_unchanged": true,
+  "sweep_why": "max _frame offset 1024"
+ },
+ "0x0828a434": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1256"
+ },
+ "0x0828a4e4": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1098"
+ },
+ "0x0828a4f8": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a510": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a51a": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a532": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a53c": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a546": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a550": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a55a": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1100"
+ },
+ "0x0828a56c": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1100"
+ },
+ "0x0828a57e": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a588": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a5a0": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a5b8": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a5d0": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a5da": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1097"
+ },
+ "0x0828a61e": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a636": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1099"
+ },
+ "0x0828a64e": {
+  "sweep_unchanged": true,
+  "sweep_note": "sub-entry of unit 0x0828a3dc; covered by the unit re-run in this file (key 0x0828a3dc)",
+  "sweep_why": "max _frame offset 1092"
+ },
+ "0x0828a3dc": {
+  "address": "0x0828a3dc",
+  "span": 2256,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 94,
+   "fail": null
+  },
+  "blocks": "131/131",
+  "uncovered": [],
+  "sweep_unchanged": true,
+  "sweep_why": "enclosing unit of the 25 sub-entry records in population A"
+ }
+}

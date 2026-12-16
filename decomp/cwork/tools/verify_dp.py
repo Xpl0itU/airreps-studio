@@ -124,14 +124,18 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     _callees = callees or ()
     # Task EA: ITSTATE-residue guard (see itstate_fix.py).
     it_guard = itstate_fix.make_guard(code, addr)
+    # Task EG: abstraction re-entry guard (itstate_fix).
+    _arrival = itstate_fix.ArrivalTracker()
 
     def chook(uc, address, sz, _):
         total[0] += 1
         if span_lo <= address < span_hi and \
-                address not in _callees:
+                (address not in _callees or
+                 not _arrival.is_call_arrival(uc, address)):
             if it_guard is not None:
                 it_guard(uc, address)
             visits[address] += 1
+            _arrival.note(address)
             return
         if ae2.VMA_SENTINEL <= address < ae2.VMA_SENTINEL + ae2.PAGE:
             return
@@ -184,7 +188,7 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                pokes=None, call_model=None, hit=None, cap=40000,
-               lo=None, env_advance=None, callees=None):
+               lo=None, env_advance=None, callees=None, sp_shift=0):
     """vdn.dn_run twin with a configurable instruction cap.
     Task DP item 1 root cause: DO's 'candidate did not return'
     cases are cap artefacts — the originals return at
@@ -263,14 +267,18 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     _callees = callees or ()
     # Task EA: ITSTATE-residue guard (see itstate_fix.py).
     it_guard = itstate_fix.make_guard(code, addr)
+    # Task EG: abstraction re-entry guard (itstate_fix).
+    _arrival = itstate_fix.ArrivalTracker()
 
     def chook(uc, address, sz, _):
         if span_lo <= address < span_hi and \
-                address not in _callees:
+                (address not in _callees or
+                 not _arrival.is_call_arrival(uc, address)):
             if it_guard is not None:
                 it_guard(uc, address)
             if hit is not None:
                 hit.add(address)
+            _arrival.note(address)
             return
         if ae2.VMA_SENTINEL <= address < ae2.VMA_SENTINEL + ae2.PAGE:
             return
@@ -323,7 +331,7 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
         uc.hook_add(UC_HOOK_MEM_READ, ahook)
     for rid, val in zip(reg_ids, regs_in):
         uc.reg_write(rid, val)
-    uc.reg_write(UC_ARM_REG_SP, ae2.VMA_STACK + 0x8000)
+    uc.reg_write(UC_ARM_REG_SP, ae2.VMA_STACK + 0x8000 + sp_shift)
     uc.reg_write(UC_ARM_REG_LR, ae2.VMA_SENTINEL | 1)
     try:
         uc.emu_start(addr | 1, ae2.VMA_SENTINEL, count=cap)
@@ -348,7 +356,8 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
 
 def directed_run_cap(orig, cand, addr, cases, cap=300000,
                      returns_value=True, lo=None,
-                     relativize_frame=False, callees=None):
+                     relativize_frame=False, callees=None,
+                     cand_sp_shift=0):
     hit = set()
     compared = 0
     for idx, cs in enumerate(cases):
@@ -359,10 +368,17 @@ def directed_run_cap(orig, cand, addr, cases, cap=300000,
         if o is None:
             continue
         c, ce, _ = dn_run_cap(cand, addr, cs["regs"], cap=cap, lo=lo,
-                              callees=callees, **kw)
+                              callees=callees, sp_shift=cand_sp_shift,
+                              **kw)
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit
+        if cand_sp_shift:
+            # Task EG frame-base alignment: the candidate ran
+            # with its stack base shifted by the declared
+            # frame delta; normalise its final SP back to
+            # the caller's frame before comparing.
+            c = (c[0], c[1] - cand_sp_shift, c[2])
         why = vdn.compare(o, c, returns_value,
                           relativize_frame=relativize_frame)
         if why:
