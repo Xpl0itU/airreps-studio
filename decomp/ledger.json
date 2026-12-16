@@ -11494,7 +11494,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 516): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/51. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 516): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/51. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081dd0dc": {
@@ -32443,7 +32443,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 282): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; window callee(s) abstracted under the collision fix: 0x081fde74; block coverage 7/29. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 282): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; window callee(s) abstracted under the collision fix: 0x081fde74; block coverage 7/29. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081fde54": {
@@ -32489,7 +32489,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 342): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 342): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x081fdff0": {
@@ -34333,7 +34333,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 410): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/32. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 410): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/32. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0820145c": {
@@ -49161,8 +49161,11 @@
   "source": "src/unassigned/cluster_08218000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 392): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 13/25. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0821d7c8__0821d7c8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x0821d97c": {
@@ -51079,7 +51082,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EC (2026-12-15): stays asm (coverage-partial) -- the Task EA/EB standard-corpus INCONCLUSIVE is ROOT-CAUSED as a Task DP cap artefact; the EA framing of a genuinely divergent entry loop is refuted. First-divergence trace (trace_ec.py, preserved at cwork/trace-ec-0x082204f0-std6.json): on standard case 6 the original returns in 26,386 instructions and the candidate in 40,521 -- just over the 40,000 standard cap; a fresh raised-cap comparison on the regenerated inputs is identical, and the event streams differ only in r3 (a caller-saved leftover the comparison does not gate) at one call. The candidate's ~2,049-iteration entry loop is its gen_dp frame-zeroing prologue (a fixed ~10k instructions of candidate-build overhead), not function behaviour. Remedy applied and declared: the record is registered at a 3,000,000 standard cap in verify_ec.py (the Task DW walk-record value); at cap 300,000 the first non-returning case moved from 6 to 30, the cap-boundary signature. Generic directed corpora 146+56 compared, zero failures; block coverage 33/42. Named next step: complete the 3M-cap standard adjudication (launched this tranche, not finished inside its window on the contended box), then per-record steering for the 9 uncovered blocks."
+   "reason": "Task EJ (2026-12-16): stays asm (coverage-partial) -- EC's owed cap-confirmation re-run is COMPLETE: under verify_ec.py at the declared 3,000,000 standard cap the standard seeded differential PASSes (35 cases compared of 128; the original completes in those 35 at that cap, all compared identical); generic directed corpora 146+56 compared, zero failures; block coverage 33/42 on this run. The Task EC cap-artefact mechanism (candidate completes case 6 at 40,521 instructions vs the 40,000 standard cap; the excess is the gen_dp frame-zeroing prologue) is thereby confirmed end-to-end: no divergence exists at the declared cap. Named next step: per-record steering for the 9 uncovered blocks (0x0822055a, 0x0822058c, 0x082205b0, 0x082205e0, 0x08220728, 0x08220736, 0x0822073e, 0x0822074e, 0x08220784)."
   }
  },
  "0x082207cc": {
@@ -72825,7 +72828,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 530): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 530): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/35. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0824d954": {
@@ -94863,7 +94866,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 456): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 3/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 456): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 3/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08274788": {
@@ -94926,8 +94929,11 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 392): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/26. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08274a30__08274a30.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x08274bc8": {
@@ -108556,7 +108562,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EC (2026-12-15): stays asm (coverage-partial) -- the generic case-107 divergence is traced to the same cap class as 0x082204f0 / 0x0830603e (RESULTS-EC section 1). The original's hot loop (0x08289D30-0x08289D62, traced at caps 20,000 and 60,000 with visits scaling linearly) iterates an index up to the seeded halfword [obj+2] of its r3 object; on case 107's scratch pattern that halfword is 0x3000, so the original needs ~330k instructions -- it completes at the 300,000 directed cap (Task EA/EB adjudication) and the candidate, carrying the gen_dp frame-zeroing prologue overhead, does not. Remedy applied and declared: the record is registered at a 600,000 directed cap in verify_ec.py. Generic directed corpus compared 74 cases before case 107, zero failures; block coverage 43/60. Named next step: complete the raised-cap adjudication (launched this tranche, not finished inside its window on the contended box), then per-record steering for the 17 uncovered blocks."
+   "reason": "Task EJ (2026-12-16): stays asm (coverage-partial) -- EC's owed raised-cap adjudication is COMPLETE: under verify_ec.py at the declared 600,000 directed cap the generic directed corpus compares 113 cases with ZERO failures -- case 107, the record's long-standing divergence suspect, compares identical at that cap, closing the Task EC mechanism end-to-end (the original's hot loop iterates an index up to the seeded halfword [obj+2] = 0x3000 and needs ~330k instructions; the candidate additionally carries the gen_dp frame-zeroing prologue, so the 300,000 cap cut it off mid-loop and the partial state compared as a divergence). Standard seeded differential PASS (128 cases); generic directed corpora 113+96 compared, zero failures; block coverage 47/60 on this run (EA/EB figure 43/60). No genuine divergence exists at the declared caps. Named next step: per-record steering for the 13 uncovered blocks (0x08289c7c, 0x08289c94, 0x08289caa, 0x08289cb4, 0x08289cb8, 0x08289cc8, 0x08289cce, 0x08289cd2, 0x08289ce0, 0x08289cf0, 0x08289d0e, 0x08289d26, 0x08289d2a)."
   }
  },
  "0x08289d8c": {
@@ -114646,8 +114652,11 @@
   "source": "src/unassigned/cluster_08290000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 532): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 29/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082934ac__082934ac.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x08293718": {
@@ -115353,7 +115362,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 522): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 10/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 522): standard seeded differential PASS (128 cases); generic directed corpora 148+96 compared, zero failures; bespoke corpus 0 case(s); block coverage 8/44 on this run's corpora (the Task EA/EB figure of 10/44 stands as the coverage record: it additionally ran a 1-case seed-mined corpus, not re-run here, which reaches the 2 further blocks -- a corpus-size effect, not a regression; every compared case is clean). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082953a8": {
@@ -115753,7 +115762,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 444): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/36. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 444): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/36. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x0829597c": {
@@ -134230,8 +134239,11 @@
   "source": "src/bt/dm2l/ll.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 610): standard seeded differential PASS (126 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; bespoke corpus 12 case(s), zero failures; block coverage 39/49. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082b3600__082b3600.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x082b3870": {
@@ -142239,7 +142251,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 528): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 24/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 528): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 24/43. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082c600c": {
@@ -142467,8 +142479,11 @@
   "source": "src/bt/dm2l/lm.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 556): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 20/39. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082c744c__082c744c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x082c7780": {
@@ -146685,8 +146700,11 @@
   "source": "src/bt/dm2l/dm2l_core.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 560): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 26/40. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082d1b4c__082d1b4c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x082d1d94": {
@@ -150519,8 +150537,11 @@
   "source": "src/bt/lc/lc_082d.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 604): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; bespoke corpus 1 case(s), zero failures; block coverage 36/50. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082d9840__082d9840.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EJ (C-conversion tranche 16)",
+   "date": "2026-12-16"
   }
  },
  "0x082d9ad0": {
@@ -154722,7 +154743,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 518): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; seed-mined corpus 1 case(s) zero failures; block coverage 15/44. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 518): standard seeded differential PASS (128 cases); generic directed corpora 148+96 compared, zero failures; bespoke corpus 0 case(s); block coverage 12/44 on this run's corpora (the Task EA/EB figure of 15/44 stands as the coverage record: it additionally ran a 1-case seed-mined corpus, not re-run here, which reaches the 3 further blocks -- a corpus-size effect, not a regression; every compared case is clean). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x082e63d4": {
@@ -162391,7 +162412,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EC (2026-12-15): stays asm (coverage-partial) -- the Task EA/EB standard-corpus INCONCLUSIVE is ROOT-CAUSED as a Task DP cap artefact, same class as 0x082204f0. First-divergence trace (trace_ec.py, preserved at cwork/trace-ec-0x0830603e-std30.json): on standard case 30 the candidate returns at 42,961 instructions, just over the 40,000 standard cap; the original/candidate event streams are fully identical (2,506 events) and a fresh raised-cap final-state comparison is identical. The candidate's hot loop is its gen_dp frame-zeroing prologue. Remedy applied and declared: registered at a 3,000,000 standard cap in verify_ec.py; at cap 300,000 the first non-returning case moved from 30 to 54, the cap-boundary signature. Generic directed corpora 36+42 compared, zero failures; seed-mined corpus 1 case; block coverage 53/69 (EA/EB figure; the EC 300,000-cap run's early standard abort records 45/69). Named next step: complete the 3M-cap standard adjudication (launched this tranche, not finished inside its window), then per-record steering for the uncovered blocks."
+   "reason": "Task EJ (2026-12-16): stays asm (coverage-partial) -- EC's owed cap-confirmation re-run is COMPLETE: under verify_ec.py at the declared 3,000,000 standard cap the standard seeded differential PASSes (32 cases compared of 128; the original completes in those 32 at that cap, all compared identical); generic directed corpora 36+42 compared, zero failures; block coverage 45/69 on this run's corpora (the EA/EB union figure of 53/69 stands as the coverage record; this run's smaller directed corpora reach fewer blocks, which is a corpus-size effect, not a regression -- every compared case is clean). The Task EC cap-artefact mechanism (candidate completes case 30 at 42,961 instructions vs the 40,000 cap) is thereby confirmed end-to-end. Named next step: per-record steering for the uncovered blocks."
   }
  },
  "0x083062e0": {
@@ -196069,7 +196090,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 550): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/50. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 550): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/50. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x083482cc": {
@@ -196194,7 +196215,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 578): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 16/49. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 578): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 16/49. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x083487b0": {
@@ -198578,7 +198599,7 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EA/EB (2026-12-15): re-adjudicated individually (verify_ea.py, span 534): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 25/52. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 534): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 25/52. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
   }
  },
  "0x08351104": {

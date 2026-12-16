@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""verify_ej — Task EJ: hand-steering depth work over the
+coverage-partial remainder (synthesis measured-exhausted
+on residuals per Task EI section 4), plus EC's owed
+cap-confirmation re-runs (those run under verify_ec.py
+itself; their outcomes land in RESULTS-EJ).
+
+Builders: for every slice record the EJ builder APPENDS
+to whatever builder the verify_ec chain already
+registered (EA/EC/DZ bespoke corpora are preserved),
+adds any steering-synthesis cases on disk (synth-ei /
+synth-eg), and appends EJ hand cases from HAND below.
+No earlier corpus is dropped, so coverage can only
+grow versus the EA/EI figures.
+
+Modes: run <addr> [--no-bespoke] [--std-cap N] [--mine]
+Output: adjudication-ej.json (incremental, one entry
+per run).
+"""
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DECOMP = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(DECOMP / "tools"))
+
+
+def _load(name, fn):
+    spec = importlib.util.spec_from_file_location(name, HERE / fn)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+vec = _load("verify_ec", "verify_ec.py")
+vdz = vec.vdz
+vdw = vdz.vdw
+ae2 = vdz.ae2
+ss = _load("steering_synth", "steering_synth.py")
+fp = _load("frame_poke", "frame_poke.py")
+import struct
+
+OUT = Path(os.environ["EJ_OUT"]) if "EJ_OUT" in os.environ \
+    else DECOMP / "cwork/adjudication-ej.json"
+vdz.OUT = OUT
+
+SYNTH_DIRS = [DECOMP / "cwork" / "synth-ei",
+              DECOMP / "cwork" / "synth-eg"]
+
+# Task EJ: 0x0821d7c8's hand case B stores, through the
+# modelled handle, the r1 value live across the
+# abstracted ext_08218ca0 call — an sp+0xc-derived
+# pointer that differs between the original and the
+# render model by the constant frame delta 0x428
+# (orig 0x20007fc4 vs cand 0x20007b9c at [H+0x1c],
+# byte-diffed in the EJ debug run). That is exactly
+# the Task DY frame-pointer relativization class, so
+# the record is declared here, as 0x0824e3c8 was in
+# Task EI.
+vdz.RELATIVIZE.add("0x0821d7c8")
+
+HAND = {}
+
+
+def _synth_cases(addr_s):
+    cases = []
+    for d in SYNTH_DIRS:
+        p = d / f"{addr_s}.json"
+        if p.exists():
+            cases += ss.load_cases(str(p), addr_s)
+    return cases
+
+
+# Records whose cases form LOCAL stack state: absolute
+# stack pokes are converted to the frame-poke model
+# (Task EI) for the whole builder output, as in
+# verify_ei.py's FRAME_POKE_RECORDS.
+FP_RECORDS = {"0x082934ac", "0x08274a30"}
+
+
+def _convert(case):
+    c = dict(case)
+    fpk, rest = fp.split_pokes(c.get("pokes"))
+    if fpk:
+        c["pokes"] = rest or None
+        c["frame_pokes"] = fpk
+    return c
+
+
+def _builder(addr_s, prev):
+    def build():
+        cases = []
+        if prev is not None:
+            cases += prev()
+        cases += _synth_cases(addr_s)
+        if addr_s in HAND:
+            cases += HAND[addr_s]()
+        if addr_s in FP_RECORDS:
+            cases = [_convert(c) for c in cases]
+        return cases
+    return build
+
+
+# ------------------------------------------------- hand cases
+def _cases_0821d7c8():
+    """0x0821d7c8 (span 392, EA 13/25): mode switch on
+    entry r2 (-> r4): 1 -> query path, 2 -> deep path,
+    with entry r1 (-> r5) == 0x20 opening the deep
+    region and entry r3 (-> r6) != 0 opening the
+    0x0821d82e call pair. All residual gates are
+    callee returns (the class EG/EI named hand-
+    steerable):
+      A: ext_0821d780 returns 2 -> bit-1 set makes the
+         lsls #0x1e at 0x0821d800 take the bmi arm
+         (block 0x0821d806); bic clears r4 to 0, so the
+         cbz at 0x0821d810 exits via 0x0821d820.
+      B: ext_082186b8 return sequence steers the whole
+         deep region: (0xf,0)->0 opens 0x0821d840;
+         (0xc,3)->H (scratch handle) takes the
+         0x0821d928 cleanup loop once; (0xd,3)->0 ends
+         it back at 0x0821d864 and falls into
+         0x0821d868; ext_081ff2dc -> 1 (loop count r6);
+         (5,0)->H makes r5 a valid handle for the
+         [r5+0x9c] / [r5+0x18] traffic; ext_08296754
+         -> 0 leaves [r5+0x9c] == 0 (block 0x0821d8d0);
+         ext_08215684 -> H (stored at [r5+0x18], then
+         dereferenced). One loop iteration (r4 0 -> 1
+         == r6) exits at 0x0821d88c.
+      C: as B but the first (5,0) call returns 0, so
+         r5 == 0 falls through the cbnz at 0x0821d898
+         into block 0x0821d89a (the log call), reaching
+         0x0821d8a6 with r5 == 0.
+    """
+    S = ae2.VMA_SCRATCH
+    H = S + 0x4000
+    a = vdw._case(vdw._regs(0, 0, 1, 0), seed=73101,
+                  call_model={0x0821D780: [2]})
+    cm_b = {0x081FCB20: [1],
+            0x082186B8: [0, H, 0, H, H],
+            0x081FF2DC: [1],
+            0x08296754: [0],
+            0x08215684: [H]}
+    b = vdw._case(vdw._regs(0, 0x20, 2, 1), seed=73102,
+                  call_model=cm_b)
+    cm_c = dict(cm_b)
+    cm_c[0x082186B8] = [0, H, 0, 0, H]
+    c = vdw._case(vdw._regs(0, 0x20, 2, 1), seed=73103,
+                  call_model=cm_c)
+    return [a, b, c]
+
+
+HAND["0x0821d7c8"] = _cases_0821d7c8
+
+
+def _cases_082934ac():
+    """0x082934ac (span 532, EA 29/43): message dispatch
+    on byte [r1+6] of a formed message object (r1 ->
+    scratch), with byte [r1+0xa] as sub-code. Every
+    residual gate is one of:
+      - the TBB dispatch at 0x082934ec on
+        ([r1+0xa]-1) in 0..0xc: swept by 13 cases with
+        [r1+6] == 0x31 and the sub-code running 1..13
+        (arms incl. blocks 0x082934fe, 0x08293502,
+        0x08293506, 0x08293512, 0x08293528,
+        0x08293530);
+      - [r1+6] == 0x50 with the halfword at [sp+0xa]
+        == 1 (block 0x0829358c): [sp+0xa] is the
+        destination of the entry memcpy call
+        (abstracted, writes nothing), so the slot is
+        formed directly through the frame-poke model;
+      - [r1+6] == 0x10 with sub-code 2 (block
+        0x082935b6, the ext_08293384 call) or 3
+        (block 0x082935c6);
+      - [r1+6] == 0x20 (blocks 0x082935fc,
+        0x08293624), plus the [sp+0x14] != 0 variant
+        (block 0x0829361e): [sp+0x14] is the second
+        memcpy destination, formed the same way;
+      - [r1+6] == 0x74 with [sp+0xa] == 0xb (block
+        0x08293670).
+    Entry r0 (-> r5) is a second scratch object (its
+    byte +0x42 feeds the 0x08293506 arm's ubfx).
+    Stack slots: entry push {r4,r5,lr} + sub 0x2c put
+    [sp+0xa] at SP0-0x2e and [sp+0x14] at SP0-0x24;
+    the pokes below are absolute and the builder
+    converts them via the frame-poke model.
+    """
+    S = ae2.VMA_SCRATCH
+    A, B = S + 0x2000, S + 0x3000
+    SP0 = fp.SP0
+
+    def mk(seed, b6, b10, stack=None):
+        scr = [(B - S + 6, bytes([b6])),
+               (B - S + 0xA, bytes([b10])),
+               (A - S + 0x42, b"\x50")]
+        pokes = {}
+        if stack:
+            for off, data in stack.items():
+                pokes[SP0 - 0x38 + off] = data
+        return vdw._case(vdw._regs(A, B, 0, 0), seed=seed,
+                         scratch=vdw.scr_with(*scr),
+                         pokes=pokes or None)
+
+    out = []
+    seed = 73200
+    for v in range(1, 14):
+        seed += 1
+        out.append(mk(seed, 0x31, v))
+    out.append(mk(73220, 0x50, 0,
+                  stack={0xA: struct.pack("<H", 1)}))
+    out.append(mk(73221, 0x10, 2))
+    out.append(mk(73222, 0x10, 3))
+    out.append(mk(73223, 0x20, 0))
+    out.append(mk(73224, 0x20, 0,
+                  stack={0x14: b"\x01"}))
+    out.append(mk(73225, 0x74, 0,
+                  stack={0xA: struct.pack("<H", 0xB)}))
+    out.append(mk(73226, 0x11, 0))
+    out.append(mk(73227, 0x40, 0))
+    out.append(mk(73228, 0x41, 0))
+    return out
+
+
+HAND["0x082934ac"] = _cases_082934ac
+
+
+def _cases_082d1b4c():
+    """0x082d1b4c (span 560, EA 26/40): record parser.
+    Entry r0 = record in scratch: halfword [r0] is the
+    length L, r6 = r0 + L is the trailer pointer; the
+    trailer byte T = [r6+1] has T & 0xc0 == 0 on the
+    parse path. ext_082d0d34 returns the parsed-object
+    handle r7 (modelled as a scratch handle H);
+    ext_082abd14 returning 0 is the common exit tail.
+    Residual gates:
+      - [H] == 0 path (blocks 0x082d1c22, 0x082d1c28,
+        0x082d1c32, 0x082d1c58): the path reads the
+        global G = 0x14242dcc (literal at 0x082d1c0a):
+        [G+0x38] must be a formed object OBJ2, the
+        halfword at [r0+0x46] (length after the +4
+        bump, +2) must be 8 (the (hw-8) <= 1 gate at
+        0x082d1c1e), then [G+0x80] != 0 (case A) or
+        [OBJ2+5] & 0xf0 == 0x40 (case B) take the
+        0x082d1c58 arm, while [G+0x80] == 0 and
+        [OBJ2+5] & 0xf0 == 0 (case C) take the
+        0x082d1c32 arm.
+      - [H] == 1 path (blocks 0x082d1c76, 0x082d1c9c,
+        0x082d1ca6, 0x082d1cb0, 0x082d1cb4,
+        0x082d1cbe, 0x082d1cc2, 0x082d1cca,
+        0x082d1cde): [H+0xf] bit 0 (the lsls #0x1f
+        sign test at 0x082d1c78; case D1 odd) vs
+        clear (D2/D3) selects the 0x082d1c7c arm vs
+        0x082d1c9c;
+        [H+0xfc] != 1 falls into 0x082d1ca6; there
+        T == 0x10 with [H+0xe] negative (D1) runs
+        0x082d1cbe -> 0x082d1cc2 -> 0x082d1cca ->
+        0x082d1cde, T == 0 with [r6+2] == 0 (D2)
+        runs 0x082d1cb0 -> 0x082d1cb4, T == 0x20
+        with [r6+2] != 0 (D3) reaches 0x082d1cbe and
+        exits at 0x082d1cde.
+    """
+    S = ae2.VMA_SCRATCH
+    REC, H, OBJ2 = S + 0x2000, S + 0x4000, S + 0x5000
+    G38, G80 = 0x14242E04, 0x14242E4C
+
+    def base(seed, tbyte, hw2):
+        scr = [(REC - S, struct.pack("<H", 0x40)),
+               (REC - S + 0x41, bytes([tbyte])),
+               (REC - S + 0x42, struct.pack("<H", hw2)),
+               (REC - S + 0x46, struct.pack("<H", 8))]
+        return scr
+
+    def mk(seed, tbyte, hw2, hbytes, g80, obj2b5):
+        scr = base(seed, tbyte, hw2)
+        for off, val in hbytes.items():
+            scr.append((H - S + off, bytes([val])))
+        scr.append((OBJ2 - S + 5, bytes([obj2b5])))
+        pokes = {G38: struct.pack("<I", OBJ2),
+                 G80: bytes([g80])}
+        return vdw._case(
+            vdw._regs(REC, 0, 0, 0), seed=seed,
+            scratch=vdw.scr_with(*scr), pokes=pokes,
+            call_model={0x082D0D34: [H, 0],
+                        0x082ABD14: [0]})
+
+    return [
+        mk(73301, 0x00, 0, {0: 0}, 1, 0x00),          # A
+        mk(73302, 0x00, 0, {0: 0}, 0, 0x40),          # B
+        mk(73303, 0x00, 0, {0: 0}, 0, 0x00),          # C
+        mk(73304, 0x10, 0, {0: 1, 0xF: 0x81, 0xFC: 2,
+                            0xE: 0x80}, 0, 0),        # D1
+        mk(73305, 0x00, 0, {0: 1, 0xF: 0x00, 0xFC: 2,
+                            0xE: 0x00}, 0, 0),        # D2
+        mk(73306, 0x20, 1, {0: 1, 0xF: 0x00, 0xFC: 2,
+                            0xE: 0x00}, 0, 0),        # D3
+    ]
+
+
+HAND["0x082d1b4c"] = _cases_082d1b4c
+
+
+def _cases_082b3600():
+    """0x082b3600 (span 610, EI 39/49): message loop;
+    the dispatch at 0x082b3616 is a TBH on byte
+    [r0] in 0..5 (table read from the image: case 1
+    -> 0x082b369a). All 10 residual blocks sit in
+    the type-0x1b arm: message M with [M] == 1 and
+    [M+1] == 0x1b reaches 0x082b3734. The state
+    object is the RAM global at 0x14242404 (literal
+    at 0x082b3864), poked to a formed scratch state.
+    Gates:
+      - ext_082d2bc8 -> H2 (non-null) opens the arm;
+        ext_082d2ac4 -> H3 (case E1) takes the
+        0x082b3756 / 0x082b3762 arm and re-dispatches
+        with [M] = 4 into case 4, whose exit needs
+        [[state+0xe0]+1] & 0x18 == 0 and
+        ext_0829d5d4 == 0 (both formed);
+      - ext_082d2ac4 -> 0 (cases E2..E4) takes the
+        0x082d376c arithmetic arm: with [H2] == 0,
+        r2 = halfword [H2+2] and r1 = halfword
+        [state+0x94]; q = ((r1 + (r2>>1)) - 1) / r2.
+        E2 (r1=4, r2=4): q = 1 -> 0x082b37c0.
+        E3 (r1=2, r2=4): q = 0, r2 % r1 == 0 ->
+        0x082b3786 -> 0x082b3792 -> 0x082b3796.
+        E4 (r1=2, r2=5): q = 0, r2 % r1 == 1 ->
+        0x082b3786 -> 0x082b37c4 -> 0x082b3796.
+    """
+    S = ae2.VMA_SCRATCH
+    M, H2, H3, ST, PTR = (S + 0x2000, S + 0x4000,
+                          S + 0x5000, S + 0x6000,
+                          S + 0x7000)
+    G = 0x14242404
+
+    def mk(seed, ac4, hw94, hw_h2p2):
+        scr = [(M - S, b"\x01"), (M - S + 1, b"\x1b"),
+               (ST - S + 0x94, struct.pack("<H", hw94)),
+               (ST - S + 0x98, struct.pack("<H", 2)),
+               (ST - S + 0xE0, struct.pack("<I", PTR)),
+               (H2 - S, struct.pack("<H", 0)),
+               (H2 - S + 2, struct.pack("<H", hw_h2p2))]
+        return vdw._case(
+            vdw._regs(M, 0, 0, 0), seed=seed,
+            scratch=vdw.scr_with(*scr),
+            pokes={G: struct.pack("<I", ST)},
+            call_model={0x082D2BC8: [H2],
+                        0x082D2AC4: [ac4]})
+
+    return [mk(73401, H3, 0, 0),
+            mk(73402, 0, 4, 4),
+            mk(73403, 0, 2, 4),
+            mk(73404, 0, 2, 5)]
+
+
+HAND["0x082b3600"] = _cases_082b3600
+
+
+def _cases_082d9840():
+    """0x082d9840 (span 604, EI 36/50): global-state
+    handler. r5 = the sysram struct base 0x04025b98
+    (literal at 0x082d9a9c); entry r4 = [base+0x2ac]
+    is the current object -- NULL returns at once,
+    which is why the seeded corpora stall at 36/50.
+    Form CUR in scratch: [CUR+0x10] <= [CUR+0xe]
+    takes the 0x082d9880 arm; [CUR+0x12] = 0x100
+    makes r3 = CUR+0x100 and the dispatch byte
+    r7 = [CUR+0x104] (signed byte < 0 takes the
+    0x082d9890 arm; >= 0 dispatches at 0x082d98fc).
+    The 0x082d98c8 join then compares CUR against
+    [base+0x2e0] / [base+0x2e4].
+      G1 r7 = 0x22, [base+0x364] = 5 -> the
+        0x082d994e bit-field copy arm.
+      G2 r7 = 6, [base+0x154] = 0x80 (bit 7 set,
+        bit 5 clear), [CUR+0x108] = 0 -> blocks
+        0x082d99c0..0x082d99da.
+      G3/G4/G5 r7 = 0x1c with the mode byte at
+        0x14244d3a (literal at 0x082d9ac0) = 9 / 4
+        / 7 -> blocks 0x082d99f6, 0x082d9a06,
+        0x082d9a16.
+      G6 r7 = 0x14 (falls through to the join),
+        [base+0x2e0] = [base+0x2e4] = 0 (!= CUR)
+        -> the 0x082d9a26 arm: [CUR] = 0x100 makes
+        r3 = CUR+0x100 and byte [CUR+0xff] bit 1
+        clear -> 0x082d9a50; [base+0x1011] = 0
+        (!= 0xff), [base+0x1012] = 1 -> r3 = 1 at
+        0x082d9a6a; r7 & 0xfb == 0x10 ->
+        0x082d9a6c / 0x082d9a74; [base+0x610]
+        poked to a formed object -> 0x082d9a82.
+    """
+    S = ae2.VMA_SCRATCH
+    B = 0x04025B98
+    CUR = S + 0x2000
+    GB = 0x14244D3A
+
+    def mk(seed, r7, extra_words, extra_bytes):
+        pokes = {B + 0x2AC: struct.pack("<I", CUR),
+                 CUR + 0x10: struct.pack("<H", 0),
+                 CUR + 0xE: struct.pack("<H", 0),
+                 CUR + 0x12: struct.pack("<H", 0x100),
+                 CUR: struct.pack("<H", 0x100),
+                 CUR + 0x104: bytes([r7])}
+        for a, v in extra_words.items():
+            pokes[a] = struct.pack("<I", v)
+        for a, v in extra_bytes.items():
+            pokes[a] = bytes([v])
+        return vdw._case(
+            vdw._regs(S + 0x3000, 0, 0, 0), seed=seed,
+            pokes=pokes, call_model={})
+
+    return [
+        mk(74101, 0x22, {B + 0x2E0: CUR},
+           {B + 0x364: 5}),                          # G1
+        mk(74102, 6, {B + 0x2E0: CUR},
+           {B + 0x154: 0x80}),                       # G2
+        mk(74103, 0x1C, {B + 0x2E0: CUR},
+           {GB: 9}),                                 # G3
+        mk(74104, 0x1C, {B + 0x2E0: CUR},
+           {GB: 4}),                                 # G4
+        mk(74105, 0x1C, {B + 0x2E0: CUR},
+           {GB: 7}),                                 # G5
+        mk(74106, 0x14, {B + 0x2E0: 0, B + 0x2E4: 0,
+                         B + 0x610: S + 0x6000},
+           {B + 0x1011: 0, B + 0x1012: 1}),          # G6
+    ]
+
+
+HAND["0x082d9840"] = _cases_082d9840
+
+
+def _cases_08274a30():
+    """0x08274a30 (span 392, EA 11/26): config builder
+    whose last four parameters arrive as CALLER stack
+    arguments: at entry [SP0] = arg5 (-> r4, a config
+    struct pointer), [SP0+4] = arg6, [SP0+8] = arg7,
+    byte [SP0+0xc] = arg8 (-> sl). The body reads
+    them at [sp+0x70] / [sp+0x74] / [sp+0x78] /
+    [sp+0x7c] after push.w {r4..lr} + vpush {d8} +
+    sub sp, 0x44 (0x70 below entry SP). They are
+    formed through the frame-poke caller region
+    (Task EI model; the record joins FP_RECORDS).
+    Gates: arg6 != 0 -> block 0x08274a8a (byte
+    [arg6] -> local halfword); arg7 != 0 -> block
+    0x08274a9a; arg5 != 0 -> the 0x08274b3c arm,
+    dispatching on byte [arg5+4]:
+      0 -> 0x08274b40 / 0x08274b44, and with entry
+        r2 == 0 also 0x08274b7e;
+      1 -> 0x08274b8c / 0x08274b90;
+      2 -> 0x08274b96 / 0x08274b9a;
+      3 -> 0x08274ba0 / 0x08274ba4;
+      4 -> 0x08274baa / 0x08274bae;
+      5 -> 0x08274bb4 (default exit).
+    """
+    S = ae2.VMA_SCRATCH
+    SP0 = fp.SP0
+    P5, P6, P7 = S + 0x2000, S + 0x3000, S + 0x4000
+
+    def mk(seed, mode, r2):
+        pokes = {SP0: struct.pack("<I", P5),
+                 SP0 + 4: struct.pack("<I", P6),
+                 SP0 + 8: struct.pack("<I", P7),
+                 P5 + 4: bytes([mode])}
+        return vdw._case(
+            vdw._regs(S + 0x5000, 0, r2, 0x3F800000),
+            seed=seed, pokes=pokes, call_model={})
+
+    return [mk(74201, 0, 0),
+            mk(74202, 1, S + 0x6000),
+            mk(74203, 2, S + 0x6000),
+            mk(74204, 3, S + 0x6000),
+            mk(74205, 4, S + 0x6000),
+            mk(74206, 5, S + 0x6000)]
+
+
+HAND["0x08274a30"] = _cases_08274a30
+
+
+def _cases_082c744c():
+    """0x082c744c (span 556, EA 20/39): TBH dispatch
+    on byte [r0] (table read from the image at
+    0x082c7474: 0->0x082c7490, 1->0x082c74ee,
+    2->0x082c7536, 3..6->exit, 7->0x082c754c,
+    8->0x082c756c, 9->0x082c75d0, 10->0x082c75a0,
+    11->0x082c750c, 12->0x082c7526, 13->0x082c754c).
+    r4 = the struct pointer in the RAM cell
+    0x14242dcc (literal at 0x082c7678), poked to a
+    formed scratch struct ST. Every residual block
+    sits in a case body:
+      case 0: ext_082c3890 -> 1 opens 0x082c749e;
+        [ST+0x228] != 0 -> 0x082c74ac;
+        [ST+0x1cd] != 0 -> 0x082c74d4; both
+        [ST+0x1cd] / [ST+0x1d0] zero -> 0x082c74ce
+        / 0x082c74e4.
+      case 11 -> 0x082c750c; case 12 with
+        [ST+0xcc] == 0 -> 0x082c752c; case 2 with
+        [ST+0xcc] == 0 -> 0x082c753e; case 7 ->
+        0x082c754c; case 8 with ext_082d2676 -> 0
+        -> 0x082c7586.
+      case 10: ext_082abd14 -> handle H ->
+        0x082c75b0.
+      case 9: ext_082abd14 -> H, [ST+0xcc] == 0
+        -> 0x082c75ec; [ST+5] == 0 -> 0x082c761a,
+        [ST+0x228] != 0 -> 0x082c762e /
+        0x082c7632; [ST+5] != 0 -> 0x082c7644,
+        [ST+0x228] != 0 -> 0x082c7658.
+    """
+    S = ae2.VMA_SCRATCH
+    MSG, ST, H = S + 0x2000, S + 0x3000, S + 0x4000
+    G = 0x14242DCC
+
+    def mk(seed, idx, stb, model):
+        pokes = {G: struct.pack("<I", ST),
+                 MSG: bytes([idx])}
+        for off, v in stb.items():
+            pokes[ST + off] = bytes([v])
+        return vdw._case(
+            vdw._regs(MSG, 0, 0, 0), seed=seed,
+            pokes=pokes, call_model=model)
+
+    return [
+        mk(74301, 0, {0x228: 1, 0x1CD: 1},
+           {0x082C3890: [1]}),                       # J0a
+        mk(74302, 0, {}, {0x082C3890: [1]}),         # J0b
+        mk(74303, 11, {}, {}),                       # J11
+        mk(74304, 12, {}, {}),                       # J12
+        mk(74305, 2, {}, {}),                        # J2
+        mk(74306, 7, {}, {}),                        # J7
+        mk(74307, 8, {}, {0x082D2676: [0]}),         # J8
+        mk(74308, 10, {}, {0x082ABD14: [H]}),        # J10
+        mk(74309, 9, {0x228: 1}, {0x082ABD14: [H]}),  # J9a
+        mk(74310, 9, {5: 1, 0x228: 1},
+           {0x082ABD14: [H]}),                       # J9b
+    ]
+
+
+HAND["0x082c744c"] = _cases_082c744c
+
+SLICE = ["0x081fdd20", "0x081fde74", "0x0821d7c8",
+         "0x08274a30", "0x08201284", "0x08295798",
+         "0x082745ac", "0x081dce68", "0x082e61a4",
+         "0x08295158", "0x082c5dec", "0x0824d5d4",
+         "0x082934ac", "0x08350ed4", "0x082f94c0",
+         "0x082388a0", "0x08348098", "0x082c744c",
+         "0x082d1b4c", "0x08348554", "0x0826c668",
+         "0x0820a0f4", "0x081d8f20", "0x082a3b30",
+         "0x08274788", "0x082d9840", "0x082b3600",
+         "0x081e87d8", "0x08246728", "0x081f0f90"]
+
+for _a in SLICE:
+    vdz.BUILDERS[_a] = _builder(_a, vdz.BUILDERS.get(_a))
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run":
+        sc = None
+        if "--std-cap" in sys.argv:
+            sc = int(sys.argv[sys.argv.index("--std-cap") + 1])
+        if "--mine" in sys.argv:
+            vdz.MINE.add(sys.argv[2])
+        vdz.run_unit(sys.argv[2],
+                     bespoke="--no-bespoke" not in sys.argv,
+                     std_cap=sc)

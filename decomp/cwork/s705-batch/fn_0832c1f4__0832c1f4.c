@@ -1,0 +1,39 @@
+/*
+ * fn_0832c1f4 — S705 CM4 image, flash 0x0832c1f4, 18 bytes.
+ * Module: unassigned [unassigned]. Names registry: census-s705.json.
+ * Candidate generated for the decomp C-conversion programme from the
+ * original disassembly. UNVERIFIED — proof decides; this file converts
+ * nothing until the proof ladder records C-byte or C-semantic for it.
+ *
+ * Original disassembly:
+ *   push {r0, r1, r3, r4, r5, r6, lr}
+ *   ldrh r7, [r4, r7]
+ *   strb r5, [r3, #0x1c]
+ *   ldrh r5, [r3, #8]
+ *   adr r0, #0x2bc
+ *   ldm r1!, {r0, r2, r3, r5}
+ *   ldrh r5, [r5, #0x34]
+ *   lsls r3, r7, #1
+ *   b ext_0832bf1a
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_0832bf1a(uint32_t, uint32_t, uint32_t, uint32_t);
+
+uint32_t fn_0832c1f4(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
+    uint32_t r4 = 0, r5 = 0, r6 = 0, r7 = 0;
+    r7 = *(uint16_t *)((uint8_t *)(uintptr_t)r4 + r7);
+    *(uint8_t *)((uint8_t *)(uintptr_t)r3 + 0x1c) = (uint8_t)r5;
+    r5 = *(uint16_t *)((uint8_t *)(uintptr_t)r3 + 8);
+    r0 = 0x0832c4bc;
+    r0 = *(uint32_t *)(uintptr_t)r1; r1 += 4;
+    r2 = *(uint32_t *)(uintptr_t)r1; r1 += 4;
+    r3 = *(uint32_t *)(uintptr_t)r1; r1 += 4;
+    r5 = *(uint32_t *)(uintptr_t)r1; r1 += 4;
+    r5 = *(uint16_t *)((uint8_t *)(uintptr_t)r5 + 0x34);
+    r3 = r7 << 1;
+    return ext_0832bf1a(r0, r1, r2, r3);
+}

@@ -1,0 +1,34 @@
+{
+ "0x08289b0c": {
+  "address": "0x08289b0c",
+  "span": 614,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 113,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "47/60",
+  "uncovered": [
+   "0x08289c7c",
+   "0x08289c94",
+   "0x08289caa",
+   "0x08289cb4",
+   "0x08289cb8",
+   "0x08289cc8",
+   "0x08289cce",
+   "0x08289cd2",
+   "0x08289ce0",
+   "0x08289cf0",
+   "0x08289d0e",
+   "0x08289d26",
+   "0x08289d2a"
+  ]
+ }
+}

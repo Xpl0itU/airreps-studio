@@ -1,0 +1,22 @@
+/*
+ * fn_081df5b8 — S705 CM4 image, flash 0x081DF5B8, 12 bytes.
+ * Module: unassigned [unassigned]. Names registry: census-s705.json.
+ * Candidate generated for the decomp C-conversion programme from the
+ * original disassembly. UNVERIFIED — proof decides; this file converts
+ * nothing until the proof ladder records C-byte or C-semantic for it.
+ *
+ * Original disassembly:
+ *   cmp.w r0, #0x10000000
+ *   it lo
+ *   addlo.w r0, r0, #-0x80000000
+ *   bx lr
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t fn_081df5b8(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    if (a0 < 0x10000000u)
+        a0 = a0 + 0x80000000u;
+    return a0;
+}
