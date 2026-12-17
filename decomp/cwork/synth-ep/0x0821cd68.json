@@ -1,0 +1,35 @@
+{
+ "address": "0x0821cd68",
+ "span": 758,
+ "lo": null,
+ "targets": {
+  "0x0821d040": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0821cfc4: provenance unk not steerable",
+    "edge 0x0821cfc4: provenance unk not steerable",
+    "edge 0x0821cfc4: provenance unk not steerable",
+    "edge 0x0821cfc4: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r0; callee return (target 0x82186b8, site 0x821cfa8); memory content at 0x1420733e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0821d050": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "edge 0x0821cdee: provenance unk not steerable",
+    "fallback (CA tag provenance): argument r0; callee return (target 0x82186b8, site 0x821cdb4); callee return (target 0x822197c, site 0x821cde0); memory content at 0x1420733c (pokeable)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 18
+}

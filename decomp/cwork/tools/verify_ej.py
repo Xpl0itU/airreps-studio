@@ -550,6 +550,131 @@ SLICE = ["0x081fdd20", "0x081fde74", "0x0821d7c8",
 for _a in SLICE:
     vdz.BUILDERS[_a] = _builder(_a, vdz.BUILDERS.get(_a))
 
+# ------------------------------------------------- Task EP
+# Coverage-partial tranche: synth-ep cases join the synth
+# dirs, and builders are registered for the EP target
+# records not already covered above (smallest-uncovered
+# first; justified stays and the named deep cases
+# 0x08252600 / 0x0824c12c are excluded by the brief).
+SYNTH_DIRS.append(DECOMP / "cwork" / "synth-ep")
+
+EP_RECORDS = ["0x0821cd68", "0x0820087c", "0x08245c34",
+              "0x0820cdbc", "0x082341a4", "0x082e0348",
+              "0x082065c0", "0x0823e4c0", "0x0825d5ec",
+              "0x081e8c34", "0x0820a9b4", "0x081ffbf0",
+              "0x082204f0", "0x0823f31c", "0x08249fe4",
+              "0x082cd9a0", "0x08306904", "0x082446ee",
+              "0x0829034c", "0x0829f684", "0x082aaf50",
+              "0x08273e94", "0x08276204", "0x08263ec4",
+              "0x082e10a4", "0x08215a38", "0x0824e6bc",
+              "0x0826d85c", "0x08272e54", "0x08289610"]
+
+for _a in EP_RECORDS:
+    vdz.BUILDERS[_a] = _builder(_a, vdz.BUILDERS.get(_a))
+
+
+def _cases_0821cd68():
+    """0x0821cd68 (span 758, EP baseline 36/38): the two
+    uncovered blocks are the wrap arms of two 16-bit
+    counter increments of the same shape (both gates
+    probe-verified against the original before this
+    corpus was written):
+      - 0x0821d040: on the type-0x10 path (entry r0 ==
+        0x10 -> 0x0821cf96), r4 is reloaded at
+        0x0821cff6 from a literal = 0x1420733e; the cbz
+        at 0x0821d026 fires iff halfword [0x1420733e]
+        == 0xffff.
+      - 0x0821d050: on the type-0x40 path, the beq at
+        0x0821ce56 fires iff halfword [r5] == 0xffff
+        with r5 == 0x1420733c at 0x0821ce40 (probe-read
+        from the running original; the two counters
+        are adjacent halfwords).
+    Entry r1 is the message object (scratch); the
+    ext_082186b8 / ext_082186b0 returns are formed
+    scratch handles so the [obj+off] reads land in
+    scratch.
+    """
+    S = ae2.VMA_SCRATCH
+    OBJ, H, H2 = S + 0x2000, S + 0x3000, S + 0x4000
+    a = vdw._case(vdw._regs(0x10, OBJ, 0, 0), seed=75101,
+                  pokes={0x1420733E: b"\xff\xff"},
+                  call_model={0x082186B8: [H],
+                              0x082186B0: [H2]})
+    b = vdw._case(vdw._regs(0x40, OBJ, 0, 0), seed=75102,
+                  pokes={0x1420733C: b"\xff\xff"},
+                  call_model={0x082186B8: [H]})
+    return [a, b]
+
+
+HAND["0x0821cd68"] = _cases_0821cd68
+
+
+def _cases_082204f0():
+    """0x082204f0 (span 668, EJ 33/42): the 9 uncovered
+    blocks fall to three formed cases (gates read off
+    the listing):
+      Z: ext_08220054 -> 0 selects the table-scan loop;
+        ext_0820c214 modelled nonzero four times walks
+        r5 0..3 through block 0x0822058c, and at r5 == 4
+        the cmp at 0x08220556 takes block 0x0822055a.
+      X: ext_08220054 -> H with [H+8] == 0 routes to
+        the allocator call; ext_08309830 -> 0 takes
+        block 0x082205b0.
+      Y: ext_08220054 -> H with [H+8] = H2 (the session
+        object, [H2+6] == 0) and byte [B+0x19] == 2:
+        the [B+0x19] != 0 branch at 0x082206ec enters
+        the copy loop 0x08220728/0x08220736, body
+        0x0822074e twice, exit block 0x0822073e.
+      Y2: [H+8] == 0 with ext_08309830 -> H2: the
+        allocator result is stored to [H+8] and the
+        cbnz at 0x082205ae routes through 0x082205c2 /
+        0x082205d4 to block 0x082205e0 (r8 == 1 sense);
+        [H2+6] is then 0x14 plus small formed sums, so
+        the cmp at 0x08220718 stays <= 0x3e8 and block
+        0x08220784 fires. (Second EP run: Y2 compared
+        clean but did NOT reach either block — the
+        r8 == 1 sense is set only on the table-found
+        path, not the ext_08220054 path. Superseded
+        by W for these two blocks; kept as a compared
+        case.)
+      W: ext_08220054 -> 0 and ext_0820c214 -> 0 on
+        the first probe: the scan finds the entry at
+        r5 == 0 (table base sb = 0x142347a0, literal at
+        0x082207c4), block 0x08220590 sets r8 = 1;
+        [sb+8] poked 0 routes through the allocator
+        (ext_08309830 -> H2, stored to [sb+8]) and
+        0x082205c2 / 0x082205d4 to block 0x082205e0;
+        [B+0x19] == 2 and the small formed [H2+6]
+        then take block 0x08220784 as in Y2.
+    Entry r0 = A and r1 = B are scratch objects.
+    """
+    S = ae2.VMA_SCRATCH
+    A, B, H, H2 = S + 0x2000, S + 0x2400, S + 0x3000, S + 0x4000
+    z = vdw._case(vdw._regs(A, B, 0, 0), seed=75201,
+                  call_model={0x08220054: [0],
+                              0x0820C214: [1, 1, 1, 1]})
+    x = vdw._case(vdw._regs(A, B, 0, 0), seed=75202,
+                  call_model={0x08220054: [H],
+                              0x08309830: [0]})
+    y = vdw._case(vdw._regs(A, B, 0, 0), seed=75203,
+                  pokes={H + 8: struct.pack("<I", H2),
+                         B + 0x19: b"\x02"},
+                  call_model={0x08220054: [H]})
+    y2 = vdw._case(vdw._regs(A, B, 0, 0), seed=75204,
+                   pokes={B + 0x19: b"\x02"},
+                   call_model={0x08220054: [H],
+                               0x08309830: [H2]})
+    w = vdw._case(vdw._regs(A, B, 0, 0), seed=75205,
+                  pokes={0x142347A8: struct.pack("<I", 0),
+                         B + 0x19: b"\x02"},
+                  call_model={0x08220054: [0],
+                              0x0820C214: [0],
+                              0x08309830: [H2]})
+    return [z, x, y, y2, w]
+
+
+HAND["0x082204f0"] = _cases_082204f0
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         sc = None

@@ -1,0 +1,1710 @@
+{
+ "address": "0x08245c34",
+ "span": 892,
+ "lo": null,
+ "targets": {
+  "0x08245c44": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91001
+   ]
+  },
+  "0x08245c52": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91002
+   ]
+  },
+  "0x08245c56": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91003
+   ]
+  },
+  "0x08245c78": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91004
+   ]
+  },
+  "0x08245c8c": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x08245c78",
+    "combination space exhausted; last divergence at 0x08245c44",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245cb6": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91020
+   ]
+  },
+  "0x08245cba": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91021
+   ]
+  },
+  "0x08245cc2": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91022
+   ]
+  },
+  "0x08245ccc": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91023
+   ]
+  },
+  "0x08245cd2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245d20": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245d24": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245d2e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245d32": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245d34": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245d8e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245d98": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245d9c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245dba": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245dc4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245dc8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245ddc": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245dde": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245e18": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245e1c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245e22": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245e2e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable); memory content at 0x142077de (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245e38": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable); memory content at 0x142077de (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245e56": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08245eb0": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08245eba": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08245eca": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08245ed6": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08245edc": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91213
+   ]
+  },
+  "0x08245ee2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245eea": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245ef0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245ef2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245ef8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08245efa": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f00": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f0a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x08245f12": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); constant-folded condition; memory content at 0x1423a74e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f20": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); constant-folded condition; memory content at 0x1423a74e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f28": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); constant-folded condition; memory content at 0x1423a74e (pokeable); memory content at 0x1423a8da (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f34": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); constant-folded condition; memory content at 0x1423a74e (pokeable); memory content at 0x1423a8da (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f3e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f44": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f84": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable); memory content at 0x142077de (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245f8a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable); memory content at 0x142077de (pokeable); memory content at 0x1423a67a (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08245faa": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "edge 0x08245d34: no satisfying assignment; edge 0x08245d9c: no satisfying assignment",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); memory content at 0x1423a696 (pokeable); memory content at 0x1423a67c (pokeable); memory content at 0x1423a6b0 (pokeable); memory content at 0x1423abf4 (pokeable); unknown provenance; memory content at 0x1423abff (pokeable); memory content at 0x1423a6b1 (pokeable); memory content at 0x142077de (pokeable); memory content at 0x1423a67a (pokeable)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91001,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025000000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245c44",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245ec0"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91002,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245c52",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245c78",
+    "0x08245cb6",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245edc",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91003,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245c56",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245c78",
+    "0x08245cb6",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245edc",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91004,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245c78",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    },
+    {
+     "block": "0x08245c56",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    },
+    {
+     "edge_block": "0x08245c56",
+     "channel": "('poke', 337880726, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245c78",
+    "0x08245cb6",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245edc",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91020,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245cb6",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    },
+    {
+     "block": "0x08245c56",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08245c78",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 170,
+     "tested": [
+      "('const', 0)",
+      "('fld', ('stk',), (), -56)",
+      "('ptr', ('stk',), (-56,), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=170"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    },
+    {
+     "edge_block": "0x08245c56",
+     "channel": "('poke', 337880726, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08245c78",
+     "channel": "('seed', ('stk',), (), -56, 4)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245c78",
+    "0x08245cb6",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245edc",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91021,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245cba",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    },
+    {
+     "block": "0x08245c56",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    },
+    {
+     "edge_block": "0x08245c56",
+     "channel": "('poke', 337880726, 1)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91022,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245cc2",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    },
+    {
+     "block": "0x08245c56",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08245cba",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    },
+    {
+     "edge_block": "0x08245c56",
+     "channel": "('poke', 337880726, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08245cba",
+     "channel": "('poke', 337880700, 1)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91023,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": {
+    "0x08246fb4": [
+     0
+    ]
+   },
+   "target_block": "0x08245ccc",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    },
+    {
+     "block": "0x08245c56",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08245cba",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08245cc2",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    },
+    {
+     "edge_block": "0x08245c56",
+     "channel": "('poke', 337880726, 1)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08245cba",
+     "channel": "('poke', 337880700, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08245cc2",
+     "channel": "('plan', 136605620)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245ccc",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91213,
+   "zero_ram": false,
+   "pokes": {
+    "0x142077de": "0000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a576": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a644": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423a6a6": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x1423abf4": "00c00030000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc5": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025100000000000000000000000000000"
+   },
+   "call_model": null,
+   "target_block": "0x08245edc",
+   "condition_chain": [
+    {
+     "block": "0x08245c34",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 37,
+     "tested": [
+      "('fld', ('arg', 0), (), 16)",
+      "('ptr', ('arg', 0), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=37"
+    },
+    {
+     "block": "0x08245c44",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 16,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (), 17), 'and', 223)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=16"
+    },
+    {
+     "block": "0x08245c56",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08245c78",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 170,
+     "tested": [
+      "('const', 0)",
+      "('fld', ('stk',), (), -56)",
+      "('ptr', ('stk',), (-56,), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=170"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08245c34",
+     "channel": "('seed', ('arg', 0), (), 16, 1)",
+     "value": 37
+    },
+    {
+     "edge_block": "0x08245c44",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 16
+    },
+    {
+     "edge_block": "0x08245c56",
+     "channel": "('poke', 337880726, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08245c78",
+     "channel": "('seed', ('stk',), (), -56, 4)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08245c34",
+    "0x08245c44",
+    "0x08245c52",
+    "0x08245c56",
+    "0x08245c78",
+    "0x08245cb6",
+    "0x08245cba",
+    "0x08245cc2",
+    "0x08245cd2",
+    "0x08245d24",
+    "0x08245d2e",
+    "0x08245d34",
+    "0x08245d9c",
+    "0x08245dc8",
+    "0x08245ddc",
+    "0x08245dde",
+    "0x08245e18",
+    "0x08245e1c",
+    "0x08245e22",
+    "0x08245e56",
+    "0x08245eba",
+    "0x08245ec0",
+    "0x08245edc",
+    "0x08245ee2",
+    "0x08245f84",
+    "0x08245f8a",
+    "0x08245faa"
+   ]
+  }
+ ],
+ "confirming_runs": 366
+}

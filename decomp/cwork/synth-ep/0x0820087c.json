@@ -1,0 +1,1837 @@
+{
+ "address": "0x0820087c",
+ "span": 1188,
+ "lo": null,
+ "targets": {
+  "0x082008a2": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91001
+   ]
+  },
+  "0x082008b6": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91002
+   ]
+  },
+  "0x082008be": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91003
+   ]
+  },
+  "0x082008c2": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91004
+   ]
+  },
+  "0x082008ca": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91005
+   ]
+  },
+  "0x082008d0": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": [
+    91012
+   ]
+  },
+  "0x082008d8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082008de": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082008e4": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082008ea": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082008f8": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": [
+    91056
+   ]
+  },
+  "0x08200900": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": [
+    91064
+   ]
+  },
+  "0x08200906": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0820090c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2"
+   ],
+   "cases": []
+  },
+  "0x08200912": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08200914": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2"
+   ],
+   "cases": []
+  },
+  "0x0820091a": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2"
+   ],
+   "cases": []
+  },
+  "0x0820094c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946)"
+   ],
+   "cases": []
+  },
+  "0x08200952": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946)"
+   ],
+   "cases": []
+  },
+  "0x0820095e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200962": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1"
+   ],
+   "cases": []
+  },
+  "0x08200966": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200970": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x0820097c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200982": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200986": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200992": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x082009b0": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x082009b8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x082009c2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x082009c8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x082009f2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1"
+   ],
+   "cases": []
+  },
+  "0x082009fa": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200a00": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200a0a": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16); callee return (target 0x81feca4, site 0x8200a1e)"
+   ],
+   "cases": []
+  },
+  "0x08200a12": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200a1e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16)"
+   ],
+   "cases": []
+  },
+  "0x08200a28": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16); callee return (target 0x81feca4, site 0x8200a1e)"
+   ],
+   "cases": []
+  },
+  "0x08200a38": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16); callee return (target 0x81feca4, site 0x8200a1e)"
+   ],
+   "cases": []
+  },
+  "0x08200a40": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16); callee return (target 0x81feca4, site 0x8200a1e)"
+   ],
+   "cases": []
+  },
+  "0x08200a56": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16)"
+   ],
+   "cases": []
+  },
+  "0x08200a5c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16)"
+   ],
+   "cases": []
+  },
+  "0x08200a62": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16)"
+   ],
+   "cases": []
+  },
+  "0x08200a98": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e); callee return (target 0x81fed7c, site 0x8200a16)"
+   ],
+   "cases": []
+  },
+  "0x08200a9e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200aa2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200ab6": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200aba": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200abe": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1"
+   ],
+   "cases": []
+  },
+  "0x08200ac4": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200afa": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1"
+   ],
+   "cases": []
+  },
+  "0x08200afe": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1"
+   ],
+   "cases": []
+  },
+  "0x08200b0e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81ff2dc, site 0x8200b06)"
+   ],
+   "cases": []
+  },
+  "0x08200b12": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81ff2dc, site 0x8200b06); callee return (target 0x8221b84, site 0x8200924)"
+   ],
+   "cases": []
+  },
+  "0x08200b16": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81ff2dc, site 0x8200b06); callee return (target 0x8221b84, site 0x8200924)"
+   ],
+   "cases": []
+  },
+  "0x08200b1e": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1"
+   ],
+   "cases": []
+  },
+  "0x08200b32": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fa5c8, site 0x8200b28)"
+   ],
+   "cases": []
+  },
+  "0x08200b4a": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fa5c8, site 0x8200b28)"
+   ],
+   "cases": []
+  },
+  "0x08200b58": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant); argument r1; callee return (target 0x81fa5c8, site 0x8200b28); callee return (target 0x81fed7c, site 0x820091e)"
+   ],
+   "cases": []
+  },
+  "0x08200b62": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x820c214, site 0x8200946); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200b6a": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+   ],
+   "cases": [
+    91503
+   ]
+  },
+  "0x08200bd8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2"
+   ],
+   "cases": []
+  },
+  "0x08200be4": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x81fed7c, site 0x8200bdc)"
+   ],
+   "cases": []
+  },
+  "0x08200bea": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x81fed7c, site 0x8200bdc)"
+   ],
+   "cases": []
+  },
+  "0x08200bf6": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable); argument r2; callee return (target 0x81fed7c, site 0x8200bdc); callee return (target 0x81fecdc, site 0x8200bec)"
+   ],
+   "cases": []
+  },
+  "0x08200bfc": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0"
+   ],
+   "cases": [
+    91546
+   ]
+  },
+  "0x08200c10": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0"
+   ],
+   "cases": [
+    91554
+   ]
+  },
+  "0x08200c18": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0"
+   ],
+   "cases": [
+    91561
+   ]
+  },
+  "0x08200c5c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200c6a": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": [
+    91577
+   ]
+  },
+  "0x08200c96": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200ca4": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": [
+    91593
+   ]
+  },
+  "0x08200cbe": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0"
+   ],
+   "cases": [
+    91600
+   ]
+  },
+  "0x08200cc4": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; argument r2"
+   ],
+   "cases": []
+  },
+  "0x08200cd2": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; argument r2; callee return (target 0x81fed7c, site 0x8200cc8)"
+   ],
+   "cases": []
+  },
+  "0x08200cda": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; argument r2; callee return (target 0x81fed7c, site 0x8200cc8); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08200cea": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; argument r2; callee return (target 0x81fed7c, site 0x8200cc8); memory content (seeded, address not constant)"
+   ],
+   "cases": [
+    91635
+   ]
+  },
+  "0x08200cf0": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; argument r2; callee return (target 0x81fed7c, site 0x8200cc8); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    268435456,
+    805306628,
+    805355552,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91001,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "0000000000c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14232024": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fb8": "000000000000000000000000000000000000000000000000e0c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x081feca4": [
+     805355584
+    ],
+    "0x081fed7c": [
+     805355712
+    ]
+   },
+   "target_block": "0x082008a2",
+   "condition_chain": [
+    {
+     "block": "0x0820087c",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 268435456,
+     "tested": [
+      "('drv', ('arg', 0), 'and', 4278190080)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=268435456"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x0820087c",
+     "channel": "('arg', 0)",
+     "value": 268435456
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008be",
+    "0x082008c2"
+   ]
+  },
+  {
+   "regs": [
+    268435456,
+    805306628,
+    805355552,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91002,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "0100000000c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14232024": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fb8": "000000000000000000000000000000000000000000000000e0c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x081feca4": [
+     805355584
+    ],
+    "0x081fed7c": [
+     805355712
+    ]
+   },
+   "target_block": "0x082008b6",
+   "condition_chain": [
+    {
+     "block": "0x0820087c",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 268435456,
+     "tested": [
+      "('drv', ('arg', 0), 'and', 4278190080)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=268435456"
+    },
+    {
+     "block": "0x082008a2",
+     "kind": "cbz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x0820087c",
+     "channel": "('arg', 0)",
+     "value": 268435456
+    },
+    {
+     "edge_block": "0x082008a2",
+     "channel": "('poke', 337846092, 4)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008b6",
+    "0x082008ca",
+    "0x082008d0",
+    "0x082008d8",
+    "0x082008de"
+   ]
+  },
+  {
+   "regs": [
+    268435456,
+    805306628,
+    805355552,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91003,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "0000000000c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14232024": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fb8": "000000000000000000000000000000000000000000000000e0c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x081feca4": [
+     805355584
+    ],
+    "0x081fed7c": [
+     805355712
+    ]
+   },
+   "target_block": "0x082008be",
+   "condition_chain": [
+    {
+     "block": "0x0820087c",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 268435456,
+     "tested": [
+      "('drv', ('arg', 0), 'and', 4278190080)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=268435456"
+    },
+    {
+     "block": "0x082008a2",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x0820087c",
+     "channel": "('arg', 0)",
+     "value": 268435456
+    },
+    {
+     "edge_block": "0x082008a2",
+     "channel": "('poke', 337846092, 4)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008be",
+    "0x082008c2"
+   ]
+  },
+  {
+   "regs": [
+    268435456,
+    805306628,
+    805355552,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91004,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "0000000000c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14232024": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fb8": "000000000000000000000000000000000000000000000000e0c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x081feca4": [
+     805355584
+    ],
+    "0x081fed7c": [
+     805355712
+    ]
+   },
+   "target_block": "0x082008c2",
+   "condition_chain": [
+    {
+     "block": "0x0820087c",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 268435456,
+     "tested": [
+      "('drv', ('arg', 0), 'and', 4278190080)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=268435456"
+    },
+    {
+     "block": "0x082008a2",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x0820087c",
+     "channel": "('arg', 0)",
+     "value": 268435456
+    },
+    {
+     "edge_block": "0x082008a2",
+     "channel": "('poke', 337846092, 4)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008be",
+    "0x082008c2"
+   ]
+  },
+  {
+   "regs": [
+    268435456,
+    805306628,
+    805355552,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91005,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "010000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14232024": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fb8": "000000000000000000000000000000000000000000000000e0c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x081feca4": [
+     805355584
+    ],
+    "0x081fed7c": [
+     805355712
+    ]
+   },
+   "target_block": "0x082008ca",
+   "condition_chain": [
+    {
+     "block": "0x0820087c",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 268435456,
+     "tested": [
+      "('drv', ('arg', 0), 'and', 4278190080)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=268435456"
+    },
+    {
+     "block": "0x082008a2",
+     "kind": "cbz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x082008b6",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x0820087c",
+     "channel": "('arg', 0)",
+     "value": 268435456
+    },
+    {
+     "edge_block": "0x082008a2",
+     "channel": "('poke', 337846092, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x082008b6",
+     "channel": "('poke', 337846096, 4)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008b6",
+    "0x082008ca",
+    "0x082008d0",
+    "0x082008d8",
+    "0x082008de"
+   ]
+  },
+  {
+   "regs": [
+    268435727,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91012,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "01000000",
+    "0x14231f50": "01000000"
+   },
+   "call_model": null,
+   "target_block": "0x082008d0",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x82008d0[0]",
+     "gating": "argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 268435727
+    },
+    {
+     "channel": "('poke', 0x14231f4c)",
+     "value": "01000000"
+    },
+    {
+     "channel": "('poke', 0x14231f50)",
+     "value": "01000000"
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008b6",
+    "0x082008ca",
+    "0x082008d0",
+    "0x08200b6a"
+   ]
+  },
+  {
+   "regs": [
+    268435728,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91056,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "ffffffff",
+    "0x14231f50": "ffffffff"
+   },
+   "call_model": null,
+   "target_block": "0x082008f8",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x82008f8[1]",
+     "gating": "argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 268435728
+    },
+    {
+     "channel": "('poke', 0x14231f4c)",
+     "value": "ffffffff"
+    },
+    {
+     "channel": "('poke', 0x14231f50)",
+     "value": "ffffffff"
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008b6",
+    "0x082008ca",
+    "0x082008f8",
+    "0x08200900"
+   ]
+  },
+  {
+   "regs": [
+    268435736,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91064,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "ffffffff",
+    "0x14231f50": "ffffffff"
+   },
+   "call_model": null,
+   "target_block": "0x08200900",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200900[1]",
+     "gating": "argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 268435736
+    },
+    {
+     "channel": "('poke', 0x14231f4c)",
+     "value": "ffffffff"
+    },
+    {
+     "channel": "('poke', 0x14231f50)",
+     "value": "ffffffff"
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008b6",
+    "0x082008ca",
+    "0x082008f8",
+    "0x08200900"
+   ]
+  },
+  {
+   "regs": [
+    268435735,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91503,
+   "zero_ram": false,
+   "pokes": {
+    "0x14231f4c": "01000000",
+    "0x14231f50": "01000000"
+   },
+   "call_model": null,
+   "target_block": "0x08200b6a",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200b6a[0]",
+     "gating": "argument r0; memory content at 0x14231f4c (pokeable); memory content at 0x14231f50 (pokeable)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 268435735
+    },
+    {
+     "channel": "('poke', 0x14231f4c)",
+     "value": "01000000"
+    },
+    {
+     "channel": "('poke', 0x14231f50)",
+     "value": "01000000"
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x0820089a",
+    "0x082008a2",
+    "0x082008b6",
+    "0x082008ca",
+    "0x082008f8",
+    "0x08200b6a"
+   ]
+  },
+  {
+   "regs": [
+    671088640,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91546,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": null,
+   "target_block": "0x08200bfc",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200bfc[0]",
+     "gating": "argument r0"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088640
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200cbe",
+    "0x08200cc4",
+    "0x08200cd2",
+    "0x08200cda",
+    "0x08200cea"
+   ]
+  },
+  {
+   "regs": [
+    671088641,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91554,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": null,
+   "target_block": "0x08200c10",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200c10[1]",
+     "gating": "argument r0"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088641
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200c10",
+    "0x08200c18",
+    "0x08200c6a",
+    "0x08200ca4",
+    "0x08200cea"
+   ]
+  },
+  {
+   "regs": [
+    671088641,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91561,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": null,
+   "target_block": "0x08200c18",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200c18[0]",
+     "gating": "argument r0"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088641
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200c10",
+    "0x08200c18",
+    "0x08200c6a",
+    "0x08200ca4",
+    "0x08200cea"
+   ]
+  },
+  {
+   "regs": [
+    671088641,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91577,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": null,
+   "target_block": "0x08200c6a",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200c6a[0]",
+     "gating": "argument r0; memory content (seeded, address not constant)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088641
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200c10",
+    "0x08200c18",
+    "0x08200c6a",
+    "0x08200ca4",
+    "0x08200cea"
+   ]
+  },
+  {
+   "regs": [
+    671088641,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91593,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": null,
+   "target_block": "0x08200ca4",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200ca4[0]",
+     "gating": "argument r0; memory content (seeded, address not constant)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088641
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200c10",
+    "0x08200c18",
+    "0x08200c6a",
+    "0x08200ca4",
+    "0x08200cea"
+   ]
+  },
+  {
+   "regs": [
+    671088640,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91600,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": null,
+   "target_block": "0x08200cbe",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200cbe[0]",
+     "gating": "argument r0"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088640
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200cbe",
+    "0x08200cc4",
+    "0x08200cd2",
+    "0x08200cda",
+    "0x08200cea"
+   ]
+  },
+  {
+   "regs": [
+    671088641,
+    805306628,
+    1,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91635,
+   "zero_ram": false,
+   "pokes": {},
+   "call_model": {
+    "0x081fed7c": [
+     1
+    ]
+   },
+   "target_block": "0x08200cea",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x8200cea[1]",
+     "gating": "argument r0; argument r2; callee return (target 0x81fed7c, site 0x8200cc8); memory content (seeded, address not constant)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 0)",
+     "value": 671088641
+    },
+    {
+     "channel": "('arg', 2)",
+     "value": 1
+    },
+    {
+     "channel": "('plan', 0x081fed7c)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x0820087c",
+    "0x08200892",
+    "0x0820089a",
+    "0x08200bfc",
+    "0x08200c10",
+    "0x08200c18",
+    "0x08200c6a",
+    "0x08200ca4",
+    "0x08200cea"
+   ]
+  }
+ ],
+ "confirming_runs": 644
+}

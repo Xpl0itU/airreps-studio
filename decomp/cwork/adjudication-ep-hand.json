@@ -37,13 +37,10 @@
    "fail": null
   },
   "bespoke": {
-   "compared": 3,
+   "compared": 5,
    "fail": null
   },
-  "blocks": "40/42",
-  "uncovered": [
-   "0x082205e0",
-   "0x08220784"
-  ]
+  "blocks": "42/42",
+  "uncovered": []
  }
 }
