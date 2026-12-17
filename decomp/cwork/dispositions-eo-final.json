@@ -1,0 +1,30 @@
+{
+ "0x083014f0": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EO): original is vldr.w d0,[pc,#4]; bx lr \u2014 its only effect is loading a double constant into VFP register d0, which the VMA differential runner does not observe; the candidate passes only because d0 is unobserved. Same refusal class as the CV/CX/EK VFP-artefact stays (identical listing to EK's 0x082fd6d0)."
+ },
+ "0x082fff58": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EO): original is vmov.w r3,s0; bic.w r3,r3,#0x80000000; vmov.w s0,r3; bx lr (fabsf) \u2014 its only effect is the absolute value left in VFP register s0, which the VMA differential runner does not observe (r3 is outside the compared register set); the candidate returns its integer argument and never produces the s0 result, passing only through that blindness. Same refusal class as the CV/CX/EK VFP-artefact stays."
+ },
+ "0x081cc090": {
+  "form": "asm",
+  "reason": "TBH-extent (Task EO): the verify coverage pre-scan cannot build the block map \u2014 gen_band raises Unsupported: tbb/tbh case target 0x081cc0b6 out of span (24-byte ledger extent truncates the dispatch table). Same record and same class as EK's S705 TBH-extent stay. Probe-tier semantic PASS (31 cases) is not sufficient without the coverage adjudication."
+ },
+ "0x08244834": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EO): the original's only effect is a floating-point result left in VFP register s0 (vmov/vcvt/vmul sequence; no core-register or memory effect), which the VMA differential runner does not observe; the candidate passes only because s0 is unobserved. Same refusal class as the CV/CX/EK VFP-artefact stays."
+ },
+ "0x0824484c": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EO): the original's only effect is a floating-point result left in VFP register s0 (vmov/vcvt/vmul sequence; no core-register or memory effect), which the VMA differential runner does not observe; the candidate passes only because s0 is unobserved. Same refusal class as the CV/CX/EK VFP-artefact stays."
+ },
+ "0x08244864": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EO): the original's only effect is a floating-point result left in VFP register s0 (vmov/vcvt/vmul sequence; no core-register or memory effect), which the VMA differential runner does not observe; the candidate passes only because s0 is unobserved. Same refusal class as the CV/CX/EK VFP-artefact stays."
+ },
+ "0x0824487c": {
+  "form": "asm",
+  "reason": "VFP-artefact refusal (Task EO): the original's only effect is a floating-point result left in VFP register s0 (vmov/vcvt/vmul sequence; no core-register or memory effect), which the VMA differential runner does not observe; the candidate passes only because s0 is unobserved. Same refusal class as the CV/CX/EK VFP-artefact stays."
+ }
+}

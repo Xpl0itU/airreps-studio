@@ -1,0 +1,23 @@
+/*
+ * Conversion proof (Task EO, 2026-12-16): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
+ * Proof tools: decomp/cwork/tools/probe_ek.py (ae2_probe ladder, S605 image); record: decomp/cwork/results-s605-full.json.
+ * fn_081d4922 — S605 CM4 image, flash 0x081D4922, 12 bytes.
+ * Module: unassigned [unassigned]. Names registry: census-s605.json.
+ * Candidate generated externally (Freebuff S605 batch) from the original disassembly and proof-gated by Task EO; candidate source: decomp/cwork/s605-batch/fn_081d4922__081d4922.c.
+ *
+ * Original disassembly:
+ *   mov r3, r0
+ *   movs r2, #2
+ *   movs r1, #1
+ *   movs r0, #0x12
+ *   b.w ext_081d1588
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_081d1588(uint32_t, uint32_t, uint32_t, uint32_t);
+
+uint32_t fn_081d4922(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    return ext_081d1588(0x12, 1, 2, a0);
+}

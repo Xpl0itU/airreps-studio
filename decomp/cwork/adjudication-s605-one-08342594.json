@@ -1,0 +1,15 @@
+{
+ "adjudications": {
+  "0x08342594": {
+   "address": "0x08342594",
+   "symbol": "fn_08342594",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x142415BC cand r0=0x142415BC)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  }
+ }
+}
