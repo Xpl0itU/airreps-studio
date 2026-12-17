@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PostFlashRestore } from "../components/PostFlashRestore";
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -1731,5 +1732,10 @@ export function ControlsTab() {
     return <HuilianControls session={session} />;
   if (session.chipset === "hr") return <HrControls session={session} />;
   if (session.chipset === "bluetrum") return <BluetrumControls session={session} />;
-  return <YfyControls session={session} />;
+  return (
+    <>
+      <PostFlashRestore className="mb-6" />
+      <YfyControls session={session} />
+    </>
+  );
 }
