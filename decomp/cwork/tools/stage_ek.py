@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""stage_ek — Task EK landing step for the S705 Freebuff batch.
+"""stage_ek — Task EK/EO landing step for the per-model Freebuff batch.
+Model selected by LADDER_MODEL env (default s705 = Task EK).
 
-Reads results-s705-full.json (probe), adjudication-s705.json
-(verify_band via verify_ek) and dispositions-ek-final.json
-(EK overrides: VFP-artefact refusals + any per-record form/reason
+Reads results-<model>-full.json (probe), adjudication-<model>.json
+(verify_band via verify_ek) and dispositions-<task>-final.json
+(task overrides: VFP-artefact refusals + any per-record form/reason
 that must win over the ladder), then:
 
   * stages every proven conversion into src/unassigned/
-    <symbol>__<addr>.c with a Task EK proof header (stage_cv
+    <symbol>__<addr>.c with a task proof header (stage_cv
     conventions). If that filename already exists with different
-    content (an S865 staging of a same-address function), the S705
-    file is staged as <symbol>__<addr>_s705.c instead;
-  * writes a c_conversion record into ledger-s705.json for every
+    content (an S865/S705 staging of a same-address function), the
+    file is staged as <symbol>__<addr>_<model>.c instead;
+  * writes a c_conversion record into ledger-<model>.json for every
     adjudicated function — C-byte / C-semantic with proof and
     coverage, or asm with the recorded reason;
-  * writes cwork/staged-ek.json (addr -> staged path).
+  * writes cwork/staged-<task>.json (addr -> staged path).
 
 A disposition "form" wins over the adjudication (stage_cv rule).
 Run with system python3 from decomp/.
 """
 import json
+import os
 import re
 from pathlib import Path
 
@@ -27,22 +29,27 @@ HERE = Path(__file__).resolve().parent
 DECOMP = HERE.parent.parent
 CW = DECOMP / "cwork"
 DATE = "2026-12-16"
-TASK = "Task EK"
-RESULTS = "decomp/cwork/results-s705-full.json"
-ADJ = "decomp/cwork/adjudication-s705.json"
+MODEL = os.environ.get("LADDER_MODEL", "s705")
+_CFG = {
+    "s705": ("Task EK", "ek", "S705"),
+    "s605": ("Task EO", "eo", "S605"),
+}
+TASK, _TK, _ML = _CFG[MODEL]
+RESULTS = f"decomp/cwork/results-{MODEL}-full.json"
+ADJ = f"decomp/cwork/adjudication-{MODEL}.json"
 
 
 def main():
-    funcs = json.loads((CW / "results-s705-full.json").read_text())["functions"]
+    funcs = json.loads((CW / f"results-{MODEL}-full.json").read_text())["functions"]
     adj = {}
-    adjp = CW / "adjudication-s705.json"
+    adjp = CW / f"adjudication-{MODEL}.json"
     if adjp.exists():
         adj = json.loads(adjp.read_text())["adjudications"]
     disp = {}
-    dispp = CW / "dispositions-ek-final.json"
+    dispp = CW / f"dispositions-{_TK}-final.json"
     if dispp.exists():
         disp = json.loads(dispp.read_text())
-    ledger = json.loads((DECOMP / "ledger-s705.json").read_text())
+    ledger = json.loads((DECOMP / f"ledger-{MODEL}.json").read_text())
     led = ledger["functions"]
 
     staged = {}
@@ -105,18 +112,18 @@ def main():
             if d.get("proof_extra"):
                 hdr.append(f" * {d['proof_extra']}")
             hdr.append(" * Proof tools: decomp/cwork/tools/"
-                       "probe_ek.py (ae2_probe ladder, S705 image)"
+                       "probe_ek.py (ae2_probe ladder, " + _ML + " image)"
                        + (" + verify_ek.py (verify_band)" if a else "")
                        + f"; record: {RESULTS}"
                        + (f", {ADJ}." if a else "."))
-            hdr.append(f" * {sym} — S705 CM4 image, flash "
+            hdr.append(f" * {sym} — " + _ML + " CM4 image, flash "
                        f"{addr_s.upper().replace('X', 'x')}, "
                        f"{rec['size']} bytes.")
             hdr.append(" * Module: unassigned [unassigned]."
-                       " Names registry: census-s705.json.")
+                       f" Names registry: census-{MODEL}.json.")
             hdr.append(" * Candidate generated externally (Freebuff "
-                       "S705 batch) from the original disassembly "
-                       "and proof-gated by Task EK; candidate source: "
+                       f"{_ML} batch) from the original disassembly "
+                       f"and proof-gated by {TASK}; candidate source: "
                        f"decomp/{rec['source']}.")
             if listing:
                 hdr.append(" *")
@@ -128,7 +135,7 @@ def main():
                               f"{sym}(", body)
             new_text = "\n".join(hdr) + body
             if out_path.exists() and out_path.read_text() != new_text:
-                out_rel = f"src/unassigned/{sym}__{addr_s[2:]}_s705.c"
+                out_rel = f"src/unassigned/{sym}__{addr_s[2:]}_{MODEL}.c"
                 out_path = DECOMP / out_rel
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(new_text)
@@ -159,8 +166,8 @@ def main():
                 "by": TASK, "date": DATE, "results": RESULTS}
             counts["asm"] += 1
 
-    (CW / "staged-ek.json").write_text(json.dumps(staged, indent=1))
-    (DECOMP / "ledger-s705.json").write_text(json.dumps(ledger, indent=1))
+    (CW / f"staged-{_TK}.json").write_text(json.dumps(staged, indent=1))
+    (DECOMP / f"ledger-{MODEL}.json").write_text(json.dumps(ledger, indent=1))
     print(counts, "staged:", len(staged))
 
 
