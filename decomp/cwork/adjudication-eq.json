@@ -1,0 +1,1325 @@
+{
+ "0x08245c34": {
+  "address": "0x08245c34",
+  "task": "EQ",
+  "band_baseline_covered": "3/54",
+  "cq_after_covered": "28/54",
+  "fresh_baseline_covered": "29/54",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 10,
+   "fail": null
+  },
+  "note": "full verify_ej chain incl. recovered CQ corpus (cq-cases) + synth + HAND; see RESULTS-EQ \u00a72",
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0820087c": {
+  "address": "0x0820087c",
+  "task": "EQ",
+  "band_baseline_covered": "3/81",
+  "cq_after_covered": "11/81",
+  "fresh_baseline_covered": "24/81",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 18,
+   "fail": null
+  },
+  "note": "full verify_ej chain incl. recovered CQ corpus (cq-cases) + synth + HAND; see RESULTS-EQ \u00a72",
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0820cdbc": {
+  "address": "0x0820cdbc",
+  "task": "EQ",
+  "band_baseline_covered": "5/232",
+  "cq_after_covered": "123/232",
+  "fresh_baseline_covered": "108/232",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 50,
+   "fail": null
+  },
+  "note": "full verify_ej chain incl. recovered CQ corpus (cq-cases) + synth + HAND; see RESULTS-EQ \u00a72",
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081da06c": {
+  "address": "0x081da06c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "92/180",
+  "band_baseline_covered": "88/180",
+  "cq_after_covered": "88/180",
+  "fresh_baseline_covered": "91/180",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081dadb4": {
+  "address": "0x081dadb4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "40/107",
+  "band_baseline_covered": "67/107",
+  "cq_after_covered": "68/107",
+  "fresh_baseline_covered": "68/107",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081dfb1c": {
+  "address": "0x081dfb1c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "69/91",
+  "band_baseline_covered": "22/91",
+  "cq_after_covered": "40/91",
+  "fresh_baseline_covered": "28/91",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081dffe0": {
+  "address": "0x081dffe0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "69/91",
+  "band_baseline_covered": "22/91",
+  "cq_after_covered": "42/91",
+  "fresh_baseline_covered": "28/91",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081e1200": {
+  "address": "0x081e1200",
+  "task": "EQ",
+  "ledger_figure_uncovered": "11/29",
+  "band_baseline_covered": "18/29",
+  "cq_after_covered": "26/29",
+  "fresh_baseline_covered": "18/29",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081e2134": {
+  "address": "0x081e2134",
+  "task": "EQ",
+  "ledger_figure_uncovered": "73/100",
+  "band_baseline_covered": "27/100",
+  "cq_after_covered": "32/100",
+  "fresh_baseline_covered": "27/100",
+  "std": "PASS",
+  "gen": {
+   "compared": 146,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x081e8c34": {
+  "address": "0x081e8c34",
+  "task": "EQ",
+  "ledger_figure_uncovered": "92/99",
+  "band_baseline_covered": "7/99",
+  "cq_after_covered": "14/99",
+  "fresh_baseline_covered": "14/99",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08200390": {
+  "address": "0x08200390",
+  "task": "EQ",
+  "ledger_figure_uncovered": "39/74",
+  "band_baseline_covered": "35/74",
+  "cq_after_covered": "41/74",
+  "fresh_baseline_covered": "35/74",
+  "std": "PASS",
+  "gen": {
+   "compared": 0,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 27,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082016fc": {
+  "address": "0x082016fc",
+  "task": "EQ",
+  "ledger_figure_uncovered": "48/85",
+  "band_baseline_covered": "37/85",
+  "cq_after_covered": "83/85",
+  "fresh_baseline_covered": "38/85",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082065c0": {
+  "address": "0x082065c0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "63/69",
+  "band_baseline_covered": "6/69",
+  "cq_after_covered": "13/69",
+  "fresh_baseline_covered": "6/69",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0820a9b4": {
+  "address": "0x0820a9b4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "47/54",
+  "band_baseline_covered": "7/54",
+  "cq_after_covered": "33/54",
+  "fresh_baseline_covered": "7/54",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08215a38": {
+  "address": "0x08215a38",
+  "task": "EQ",
+  "ledger_figure_uncovered": "50/64",
+  "band_baseline_covered": "14/64",
+  "cq_after_covered": "15/64",
+  "fresh_baseline_covered": "14/64",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0821da10": {
+  "address": "0x0821da10",
+  "task": "EQ",
+  "ledger_figure_uncovered": "20/52",
+  "band_baseline_covered": "32/52",
+  "cq_after_covered": "51/52",
+  "fresh_baseline_covered": "42/52",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 78,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08227df0": {
+  "address": "0x08227df0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "67/88",
+  "band_baseline_covered": "21/88",
+  "cq_after_covered": "33/88",
+  "fresh_baseline_covered": "22/78",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08228fa4": {
+  "address": "0x08228fa4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "37/80",
+  "band_baseline_covered": "43/80",
+  "cq_after_covered": "46/80",
+  "fresh_baseline_covered": "60/80",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08230d84": {
+  "address": "0x08230d84",
+  "task": "EQ",
+  "ledger_figure_uncovered": "65/81",
+  "band_baseline_covered": "16/81",
+  "cq_after_covered": "75/81",
+  "fresh_baseline_covered": "22/81",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08231a50": {
+  "address": "0x08231a50",
+  "task": "EQ",
+  "ledger_figure_uncovered": "67/88",
+  "band_baseline_covered": "21/88",
+  "cq_after_covered": "44/88",
+  "fresh_baseline_covered": "22/88",
+  "std": "PASS",
+  "gen": {
+   "compared": 74,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 32,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082327bc": {
+  "address": "0x082327bc",
+  "task": "EQ",
+  "ledger_figure_uncovered": "119/145",
+  "band_baseline_covered": "26/145",
+  "cq_after_covered": "137/145",
+  "fresh_baseline_covered": "27/145",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082341a4": {
+  "address": "0x082341a4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "59/64",
+  "band_baseline_covered": "5/64",
+  "cq_after_covered": "5/64",
+  "fresh_baseline_covered": "21/64",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0823e4c0": {
+  "address": "0x0823e4c0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "78/84",
+  "band_baseline_covered": "6/84",
+  "cq_after_covered": "6/84",
+  "fresh_baseline_covered": "7/84",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0823f31c": {
+  "address": "0x0823f31c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "45/54",
+  "band_baseline_covered": "9/54",
+  "cq_after_covered": "9/54",
+  "fresh_baseline_covered": "12/54",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082446ee": {
+  "address": "0x082446ee",
+  "task": "EQ",
+  "ledger_figure_uncovered": "97/107",
+  "band_baseline_covered": "10/107",
+  "cq_after_covered": "12/107",
+  "fresh_baseline_covered": "10/107",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08248a44": {
+  "address": "0x08248a44",
+  "task": "EQ",
+  "ledger_figure_uncovered": "38/69",
+  "band_baseline_covered": "31/69",
+  "cq_after_covered": "35/69",
+  "fresh_baseline_covered": "34/69",
+  "std": "PASS",
+  "gen": {
+   "compared": 23,
+   "fail": "case 37: r5 differs (orig 0x82020100 cand 0x30000114)"
+  },
+  "gen2": null,
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08249fe4": {
+  "address": "0x08249fe4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "43/52",
+  "band_baseline_covered": "9/52",
+  "cq_after_covered": "9/52",
+  "fresh_baseline_covered": "11/52",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0824e6bc": {
+  "address": "0x0824e6bc",
+  "task": "EQ",
+  "ledger_figure_uncovered": "44/58",
+  "band_baseline_covered": "14/58",
+  "cq_after_covered": "15/58",
+  "fresh_baseline_covered": "14/58",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0824ff04": {
+  "address": "0x0824ff04",
+  "task": "EQ",
+  "ledger_figure_uncovered": "109/124",
+  "band_baseline_covered": "15/124",
+  "cq_after_covered": "29/124",
+  "fresh_baseline_covered": "15/124",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "size_correction": {
+   "ledger_size": 906,
+   "adjudicated_span": 1488
+  },
+  "note": "corrected-extent run (TBH span)",
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0825d5ec": {
+  "address": "0x0825d5ec",
+  "task": "EQ",
+  "ledger_figure_uncovered": "40/46",
+  "band_baseline_covered": "6/46",
+  "cq_after_covered": "17/46",
+  "fresh_baseline_covered": "6/46",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08263ec4": {
+  "address": "0x08263ec4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "52/64",
+  "band_baseline_covered": "12/64",
+  "cq_after_covered": "15/64",
+  "fresh_baseline_covered": "12/64",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082681ec": {
+  "address": "0x082681ec",
+  "task": "EQ",
+  "ledger_figure_uncovered": "25/50",
+  "band_baseline_covered": "25/50",
+  "cq_after_covered": "25/50",
+  "fresh_baseline_covered": "28/50",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0826c95c": {
+  "address": "0x0826c95c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "79/121",
+  "band_baseline_covered": "42/121",
+  "cq_after_covered": "58/121",
+  "fresh_baseline_covered": "47/121",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0826d180": {
+  "address": "0x0826d180",
+  "task": "EQ",
+  "ledger_figure_uncovered": "63/95",
+  "band_baseline_covered": "32/95",
+  "cq_after_covered": "64/95",
+  "fresh_baseline_covered": "41/95",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0826d85c": {
+  "address": "0x0826d85c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "62/76",
+  "band_baseline_covered": "14/76",
+  "cq_after_covered": "16/76",
+  "fresh_baseline_covered": "16/76",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08270ac8": {
+  "address": "0x08270ac8",
+  "task": "EQ",
+  "ledger_figure_uncovered": "64/90",
+  "band_baseline_covered": "26/90",
+  "cq_after_covered": "35/90",
+  "fresh_baseline_covered": "27/90",
+  "std": "PASS",
+  "gen": {
+   "compared": 145,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 90,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08272e54": {
+  "address": "0x08272e54",
+  "task": "EQ",
+  "ledger_figure_uncovered": "145/159",
+  "band_baseline_covered": "14/159",
+  "cq_after_covered": "27/159",
+  "fresh_baseline_covered": "14/159",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08273e94": {
+  "address": "0x08273e94",
+  "task": "EQ",
+  "ledger_figure_uncovered": "82/93",
+  "band_baseline_covered": "11/93",
+  "cq_after_covered": "13/93",
+  "fresh_baseline_covered": "11/93",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08276204": {
+  "address": "0x08276204",
+  "task": "EQ",
+  "ledger_figure_uncovered": "164/175",
+  "band_baseline_covered": "11/175",
+  "cq_after_covered": "22/175",
+  "fresh_baseline_covered": "11/175",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0827b32c": {
+  "address": "0x0827b32c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "47/63",
+  "band_baseline_covered": "16/63",
+  "cq_after_covered": "44/63",
+  "fresh_baseline_covered": "17/61",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 95,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0827f500": {
+  "address": "0x0827f500",
+  "task": "EQ",
+  "ledger_figure_uncovered": "179/224",
+  "band_baseline_covered": "45/224",
+  "cq_after_covered": "45/224",
+  "fresh_baseline_covered": "56/224",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08280480": {
+  "address": "0x08280480",
+  "task": "EQ",
+  "ledger_figure_uncovered": "167/213",
+  "band_baseline_covered": "46/213",
+  "cq_after_covered": "46/213",
+  "fresh_baseline_covered": "48/213",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08289610": {
+  "address": "0x08289610",
+  "task": "EQ",
+  "ledger_figure_uncovered": "76/90",
+  "band_baseline_covered": "14/90",
+  "cq_after_covered": "18/90",
+  "fresh_baseline_covered": "18/90",
+  "std": "PASS",
+  "gen": {
+   "compared": 79,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 66,
+   "fail": null
+  },
+  "note": "rerun after silent kill of first attempt",
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0829034c": {
+  "address": "0x0829034c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "35/45",
+  "band_baseline_covered": "10/45",
+  "cq_after_covered": "20/45",
+  "fresh_baseline_covered": "10/45",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0829109c": {
+  "address": "0x0829109c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "35/49",
+  "band_baseline_covered": "14/49",
+  "cq_after_covered": "22/49",
+  "fresh_baseline_covered": "14/49",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0829c030": {
+  "address": "0x0829c030",
+  "task": "EQ",
+  "ledger_figure_uncovered": "7/40",
+  "band_baseline_covered": "33/40",
+  "cq_after_covered": "35/40",
+  "fresh_baseline_covered": "34/40",
+  "std": "PASS",
+  "gen": {
+   "compared": 147,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x0829f684": {
+  "address": "0x0829f684",
+  "task": "EQ",
+  "ledger_figure_uncovered": "51/61",
+  "band_baseline_covered": "10/61",
+  "cq_after_covered": "13/61",
+  "fresh_baseline_covered": "11/61",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082aaf50": {
+  "address": "0x082aaf50",
+  "task": "EQ",
+  "ledger_figure_uncovered": "43/53",
+  "band_baseline_covered": "10/53",
+  "cq_after_covered": "12/53",
+  "fresh_baseline_covered": "11/53",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082b613c": {
+  "address": "0x082b613c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "11/87",
+  "band_baseline_covered": "76/87",
+  "cq_after_covered": "78/87",
+  "fresh_baseline_covered": "78/87",
+  "std": "PASS",
+  "gen": {
+   "compared": 116,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 49,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082b7cf0": {
+  "address": "0x082b7cf0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "2/33",
+  "band_baseline_covered": "31/33",
+  "cq_after_covered": "32/33",
+  "fresh_baseline_covered": "33/33",
+  "std": "PASS",
+  "gen": {
+   "compared": 99,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 46,
+   "fail": null
+  },
+  "verdict": "PROMOTE C-semantic: full coverage 33/33, std PASS, generic corpora 99+46 compared zero failures on the full verify_ej chain (no bespoke builder exists for this record); band-era figure was 31/33 baseline, CQ reached 32/33 \u2014 the current generic corpora close the last block",
+  "full_chain": {
+   "blocks": "33/33",
+   "std": "PASS",
+   "gen": {
+    "compared": 99,
+    "fail": null
+   },
+   "gen2": {
+    "compared": 46,
+    "fail": null
+   },
+   "bespoke": null
+  }
+ },
+ "0x082bdcac": {
+  "address": "0x082bdcac",
+  "task": "EQ",
+  "ledger_figure_uncovered": "55/93",
+  "band_baseline_covered": "38/93",
+  "cq_after_covered": "48/93",
+  "fresh_baseline_covered": "52/93",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082c1210": {
+  "address": "0x082c1210",
+  "task": "EQ",
+  "ledger_figure_uncovered": "37/68",
+  "band_baseline_covered": "31/68",
+  "cq_after_covered": "46/68",
+  "fresh_baseline_covered": "37/68",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082c648c": {
+  "address": "0x082c648c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "30/66",
+  "band_baseline_covered": "36/66",
+  "cq_after_covered": "52/66",
+  "fresh_baseline_covered": "42/66",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082cd9a0": {
+  "address": "0x082cd9a0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "53/62",
+  "band_baseline_covered": "9/62",
+  "cq_after_covered": "9/62",
+  "fresh_baseline_covered": "9/62",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082dad6c": {
+  "address": "0x082dad6c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "31/53",
+  "band_baseline_covered": "22/53",
+  "cq_after_covered": "22/53",
+  "fresh_baseline_covered": "29/53",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082e0348": {
+  "address": "0x082e0348",
+  "task": "EQ",
+  "ledger_figure_uncovered": "51/56",
+  "band_baseline_covered": "5/56",
+  "cq_after_covered": "5/56",
+  "fresh_baseline_covered": "9/56",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082e10a4": {
+  "address": "0x082e10a4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "3/15",
+  "band_baseline_covered": "12/15",
+  "cq_after_covered": "12/15",
+  "fresh_baseline_covered": "12/15",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082e14f8": {
+  "address": "0x082e14f8",
+  "task": "EQ",
+  "ledger_figure_uncovered": "11/35",
+  "band_baseline_covered": "24/35",
+  "cq_after_covered": "24/35",
+  "fresh_baseline_covered": "32/35",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082ec3b8": {
+  "address": "0x082ec3b8",
+  "task": "EQ",
+  "ledger_figure_uncovered": "5/19",
+  "band_baseline_covered": "14/19",
+  "cq_after_covered": "15/19",
+  "fresh_baseline_covered": "14/19",
+  "std": "PASS",
+  "gen": {
+   "compared": 55,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 25,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082eea78": {
+  "address": "0x082eea78",
+  "task": "EQ",
+  "ledger_figure_uncovered": "4/41",
+  "band_baseline_covered": "37/41",
+  "cq_after_covered": "37/41",
+  "fresh_baseline_covered": "37/41",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082eedec": {
+  "address": "0x082eedec",
+  "task": "EQ",
+  "ledger_figure_uncovered": "20/44",
+  "band_baseline_covered": "24/44",
+  "cq_after_covered": "24/44",
+  "fresh_baseline_covered": "24/44",
+  "std": "PASS",
+  "gen": {
+   "compared": 109,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 63,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082ef4a4": {
+  "address": "0x082ef4a4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "208/326",
+  "band_baseline_covered": "118/326",
+  "cq_after_covered": "118/326",
+  "fresh_baseline_covered": "133/326",
+  "std": "PASS",
+  "gen": {
+   "compared": 2,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 5,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082f1c7c": {
+  "address": "0x082f1c7c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "25/49",
+  "band_baseline_covered": "24/49",
+  "cq_after_covered": "30/49",
+  "fresh_baseline_covered": "24/49",
+  "std": "PASS",
+  "gen": {
+   "compared": 144,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 93,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082f3af0": {
+  "address": "0x082f3af0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "60/123",
+  "band_baseline_covered": "63/123",
+  "cq_after_covered": "63/123",
+  "fresh_baseline_covered": "63/123",
+  "std": "PASS",
+  "gen": {
+   "compared": 1,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 14,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082f539c": {
+  "address": "0x082f539c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "124/141",
+  "band_baseline_covered": "17/141",
+  "cq_after_covered": "17/141",
+  "fresh_baseline_covered": "17/141",
+  "std": "PASS",
+  "gen": {
+   "compared": 74,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 50,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082f59d4": {
+  "address": "0x082f59d4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "14/70",
+  "band_baseline_covered": "56/70",
+  "cq_after_covered": "60/70",
+  "fresh_baseline_covered": "57/70",
+  "std": "PASS",
+  "gen": {
+   "compared": 61,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 19,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082f5fc4": {
+  "address": "0x082f5fc4",
+  "task": "EQ",
+  "ledger_figure_uncovered": "14/31",
+  "band_baseline_covered": "17/31",
+  "cq_after_covered": null,
+  "cq_note": "worker error",
+  "fresh_baseline_covered": "17/31",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082f6574": {
+  "address": "0x082f6574",
+  "task": "EQ",
+  "ledger_figure_uncovered": "30/77",
+  "band_baseline_covered": "47/77",
+  "cq_after_covered": "58/77",
+  "fresh_baseline_covered": "51/77",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x082fdc7c": {
+  "address": "0x082fdc7c",
+  "task": "EQ",
+  "ledger_figure_uncovered": "352/374",
+  "band_baseline_covered": "22/374",
+  "cq_after_covered": "89/374",
+  "fresh_baseline_covered": "21/370 (lower bound: gen aborted at failing case 3)",
+  "std": "PASS",
+  "gen": {
+   "compared": 3,
+   "fail": "case 3: r6 differs (orig 0x30000800 cand 0x30000118)"
+  },
+  "gen2": null,
+  "verdict": "stays asm: coverage incomplete; generic-corpus FAIL flagged open (see flag)",
+  "flag": "OPEN: first DZ-chain differential on this record; generic case 3 FAILS. Probe (eq-scratch/eq_probe_fdc7c.py): orig exit r6 = entry r2 (0x30000800, copied), cand exit r6 = entry r6 (0x30000118, preserved); r1/r2 also differ (orig 0x30000500/2, cand 0x401/0x401); exit SP differs (orig 0x20007f28 mid-frame, cand 0x20008000). Relativize does NOT cure it (probe rel=True identical). Candidate divergence vs tail-path/harness class both open \u2014 not convicted either way. Block total also moved: band-era 374 vs current gen 370 (gen_band decomposition changed). Record was never promoted; stays asm on coverage grounds regardless. Named first item for the next S865 tranche."
+ },
+ "0x0834f230": {
+  "address": "0x0834f230",
+  "task": "EQ",
+  "ledger_figure_uncovered": "41/80",
+  "band_baseline_covered": "39/80",
+  "cq_after_covered": "44/80",
+  "fresh_baseline_covered": "46/80",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x08364ea8": {
+  "address": "0x08364ea8",
+  "task": "EQ",
+  "ledger_figure_uncovered": "15/32",
+  "band_baseline_covered": "17/32",
+  "cq_after_covered": "17/32",
+  "fresh_baseline_covered": "18/32",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ },
+ "0x083653f0": {
+  "address": "0x083653f0",
+  "task": "EQ",
+  "ledger_figure_uncovered": "26/77",
+  "band_baseline_covered": "51/77",
+  "cq_after_covered": "52/77",
+  "fresh_baseline_covered": "53/77",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "verdict": "stays asm: coverage incomplete (fresh EQ baseline)"
+ }
+}

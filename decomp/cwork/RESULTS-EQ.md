@@ -124,7 +124,150 @@ promotions arise from this task.
 
 ## 3. Sweep — the DOWNGRADED class (69 records)
 
-SWEEP-TABLE-PENDING
+Every ledger record whose stay text cites a band-era
+"N/M basic blocks unexercised" figure (69 records, all
+band4) got a fresh baseline under the current chain
+(verify_ej --no-bespoke: std + generic corpora,
+std PASS and zero failures on 68 of 69; the exception
+is flagged below). The three named records of §1–2
+complete the class at 72.
+
+**Outcome vs the band-era baselines: 25 reproduce
+exactly, 43 come back HIGHER (the current generic
+corpora are stronger than the band-era case set —
+e.g. 0x08228fa4 43→60, 0x082341a4 5→21, 0x0821da10
+32→42), 1 comes back lower — 0x082fdc7c, and it is
+not a coverage move but a failure (below).** No
+figure came back lower for coverage reasons. The
+class's figures were never lost; they were uncovered
+counts, and they reproduce.
+
+Two flags:
+
+- **0x082fdc7c — generic-corpus FAIL (open).** First
+  DZ-chain differential ever run on this record:
+  std PASS, gen case 3 FAILS (orig r6 0x30000800,
+  cand r6 0x30000118). Probe: the original exits with
+  r6 = its entry r2 (copied), the candidate exits
+  with r6 = its entry r6 (preserved); r1/r2 and the
+  exit SP also differ; frame relativization does NOT
+  cure it. Candidate divergence vs a tail-path /
+  harness class — not convicted either way in this
+  task. The record was never promoted and stays asm
+  on coverage grounds regardless; its fresh figure
+  (21/370) is a lower bound (gen aborted at the
+  failing case). Named first item for the next S865
+  tranche. Its block total also moved (374 band-era
+  → 370 current gen_band decomposition), as did two
+  others (0x08227df0 88→78, 0x0827b32c 63→61):
+  totals are chain-version-dependent, covered counts
+  are the comparable quantity.
+- **0x0824ff04 — declared size correction.** At the
+  ledger span (906) the current gen_band cannot
+  build the CFG at all (TBH case target 0x08250310
+  at delta 1036, out of span — the known
+  extent-truncation class). Adjudicated at the
+  corrected extent 1488 (next census record bounds
+  it): std PASS, all corpora fail-free, 15/124 —
+  reproducing the band baseline exactly. Payload
+  declares size 906 → 1488 for the parent's merge,
+  Task EB precedent.
+- **0x082b7cf0 — PROMOTION.** The sweep's one full
+  closure: fresh full-chain run (verify_ej, complete
+  treatment): std PASS, gen 99 + gen2 46 compared,
+  zero failures, **33/33 blocks**. Band baseline was
+  31/33 and CQ reached only 32/33; the current
+  generic corpora close the last block. Payload
+  verdict: PROMOTE C-semantic.
+
+**The new true remainder.** All 72 class records
+stay asm except 0x082b7cf0 (promoted in the payload).
+The S865 ledger's asm count moves 192 → 191 when the
+parent merges this payload; nothing else in the tail
+changes status. What changes is the map: summed over
+the class, fresh-baseline uncovered is 4,205 blocks,
+and the best-known uncovered (taking each record's
+CQ-after figure where the wired miner beats the
+fresh baseline — now replayable for any record via
+§2's wiring) is 3,624. Smallest-first ordering is
+sound again if it reads the payload's fresh figures
+(uncovered, as the ledger text always said) instead
+of the old texts read as coverage.
+
+| record | ledger unc | band baseline | CQ after | fresh baseline (EQ) |
+|---|---|---|---|---|
+| 0x081da06c | 92/180 | 88/180 | 88/180 | 91/180 |
+| 0x081dadb4 | 40/107 | 67/107 | 68/107 | 68/107 |
+| 0x081dfb1c | 69/91 | 22/91 | 40/91 | 28/91 |
+| 0x081dffe0 | 69/91 | 22/91 | 42/91 | 28/91 |
+| 0x081e1200 | 11/29 | 18/29 | 26/29 | 18/29 |
+| 0x081e2134 | 73/100 | 27/100 | 32/100 | 27/100 |
+| 0x081e8c34 | 92/99 | 7/99 | 14/99 | 14/99 |
+| 0x08200390 | 39/74 | 35/74 | 41/74 | 35/74 |
+| 0x0820087c | — | 3/81 | 11/81 | 24/81 (full chain, §2) |
+| 0x082016fc | 48/85 | 37/85 | 83/85 | 38/85 |
+| 0x082065c0 | 63/69 | 6/69 | 13/69 | 6/69 |
+| 0x0820a9b4 | 47/54 | 7/54 | 33/54 | 7/54 |
+| 0x0820cdbc | — | 5/232 | 123/232 | 108/232 (full chain, §2) |
+| 0x08215a38 | 50/64 | 14/64 | 15/64 | 14/64 |
+| 0x0821da10 | 20/52 | 32/52 | 51/52 | 42/52 |
+| 0x08227df0 | 67/88 | 21/88 | 33/88 | 22/78 |
+| 0x08228fa4 | 37/80 | 43/80 | 46/80 | 60/80 |
+| 0x08230d84 | 65/81 | 16/81 | 75/81 | 22/81 |
+| 0x08231a50 | 67/88 | 21/88 | 44/88 | 22/88 |
+| 0x082327bc | 119/145 | 26/145 | 137/145 | 27/145 |
+| 0x082341a4 | 59/64 | 5/64 | 5/64 | 21/64 |
+| 0x0823e4c0 | 78/84 | 6/84 | 6/84 | 7/84 |
+| 0x0823f31c | 45/54 | 9/54 | 9/54 | 12/54 |
+| 0x082446ee | 97/107 | 10/107 | 12/107 | 10/107 |
+| 0x08245c34 | — | 3/54 | 28/54 | 29/54 (full chain, §2) |
+| 0x08248a44 | 38/69 | 31/69 | 35/69 | 34/69 |
+| 0x08249fe4 | 43/52 | 9/52 | 9/52 | 11/52 |
+| 0x0824e6bc | 44/58 | 14/58 | 15/58 | 14/58 |
+| 0x0824ff04 | 109/124 | 15/124 | 29/124 | 15/124 (corrected extent) |
+| 0x0825d5ec | 40/46 | 6/46 | 17/46 | 6/46 |
+| 0x08263ec4 | 52/64 | 12/64 | 15/64 | 12/64 |
+| 0x082681ec | 25/50 | 25/50 | 25/50 | 28/50 |
+| 0x0826c95c | 79/121 | 42/121 | 58/121 | 47/121 |
+| 0x0826d180 | 63/95 | 32/95 | 64/95 | 41/95 |
+| 0x0826d85c | 62/76 | 14/76 | 16/76 | 16/76 |
+| 0x08270ac8 | 64/90 | 26/90 | 35/90 | 27/90 |
+| 0x08272e54 | 145/159 | 14/159 | 27/159 | 14/159 |
+| 0x08273e94 | 82/93 | 11/93 | 13/93 | 11/93 |
+| 0x08276204 | 164/175 | 11/175 | 22/175 | 11/175 |
+| 0x0827b32c | 47/63 | 16/63 | 44/63 | 17/61 |
+| 0x0827f500 | 179/224 | 45/224 | 45/224 | 56/224 |
+| 0x08280480 | 167/213 | 46/213 | 46/213 | 48/213 |
+| 0x08289610 | 76/90 | 14/90 | 18/90 | 18/90 |
+| 0x0829034c | 35/45 | 10/45 | 20/45 | 10/45 |
+| 0x0829109c | 35/49 | 14/49 | 22/49 | 14/49 |
+| 0x0829c030 | 7/40 | 33/40 | 35/40 | 34/40 |
+| 0x0829f684 | 51/61 | 10/61 | 13/61 | 11/61 |
+| 0x082aaf50 | 43/53 | 10/53 | 12/53 | 11/53 |
+| 0x082b613c | 11/87 | 76/87 | 78/87 | 78/87 |
+| 0x082b7cf0 | 2/33 | 31/33 | 32/33 | **33/33 — PROMOTE** |
+| 0x082bdcac | 55/93 | 38/93 | 48/93 | 52/93 |
+| 0x082c1210 | 37/68 | 31/68 | 46/68 | 37/68 |
+| 0x082c648c | 30/66 | 36/66 | 52/66 | 42/66 |
+| 0x082cd9a0 | 53/62 | 9/62 | 9/62 | 9/62 |
+| 0x082dad6c | 31/53 | 22/53 | 22/53 | 29/53 |
+| 0x082e0348 | 51/56 | 5/56 | 5/56 | 9/56 |
+| 0x082e10a4 | 3/15 | 12/15 | 12/15 | 12/15 |
+| 0x082e14f8 | 11/35 | 24/35 | 24/35 | 32/35 |
+| 0x082ec3b8 | 5/19 | 14/19 | 15/19 | 14/19 |
+| 0x082eea78 | 4/41 | 37/41 | 37/41 | 37/41 |
+| 0x082eedec | 20/44 | 24/44 | 24/44 | 24/44 |
+| 0x082ef4a4 | 208/326 | 118/326 | 118/326 | 133/326 |
+| 0x082f1c7c | 25/49 | 24/49 | 30/49 | 24/49 |
+| 0x082f3af0 | 60/123 | 63/123 | 63/123 | 63/123 |
+| 0x082f539c | 124/141 | 17/141 | 17/141 | 17/141 |
+| 0x082f59d4 | 14/70 | 56/70 | 60/70 | 57/70 |
+| 0x082f5fc4 | 14/31 | 17/31 | — (band-era CQ worker OOM; no figure ever existed) | 17/31 |
+| 0x082f6574 | 30/77 | 47/77 | 58/77 | 51/77 |
+| 0x082fdc7c | 352/374 | 22/374 | 89/374 | 21/370 (lower bound — gen FAIL, see flag) |
+| 0x0834f230 | 41/80 | 39/80 | 44/80 | 46/80 |
+| 0x08364ea8 | 15/32 | 17/32 | 17/32 | 18/32 |
+| 0x083653f0 | 26/77 | 51/77 | 52/77 | 53/77 |
 
 ## 4. Process / incidents
 
@@ -147,3 +290,18 @@ SWEEP-TABLE-PENDING
   additive and file-gated; records without a cq-cases
   file are byte-identical in behaviour), so no
   programme-wide sweep was owed.
+- Three runtime restarts hit this task. The first
+  wiped /tmp, taking the sweep driver's first 12
+  checkpoints and the named records' raw run outputs
+  with it (headline figures were already recorded in
+  §1–2; the miner runs are deterministic and the
+  wired-chain runs were re-verified where it mattered
+  — 0x082b7cf0's promotion rests on a post-restart
+  full-chain run). The sweep was restarted with
+  durable checkpoints (~/workspace/eq-scratch/) and
+  completed 69/69; two records needed individual
+  reruns (0x08289610, silently killed mid-run;
+  0x0824ff04, §3 flag). Box RAM stayed the binding
+  constraint throughout (sibling S605 shards +
+  an unrelated build); the sweep ran sequentially
+  by design.
