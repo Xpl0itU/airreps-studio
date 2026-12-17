@@ -1914,6 +1914,11 @@ def main():
     ap.add_argument("--budget", type=int, default=850)
     ap.add_argument("--no-propagate", dest="propagate",
                     action="store_false", default=True)
+    # Task EQ: emit the contributing (coverage-adding) case
+    # specs in replayable form. CQ consumed them in-process
+    # only, which is why the later builder chain could not
+    # replay this corpus; the dump is the corpus.
+    ap.add_argument("--dump-cases", default=None)
     args = ap.parse_args()
     addr_s = args.addr
     addr = int(addr_s, 16)
@@ -2355,6 +2360,21 @@ def main():
                         "frame-address divergences with "
                         "non-constant deltas: "
                         f"{sorted(caveat_deltas)}")
+    if args.dump_cases:
+        specs = []
+        seen_spec = set()
+        for bi, plan, ov, pokes in contributing:
+            spec = {"bi": bi, "plan": plan.describe(),
+                    "ov": {str(r): v for r, v in ov.items()},
+                    "pokes": [[a, bytes(b).hex()]
+                              for a, b in pokes]}
+            k = json.dumps(spec, sort_keys=True)
+            if k not in seen_spec:
+                seen_spec.add(k)
+                specs.append(spec)
+        Path(args.dump_cases).write_text(json.dumps(
+            {"address": addr_s, "caps": result["cq_caps"],
+             "specs": specs}, indent=1) + "\n")
     result["diff_runs"] = diff_runs[0]
     result["diff_compared"] = diff_compared[0]
     result["diff_caveat_cases"] = caveat_cases[0]

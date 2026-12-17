@@ -75,6 +75,68 @@ def _synth_cases(addr_s):
     return cases
 
 
+# ------------------------------------------------- Task EQ
+# Band-era (CP/CQ) mined corpora, recovered: cp_recovery.py
+# --dump-cases emits its contributing case specs to
+# cwork/cq-cases/<addr>.json; this builder translates each
+# spec (base case + register overrides + callee-return plan
+# + pokes, in steer_recovery's model) into the DZ directed
+# case schema. File presence is the registry: a record with
+# a dumped corpus replays it, others are untouched.
+CQ_DIR = DECOMP / "cwork" / "cq-cases"
+_sr = None
+
+
+def _cq_cases(addr_s):
+    p = CQ_DIR / f"{addr_s}.json"
+    if not p.exists():
+        return []
+    global _sr
+    if _sr is None:
+        _sr = _load("steer_recovery", "steer_recovery.py")
+    specs = json.loads(p.read_text())["specs"]
+    addr = int(addr_s, 16)
+    bases = _sr.full_cases(addr)
+    led = json.loads((DECOMP / "ledger.json").read_text())
+    ext = [t & ~1 for t in led[addr_s].get("calls", [])]
+    out, seen = [], set()
+    for sp in specs:
+        bi = sp["bi"]
+        regs0, zr = bases[bi]
+        regs = list(regs0)
+        for r, v in sp["ov"].items():
+            regs[int(r)] = v
+        plan = sp["plan"]
+        cm = {}
+        for t, v in plan["by_target"].items():
+            cm[int(t, 16)] = [v]
+        bk = {}
+        for k, v in plan["by_key"].items():
+            t, o = k.split("@")
+            bk.setdefault(int(t, 16), {})[int(o)] = v
+        for t, occs in bk.items():
+            fill = cm.get(t, [plan["default"]])[0]
+            cm[t] = [occs.get(i, fill)
+                     for i in range(max(occs) + 1)]
+        if plan["default"] is not None:
+            for t in ext:
+                cm.setdefault(t, [plan["default"]])
+        case = {"regs": regs,
+                "scratch_in": _sr.scratch_for(bi, zr),
+                "case": 30000 + len(out), "zero_ram": zr,
+                "pokes": {int(a): bytes.fromhex(b)
+                          for a, b in sp["pokes"]} or None,
+                "call_model": cm or None}
+        key = json.dumps(
+            {"r": regs, "p": sp["pokes"],
+             "c": {str(k): v for k, v in cm.items()}},
+            sort_keys=True)
+        if key not in seen:
+            seen.add(key)
+            out.append(case)
+    return out
+
+
 # Records whose cases form LOCAL stack state: absolute
 # stack pokes are converted to the frame-poke model
 # (Task EI) for the whole builder output, as in
@@ -97,6 +159,7 @@ def _builder(addr_s, prev):
         if prev is not None:
             cases += prev()
         cases += _synth_cases(addr_s)
+        cases += _cq_cases(addr_s)
         if addr_s in HAND:
             cases += HAND[addr_s]()
         if addr_s in FP_RECORDS:
