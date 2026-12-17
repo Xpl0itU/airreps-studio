@@ -360,10 +360,57 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     return (regs_out, sp, mem), None, calls
 
 
+# Task ES: case indices explained by the saved-register
+# slot model in the most recent directed_run_cap call
+# (same reporting pattern as vdn.frame_deltas_used).
+saved_slot_explained = []
+
+
+def _slot_explains(o, c, entry, push):
+    """Task ES saved-register slot model (directed corpora
+    only, per-record declared in verify_dz.SAVED_SLOT): the
+    original's exit callee-saved registers are its popped
+    stack slots, which its own in-frame writes may have
+    overwritten; the compiled candidate's exit registers are
+    ABI-restored entry values, so the two can differ exactly
+    where the original's saved slot no longer holds the
+    entry value. A diff is explained iff SP and non-stack
+    memory agree, every differing compared register is in
+    the entry push list, the candidate's exit value equals
+    the entry value, and the original's exit value equals
+    the word at that register's saved slot in the
+    original's final stack image."""
+    if o[1] != c[1]:
+        return False
+    om = {k: v for k, v in o[2].items() if k != "stack"}
+    cm = {k: v for k, v in c[2].items() if k != "stack"}
+    if om != cm:
+        return False
+    diffs = [i for i in [0] + list(range(4, 12))
+             if o[0][i] != c[0][i]]
+    if not diffs:
+        return False
+    stk = o[2].get("stack")
+    if stk is None:
+        return False
+    base = ae2.VMA_STACK + 0x4000
+    sp0 = ae2.VMA_STACK + 0x8000
+    n = len(push)
+    for i in diffs:
+        if i not in push or c[0][i] != entry[i]:
+            return False
+        off = sp0 - 4 * (n - push.index(i)) - base
+        if off < 0 or off + 4 > len(stk):
+            return False
+        if int.from_bytes(stk[off:off + 4], "little") != o[0][i]:
+            return False
+    return True
+
+
 def directed_run_cap(orig, cand, addr, cases, cap=300000,
                      returns_value=True, lo=None,
                      relativize_frame=False, callees=None,
-                     cand_sp_shift=0):
+                     cand_sp_shift=0, saved_push=None):
     hit = set()
     compared = 0
     for idx, cs in enumerate(cases):
@@ -397,6 +444,11 @@ def directed_run_cap(orig, cand, addr, cases, cap=300000,
             c = (c[0], c[1] - cand_sp_shift, c[2])
         why = vdn.compare(o, c, returns_value,
                           relativize_frame=relativize_frame)
+        if why and saved_push and not cand_sp_shift and \
+                _slot_explains(o, c, cs["regs"], saved_push):
+            saved_slot_explained.append(idx)
+            compared += 1
+            continue
         if why:
             return compared, f"case {idx}: {why}", hit
         compared += 1

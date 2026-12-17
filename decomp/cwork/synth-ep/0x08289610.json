@@ -1,0 +1,903 @@
+{
+ "address": "0x08289610",
+ "span": 1106,
+ "lo": null,
+ "targets": {
+  "0x082896a2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674)"
+   ],
+   "cases": []
+  },
+  "0x08289706": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674)"
+   ],
+   "cases": []
+  },
+  "0x0828970c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289714": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828971a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x08289722": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289728": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289736": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828973c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828974a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289754": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828975a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289764": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x0828977a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08289784": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08289786": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x0828978c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x08289794": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828978c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828978c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828978c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828978c: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x0828979e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289764: no satisfying assignment",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x082897a2": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897a8": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897aa": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x082897b0": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897b4": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897ba": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897c0": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897c4": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897ca": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897d0": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897d8": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082897e0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082897ec": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289800": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289804": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828980a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289810": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08289814": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x08289818": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0828981a": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08289824": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0828983e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08289842": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x08289804: no satisfying assignment",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x0828984c": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08289858": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0828986a": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08289882": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828988e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289896": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x082898a4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6)"
+   ],
+   "cases": []
+  },
+  "0x082898aa": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082897e0: provenance unk not steerable; edge 0x0828988e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08289896: no satisfying assignment",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant); callee return (target 0x8289596, site 0x82896b6); unknown provenance"
+   ],
+   "cases": []
+  },
+  "0x082898c0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082898f8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828991e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289932": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828993c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828994a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289694: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289694: provenance unk not steerable; edge 0x0828993c: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289950": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289956": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289644: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289644: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896aa: provenance ptr not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896aa: provenance ptr not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082896aa: provenance ptr not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x082896aa: provenance ptr not steerable",
+    "fallback (CA tag provenance): constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x0828995e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289972": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828997e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289988": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0828999c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082899b0": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082899d8": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082899ec": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082899f0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289a04": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289a10": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289a1e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289a26": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08289a42": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x082896a2: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x082896f2: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "edge 0x0828961c: provenance unk not steerable; edge 0x08289636: provenance unk not steerable; edge 0x0828961c: provenance unk not steerable; edge 0x0828968c: reg-reg comparison solved by fixing one side; edge 0x08289694: provenance unk not steerable; edge 0x08289a04: provenance unk not steerable",
+    "fallback (CA tag provenance): constant-folded condition; callee return (target 0x8283808, site 0x8289674); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 468
+}

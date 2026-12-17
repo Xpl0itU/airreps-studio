@@ -96,6 +96,16 @@ ENV_ADVANCE = {"0x0834328e": (0, 0x18, 1 << 22)}
 # rule stays off everywhere else.
 RELATIVIZE = set()
 
+# Task ES: records adjudicated under the saved-register
+# slot model (verify_dp._slot_explains; directed corpora
+# only): the original's own in-frame writes overwrite its
+# saved callee-saved slots, so its exit registers are the
+# clobbered pops while the compiled candidate's are
+# ABI-restored entry values. Explicit per-record, like
+# RELATIVIZE; the model additionally requires the entry
+# push list to be derivable from the decoded entry insn.
+SAVED_SLOT = set()
+
 # Task EG: records adjudicated under frame-base alignment
 # (directed corpora only): the candidate's compiled frame
 # is larger than the render model's, so caller-placed
@@ -239,6 +249,21 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         out["window_callees"] = [f"0x{t:08x}" for t in _coll]
     if rel:
         out["relativize_frame"] = True
+    push = None
+    if addr_s in SAVED_SLOT:
+        e0 = fn.insns.get(addr)
+        if e0 is not None and \
+                e0.mnemonic.replace(".w", "") == "push":
+            _names = {"sb": 9, "sl": 10, "fp": 11, "sp": 13,
+                      "lr": 14, "pc": 15}
+            push = []
+            for tok in e0.op_str.strip("{}").split(","):
+                tok = tok.strip()
+                if tok:
+                    push.append(_names.get(tok)
+                                if tok in _names
+                                else int(tok[1:]))
+        out["saved_slot_model"] = push is not None
     hit = set()
     scap = std_cap if std_cap is not None else STD_CAPS.get(addr_s, 40000)
     env = ENV_MODEL.get(addr_s)
@@ -266,14 +291,18 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
                 "addr": (c["regs"][0] + eoff) & 0xFFFFFFFF,
                 "step": estep}) for c in cases]
         vdn.frame_deltas_used.clear()
+        vdp.saved_slot_explained.clear()
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, cases, cap=cap, lo=lo,
             relativize_frame=rel, callees=callees,
-            cand_sp_shift=sps)
+            cand_sp_shift=sps, saved_push=push)
         out[name] = {"compared": comp, "fail": fail}
         if rel and vdn.frame_deltas_used:
             out[name]["frame_deltas"] = sorted(
                 {hex(d) for d in vdn.frame_deltas_used})
+        if push and vdp.saved_slot_explained:
+            out[name]["saved_slot_cases"] = list(
+                vdp.saved_slot_explained)
         hit |= h
         if fail:
             break
@@ -291,11 +320,15 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
             out.get("gen", {}).get("fail") is None and \
             out.get("gen2", {}).get("fail") is None:
         vdn.frame_deltas_used.clear()
+        vdp.saved_slot_explained.clear()
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, BUILDERS[addr_s](), cap=cap, lo=lo,
             relativize_frame=rel, callees=callees,
-            cand_sp_shift=sps)
+            cand_sp_shift=sps, saved_push=push)
         out["bespoke"] = {"compared": comp, "fail": fail}
+        if push and vdp.saved_slot_explained:
+            out["bespoke"]["saved_slot_cases"] = list(
+                vdp.saved_slot_explained)
         if rel and vdn.frame_deltas_used:
             out["bespoke"]["frame_deltas"] = sorted(
                 {hex(d) for d in vdn.frame_deltas_used})

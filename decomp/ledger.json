@@ -18592,8 +18592,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 14/99 (band-era baseline 7/99). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -33211,7 +33211,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EG (2026-12-16): re-adjudicated individually (verify_eg3.py, span 744): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; steering-synthesis bespoke corpus 18 case(s), zero failures; block coverage 55/63. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; +24 blocks from the pre-existing bespoke builder chain (18 cases, zero failures) that the --no-bespoke baselines never ran",
+   "by": "Task ES",
+   "date": "2026-12-17"
   }
  },
  "0x081fff24": {
@@ -36387,8 +36389,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 6/69 (band-era baseline 6/69). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -38380,8 +38382,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 7/54 (band-era baseline 7/54). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replay under the frame-poke conversion (record declared in FP_RECORDS): bespoke 8/8 zero failures, +28 blocks over baseline, above the band-era CQ figure",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -44381,8 +44383,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 14/64 (band-era baseline 14/64). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -57109,8 +57111,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 21/64 (band-era baseline 5/64). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -63306,8 +63308,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 7/84 (band-era baseline 6/84). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -63745,8 +63747,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 12/54 (band-era baseline 9/54). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -67146,8 +67148,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 10/107 (band-era baseline 10/107). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -69282,8 +69284,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py): standard seeded differential PASS; generic corpus FAILS (case 37: r5 differs (orig 0x82020100 cand 0x30000114); further differing state in RESULTS-EQ) -- OPEN, unconvicted (candidate divergence vs tail-path class; the same flash-pointer-vs-scratch signature as 0x082fdc7c). Block coverage 34/69 (band-era baseline 31/69). Stays asm: the open FAIL must be convicted before any promotion path.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; generic cases 37 and 38 are explained by the saved-slot model (convicted saved-register slot clobber \u2014 harness/render frame-geometry class, candidate exonerated); generic case 39 is the named ceiling: the same clobber class reaches the candidate's own saved-LR slot and it never returns",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -69969,8 +69971,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/52 (band-era baseline 9/52). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -71558,8 +71560,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 14/58 (band-era baseline 14/58). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -80274,8 +80276,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 6/46 (band-era baseline 6/46). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -84402,8 +84404,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 12/64 (band-era baseline 12/64). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -88791,8 +88793,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 16/76 (band-era baseline 14/76). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -91901,8 +91903,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 14/159 (band-era baseline 14/159). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -92232,8 +92234,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/93 (band-era baseline 11/93). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -93801,8 +93803,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/175 (band-era baseline 11/175). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -105293,8 +105295,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 79+66 compared, zero failures; block coverage 18/90 (band-era baseline 14/90). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -109969,8 +109971,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 10/45 (band-era baseline 10/45). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -119084,8 +119086,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/61 (band-era baseline 10/61). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -126123,8 +126125,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 11/53 (band-era baseline 10/53). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -140595,8 +140597,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/62 (band-era baseline 9/62). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -148992,8 +148994,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 9/56 (band-era baseline 5/56). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -149191,8 +149193,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 12/15 (band-era baseline 12/15). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; synthesis unsolved on all 3 residual blocks (unknown-provenance gates: two blocks need ext_08309720 to return 0 mid-path after formed-callee prefixes \u2014 a mixed-model hand case; one is a stride-0x134 struct-walk sign arm)",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -155618,13 +155620,13 @@
   ],
   "leaf": false,
   "name": null,
-  "size": 6268,
+  "size": 6320,
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py): standard seeded differential PASS; generic corpus FAILS (case 3: r6 differs (orig 0x30000800 cand 0x30000118); further differing state in RESULTS-EQ) -- OPEN, unconvicted (candidate divergence vs tail-path class; the same flash-pointer-vs-scratch signature as 0x082fdc7c). Block coverage 21/370 (lower bound: gen aborted at failing case 3) (band-era baseline 22/374). Stays asm: the open FAIL must be convicted before any promotion path.",
-   "by": "Task EQ",
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial at the corrected span; the generic case 3 FAIL is convicted as census-extent truncation (harness/ledger layer) \u2014 candidate exonerated; full chain zero failures at span 6320",
+   "by": "Task ES",
    "date": "2026-12-17"
   }
  },
@@ -158030,7 +158032,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 724): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; bespoke corpus 1 case(s), zero failures; block coverage 30/39. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; synthesis solved 1 of 10 targets (+1 block); the other 9 are the same unknown-provenance ceiling class",
+   "by": "Task ES",
+   "date": "2026-12-17"
   }
  },
  "0x08306c08": {

@@ -738,6 +738,43 @@ def _cases_082204f0():
 
 HAND["0x082204f0"] = _cases_082204f0
 
+# ------------------------------------------------- Task ES
+# Part 1 convictions (RESULTS-ES section 1):
+# - 0x082fdc7c: the census extent (6268) truncates the
+#   function's own continuation blocks at 0x082ff4f8 /
+#   0x082ff500; the true extent is 6320 (the ledger's
+#   VMA-link detail already records 6320, and the next
+#   census record starts exactly there). Corrected
+#   adjudication span below; the size correction is
+#   declared in adjudication-es.json for the parent's
+#   ledger merge (Task EQ / EB precedent).
+vdz.SPAN["0x082fdc7c"] = 6320
+# - 0x08248a44: saved-register slot clobber — the
+#   original's record walk overwrites its own saved
+#   r5/r6/r7/r8/fp slots and exits with the clobbered
+#   pops; the compiled candidate's exit registers are
+#   ABI-restored entry values. Adjudicated under the
+#   mechanism-checked saved-slot model (verify_dz
+#   SAVED_SLOT, verify_dp._slot_explains).
+vdz.SAVED_SLOT.add("0x08248a44")
+# - 0x0820a9b4 (Part 2): its recovered CQ corpus forms
+#   stack state at entry-SP absolute addresses (a 'stk'
+#   object poke at SP0-0x70 covering the [sp,#0x70] read
+#   at 0x0820a9e0 = the word at SP0); the compiled
+#   candidate reads its _frame slot instead and took
+#   the wrong arm (bespoke case 0: r0 orig 1 cand 5 —
+#   the same diff the band-era runner recorded). The
+#   record's builder output joins the Task EI frame-
+#   poke conversion, like the two records above it.
+FP_RECORDS.add("0x0820a9b4")
+# Same class, same treatment for the other Part 2 CQ
+# replays whose dumped specs carry stack-window pokes
+# (checked per record at dump time): 0x0829034c,
+# 0x0825d5ec, 0x082065c0, 0x08272e54, 0x08276204.
+FP_RECORDS.update({"0x0829034c", "0x0825d5ec",
+                   "0x082065c0", "0x08272e54",
+                   "0x08276204"})
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         sc = None
