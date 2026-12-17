@@ -5,6 +5,7 @@ import {
   type ChipsetFamily,
 } from "./lib/models";
 import { normalizeHuilianProductMode } from "./lib/huilianFota";
+import { resolveBluetrumAppleModel } from "./lib/bluetrum";
 import type { HuilianDeviceInfo } from "./lib/huilian";
 import { hrIcForChipCode, type HrDeviceInfo } from "./lib/hr";
 import { hrProfileFamily } from "./lib/hrFota";
@@ -176,16 +177,21 @@ export function resolveHuilianModel(
 export function describeSession(s: Session): DeviceView {
   if (s.chipset === "bluetrum") {
     const i = s.info;
-    const model =
-      SUPPORTED_MODELS.find((m) => m.id === "pro3-se-bluetrum") ?? null;
+    // Identify the AirPods shell ONLY when hardware PnP ProductID (macOS Bridge SDP)
+    // or BLE Device Information (0x180A) reported it. Never guess from EQ?# alone.
+    const shell = resolveBluetrumAppleModel({
+      vendorId: 0x004c,
+      productId: i.appleProductId,
+      modelNumber: i.modelNumber,
+    });
     return {
       chipset: "bluetrum",
       family: "bluetrum",
-      model,
-      modelName: model?.name ?? "AirPods Pro 3 SE (Bluetrum)",
-      image: model?.image ?? "./buds/airpods-pro-3.png",
-      iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
-      chipIcon: model?.chipIcon ?? "./chips/bluetrum.svg",
+      model: null,
+      modelName: shell?.name ?? "Bluetrum earbuds",
+      image: shell?.image ?? "./buds/airpods.svg",
+      iconSvg: shell?.iconSvg ?? "./buds/airpods.svg",
+      chipIcon: "./chips/bluetrum.svg",
       chipLabel: `${i.chipModel} · SPP`,
       firmware: i.firmwareVersion || null,
       sdk:
@@ -195,7 +201,7 @@ export function describeSession(s: Session): DeviceView {
       buildDate: null,
       serial: null,
       btName: null,
-      modelNumber: null,
+      modelNumber: shell?.modelNumber ?? i.modelNumber ?? null,
       mac: i.btAddress,
       battery: {
         left: null,

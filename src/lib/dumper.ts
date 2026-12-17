@@ -12,7 +12,7 @@ import {
 } from "./race";
 import { createZip } from "./zipStore";
 
-export const RACE_STORAGE_READ_PAGE = 0x0403;
+export const RACE_STORAGE_READ_PAGE = RACE_CMD.STORAGE_PAGE_READ;
 
 /**
  * The AB1571AM boot region: flash phys [0x00000, 0x14000) — the first-stage
@@ -241,7 +241,16 @@ export async function dumpFlashRegion(
 
     const resp = await race.request(
       buildRaceFrame(RACE_STORAGE_READ_PAGE, reqPayload),
-      (f) => f.cmd === RACE_STORAGE_READ_PAGE && f.type === RACE_TYPE_RESPONSE,
+      ({ cmd, type, payload }) => {
+        if (cmd !== RACE_STORAGE_READ_PAGE || type !== RACE_TYPE_RESPONSE) return false;
+        // A previous page can arrive after its timeout, even across a diagnostic
+        // and a later dump. Only copy a page that echoes this exact request.
+        // Some errors return just a status byte. Surface those without copying data.
+        if (payload.length < 7) return payload.length > 0 && payload[0] !== 0;
+        return payload[1] === reqPayload[0] &&
+          (payload[0] !== 0 || payload[2] === 1) &&
+          new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(3, true) === addr;
+      },
       3000,
     );
 
@@ -282,8 +291,6 @@ export async function dumpFlashRegion(
     }
   }
 
-  // Keep unused import clean if needed
-  void RACE_CMD;
   return out.subarray(0, length);
 }
 

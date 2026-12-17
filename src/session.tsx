@@ -51,9 +51,12 @@ import {
 import {
   BluetrumClient,
   BluetrumDemoTransport,
+  tryReadBluetrumBleDeviceInfo,
   type BluetrumDeviceInfo,
   type BluetrumSettings,
 } from "./lib/bluetrum";
+import { inspectH22Layout, wantsH22Layout } from "./lib/maxLayout";
+import { rememberMaxLayout } from "./maxLayoutStore";
 import { PeqController, detectPeqChipFamily } from "./lib/peq";
 import {
   createEmulatorTransport,
@@ -409,7 +412,7 @@ const CHIPSET_NAME: Record<Chipset, string> = {
   yfy: "TigerBuilder (Airoha)",
   huilian: "Huilian (StarFun)",
   hr: "HR (BullSuper)",
-  bluetrum: "Bluetrum (Pro 3 SE)",
+  bluetrum: "Bluetrum",
 };
 
 /** Narrow a session to TigerBuilder / Airoha YFY, or throw a friendly error. */
@@ -441,7 +444,7 @@ export function asHr(s: Session): HrSession {
 /** Narrow a session to Bluetrum SPP, or throw a friendly error. */
 export function asBluetrum(s: Session): BluetrumSession {
   if (s.chipset !== "bluetrum") {
-    throw new Error("This control needs a Bluetrum (Pro 3 SE) connection.");
+    throw new Error("This control needs a Bluetrum connection.");
   }
   return s;
 }
@@ -676,10 +679,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           };
         };
 
-        /** Run the Bluetrum SPP (`EQ?#` + `ANC?` + `aec?` + `FOT`) handshake over `transport`. */
+        /** Run the Bluetrum SPP (`EQ?#` + `ANC?` + `aec?` + `DR?#`) handshake over `transport`. */
         const openBluetrum = async (
           transport: ByteTransport,
           name: string,
+          pnpHint?: { vendorId?: number | null; productId?: number | null; modelNumber?: string | null },
         ): Promise<BluetrumSession> => {
           const bt = new BluetrumClient(transport);
           bt.onLog((e) =>
@@ -693,12 +697,28 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             }),
           );
           const { info, settings } = await bt.handshakeAndRead();
+          let appleProductId: number | null =
+            pnpHint && (pnpHint.vendorId === undefined || pnpHint.vendorId === null || pnpHint.vendorId === 0x004c)
+              ? (pnpHint.productId ?? null)
+              : null;
+          let modelNumber: string | null = pnpHint?.modelNumber ?? null;
+          // On Web Serial (no SDP PnP), silently check already-permitted BLE 0x180A devices (zero prompts).
+          if (appleProductId === null && modelNumber === null && kind === "webserial") {
+            const bleInfo = await tryReadBluetrumBleDeviceInfo(700);
+            if (!transport.connected) {
+              throw new Error("Bluetooth SPP disconnected during handshake.");
+            }
+            if (bleInfo) {
+              appleProductId = bleInfo.appleProductId;
+              modelNumber = bleInfo.modelNumber;
+            }
+          }
           return {
             ...base,
             chipset: "bluetrum",
             transportName: name,
             bt,
-            info,
+            info: { ...info, appleProductId, modelNumber },
             settings,
           };
         };
@@ -753,7 +773,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           } else if (profile === "bluetrum-pro3-se") {
             transport = new BluetrumDemoTransport();
             closer = () => transport.close();
-            next = await openBluetrum(transport, transport.name);
+            next = await openBluetrum(transport, transport.name, {
+              vendorId: 0x004c,
+              productId: 0x2027,
+              modelNumber: "A3065",
+            });
           } else {
             transport = new DemoTransport(profile as DemoFirmwareProfile);
             closer = () => transport.close();
@@ -808,7 +832,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                     : chip === "hr"
                       ? await openHr(lease, bridgeTransport.name)
                       : chip === "bluetrum"
-                        ? await openBluetrum(lease, bridgeTransport.name)
+                        ? await openBluetrum(lease, bridgeTransport.name, {
+                            vendorId: bridgeTransport.pnpVendorId,
+                            productId: bridgeTransport.pnpProductId,
+                          })
                         : await openYfy(lease, bridgeTransport.name);
                 break;
               } catch (e) {
@@ -818,7 +845,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             }
             if (!found) {
               throw new Error(
-                "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), Bluetrum (Pro 3 SE), or TigerBuilder (YFY).\n" +
+                "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), Bluetrum, or TigerBuilder (YFY).\n" +
                   failures.join("\n"),
               );
             }
@@ -884,6 +911,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             throw new Error(formatAutoHandshakeError(auto.hint, failures));
           }
           next = found;
+        }
+
+        // A dedicated diagnostic link only. Complete before exposing the session so a
+        // report opened immediately includes this connection's result. No auto-submit.
+        if (kind !== "demo" && next.chipset === "yfy" && wantsH22Layout(window.location.search, next.info)) {
+          // inspectH22Layout owns cleanup on failure. Do not await a stalled
+          // transport close a second time in the connection error handler.
+          const closeAfterCheck = closer;
+          closer = null;
+          const layout = await inspectH22Layout(next.race, next.info.firmwareVersion);
+          closer = closeAfterCheck;
+          if (!transport.connected) throw new Error("Bluetooth disconnected during the layout check.");
+          rememberMaxLayout(id, layout);
         }
 
         manualDisconnect.current = false;

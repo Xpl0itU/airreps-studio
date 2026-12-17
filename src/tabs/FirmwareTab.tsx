@@ -594,7 +594,7 @@ export function FirmwareTab() {
       : huilian
         ? (connectedHuilianProductMode ?? "Huilian")
         : bluetrum
-          ? "Bluetrum (Pro 3 SE)"
+          ? "Bluetrum"
           : null);
   const catalogAll = [...COMMUNITY_FIRMWARES, ...CUSTOM_FIRMWARE_ENTRIES];
   const catalogModels = Array.from(

@@ -169,4 +169,38 @@ describe("Bluetrum FOT card", () => {
     state.session = { chipset: "hr" };
     expect(render("en", <BluetrumFotaCard />)).toBe("");
   });
+
+  it("resolves AirPods generation automatically from Apple PnP/BLE metadata and stays neutral without it", async () => {
+    const { describeSession } = await import("../deviceView");
+    const neutral = describeSession(await demoSession());
+    expect(neutral.model).toBeNull();
+    expect(neutral.modelName).toBe("Bluetrum earbuds");
+    expect(neutral.image).toBe("./buds/airpods.svg");
+
+    const pro3 = describeSession(
+      await demoSession({ info: { appleProductId: 0x2027, modelNumber: "A3065" } }),
+    );
+    expect(pro3.modelName).toBe("AirPods Pro 3 (Bluetrum)");
+    expect(pro3.image).toBe("./buds/airpods-pro-3.png");
+    expect(pro3.modelNumber).toBe("A3065");
+
+    const pro2Usbc = describeSession(
+      await demoSession({ info: { appleProductId: 0x2024 } }),
+    );
+    expect(pro2Usbc.modelName).toBe("AirPods Pro 2 USB-C (Bluetrum)");
+    expect(pro2Usbc.image).toBe("./buds/airpods-pro-2.png");
+    expect(pro2Usbc.modelNumber).toBe("A3048");
+
+    const pro2Lightning = describeSession(
+      await demoSession({ info: { appleProductId: 0x2014 } }),
+    );
+    expect(pro2Lightning.modelName).toBe("AirPods Pro 2 (Bluetrum)");
+    expect(pro2Lightning.image).toBe("./buds/airpods-pro-2.png");
+
+    const ap4 = describeSession(
+      await demoSession({ info: { appleProductId: 0x201b } }),
+    );
+    expect(ap4.modelName).toBe("AirPods 4 (Bluetrum)");
+    expect(ap4.image).toBe("./buds/airpods-4.png");
+  });
 });
