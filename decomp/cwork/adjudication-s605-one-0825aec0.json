@@ -1,0 +1,15 @@
+{
+ "adjudications": {
+  "0x0825aec0": {
+   "address": "0x0825aec0",
+   "symbol": "fn_0825aec0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  }
+ }
+}

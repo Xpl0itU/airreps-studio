@@ -1,0 +1,49 @@
+{
+ "0x0821cd68": {
+  "address": "0x0821cd68",
+  "span": 758,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 2,
+   "fail": null
+  },
+  "blocks": "38/38",
+  "uncovered": []
+ },
+ "0x082204f0": {
+  "address": "0x082204f0",
+  "span": 668,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "std_cap": 3000000,
+  "std_completed": 35,
+  "gen": {
+   "compared": 146,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 56,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 3,
+   "fail": null
+  },
+  "blocks": "40/42",
+  "uncovered": [
+   "0x082205e0",
+   "0x08220784"
+  ]
+ }
+}

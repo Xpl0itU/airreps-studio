@@ -1,0 +1,15 @@
+{
+ "adjudications": {
+  "0x081f7bec": {
+   "address": "0x081f7bec",
+   "symbol": "fn_081f7bec",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  }
+ }
+}

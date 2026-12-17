@@ -1,0 +1,17 @@
+{
+ "adjudications": {
+  "0x081fa364": {
+   "address": "0x081fa364",
+   "symbol": "fn_081fa364",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x081fa376"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "adjudications": {
+  "0x081ccc78": {
+   "address": "0x081ccc78",
+   "symbol": "fn_081ccc78",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFF)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  }
+ }
+}

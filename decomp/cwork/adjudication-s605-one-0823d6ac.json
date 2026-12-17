@@ -1,0 +1,15 @@
+{
+ "adjudications": {
+  "0x0823d6ac": {
+   "address": "0x0823d6ac",
+   "symbol": "fn_0823d6ac",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate fault: Unhandled CPU exception (UC_ERR_EXCEPTION) where original completed (case 2)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 25,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  }
+ }
+}
