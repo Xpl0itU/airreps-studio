@@ -1,0 +1,912 @@
+{
+ "address": "0x082cd9a0",
+ "span": 1058,
+ "lo": null,
+ "targets": {
+  "0x082cd9f8": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda06": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda10": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda18": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda24": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda2e": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda3a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda6c": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cda76": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cda96": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cdaa2": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cdaa4": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cdaba": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cdb18": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c); callee return (target 0x83056a8, site 0x82cdb12)"
+   ],
+   "cases": []
+  },
+  "0x082cdb24": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c); callee return (target 0x83056a8, site 0x82cdb12)"
+   ],
+   "cases": []
+  },
+  "0x082cdb28": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cdb2c": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x82d05f8, site 0x82cda6c)"
+   ],
+   "cases": []
+  },
+  "0x082cdb3a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cdb46": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cdb4c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cdb52": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cdb60": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cdb70": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68)"
+   ],
+   "cases": []
+  },
+  "0x082cdb74": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082cdb84": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb7c)"
+   ],
+   "cases": []
+  },
+  "0x082cdb88": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68)"
+   ],
+   "cases": []
+  },
+  "0x082cdb92": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68)"
+   ],
+   "cases": []
+  },
+  "0x082cdbb8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68); callee return (target 0x82d068c, site 0x82cdb3a)"
+   ],
+   "cases": []
+  },
+  "0x082cdbc4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68); callee return (target 0x82d068c, site 0x82cdb3a)"
+   ],
+   "cases": []
+  },
+  "0x082cdbcc": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68); callee return (target 0x82d068c, site 0x82cdb3a)"
+   ],
+   "cases": []
+  },
+  "0x082cdbd8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68); callee return (target 0x82d068c, site 0x82cdb3a)"
+   ],
+   "cases": []
+  },
+  "0x082cdbe0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68); callee return (target 0x82d068c, site 0x82cdb3a); callee return (target 0x82d16cc, site 0x82cdbda)"
+   ],
+   "cases": []
+  },
+  "0x082cdbec": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb88: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "edge 0x082cda2e: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x082cdb3a: provenance unk not steerable; edge 0x082cdb46: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); constant-folded condition; callee return (target 0x83056a8, site 0x82cdb68); callee return (target 0x82d068c, site 0x82cdb3a); callee return (target 0x82d16cc, site 0x82cdbda)"
+   ],
+   "cases": []
+  },
+  "0x082cdc84": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91433
+   ]
+  },
+  "0x082cdc8e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdca2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdcac": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdcbe": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdcce": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdcda": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); callee return (target 0x82d0314, site 0x82cdcce)"
+   ],
+   "cases": []
+  },
+  "0x082cdcf0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); callee return (target 0x82d0314, site 0x82cdcce)"
+   ],
+   "cases": []
+  },
+  "0x082cdcfc": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); callee return (target 0x82d0314, site 0x82cdcce)"
+   ],
+   "cases": []
+  },
+  "0x082cdd06": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); callee return (target 0x82d0314, site 0x82cdcce); callee return (target 0x82d16cc, site 0x82cdd00)"
+   ],
+   "cases": []
+  },
+  "0x082cdd14": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); callee return (target 0x82d0314, site 0x82cdcce); callee return (target 0x82d16cc, site 0x82cdd00)"
+   ],
+   "cases": []
+  },
+  "0x082cdd24": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant); callee return (target 0x82d0314, site 0x82cdcce)"
+   ],
+   "cases": []
+  },
+  "0x082cdd64": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdd6a": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable; edge 0x082cdca2: provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; provenance unk not steerable; known-constant side but the other side is not steerable; edge 0x082cdcbe: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdd74": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "edge 0x082cdc84: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdd7a": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91560
+   ]
+  },
+  "0x082cdd94": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdda2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cdda8": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082cddb6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable; edge 0x082cdda8: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable; edge 0x082cdda8: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdd94: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "edge 0x082cdd7a: provenance unk not steerable; edge 0x082cdda2: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content at 0x14242e40 (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    65,
+    805355984,
+    805356016,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91433,
+   "zero_ram": false,
+   "pokes": {
+    "0x14242404": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c000300000000000000000",
+    "0x14242dcc": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fa8": "00000000000000000000000000000000000000000000000040c4003060c4003000000000000000000000000010c60030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b0c1003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c40030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030c6003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082d0314": [
+     805356048
+    ],
+    "0x082d068c": [
+     805356480
+    ],
+    "0x082d17e0": [
+     805356576
+    ]
+   },
+   "target_block": "0x082cdc84",
+   "condition_chain": [
+    {
+     "block": "0x082cd9a0",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x082cd9c0",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 65,
+     "tested": [
+      "('arg', 0)",
+      "('fld', ('stk',), (), -52)",
+      "('ptr', ('arg', 0), (), 0)",
+      "('ptr', ('stk',), (-52,), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=65"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082cd9a0",
+     "channel": "('poke', 337915456, 4)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x082cd9c0",
+     "channel": "('arg', 0)",
+     "value": 65
+    }
+   ],
+   "hit_blocks": [
+    "0x082cd9a0",
+    "0x082cd9c0",
+    "0x082cda60",
+    "0x082cdc5e",
+    "0x082cdc84",
+    "0x082cdd74"
+   ]
+  },
+  {
+   "regs": [
+    135,
+    805355984,
+    805356016,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91560,
+   "zero_ram": false,
+   "pokes": {
+    "0x14242404": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c000300000000000000000",
+    "0x14242dcc": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fa8": "00000000000000000000000000000000000000000000000040c4003060c4003000000000000000000000000010c60030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b0c1003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c40030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030c6003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082d0314": [
+     805356048
+    ],
+    "0x082d068c": [
+     805356480
+    ],
+    "0x082d17e0": [
+     805356576
+    ]
+   },
+   "target_block": "0x082cdd7a",
+   "condition_chain": [
+    {
+     "block": "0x082cd9a0",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x082cd9c0",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 65,
+     "tested": [
+      "('arg', 0)",
+      "('fld', ('stk',), (), -52)",
+      "('ptr', ('arg', 0), (), 0)",
+      "('ptr', ('stk',), (-52,), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=65"
+    },
+    {
+     "block": "0x082cd9c8",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 135,
+     "tested": [
+      "('arg', 0)",
+      "('fld', ('stk',), (), -52)",
+      "('ptr', ('arg', 0), (), 0)",
+      "('ptr', ('stk',), (-52,), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=135"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x082cd9a0",
+     "channel": "('poke', 337915456, 4)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x082cd9c0",
+     "channel": "('seed', ('stk',), (), -52, 4)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x082cd9c8",
+     "channel": "('arg', 0)",
+     "value": 135
+    }
+   ],
+   "hit_blocks": [
+    "0x082cd9a0",
+    "0x082cd9c0",
+    "0x082cd9c8",
+    "0x082cda60",
+    "0x082cdd7a",
+    "0x082cdda2",
+    "0x082cddb6"
+   ]
+  }
+ ],
+ "confirming_runs": 596
+}

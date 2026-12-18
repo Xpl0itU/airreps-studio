@@ -18603,9 +18603,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 14/99, zero failures; std PASS, gen 148 + gen2 96, bespoke 0). The fresh figure reproduces the FA best-known exactly. steering_synth produced no corpus for this record (its run died on a Unicorn segfault before writing output -- the intermittent segfault class also seen on 0x08289610; no verdict rests on it). Named ceiling unchanged from Task ES: synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none; the record needs per-block hand formation of the FA kind. No divergence, no candidate defect.",
+   "by": "Task FC",
+   "date": "2026-12-18"
   }
  },
  "0x081e9174": {
@@ -63361,9 +63361,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 7/84, zero failures; std PASS, gen 148 + gen2 96, bespoke 0). The fresh figure reproduces the FA best-known exactly. steering_synth found 0 cases. Named ceiling unchanged from Task ES: synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none; the record needs per-block hand formation of the FA kind. No divergence, no candidate defect.",
+   "by": "Task FC",
+   "date": "2026-12-18"
   }
  },
  "0x0823ea20": {
@@ -72313,8 +72313,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 26/124, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 55/124, zero failures; std PASS, gen 148 + gen2 96, bespoke 46). Movement this tranche: fresh baseline 26/124, steering_synth +11 (37/124), FC HAND sweep +18 (55/124) -- the 17-opcode TBH entry sweep with formed entry pointers plus opcode 2 swept over the second-level halfword codes. Named ceiling: the residual 69 blocks sit inside arms whose progress gates on per-arm callee-return choreography and formed callee-written state beyond the entry formation (the class FA closed record-by-record on the sibling dispatchers); no divergence, no candidate defect.",
+   "by": "Task FC",
    "date": "2026-12-18"
   }
  },
@@ -88790,9 +88790,10 @@
   "source": "src/unassigned/cluster_08268000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FA (2026-12-18): stays asm: coverage incomplete (fresh FA full chain 93/95, zero failures). FA hand cases (HAND 0x0826d180) closed 22 of the 24 residuals: the 0x0826d252 bit test (r6 == 0xe, id 0xfdba so (id + 0x246) & 0xffff <= 0x1a, behind an ext_0826de98 nonzero return); the 0x0826d364 device-id chain (SYSRAM globals read off the image: state word G = 0x1424142c poked 2, struct GS = 0x14241518 with [GS+0xe] poked 1) -- the 0x0826d37e block, the id 0xfcc0 sub-chain under three ext_082972d2 / ext_082972dc / ext_08282b50 return choreographies (the 0x0826d416, 0x0826d410 and 0x0826d3e0 arms), the id 0xfcc1 arm 0x0826d42a with [GS+0xe] == 0, and 0x0826d446 (r6 == 0xf, [GS+0xe] == 1); 0x0826d592 (r6 == 0xf5); and the handler-table walk at 0x0826d5b0 (G poked 1 so r8 == 0, ext_08282bac modelled to its compare constant 0x04000002): id 0x0013 matches table entry 0 (table 0x0832bdd0, 71 entries of 8 bytes, end 0x0832c008, read off the image; the entry callback is real code executed identically on both sides) and id 0x7777 matches nothing, exhausting the 0x48 walk count exactly on the end pointer (0x0826d632). Two blocks remain, both accounted: 0x0826d5e6 is proven unreachable -- it executes only when the matched entry's callback word is zero, and the 71-entry table census (read off the image) contains no zero callback word; 0x0826d60a is a named ceiling, not steering: it needs a table callback to return the magic value 0x060417ab under the walk's formed call (r0 = 0, r1 = 0x0c010000 | id, r2 = 0, r3 = msg) -- all 71 ids were probed against the original (12 distinct callbacks), none returns it; the value depends on deeper message state the walk does not form, through real callback code, not a stub.",
-   "by": "Task FA",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0826d180__0826d180.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FC",
    "date": "2026-12-18"
   }
  },
@@ -88890,9 +88891,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 26/76, zero failures; std PASS, gen 148 + gen2 96, bespoke 10). Movement: fresh baseline 16/76 reproduced the FA best-known figure's complement; steering_synth contributed 10 cases / 25 hit blocks, +10 net covered (26/76). Named ceiling: the residual 50 blocks sit behind gates steering_synth reports as unknown-provenance (deep formed-state / callee-write provenance), the EI-named residual class; no divergence, no candidate defect.",
+   "by": "Task FC",
+   "date": "2026-12-18"
   }
  },
  "0x0826dbf8": {
@@ -105397,9 +105398,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 18/90, zero failures; std PASS, gen 79 + gen2 66 compared -- reduced generic counts are this record's recorded behaviour since Task ES, bespoke 0). The fresh figure reproduces the ES/FA figure exactly. steering_synth found 0 cases. Two of FC's four chain attempts on this record died on intermittent Unicorn segfaults (the Task ES incident class); the completed runs agree at 18/90 with zero failures and no verdict rests on a killed run. Named ceiling unchanged: unknown-provenance gates, per-block hand formation needed. No divergence, no candidate defect.",
+   "by": "Task FC",
+   "date": "2026-12-18"
   }
  },
  "0x08289a68": {
@@ -140735,9 +140736,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; full chain zero failures; steering synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 41/62, zero failures; std PASS, gen 148 + gen2 96, bespoke 10). Movement: fresh baseline 9/62, steering_synth +5 (14/62), FC selector cases +27 (41/62) -- the 0x40 arm formed (record = r1 + [r1]h, out = r2 + [r2]h, [record+8] in {1,2} x [record+9] counts) and the 0x87 arm formed (context fields [0x14242dcc+0x38/0x64/0x68] poked to formed scratch objects, +0x50 byte variants). Named ceiling: the residual 21 blocks are the 0x40 arm's inner per-entry loop arms and the 0x41 arm's table walk (0x082cda6c onward), which read records formed through the walk's own callee calls (ext_082d05f8 / ext_082d17e0 return choreography) -- per-occurrence callee modelling of the FA kind; no divergence, no candidate defect.",
+   "by": "Task FC",
+   "date": "2026-12-18"
   }
  },
  "0x082cddfa": {

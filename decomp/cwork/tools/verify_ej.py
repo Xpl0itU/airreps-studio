@@ -2576,10 +2576,30 @@ def _cases_0826d180():
            idh=0x0013, pokes=gpoke(1) + gspoke(0)),
         mk(79409, 0x0E, {0x08282BAC: [0x04000002]},
            idh=0x7777, pokes=gpoke(1) + gspoke(0)),
+        # Task FC: as 79408 (id 0x0013, entry 0) but the
+        # entry's callback (0x0826bad5, real code in FA's
+        # runs) is intercepted under the FB indirect-call
+        # model and returns 0x03fffff2 -- the constant the
+        # compare at 0x0826d604 actually loads (pool word
+        # at 0x0826d6e0, read off the image). FA's entry
+        # named 0x060417ab, the neighbouring pool word at
+        # 0x0826d6e4; the FC trace proves the model fires
+        # with either value and only 0x03fffff2 reaches
+        # block 0x0826d60a.
+        mk(79410, 0x0E, {0x08282BAC: [0x04000002],
+                         "indirect_call": [0x03FFFFF2]},
+           idh=0x0013, pokes=gpoke(1) + gspoke(0)),
     ]
 
 
 HAND["0x0826d180"] = _cases_0826d180
+
+# Task FC: 0x0826d180's indirect-call target is entry
+# 0's table callback 0x0826bad5 (minus the Thumb bit),
+# intercepted only by the FC case above, which declares
+# the "indirect_call" key; all other cases keep the
+# legacy real-code execution of the callback.
+vdz.INDIRECT_CALL["0x0826d180"] = 0x0826BAD4
 
 
 # Task FA: 0x0829034c (span 802, EX fresh 20/45):
@@ -7715,6 +7735,87 @@ def _cases_082fdc7c():
 
 
 HAND["0x082fdc7c"] = _cases_082fdc7c
+
+
+# ------------------------------------------------- Task FC
+# 0x0824ff04 (span 1488, FC fresh baseline 26/124, 37/124
+# after steering_synth): TBH dispatch on entry r1
+# (0..0x10, table at 0x0824ff14). The seeded corpora form
+# none of the entry pointers, so most arms exit at their
+# first dereference. FC probe (trace_run on the original,
+# formed pointers r0 = scratch+0x2000 out-struct,
+# r2 = scratch+0x4000, r3 = scratch+0x6000 code pointer):
+# every opcode completes; opcode 2 reaches the
+# second-level halfword-code dispatch at 0x0824ff64
+# ([r3] codes 0x1f..0x23 / 0x34 / 0x212.. selected by the
+# compare chain at 0x0824ff72..0x0824ffbc). Cases: the
+# 17-opcode sweep at code 0x21, plus opcode 2 swept over
+# the code values the chain discriminates.
+def _cases_0824ff04():
+    S = ae2.VMA_SCRATCH
+
+    def mk(seed, op, code):
+        scr = [vdw.W(0x6000, code), vdw.W(0x6002, 0),
+               vdw.W(0x2000, S + 0x8000)]
+        return vdw._case(
+            vdw._regs(S + 0x2000, op, S + 0x4000, S + 0x6000),
+            seed=seed, scratch=vdw.scr_with(*scr))
+
+    cases = [mk(79500 + op, op, 0x21) for op in range(17)]
+    for i, code in enumerate(
+            [0x00, 0x0A, 0x0B, 0x1F, 0x20, 0x22, 0x23, 0x24,
+             0x34, 0x35, 0x212, 0x213, 0x100]):
+        cases.append(mk(79520 + i, 2, code))
+    return cases
+
+
+HAND["0x0824ff04"] = _cases_0824ff04
+
+
+# Task FC: 0x082cd9a0 (span 1058, FC fresh baseline 9/62,
+# 14/62 after steering_synth): selector on entry r0
+# (0x40 / 0x41 / 0x87 / other) over a formed message
+# buffer (r1) and an offset halfword pointer (r2), under
+# the SYSRAM context at 0x14242dcc. The 0x40 arm forms
+# record = r1 + [r1]h and out = r2 + [r2]h, then gates on
+# byte [record+8] in {1,2} and the [record+9] loop count;
+# the 0x87 arm reads the context fields [fp+0x38],
+# [fp+0x64], [fp+0x68] (poked to formed scratch objects
+# whose +0x50 byte selects the stored arm byte). Cases
+# form all three selector arms.
+def _cases_082cd9a0():
+    S = ae2.VMA_SCRATCH
+    FP = 0x14242DCC
+
+    def mk40(seed, b8, b9):
+        scr = [vdw.H(0x1000, 0x10), vdw.H(0x2000, 0x20),
+               vdw.B(0x1010 + 8, b8), vdw.B(0x1010 + 9, b9)]
+        return vdw._case(
+            vdw._regs(0x40, S + 0x1000, S + 0x2000, 0),
+            seed=seed, scratch=vdw.scr_with(*scr))
+
+    def mk87(seed, f64, f68, b50a, b50b):
+        scr = [vdw.H(0x2000, 0x20)]
+        pokes = {FP + 0x38: struct.pack("<I", S + 0x4000),
+                 FP + 0x64: struct.pack("<I", f64),
+                 FP + 0x68: struct.pack("<I", f68)}
+        if f64:
+            pokes[f64 + 0x50] = bytes([b50a])
+        if f68:
+            pokes[f68 + 0x50] = bytes([b50b])
+        return vdw._case(
+            vdw._regs(0x87, S + 0x1000, S + 0x2000, 0),
+            seed=seed, scratch=vdw.scr_with(*scr), pokes=pokes)
+
+    return [mk40(79601, 1, 0), mk40(79602, 2, 1),
+            mk40(79603, 1, 2), mk40(79604, 2, 0),
+            mk87(79605, S + 0x5000, S + 0x6000, 2, 2),
+            mk87(79606, S + 0x5000, 0, 1, 0),
+            mk87(79607, 0, S + 0x6000, 0, 3),
+            mk87(79608, 0, 0, 0, 0)]
+
+
+HAND["0x082cd9a0"] = _cases_082cd9a0
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
