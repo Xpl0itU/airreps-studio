@@ -1,0 +1,241 @@
+{
+ "0x082ec3b8": {
+  "address": "0x082ec3b8",
+  "span": 984,
+  "std": "PASS",
+  "std_detail": "80 seeded input cases (48 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 80 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 74,
+  "gen": {
+   "compared": 55,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 25,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 2,
+   "fail": null
+  },
+  "blocks": "19/19",
+  "uncovered": [],
+  "task": "EY",
+  "verdict": "PROMOTE C-semantic: full coverage 19/19, std PASS, generic corpora 55+25 compared zero failures, bespoke 2 compared zero failures (1 recovered CQ case, coverage-only, + 2 hand cases in verify_ej.py HAND 0x082ec3b8). The four residual blocks were the bodies of the four late loops, gated on counts formed from the caller-frame stack arguments and the entry struct's first word (N2 = [r0]>>2; B = (arg5+3)>>2): loop B needs B >= 1, loop C needs 1 <= B < N2, loops D/E need N2 >= 1. The seeded corpora never form that combination; the hand cases form it directly. True uncovered was 4 (19-15), settling the EV/EW ordering's arithmetic inconsistency (carried as 5) in favour of the figure.",
+  "source": "src/unassigned/func_082ec3b8__082ec3b8.c"
+ },
+ "0x08230d84": {
+  "address": "0x08230d84",
+  "span": 1224,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 30,
+   "fail": null
+  },
+  "blocks": "81/81",
+  "uncovered": [],
+  "task": "EY",
+  "verdict": "PROMOTE C-semantic: full coverage 81/81, std PASS, generic corpora 148+96 compared zero failures, bespoke 30 compared zero failures (28 recovered CQ cases + 2 hand cases in verify_ej.py HAND 0x08230d84). The six residual blocks were the oversize-buffer tail: a five-deep ext_083064a6 getter chain (first four returns 0 -- the fourth branches to the tail when zero; the fifth nonzero), ext_08230c5e nonzero, ext_081e7c14/ext_081e7b60 returning 0, and the size formed at 0x08230f82 from two callee out-parameters ([sp+0x40], byte [sp+0x20]) the stub model never writes, formed as frame pokes. steering_synth solved none of the six (the [sp+0x20] edge's provenance is unknown to ObjAI). An EY probe trace convicted an inverted reading of the fourth getter branch before the cases landed.",
+  "source": "src/unassigned/func_08230d84__08230d84.c"
+ },
+ "0x082327bc": {
+  "address": "0x082327bc",
+  "span": 1974,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 42,
+   "fail": null
+  },
+  "blocks": "145/145",
+  "uncovered": [],
+  "task": "EY",
+  "verdict": "PROMOTE C-semantic: full coverage 145/145, std PASS, generic corpora 148+96 compared zero failures, bespoke 42 compared zero failures (38 prior bespoke cases + 4 hand clones in verify_ej.py HAND 0x082327bc). The seven residual blocks were two global-state gates: 0x08232cba branches to 0x08232ccc when the state word [0x0425b380+0x21c] is 1, but the only corpus case reaching cba overwrites that word with a callee return on its path (a clone with the word poked to 1 reaches ccc); the tail switch at 0x08232f16 on the state word [0x14235518] (0/1/2 selecting the f28/f30/f4c arms) is reached when the ext_081cb170 call at 0x08232e48 returns nonzero and the call at 0x08232f0e returns 0 -- CQ clones with occurrence 9 set to 1, occurrence 10 set to 0, and the switch word poked to 0, 1 and 2.",
+  "source": "src/unassigned/func_082327bc__082327bc.c"
+ },
+ "0x081ffbf0": {
+  "address": "0x081ffbf0",
+  "span": 744,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "63/63",
+  "uncovered": [],
+  "task": "EY",
+  "verdict": "PROMOTE C-semantic: full coverage 63/63, std PASS, generic corpora 148+96 compared zero failures, bespoke 21 compared zero failures (18 prior bespoke cases + 3 hand clones in verify_ej.py HAND 0x081ffbf0). The eight residual blocks were two gate clusters closed by clones of bespoke case 91081: the node-walk byte-compare arms need the ext_081fecdc call at 0x081ffea6 modelled to 0 (unmodelled, its stub return took the 0x081ffe36 exit), and the state cluster sits behind entry-argument identity gates (sb = entry r3, r5 = entry r0, r7 = entry r2, each written once): 0x081ffda0/a6 need r0 == 0x13 with r3 == 0x03fffff1 (the literal compared at 0x081ffd96), while 0x081ffdb6/b8 are behind the other branch into the shared tail block 0x081ffdaa (the 0x081ffed4 exit joins it directly) where the gate is r3 == 0x44 with r2 == 0. The walk clone keeps the base case number -- it is the runner's seed and the walk reads its list head from seeded RAM; the first EY attempt renumbered it (88401) and the walk never reached the compare (the EX seed-fidelity class, on the case-number axis).",
+  "source": "src/unassigned/func_081ffbf0__081ffbf0.c"
+ },
+ "0x08306904": {
+  "address": "0x08306904",
+  "span": 724,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 48 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 2,
+   "fail": null
+  },
+  "blocks": "30/39",
+  "uncovered": [
+   "0x083069fe",
+   "0x08306a3c",
+   "0x08306a6a",
+   "0x08306ab0",
+   "0x08306abc",
+   "0x08306ac8",
+   "0x08306ad2",
+   "0x08306afc",
+   "0x08306bae"
+  ],
+  "task": "EY",
+  "verdict": "stays asm: coverage incomplete (fresh EY full chain 30/39, zero failures; bespoke 2 compared). A datetime parser (ext_08306388 sscanf-class calls feeding [sp+0x1c..] out-parameters; hour/minute/second arithmetic at 0x083069c2 with 0xe10/0x3c multipliers). The 9 residual blocks sit behind string-content + sscanf out-parameter formation the corpora do not produce: the 0x08306984 '-' check and the 0x08306a22 region gate every path (steering_synth: provenance unk at both edges), and the 0x08306ab0/abc/ac8 validation cascade reads halfword out-parameters ([sp+0x22] in 1..12, [sp+0x24] in 1..5, [sp+0x26] <= 6) the stub model never writes. steering_synth solved 1 of 9 (0x08306bae) but its case faults the CANDIDATE (UC_ERR_MAP where the original completed) and, bespoke being fail-fast, blocked the record's other bespoke cases; the case was removed -- an original-only confirming run is not ladder evidence. Ceiling: formed string + frame-poke out-parameter cases on a reaching base case (the 0x08230d84 recipe); no reaching bespoke base case exists for the cascade yet."
+ },
+ "0x082b613c": {
+  "address": "0x082b613c",
+  "span": 914,
+  "std": "PASS",
+  "std_detail": "79 seeded input cases (49 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 79 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 93,
+  "gen": {
+   "compared": 116,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 49,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 0,
+   "fail": null
+  },
+  "blocks": "78/87",
+  "uncovered": [
+   "0x082b61b8",
+   "0x082b61f6",
+   "0x082b6200",
+   "0x082b6312",
+   "0x082b632a",
+   "0x082b634c",
+   "0x082b63da",
+   "0x082b6402",
+   "0x082b6428"
+  ],
+  "task": "EY",
+  "verdict": "stays asm: coverage incomplete (fresh EY full chain 78/87, zero failures; gen corpora reduced -- 116+49 compared -- and 49 of 128 std cases skipped: most seeded inputs fault on this record's entry state). steering_synth solved 0 of 9: every target is gated by edge 0x082b6160, whose flags derive through the clz/lsrs derivation chains over [r0], [r0+0x48] and [r0+0x4c] at the entry (synth: flags set outside analysed span -- its provenance model cannot channel the chain), and 0x082b6428 has no CFG path in the synth model. Ceiling: hand formation of the entry-object fields ([r0] bit 1, [r0+0x48], [r0+0x4c]) driving the 0x082b6160 OR-reduction to each arm, on the 0x082ec3b8 recipe."
+ },
+ "0x082f59d4": {
+  "address": "0x082f59d4",
+  "span": 1518,
+  "std": "PASS",
+  "std_detail": "41 seeded input cases (87 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 41 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 28,
+  "gen": {
+   "compared": 61,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 19,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "60/70",
+  "uncovered": [
+   "0x082f5a5a",
+   "0x082f5a70",
+   "0x082f5b70",
+   "0x082f5b76",
+   "0x082f5bcc",
+   "0x082f5cbc",
+   "0x082f5d5c",
+   "0x082f5ee6",
+   "0x082f5eea",
+   "0x082f5fc0"
+  ],
+  "task": "EY",
+  "verdict": "stays asm: coverage incomplete (fresh EY full chain 60/70, zero failures; the record faults on most seeded inputs -- std 41 completed of 128, generic corpora 61+19 compared, bespoke 1). Figure and uncovered set identical to EX. No new steering attempted this tranche beyond the fresh verification; the residual blocks (0x082f5a5a, 0x082f5a70, 0x082f5b70, 0x082f5b76, 0x082f5bcc, 0x082f5cbc, 0x082f5d5c, 0x082f5ee6, 0x082f5eea, 0x082f5fc0) stand behind the same narrow entry-state formation that makes the seeded corpora fault. Ceiling: identify the faulting entry dereference and form the entry object, then re-baseline."
+ },
+ "0x082c648c": {
+  "address": "0x082c648c",
+  "span": 1074,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 2 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 8,
+   "fail": null
+  },
+  "blocks": "55/66",
+  "uncovered": [
+   "0x082c663e",
+   "0x082c6680",
+   "0x082c66b6",
+   "0x082c66e4",
+   "0x082c66ec",
+   "0x082c6742",
+   "0x082c6756",
+   "0x082c67b2",
+   "0x082c67ec",
+   "0x082c67fc",
+   "0x082c68ae"
+  ],
+  "task": "EY",
+  "verdict": "stays asm: coverage incomplete (fresh EY full chain 55/66, zero failures; bespoke 8 compared -- its CQ corpus). Figure and uncovered set identical to EX. No new steering attempted this tranche beyond the fresh verification. Ceiling: per-block hand steering on the CQ base cases (the 0x082327bc clone recipe) for the 11 residual blocks (0x082c663e, 0x082c6680, 0x082c66b6, 0x082c66e4, 0x082c66ec, 0x082c6742, 0x082c6756, 0x082c67b2, 0x082c67ec, 0x082c67fc, 0x082c68ae)."
+ }
+}

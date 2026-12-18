@@ -989,6 +989,55 @@ vdz.SPAN["0x083411d0"] = 52     # DQ scan span (ledger 26)
 FP_RECORDS.add("0x082ec3b8")
 
 
+# ------------------------------------------------- Task EY
+# 0x082ec3b8 residuals (EX 15/19): the four uncovered
+# blocks are the bodies of the four late loops, all
+# gated on counts formed from the caller-frame stack
+# arguments and the entry struct's first word (gates
+# read off the listing):
+#   N2 = [r0] >> 2;  B = (arg5 + 3) >> 2 (arg5 = the
+#   [sp+0x60] stack argument at entry, i.e. [SP0]).
+#   - 0x082ec550 (loop B body): entered while B > r5,
+#     needs B >= 1.
+#   - 0x082ec5fe (loop C body): entered iff
+#     N2 > max(N2 - B, B), i.e. 1 <= B < N2.
+#   - 0x082ec682 / 0x082ec724 (loops D/E bodies):
+#     entered while r4 < N2, need N2 >= 1.
+# The seeded corpora never form this combination (the
+# stack arguments are seeded independently of [r0]).
+# These cases form it directly: [OBJ] = 16 (N2 = 4) or
+# 32 (N2 = 8); stack arg5 = 5 (B = 2) or 9 (B = 3);
+# arg6 = 0 skips the entry loop (its body is covered
+# elsewhere) and makes the table lookup read [OBJ+8];
+# arg7 = 1. The stack-argument pokes are absolute
+# SP0-relative addresses; the record is in FP_RECORDS,
+# so _convert splits them into frame pokes.
+def _cases_082ec3b8():
+    S = ae2.VMA_SCRATCH
+    SP0 = 0x20008000
+    OBJ, P = S + 0x2000, S + 0x4000
+
+    def mk(seed, word0, arg5):
+        scr = [(OBJ - S, struct.pack("<I", word0)),
+               (OBJ - S + 8, struct.pack("<I", P)),
+               (OBJ - S + 0x18, struct.pack("<I", S + 0x6000)),
+               (P - S + 4, struct.pack("<H", 3)),
+               (P - S + 8, struct.pack("<I", 2))]
+        pokes = {SP0: struct.pack("<I", arg5),
+                 SP0 + 4: struct.pack("<I", 0),
+                 SP0 + 8: struct.pack("<I", 1)}
+        return vdw._case(
+            vdw._regs(OBJ, S + 0x8000, S + 0xA000,
+                      S + 0xC000),
+            seed=seed, scratch=vdw.scr_with(*scr),
+            pokes=pokes)
+
+    return [mk(88101, 16, 5), mk(88102, 32, 9)]
+
+
+HAND["0x082ec3b8"] = _cases_082ec3b8
+
+
 def _cases_082016fc():
     """0x082016fc (span 1558, EV 82/85): the 3 residual
     blocks hang off ext_0820c214 return values at three
@@ -1518,6 +1567,212 @@ def _cases_0829c030():
 
 
 HAND["0x0829c030"] = _cases_0829c030
+
+def _cases_08230d84():
+    """0x08230d84 (span 1224, EX 75/81): the 6 residual
+    blocks are the oversize-buffer tail. Gates read off
+    the listing: entry type byte [r0+0x10] == 2 selects
+    the 0x08230e02 branch; the path to the tail runs
+    through the getter chain on ext_083064a6 whose
+    first FOUR returns must be 0 (the fourth, site
+    0x08230eec, branches to the tail at 0x08230f32
+    when zero -- a nonzero return there takes the
+    0x08230ef4 exit pair instead; an EY probe trace
+    convicted the inverted reading) and whose fifth
+    (site 0x08230f36) must be nonzero, with
+    ext_08230c5e nonzero at site 0x08230f46,
+    ext_081e7c14 and ext_081e7b60 both returning 0.
+    The tail gate itself is the size
+    formed at 0x08230f82: [sp+0x40] * (byte [sp+0x20]
+    == 1 ? 2 : 1) + 0x14 > 0x400 -- both frame words
+    are callee out-parameters the stub model never
+    writes, so they are formed as frame pokes (the
+    record is FP-declared; frame offsets 712 and 744
+    are [sp+0x20] and [sp+0x40] at SP0 - 0x158).
+    Case A (ext_081e6a38 nonzero) covers 0x08230f9c,
+    0x08230fa8, 0x08230fd8, 0x08230fea; case B (6a38
+    zero, byte == 1, r6 == 1 from 0x08230fa8) covers
+    0x08230ffe and 0x0823101a. steering_synth solved
+    none of the six (the [sp+0x20] edge's provenance
+    is unknown to ObjAI -- a callee out-parameter).
+    """
+    S = ae2.VMA_SCRATCH
+    OBJ = S + 0x2000
+    scr = [(OBJ - S + 0x10, b"\x02")]
+
+    def mk(seed, a38):
+        c = vdw._case(
+            vdw._regs(OBJ, 0, 0, 0), seed=seed,
+            scratch=vdw.scr_with(*scr),
+            call_model={0x0822ADC0: [S + 0x8000],
+                        0x083064A6: [0, 0, 0, 0, 1],
+                        0x08230C5E: [1],
+                        0x081E7C14: [0],
+                        0x081E7B60: [0],
+                        0x08309830: [S + 0x9000],
+                        0x081E6A38: [a38]})
+        c["frame_pokes"] = {712: b"\x01",
+                            744: struct.pack("<I", 0x300)}
+        return c
+
+    return [mk(88201, 1), mk(88202, 0)]
+
+
+HAND["0x08230d84"] = _cases_08230d84
+
+_EY27_BASES = {}
+
+
+def _cases_082327bc():
+    """0x082327bc (span 1974, EX 138/145): the 7
+    residual blocks are two global-state gates.
+    (1) 0x08232ccc: block 0x08232cba reads the state
+    word [0x0425b380+0x21c] and branches to ccc when
+    it is 1; the only bespoke case reaching cba (a
+    prev-chain case, identified by its ext_081cb170
+    model [1,1,1,1,1,1,0,1,1,0,1]) never has it 1 --
+    its path overwrites the word at 0x08232caa with a
+    callee return. A clone with the word poked to 1
+    reaches ccc (EY probe-verified on the original).
+    (2) The tail switch at 0x08232f16 on the state
+    word [0x14235518] (1 -> 0x08232f30, 2 ->
+    0x08232f4c, 0 -> 0x08232f28 via the f1e/f22
+    compares): reached from block 0x08232e44 when its
+    ext_081cb170 call returns nonzero, then the
+    0x08232f0e call must return 0. CQ cases reaching
+    e44 carry the 170 model [1 x9, 0, 1]: occurrence
+    9 is the e48 call and occurrence 10 the f0e call,
+    so the tail clones set occurrence 9 to 1 and
+    occurrence 10 to 0, with the switch word poked
+    to 0, 1 and 2 (EY probe-verified: with the flip,
+    the value-1 clone hits f16 and f30 on the
+    original).
+    The base cases are fetched through the registered
+    builder under a reentrancy guard (the HAND cases
+    themselves contribute nothing to the nested call).
+    """
+    import copy as _copy
+    if "busy" in _EY27_BASES:
+        return []
+    _EY27_BASES["busy"] = True
+    try:
+        corpus = vdz.BUILDERS["0x082327bc"]()
+    finally:
+        del _EY27_BASES["busy"]
+    out = []
+    for c in corpus:
+        cm = (c.get("call_model") or {}).get(0x081CB170)
+        if cm == [1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1]:
+            c = _copy.deepcopy(c)
+            pokes = dict(c.get("pokes") or {})
+            pokes[0x0425B59C] = struct.pack("<I", 1)
+            c["pokes"] = pokes
+            c["case"] = 88301
+            out.append(c)
+            break
+    for c in _cq_cases("0x082327bc"):
+        cm = (c.get("call_model") or {}).get(0x081CB170)
+        if cm == [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]:
+            for k, val in enumerate((0, 1, 2)):
+                c2 = _copy.deepcopy(c)
+                cm2 = dict(c2.get("call_model") or {})
+                seq = list(cm2[0x081CB170])
+                seq[9] = 1
+                seq[10] = 0
+                cm2[0x081CB170] = seq
+                c2["call_model"] = cm2
+                pokes = dict(c2.get("pokes") or {})
+                pokes[0x14235518] = struct.pack("<I", val)
+                c2["pokes"] = pokes
+                c2["case"] = 88311 + k
+                out.append(c2)
+            break
+    return out
+
+
+HAND["0x082327bc"] = _cases_082327bc
+
+_EY1F_BASES = {}
+
+
+def _cases_081ffbf0():
+    """0x081ffbf0 (span 744, ES 55/63): the 8 residual
+    blocks are two gate clusters, both closed by
+    clones of the prev-chain bespoke case 91081 (the
+    only corpus case reaching both regions; fetched
+    through the registered builder under a reentrancy
+    guard, as for 0x082327bc).
+    Cluster B (0x081ffeae, 0x081ffe8c, 0x081ffe98,
+    0x081ffe9c): the node-walk compare at 0x081ffe88
+    falls to 0x081ffea4, whose ext_081fecdc call is
+    unmodelled in the base case (the stub return
+    takes the 0x081ffe36 exit); modelling it 0 loops
+    back through eae into the byte-compare arms at
+    e8c. steering_synth could not channel the walk
+    edges (provenance unk at 0x081ffe76).
+    Cluster A (0x081ffda0, 0x081ffda6, 0x081ffdb6,
+    0x081ffdb8): sb is entry r3, r5 is entry r0, r7
+    is entry r2 (all written once, at 0x081ffbf6 /
+    0x081ffc1a / 0x081ffc1c). da0/da6 need entry
+    r0 == 0x13 and sb == 0x03fffff1 (the literal at
+    0x081ffefc, compared at 0x081ffd96), arriving at
+    0x081ffd8c via the 0x081ffd64 field compare.
+    db6/db8 sit behind the OTHER branch into the
+    shared tail block 0x081ffdaa -- the 0x081ffed4
+    exit joins it directly -- where the gate is
+    sb == 0x44 (0x081ffdb0) with r7 == 0: entry
+    r3 == 0x44, r2 == 0. The two sb values are
+    mutually exclusive, so the clusters need
+    separate cases. All three clones EY
+    probe-verified on the original.
+    """
+    import copy as _copy
+    if "busy" in _EY1F_BASES:
+        return []
+    _EY1F_BASES["busy"] = True
+    try:
+        corpus = vdz.BUILDERS["0x081ffbf0"]()
+    finally:
+        del _EY1F_BASES["busy"]
+    base = None
+    for c in corpus:
+        if c.get("case") == 91081:
+            base = c
+            break
+    if base is None:
+        return []
+    out = []
+    c = _copy.deepcopy(base)
+    cm = dict(c.get("call_model") or {})
+    cm[0x081FECDC] = [0]
+    c["call_model"] = cm
+    # The clone keeps the base case number: it is the
+    # runner's seed, and cluster B's walk reads the
+    # list head from seeded RAM -- renumbering the
+    # clone (the first EY attempt, 88401) changed the
+    # seeded environment and the walk never reached
+    # the compare. (The two register-gated clones
+    # below are seed-independent and keep their
+    # numbers.)
+    out.append(c)
+    c = _copy.deepcopy(base)
+    regs = list(c["regs"])
+    regs[0] = 0x13
+    regs[3] = 0x03FFFFF1
+    c["regs"] = regs
+    c["case"] = 88402
+    out.append(c)
+    c = _copy.deepcopy(base)
+    regs = list(c["regs"])
+    regs[2] = 0
+    regs[3] = 0x44
+    c["regs"] = regs
+    c["case"] = 88403
+    out.append(c)
+    return out
+
+
+HAND["0x081ffbf0"] = _cases_081ffbf0
 
 # Task EV note: 0x082016fc's 3 residual blocks were
 # attempted with an all-nonzero ext_0820c214 return

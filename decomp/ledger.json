@@ -33217,10 +33217,11 @@
   "source": "src/unassigned/cluster_081f8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; +24 blocks from the pre-existing bespoke builder chain (18 cases, zero failures) that the --no-bespoke baselines never ran",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081ffbf0__081ffbf0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EY",
+   "date": "2026-12-18"
   }
  },
  "0x081fff24": {
@@ -55966,9 +55967,10 @@
   "source": "src/unassigned/cluster_08230000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 75/81, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08230d84__08230d84.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EY",
    "date": "2026-12-18"
   }
  },
@@ -56448,9 +56450,10 @@
   "source": "src/unassigned/cluster_08230000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 138/145, zero failures) -- improved by 13 blocks over the previous fresh figure 125/145 under the fixed CQ translation (plan-tail-affected set); best-known uncovered 8 -> 7. Residual ceiling: the remaining 7 blocks are callee-choreography arms of the class named in EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082327bc__082327bc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EY",
    "date": "2026-12-18"
   }
  },
@@ -132380,8 +132383,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; fresh full-chain baseline 78/87 reproduced (std PASS, zero failures; no band-era CQ data)",
-   "by": "Task EV",
+   "reason": "Task EY (2026-12-18): stays asm: coverage incomplete (fresh EY full chain 78/87, zero failures; gen corpora reduced -- 116+49 compared -- and 49 of 128 std cases skipped: most seeded inputs fault on this record's entry state). steering_synth solved 0 of 9: every target is gated by edge 0x082b6160, whose flags derive through the clz/lsrs derivation chains over [r0], [r0+0x48] and [r0+0x4c] at the entry (synth: flags set outside analysed span -- its provenance model cannot channel the chain), and 0x082b6428 has no CFG path in the synth model. Ceiling: hand formation of the entry-object fields ([r0] bit 1, [r0+0x48], [r0+0x4c]) driving the 0x082b6160 OR-reduction to each arm, on the 0x082ec3b8 recipe.",
+   "by": "Task EY",
    "date": "2026-12-18"
   }
  },
@@ -138821,8 +138824,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 55/66, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "reason": "Task EY (2026-12-18): stays asm: coverage incomplete (fresh EY full chain 55/66, zero failures; bespoke 8 compared -- its CQ corpus). Figure and uncovered set identical to EX. No new steering attempted this tranche beyond the fresh verification. Ceiling: per-block hand steering on the CQ base cases (the 0x082327bc clone recipe) for the 11 residual blocks (0x082c663e, 0x082c6680, 0x082c66b6, 0x082c66e4, 0x082c66ec, 0x082c6742, 0x082c6756, 0x082c67b2, 0x082c67ec, 0x082c67fc, 0x082c68ae).",
+   "by": "Task EY",
    "date": "2026-12-18"
   }
  },
@@ -152784,9 +152787,10 @@
   "source": "src/bt/lc/lc_082e.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/19, zero failures; bespoke compared 0 -- the FP corpus's originals contribute coverage without completing, as in EW). Uncovered {0x082ec550, 0x082ec5fe, 0x082ec682, 0x082ec724} unchanged; the residual arms are loop-body variants of the fixed-point kernel gated on caller-frame state combinations the FP corpus does not form. Ceiling as in EW; the CQ-translation fixes do not touch this record (its specs are in the unaffected set).",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082ec3b8__082ec3b8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EY",
    "date": "2026-12-18"
   }
  },
@@ -154064,8 +154068,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 60/70, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "reason": "Task EY (2026-12-18): stays asm: coverage incomplete (fresh EY full chain 60/70, zero failures; the record faults on most seeded inputs -- std 41 completed of 128, generic corpora 61+19 compared, bespoke 1). Figure and uncovered set identical to EX. No new steering attempted this tranche beyond the fresh verification; the residual blocks (0x082f5a5a, 0x082f5a70, 0x082f5b70, 0x082f5b76, 0x082f5bcc, 0x082f5cbc, 0x082f5d5c, 0x082f5ee6, 0x082f5eea, 0x082f5fc0) stand behind the same narrow entry-state formation that makes the seeded corpora fault. Ceiling: identify the faulting entry dereference and form the entry object, then re-baseline.",
+   "by": "Task EY",
    "date": "2026-12-18"
   }
  },
@@ -158139,9 +158143,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; synthesis solved 1 of 10 targets (+1 block); the other 9 are the same unknown-provenance ceiling class",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EY (2026-12-18): stays asm: coverage incomplete (fresh EY full chain 30/39, zero failures; bespoke 2 compared). A datetime parser (ext_08306388 sscanf-class calls feeding [sp+0x1c..] out-parameters; hour/minute/second arithmetic at 0x083069c2 with 0xe10/0x3c multipliers). The 9 residual blocks sit behind string-content + sscanf out-parameter formation the corpora do not produce: the 0x08306984 '-' check and the 0x08306a22 region gate every path (steering_synth: provenance unk at both edges), and the 0x08306ab0/abc/ac8 validation cascade reads halfword out-parameters ([sp+0x22] in 1..12, [sp+0x24] in 1..5, [sp+0x26] <= 6) the stub model never writes. steering_synth solved 1 of 9 (0x08306bae) but its case faults the CANDIDATE (UC_ERR_MAP where the original completed) and, bespoke being fail-fast, blocked the record's other bespoke cases; the case was removed -- an original-only confirming run is not ladder evidence. Ceiling: formed string + frame-poke out-parameter cases on a reaching base case (the 0x08230d84 recipe); no reaching bespoke base case exists for the cascade yet.",
+   "by": "Task EY",
+   "date": "2026-12-18"
   }
  },
  "0x08306c08": {
