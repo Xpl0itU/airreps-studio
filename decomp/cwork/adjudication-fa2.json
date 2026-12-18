@@ -1,0 +1,696 @@
+{
+ "0x081da06c": {
+  "bespoke": {
+   "compared": 49,
+   "failures": 0
+  },
+  "blocks": "179/180 reachable + 1 proven dead (0x081da49a)",
+  "gen": {
+   "compared": 148,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_081da06c__081da06c.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic, dead-arm gate): opcode dispatcher over a large compare tree with pending-request match arms (halfwords at 0x14206d78 + {0,2,4,6,8,0xc} | 0x8000) and a 32-entry ring walk in the 0x1420a264 struct; HAND cases are sweep-derived opcodes, the six match cases, and five formed-ring cases. Dead block 0x081da49a: the opcode-0x27 arm compares ([0x14206d78+0xa] | 0x8000) >= 0x8000 against 0x27 at 0x081da496 -- never equal, so the match body can never execute"
+ },
+ "0x081dfb1c": {
+  "address": "0x081dfb1c",
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "90/91",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_081dfb1c__081dfb1c.c",
+  "span": 1146,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x081dff7c"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all REACHABLE blocks covered + zero failures on the full chain + each uncovered block proven unreachable by its recorded entry-state invariant + the C source reproduces those arms as unreachable code (annotated in place, invariant cited). Fresh FA2 run reproduces the earlier figures exactly (90/91, bespoke 21). The 1 uncovered block 0x081dff7c is proven dead by the entry-path loop bound: the counter reaching it is always 1, so its bne (cmp r4, #1) never fires."
+ },
+ "0x081dffe0": {
+  "address": "0x081dffe0",
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "90/91",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_081dffe0__081dffe0.c",
+  "span": 1140,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x081e043a"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all REACHABLE blocks covered + zero failures on the full chain + each uncovered block proven unreachable by its recorded entry-state invariant + the C source reproduces those arms as unreachable code (annotated in place, invariant cited). Fresh FA2 run reproduces the earlier figures exactly (90/91, bespoke 21). The 1 uncovered block 0x081e043a is proven dead by the entry-path loop bound: the counter reaching it is always 1, so its bne (cmp r4, #1) never fires."
+ },
+ "0x081e2134": {
+  "bespoke": {
+   "compared": 21,
+   "failures": 0
+  },
+  "blocks": "100/100",
+  "gen": {
+   "compared": 146,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_081e2134__081e2134.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic): sibling of 0x083453c0 on the same record/descriptor/selector tables; HAND builder pokes descriptor fields to the indirect-call target, models the fetch callbacks with register-relative frame-out writes, zeroes the selector table before forming scan records; last block reached via the wrapped-sum route (B + C wraps below V2 while C is unsigned-above V2 - B)"
+ },
+ "0x081ec670": {
+  "address": "0x081ec670",
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "60/61",
+  "gen": {
+   "compared": 97,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 56,
+   "fail": null
+  },
+  "indirect_call": "0x0f000000",
+  "source": "decomp/src/unassigned/func_081ec670__081ec670.c",
+  "span": 666,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 87,
+  "std_detail": "93 seeded input cases (35 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 93 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x081ec8ec"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all reachable blocks covered 60/61, std PASS, generic corpora 148+96 compared zero failures, bespoke 21 compared zero failures (HAND 21 in verify_ej.py). FA2 baseline reproduced the ledger figure 12/61. The 1 uncovered block is proven unreachable: 0x081ec8ec is the r1 != 2 exit at 0x081ec8be; r1 there is the [sp+0xc] byte reloaded at 0x081ec86a, the chain's entries pass the 0x081ec852 gate (byte in {1,2}) or the 0x081ec8b4 route (byte == 4), values 1 and 4 branch to 0x081ec876 at 0x081ec86a leaving only 2, and the byte cannot change in between (no own stores to [sp+0xc] in the span; the only callee, ext_081ec5bc, stores only as a forward byte copy from its buffer at sp+0xe/sp+0xd). The block is reproduced as unreachable C with a banner in the staged source. Stack-arg context formed via the frame-poke model (FP_RECORDS); the three register-indirect calls use the FB indirect-call model. Class: coverage-partial."
+ },
+ "0x081f0f90": {
+  "address": "0x081f0f90",
+  "bespoke": {
+   "compared": 62,
+   "fail": null
+  },
+  "blocks": "74/74",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_081f0f90__081f0f90.c",
+  "span": 628,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 74/74, std PASS, generic corpora 148+96 compared zero failures, bespoke 62 compared zero failures (HAND 28 in verify_ej.py). FA2 baseline reproduced the ledger figure 15/74. TBB selector dispatch gated on poked context cells; the two shared arms are walked through every (mode, selector) pair of their match tables with the 0x081f0158 mode modelled per case, and selectors 18/19/20 are steered by their callee-return classes. Class: coverage-partial."
+ },
+ "0x081fab14": {
+  "bespoke": {
+   "compared": 29,
+   "failures": 0
+  },
+  "blocks": "69/69",
+  "gen": {
+   "compared": 148,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_081fab14__081fab14.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic): command handler on r0 offsets 1/2/6/7/8/9 above 0x50000000 against the RAM context at 0x142318b0; HAND builder pokes the context in place, forms the request in scratch, models the four steering callees (bound check pair, buffer fetch, 0x08295df8, 0x08295e70)"
+ },
+ "0x0820087c": {
+  "address": "0x0820087c",
+  "bespoke": {
+   "compared": 42,
+   "fail": null
+  },
+  "blocks": "81/81",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_0820087c__0820087c.c",
+  "span": 1188,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 81/81, std PASS, generic corpora 148+96 compared zero failures, bespoke 42 compared zero failures (HAND 24 in verify_ej.py). FA2 baseline reproduced the ledger figure 24/81. Class-byte dispatch: the 0x10xxxxxx cascade is steered with the 0x14231f4c/0x14231f50 cells poked and formed scratch structs (context, message, handle with its +0x12 type byte), modelling the handle/lock callees per case; the 0x28xxxxxx body's two-round exchange is covered by a register-relative write model on 0x08285194. Class: coverage-partial."
+ },
+ "0x082065c0": {
+  "address": "0x082065c0",
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "68/69",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_082065c0__082065c0.c",
+  "span": 1222,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x08206a0a"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: 68/69 blocks covered, std PASS, generic corpora 148+96 compared zero failures, bespoke 21 compared zero failures (HAND 18 in verify_ej.py); the one uncovered block 0x08206a0a is proven unreachable (invariant in the staged header: [sp+0x48] is written once, at 0x08206990, with uxtb(entry r1), and every path to the 0x08206a02 check lies in the 0x1000000a arm, reachable only when entry r1 == 0, so the slot is always 0 and the == 8 arm can never be taken) and its arm is reproduced as unreachable C in the staged source. FA2 baseline reproduced the ledger figure 13/69. Class: coverage-partial."
+ },
+ "0x08215a38": {
+  "address": "0x08215a38",
+  "bespoke": {
+   "compared": 32,
+   "fail": null
+  },
+  "blocks": "64/64",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "indirect_call": "0x0f000000",
+  "source": "decomp/src/unassigned/func_08215a38__08215a38.c",
+  "span": 1218,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 64/64, std PASS, generic corpora 148+96 compared zero failures, bespoke 32 compared zero failures (CQ 1 + HAND 31 in verify_ej.py). FA2 baseline reproduced the EX figure 15/64. The HAND corpus forms the entry gate, all nine TBH selectors with sub-struct/getter variants, and the five selector bodies; buffer-forming callees (0x0821f954, 0x08285194, 0x08285384) are modelled with per-occurrence register-relative writes, and the 0x58000001 body's [fp+0x88] call goes through the FB indirect-call model (target 0x0f000000, formed pointer in scratch). Pass-through stub leaks (callees called with r0 = sp+0x78 whose unmodelled stub return is the stack address itself) are modelled to fixed returns in their cases -- a harness artefact class, not a candidate defect. Class: coverage-partial."
+ },
+ "0x0821a874": {
+  "address": "0x0821a874",
+  "bespoke": {
+   "compared": 22,
+   "fail": null
+  },
+  "blocks": "57/58",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_0821a874__0821a874.c",
+  "span": 650,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "task": "FA2",
+  "uncovered": [
+   "0x0821aa24"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all reachable blocks covered 57/58, std PASS, generic corpora 148+96 compared zero failures, bespoke 22 compared zero failures (HAND 22 in verify_ej.py). FA2 baseline reproduced the ledger figure 13/58. The 1 uncovered block is proven unreachable: 0x0821aa24 (mov ip, r2 in the sub-entry scan) requires r1 != 0 at 0x0821aa20, but r1 there is the matched record's +0x11 byte loaded at 0x0821a914 from the flash-resident record table at 0x08310f38, and all 12 records have byte +0x11 == 0x00, so the guard always branches to 0x0821a92a; the block is reproduced as unreachable C with a banner in the staged source. Class: coverage-partial."
+ },
+ "0x08227df0": {
+  "address": "0x08227df0",
+  "bespoke": {
+   "compared": 30,
+   "fail": null
+  },
+  "blocks": "78/78",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_08227df0__08227df0.c",
+  "span": 970,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 78/78, std PASS, generic corpora 148+96 compared zero failures, bespoke 30 compared zero failures (HAND 30 in verify_ej.py). FA2 baseline reproduced the ledger figure 22/78. TBH dispatch on entry r2; the shared get/alloc/parse shape of cases 0/3/7/8 is steered by per-occurrence models of 0x081e6474 (register-relative write forming the [sp+0x1c] result word), 0x08309830 (formed buffer or 0) and 0x081e63e0, with formed buffer bytes driving each parse arm; cases 1/2/4/5 share the 0x08227ef6 tail. Class: coverage-partial."
+ },
+ "0x082388a0": {
+  "address": "0x082388a0",
+  "bespoke": {
+   "compared": 22,
+   "fail": null
+  },
+  "blocks": "59/59",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_082388a0__082388a0.c",
+  "span": 540,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 59/59, std PASS, generic corpora 148+96 compared zero failures, bespoke 23 compared zero failures (HAND 23 in verify_ej.py). FA2 baseline reproduced the ledger figure 9/59. The HAND cases form the scanned record in the RAM-resident table at 0x14235888 by pokes, steer every op/sub arm, form the epilogue tail target from the record +0x44 word (unmapped thumb address, demand-stub return), and pick the real 0x08315668 callback-table index per arm (r7 = 0 null arms, 22 for the in-image +0xc pointer, 29 for a nonzero +4 word abstracted by the harness on both sides). Class: coverage-partial."
+ },
+ "0x082446ee": {
+  "bespoke": {
+   "compared": 32,
+   "failures": 0
+  },
+  "blocks": "105/107 reachable + 2 proven dead (0x082447d0, 0x082449ea)",
+  "gen": {
+   "compared": 148,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_082446ee__082446ee.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic, dead-arm gate): descriptor-driven table builder; HAND builder models the 0x0824443c count bytes via register-relative writes, 0x08244428 to a fixed halfword, batch calls 0x08247060/0x0824701c. Dead blocks 0x082447d0 and 0x082449ea: both require the count sum sb + r8 == 0 (cbz at 0x082447c0; beq at 0x08244856), which implies (r8 | sb) == 0, and the head returns -1 at 0x0824476c in exactly that case, so neither block is reachable"
+ },
+ "0x08263ec4": {
+  "address": "0x08263ec4",
+  "bespoke": {
+   "compared": 28,
+   "fail": null
+  },
+  "blocks": "64/64",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_08263ec4__08263ec4.c",
+  "span": 1004,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 64/64, std PASS, generic corpora 148+96 compared zero failures, bespoke 28 compared zero failures (CQ 2 + HAND 26 in verify_ej.py). FA2 baseline reproduced the EX figure 15/64; the HAND corpus forms every dispatch constant of the r0 message cascade (literal-pool values), the r1 arms, the r2 struct fields and the 0x142404aa global state. One harness artefact diagnosed and modelled, not a candidate defect: in the 0x24000001 six-byte loop case the unmodelled 0x08306788 stub passes r0 = sp+0x18 through, leaking a frame-geometry byte into the output buffer (orig 0xb0 vs cand 0x90); the callee is declared modelled to a fixed return for that case. Class: coverage-partial."
+ },
+ "0x0826c95c": {
+  "bespoke": {
+   "compared": 80,
+   "failures": 0
+  },
+  "blocks": "121/121",
+  "gen": {
+   "compared": 148,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_0826c95c__0826c95c.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic): multi-format session-message processor; HAND builder forms all four entry families (cad0 / ce7c / cfec / cf8c) in scratch, modelling the id lookups, the 0x08281af0 struct, the record +44/+100 links, the +20 == 3 check and the 0x03fffff2 magic returns per-occurrence; the cad0 record cell sits at the lookup return + 0x2c"
+ },
+ "0x08270ac8": {
+  "address": "0x08270ac8",
+  "bespoke": {
+   "compared": 33,
+   "fail": null
+  },
+  "blocks": "90/90",
+  "gen": {
+   "compared": 145,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 90,
+   "fail": null
+  },
+  "relativize_frame": true,
+  "source": "decomp/src/unassigned/func_08270ac8__08270ac8.c",
+  "span": 1460,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 90/90, std PASS, generic corpora 145+90 compared zero failures, bespoke 33 compared zero failures (HAND 30 in verify_ej.py). FA2 baseline reproduced the ledger figure 35/90. Two-level dispatch: level-1 cases steer every cascade constant (the fourth is 0x0c000c03, from the subw chain) with formed payload bytes; level-2 cases model the 0x08296abc callee with register-relative writes forming the [sp+0x28] id halfword and per-occurrence returns (2/1/other for the three tail arms, a second-occurrence 2 closing loop-back cases through the 0x08270b90 arm). Class: coverage-partial.",
+  "window_callees": [
+   "0x0827117c",
+   "0x08271234"
+  ]
+ },
+ "0x08272e54": {
+  "bespoke": {
+   "compared": 114,
+   "failures": 0
+  },
+  "blocks": "159/159",
+  "gen": {
+   "compared": 148,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_08272e54__08272e54.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic): message-id dispatcher (entry-list arm, 0x082828f4 record-build arm, cell-gated entry loop, two lookup arms, single-send arms); lookup helpers modelled to formed scratch records, 0x08272104 modelled to 0 in the entry loops and to the 0x03fffff2 magic where branched on, 0x0826bfb0 fixed-return modelled (frame-address leak), record-build gate byte steered via the frame-poke model (record added to FP_RECORDS)"
+ },
+ "0x08273e94": {
+  "bespoke": {
+   "compared": 66,
+   "failures": 0
+  },
+  "blocks": "93/93",
+  "gen": {
+   "compared": 148,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 96,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_08273e94__08273e94.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic): message-id dispatcher (TBB family 0x0c002039..40, request arm 0x0c01123e, send arms); HAND builder forms request and lookup-result records in scratch with their state/link/steering bytes, pokes the list head to a formed list or 0, models the steering returns; 0x0826bfb0 fixed-return modelled because its pass-through leaks the frame address into the result"
+ },
+ "0x0827b32c": {
+  "address": "0x0827b32c",
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "60/61",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 95,
+   "fail": null
+  },
+  "indirect_call": "0x0f000000",
+  "source": "decomp/src/unassigned/func_0827b32c__0827b32c.c",
+  "span": 816,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x0827b45a"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all REACHABLE blocks covered + zero failures on the full chain + each uncovered block proven unreachable by its recorded entry-state invariant + the C source reproduces those arms as unreachable code (annotated in place, invariant cited). Fresh FA2 run reproduces Task FA's figures exactly (60/61, bespoke 21, incl. the byte-2 chain under the FB indirect-call model). The 1 uncovered block 0x0827b45a is FA's proven-dead block: [sp+0x18] holds 0 on every path reaching its loads, so the r7 != 0 entry can never be taken."
+ },
+ "0x0829f684": {
+  "address": "0x0829f684",
+  "bespoke": {
+   "compared": 16,
+   "fail": null
+  },
+  "blocks": "61/61",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_0829f684__0829f684.c",
+  "span": 992,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 61/61, std PASS, generic corpora 148+96 compared zero failures, bespoke 16 compared zero failures (verify_ej.py builders: CQ corpus + HAND 0x0829f684). FA left the record at 58/61 with three closing hand cases added but un-run (walk-overflow log, chase-log arm, scan-continue arm); the FA2 fresh full-chain re-run exercises all three and closes the record. Class: coverage-partial."
+ },
+ "0x082bdcac": {
+  "address": "0x082bdcac",
+  "bespoke": {
+   "compared": 29,
+   "fail": null
+  },
+  "blocks": "93/93",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_082bdcac__082bdcac.c",
+  "span": 1290,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 93/93, std PASS, generic corpora 148+96 compared zero failures, bespoke 29 compared zero failures (HAND 29 in verify_ej.py). FA2 baseline reproduced the ledger figure 52/93. A TBH state machine (states 0..0x1a) on the byte at entry r0 with context [0x14242dcc]: the HAND cases form the context in scratch, poke the arm-read globals, model ext_082bba9c / ext_082a5418 / ext_082abd14 / ext_082bd0a0 per occurrence, and enter states 5/11/22/23 directly (the shared store tail exits instead of looping into them). Class: coverage-partial."
+ },
+ "0x082f3af0": {
+  "bespoke": {
+   "compared": 34,
+   "failures": 0
+  },
+  "blocks": "123/123",
+  "gen": {
+   "compared": 1,
+   "failures": 0
+  },
+  "gen2": {
+   "compared": 14,
+   "failures": 0
+  },
+  "source": "decomp/src/unassigned/func_082f3af0__082f3af0.c",
+  "std": "PASS",
+  "verdict": "PROMOTE (C-semantic): coefficient-block scaler; HAND builder forms the context, value/count tables and both block regions in scratch and sweeps the sentinel/scan/phase/mode/count space including the remainder dispatchers and the zero-fill growth counts 30/31"
+ },
+ "0x082f4b30": {
+  "address": "0x082f4b30",
+  "bespoke": {
+   "compared": 12,
+   "fail": null
+  },
+  "blocks": "88/88",
+  "gen": {
+   "compared": 56,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 71,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_082f4b30__082f4b30.c",
+  "span": 696,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 66,
+  "std_detail": "74 seeded input cases (54 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 74 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 88/88, std PASS, generic corpora 56+71 compared zero failures, bespoke 12 compared zero failures (HAND 12 in verify_ej.py). FA2 baseline reproduced the ledger figure 30/88. Status-word polling loop: the 0x082f490c callee is modelled per-occurrence with register-relative writes of formed status words (top-bit patterns A/B plus the three sub-fields), walking every countdown residue and round shape. Class: coverage-partial."
+ },
+ "0x082f6574": {
+  "address": "0x082f6574",
+  "bespoke": {
+   "compared": 5,
+   "fail": null
+  },
+  "blocks": "67/77",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_082f6574__082f6574.c",
+  "span": 1242,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x082f664a",
+   "0x082f6774",
+   "0x082f6812",
+   "0x082f68c0",
+   "0x082f691e",
+   "0x082f6922",
+   "0x082f6926",
+   "0x082f6932",
+   "0x082f693e",
+   "0x082f69d0"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all REACHABLE blocks covered + zero failures on the full chain + each uncovered block proven unreachable by its recorded entry-state invariant + the C source reproduces those arms as unreachable code (annotated in place, invariant cited). Fresh FA2 run reproduces Task FA's figures exactly (67/77, bespoke 5). The 10 uncovered blocks are FA's proven-dead set: final-dispatch arms for r7 in {5,6,>=7} (r7 = 2*[sp+0x24] in {0,2,4} only), the r7>=15 bulk loop, two byte-walk arms needing a table byte == 1 within index <= 19 (none in words 0..19 at 0x08336b74), the [0,100)-operand sign-fix arm, and the counter==0 byte-loop exit (counter is -1 or == 3 mod 4)."
+ },
+ "0x083453c0": {
+  "address": "0x083453c0",
+  "bespoke": {
+   "compared": 10,
+   "fail": null
+  },
+  "blocks": "61/61",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "indirect_call": "0x0f000000",
+  "source": "decomp/src/unassigned/func_083453c0__083453c0.c",
+  "span": 716,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 61/61, std PASS, generic corpora 148+96 compared zero failures, bespoke 10 compared zero failures (HAND 10 in verify_ej.py). FA2 baseline reproduced the ledger figure 3/61. 0x55aa-magic handler: record/selector cells poked, 0x083451e8 modelled for the table-index byte, the +0x1c record callback taken through the FB indirect-call model with canary outcomes (intact / Wire signature / smashed / +0x34 state byte flipped mid-call via abs_writes), RAM callback-struct fields poked to an unmapped thumb address, and an ICSR-clear case seed chosen offline. Class: coverage-partial.",
+  "window_callees": [
+   "0x083456a8",
+   "0x083456c4"
+  ]
+ },
+ "0x08348098": {
+  "address": "0x08348098",
+  "bespoke": {
+   "compared": 17,
+   "fail": null
+  },
+  "blocks": "48/50",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_08348098__08348098.c",
+  "span": 550,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FA2",
+  "uncovered": [
+   "0x083482a0",
+   "0x083482a4"
+  ],
+  "verdict": "PROMOTE C-semantic under the maintainer's 2026-12-18 dead-arm gate: all reachable blocks covered 48/50, std PASS, generic corpora 148+96 compared zero failures, bespoke 17 compared zero failures (HAND 17 in verify_ej.py). FA2 baseline reproduced the ledger figure 8/50. The 2 uncovered blocks are proven unreachable: 0x083482a0 and 0x083482a4 are the r0 == 3 arm of the 0x0834829c dispatch in the r0 == 1 histogram loop; at every loop-head arrival r0 is 1 or 2 (entry gate admits only r0 == 1; the body's r0 writes are 0x083481ea -> 2, 0x08348204 -> 3 and the 0x0834821c sdiv, both overwritten by 0x0834822e -> 1 on every path to the back-edge), so r0 == 3 never survives an iteration boundary and the arm can never execute; both blocks are reproduced as unreachable C with banners in the staged source. The r0 == 2 walk's MMIO gate ([0xb0010608]h & 0x40c0 == 0) is opened by bespoke case seeds whose harness-seeded 0xb0010000 page clears the mask. Class: coverage-partial."
+ },
+ "0x08276204": {
+  "verdict": "PROMOTED C-semantic 175/175: std PASS, gen 148 compared zero failures, gen2 96 compared zero failures, bespoke 142 compared (68 HAND cases in verify_ej.py _cases_08276204 plus the merged CQ/synth corpus) zero failures; block coverage 175/175. Message-id dispatcher (entry r1 = id, r2 = second record pointer, r3 = payload, entry r0 == 0); 0x08281a7a modelled per case, lookup helpers modelled to formed scratch records, 0x14241518 context cells poked per case.",
+  "source": "decomp/src/unassigned/func_08276204__08276204.c",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 142,
+   "fail": null
+  },
+  "blocks": "175/175"
+ },
+ "0x082fdc7c": {
+  "verdict": "PROMOTED C-semantic 374/374: std PASS, gen 148 compared zero failures, gen2 96 compared zero failures, bespoke 217 compared (217 HAND cases in verify_ej.py _cases_082fdc7c plus the merged CQ/synth corpus) zero failures; block coverage 374/374. Four-mode configuration handler (TBH on entry r0 - 1): list walk / byte switch / struct update / allocation path; parse, lookup and next-node callees modelled per occurrence, context cells poked per case.",
+  "source": "decomp/src/unassigned/func_082fdc7c__082fdc7c.c",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 217,
+   "fail": null
+  },
+  "blocks": "374/374"
+ }
+}

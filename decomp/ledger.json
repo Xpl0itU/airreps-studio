@@ -9561,10 +9561,11 @@
   "source": "src/unassigned/cluster_081d8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 91/180 (band-era baseline 88/180). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081da06c__081da06c.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x081da674": {
@@ -13187,9 +13188,10 @@
   "source": "src/unassigned/cluster_081d8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FA (2026-12-18): stay: fresh full chain std PASS, gen 148, gen2 96, bespoke 21 compared (CQ 6 + HAND 15 in verify_ej.py), zero failures, 90/91 blocks. The single uncovered block 0x081dff7c is proven unreachable: it is entered only from the bne at 0x081dff58 (cmp r4, #1), and 0x081dff56 is reached only via the cbnz at 0x081dff2a inside the entry-path loop at 0x081dfede, whose counter r4 starts at 0, increments by 1 at 0x081dff52, and exits by tail call at r4 == 2 (cmp at 0x081dfef0) -- so r4 is 0 or 1 whenever 0x081dff56 executes, r4 == 1 there (the cbnz), and the bne never fires. Named ceiling: none -- the block is dead by the loop bound, not by unsteered state. Proven-dead population +1 block (this record is a new member). All other arms are steered in the HAND cases: context fields in scratch (+0x10..+0xc4) form the seven size-class checks and the slot array, slot values 1 / 2 / 4 / 8 select r6 = 0 / 1 / 2 / 3 in the TBB loop, the record-table bytes at 0x1420a864 + r6*0x24 are poked, ext_081d8924 and ext_081df5e0 are modelled per arm / occurrence (post-loop chains keyed on the [sp+0x14] / [sp+0x18] masks the flag arm leaves).",
-   "by": "Task FA",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081dfb1c__081dfb1c.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -13220,9 +13222,10 @@
   "source": "src/unassigned/cluster_081d8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FA (2026-12-18): stay: fresh full chain std PASS, gen 148, gen2 96, bespoke 21 compared (CQ 6 + HAND 15 in verify_ej.py), zero failures, 90/91 blocks. The single uncovered block 0x081e043a is proven unreachable: it is entered only from the bne at 0x081e0434 (cmp r4, #1), and 0x081e0432 is reached only via the cbnz at 0x081e0416 inside the entry-path loop at 0x081e03cc, whose counter r4 starts at 0, increments by 1 at 0x081e042e, and exits by tail call at r4 == 2 (cmp at 0x081e03dc) -- so r4 is 0 or 1 whenever 0x081e0432 executes, r4 == 1 there (the cbnz), and the bne never fires. Named ceiling: none -- the block is dead by the loop bound, not by unsteered state. Proven-dead population +1 block (this record is a new member). All other arms are steered in the HAND cases: context fields in scratch (+0x104..+0x1b8) form the size-class checks and the slot array, slot values 1 / 2 / 4 / 8 select r6 = 0 / 1 / 2 / 3 in the TBB loop, the record-table bytes at 0x1420a864 + r6*0x24 are poked, ext_081d8924 and ext_081df5e0 are modelled per arm / occurrence.",
-   "by": "Task FA",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081dffe0__081dffe0.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -14104,10 +14107,11 @@
   "source": "src/unassigned/cluster_081e0000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 146+96 compared, zero failures; block coverage 27/100 (band-era baseline 27/100). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081e2134__081e2134.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x081e2648": {
@@ -20705,8 +20709,11 @@
   "source": "src/unassigned/cluster_081e8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 666): standard seeded differential PASS (87 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 97+56 compared, zero failures; block coverage 12/61. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081ec670__081ec670.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x081ec934": {
@@ -23588,10 +23595,11 @@
   "source": "src/unassigned/cluster_081f0000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EP (2026-12-17): re-adjudicated individually (verify_ej.py, span 628): standard seeded differential PASS (128 cases); generic directed corpora 148+96 compared, zero failures; bespoke 3 cases, zero failures; block coverage 15/74. EJ's owed re-run, completed fresh (the EJ runs were OOM-killed; purely environmental). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EP (C-conversion tranche 17)",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081f0f90__081f0f90.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x081f1244": {
@@ -28746,8 +28754,11 @@
   "source": "src/unassigned/cluster_081f8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 672): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 4/69. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081fab14__081fab14.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x081fae08": {
@@ -33443,9 +33454,10 @@
   "source": "src/unassigned/cluster_08200000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 24/81, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0820087c__0820087c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -36397,9 +36409,10 @@
   "source": "src/unassigned/cluster_08200000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 13/69, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082065c0__082065c0.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -44392,9 +44405,10 @@
   "source": "src/unassigned/cluster_08210000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/64, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08215a38__08215a38.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -47108,8 +47122,11 @@
   "source": "src/unassigned/cluster_08218000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 650): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 13/58. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0821a874__0821a874.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x0821ab20": {
@@ -53515,10 +53532,11 @@
   "source": "src/unassigned/cluster_08220000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 22/78 (band-era baseline 21/88). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08227df0__08227df0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x08228270": {
@@ -60065,10 +60083,11 @@
   "source": "src/unassigned/cluster_08238000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EP (2026-12-17): re-adjudicated individually (verify_ej.py, span 540): standard seeded differential PASS (128 cases); generic directed corpora 148+96 compared, zero failures; bespoke 0 cases, zero failures; block coverage 9/59. EJ's owed re-run, completed fresh (the EJ runs were OOM-killed; purely environmental). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EP (C-conversion tranche 17)",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082388a0__082388a0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x08238ad0": {
@@ -67182,9 +67201,10 @@
   "source": "src/unassigned/cluster_08240000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 12/107, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082446ee__082446ee.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -84478,9 +84498,10 @@
   "source": "src/unassigned/cluster_08260000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/64, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08263ec4__08263ec4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -88713,9 +88734,10 @@
   "source": "src/unassigned/cluster_08268000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 62/121, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0826c95c__0826c95c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -90816,9 +90838,10 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 35/90, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08270ac8__08270ac8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -91977,9 +92000,10 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 27/159, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08272e54__08272e54.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -92308,9 +92332,10 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 13/93, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08273e94__08273e94.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -93877,9 +93902,10 @@
   "source": "src/unassigned/cluster_08270000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 22/175, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08276204__08276204.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -97251,9 +97277,10 @@
   "source": "src/unassigned/cluster_08278000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FA (2026-12-18): stays asm: coverage incomplete (fresh FA full chain 60/61, zero failures). FA hand cases (HAND 0x0827b32c; TBH table at 0x0827b342 read off the image -- the dispatch is permuted: byte 2 -> 0x0827b3a8, 4 -> 0x0827b508, 6 -> 0x0827b536, 8 -> 0x0827b55e, 10 -> 0x0827b5a6, 11 -> 0x0827b5f8, bytes 3/5/7 share 0x0827b358) closed 21 of the 22 residuals: byte 8 with ext_082822e4 formed nonzero and ext_0827b290 modelled to the compare constant 0x03fffff2 and to 0 (0x0827b572/586/596); byte 10 with [r1+4] halfword 2 and 3 (0x0827b5ce/5e4); byte 11 with [r1+6]==0 and [r1+4]==2 (0x0827b60e/612); byte 6 with ext_0827c5ae modelled 0 and nonzero (0x0827b53e/54c); and the whole byte-2 chain behind the blx r4 at 0x0827b414 (11 blocks, 0x0827b46e..4d8) under the FB indirect-call model -- the record is registered in verify_dz.INDIRECT_CALL (target 0x0F000000), ext_0827a4ec is modelled to return target|1, and the callback returns are declared per case under the indirect_call key as the four constants the post-call compare chain selects on (0x140000a0, 0x14000006, 0x14000042, 0x03fffff1). The one remaining block, 0x0827b45a, is proven unreachable: it is entered only from 0x0827b456 with r7 != 0, and r7 there is [sp+0x18] loaded at 0x0827b486/0x0827b42e; on every path reaching those loads the slot holds 0 -- the strd at 0x0827b402 stores r0 = ext_08279e9e's return in the branch where that return is 0 (its nonzero branch exits via 0x0827b3b8), and the only other store to the slot (0x0827b3ea, the r4==0 build path) exits at 0x0827b3fa without reaching 0x0827b456. Closed stay of the proven-dead class: promotion is the maintainer's dead-arm decision, not steering.",
-   "by": "Task FA",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0827b32c__0827b32c.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -119191,9 +119218,10 @@
   "source": "src/bt/dm2l/dm2l_event.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FA (2026-12-18): ",
-   "by": "Task FA",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0829f684__0829f684.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -136202,10 +136230,11 @@
   "source": "src/bt/dm2l/lm.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 52/93 (band-era baseline 38/93). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082bdcac__082bdcac.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x082be1cc": {
@@ -153901,10 +153930,11 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EQ (2026-12-17): fresh baseline (verify_ej.py, --no-bespoke): standard seeded differential PASS; generic directed corpora 1+14 compared, zero failures; block coverage 63/123 (band-era baseline 63/123). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082f3af0__082f3af0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x082f490c": {
@@ -153965,8 +153995,11 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 696): standard seeded differential PASS (66 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 56+71 compared, zero failures; block coverage 30/88. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082f4b30__082f4b30.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x082f4de8": {
@@ -154135,9 +154168,10 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FA (2026-12-18): stays asm: coverage incomplete (fresh FA full chain 67/77, zero failures). FA hand cases (HAND 0x082f6574, FP-declared for the [SP0] output-pointer poke) covered all 9 formable residuals: the r2!=0 [180,244) arm 0x082f65b0 (v=400), the r2==0 [400,500) arm 0x082f662a + join 0x082f6656 (v=450), the two ands sign-fix blocks 0x082f668c/0x082f66be (v=-1: the masks 0x8000000f/0x80000003 set bit 31 only for negative division remainders), and the final-dispatch compares 0x082f6916/691a + arms 0x082f694a/6956 ([r1+0x1c]==2 with [r1+0x40]!=0, so the count [sp+0x24]==2 and r7==4). The remaining 10 blocks are proven unreachable by entry-state invariants of the 0x082b613c class: (i) the final zero-fill dispatch keys on r7 = 2*[sp+0x24] with [sp+0x24] in {0,1,2} by construction at 0x082f66ec/66fa, so r7 in {0,2,4} only -- the cmp arms for 5 (0x082f691e/693e), 6 (0x082f6922/6932) and the >=7 fallthrough body (0x082f6926) can never execute, and the bulk loop 0x082f68c0 needs sb == -1 mod 8 after the cascade, i.e. r7 >= 15; (ii) the byte-walk arms 0x082f6774/6812 need a walked table byte == 1, but the walk index is ubfx(enc,12,3) + 6*[sp+0x24] <= 19 and table words 0..19 at 0x08336b74 contain no byte 1 (first is word 28); (iii) 0x082f664a is the sign-fix arm of an ands whose operand is v-400 in [0,100) in that branch (v in [400,500) by the two bmi splits), so the mask's bit 31 can never be set; (iv) 0x082f69d0 needs the byte-loop counter r7 == 0 at 0x082f69c6, but r7 there is b-2-((b-1)&3) for walked byte b, which is -1 or == 3 mod 4, never 0. Closed stay of the proven-dead class (13 blocks across the earlier records plus these 10): promotion is the maintainer's dead-arm decision, not steering.",
-   "by": "Task FA",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082f6574__082f6574.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
    "date": "2026-12-18"
   }
  },
@@ -155741,10 +155775,11 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial at the corrected span; the generic case 3 FAIL is convicted as census-extent truncation (harness/ledger layer) \u2014 candidate exonerated; full chain zero failures at span 6320",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082fdc7c__082fdc7c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x082ff52c": {
@@ -189513,8 +189548,11 @@
   "source": "src/bt/lc/lc_0834.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EI (2026-12-16): re-adjudicated individually (verify_ei.py, span 716): standard seeded differential PASS (127 cases compared of 128; the original does not complete in the rest at the applied cap); generic directed corpora 148+96 compared, zero failures; block coverage 3/61. Task EI steering synthesis over the Task EG residual set (budget 260/record) solved 0 new target(s), reaching 0 new block(s): the residuals sit in the synthesiser's named ceiling classes (loop-head provenance, two-level dereferences, demand-page values). Stays asm (coverage-partial): per-record hand steering at greater depth is the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_083453c0__083453c0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x083456a8": {
@@ -191707,8 +191745,11 @@
   "source": "src/bt/lc/lc_0834.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EJ (2026-12-16): re-adjudicated individually (verify_ej.py, span 550): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; block coverage 8/50. Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering at greater depth, the named next step."
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08348098__08348098.c",
+   "proof": "emulator differential (verify_ej.py), dead-arm gate per the maintainer's 2026-12-18 decision: see source header",
+   "by": "Task FA2",
+   "date": "2026-12-18"
   }
  },
  "0x083482cc": {
