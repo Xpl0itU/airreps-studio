@@ -1,0 +1,15 @@
+{
+ "adjudications": {
+  "0x0835e60c": {
+   "address": "0x0835e60c",
+   "symbol": "fn_0835e60c",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 0 comparable cases completed (128 skipped)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  }
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "adjudications": {
+  "0x081ca42e": {
+   "address": "0x081ca42e",
+   "symbol": "fn_081ca42e",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081ca44e": {
+   "address": "0x081ca44e",
+   "symbol": "fn_081ca44e",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081ca49a": {
+   "address": "0x081ca49a",
+   "symbol": "fn_081ca49a",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081cad0c": {
+   "address": "0x081cad0c",
+   "symbol": "fn_081cad0c",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081cc354": {
+   "address": "0x081cc354",
+   "symbol": "fn_081cc354",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081ccc78": {
+   "address": "0x081ccc78",
+   "symbol": "fn_081ccc78",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081ccce0": {
+   "address": "0x081ccce0",
+   "symbol": "fn_081ccce0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081cccfc": {
+   "address": "0x081cccfc",
+   "symbol": "fn_081cccfc",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 14: memory writes differ (['page_c9000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081cf04e": {
+   "address": "0x081cf04e",
+   "symbol": "fn_081cf04e",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 0 comparable cases completed (128 skipped)",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x081cf05a"
+   ],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081d0bd8": {
+   "address": "0x081d0bd8",
+   "symbol": "fn_081d0bd8",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081d4e88": {
+   "address": "0x081d4e88",
+   "symbol": "fn_081d4e88",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081d6c00": {
+   "address": "0x081d6c00",
+   "symbol": "fn_081d6c00",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0x05DB53B9 cand r0=0xF4C476CA)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d6c10": {
+   "address": "0x081d6c10",
+   "symbol": "fn_081d6c10",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['win_00000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d6e64": {
+   "address": "0x081d6e64",
+   "symbol": "fn_081d6e64",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081d717c": {
+   "address": "0x081d717c",
+   "symbol": "fn_081d717c",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d7418": {
+   "address": "0x081d7418",
+   "symbol": "fn_081d7418",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081d7544": {
+   "address": "0x081d7544",
+   "symbol": "fn_081d7544",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d758c": {
+   "address": "0x081d758c",
+   "symbol": "fn_081d758c",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 3: memory writes differ (['win_14000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d75a2": {
+   "address": "0x081d75a2",
+   "symbol": "fn_081d75a2",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x081d75ba"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set"
+  },
+  "0x081d7638": {
+   "address": "0x081d7638",
+   "symbol": "fn_081d7638",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x00000011 cand r0=0x00000011)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d7664": {
+   "address": "0x081d7664",
+   "symbol": "fn_081d7664",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081d7694": {
+   "address": "0x081d7694",
+   "symbol": "fn_081d7694",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081d854c": {
+   "address": "0x081d854c",
+   "symbol": "fn_081d854c",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081d855a": {
+   "address": "0x081d855a",
+   "symbol": "fn_081d855a",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 2: memory writes differ (['scratch']) (orig r0=0x00000029 cand r0=0x00000029)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081da904": {
+   "address": "0x081da904",
+   "symbol": "fn_081da904",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081de290": {
+   "address": "0x081de290",
+   "symbol": "fn_081de290",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081de2b4": {
+   "address": "0x081de2b4",
+   "symbol": "fn_081de2b4",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081e3b4c": {
+   "address": "0x081e3b4c",
+   "symbol": "fn_081e3b4c",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081e45b0": {
+   "address": "0x081e45b0",
+   "symbol": "fn_081e45b0",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081e4820": {
+   "address": "0x081e4820",
+   "symbol": "fn_081e4820",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 77)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081e4ffc": {
+   "address": "0x081e4ffc",
+   "symbol": "fn_081e4ffc",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081e7e68": {
+   "address": "0x081e7e68",
+   "symbol": "fn_081e7e68",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 0 comparable cases completed (128 skipped)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081f5264": {
+   "address": "0x081f5264",
+   "symbol": "fn_081f5264",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081f5280": {
+   "address": "0x081f5280",
+   "symbol": "fn_081f5280",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x081f5290": {
+   "address": "0x081f5290",
+   "symbol": "fn_081f5290",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0x00002B42 cand r0=0x00003789)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081f52a4": {
+   "address": "0x081f52a4",
+   "symbol": "fn_081f52a4",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['page_1a9df000']) (orig r0=0x000000AA cand r0=0x000000AA)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081f52b4": {
+   "address": "0x081f52b4",
+   "symbol": "fn_081f52b4",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: memory writes differ (['page_1a9df000']) (orig r0=0x000000A7 cand r0=0x000000A7)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x081f728a": {
+   "address": "0x081f728a",
+   "symbol": "fn_081f728a",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "only 0 comparable cases completed (128 skipped)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 0,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081f7820": {
+   "address": "0x081f7820",
+   "symbol": "fn_081f7820",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x081f7830": {
+   "address": "0x081f7830",
+   "symbol": "fn_081f7830",
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  }
+ }
+}
