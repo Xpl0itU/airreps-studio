@@ -64,11 +64,11 @@ mp_aws_rx_trampoline:
  * as its 4th argument (r3) and the value pointer as its 5th (stack)
  * argument — the pushed r5 slot is exactly that stack slot. */
 .thumb_func
-.global mp_lk_read_trampoline
-mp_lk_read_trampoline:
+.global mp_swipe_read_trampoline
+mp_swipe_read_trampoline:
     push    {r5, lr}
     mov     r3, r4
-    bl      mp_lk_read_hook
+    bl      mp_swipe_read_hook
     pop     {r5, pc}
 
 /* Entry from the record get function's stock byte-getter call: the
@@ -76,10 +76,10 @@ mp_lk_read_trampoline:
  * its r1, the C hook takes the address there. Tail branch: the hook
  * returns directly to the get function. */
 .thumb_func
-.global mp_lk_getter_trampoline
-mp_lk_getter_trampoline:
+.global mp_swipe_getter_trampoline
+mp_swipe_getter_trampoline:
     mov     r1, r4
-    b.w     mp_lk_getter_hook
+    b.w     mp_swipe_getter_hook
 
 .align 2
 .Lfree_exit:   .word AACP_FREE_EXIT

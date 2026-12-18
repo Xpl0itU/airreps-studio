@@ -125,7 +125,7 @@ STATUS_LINE = "Emulator-verified — not tested on real hardware."
 # Per-model build parameters. tag_suffix is per model: the suffix
 # counts the model's own custom-build generations — S865/S705 are
 # at v3, S605 at v2 (its first custom build was v1). The v3/v2
-# generation adds the §14.4 link-key record counter port and the
+# generation adds the (S) stem-swipe volume memory port (§15.4) and the
 # adopted ULTRA v1.7.0 chime set. The manifest's top-level
 # tagSuffix records the founding models' suffix (TAG_SUFFIX); each
 # model entry's versionTag is the authoritative tag the UI renders.
@@ -213,7 +213,7 @@ CHANGES = [
     {
         "title": "The reference firmware's v1.7.0 set \u2014 adopted under the maintainer's rule",
         "items": [
-            "Link-key record counter + checksum (catalogue \u00a714.4), ported into our module as source: two spare bytes at the end of the module's link-key cache now track, for the Apple-vendor peer the stock gates identify, a use counter and a rolling-hash checksum (seed 0x5A, \u00d731) of its 6-byte address. Our read hook at the stock record-modify site rewrites them (counter = the record's presented value + 1, checksum recomputed) in the one case the reference hooks \u2014 the hooked read returning the stock function's 0 code at that site, selector 0, presented value not above the stock count byte \u2014 and our getter hook returns counter \u2212 1 only when the stored checksum still matches the address and the stock count byte has not moved past it. Wired like our other hooks (two BL trampolines per model, stock addresses in airoha_targets.h) and covered by its own harness group: increments on a qualifying read, checksum verifies, a different address is detected, DeleteKeys clears both bytes.",
+            "(S) stem-swipe volume memory (catalogue \u00a715.4; \u00a714.4 as corrected), ported into our module as source: two spare bytes at the end of the module's state now track, for the Apple-vendor peer the stock gates identify, a remembered stem-swipe volume level (stored as level + 1) and a host tag (rolling hash, seed 0x5A, \u00d731) of its 6-byte address. Our read hook at the stock volume-level record-read site rewrites them (stored level = the record's presented level + 1, tag recomputed) in the one case the reference hooks \u2014 the hooked read returning the stock function's 0 code at that site, selector 0, presented level not above the stock maximum level \u2014 and our getter hook returns the remembered level only when the stored tag still matches the address and the stock maximum level has not moved past it. Wired like our other hooks (two BL trampolines per model, stock addresses in airoha_targets.h) and covered by its own harness group: updates on a qualifying read, tag verifies, a different address is detected, DeleteKeys clears both bytes.",
             "Mac-start pairing: identified by running this repo's Unicorn harness against the reference v1.7.0 module (catalogue \u00a714.3(b)'s named settler). Its SendKeys handler accumulates provisioning TLVs across packets \u2014 an accKey-only packet persists the key unprovisioned, a later accHint-only packet completes provisioning \u2014 which is the accumulation design of catalogue \u00a713.3(a), the design our P1\u2013P6 already implements as the superset. KEEP-OURS: nothing to port, the lead is closed.",
             "Forget-Device rotation: the same harness run shows the reference v1.7.0 module rotates identity on a full (type-less) DeleteKeys \u2014 IRK and EncKey regenerated, cloud/FC/master material cleared, RPA re-registered \u2014 materially our F3 behaviour. Its scoped deletes are cruder than ours (any typed packet clears key + hint + link-key cache; no per-class scoping), so there is nothing better to adopt. KEEP-OURS: our F3 + P4 scoping stands, the lead is closed.",
             "Session framing: v1.7.0 is back on the v1.5.0 lineage our module implements (the v1.6.0 rewrite stays rejected, per docs/v160-regression-analysis.md). KEEP-OURS, unchanged.",
@@ -265,7 +265,7 @@ FEATURES = [
     "Directional up/down volume clicks",
     "Default name fixed (AirPods Pro / AirPods)",
     "ULTRA v1.7.0 chime set (adopted data, provenance recorded)",
-    "Link-key record counter + checksum (§14.4 port)",
+    "(S) stem-swipe volume memory (§15.4; §14.4 as corrected)",
 ]
 
 

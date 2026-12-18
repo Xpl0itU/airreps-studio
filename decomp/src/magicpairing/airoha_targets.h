@@ -32,18 +32,19 @@
   #define ADDR_AWS_SYNC_SEND        0x08256E5Cu
   #define ADDR_BLE_SET_RAND_ADDR    0x0826FF54u
 
-  /* Link-key record counter hooks (catalogue §14.4 adoption): the
-   * stock record read / byte getter on the paired-device record path,
-   * the three eligibility gates the reference lookup applies (device-
-   * manager lookup, DID record fetch, AACP peer predicate) and the
-   * stock count byte the getter path is bounded by. Call sites are in
-   * targets.json (record-modify fn read BL, record get fn getter BL). */
-  #define ADDR_ORIG_LK_READ         0x08218F48u
-  #define ADDR_ORIG_LK_GETTER       0x08219188u
-  #define ADDR_LK_GATE_DM           0x0821ECE8u
-  #define ADDR_LK_GATE_DID          0x0821F934u
-  #define ADDR_LK_GATE_PEER         0x08256778u
-  #define ADDR_LK_COUNT_BYTE        0x08225E4Cu
+  /* (S) stem-swipe volume memory hooks (catalogue §15.4; §14.4 as
+   * corrected): the stock per-host volume-level record read and the
+   * level-default getter, the three eligibility gates the reference
+   * applies (device-manager lookup, DID record fetch, AACP peer
+   * predicate) and the stock maximum-level function the getter path
+   * is bounded by. Call sites are in targets.json (record read BL,
+   * getter BL). */
+  #define ADDR_ORIG_VOL_READ         0x08218F48u
+  #define ADDR_ORIG_VOL_GETTER       0x08219188u
+  #define ADDR_VOL_GATE_DM           0x0821ECE8u
+  #define ADDR_VOL_GATE_DID          0x0821F934u
+  #define ADDR_VOL_GATE_PEER         0x08256778u
+  #define ADDR_VOL_LEVEL_MAX        0x08225E4Cu
 
   #define ADDR_AACP_FREE_EXIT       0x082573CCu
   #define ADDR_AACP_UNK_RESUME      0x0825752Au
@@ -79,14 +80,14 @@
   #define ADDR_AWS_SYNC_SEND        0x08258EC4u
   #define ADDR_BLE_SET_RAND_ADDR    0x082720B4u
 
-  /* Link-key record counter hooks (catalogue §14.4 adoption): see the
+  /* (S) stem-swipe volume memory hooks (catalogue §15.4): see the
    * TARGET_705 note. */
-  #define ADDR_ORIG_LK_READ         0x08219A68u
-  #define ADDR_ORIG_LK_GETTER       0x08219CA8u
-  #define ADDR_LK_GATE_DM           0x0821F808u
-  #define ADDR_LK_GATE_DID          0x08220454u
-  #define ADDR_LK_GATE_PEER         0x082587E0u
-  #define ADDR_LK_COUNT_BYTE        0x08226978u
+  #define ADDR_ORIG_VOL_READ         0x08219A68u
+  #define ADDR_ORIG_VOL_GETTER       0x08219CA8u
+  #define ADDR_VOL_GATE_DM           0x0821F808u
+  #define ADDR_VOL_GATE_DID          0x08220454u
+  #define ADDR_VOL_GATE_PEER         0x082587E0u
+  #define ADDR_VOL_LEVEL_MAX        0x08226978u
 
   #define ADDR_AACP_FREE_EXIT       0x08259434u
   #define ADDR_AACP_UNK_RESUME      0x08259594u
@@ -113,14 +114,14 @@
   #define ADDR_AWS_SYNC_SEND        0x0825A348u
   #define ADDR_BLE_SET_RAND_ADDR    0x08273CDCu
 
-  /* Link-key record counter hooks (catalogue §14.4 adoption): see the
+  /* (S) stem-swipe volume memory hooks (catalogue §15.4): see the
    * TARGET_705 note. */
-  #define ADDR_ORIG_LK_READ         0x08218F68u
-  #define ADDR_ORIG_LK_GETTER       0x082191A8u
-  #define ADDR_LK_GATE_DM           0x0821ED08u
-  #define ADDR_LK_GATE_DID          0x0821F954u
-  #define ADDR_LK_GATE_PEER         0x08259C64u
-  #define ADDR_LK_COUNT_BYTE        0x08225E6Cu
+  #define ADDR_ORIG_VOL_READ         0x08218F68u
+  #define ADDR_ORIG_VOL_GETTER       0x082191A8u
+  #define ADDR_VOL_GATE_DM           0x0821ED08u
+  #define ADDR_VOL_GATE_DID          0x0821F954u
+  #define ADDR_VOL_GATE_PEER         0x08259C64u
+  #define ADDR_VOL_LEVEL_MAX        0x08225E6Cu
 
   #define ADDR_AACP_FREE_EXIT       0x0825A90Cu
   #define ADDR_AACP_UNK_RESUME      0x0825AA76u
@@ -185,12 +186,12 @@ static inline uint8_t *bt_acl_remote_addr(bt_acl_t *conn) {
 #define fw_newton_send_aacp  FN_THUMB(void,     ADDR_NEWTON_SEND_AACP,  uint8_t, const uint8_t *, uint16_t)
 #define fw_newton_sub_init   FN_THUMB(void,     ADDR_NEWTON_SUB_INIT,   void)
 #define fw_orig_get_link_key FN_THUMB(void,     ADDR_ORIG_GET_LINK_KEY, bt_gap_link_key_ind_t *)
-#define fw_orig_lk_read      FN_THUMB(uint32_t, ADDR_ORIG_LK_READ,    const uint8_t *, uint8_t *, uint32_t)
-#define fw_orig_lk_getter    FN_THUMB(uint32_t, ADDR_ORIG_LK_GETTER,  uint32_t, const uint8_t *)
-#define fw_lk_gate_dm        FN_THUMB(uint32_t, ADDR_LK_GATE_DM,      const uint8_t *, uint32_t, uint32_t)
-#define fw_lk_gate_did       FN_THUMB(uint32_t, ADDR_LK_GATE_DID,     const uint8_t *, uint8_t *)
-#define fw_lk_gate_peer      FN_THUMB(uint32_t, ADDR_LK_GATE_PEER,    const uint8_t *, uint32_t)
-#define fw_lk_count_byte     FN_THUMB(uint32_t, ADDR_LK_COUNT_BYTE,   void)
+#define fw_orig_vol_read      FN_THUMB(uint32_t, ADDR_ORIG_VOL_READ,    const uint8_t *, uint8_t *, uint32_t)
+#define fw_orig_vol_getter    FN_THUMB(uint32_t, ADDR_ORIG_VOL_GETTER,  uint32_t, const uint8_t *)
+#define fw_vol_gate_dm        FN_THUMB(uint32_t, ADDR_VOL_GATE_DM,      const uint8_t *, uint32_t, uint32_t)
+#define fw_vol_gate_did       FN_THUMB(uint32_t, ADDR_VOL_GATE_DID,     const uint8_t *, uint8_t *)
+#define fw_vol_gate_peer      FN_THUMB(uint32_t, ADDR_VOL_GATE_PEER,    const uint8_t *, uint32_t)
+#define fw_vol_level_max     FN_THUMB(uint32_t, ADDR_VOL_LEVEL_MAX,   void)
 #define fw_aws_sync_send     FN_THUMB(void,     ADDR_AWS_SYNC_SEND,     uint8_t, const void *, uint16_t)
 #define fw_ble_set_rand_addr FN_THUMB(void,     ADDR_BLE_SET_RAND_ADDR, const uint8_t *)
 

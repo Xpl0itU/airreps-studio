@@ -33882,10 +33882,12 @@
   "source": "src/unassigned/cluster_08200000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FE (2026-12-18): LEDGER INCONSISTENCY (found by the Task FE closing enumeration; no re-adjudication): the ledger's c_conversion.form for this record reads 'asm' while its own reason text (Task EX) states the Task EW C-semantic promotion was re-verified and stands, adjudication-ex.json carries verdict 'stays C-semantic ... full chain zero failures, 85/85', and the staged source decomp/src/unassigned/func_082016fc__082016fc.c is present. The record is in C in fact; only the form field is wrong. Parent merge fix: set form to 'C-semantic' with the EX reason unchanged. This single field also reconciles the counts: FD closed at 822 in C / 177 asm; the ledger as written shows 821 / 178.",
-   "by": "Task FE",
-   "date": "2026-12-18"
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082016fc__082016fc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
+   "date": "2026-12-18",
+   "correction": "Form field restored 2026-12-18: the Task EX ledger merge rewrote this record as an asm stay because the EX payload verdict ('stays C-semantic ... 85/85') did not match the merge's promotion pattern; the promotion itself was never in doubt (EW adjudication + EX re-verification + staged source). Found by Task FE's closing enumeration, recounted by Task FG."
   }
  },
  "0x08201d70": {

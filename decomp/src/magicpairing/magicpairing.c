@@ -158,12 +158,13 @@ typedef struct {
     uint8_t               rpa_initialized;
     uint8_t               lk_next_idx;
     mp_linkkey_slot_t     lk_cache[MP_MAX_LINKKEYS];
-    /* Link-key record counter (catalogue §14.4 adoption): the tracked
-     * host's use counter (0 = nothing tracked) and the rolling-hash
-     * checksum of its 6-byte address. RAM-only, like the cache; zeroed
-     * at init by mp_init_hook's state memset. */
-    uint8_t               lk_use_counter;
-    uint8_t               lk_addr_checksum;
+    /* (S) stem-swipe volume memory (catalogue §15.4): the tracked
+     * host's remembered swipe volume level, stored as level + 1
+     * (0 = nothing tracked), and the host tag — a rolling hash
+     * (seed 0x5A, x31) of its 6-byte address. RAM-only; zeroed at
+     * init by mp_init_hook's state memset. */
+    uint8_t               swipe_level_stored;
+    uint8_t               swipe_host_tag;
 #ifdef MP_DIAGNOSTICS
     mp_diag_t             diag;
 #endif
@@ -809,8 +810,8 @@ uint32_t mp_aacp_handle_ext(uint8_t slot, const uint8_t *pkt, uint16_t pkt_len) 
     mp_memset(st->lk_cache, 0, sizeof(st->lk_cache));
     /* The tracked-host counter belongs to the forgotten pairing; a
      * stale counter/checksum pair must not outlive it. */
-    st->lk_use_counter = 0;
-    st->lk_addr_checksum = 0;
+    st->swipe_level_stored = 0;
+    st->swipe_host_tag = 0;
     mp_save_nv(st, 1);
     mp_rotate_ble_rpa(st);
     return 1;
@@ -936,25 +937,29 @@ void mp_gap_get_link_key(bt_gap_link_key_ind_t *info) {
 }
 
 /* ============================================================================
- * Link-key record counter + checksum (ULTRA v1.7.0 adoption, catalogue
- * §14.4): two stock call sites on the paired-device record path are
- * hooked — the record-modify function's read of the 12-byte record and
- * the record get function's byte getter. When the modify path's read
- * reports no record (its abort code) for field selector 0, the module
- * tracks the written value for that host address: counter = value + 1,
- * stored next to the link-key cache with a rolling-hash checksum of
- * the 6 address bytes (seed 0x5A, h = h*31 + byte, low byte kept).
- * The hooked getter returns counter - 1 for the tracked address only
- * while the checksum still matches and the stock count byte is at
- * least counter - 1; in every other case the stock getter's value
- * stands. An address is tracked only when the same three stock checks
- * the reference applies pass: the device-manager lookup finds it, its
- * DID record carries the Apple vendor id (0x004C), and the AACP peer
- * predicate accepts it. Behaviour re-expressed from the catalogue's
- * description and the reference cave's decoded control flow; the
- * gates and the bounded count are stock functions, called as-is.
+ * (S) stem-swipe volume memory (ULTRA v1.7.0 adoption; catalogue §14.4
+ * as corrected by §15.4 — upstream's own source names this mechanism:
+ * it is the per-host volume-level memory for hosts that reach the
+ * buds only through the MagicPairing (iCloud) key, NOT a counter on
+ * link-key records as §14.4 first read it). Two stock call sites are
+ * hooked — the per-host volume-level record read and the level-
+ * default getter. When the record read reports no record (its abort
+ * code) for field selector 0, the module remembers the written level
+ * for that host address: swipe_level_stored = level + 1 (0 means
+ * nothing tracked), next to a host tag — a rolling hash of the 6
+ * address bytes (seed 0x5A, h = h*31 + byte, low byte kept). The
+ * hooked getter returns the remembered level (stored - 1) for the
+ * tracked address only while the tag still matches and the stock
+ * maximum level is at least the remembered level; in every other
+ * case the stock default stands. An address is tracked only when
+ * the same three stock checks the reference applies pass: the
+ * device-manager lookup finds it, its DID record carries the Apple
+ * vendor id (0x004C), and the AACP peer predicate accepts it.
+ * Behaviour re-expressed from the catalogue's description and the
+ * reference cave's decoded control flow; the gates and the bounded
+ * level are stock functions, called as-is.
  * ============================================================================ */
-static uint8_t mp_lk_addr_hash(const uint8_t *addr) {
+static uint8_t mp_swipe_host_tag(const uint8_t *addr) {
     uint8_t h = 0x5Au;
     for (uint32_t i = 0; i < 6; i++) {
         h = (uint8_t)((uint8_t)(h * 31u) + addr[i]);
@@ -962,49 +967,49 @@ static uint8_t mp_lk_addr_hash(const uint8_t *addr) {
     return h;
 }
 
-static mp_state_t *mp_lk_tracked_state(const uint8_t *addr) {
+static mp_state_t *mp_swipe_tracked_state(const uint8_t *addr) {
     if (!addr) return NULL;
-    if (fw_lk_gate_dm(addr, 1u, 0u) == 0) return NULL;
+    if (fw_vol_gate_dm(addr, 1u, 0u) == 0) return NULL;
     uint8_t did[6];
     mp_memset(did, 0, sizeof(did));
-    uint32_t rc = fw_lk_gate_did(addr, did);
+    uint32_t rc = fw_vol_gate_did(addr, did);
     if (rc != 0) return NULL;
     if (rd_u16le(did + 2) != 0x004Cu) return NULL;
-    if (fw_lk_gate_peer(addr, rc) == 0) return NULL;
+    if (fw_vol_gate_peer(addr, rc) == 0) return NULL;
     return mp_get_state();
 }
 
-/* Wired from the record-modify function's read call site through
- * mp_lk_read_trampoline, which supplies the caller's field selector
+/* Wired from the volume-level record read call site through
+ * mp_swipe_read_trampoline, which supplies the caller's field selector
  * (its r4) as the 4th argument and the new-value pointer (its r5) as
  * the 5th, stack, argument — neither is an argument of the stock read
  * itself, whose (addr, out, len) call and return value pass through
  * unchanged. */
-uint32_t mp_lk_read_hook(const uint8_t *addr, uint8_t *out, uint32_t len,
+uint32_t mp_swipe_read_hook(const uint8_t *addr, uint8_t *out, uint32_t len,
                          uint32_t selector, const uint8_t *value) {
-    uint32_t rc = fw_orig_lk_read(addr, out, len);
+    uint32_t rc = fw_orig_vol_read(addr, out, len);
     if (selector != 0u || rc != 0u || !value) return rc;
-    if ((uint32_t)*value > fw_lk_count_byte()) return rc;
-    mp_state_t *st = mp_lk_tracked_state(addr);
+    if ((uint32_t)*value > fw_vol_level_max()) return rc;
+    mp_state_t *st = mp_swipe_tracked_state(addr);
     if (st) {
-        st->lk_use_counter = (uint8_t)(*value + 1u);
-        st->lk_addr_checksum = mp_lk_addr_hash(addr);
+        st->swipe_level_stored = (uint8_t)(*value + 1u);
+        st->swipe_host_tag = mp_swipe_host_tag(addr);
     }
     return rc;
 }
 
-/* Wired from the record get function's getter call site through
- * mp_lk_getter_trampoline, which supplies the address (the caller's
+/* Wired from the level-default getter's call site through
+ * mp_swipe_getter_trampoline, which supplies the address (the caller's
  * r4) as the 2nd argument; the stock getter itself ignores it. */
-uint32_t mp_lk_getter_hook(uint32_t selector, const uint8_t *addr) {
-    uint32_t orig = fw_orig_lk_getter(selector, addr);
-    mp_state_t *st = mp_lk_tracked_state(addr);
+uint32_t mp_swipe_getter_hook(uint32_t selector, const uint8_t *addr) {
+    uint32_t orig = fw_orig_vol_getter(selector, addr);
+    mp_state_t *st = mp_swipe_tracked_state(addr);
     if (!st) return orig;
-    uint8_t counter = st->lk_use_counter;
-    if (counter == 0u) return orig;
-    if (st->lk_addr_checksum != mp_lk_addr_hash(addr)) return orig;
-    return (fw_lk_count_byte() >= (uint32_t)(counter - 1u))
-               ? (uint32_t)(counter - 1u) : orig;
+    uint8_t level_code = st->swipe_level_stored;
+    if (level_code == 0u) return orig;
+    if (st->swipe_host_tag != mp_swipe_host_tag(addr)) return orig;
+    return (fw_vol_level_max() >= (uint32_t)(level_code - 1u))
+               ? (uint32_t)(level_code - 1u) : orig;
 }
 
 void mp_ble_adv_encrypt(void) {
