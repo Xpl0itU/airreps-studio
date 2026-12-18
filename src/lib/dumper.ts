@@ -247,11 +247,21 @@ export async function dumpFlashRegion(
         // and a later dump. Only copy a page that echoes this exact request.
         // Some errors return just a status byte. Surface those without copying data.
         if (payload.length < 8) return payload.length > 0 && payload[0] !== 0;
-        // The request and response differ. AB1561M replies carry two metadata
-        // bytes after storage (byte 2 can be zero), then a little-endian address.
+        // The request and response differ, and the two chip families lay the
+        // header out differently — both are 8-byte headers with data at 8:
+        // AB157x (capture-proven, docs/boot-region-dossier.md §2.5): pageCount
+        // at byte 2, address LE32 at offset 3, reserved 0x00 at byte 7.
+        // AB1561M (upstream #51): two metadata bytes after storage (byte 2
+        // can be zero), address LE32 at offset 4. Accept either echo; the
+        // exact-length check below still rejects short/long pages loudly.
         if (payload[1] !== reqPayload[0]) return false;
-        if (payload[0] === 0 && payload.length !== 8 + 256) return false;
-        return new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(4, true) === addr;
+        // Over-long replies (multi-page bundles, late replies to an earlier
+        // multi-page request) are not this request's page: ignore them. A
+        // short reply with a matching echo falls through so the exact-length
+        // check below rejects it loudly instead of timing out.
+        if (payload[0] === 0 && payload.length > 8 + 256) return false;
+        const respDv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+        return respDv.getUint32(3, true) === addr || respDv.getUint32(4, true) === addr;
       },
       3000,
     );
