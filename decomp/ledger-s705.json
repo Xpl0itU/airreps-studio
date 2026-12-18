@@ -119,10 +119,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest (eh_drive smoke)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081ca444": {
@@ -153,10 +152,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest (eh_drive smoke)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081ca468": {
@@ -186,10 +184,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free (eh_drive)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081ca4b4": {
@@ -463,10 +460,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free (eh_drive)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081cad98": {
@@ -3321,10 +3317,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x081cf05a",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free (eh_drive)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081cf064": {
@@ -4856,10 +4851,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free (eh_drive)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081d0be4": {
@@ -8662,10 +8656,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL; uncovered blocks: 0x081d75ba",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: not logged (early driver run)) gated on the EK ladder: PASS. 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081d75c4": {
@@ -9014,10 +9007,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: not logged (early driver run)) gated on the EK ladder: INCONCLUSIVE. candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081d8554": {
@@ -9060,10 +9052,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: FAIL. case 2: memory writes differ (['scratch']) (orig r0=0x00000029 cand r0=0x00000029) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081d859c": {
@@ -11402,11 +11393,11 @@
    "size": 28,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dba0c__081dba0c.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dba2c": {
@@ -11424,11 +11415,11 @@
    "size": 24,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dba2c__081dba2c.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dba48": {
@@ -11444,11 +11435,11 @@
    "size": 22,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dba48__081dba48.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dba64": {
@@ -11464,11 +11455,11 @@
    "size": 22,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dba64__081dba64.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dba80": {
@@ -11484,11 +11475,11 @@
    "size": 28,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dba80__081dba80.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dbaa0": {
@@ -11505,10 +11496,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: memory writes differ (['page_d1b7f000']) (orig r0=0x0000000B cand r0=0x0000000B) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dbac0": {
@@ -11524,11 +11514,11 @@
    "size": 28,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dbac0__081dbac0.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dbae0": {
@@ -11545,11 +11535,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dbae0__081dbae0.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dbaf8": {
@@ -11568,11 +11558,11 @@
    "size": 20,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dbaf8__081dbaf8.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dbb10": {
@@ -11814,10 +11804,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dbff0": {
@@ -11925,11 +11914,11 @@
    "size": 20,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dc0e0__081dc0e0.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dc0f8": {
@@ -12076,11 +12065,11 @@
    "size": 14,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dc5d8__081dc5d8.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dc5ec": {
@@ -12216,11 +12205,11 @@
    "size": 20,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dca30__081dca30.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dca48": {
@@ -12236,11 +12225,11 @@
    "size": 22,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dca48__081dca48.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dca64": {
@@ -12269,11 +12258,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081dca88__081dca88.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dcaa0": {
@@ -12316,10 +12305,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 1: r0 differs (orig r0=0x0000000D cand r0=0x00000001) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081dcb14": {
@@ -13166,10 +13154,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081de258": {
@@ -13210,10 +13197,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081de27c": {
@@ -16370,10 +16356,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e3b20": {
@@ -16859,10 +16844,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e4580": {
@@ -17826,10 +17810,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e4fc0": {
@@ -19834,10 +19817,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest (eh_drive chunk route, redo)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e7e3c": {
@@ -20195,11 +20177,11 @@
    "size": 26,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081e8b7c__081e8b7c.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e8b9c": {
@@ -20232,11 +20214,11 @@
    "size": 28,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081e8bcc__081e8bcc.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e8bec": {
@@ -20254,10 +20236,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x0000D776 cand r0=0x00008CE2) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e8c0c": {
@@ -20273,11 +20254,11 @@
    "size": 26,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081e8c0c__081e8c0c.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081e8c2c": {
@@ -28303,10 +28284,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: None.  Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f67c4": {
@@ -28627,10 +28607,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f6d14": {
@@ -28647,10 +28626,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f6d24": {
@@ -28791,11 +28769,11 @@
    "size": 30,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_081f7040__081f7040.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f7064": {
@@ -28863,10 +28841,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f70e8": {
@@ -30483,10 +30460,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f9a00": {
@@ -30524,10 +30500,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f9a20": {
@@ -30548,10 +30523,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f9a26": {
@@ -30572,10 +30546,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081f9a40": {
@@ -31347,10 +31320,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: r4 differs (orig r0=0x00000000 cand r0=0x00000000) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081fb210": {
@@ -31367,10 +31339,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: r4 differs (orig r0=0x0000002D cand r0=0x0000002D) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081fb270": {
@@ -34870,10 +34841,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081fe558": {
@@ -34967,10 +34937,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: r0 differs (orig r0=0x000000C1 cand r0=0x00000004) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x081fe73c": {
@@ -45934,10 +45903,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 8) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08213398": {
@@ -47631,10 +47599,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08217106": {
@@ -51619,10 +51586,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0821ed9c": {
@@ -51641,10 +51607,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0821edaa": {
@@ -51661,10 +51626,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0821edb2": {
@@ -51681,10 +51645,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0821edd4": {
@@ -51764,10 +51727,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0821f05c": {
@@ -51846,10 +51808,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL; uncovered blocks: 0x0821f0f8",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest (eh_drive chunk route)) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x000000BD cand r0=0x000000BD) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0821f11c": {
@@ -57130,10 +57091,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 3: r0 differs (orig r0=0x00000000 cand r0=0x00000001) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0822b718": {
@@ -57305,11 +57265,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0822bb0c__0822bb0c.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0822bb24": {
@@ -59112,10 +59072,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: memory writes differ (['win_00000000']) (orig r0=0x00000005 cand r0=0x00000005) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082331c6": {
@@ -59408,10 +59367,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082336c8": {
@@ -59445,10 +59403,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x000000DF cand r0=0x000000DF) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082337c4": {
@@ -61354,10 +61311,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0823642e": {
@@ -62476,10 +62432,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest (eh_drive chunk route, redo)) gated on the EK ladder: INCONCLUSIVE. candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0823819a": {
@@ -67875,10 +67830,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08240d48": {
@@ -67898,10 +67852,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08240d50": {
@@ -69411,10 +69364,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. candidate did not return (instruction cap or wild branch) where original completed (case 0) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08242f30": {
@@ -69430,11 +69382,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08242f30__08242f30.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08242f48": {
@@ -69451,10 +69403,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. candidate did not return (instruction cap or wild branch) where original completed (case 0) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08242f60": {
@@ -69470,11 +69421,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08242f60__08242f60.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08242f78": {
@@ -72296,10 +72247,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082486fe": {
@@ -72318,10 +72268,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08248714": {
@@ -72469,10 +72418,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08248a22": {
@@ -77169,11 +77117,11 @@
    "size": 22,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08252838__08252838.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0825285c": {
@@ -78984,10 +78932,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0825540c": {
@@ -79079,10 +79026,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08255602": {
@@ -79271,10 +79217,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08255f18": {
@@ -79336,10 +79281,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08255f72": {
@@ -79413,10 +79357,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08256170": {
@@ -80266,10 +80209,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0825776c": {
@@ -80324,10 +80266,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082577f4": {
@@ -80347,10 +80288,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082577fe": {
@@ -80406,10 +80346,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0825786c": {
@@ -85794,10 +85733,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0825e010": {
@@ -95938,10 +95876,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08273144": {
@@ -96979,10 +96916,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08274644": {
@@ -97025,10 +96961,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x0000006B cand r0=0x0000006B) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08274752": {
@@ -97298,10 +97233,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08274b28": {
@@ -97320,10 +97254,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08274b34": {
@@ -97359,10 +97292,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08274b4c": {
@@ -98635,10 +98567,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x08276b10",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08276b18": {
@@ -100804,10 +100735,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x0827a314",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. case 1: r3 differs (orig r0=0x00000000 cand r0=0x00000000) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0827a81c": {
@@ -105551,10 +105481,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0828308e": {
@@ -106010,10 +105939,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08283f5c": {
@@ -107207,10 +107135,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08285618": {
@@ -108507,10 +108434,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08287af2": {
@@ -108549,10 +108475,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08287b3a": {
@@ -109154,10 +109079,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08288726": {
@@ -109200,10 +109124,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x00000003 cand r0=0x00000003) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08288736": {
@@ -109222,10 +109145,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x00000089 cand r0=0x00000089) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0828874c": {
@@ -111016,10 +110938,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0828b0c8": {
@@ -111038,10 +110959,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0828b0d4": {
@@ -111922,10 +111842,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0828d1bc": {
@@ -114987,11 +114906,11 @@
    "size": 12,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082928ac__082928ac.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082928bc": {
@@ -115009,10 +114928,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 3: r0 differs (orig r0=0x00000000 cand r0=0xFFFFFFFF) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082928cc": {
@@ -115115,11 +115033,11 @@
    "size": 12,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08292a1c__08292a1c.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08292a2c": {
@@ -120989,11 +120907,11 @@
    "size": 28,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0829c2da__0829c2da.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0829c2f8": {
@@ -122061,11 +121979,11 @@
    "size": 28,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_0829d836__0829d836.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0829d852": {
@@ -128604,10 +128522,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082a856e": {
@@ -128799,10 +128716,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082a8604": {
@@ -128821,10 +128737,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082a860e": {
@@ -128843,10 +128758,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082a8618": {
@@ -128865,10 +128779,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082a8622": {
@@ -133876,10 +133789,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b1ed6": {
@@ -134392,10 +134304,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b3098": {
@@ -134611,10 +134522,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b3956": {
@@ -134651,10 +134561,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b39b8": {
@@ -137366,11 +137275,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082b94e4__082b94e4.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b94fc": {
@@ -137388,11 +137297,11 @@
    "size": 24,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082b94fc__082b94fc.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9518": {
@@ -137597,10 +137506,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9b8c": {
@@ -137619,10 +137527,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9ba6": {
@@ -137657,10 +137564,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9bfa": {
@@ -137713,10 +137619,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9c56": {
@@ -137750,10 +137655,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9c80": {
@@ -137804,10 +137708,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9cda": {
@@ -137841,10 +137744,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9cfe": {
@@ -137863,10 +137765,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9d14": {
@@ -137885,10 +137786,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9d28": {
@@ -137941,10 +137841,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: not logged (lost in VM restart)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9de8": {
@@ -137963,10 +137862,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9dfc": {
@@ -137985,10 +137883,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9e0c": {
@@ -138062,10 +137959,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: not logged (lost in VM restart)) gated on the EK ladder: FAIL. case 0: r4 differs (orig r0=0x000000FE cand r0=0x000000FE) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082b9f24": {
@@ -138817,10 +138713,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bca24": {
@@ -138837,10 +138732,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bca28": {
@@ -138857,10 +138751,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bca3a": {
@@ -138877,10 +138770,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bca4c": {
@@ -138942,10 +138834,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcb1c": {
@@ -138962,10 +138853,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcb22": {
@@ -138982,10 +138872,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcb28": {
@@ -139002,10 +138891,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcb38": {
@@ -139067,10 +138955,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcba6": {
@@ -139087,10 +138974,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcbac": {
@@ -139107,10 +138993,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcbb2": {
@@ -139127,10 +139012,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bcbc0": {
@@ -139227,10 +139111,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bce64": {
@@ -139247,10 +139130,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bce68": {
@@ -139267,10 +139149,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bce78": {
@@ -139287,10 +139168,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082bce88": {
@@ -142337,11 +142217,11 @@
    "size": 22,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082c82e4__082c82e4.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082c82fa": {
@@ -143709,10 +143589,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x082cbd18",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082cbd24": {
@@ -144258,10 +144137,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x082ccc40",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082ccc54": {
@@ -146176,10 +146054,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082cf214": {
@@ -146395,10 +146272,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082cf534": {
@@ -153076,11 +152952,11 @@
    "size": 14,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-byte",
+    "source": "src/unassigned/fn_082e2250__082e2250.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082e2260": {
@@ -153789,10 +153665,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082e3064": {
@@ -153809,10 +153684,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082e3078": {
@@ -154347,10 +154221,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082e7528": {
@@ -154395,10 +154268,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest (eh_drive chunk route, redo)) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082e7570": {
@@ -157062,11 +156934,11 @@
    "size": 24,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082f9a2a__082f9a2a.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082f9a44": {
@@ -157407,11 +157279,11 @@
    "size": 14,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082fc138__082fc138.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082fc148": {
@@ -157523,10 +157395,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: FAIL. case 0: r0 differs (orig r0=0x00000008 cand r0=0x00000000) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082fca78": {
@@ -157586,11 +157457,11 @@
    "size": 18,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_082fd6b8__082fd6b8.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082fd6cc": {
@@ -158229,10 +158100,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082fe9fc": {
@@ -158249,10 +158119,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082fea00": {
@@ -158270,10 +158139,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082feb0c": {
@@ -158290,10 +158158,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082feb10": {
@@ -158311,10 +158178,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/z-ai/glm-5.3:free) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x082feb24": {
@@ -158832,10 +158698,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08300822": {
@@ -159131,10 +158996,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08300ed8": {
@@ -159151,10 +159015,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08300ee4": {
@@ -172252,10 +172115,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0830dc8c": {
@@ -172493,10 +172355,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0830e998": {
@@ -173215,10 +173076,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0830f856": {
@@ -173391,10 +173251,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08310316": {
@@ -173450,10 +173309,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08310af2": {
@@ -173509,10 +173367,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x000000EC cand r0=0x000000EC) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08310f7e": {
@@ -173620,10 +173477,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x0831209a",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0831217e": {
@@ -173791,11 +173647,11 @@
    "size": 14,
    "tier": "identified/bounded",
    "c_conversion": {
-    "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "form": "C-semantic",
+    "source": "src/unassigned/fn_08313aa6__08313aa6.c",
+    "proof": "emulator differential (EK ladder, LADDER_MODEL=s705): see source header",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08313b3a": {
@@ -173838,10 +173694,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x083142b0, 0x083142b6, 0x083142b8",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08314ad8": {
@@ -173910,10 +173765,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0831523c": {
@@ -181669,10 +181523,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0832cee6": {
@@ -181689,10 +181542,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x00000000 cand r0=0x00000000) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0832d128": {
@@ -185144,10 +184996,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x00000092 cand r0=0x00000092) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08336514": {
@@ -187793,10 +187644,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x083397ce": {
@@ -188313,10 +188163,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0833aa80": {
@@ -188988,10 +188837,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x0833b3ce",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0833b3d8": {
@@ -189967,10 +189815,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE; uncovered blocks: 0x0833d7fa",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0833d7fc": {
@@ -192264,10 +192111,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0833fe94": {
@@ -192551,10 +192397,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x083408e8": {
@@ -193414,10 +193259,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08343c3c": {
@@ -194268,10 +194112,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x083484e0": {
@@ -194291,10 +194134,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x083484fc": {
@@ -194419,10 +194261,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x0000007A cand r0=0x0000007A) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x083488e4": {
@@ -194591,10 +194432,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x08348abe": {
@@ -195325,10 +195165,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential FAIL",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter-free-fallback) gated on the EK ladder: FAIL. case 0: memory writes differ (['win_00000000']) (orig r0=0x000000D1 cand r0=0x000000D1) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0834b2c4": {
@@ -196962,10 +196801,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0834fa20": {
@@ -202584,10 +202422,9 @@
    "tier": "identified/bounded",
    "c_conversion": {
     "form": "asm",
-    "reason": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
-    "by": "Task EK",
-    "date": "2026-12-16",
-    "results": "decomp/cwork/results-s705-full.json"
+    "reason": "Task ET (2026-12-17): regenerated candidate (route: openrouter/~deepseek/deepseek-flash-latest) gated on the EK ladder: INCONCLUSIVE. only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) Stays asm.",
+    "by": "Task ET",
+    "date": "2026-12-17"
    }
   },
   "0x0835a9d8": {

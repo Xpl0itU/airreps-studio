@@ -1,0 +1,584 @@
+{
+ "0x081ca42e": {
+  "recheck_vma": true
+ },
+ "0x081d855a": {
+  "recheck_vma": true
+ },
+ "0x081dbae0": {
+  "recheck_vma": true
+ },
+ "0x081dcb00": {
+  "recheck_vma": true
+ },
+ "0x081e8bcc": {
+  "recheck_vma": true
+ },
+ "0x081f999e": {
+  "recheck_vma": true
+ },
+ "0x08213378": {
+  "recheck_vma": true
+ },
+ "0x0822b704": {
+  "recheck_vma": true
+ },
+ "0x08240d48": {
+  "recheck_vma": true
+ },
+ "0x08252838": {
+  "recheck_vma": true
+ },
+ "0x082577f4": {
+  "recheck_vma": true
+ },
+ "0x08274b3e": {
+  "recheck_vma": true
+ },
+ "0x08288714": {
+  "recheck_vma": true
+ },
+ "0x08292a1c": {
+  "recheck_vma": true
+ },
+ "0x082b1ed0": {
+  "recheck_vma": true
+ },
+ "0x082b9be6": {
+  "recheck_vma": true
+ },
+ "0x082b9de8": {
+  "recheck_vma": true
+ },
+ "0x082bcb1c": {
+  "recheck_vma": true
+ },
+ "0x082bce64": {
+  "recheck_vma": true
+ },
+ "0x082fd6b8": {
+  "recheck_vma": true
+ },
+ "0x08300ed8": {
+  "recheck_vma": true
+ },
+ "0x08313aa6": {
+  "recheck_vma": true
+ },
+ "0x0833b3c6": {
+  "recheck_vma": true
+ },
+ "0x08348aae": {
+  "recheck_vma": true
+ },
+ "0x081ca44e": {
+  "recheck_vma": true
+ },
+ "0x081dba0c": {
+  "recheck_vma": true
+ },
+ "0x081dbaf8": {
+  "recheck_vma": true
+ },
+ "0x081de250": {
+  "recheck_vma": true
+ },
+ "0x081e8bec": {
+  "recheck_vma": true
+ },
+ "0x081f9a10": {
+  "recheck_vma": true
+ },
+ "0x08217068": {
+  "recheck_vma": true
+ },
+ "0x0822bb0c": {
+  "recheck_vma": true
+ },
+ "0x08242f18": {
+  "recheck_vma": true
+ },
+ "0x082550a4": {
+  "recheck_vma": true
+ },
+ "0x08257852": {
+  "recheck_vma": true
+ },
+ "0x08276af4": {
+  "recheck_vma": true
+ },
+ "0x0828872a": {
+  "recheck_vma": true
+ },
+ "0x0829c2da": {
+  "recheck_vma": true
+ },
+ "0x082b307a": {
+  "recheck_vma": true
+ },
+ "0x082b9c48": {
+  "recheck_vma": true
+ },
+ "0x082b9dfc": {
+  "recheck_vma": true
+ },
+ "0x082bcb22": {
+  "recheck_vma": true
+ },
+ "0x082bce68": {
+  "recheck_vma": true
+ },
+ "0x082e304c": {
+  "recheck_vma": true
+ },
+ "0x082fe900": {
+  "recheck_vma": true
+ },
+ "0x0830dbd0": {
+  "recheck_vma": true
+ },
+ "0x0831429c": {
+  "recheck_vma": true
+ },
+ "0x0833d7e0": {
+  "recheck_vma": true
+ },
+ "0x0834b276": {
+  "recheck_vma": true
+ },
+ "0x081ca49a": {
+  "recheck_vma": true
+ },
+ "0x081dba2c": {
+  "recheck_vma": true
+ },
+ "0x081dbfdc": {
+  "recheck_vma": true
+ },
+ "0x081de274": {
+  "recheck_vma": true
+ },
+ "0x081e8c0c": {
+  "recheck_vma": true
+ },
+ "0x081f9a20": {
+  "recheck_vma": true
+ },
+ "0x0821ed80": {
+  "recheck_vma": true
+ },
+ "0x082331b8": {
+  "recheck_vma": true
+ },
+ "0x08242f30": {
+  "recheck_vma": true
+ },
+ "0x082555f8": {
+  "recheck_vma": true
+ },
+ "0x0825e008": {
+  "recheck_vma": true
+ },
+ "0x0827a302": {
+  "recheck_vma": true
+ },
+ "0x08288736": {
+  "recheck_vma": true
+ },
+ "0x0829d836": {
+  "recheck_vma": true
+ },
+ "0x082b3938": {
+  "recheck_vma": true
+ },
+ "0x082b9c66": {
+  "recheck_vma": true
+ },
+ "0x082b9f16": {
+  "recheck_vma": true
+ },
+ "0x082bcb28": {
+  "recheck_vma": true
+ },
+ "0x082bce78": {
+  "recheck_vma": true
+ },
+ "0x082e3064": {
+  "recheck_vma": true
+ },
+ "0x082fe9fc": {
+  "recheck_vma": true
+ },
+ "0x0830e958": {
+  "recheck_vma": true
+ },
+ "0x08315136": {
+  "recheck_vma": true
+ },
+ "0x0833fe5e": {
+  "recheck_vma": true
+ },
+ "0x0834f8c2": {
+  "recheck_vma": true
+ },
+ "0x081cad0c": {
+  "recheck_vma": true
+ },
+ "0x081dba48": {
+  "recheck_vma": true
+ },
+ "0x081dc0e0": {
+  "recheck_vma": true
+ },
+ "0x081e3b0c": {
+  "recheck_vma": true
+ },
+ "0x081f9a26": {
+  "recheck_vma": true
+ },
+ "0x0821ed9c": {
+  "recheck_vma": true
+ },
+ "0x082336bc": {
+  "recheck_vma": true
+ },
+ "0x08242f48": {
+  "recheck_vma": true
+ },
+ "0x08255a50": {
+  "recheck_vma": true
+ },
+ "0x08272f3c": {
+  "recheck_vma": true
+ },
+ "0x0828307e": {
+  "recheck_vma": true
+ },
+ "0x0828b00c": {
+  "recheck_vma": true
+ },
+ "0x082a841a": {
+  "recheck_vma": true
+ },
+ "0x082b3988": {
+  "recheck_vma": true
+ },
+ "0x082b9cc6": {
+  "recheck_vma": true
+ },
+ "0x082bc9e2": {
+  "recheck_vma": true
+ },
+ "0x082bcba0": {
+  "recheck_vma": true
+ },
+ "0x082c82e4": {
+  "recheck_vma": true
+ },
+ "0x082e751e": {
+  "recheck_vma": true
+ },
+ "0x082fea00": {
+  "recheck_vma": true
+ },
+ "0x0830f7b6": {
+  "recheck_vma": true
+ },
+ "0x0832c1f4": {
+  "recheck_vma": true
+ },
+ "0x08340850": {
+  "recheck_vma": true
+ },
+ "0x0835a9c0": {
+  "recheck_vma": true
+ },
+ "0x081cf04e": {
+  "recheck_vma": true
+ },
+ "0x081dba64": {
+  "recheck_vma": true
+ },
+ "0x081dc5d8": {
+  "recheck_vma": true
+ },
+ "0x081e4570": {
+  "recheck_vma": true
+ },
+ "0x081f6d04": {
+  "recheck_vma": true
+ },
+ "0x081fb1b0": {
+  "recheck_vma": true
+ },
+ "0x0821edaa": {
+  "recheck_vma": true
+ },
+ "0x082337b0": {
+  "recheck_vma": true
+ },
+ "0x08242f60": {
+  "recheck_vma": true
+ },
+ "0x08255f66": {
+  "recheck_vma": true
+ },
+ "0x08274520": {
+  "recheck_vma": true
+ },
+ "0x08283f28": {
+  "recheck_vma": true
+ },
+ "0x0828b0c8": {
+  "recheck_vma": true
+ },
+ "0x082a85fa": {
+  "recheck_vma": true
+ },
+ "0x082b94e4": {
+  "recheck_vma": true
+ },
+ "0x082b9cea": {
+  "recheck_vma": true
+ },
+ "0x082bca24": {
+  "recheck_vma": true
+ },
+ "0x082bcba6": {
+  "recheck_vma": true
+ },
+ "0x082cbd0c": {
+  "recheck_vma": true
+ },
+ "0x082e755a": {
+  "recheck_vma": true
+ },
+ "0x082feb0c": {
+  "recheck_vma": true
+ },
+ "0x08310186": {
+  "recheck_vma": true
+ },
+ "0x0832cee6": {
+  "recheck_vma": true
+ },
+ "0x08343c2c": {
+  "recheck_vma": true
+ },
+ "0x081d0bd8": {
+  "recheck_vma": true
+ },
+ "0x081dba80": {
+  "recheck_vma": true
+ },
+ "0x081dca30": {
+  "recheck_vma": true
+ },
+ "0x081e4fbc": {
+  "recheck_vma": true
+ },
+ "0x081f6d14": {
+  "recheck_vma": true
+ },
+ "0x081fb210": {
+  "recheck_vma": true
+ },
+ "0x0821edb2": {
+  "recheck_vma": true
+ },
+ "0x0823641c": {
+  "recheck_vma": true
+ },
+ "0x082485b8": {
+  "recheck_vma": true
+ },
+ "0x08256110": {
+  "recheck_vma": true
+ },
+ "0x08274742": {
+  "recheck_vma": true
+ },
+ "0x082855f4": {
+  "recheck_vma": true
+ },
+ "0x0828d18c": {
+  "recheck_vma": true
+ },
+ "0x082a8604": {
+  "recheck_vma": true
+ },
+ "0x082b94fc": {
+  "recheck_vma": true
+ },
+ "0x082b9cfe": {
+  "recheck_vma": true
+ },
+ "0x082bca28": {
+  "recheck_vma": true
+ },
+ "0x082bcbac": {
+  "recheck_vma": true
+ },
+ "0x082ccc30": {
+  "recheck_vma": true
+ },
+ "0x082f9a2a": {
+  "recheck_vma": true
+ },
+ "0x082feb10": {
+  "recheck_vma": true
+ },
+ "0x08310ad8": {
+  "recheck_vma": true
+ },
+ "0x08336506": {
+  "recheck_vma": true
+ },
+ "0x08348422": {
+  "recheck_vma": true
+ },
+ "0x081d75a2": {
+  "recheck_vma": true
+ },
+ "0x081dbaa0": {
+  "recheck_vma": true
+ },
+ "0x081dca48": {
+  "recheck_vma": true
+ },
+ "0x081e7e28": {
+  "recheck_vma": true
+ },
+ "0x081f7040": {
+  "recheck_vma": true
+ },
+ "0x081fe4e2": {
+  "recheck_vma": true
+ },
+ "0x0821ef76": {
+  "recheck_vma": true
+ },
+ "0x08238184": {
+  "recheck_vma": true
+ },
+ "0x082486fe": {
+  "recheck_vma": true
+ },
+ "0x08257764": {
+  "recheck_vma": true
+ },
+ "0x08274b16": {
+  "recheck_vma": true
+ },
+ "0x08287ae8": {
+  "recheck_vma": true
+ },
+ "0x082928ac": {
+  "recheck_vma": true
+ },
+ "0x082a860e": {
+  "recheck_vma": true
+ },
+ "0x082b9b72": {
+  "recheck_vma": true
+ },
+ "0x082b9d14": {
+  "recheck_vma": true
+ },
+ "0x082bca3a": {
+  "recheck_vma": true
+ },
+ "0x082bcbb2": {
+  "recheck_vma": true
+ },
+ "0x082cf1f8": {
+  "recheck_vma": true
+ },
+ "0x082fc138": {
+  "recheck_vma": true
+ },
+ "0x08300802": {
+  "recheck_vma": true
+ },
+ "0x08310cc8": {
+  "recheck_vma": true
+ },
+ "0x083397c2": {
+  "recheck_vma": true
+ },
+ "0x083484e0": {
+  "recheck_vma": true
+ },
+ "0x081d854c": {
+  "recheck_vma": true
+ },
+ "0x081dbac0": {
+  "recheck_vma": true
+ },
+ "0x081dca88": {
+  "recheck_vma": true
+ },
+ "0x081e8b7c": {
+  "recheck_vma": true
+ },
+ "0x081f70d0": {
+  "recheck_vma": true
+ },
+ "0x081fe738": {
+  "recheck_vma": true
+ },
+ "0x0821f0ea": {
+  "recheck_vma": true
+ },
+ "0x08240d44": {
+  "recheck_vma": true
+ },
+ "0x08248a18": {
+  "recheck_vma": true
+ },
+ "0x082577ea": {
+  "recheck_vma": true
+ },
+ "0x08274b28": {
+  "recheck_vma": true
+ },
+ "0x08287b26": {
+  "recheck_vma": true
+ },
+ "0x082928bc": {
+  "recheck_vma": true
+ },
+ "0x082a8618": {
+  "recheck_vma": true
+ },
+ "0x082b9b8c": {
+  "recheck_vma": true
+ },
+ "0x082b9dd4": {
+  "recheck_vma": true
+ },
+ "0x082bcb16": {
+  "recheck_vma": true
+ },
+ "0x082bce22": {
+  "recheck_vma": true
+ },
+ "0x082cf518": {
+  "recheck_vma": true
+ },
+ "0x082fca70": {
+  "recheck_vma": true
+ },
+ "0x08300ecc": {
+  "recheck_vma": true
+ },
+ "0x08312096": {
+  "recheck_vma": true
+ },
+ "0x0833aa60": {
+  "recheck_vma": true
+ },
+ "0x083488d6": {
+  "recheck_vma": true
+ }
+}
