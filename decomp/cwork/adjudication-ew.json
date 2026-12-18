@@ -1,0 +1,756 @@
+{
+ "0x082954b4": {
+  "address": "0x082954b4",
+  "span": 26,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "PROMOTE C-semantic: full coverage, zero failures on the full verify_ej chain (std PASS; generic 148+96 compared). Source staged at src/unassigned/func_082954b4__082954b4.c",
+  "source": "src/unassigned/func_082954b4__082954b4.c"
+ },
+ "0x0829597c": {
+  "address": "0x0829597c",
+  "span": 16,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "PROMOTE C-semantic: full coverage, zero failures on the full verify_ej chain (std PASS; generic 148+96 compared). Source staged at src/unassigned/func_0829597c__0829597c.c",
+  "source": "src/unassigned/func_0829597c__0829597c.c"
+ },
+ "0x08296218": {
+  "address": "0x08296218",
+  "span": 10,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "PROMOTE C-semantic: full coverage, zero failures on the full verify_ej chain (std PASS; generic 148+96 compared). Source staged at src/unassigned/func_08296218__08296218.c",
+  "source": "src/unassigned/func_08296218__08296218.c"
+ },
+ "0x08296228": {
+  "address": "0x08296228",
+  "span": 10,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "PROMOTE C-semantic: full coverage, zero failures on the full verify_ej chain (std PASS; generic 148+96 compared). Source staged at src/unassigned/func_08296228__08296228.c",
+  "source": "src/unassigned/func_08296228__08296228.c"
+ },
+ "0x082194d8": {
+  "address": "0x082194d8",
+  "span": 6,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "PROMOTE C-semantic: full coverage, zero failures on the full verify_ej chain (std PASS; generic 148+96 compared). Source staged at src/unassigned/func_082194d8__082194d8.c",
+  "source": "src/unassigned/func_082194d8__082194d8.c"
+ },
+ "0x082016fc": {
+  "address": "0x082016fc",
+  "span": 1558,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 117,
+   "fail": null
+  },
+  "blocks": "85/85",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "PROMOTE C-semantic: full coverage 85/85, zero failures on the full verify_ej chain (std PASS 128/128; generic 148+96; bespoke 117 = CQ corpus + EW hand choreography). The Task EV ceiling (multi-callee choreography) is beaten: single-0 sweeps of the ext_0820c214 probe sequence with trailing ones cover 0x08201cbe and 0x08201cf4, and adding ext_081ff2dc := 1 forms the table-loop bound that opens 0x08201850. Source staged at src/unassigned/func_082016fc__082016fc.c",
+  "source": "src/unassigned/func_082016fc__082016fc.c"
+ },
+ "0x0821da10": {
+  "address": "0x0821da10",
+  "span": 1130,
+  "std": "PASS",
+  "std_detail": "98 seeded input cases (30 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 98 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 112,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 78,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 12,
+   "fail": null
+  },
+  "blocks": "47/52",
+  "uncovered": [
+   "0x0821dce4",
+   "0x0821ddc6",
+   "0x0821de3a",
+   "0x0821de5a",
+   "0x0821de5e"
+  ],
+  "task": "EW",
+  "verdict": "stays asm: coverage incomplete (fresh EW full chain 47/52, zero failures; band-era CQ best-known 51/52 stands). The 4-block shortfall cluster (0x0821dce4, 0x0821ddc6, 0x0821de3a, 0x0821de5a, 0x0821de5e) is gated on formed-object fields: the CQ replay returns the allocator handle 0x3000cd50, outside the specs' seeded arena, and an EW HAND attempt forming its [H+0x18] chain with the gate halfword bit 1 set/clear compared clean (bespoke 12) but did not reach the cluster -- the governing gate is upstream of the allocator result, in the valid-object seed fields the CQ translation does not replay (RESULTS-EV section 3 shortfall class, concretely identified for this record)."
+ },
+ "0x081e1200": {
+  "address": "0x081e1200",
+  "span": 1248,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 2,
+   "fail": null
+  },
+  "blocks": "23/29",
+  "uncovered": [
+   "0x081e140e",
+   "0x081e1422",
+   "0x081e1432",
+   "0x081e143c",
+   "0x081e1442",
+   "0x081e16aa"
+  ],
+  "task": "EW",
+  "verdict": "stays asm: coverage incomplete (fresh EW full chain 23/29, zero failures; band-era CQ best-known 26/29 stands). The uncovered cluster (0x081e140e..0x081e1442, 0x081e16aa) is a peripheral-init path whose blocks poll bare hardware status words in tight loops (e.g. ldr r1, [r3]; cmp r1, #0x101; bne self at 0x081e143c) -- exiting them needs an environment model that mutates a literal-addressed status word mid-loop; no callee call exists inside the loops to hang a completion model on, and no such model exists in the current chain."
+ },
+ "0x082eea78": {
+  "address": "0x082eea78",
+  "span": 884,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "mined": {
+   "compared": 0,
+   "fail": null,
+   "cases": []
+  },
+  "bespoke": {
+   "compared": 0,
+   "fail": null
+  },
+  "blocks": "37/41",
+  "uncovered": [
+   "0x082eeb8c",
+   "0x082eebd8",
+   "0x082eed8a",
+   "0x082eedea"
+  ],
+  "task": "EW",
+  "verdict": "stays asm: coverage incomplete (fresh EW full chain 37/41, zero failures; a --mine seed-mining sweep added 0 cases). The 4 uncovered blocks (0x082eeb8c, 0x082eebd8, 0x082eed8a, 0x082eedea) are count-residue arms of an unrolled clear routine whose lengths are computed from fields of the entry object ([r4+0x2c], [r4+0x40] chains), not from raw registers -- Task EV's seeded-memory-gate ceiling, re-confirmed by the mining sweep. Closing them needs bespoke formation of that object's field layout."
+ },
+ "0x082ec3b8": {
+  "address": "0x082ec3b8",
+  "span": 984,
+  "std": "PASS",
+  "std_detail": "80 seeded input cases (48 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 80 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 74,
+  "gen": {
+   "compared": 55,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 25,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 0,
+   "fail": null
+  },
+  "blocks": "15/19",
+  "uncovered": [
+   "0x082ec550",
+   "0x082ec5fe",
+   "0x082ec682",
+   "0x082ec724"
+  ],
+  "task": "EW",
+  "verdict": "stays asm: coverage incomplete (fresh EW full chain 15/19, zero failures -- the marginal CQ block 0x082ec540 is recovered; the figure now matches the band-era CQ figure exactly). Unblocked as briefed: the band-era candidate source defect is fixed in the work tree (the four sh_* helpers in band4/band-sim/func_082ec3b8__082ec3b8.c are now always_inline, the DZ orphan-section discipline; the .text.sh_asr clone is gone), cp_recovery --dump-cases reproduces its CQ record (contributing 1, diff 21 compared, no fail), and the dump is wired into cwork/cq-cases/ with the record FP-declared (stack-window poke at SP0-0x5c). The remaining 4 blocks (0x082ec550, 0x082ec5fe, 0x082ec682, 0x082ec724) are the CQ solver's own unsteerable class: memory content at non-constant addresses / reg-reg compares with unsteerable provenance, per adjudication-cq-band4."
+ },
+ "0x082184f8": {
+  "address": "0x082184f8",
+  "span": 14,
+  "std": "FAIL",
+  "std_detail": "case 0: r7 differs (orig r0=0x00000001 cand r0=0x00000001)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 0,
+   "fail": "case 0: r7 differs (orig 0x00000000 cand 0x3000011C)"
+  },
+  "blocks": "1/1",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "stays asm: the row is not a standalone body. Fresh EW run at its own span (14 B, covering the sibling row 0x08218500 at +8) reproduces Task DQ's finding exactly: std FAIL (case 0: r7 differs) and generic case 0 FAIL on r7 -- a second push follows at +8 inside the span and r7 is live caller state, so the bytes are mid-body code of the surrounding cluster_08218000.S body, not an ABI entry. No honest standalone extent exists."
+ },
+ "0x08218500": {
+  "address": "0x08218500",
+  "task": "EW",
+  "verdict": "stays asm: same shredded unit as 0x082184f8 (this row is the +8 interior of that unit's 14-byte span). The fresh EW run of the unit FAILs on r7 at std and generic case 0 (see the 0x082184f8 entry): mid-body bytes inside cluster_08218000.S, no standalone extent.",
+  "unit": "0x082184f8",
+  "unit_span": 14
+ },
+ "0x08252600": {
+  "address": "0x08252600",
+  "span": 2668,
+  "window_callees": [
+   "0x08253238",
+   "0x0825324c",
+   "0x08253252"
+  ],
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 144,
+   "fail": null
+  },
+  "blocks": "58/158",
+  "uncovered": [
+   "0x0825274c",
+   "0x08252766",
+   "0x0825276a",
+   "0x08252780",
+   "0x08252782",
+   "0x08252786",
+   "0x08252794",
+   "0x0825279a",
+   "0x0825279e",
+   "0x082527aa",
+   "0x082527b4",
+   "0x08252862",
+   "0x0825287c",
+   "0x0825288e",
+   "0x082528b2",
+   "0x082528c4",
+   "0x082528de",
+   "0x082528e2",
+   "0x0825291c",
+   "0x08252926",
+   "0x0825297e",
+   "0x08252988",
+   "0x0825298e",
+   "0x08252998",
+   "0x082529a2",
+   "0x082529ac",
+   "0x082529b2",
+   "0x082529bc",
+   "0x082529c0",
+   "0x082529d4",
+   "0x082529ea",
+   "0x082529f0",
+   "0x082529fa",
+   "0x08252a04",
+   "0x08252a22",
+   "0x08252a2c",
+   "0x08252a34",
+   "0x08252a3e",
+   "0x08252a42",
+   "0x08252a48",
+   "0x08252a5c",
+   "0x08252a62",
+   "0x08252a64",
+   "0x08252a7e",
+   "0x08252a8c",
+   "0x08252aa6",
+   "0x08252ab6",
+   "0x08252ad0",
+   "0x08252ad6",
+   "0x08252ae8",
+   "0x08252af2",
+   "0x08252b06",
+   "0x08252b16",
+   "0x08252b1c",
+   "0x08252b20",
+   "0x08252b36",
+   "0x08252bc0",
+   "0x08252bec",
+   "0x08252bf0",
+   "0x08252c20",
+   "0x08252c82",
+   "0x08252c98",
+   "0x08252cd8",
+   "0x08252cde",
+   "0x08252cf4",
+   "0x08252d14",
+   "0x08252d1a",
+   "0x08252d34",
+   "0x08252d4a",
+   "0x08252d64",
+   "0x08252d74",
+   "0x08252d78",
+   "0x08252d98",
+   "0x08252dac",
+   "0x08252db8",
+   "0x08252dce",
+   "0x08252dd6",
+   "0x08252ddc",
+   "0x08252e08",
+   "0x08252e0e",
+   "0x08252e30",
+   "0x08252e40",
+   "0x08252e52",
+   "0x08252e54",
+   "0x08252e56",
+   "0x08252e58",
+   "0x08252e5c",
+   "0x08252e80",
+   "0x08252e96",
+   "0x08252e9a",
+   "0x08252eae",
+   "0x08252eba",
+   "0x08252ee6",
+   "0x08252efc",
+   "0x08252f2e",
+   "0x08252fb2",
+   "0x08252fcc",
+   "0x08253034",
+   "0x08253042",
+   "0x0825305a"
+  ],
+  "task": "EW",
+  "verdict": "unit adjudication evidence for fragment 0x0825262c (the unit is a census row outside the 999 programme subset). Fresh EW full chain at span 2668: std PASS 128/128, generic 148+96 and bespoke 144 compared, zero failures; coverage 58/158 -- the historical CP/CQ figure, reproduced exactly. The word-table computed jump that made Task DQ's sim backend refuse this unit is rendered since Task DR. Stays coverage-partial: the remaining 100 blocks are the state-matrix dispatch bodies (bodies gated on state matrices the corpora do not vary).",
+  "unit_for": "0x0825262c"
+ },
+ "0x0825262c": {
+  "address": "0x0825262c",
+  "task": "EW",
+  "verdict": "stays asm: shared tail of unit 0x08252600 (unit+0x2c). The unit's fresh EW adjudication (see its entry) is std PASS with zero failures at 58/158 blocks; promotion is per-unit and the unit is coverage-partial, so the fragment stays. Its own block lies inside the unit span.",
+  "unit": "0x08252600",
+  "unit_blocks": "58/158"
+ },
+ "0x082504f4": {
+  "address": "0x082504f4",
+  "span": 192,
+  "std": "INCONCLUSIVE",
+  "std_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "12/18",
+  "uncovered": [
+   "0x0825052c",
+   "0x08250530",
+   "0x08250538",
+   "0x0825053c",
+   "0x08250544",
+   "0x082505a2"
+  ],
+  "task": "EW",
+  "verdict": "unit adjudication evidence for fragment 0x082505ac. Fresh EW run at the DQ scanned span 192: std INCONCLUSIVE (candidate did not return at case 0 where the original completed; 127 std cases completed), generic 148+96 compared with zero failures, coverage 12/18. Task DQ's INCONCLUSIVE mechanism reproduces; extent/translation not settled.",
+  "unit_for": "0x082505ac"
+ },
+ "0x082505ac": {
+  "address": "0x082505ac",
+  "task": "EW",
+  "verdict": "stays asm: fragment of unit 0x082504f4 (unit+0xb8). The unit's fresh EW adjudication is std INCONCLUSIVE (candidate non-return at case 0) at 12/18 blocks (see its entry); no promotion path while the unit's std phase is inconclusive.",
+  "unit": "0x082504f4",
+  "unit_blocks": "12/18"
+ },
+ "0x08261abc": {
+  "address": "0x08261abc",
+  "span": 110,
+  "window_callees": [
+   "0x08261b58"
+  ],
+  "std": "INCONCLUSIVE",
+  "std_detail": "only 0 comparable cases completed (128 skipped)",
+  "std_cap": 40000,
+  "std_completed": 0,
+  "gen": {
+   "compared": 0,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 0,
+   "fail": null
+  },
+  "blocks": "4/4",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "unit adjudication evidence for fragment 0x08261b1c. Fresh EW run at the DQ scanned span 110: std INCONCLUSIVE -- 0 comparable cases (the original completes 0 of 128 seeded cases at this extent; generic corpora likewise compare 0). The printed 4/4 block figure is vacuous (no comparable case exists). Task DQ's finding reproduces: no honest extent established.",
+  "unit_for": "0x08261b1c"
+ },
+ "0x08261b1c": {
+  "address": "0x08261b1c",
+  "task": "EW",
+  "verdict": "stays asm: fragment of unit 0x08261abc (unit+0x60). The unit's fresh EW adjudication is INCONCLUSIVE with zero comparable cases (see its entry); nothing to promote on.",
+  "unit": "0x08261abc"
+ },
+ "0x0831841a": {
+  "address": "0x0831841a",
+  "span": 1566,
+  "std": "INCONCLUSIVE",
+  "std_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 0,
+   "fail": "case 0: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed"
+  },
+  "blocks": "2/2",
+  "uncovered": [],
+  "task": "EW",
+  "verdict": "unit adjudication evidence for fragment 0x08318558. Fresh EW run at span 1566: std INCONCLUSIVE -- candidate fault (invalid instruction) at case 0 where the original completed; generic case 0 fails the same way. Task DQ's INCONCLUSIVE mechanism reproduces exactly; extent not settled.",
+  "unit_for": "0x08318558"
+ },
+ "0x08318558": {
+  "address": "0x08318558",
+  "task": "EW",
+  "verdict": "stays asm: fragment of unit 0x0831841a (unit+0x13e). The unit's fresh EW adjudication is INCONCLUSIVE (candidate fault at case 0; see its entry).",
+  "unit": "0x0831841a"
+ },
+ "0x08315c2e": {
+  "address": "0x08315c2e",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x08315b08 (span 308) dies in gen_band descent -- Unsupported: undecodable at 0x08315b32 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+  "unit": "0x08315b08",
+  "unit_span": 308,
+  "error": "gen_band.Unsupported: undecodable at 0x08315b32"
+ },
+ "0x08319d32": {
+  "address": "0x08319d32",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x08319af2 (span 580) dies in gen_band descent -- Unsupported: undecodable at 0x08319afc -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+  "unit": "0x08319af2",
+  "unit_span": 580,
+  "error": "gen_band.Unsupported: undecodable at 0x08319afc"
+ },
+ "0x0831a2be": {
+  "address": "0x0831a2be",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x0831a282 (span 70) dies in gen_band descent -- Unsupported: undecodable at 0x0831a2a0 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+  "unit": "0x0831a282",
+  "unit_span": 70,
+  "error": "gen_band.Unsupported: undecodable at 0x0831a2a0"
+ },
+ "0x0831f040": {
+  "address": "0x0831f040",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x0831ee86 (span 450) dies in gen_band descent -- Unsupported: undecodable at 0x0831ee98 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+  "unit": "0x0831ee86",
+  "unit_span": 450,
+  "error": "gen_band.Unsupported: undecodable at 0x0831ee98"
+ },
+ "0x0832121a": {
+  "address": "0x0832121a",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x083210ea (span 492) dies in gen_band descent -- Unsupported: undecodable at 0x0832118c -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0832.S) stands.",
+  "unit": "0x083210ea",
+  "unit_span": 492,
+  "error": "gen_band.Unsupported: undecodable at 0x0832118c"
+ },
+ "0x08333834": {
+  "address": "0x08333834",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x083326d4 (span 4452) dies in gen_band descent -- Unsupported: undecodable at 0x08332836 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0833.S) stands.",
+  "unit": "0x083326d4",
+  "unit_span": 4452,
+  "error": "gen_band.Unsupported: undecodable at 0x08332836"
+ },
+ "0x083411fe": {
+  "address": "0x083411fe",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x083411d0 (span 52) dies in gen_band descent -- Unsupported: undecodable at 0x083411ea -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0834.S) stands.",
+  "unit": "0x083411d0",
+  "unit_span": 52,
+  "error": "gen_band.Unsupported: undecodable at 0x083411ea"
+ },
+ "0x0831c2c4": {
+  "address": "0x0831c2c4",
+  "task": "EW",
+  "verdict": "stays asm: no coherent unit extent exists. The scanned unit start 0x0831bc3e is itself an interior point of the Task DQ unit 0x0831bbaa; fresh EW decode from it dies into data at +4 (push {r0, r1, lr}; lsrs r5, r0, #0x20), and the row's own region decodes as data around it (udf/svc patterns at 0x0831c2b2..0x0831c2be; the row's push {lr} is followed by incoherent flow). Task DQ's finding stands on fresh decode: a chain of small fragments in table space, not one function extent. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands."
+ },
+ "0x081cad0c": {
+  "address": "0x081cad0c",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x081caadc begins lsl.w r2, r1, #1 (mid-body, no prologue), and the row itself is a flag-consuming conditional tail (orrs.w; it eq; bxeq lr) whose governing cmp lives in the preceding body. The row lies inside the byte-identical assembly source src/unassigned/cluster_081c8000.S, which stands; it is not a function entry."
+ },
+ "0x08306678": {
+  "address": "0x08306678",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x08305484 begins movs r2, #0xa (no prologue) 4,610 bytes before the row, and the row itself is a register-rotation tail (mov r3, r2; mov r2, r1; mov r1, r0) of a preceding body. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x08306788": {
+  "address": "0x08306788",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08306784 is a b.w veneer (to 0x0830668c), not a prologue; the row is the same register-rotation tail as 0x08306678. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830ac14": {
+  "address": "0x0830ac14",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830aa74 begins cmp r0, r0 (data-pattern decode, upper-flash table region), and the row's own push is followed by lsrs r4, r4, #0x20 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830acfa": {
+  "address": "0x0830acfa",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830acd4 decodes as lsls r0, r0, #0x10 twice (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830ad1a": {
+  "address": "0x0830ad1a",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x0830ad10's region is an r0-shift data pattern (lsls r0, r0, #0x10 repeated; lsrs r0, r0, #0x20) and the row sits inside it. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830c498": {
+  "address": "0x0830c498",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the 0x0830c488 region decodes incoherently as code (str r0, [r0, #0x30] repeated, movs r0, r0, str r0, [r0, r0]) -- a data field; this row is one of three staggered suffix rows (with 0x0830c4a0, 0x0830c4ae) sharing its end 0x0830c4b6. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830c4a0": {
+  "address": "0x0830c4a0",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: staggered suffix row of the 0x0830c488 data field (see 0x0830c498); its bytes repeat the field's str r0, [r0, #0x30] / ldr r4, [r5, #0x34] pattern verbatim. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830c4ae": {
+  "address": "0x0830c4ae",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: staggered suffix row of the 0x0830c488 data field (see 0x0830c498); the row decodes as movs r0, r0 inside it. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830e48c": {
+  "address": "0x0830e48c",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830e486 begins ldr r5, [pc, #0] (mid-body literal load, no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830e848": {
+  "address": "0x0830e848",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830e83e decodes as cmp r0, r0 (data pattern) and the row itself as ldrsb r0, [r0, r4] (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830e856": {
+  "address": "0x0830e856",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary is the fragment row 0x0830e848 itself, which decodes as data (see its entry); no function start exists between them. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830f6f0": {
+  "address": "0x0830f6f0",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830f63c begins tst r0, r0 (data pattern); the row's push is followed by lsrs r7, r3, #0x20 -- the push is a data-pattern false positive (Task DQ class). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x0830f7a4": {
+  "address": "0x0830f7a4",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: its scanned unit start is the previous row 0x0830f6f0, whose push is a data-pattern false positive (see its entry). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry."
+ },
+ "0x083101f6": {
+  "address": "0x083101f6",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x0830ff98's region decodes as data (adds r5, #2; asrs/lsls r0-pattern chains; movs r1, r1 repeats). The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry."
+ },
+ "0x083117ec": {
+  "address": "0x083117ec",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083117c6 and the row itself share one data-pattern decode (asrs r0, r0; cmp r3, #0x54; str r3, [r0, r1]) -- one data field on both sides of the boundary. The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry."
+ },
+ "0x083175be": {
+  "address": "0x083175be",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083172dc begins lsrs r0, r0, #0x20 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry."
+ },
+ "0x083179e6": {
+  "address": "0x083179e6",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083179da begins asrs r0, r0, #0x20 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry."
+ },
+ "0x08320bae": {
+  "address": "0x08320bae",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08320822 begins adr r0, #0x160 (mid-body, no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x08322304": {
+  "address": "0x08322304",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x083222fe's region decodes as data (lsls r4, r0, #0x14; movs r1, r0; a NEON vhadd.u8 decode at +4). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x08322306": {
+  "address": "0x08322306",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the row begins 2 bytes after 0x08322304 inside the same data field (see its entry); it decodes as lsls r3, r0, #0x1c within it. The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x083241f8": {
+  "address": "0x083241f8",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08322f34 begins movs r0, r0 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x0832925a": {
+  "address": "0x0832925a",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083291ee begins asrs r0, r0 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x0832c318": {
+  "address": "0x0832c318",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x0832c258's region decodes as data (adds r5, #2; movs r5, r0 repeats; stm r2!, {r0, r2, r7}). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x0832cf10": {
+  "address": "0x0832cf10",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x0832c388 begins str r0, [r0, #0x20] (no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x0832e538": {
+  "address": "0x0832e538",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x0832de2c begins adds r5, #2 (no prologue); the row itself decodes as lsls r0, r0, #4; movs r0, r0 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x0832f6c0": {
+  "address": "0x0832f6c0",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0832f274 begins strb r0, [r0, #0xc] (mid-body, no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry."
+ },
+ "0x08330a98": {
+  "address": "0x08330a98",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08330822 begins lsrs r3, r5, #0x20 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0833.S, which stands; it is not a function entry."
+ },
+ "0x08340384": {
+  "address": "0x08340384",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x083402ce begins lsls r1, r0, #0xc (no prologue); the row decodes as lsrs/movs r0, r0 data patterns. The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08340850": {
+  "address": "0x08340850",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08340820 begins lsls r7, r7, #0xb (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08341b74": {
+  "address": "0x08341b74",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x08341b50's region decodes as data (adds r5, #imm chains; movs r1, r1 repeats; a NEON vhadd.u8 decode at 0x08341b66). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08341e0e": {
+  "address": "0x08341e0e",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the row is one of five staggered suffix rows (0x08341e0e..0x08341e16, common end 0x08341e2c) inside a repeating halfword field -- from the enclosing row 0x08341dfc the bytes decode as subs r7, #0x3f eleven times in a row. Table data, not code. The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08341e10": {
+  "address": "0x08341e10",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08341e12": {
+  "address": "0x08341e12",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08341e14": {
+  "address": "0x08341e14",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x08341e16": {
+  "address": "0x08341e16",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x083421e4": {
+  "address": "0x083421e4",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08342046 decodes as a NEON vrhadd.u16 (data region), and the row itself as lsls r1, r0, #4; movs r0, r0 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ },
+ "0x083421fc": {
+  "address": "0x083421fc",
+  "task": "EW",
+  "verdict": "stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary is the fragment row 0x083421e4 itself (data decode; see its entry) -- the same data-region cluster. The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry."
+ }
+}

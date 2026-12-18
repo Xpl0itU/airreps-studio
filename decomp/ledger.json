@@ -497,7 +497,13 @@
   "name": null,
   "size": 8,
   "source": "src/unassigned/cluster_081c8000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x081caadc begins lsl.w r2, r1, #1 (mid-body, no prologue), and the row itself is a flag-consuming conditional tail (orrs.w; it eq; bxeq lr) whose governing cmp lives in the preceding body. The row lies inside the byte-identical assembly source src/unassigned/cluster_081c8000.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x081cad98": {
   "address": 136097176,
@@ -13707,8 +13713,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (3 specs, frame-poke conversion): bespoke 2/2 zero failures (one spec deduped), fresh 23/29 vs band-era CQ 26/29 (shortfall -3, callee-treatment class)",
-   "by": "Task EV",
+   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 23/29, zero failures; band-era CQ best-known 26/29 stands). The uncovered cluster (0x081e140e..0x081e1442, 0x081e16aa) is a peripheral-init path whose blocks poll bare hardware status words in tight loops (e.g. ldr r1, [r3]; cmp r1, #0x101; bne self at 0x081e143c) -- exiting them needs an environment model that mutates a literal-addressed status word mid-loop; no callee call exists inside the loops to hang a completion model on, and no such model exists in the current chain.",
+   "by": "Task EW",
    "date": "2026-12-18"
   }
  },
@@ -33860,9 +33866,10 @@
   "source": "src/unassigned/cluster_08200000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (32 specs, frame-poke conversion): bespoke 31/31 zero failures, fresh 82/85 vs band-era CQ 83/85 (shortfall -1, the callee-treatment class). Residual 3 blocks gated on a multi-callee return choreography around ext_0820c214's six sites; an all-nonzero c214 hand sequence compared clean but reached none of the three (ext_08221b84 / ext_0821e998 / ext_08309260 values feed the branches and the loop bound) -- named ceiling",
-   "by": "Task EV",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082016fc__082016fc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
    "date": "2026-12-18"
   }
  },
@@ -45480,7 +45487,13 @@
   "name": null,
   "size": 14,
   "source": "src/unassigned/cluster_08218000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: the row is not a standalone body. Fresh EW run at its own span (14 B, covering the sibling row 0x08218500 at +8) reproduces Task DQ's finding exactly: std FAIL (case 0: r7 differs) and generic case 0 FAIL on r7 -- a second push follows at +8 inside the span and r7 is live caller state, so the bytes are mid-body code of the surrounding cluster_08218000.S body, not an ABI entry. No honest standalone extent exists.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08218500": {
   "address": 136414464,
@@ -45497,7 +45510,13 @@
   "name": null,
   "size": 6,
   "source": "src/unassigned/cluster_08218000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: same shredded unit as 0x082184f8 (this row is the +8 interior of that unit's 14-byte span). The fresh EW run of the unit FAILs on r7 at std and generic case 0 (see the 0x082184f8 entry): mid-body bytes inside cluster_08218000.S, no standalone extent.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08218508": {
   "address": 136414472,
@@ -46239,7 +46258,14 @@
   "name": null,
   "size": 6,
   "source": "src/unassigned/cluster_08218000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082194d8__082194d8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x082194e4": {
   "address": 136418532,
@@ -48273,8 +48299,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (10 specs, frame-poke conversion): bespoke 10/10 zero failures, fresh 47/52 vs band-era CQ 51/52 (shortfall -4, the callee-treatment class of RESULTS-EQ section 2). Residual blocks are deep ext_082186b8 return-sequence + seeded-memory gates",
-   "by": "Task EV",
+   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 47/52, zero failures; band-era CQ best-known 51/52 stands). The 4-block shortfall cluster (0x0821dce4, 0x0821ddc6, 0x0821de3a, 0x0821de5a, 0x0821de5e) is gated on formed-object fields: the CQ replay returns the allocator handle 0x3000cd50, outside the specs' seeded arena, and an EW HAND attempt forming its [H+0x18] chain with the gate halfword bit 1 set/clear compared clean (bespoke 12) but did not reach the cluster -- the governing gate is upstream of the allocator result, in the valid-object seed fields the CQ translation does not replay (RESULTS-EV section 3 shortfall class, concretely identified for this record).",
+   "by": "Task EW",
    "date": "2026-12-18"
   }
  },
@@ -72293,7 +72319,13 @@
   "leaf": false,
   "name": null,
   "size": 182,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): unit adjudication evidence for fragment 0x082505ac. Fresh EW run at the DQ scanned span 192: std INCONCLUSIVE (candidate did not return at case 0 where the original completed; 127 std cases completed), generic 148+96 compared with zero failures, coverage 12/18. Task DQ's INCONCLUSIVE mechanism reproduces; extent/translation not settled.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x082505ac": {
   "address": 136644012,
@@ -72310,7 +72342,13 @@
   "name": null,
   "size": 8,
   "source": "src/unassigned/cluster_08250000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: fragment of unit 0x082504f4 (unit+0xb8). The unit's fresh EW adjudication is std INCONCLUSIVE (candidate non-return at case 0) at 12/18 blocks (see its entry); no promotion path while the unit's std phase is inconclusive.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x082505b8": {
   "address": 136644024,
@@ -73289,7 +73327,13 @@
   "leaf": false,
   "name": null,
   "size": 2668,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): unit adjudication evidence for fragment 0x0825262c (the unit is a census row outside the 999 programme subset). Fresh EW full chain at span 2668: std PASS 128/128, generic 148+96 and bespoke 144 compared, zero failures; coverage 58/158 -- the historical CP/CQ figure, reproduced exactly. The word-table computed jump that made Task DQ's sim backend refuse this unit is rendered since Task DR. Stays coverage-partial: the remaining 100 blocks are the state-matrix dispatch bodies (bodies gated on state matrices the corpora do not vary).",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0825262c": {
   "address": 136652332,
@@ -73306,7 +73350,13 @@
   "name": null,
   "size": 10,
   "source": "src/unassigned/cluster_08250000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: shared tail of unit 0x08252600 (unit+0x2c). The unit's fresh EW adjudication (see its entry) is std PASS with zero failures at 58/158 blocks; promotion is per-unit and the unit is coverage-partial, so the fragment stays. Its own block lies inside the unit span.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08252710": {
   "address": 136652560,
@@ -83147,7 +83197,13 @@
   "leaf": false,
   "name": "main",
   "size": 88,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): unit adjudication evidence for fragment 0x08261b1c. Fresh EW run at the DQ scanned span 110: std INCONCLUSIVE -- 0 comparable cases (the original completes 0 of 128 seeded cases at this extent; generic corpora likewise compare 0). The printed 4/4 block figure is vacuous (no comparable case exists). Task DQ's finding reproduces: no honest extent established.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08261b1c": {
   "address": 136715036,
@@ -83168,7 +83224,13 @@
   "name": null,
   "size": 14,
   "source": "src/unassigned/cluster_08260000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: fragment of unit 0x08261abc (unit+0x60). The unit's fresh EW adjudication is INCONCLUSIVE with zero comparable cases (see its entry); nothing to promote on.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08261b2c": {
   "address": 136715052,
@@ -112266,7 +112328,14 @@
   "name": null,
   "size": 26,
   "source": "src/unassigned/cluster_08290000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082954b4__082954b4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x082954dc": {
   "address": 136926428,
@@ -112482,7 +112551,14 @@
   "name": null,
   "size": 16,
   "source": "src/unassigned/cluster_08290000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0829597c__0829597c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0829598c": {
   "address": 136927628,
@@ -113384,7 +113460,14 @@
   "name": null,
   "size": 10,
   "source": "src/unassigned/cluster_08290000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08296218__08296218.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08296228": {
   "address": 136929832,
@@ -113403,7 +113486,14 @@
   "name": null,
   "size": 10,
   "source": "src/unassigned/cluster_08290000.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08296228__08296228.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08296238": {
   "address": 136929848,
@@ -152692,8 +152782,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; NO CQ corpus obtainable: the work-tree cp_recovery candidate build trips the DZ orphan-section tripwire (candidate branches into .text.sh_asr at 0x082ec89c -- a band-era candidate source defect, not a candidate divergence). Standard chain only: std PASS, 14/19, zero failures; the marginal CQ block (+1) stays unrecovered -- named ceiling",
-   "by": "Task EV",
+   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 15/19, zero failures -- the marginal CQ block 0x082ec540 is recovered; the figure now matches the band-era CQ figure exactly). Unblocked as briefed: the band-era candidate source defect is fixed in the work tree (the four sh_* helpers in band4/band-sim/func_082ec3b8__082ec3b8.c are now always_inline, the DZ orphan-section discipline; the .text.sh_asr clone is gone), cp_recovery --dump-cases reproduces its CQ record (contributing 1, diff 21 compared, no fail), and the dump is wired into cwork/cq-cases/ with the record FP-declared (stack-window poke at SP0-0x5c). The remaining 4 blocks (0x082ec550, 0x082ec5fe, 0x082ec682, 0x082ec724) are the CQ solver's own unsteerable class: memory content at non-constant addresses / reg-reg compares with unsteerable provenance, per adjudication-cq-band4.",
+   "by": "Task EW",
    "date": "2026-12-18"
   }
  },
@@ -153313,8 +153403,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; fresh full-chain baseline 37/41 reproduced (std PASS, zero failures; no band-era CQ data). Residual 4 blocks are seeded-memory gates with unknown provenance (band-era gating) -- named ceiling",
-   "by": "Task EV",
+   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 37/41, zero failures; a --mine seed-mining sweep added 0 cases). The 4 uncovered blocks (0x082eeb8c, 0x082eebd8, 0x082eed8a, 0x082eedea) are count-residue arms of an unrolled clear routine whose lengths are computed from fields of the entry object ([r4+0x2c], [r4+0x40] chains), not from raw registers -- Task EV's seeded-memory-gate ceiling, re-confirmed by the mining sweep. Closing them needs bespoke formation of that object's field layout.",
+   "by": "Task EW",
    "date": "2026-12-18"
   }
  },
@@ -157931,7 +158021,13 @@
   "name": null,
   "size": 14,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x08305484 begins movs r2, #0xa (no prologue) 4,610 bytes before the row, and the row itself is a register-rotation tail (mov r3, r2; mov r2, r1; mov r1, r0) of a preceding body. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08306784": {
   "address": 137389956,
@@ -157962,7 +158058,13 @@
   "name": null,
   "size": 14,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08306784 is a b.w veneer (to 0x0830668c), not a prologue; the row is the same register-rotation tail as 0x08306678. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830679c": {
   "address": 137389980,
@@ -163663,7 +163765,13 @@
   "name": null,
   "size": 16,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830aa74 begins cmp r0, r0 (data-pattern decode, upper-flash table region), and the row's own push is followed by lsrs r4, r4, #0x20 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830acd4": {
   "address": 137407700,
@@ -163693,7 +163801,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830acd4 decodes as lsls r0, r0, #0x10 twice (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830ad10": {
   "address": 137407760,
@@ -163723,7 +163837,13 @@
   "name": null,
   "size": 24,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x0830ad10's region is an r0-shift data pattern (lsls r0, r0, #0x10 repeated; lsrs r0, r0, #0x20) and the row sits inside it. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830add6": {
   "address": 137407958,
@@ -164130,7 +164250,13 @@
   "name": null,
   "size": 30,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the 0x0830c488 region decodes incoherently as code (str r0, [r0, #0x30] repeated, movs r0, r0, str r0, [r0, r0]) -- a data field; this row is one of three staggered suffix rows (with 0x0830c4a0, 0x0830c4ae) sharing its end 0x0830c4b6. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830c4a0": {
   "address": 137413792,
@@ -164147,7 +164273,13 @@
   "name": null,
   "size": 22,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: staggered suffix row of the 0x0830c488 data field (see 0x0830c498); its bytes repeat the field's str r0, [r0, #0x30] / ldr r4, [r5, #0x34] pattern verbatim. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830c4ae": {
   "address": 137413806,
@@ -164165,7 +164297,13 @@
   "name": null,
   "size": 8,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: staggered suffix row of the 0x0830c488 data field (see 0x0830c498); the row decodes as movs r0, r0 inside it. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830c976": {
   "address": 137415030,
@@ -164520,7 +164658,13 @@
   "name": null,
   "size": 16,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830e486 begins ldr r5, [pc, #0] (mid-body literal load, no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830e53c": {
   "address": 137422140,
@@ -164875,7 +165019,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830e83e decodes as cmp r0, r0 (data pattern) and the row itself as ldrsb r0, [r0, r4] (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830e856": {
   "address": 137422934,
@@ -164892,7 +165042,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary is the fragment row 0x0830e848 itself, which decodes as data (see its entry); no function start exists between them. The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830e85c": {
   "address": 137422940,
@@ -165469,7 +165625,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0830f63c begins tst r0, r0 (data pattern); the row's push is followed by lsrs r7, r3, #0x20 -- the push is a data-pattern false positive (Task DQ class). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830f7a4": {
   "address": 137426852,
@@ -165486,7 +165648,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0830.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: its scanned unit start is the previous row 0x0830f6f0, whose push is a data-pattern false positive (see its entry). The row lies inside the byte-identical assembly source src/bt/lc/lc_0830.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0830f7b0": {
   "address": 137426864,
@@ -166401,7 +166569,13 @@
   "name": null,
   "size": 8,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x0830ff98's region decodes as data (adds r5, #2; asrs/lsls r0-pattern chains; movs r1, r1 repeats). The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x083104b8": {
   "address": 137430200,
@@ -167680,7 +167854,13 @@
   "name": null,
   "size": 24,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083117c6 and the row itself share one data-pattern decode (asrs r0, r0; cmp r3, #0x54; str r3, [r0, r1]) -- one data field on both sides of the boundary. The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08311802": {
   "address": 137435138,
@@ -171914,7 +172094,13 @@
   "name": null,
   "size": 14,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x08315b08 (span 308) dies in gen_band descent -- Unsupported: undecodable at 0x08315b32 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08315da4": {
   "address": 137452964,
@@ -172503,7 +172689,13 @@
   "name": null,
   "size": 10,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083172dc begins lsrs r0, r0, #0x20 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08317620": {
   "address": 137459232,
@@ -172793,7 +172985,13 @@
   "name": null,
   "size": 26,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083179da begins asrs r0, r0, #0x20 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0831.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08317fda": {
   "address": 137461722,
@@ -172923,7 +173121,13 @@
   "leaf": true,
   "name": null,
   "size": 1566,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): unit adjudication evidence for fragment 0x08318558. Fresh EW run at span 1566: std INCONCLUSIVE -- candidate fault (invalid instruction) at case 0 where the original completed; generic case 0 fails the same way. Task DQ's INCONCLUSIVE mechanism reproduces exactly; extent not settled.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08318558": {
   "address": 137463128,
@@ -172940,7 +173144,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: fragment of unit 0x0831841a (unit+0x13e). The unit's fresh EW adjudication is INCONCLUSIVE (candidate fault at case 0; see its entry).",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08318974": {
   "address": 137464180,
@@ -173102,7 +173312,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x08319af2 (span 580) dies in gen_band descent -- Unsupported: undecodable at 0x08319afc -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08319dc6": {
   "address": 137469382,
@@ -173171,7 +173387,13 @@
   "name": null,
   "size": 10,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x0831a282 (span 70) dies in gen_band descent -- Unsupported: undecodable at 0x0831a2a0 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0831a90c": {
   "address": 137472268,
@@ -173360,7 +173582,13 @@
   "name": null,
   "size": 30,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. The scanned unit start 0x0831bc3e is itself an interior point of the Task DQ unit 0x0831bbaa; fresh EW decode from it dies into data at +4 (push {r0, r1, lr}; lsrs r5, r0, #0x20), and the row's own region decodes as data around it (udf/svc patterns at 0x0831c2b2..0x0831c2be; the row's push {lr} is followed by incoherent flow). Task DQ's finding stands on fresh decode: a chain of small fragments in table space, not one function extent. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0831c3a0": {
   "address": 137479072,
@@ -173559,7 +173787,13 @@
   "name": null,
   "size": 8,
   "source": "src/bt/lc/lc_0831.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x0831ee86 (span 450) dies in gen_band descent -- Unsupported: undecodable at 0x0831ee98 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0831.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0831f06a": {
   "address": 137490538,
@@ -173706,7 +173940,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08320822 begins adr r0, #0x160 (mid-body, no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08320d56": {
   "address": 137497942,
@@ -173775,7 +174015,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x083210ea (span 492) dies in gen_band descent -- Unsupported: undecodable at 0x0832118c -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0832.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x083216aa": {
   "address": 137500330,
@@ -174273,7 +174519,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x083222fe's region decodes as data (lsls r4, r0, #0x14; movs r1, r0; a NEON vhadd.u8 decode at +4). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08322306": {
   "address": 137503494,
@@ -174290,7 +174542,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the row begins 2 bytes after 0x08322304 inside the same data field (see its entry); it decodes as lsls r3, r0, #0x1c within it. The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08322308": {
   "address": 137503496,
@@ -174470,7 +174728,13 @@
   "name": null,
   "size": 14,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08322f34 begins movs r0, r0 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08324208": {
   "address": 137511432,
@@ -174617,7 +174881,13 @@
   "name": null,
   "size": 14,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x083291ee begins asrs r0, r0 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08329266": {
   "address": 137532006,
@@ -178314,7 +178584,13 @@
   "name": null,
   "size": 30,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x0832c258's region decodes as data (adds r5, #2; movs r5, r0 repeats; stm r2!, {r0, r2, r7}). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0832c388": {
   "address": 137544584,
@@ -178812,7 +179088,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x0832c388 begins str r0, [r0, #0x20] (no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0832d054": {
   "address": 137547860,
@@ -179934,7 +180216,13 @@
   "name": null,
   "size": 16,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x0832de2c begins adds r5, #2 (no prologue); the row itself decodes as lsls r0, r0, #4; movs r0, r0 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0832e65c": {
   "address": 137553500,
@@ -180406,7 +180694,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0832.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x0832f274 begins strb r0, [r0, #0xc] (mid-body, no prologue). The row lies inside the byte-identical assembly source src/bt/lc/lc_0832.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x0832f950": {
   "address": 137558352,
@@ -180903,7 +181197,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0833.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08330822 begins lsrs r3, r5, #0x20 (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0833.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08330e7e": {
   "address": 137563774,
@@ -181167,7 +181467,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0833.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x083326d4 (span 4452) dies in gen_band descent -- Unsupported: undecodable at 0x08332836 -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0833.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08333e68": {
   "address": 137576040,
@@ -186732,7 +187038,13 @@
   "name": null,
   "size": 8,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the recorded enclosing row 0x083402ce begins lsls r1, r0, #0xc (no prologue); the row decodes as lsrs/movs r0, r0 data patterns. The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x083403f2": {
   "address": 137626610,
@@ -186815,7 +187127,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08340820 begins lsls r7, r7, #0xb (data-pattern decode). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08340b6c": {
   "address": 137628524,
@@ -186962,7 +187280,13 @@
   "name": null,
   "size": 6,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no coherent unit extent exists. Fresh EW adjudication attempt of the scanned unit 0x083411d0 (span 52) dies in gen_band descent -- Unsupported: undecodable at 0x083411ea -- reproducing Task DQ's finding at the identical address: the unit span contains data bytes (literal/table space), so neither the unit nor this fragment row is a C-convertible body. The byte-identical assembly source (src/bt/lc/lc_0834.S) stands.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341446": {
   "address": 137630790,
@@ -187057,7 +187381,13 @@
   "name": null,
   "size": 14,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the enclosing row 0x08341b50's region decodes as data (adds r5, #imm chains; movs r1, r1 repeats; a NEON vhadd.u8 decode at 0x08341b66). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341c5c": {
   "address": 137632860,
@@ -187295,7 +187625,13 @@
   "name": null,
   "size": 30,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Fresh EW decode: the row is one of five staggered suffix rows (0x08341e0e..0x08341e16, common end 0x08341e2c) inside a repeating halfword field -- from the enclosing row 0x08341dfc the bytes decode as subs r7, #0x3f eleven times in a row. Table data, not code. The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341e10": {
   "address": 137633296,
@@ -187312,7 +187648,13 @@
   "name": null,
   "size": 28,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341e12": {
   "address": 137633298,
@@ -187329,7 +187671,13 @@
   "name": null,
   "size": 26,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341e14": {
   "address": 137633300,
@@ -187346,7 +187694,13 @@
   "name": null,
   "size": 24,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341e16": {
   "address": 137633302,
@@ -187363,7 +187717,13 @@
   "name": null,
   "size": 22,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. No Task DQ entry (DP-deferred). Staggered suffix row of the 0x08341dfc halfword field (see 0x08341e0e). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08341fc8": {
   "address": 137633736,
@@ -187432,7 +187792,13 @@
   "name": null,
   "size": 4,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary 0x08342046 decodes as a NEON vrhadd.u16 (data region), and the row itself as lsls r1, r0, #4; movs r0, r0 (data pattern). The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x083421fc": {
   "address": 137634300,
@@ -187449,7 +187815,13 @@
   "name": null,
   "size": 8,
   "source": "src/bt/lc/lc_0834.S",
-  "tier": "byte-identical-recompiled"
+  "tier": "byte-identical-recompiled",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task EW (2026-12-18): stays asm: no C-convertible extent exists. Fresh EW decode: the preceding boundary is the fragment row 0x083421e4 itself (data decode; see its entry) -- the same data-region cluster. The row lies inside the byte-identical assembly source src/bt/lc/lc_0834.S, which stands; it is not a function entry.",
+   "by": "Task EW",
+   "date": "2026-12-18"
+  }
  },
  "0x08342202": {
   "address": 137634306,

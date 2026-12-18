@@ -922,6 +922,145 @@ def _cases_082e14f8():
 HAND["0x082e14f8"] = _cases_082e14f8
 
 
+# ------------------------------------------------- Task EW
+# Queue 1 (the 57 unattempted fragments): the enclosing
+# units DQ's prologue scan established are re-adjudicated
+# on the current chain at DQ's scanned spans (the ledger
+# rows are the shredded fragments themselves, so the unit
+# spans override them here, Task ES precedent). The unit
+# verdicts land in adjudication-ew.json under the unit
+# addresses; the fragment verdicts are composed from them
+# in adjudication-ew.json by the parent merge.
+vdz.SPAN["0x082504f4"] = 192    # DQ scan span (ledger 182)
+vdz.SPAN["0x08261abc"] = 110    # DQ scan span (ledger 88)
+vdz.SPAN["0x08315b08"] = 308    # DQ scan span (ledger 42)
+vdz.SPAN["0x08319af2"] = 580    # DQ scan span (ledger 16)
+vdz.SPAN["0x0831a282"] = 70     # DQ scan span (ledger 30)
+vdz.SPAN["0x0831ee86"] = 450    # DQ scan span (ledger 18)
+vdz.SPAN["0x083326d4"] = 4452   # DQ scan span (ledger 300)
+vdz.SPAN["0x083411d0"] = 52     # DQ scan span (ledger 26)
+# Queue 2 (EV section 4 cheapest closures): 0x082ec3b8's
+# CQ dump was unblocked by fixing the band-era candidate
+# source in the work tree (the four sh_* helpers are now
+# always_inline -- the DZ orphan-section discipline; the
+# .text.sh_asr clone at 0x082ec89c is gone and
+# cp_recovery reproduces its CQ record exactly:
+# contributing 1, diff 21 compared, no fail). The dumped
+# spec carries a stack-window poke at SP0-0x5c, so the
+# record joins FP_RECORDS (Task ES section 1.3 class);
+# its builder already exists via EV_RECORDS.
+FP_RECORDS.add("0x082ec3b8")
+
+
+def _cases_082016fc():
+    """0x082016fc (span 1558, EV 82/85): the 3 residual
+    blocks hang off ext_0820c214 return values at three
+    late probe sites (gates read off the listing):
+      - 0x08201cbe: the probe at 0x08201cb8 returns 0
+        (cbnz falls through);
+      - 0x08201cf4: the probe at 0x08201cb8 returns
+        nonzero (to 0x08201cdc) and the next probe at
+        0x08201ce8 returns 0 (cmp/bne falls through);
+      - 0x08201850: the table-loop probe at 0x0820184a
+        returns nonzero (cbz falls through).
+    The CQ corpus's plans are constant per target, so
+    they cannot express a single 0 inside a found-chain.
+    These cases clone a translated CQ case whose plan
+    is ext_0820c214 := 1 (the found-chain walk) and give
+    that one target a sequence: L ones, a single 0, then
+    ones again (the trailing ones keep the chain on the
+    found path to a clean exit). L sweeps the position
+    of the 0 across the probe chain.
+    """
+    import copy
+    base, best = None, -1
+    for c in _cq_cases("0x082016fc"):
+        seq = (c.get("call_model") or {}).get(0x0820C214) or []
+        pre = 0
+        for v in seq:
+            if v == 1:
+                pre += 1
+            else:
+                break
+        if pre > best:
+            base, best = c, pre
+    if base is None:
+        return []
+    out = []
+    for i, L in enumerate(list(range(2, 29)) + list(range(29, 45))):
+        c = copy.deepcopy(base)
+        cm = dict(c["call_model"])
+        cm[0x0820C214] = [1] * L + [0] + [1] * 40
+        c["call_model"] = cm
+        c["case"] = 41000 + i
+        out.append(c)
+    # Second sweep (EW): the 0x08201850 table-loop block
+    # sits in the NOT-FOUND handler of the probe at
+    # 0x082017f6. The handler forms its loop bound r5
+    # from ext_081ff2dc's return (0x08201826/28); under
+    # the stub model that return is 0, the loop test
+    # cmp r4, r5 exits at once, and the loop's own
+    # ext_0820c214 call at 0x0820184a never happens.
+    # Same single-0 sweep with ext_081ff2dc := 1
+    # throughout: when the 0 lands on the 0x082017f6
+    # probe, the loop runs with bound 1 and its probe
+    # (trailing ones) returns nonzero into 0x08201850.
+    for i, L in enumerate(list(range(2, 29)) + list(range(29, 45))):
+        c = copy.deepcopy(base)
+        cm = dict(c["call_model"])
+        cm[0x0820C214] = [1] * L + [0] + [1] * 40
+        cm[0x081FF2DC] = [1]
+        c["call_model"] = cm
+        c["case"] = 42000 + i
+        out.append(c)
+    return out
+
+
+HAND["0x082016fc"] = _cases_082016fc
+
+
+def _cases_0821da10():
+    """0x0821da10 (span 1130, EV 47/52; band-era CQ
+    51/52): the 4-block shortfall cluster is gated on
+    the ext_082186b8 allocator result's object chain:
+    0x0821de3a needs the cbnz at 0x0821ddd8 (r4 = an
+    allocator result) taken; 0x0821de5a / 0x0821ddc6
+    are ext_08222100 calls gated on bit 1 of the
+    halfword at [[obj+0x18]+0x10]. The CQ replay
+    returns the formed handle 0x3000cd50 for the
+    allocator, but that address sits OUTSIDE the
+    specs' seeded scratch arena (the 1,616-byte poke
+    at 0x3000c000 ends at 0x3000c650), so its fields
+    read as demand-seeded zeros in this chain -- the
+    callee-treatment shortfall of RESULTS-EV section 3,
+    concretely. These clones of CQ case 30000 add the
+    missing chain: [H+0x18] := H2 with the gate
+    halfword at [H2+0x10] bit 1 set (de5a variant) or
+    clear (de5e variant).
+    """
+    import copy
+    base = None
+    for c in _cq_cases("0x0821da10"):
+        if c["case"] == 30000:
+            base = c
+            break
+    if base is None:
+        return []
+    H, H2 = 0x3000CD50, 0x3000D000
+    out = []
+    for i, hw in enumerate((0x0002, 0x0000)):
+        c = copy.deepcopy(base)
+        pokes = dict(c.get("pokes") or {})
+        pokes[H + 0x18] = struct.pack("<I", H2)
+        pokes[H2 + 0x10] = struct.pack("<H", hw)
+        c["pokes"] = pokes
+        c["case"] = 43000 + i
+        out.append(c)
+    return out
+
+
+HAND["0x0821da10"] = _cases_0821da10
+
 # Task EV note: 0x082016fc's 3 residual blocks were
 # attempted with an all-nonzero ext_0820c214 return
 # sequence (the band-era gating names that callee at
