@@ -298,6 +298,10 @@ export async function dumpFlashRegion(
         )
       : await race.request(frame, matchReply, pageTimeoutMs);
 
+    if (options.signal?.aborted) {
+      throw new Error("Firmware dump cancelled.");
+    }
+
     if (resp.payload.length !== 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
       const statusStr =

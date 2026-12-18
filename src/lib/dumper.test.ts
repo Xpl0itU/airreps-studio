@@ -201,6 +201,23 @@ describe("firmware dumper", () => {
     await expect(partnerDump).rejects.toThrow(/right chip.*0x400000.*0xFD.*4 MB/i);
     await race.close();
   });
+
+  it("rejects with cancellation when aborted while the final page read is in flight", async () => {
+    const transport = new ScriptedTransport();
+    const race = new RaceClient(transport);
+    const controller = new AbortController();
+
+    const dump = dumpFlashRegion(race, 0x1000, 256, {
+      signal: controller.signal,
+      onProgress: () => {},
+    });
+    await flush();
+    controller.abort();
+    transport.deliver(pageFrame(0x1000, 0x55));
+
+    await expect(dump).rejects.toThrow(/cancelled/i);
+    await race.close();
+  });
 });
 
 describe("dual-cup H25 dump planning and filenames", () => {

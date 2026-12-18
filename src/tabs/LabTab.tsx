@@ -738,6 +738,9 @@ function FirmwareDumper() {
             ),
         });
         const fileName = dumpFileName(step.target);
+        if (ctrl.signal.aborted) {
+          throw new Error("Firmware dump cancelled.");
+        }
         files.push({
           bytes,
           fileName,
