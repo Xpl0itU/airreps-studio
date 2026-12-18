@@ -328,6 +328,7 @@ describe("evaluateMaxLayout", () => {
       "header-identity",
     );
     expect(failed(reading({}, { module: "AB1562AE" }))).toContain("header-identity");
+    expect(failed(reading({}, { module: "AB1561MX" }))).toContain("header-identity");
     // The headset must report the same version the header carries.
     expect(failed(reading(), "152.6.23.47")).toContain("header-identity");
     expect(failed(reading(), null)).toContain("header-identity");
@@ -437,6 +438,10 @@ describe("who sees the tester path", () => {
     expect(isOfficialMaxOverrideCandidate({ ...base, project: "H22" })).toBe(false);
     expect(isOfficialMaxOverrideCandidate({ ...base, module: "AB1562AE" })).toBe(false);
     expect(isOfficialMaxOverrideCandidate({ ...base, module: null })).toBe(false);
+    for (const target of [H23_OFFICIAL_50, H23_IOS27_CANDIDATE]) {
+      expect(isOfficialMaxOverrideCandidate({ ...base, module: "AB1561MX" }, target)).toBe(false);
+      expect(isOfficialMaxOverrideCandidate({ ...base, module: "AB1561M_board" }, target)).toBe(true);
+    }
     for (const v of ["152.6.23.45", "152.6.23.49", "152.6.23.50", "152.6.23.4", null]) {
       expect(isOfficialMaxOverrideCandidate({ ...base, firmwareVersion: v })).toBe(false);
     }
@@ -561,8 +566,8 @@ function fakeRace(flash: Map<number, Uint8Array>) {
         const page = new Uint8Array(256).fill(0xff);
         if (region !== undefined) page.set(flash.get(region)!.subarray(addr - region, addr - region + 256));
         const out = new Uint8Array(8 + 256);
-        out.set([0, 0, 1], 0);
-        new DataView(out.buffer).setUint32(3, addr, true);
+        out.set([0, 0, 0, addr === 0 ? 0xc7 : 0xea]);
+        new DataView(out.buffer).setUint32(4, addr, true);
         out.set(page, 8);
         reply = frame(cmd, RACE_TYPE_RESPONSE, out);
       } else if (cmd === RACE_CMD.FOTA_START) {
@@ -605,6 +610,27 @@ describe("H22 read-only diagnostic", () => {
       { firmwareVersion: "152.6.22.130" }, { firmwareVersion: null },
       { fotaCompany: "H23_cc pro max" }, { fotaModule: "AB1562AE" }, { fotaModule: null },
     ]) expect(wantsH22Layout(search, { ...info, ...delta })).toBe(false);
+  });
+
+  it.each([31, 33])("checks H22 build %i without adding an install target", async (build) => {
+    const version = `152.6.22.${build}`;
+    expect(wantsH22Layout(search, { ...info, firmwareVersion: version })).toBe(true);
+    expect(maxTesterTargetFromUrl(search)).toBeNull();
+    const check = async (size: number, headerBuild = build) => {
+      const { race, sent } = fakeRace(new Map([
+        [0, bootPage()], [MAX_IMAGE_HEADER_ADDR, imageHeader({
+          company: info.fotaCompany, version: [152, 6, 22, headerBuild],
+          records: DEFAULT_RECORDS.map((r) => r.id === 2 ? { ...r, size } : r),
+        })],
+      ]));
+      const summary = await inspectH22Layout(race, version);
+      expect(sent).toEqual([...Array(32).fill(RACE_CMD.STORAGE_PAGE_READ), RACE_CMD.FOTA_PARTITION_INFO]);
+      return summary;
+    };
+    expect(await check(0x11d300)).toMatchObject({ ok: true, target: `h22-${version}-layout` });
+    expect((await check(0)).ok).toBe(false);
+    expect((await check(0x11e001)).ok).toBe(false);
+    expect((await check(0x11d608, 131)).ok).toBe(false);
   });
 
   it("only reads two pages of metadata and the live staging partition, then validates the report", async () => {

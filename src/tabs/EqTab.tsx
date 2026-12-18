@@ -29,7 +29,12 @@ import {
 } from "../lib/peq";
 import { Button, Card, Modal, RangeSlider, Segmented, Switch, type SegOption } from "../components/ui";
 import { EqGraph, MiniCurve, VerticalFader } from "../components/EqGraph";
+import { rankPresetsByMatch } from "../lib/eqMatch";
 import { SoundCheckCard } from "../components/SoundCheckCard";
+import { PersonalTuningCard, usePersonalTuning } from "../components/PersonalTuningCard";
+import { FindMySoundCard } from "../components/FindMySoundCard";
+import { applyTuningLayer } from "../lib/personalTuning";
+import { stableDeviceKey } from "../lib/deviceKey";
 import { RamOnlyNote } from "../components/BluetrumExtras";
 import { clamp, copyText, cx, formatDb, formatHz, readStore, writeStore } from "../util";
 import { errorMessage } from "../session";
@@ -122,7 +127,19 @@ export function EqTab() {
     writeStore(STORE_KEY, JSON.stringify({ name, bands }));
   }, [name, bands]);
 
-  const signature = useMemo(() => JSON.stringify(bands), [bands]);
+  // Personal Tuning: a per-device boost layer summed into whatever curve is picked.
+  // Address, then serial (shared rule); null keeps the tuning for this session only.
+  const deviceId = useMemo(() => (session ? stableDeviceKey(session) : null), [session]);
+  const tuningScope = String(session?.id ?? "none");
+  const [tuning, setTuning, tuningPersisted] = usePersonalTuning(deviceId, tuningScope);
+  const layerActive = Boolean(tuning?.enabled && tuning.amount > 0);
+  /** What actually goes to the earbuds: the picked curve plus the personal layer. */
+  const appliedBands = useMemo(
+    () => (tuning && layerActive ? applyTuningLayer(bands, tuning.curve, tuning.amount) : bands),
+    [bands, tuning, layerActive],
+  );
+
+  const signature = useMemo(() => JSON.stringify(appliedBands), [appliedBands]);
 
   const setBands = useCallback((updater: (b: EqBand[]) => EqBand[], nextName?: string) => {
     setState((s) => ({
@@ -148,7 +165,7 @@ export function EqTab() {
             if (!canApply) throw new Error(t("eq.hlCustomUnsupportedTitle"));
             try {
               // Like StarFun, send only the parameter types the earbuds listed in C0 92.
-              await s.hl.applyCustomEqGains(bands, { paramTypes: hlCaps?.paramTypes });
+              await s.hl.applyCustomEqGains(appliedBands, { paramTypes: hlCaps?.paramTypes });
             } catch (e) {
               // Unanswered: pause live preview rather than failing again on every change.
               if (isHuilianTimeout(e)) {
@@ -160,10 +177,10 @@ export function EqTab() {
             return true;
           }
           if (s.chipset === "bluetrum") {
-            await s.bt.applyLiveEq(bands);
+            await s.bt.applyLiveEq(appliedBands);
             return true;
           }
-          return asYfy(s).peq.applyRealtime(bands);
+          return asYfy(s).peq.applyRealtime(appliedBands);
         },
         {
           errorTitle: t("eq.liveFailed"),
@@ -173,7 +190,7 @@ export function EqTab() {
       if (ok) setLastApplied(`${session?.id ?? "none"}:${sig}`);
       else if (ok === false) toast({ tone: "warning", title: t("eq.rejectedCurve") });
     },
-    [act, bands, canApply, hlCaps, session?.id, signature, toast, t]
+    [act, appliedBands, canApply, hlCaps, session?.id, signature, toast, t]
   );
 
   // Auto-apply while "Live" is on.
@@ -198,8 +215,18 @@ export function EqTab() {
     []
   );
 
+  // Best match: presets ranked by shape similarity to the current curve (level offset ignored).
+  const bestMatches = useMemo(
+    () => rankPresetsByMatch(bands, CURATED_PRESETS, { exclude: (p) => p.name === name }).slice(0, 3),
+    [bands, name]
+  );
+  const matchById = useMemo(
+    () => new Map(bestMatches.map((m) => [m.preset.id, m.percent])),
+    [bestMatches]
+  );
+
   const shareCode = useMemo(() => encodeEqShareCode(bands, name.replace(/ \(edited\)$/, "")), [bands, name]);
-  const peak = Math.max(...bands.filter((b) => b.enabled).map((b) => b.gain), 0);
+  const peak = Math.max(...appliedBands.filter((b) => b.enabled).map((b) => b.gain), 0);
   const band = bands[selected];
   const hwCount = session?.chipset === "yfy" ? session.settings.eqPresetCount : 0;
   const hwIndex = session?.chipset === "yfy" ? session.settings.eqPresetIndex : 0;
@@ -236,6 +263,11 @@ export function EqTab() {
             <span className={cx("badge", peak > 6 ? "badge-warn" : "")} title={t("eq.peakTitle")}>
               {t("eq.peak", { val: formatDb(peak) })}
             </span>
+            {layerActive && (
+              <span className="badge badge-teal" title={t("tuning.badgeTitle")}>
+                {t("tuning.badge")}
+              </span>
+            )}
             {canApply && (
               <span className={cx("badge", inSync ? "badge-ok" : "")}>
                 {inSync ? t("eq.onEarbuds") : t("eq.notApplied")}
@@ -361,8 +393,33 @@ export function EqTab() {
             {t("eq.resetAll")}
           </Button>
         </div>
+        <div className="mb-3 flex flex-wrap items-center gap-2" title={t("eq.bestMatchHint")}>
+          <span className="text-[12px] font-medium text-ink-2">{t("eq.bestMatch")}</span>
+          {bestMatches.map((m, i) => {
+            const keys = PRESET_LABEL_KEYS[m.preset.id];
+            return (
+              <button
+                key={m.preset.id}
+                type="button"
+                onClick={() => loadPreset(m.preset.id)}
+                className="chip !font-sans cursor-pointer hover:border-line-strong hover:text-ink"
+                aria-label={t("eq.bestMatchAria", {
+                  rank: i + 1,
+                  name: keys ? t(keys.name) : m.preset.name,
+                  pct: m.percent,
+                })}
+              >
+                <span className="text-ink">{keys ? t(keys.name) : m.preset.name}</span>
+                <span className={cx("font-mono", i === 0 ? "text-ok" : "text-ink-3")}>
+                  {t("eq.matchPct", { pct: m.percent })}
+                </span>
+              </button>
+            );
+          })}
+        </div>
         <div className="scroll-thin -mx-1 flex gap-2.5 overflow-x-auto px-1 pb-2">
           {CURATED_PRESETS.map((p) => {
+            const match = matchById.get(p.id);
             const active = name === p.name;
             const keys = PRESET_LABEL_KEYS[p.id];
             const label = keys ? t(keys.name) : p.name;
@@ -379,7 +436,14 @@ export function EqTab() {
                 title={desc}
               >
                 <MiniCurve bands={presetBands[p.id]} width={148} height={32} />
-                <span className="text-[13px] font-medium">{label}</span>
+                <span className="flex w-full items-center justify-between gap-2">
+                  <span className="text-[13px] font-medium">{label}</span>
+                  {match !== undefined && (
+                    <span className="font-mono text-[10.5px] text-ink-3">
+                      {t("eq.matchPct", { pct: match })}
+                    </span>
+                  )}
+                </span>
                 <span className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{desc}</span>
               </button>
             );
@@ -388,7 +452,28 @@ export function EqTab() {
       </div>
 
       {/* Acoustic Sound Check & Audition Lab */}
-      <SoundCheckCard bands={bands} connected={canApply} />
+      {/* Personal listening: hearing-based layer and A/B search for a personal curve */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <PersonalTuningCard
+          tuning={tuning}
+          onChange={setTuning}
+          canTest={Boolean(session)}
+          persisted={tuningPersisted}
+          // A storage-key change on the same connection (e.g. a serial write) also
+          // cancels a running test, so a result is never saved under a new scope.
+          scope={`${tuningScope}:${deviceId ?? "session"}`}
+        />
+        <FindMySoundCard
+          onSave={(b) => {
+            const n = t("fms.presetName");
+            setState({ name: n, bands: b });
+            setSelected(0);
+            toast({ tone: "success", title: t("fms.savedToast", { name: n }) });
+          }}
+        />
+      </div>
+
+      <SoundCheckCard bands={appliedBands} connected={canApply} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Earbuds */}
@@ -455,7 +540,7 @@ export function EqTab() {
             <>
               <div className="divider my-5" />
               {/* Custom and Save to Flash stay hidden until the capability read says yes. */}
-              <HuilianEqPresetPicker allowCustom={hlEq === "ready"} />
+              <HuilianEqPresetPicker allowCustom={hlEq === "ready"} bands={appliedBands} />
               <div className="eyebrow mb-2.5">{t("eq.builtInSoundPreset")}</div>
               <Segmented
                 label={t("eq.builtInSoundPreset")}
@@ -501,7 +586,7 @@ export function EqTab() {
                   "peqSave",
                   async (s) => {
                     const yfySession = asYfy(s);
-                    const res = await yfySession.peq.saveCustomSlotDetailed(slot, bands, undefined, {
+                    const res = await yfySession.peq.saveCustomSlotDetailed(slot, appliedBands, undefined, {
                       activate: true,
                     });
                     if (!res.ok) return { ...res, settings: null as YfySettings | null };

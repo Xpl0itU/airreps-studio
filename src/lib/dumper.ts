@@ -246,10 +246,22 @@ export async function dumpFlashRegion(
         // A previous page can arrive after its timeout, even across a diagnostic
         // and a later dump. Only copy a page that echoes this exact request.
         // Some errors return just a status byte. Surface those without copying data.
-        if (payload.length < 7) return payload.length > 0 && payload[0] !== 0;
-        return payload[1] === reqPayload[0] &&
-          (payload[0] !== 0 || payload[2] === 1) &&
-          new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(3, true) === addr;
+        if (payload.length < 8) return payload.length > 0 && payload[0] !== 0;
+        // The request and response differ, and the two chip families lay the
+        // header out differently — both are 8-byte headers with data at 8:
+        // AB157x (capture-proven, docs/boot-region-dossier.md §2.5): pageCount
+        // at byte 2, address LE32 at offset 3, reserved 0x00 at byte 7.
+        // AB1561M (upstream #51): two metadata bytes after storage (byte 2
+        // can be zero), address LE32 at offset 4. Accept either echo; the
+        // exact-length check below still rejects short/long pages loudly.
+        if (payload[1] !== reqPayload[0]) return false;
+        // Over-long replies (multi-page bundles, late replies to an earlier
+        // multi-page request) are not this request's page: ignore them. A
+        // short reply with a matching echo falls through so the exact-length
+        // check below rejects it loudly instead of timing out.
+        if (payload[0] === 0 && payload.length > 8 + 256) return false;
+        const respDv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+        return respDv.getUint32(3, true) === addr || respDv.getUint32(4, true) === addr;
       },
       3000,
     );
@@ -261,7 +273,9 @@ export async function dumpFlashRegion(
     // dumped page by one byte and drops its true last byte. Proven by the
     // S865 boot-region capture — see docs/boot-region-dossier.md §2.5.
     // (Upstream v1.10.3's 3af9d66 independently landed the identical parse.)
-    if (resp.payload.length < 8 + 256 || resp.payload[0] !== 0) {
+    // Upstream #51 (v1.13.0 range) tightened this to an exact-length check:
+    // one complete page, no more, no less.
+    if (resp.payload.length !== 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
       const statusStr =
         status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";

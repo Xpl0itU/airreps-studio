@@ -11,6 +11,7 @@ import {
   type RaceFrame,
   RaceStreamParser,
   buildRaceFrame,
+  buildRelayFrame,
 } from "./race";
 
 /** A transport that answers nothing by itself: the test decides what arrives and when. */
@@ -78,6 +79,24 @@ it("keeps flash contents out of logs while preserving bytes for the layout reade
 
 const PEER = { type: 5, id: 6 };
 
+it("masks page data on both links without changing transport bytes", async () => {
+  const transport = new ScriptedTransport();
+  const client = new RaceClient(transport);
+  const logs: string[] = [];
+  client.onLog((entry) => logs.push(entry.hex));
+  const page = new Uint8Array(264).fill(0x55);
+  const reply = buildRelayFrame(buildRaceFrame(RACE_CMD.STORAGE_PAGE_READ, page, RACE_TYPE_RESPONSE), PEER);
+  reply[1] = RACE_TYPE_INDICATION;
+  transport.deliver(reply);
+  const write = buildRaceFrame(RACE_CMD.STORAGE_PAGE_PROGRAM, page);
+  await client.sendRaw(write);
+  await client.sendRaw(buildRelayFrame(write, PEER));
+  expect(logs.map((s, i) => s.slice(i === 1 ? 12 : 28))).toEqual(Array(3).fill("xx".repeat(page.length)));
+  expect(transport.sent[0].payload).toEqual(page);
+  expect(transport.sent[1].payload.slice(8)).toEqual(page);
+  await client.close();
+});
+
 /** Direct NVKEY read reply: `[len LE16][data]`, with no key in it. */
 function nvReply(...data: number[]): Uint8Array {
   return buildRaceFrame(
@@ -110,13 +129,35 @@ describe("H22 diagnostic handoff", () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });
 
-  function page(addr: number, value: number, storage = 0, count = 1) {
-    const payload = new Uint8Array(8 + 256);
-    payload.set([0, storage, count]);
-    new DataView(payload.buffer).setUint32(3, addr, true);
+  function page(addr: number, value: number, storage = 0, pages = 1) {
+    const payload = new Uint8Array(8 + 256 * pages);
+    payload.set([0, storage, 0, 0xea]);
+    new DataView(payload.buffer).setUint32(4, addr, true);
     payload.fill(value, 8);
     return buildRaceFrame(RACE_CMD.STORAGE_PAGE_READ, payload, RACE_TYPE_RESPONSE);
   }
+
+  it("reads consecutive pages with the wire headers observed on AB1561M", async () => {
+    const transport = new ScriptedTransport();
+    const race = new RaceClient(transport);
+    const dump = dumpFlashRegion(race, 0, 512, { onProgress: () => {} });
+    // Literal headers, synthetic contents. Byte 3 changes independently of the address.
+    const first = Uint8Array.of(0, 0, 0, 0xc7, 0, 0, 0, 0);
+    const second = Uint8Array.of(0, 0, 0, 0xea, 0, 1, 0, 0);
+    const reply = (header: Uint8Array, value: number) => {
+      const payload = new Uint8Array(264).fill(value);
+      payload.set(header);
+      transport.deliver(buildRaceFrame(RACE_CMD.STORAGE_PAGE_READ, payload, RACE_TYPE_RESPONSE));
+    };
+    await flush();
+    reply(first, 0x11);
+    await flush();
+    expect(transport.sent).toHaveLength(2);
+    reply(first, 0x33); // stale duplicate
+    reply(second, 0x22);
+    expect(await dump).toEqual(new Uint8Array(512).fill(0x11, 0, 256).fill(0x22, 256));
+    await race.close();
+  });
 
   it("ignores late diagnostic replies during a subsequent user dump", async () => {
     const transport = new ScriptedTransport();
