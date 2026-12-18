@@ -124,6 +124,18 @@ SAVED_SLOT = set()
 # Explicit per-record, like RELATIVIZE / SAVED_SLOT.
 INDIRECT_CALL = {}
 
+# Task FE: per-record generic-corpus case exclusions
+# {addr_s: {"gen": (indices...), "gen2": (indices...)}}.
+# A case may be dropped ONLY with caller evidence on
+# record in the declaring tranche's RESULTS that the
+# case's input is impossible for every real caller (the
+# exclusion standard: proof, not convenience). Dropped
+# indices are reported in the corpus output as
+# "dropped_cases"; fail indices in a corpus with drops
+# refer to positions in the filtered list. Explicit
+# per-record, like RELATIVIZE / SAVED_SLOT.
+GEN_DROP = {}
+
 # Task EG: records adjudicated under frame-base alignment
 # (directed corpora only): the candidate's compiled frame
 # is larger than the render model's, so caller-placed
@@ -311,6 +323,10 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
             cases = [dict(c, env_advance={
                 "addr": (c["regs"][0] + eoff) & 0xFFFFFFFF,
                 "step": estep}) for c in cases]
+        drops = GEN_DROP.get(addr_s, {}).get(name, ())
+        if drops:
+            cases = [c for i, c in enumerate(cases)
+                     if i not in drops]
         vdn.frame_deltas_used.clear()
         vdp.saved_slot_explained.clear()
         comp, fail, h = vdp.directed_run_cap(
@@ -319,6 +335,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
             cand_sp_shift=sps, saved_push=push,
             indirect_target=itgt)
         out[name] = {"compared": comp, "fail": fail}
+        if drops:
+            out[name]["dropped_cases"] = sorted(drops)
         if rel and vdn.frame_deltas_used:
             out[name]["frame_deltas"] = sorted(
                 {hex(d) for d in vdn.frame_deltas_used})

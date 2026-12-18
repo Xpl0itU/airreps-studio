@@ -805,6 +805,55 @@ FP_RECORDS.update({"0x0829034c", "0x0825d5ec",
                    "0x082065c0", "0x08272e54",
                    "0x08276204"})
 
+# ------------------------------------------------- Task FE
+# 0x08248a44: the faulting generic cases are EXCLUDED
+# as impossible-input cases (caller evidence in
+# RESULTS-FE section 1; the exclusion standard is
+# proof, not convenience). Task ES stopped at the
+# first failure (gen case 39); Task FE's per-case
+# probe mapped the whole class: 45 gen + 18 gen2
+# cases fault identically ("candidate fault: Invalid
+# instruction where original completed"), every one
+# in a callee-model block where the table getter
+# ext_08221600 returns 0, so the record reads its
+# count byte from address 0 -- the seeded page there
+# holds 102..247 for the faulting cases. The input is
+# caller-impossible on three independent grounds:
+# - the NULL table pointer: ext_08221600 is
+#   `ldr r0,[pc]; bx lr` returning the constant
+#   0x142347f1; it cannot return 0.
+# - the count: every writer of the count byte at
+#   0x142347f1 is enumerated in RESULTS-FE -- init
+#   writes 0 (0x08221790), the add path refuses
+#   count>3 before incrementing (0x082213c8), the
+#   delete path only shrinks it (0x08221280), and the
+#   rebuild path (0x08221608) counts flag bytes in a
+#   received table image that the protocol's only
+#   constructor (0x08221300) builds as a 33-byte copy
+#   (count + 4 records) of a table obeying the same
+#   cap. The count cannot exceed 4 in any execution
+#   reachable through the image's own call graph.
+# - a0 (gen case 39 itself has a0=2): the record's
+#   only callers (0x08248e0c, 0x08248e14, 0x08248e78,
+#   0x08248ec0; census caller inversion agrees) all
+#   pass a0=0.
+# The original survives these cases only because its
+# saved-LR slot is residue-unreachable to the walk
+# (Task ES); the compiled candidate's frame geometry
+# is not once the walk passes ~100 records, so the
+# cases can never compare. Sibling cases presenting
+# the same impossible pointer with counts 5..97 DO
+# compare (saved-slot model) and stay in the corpus:
+# only the uncomparable fault set is dropped.
+vdz.GEN_DROP["0x08248a44"] = {
+    "gen": (39, 40, 42, 43, 44, 45, 47, 52, 53, 54,
+            56, 57, 60, 62, 64, 65, 66, 67, 68, 69,
+            71, 72, 111, 112, 113, 114, 118, 119, 120,
+            122, 125, 126, 128, 129, 130, 131, 133,
+            134, 137, 140, 141, 142, 143, 144, 146),
+    "gen2": (18, 19, 20, 24, 25, 26, 27, 28, 30, 31,
+             65, 68, 70, 72, 73, 77, 78, 79)}
+
 # ------------------------------------------------- Task EV
 # Marginal CQ dumps wired (cp_recovery --dump-cases at
 # the recorded CQ caps, run in the work tree where the

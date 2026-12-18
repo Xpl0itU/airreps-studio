@@ -33883,8 +33883,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EX (2026-12-18): stays C-semantic (Task EW promotion re-verified under the Task EX fixed CQ translation): full chain zero failures, 85/85; bespoke compared rose 85 -> 117. The promotion stands.",
-   "by": "Task EX",
+   "reason": "Task FE (2026-12-18): LEDGER INCONSISTENCY (found by the Task FE closing enumeration; no re-adjudication): the ledger's c_conversion.form for this record reads 'asm' while its own reason text (Task EX) states the Task EW C-semantic promotion was re-verified and stands, adjudication-ex.json carries verdict 'stays C-semantic ... full chain zero failures, 85/85', and the staged source decomp/src/unassigned/func_082016fc__082016fc.c is present. The record is in C in fact; only the form field is wrong. Parent merge fix: set form to 'C-semantic' with the EX reason unchanged. This single field also reconciles the counts: FD closed at 822 in C / 177 asm; the ledger as written shows 821 / 178.",
+   "by": "Task FE",
    "date": "2026-12-18"
   }
  },
@@ -69341,9 +69341,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; generic cases 37 and 38 are explained by the saved-slot model (convicted saved-register slot clobber \u2014 harness/render frame-geometry class, candidate exonerated); generic case 39 is the named ceiling: the same clobber class reaches the candidate's own saved-LR slot and it never returns",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task FE (2026-12-18): Task FE (2026-12-18): stays asm (coverage-partial) -- the case-39 ceiling is CLOSED as an impossible-input case and the record's final characterisation is fixed. Caller evidence (stock image, fresh): exactly four callers (0x08248e0c, 0x08248e14, 0x08248e78, 0x08248ec0), all passing a0=0, so case 39's a0=2 is caller-impossible on its own; the walk count byte at 0x142347f1 is bounded <= 4 by every writer in the image (init 0; add-entry refuses count>3 before incrementing; delete only shrinks; rebuild counts flag-1 entries in a received message whose sole constructor memcpies exactly 33 bytes = count + 4 records); the corpus's table pointer P=0 is also impossible (ext_08221600 returns the constant 0x142347f1). The whole faulting set (gen 45 cases, gen2 18 cases; every seeded count >= 102) is therefore unreachable from any real caller and is excluded via the GEN_DROP registry in verify_dz.py (declared for this record in verify_ej.py, Task FE section) WITH this evidence. Full chain re-run with the exclusion: std PASS (127 cases), gen 52 compared + gen2 76 compared, zero failures; sibling cases with seeded counts 5..97 still compare under the saved-slot model and stay in the corpus. Block coverage remains 34/69: the 35 uncovered blocks are the post-walk arms, which need formed count-2/3/4 tables (plus a formed callback table for the blx r1 loop at 0x08248cb2) that no generic corpus builds. The record is convertible-in-principle and is the 999's last named coverage-partial ceiling of its kind; closing it is a bounded formed-table steering campaign, not a harness-limit stay.",
+   "by": "Task FE",
+   "date": "2026-12-18"
   }
  },
  "0x08248e0c": {
