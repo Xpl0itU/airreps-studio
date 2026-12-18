@@ -13188,8 +13188,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (6 specs, frame-poke conversion): bespoke 6/6 zero failures, 46/91 -- BEATS the band-era CQ figure 40/91 by 6 under the current chain (best-known uncovered 51 -> 45)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 46/91, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -13221,8 +13221,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (6 specs, frame-poke conversion): bespoke 6/6 zero failures, 48/91 -- BEATS the band-era CQ figure 42/91 by 6 under the current chain (best-known uncovered 49 -> 43)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 48/91, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -13712,9 +13712,10 @@
   "source": "src/unassigned/cluster_081e0000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 23/29, zero failures; band-era CQ best-known 26/29 stands). The uncovered cluster (0x081e140e..0x081e1442, 0x081e16aa) is a peripheral-init path whose blocks poll bare hardware status words in tight loops (e.g. ldr r1, [r3]; cmp r1, #0x101; bne self at 0x081e143c) -- exiting them needs an environment model that mutates a literal-addressed status word mid-loop; no callee call exists inside the loops to hang a completion model on, and no such model exists in the current chain.",
-   "by": "Task EW",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081e1200__081e1200.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -33352,8 +33353,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (2 specs, frame-poke conversion): bespoke 1/1 zero failures (one spec deduped), fresh 39/74 vs band-era CQ 41/74 (shortfall -2, callee-treatment class)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 39/74, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -33441,9 +33442,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): full verify_ej chain incl. the recovered CQ corpus (cq-cases/): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; bespoke 18 cases, zero failures; block coverage 24/81 (band-era baseline 3/81, CQ-era 11/81). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 24/81, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x08200d40": {
@@ -33866,10 +33867,9 @@
   "source": "src/unassigned/cluster_08200000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "C-semantic",
-   "source": "src/unassigned/func_082016fc__082016fc.c",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "by": "Task EW",
+   "form": "asm",
+   "reason": "Task EX (2026-12-18): stays C-semantic (Task EW promotion re-verified under the Task EX fixed CQ translation): full chain zero failures, 85/85; bespoke compared rose 85 -> 117. The promotion stands.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -36396,9 +36396,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 13/69, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x08206ab8": {
@@ -38389,9 +38389,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replay under the frame-poke conversion (record declared in FP_RECORDS): bespoke 8/8 zero failures, +28 blocks over baseline, above the band-era CQ figure",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 35/54, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x0820ad40": {
@@ -39653,9 +39653,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): full verify_ej chain incl. the recovered CQ corpus (cq-cases/): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; bespoke 50 cases, zero failures; block coverage 108/232 (band-era baseline 5/232, CQ-era 123/232). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 123/232, zero failures) -- improved by 15 blocks over EQ's 108/232 under the fixed CQ translation (this record's specs are in the plan-tail-affected set). Unit outside the 999 census subset. Residual ceiling as in EQ.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x0820dd10": {
@@ -44390,8 +44390,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (1 spec, frame-poke conversion): bespoke 1/1 zero failures, 14/64 -> 15/64, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/64, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -48298,9 +48298,10 @@
   "source": "src/unassigned/cluster_08218000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 47/52, zero failures; band-era CQ best-known 51/52 stands). The 4-block shortfall cluster (0x0821dce4, 0x0821ddc6, 0x0821de3a, 0x0821de5a, 0x0821de5e) is gated on formed-object fields: the CQ replay returns the allocator handle 0x3000cd50, outside the specs' seeded arena, and an EW HAND attempt forming its [H+0x18] chain with the gate halfword bit 1 set/clear compared clean (bespoke 12) but did not reach the cluster -- the governing gate is upstream of the allocator result, in the valid-object seed fields the CQ translation does not replay (RESULTS-EV section 3 shortfall class, concretely identified for this record).",
-   "by": "Task EW",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0821da10__0821da10.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -55966,8 +55967,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (28 specs, frame-poke conversion): bespoke 28/28 zero failures, 75/81, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 75/81, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -56247,8 +56248,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (5 specs, frame-poke conversion): bespoke 5/5 zero failures, 44/88, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 44/88, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -56448,8 +56449,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (38 specs, frame-poke conversion): bespoke 38/38 zero failures, fresh 125/145 vs band-era CQ 137/145 (shortfall -12, callee-treatment class; the largest single shortfall of the tranche)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 138/145, zero failures) -- improved by 13 blocks over the previous fresh figure 125/145 under the fixed CQ translation (plan-tail-affected set); best-known uncovered 8 -> 7. Residual ceiling: the remaining 7 blocks are callee-choreography arms of the class named in EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -67174,8 +67175,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (2 specs, frame-poke conversion): bespoke 2/2 zero failures, 10/107 -> 12/107, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 12/107, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -67922,9 +67923,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EQ (2026-12-17): full verify_ej chain incl. the recovered CQ corpus (cq-cases/): standard seeded differential PASS; generic directed corpora 148+96 compared, zero failures; bespoke 10 cases, zero failures; block coverage 29/54 (band-era baseline 3/54, CQ-era 28/54). Stays asm (coverage-partial): the uncovered blocks need per-record bespoke steering.",
-   "by": "Task EQ",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 29/54, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x08245fc4": {
@@ -71586,8 +71587,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (1 spec, frame-poke conversion): bespoke 1/1 zero failures, 14/58 -> 15/58, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/58, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -72282,8 +72283,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (5 specs, frame-poke conversion): bespoke 5/5 zero failures, fresh 26/124 vs band-era CQ 29/124 (shortfall -3 at the EQ-corrected 1488 extent)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 26/124, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -73329,9 +73330,10 @@
   "size": 2668,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EW (2026-12-18): unit adjudication evidence for fragment 0x0825262c (the unit is a census row outside the 999 programme subset). Fresh EW full chain at span 2668: std PASS 128/128, generic 148+96 and bespoke 144 compared, zero failures; coverage 58/158 -- the historical CP/CQ figure, reproduced exactly. The word-table computed jump that made Task DQ's sim backend refuse this unit is rendered since Task DR. Stays coverage-partial: the remaining 100 blocks are the state-matrix dispatch bodies (bodies gated on state matrices the corpora do not vary).",
-   "by": "Task EW",
+   "form": "C-semantic (out-of-census)",
+   "source": "src/unassigned/func_08252600__08252600.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -80326,9 +80328,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 17/46, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x0825d948": {
@@ -84466,8 +84468,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (2 specs, frame-poke conversion): bespoke 2/2 zero failures, 12/64 -> 15/64, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/64, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -88701,8 +88703,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (5 specs, frame-poke conversion): bespoke 5/5 zero failures, 62/121 -- BEATS the band-era CQ figure 58/121 by 4 under the current chain (best-known uncovered 63 -> 59)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 62/121, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -88756,8 +88758,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (10 specs, frame-poke conversion): bespoke 10/10 zero failures, 71/95 -- BEATS the band-era CQ figure 64/95 by 7 under the current chain (best-known uncovered 31 -> 24)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 71/95, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -90804,8 +90806,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (4 specs, frame-poke conversion): bespoke 3/3 zero failures after declaring frame relativization (case 3 returns an sp-derived pointer in r0, orig 0x20007fc0 vs cand 0x20007b98 -- the constant 0x428 frame delta of the Task DY class); 35/90, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 35/90, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -91965,9 +91967,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 27/159, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x08273808": {
@@ -92296,8 +92298,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (1 spec, frame-poke conversion): bespoke 1/1 zero failures, 11/93 -> 13/93, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 13/93, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -93865,9 +93867,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 22/175, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x08276aa4": {
@@ -97239,8 +97241,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (11 specs, frame-poke conversion): bespoke 10/10 zero failures (one spec deduped), 39/61 under the current decomposition (band-era total was 63; uncovered count 22 under both)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 39/61, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -110033,9 +110035,9 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task ES (2026-12-17): stays asm: coverage-partial; CQ corpus replayed under the frame-poke conversion (record declared in FP_RECORDS), all cases zero failures; final figure equals the band-era CQ figure",
-   "by": "Task ES",
-   "date": "2026-12-17"
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 20/45, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
+   "date": "2026-12-18"
   }
  },
  "0x08290670": {
@@ -110303,8 +110305,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (4 specs, frame-poke conversion): bespoke 4/4 zero failures, 22/49, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 22/49, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -117439,9 +117441,10 @@
   "source": "src/bt/dm2l/dm2l_command.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (2 specs, frame-poke conversion): bespoke 2/2 zero failures, 35/40, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0829c030__0829c030.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -119176,8 +119179,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (3 specs, frame-poke conversion): bespoke 3/3 zero failures, 11/61 -> 13/61, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 13/61, zero failures). CQ-translation sweep record (RESULTS-EX section 1): this record's specs are in the plan-tail-affected set, but the corrected call_model sequences do not change its outcomes -- figure unchanged from the previous fresh chain figure, zero failures. Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -126215,8 +126218,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (2 specs, frame-poke conversion declared): bespoke 2/2 zero failures, but the band-era +1 block (0x082aafb4) does not materialise under the current chain -- the callee-treatment shortfall class (cf. 0x0820cdbc, RESULTS-EQ section 2). Fresh figure 11/53 = the ES baseline; residual blocks are deep callee-return/state gates",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 12/53, zero failures) -- improved by 1 block over 11/53 under the fixed CQ translation (plan-tail-affected set); best-known uncovered 42 -> 41. Residual ceiling as in EV.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -138818,8 +138821,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (8 specs, frame-poke conversion): bespoke 8/8 zero failures, 55/66 -- BEATS the band-era CQ figure 52/66 by 3 under the current chain (best-known uncovered 14 -> 11)",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 55/66, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -152782,8 +152785,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 15/19, zero failures -- the marginal CQ block 0x082ec540 is recovered; the figure now matches the band-era CQ figure exactly). Unblocked as briefed: the band-era candidate source defect is fixed in the work tree (the four sh_* helpers in band4/band-sim/func_082ec3b8__082ec3b8.c are now always_inline, the DZ orphan-section discipline; the .text.sh_asr clone is gone), cp_recovery --dump-cases reproduces its CQ record (contributing 1, diff 21 compared, no fail), and the dump is wired into cwork/cq-cases/ with the record FP-declared (stack-window poke at SP0-0x5c). The remaining 4 blocks (0x082ec550, 0x082ec5fe, 0x082ec682, 0x082ec724) are the CQ solver's own unsteerable class: memory content at non-constant addresses / reg-reg compares with unsteerable provenance, per adjudication-cq-band4.",
-   "by": "Task EW",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 15/19, zero failures; bespoke compared 0 -- the FP corpus's originals contribute coverage without completing, as in EW). Uncovered {0x082ec550, 0x082ec5fe, 0x082ec682, 0x082ec724} unchanged; the residual arms are loop-body variants of the fixed-point kernel gated on caller-frame state combinations the FP corpus does not form. Ceiling as in EW; the CQ-translation fixes do not touch this record (its specs are in the unaffected set).",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -153403,8 +153406,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EW (2026-12-18): stays asm: coverage incomplete (fresh EW full chain 37/41, zero failures; a --mine seed-mining sweep added 0 cases). The 4 uncovered blocks (0x082eeb8c, 0x082eebd8, 0x082eed8a, 0x082eedea) are count-residue arms of an unrolled clear routine whose lengths are computed from fields of the entry object ([r4+0x2c], [r4+0x40] chains), not from raw registers -- Task EV's seeded-memory-gate ceiling, re-confirmed by the mining sweep. Closing them needs bespoke formation of that object's field layout.",
-   "by": "Task EW",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 37/41, zero failures), and the ceiling is now PROVEN STRUCTURAL, not a steering shortfall. The two clear counts are compile-time-shaped multiples of the entry selector r6 in {1, 2} (halfword [r0+2] == 2): 544*r6 and 144*r6 words, both 0 mod 8, so both Duff residues are always 7. The four uncovered blocks are the arms that selection can never take: 0x082eeb8c (count == 1 short-circuit), 0x082eebd8 (count == 1 short-circuit), 0x082eed8a (residue-cascade final exit; the cascade count is 144*r6-1 >= 143, never 0 at that arm), 0x082eedea (cascade drain; the drain count starts at 544*r6-2 >= 542, never -1 inside the cascade). No entry state, seeded field, or environment model reaches them; they are dead arms of the source-level Duff device. The brief's premise that the counts derive from [r4+0x2c]/[r4+0x40] field chains is wrong: those fields are the arena pointers returned by ext_082ee990; the only count input is [r0+2].",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -153645,8 +153648,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (3 specs, frame-poke conversion): bespoke 3/3 zero failures, 30/49, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 30/49, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -154061,8 +154064,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (2 specs, frame-poke conversion): bespoke 1/1 zero failures, 60/70, exactly the band-era CQ figure. Note: two std-phase attempts under sibling-tranche box load aborted (UC_ERR_MAP candidate fault; one segfault); the adjudicating run on a quiet box is std PASS with all phases zero failures -- environmental, no candidate defect indicated",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 60/70, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },
@@ -154111,8 +154114,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; CQ corpus wired (1 spec, frame-poke conversion): bespoke 1/1 zero failures, 58/77, exactly the band-era CQ figure",
-   "by": "Task EV",
+   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 58/77, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
+   "by": "Task EX",
    "date": "2026-12-18"
   }
  },

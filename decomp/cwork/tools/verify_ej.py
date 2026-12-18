@@ -118,12 +118,42 @@ def _cq_cases(addr_s):
             fill = cm.get(t, [plan["default"]])[0]
             cm[t] = [occs.get(i, fill)
                      for i in range(max(occs) + 1)]
+            if fill is not None:
+                # Task EX: the band-era Plan.resolve falls
+                # back to by_target/default for occurrences
+                # beyond the by_key range, but the directed
+                # runner repeats the sequence's LAST element
+                # — so the fill must be appended as the
+                # tail, or later occurrences repeat the last
+                # KEYED value instead. Convicted on
+                # 0x0821da10 spec 3: the allocator's second
+                # call returned the keyed 0 instead of the
+                # seed handle 0x3000c5b0, and the whole
+                # gated cluster (0x0821ddc6..0x0821de5e)
+                # was unreachable in this chain. (fill None
+                # = band-era identity steering, which the
+                # sequence schema cannot express; no corpus
+                # spec has a keyed target without a fill.)
+                cm[t].append(fill)
         if plan["default"] is not None:
             for t in ext:
                 cm.setdefault(t, [plan["default"]])
         case = {"regs": regs,
                 "scratch_in": _sr.scratch_for(bi, zr),
-                "case": 30000 + len(out), "zero_ram": zr,
+                # Task EX: the case seed IS the band-era base
+                # index — run_steered seeds its RAM windows
+                # and demand pages with case_idx = bi, and
+                # scratch_for above already keys the scratch
+                # content to bi. Renumbering to 30000+i (the
+                # pre-EX translation) silently changed the
+                # seeded environment: specs whose gates read
+                # through solver-set small-integer fields
+                # (e.g. 0x0821da10 specs 5/7/8, [obj+0xc] = 1
+                # dereferenced at +0x13) land on demand pages
+                # whose content is seed-dependent, and their
+                # band-era paths were unreachable. The replay
+                # must preserve the seed to be the same run.
+                "case": bi, "zero_ram": zr,
                 "pokes": {int(a): bytes.fromhex(b)
                           for a, b in sp["pokes"]} or None,
                 "call_model": cm or None}
@@ -866,6 +896,13 @@ EV_RECORDS = ["0x0821da10", "0x082016fc", "0x081e1200",
 for _a in EV_RECORDS:
     vdz.BUILDERS[_a] = _builder(_a, vdz.BUILDERS.get(_a))
 
+# Task EX: 0x08252600 was never in an EJ registration
+# list, so its HAND corpus (the message-field matrix)
+# never joined the chain -- the DZ builder ran alone.
+EX_RECORDS = ["0x08252600"]
+for _a in EX_RECORDS:
+    vdz.BUILDERS[_a] = _builder(_a, vdz.BUILDERS.get(_a))
+
 # Task EV queue 2: every wired CQ dump below carries
 # stack-window pokes (checked per record at dump time),
 # so all 20 join FP_RECORDS (Task ES section 1.3 class).
@@ -1056,10 +1093,431 @@ def _cases_0821da10():
         c["pokes"] = pokes
         c["case"] = 43000 + i
         out.append(c)
+    # Task EX: the two cases above clone spec 0, whose
+    # [obj+8] != 0 never enters the 0x0821dd24 cluster,
+    # and form a chain on a handle (0x3000cd50) no call
+    # in the case returns — they compare clean and reach
+    # nothing (EW's result). The cluster's allocator
+    # handle is the plan's seed object 0x3000c5b0; its
+    # [H+0x18] field is 0 in the seed image, so the
+    # 0x0821ddc6 / 0x0821de5a gates (bit 1 of the
+    # halfword at [[H+0x18]+0x10]) were decided by a
+    # demand page through a NULL pointer. Clone spec 3
+    # (the cluster spec: [obj+8] == 0, allocator
+    # occurrence 0 keyed to 0) and form [H+0x18] := P
+    # with bit 1 of [P+0x10] set — both gates then take
+    # their call arms deterministically.
+    for c in _cq_cases("0x0821da10"):
+        pk = c.get("pokes") or {}
+        img = pk.get(0x3000C000)
+        cm = (c.get("call_model") or {}).get(0x082186B8) or []
+        if img and len(img) >= 12 and \
+                struct.unpack_from("<I", img, 8)[0] == 0 and \
+                cm and cm[0] == 0:
+            c2 = copy.deepcopy(c)
+            pokes = dict(c2.get("pokes") or {})
+            pokes[0x3000C5B0 + 0x18] = struct.pack("<I",
+                                                   0x3000D000)
+            pokes[0x3000D000 + 0x10] = struct.pack("<H",
+                                                   0x0002)
+            c2["pokes"] = pokes
+            c2["case"] = 44000
+            out.append(c2)
+            break
     return out
 
 
 HAND["0x0821da10"] = _cases_0821da10
+
+
+def _cases_081e1200():
+    """0x081e1200 (Task EX): peripheral-init. The six
+    residual blocks are two gated regions:
+      (a) 0x081e140e..0x081e1442 -- entered only with
+          entry r0 == 1, entry r1 == 0 and bit 5 of the
+          status word at 0xA2110808 set; it writes 1 to
+          the command register 0xA2240044 and polls
+          until the register reads 0x101 (a hardware
+          completion the model must supply). The byte
+          at 0x04024634 (SYSRAM, seeded window) selects
+          the 0x081e1422 sub-block when 0.
+      (b) 0x081e16aa -- the tail of the r1 != 0 body
+          (0x081e1558), reached when the byte at
+          0x04024634 == 1 at 0x081e16a0; that body's own
+          poll writes r3 == 0 to 0xA2240044 first, so
+          it self-exits.
+    The 0xA2110808 word sits on a demand page (pokes
+    cannot reach unmapped MMIO -- dn_run writes pokes
+    before the demand hook installs), so the gate is
+    formed by the case seed, the DR-precedented way:
+    seed 0's seeded page 0xA2110000 has bit 5 set at
+    +0x808 (word 0x043197b2), seed 1's has it clear
+    (0x7996a848). The poll is the counter-advance env
+    model (the DZ 0x0834328e class), declared per
+    case: the function writes 1, each read of the
+    register advances it by 0x100, so the first poll
+    read returns exactly 0x101."""
+    a = vdw._case(vdw._regs(1, 0, 0, 0), seed=0,
+                  pokes={0x04024634: b"\x00"})
+    a["env_advance"] = {"addr": 0xA2240044, "step": 0x100}
+    b = vdw._case(vdw._regs(1, 1, 0, 0), seed=1,
+                  pokes={0x04024634: b"\x01"})
+    return [a, b]
+
+
+HAND["0x081e1200"] = _cases_081e1200
+
+
+def _cases_08252600():
+    """0x08252600 (Task EX): the message handler's
+    residual bodies are gated on the MESSAGE field
+    matrix the DR/DZ corpora never structure -- they
+    set only msg+1 (byte gate) and msg+4 (dispatch
+    halfword) and leave msg+0/+2/+6/+8/+9/+0xa..0xf
+    to the seeded scratch. This corpus forms the
+    matrix explicitly (CP/CQ constraint style):
+      msg+0  high nibble = the ext_081f424a key;
+      msg+2  halfword: sb = msg+2 - 4 gates the
+             0x08252930/0x08252942 arms (sb > 3, > 7)
+             that pull msg+8..msg+0xf halfwords;
+      msg+6  halfword: the TBH index (0..0x13) in
+             the 0x2c82 body and the word-table index
+             (0..0x18) in the 0x2c83 body;
+      msg+8/+9 bytes gate the 0x0825273a body
+             (msg+2 hw == 6 first) and the flag
+             packing at 0x08252786;
+      r7 = ext_08221b84's return (ledger callee):
+             the 0x40 / 0xbf masks at 0x08252886,
+             0x082529ca, 0x08252ada, 0x08252b16.
+    Callee returns modelled only for ledger callees;
+    ext_082497ec's return is dereferenced for
+    halfwords, so it is modelled to FND2, a second
+    seeded scratch buffer."""
+    import random as _r
+    S = ae2.VMA_SCRATCH
+    OBJ, AUX1, AUX2 = S + 0x2000, S + 0x2800, S + 0x3000
+    FND, FND2 = S + 0x3800, S + 0x4000
+    out = []
+    seed = 45000
+
+    def pat(k, n=0x100):
+        if k == 0:
+            return bytes(n)
+        if k == 1:
+            return b"\xff" * n
+        if k == 2:
+            return bytes((i * 7 + 3) & 0xFF for i in range(n))
+        rng = _r.Random(9100 + k)
+        return bytes(rng.randrange(256) for _ in range(n))
+
+    def mk(b1, hw, m0=0x50, m2=0, m6=0, m8=0, m9=0,
+           mtail=(0, 0, 0), fndk=0, fnd6=None, cm=None,
+           ret424a=True):
+        nonlocal seed
+        scr = bytearray(0x10000)
+        scr[OBJ - S + 0] = m0
+        scr[OBJ - S + 1] = b1
+        scr[OBJ - S + 2:OBJ - S + 4] = m2.to_bytes(2, "little")
+        scr[OBJ - S + 4:OBJ - S + 6] = hw.to_bytes(2, "little")
+        scr[OBJ - S + 6:OBJ - S + 8] = m6.to_bytes(2, "little")
+        scr[OBJ - S + 8] = m8
+        scr[OBJ - S + 9] = m9
+        for i, v in enumerate(mtail):
+            scr[OBJ - S + 0xA + 2 * i:OBJ - S + 0xC + 2 * i] = \
+                v.to_bytes(2, "little")
+        scr[FND - S:FND - S + 0x100] = pat(fndk)
+        if fnd6 is not None:
+            scr[FND - S + 6:FND - S + 8] = \
+                fnd6.to_bytes(2, "little")
+        scr[FND2 - S:FND2 - S + 0x100] = pat((fndk + 2) % 5)
+        cmm = {}
+        if ret424a:
+            cmm[0x081F424A] = [FND]
+        # Non-ledger callees whose returns feed compared
+        # state: unmodelled, the orig side's arrival-
+        # tracked stub treatment and the candidate side's
+        # diverge (Task EX, case seed 45113: ext_08258d3c's
+        # byte stored at [FND] differed). Modelled, both
+        # sides take the model symmetrically. 0x08253238's
+        # return is dereferenced, so it is modelled to
+        # the FND2 buffer.
+        for t, v in ((0x08258D3C, 0), (0x08253238, FND2),
+                     (0x08255B30, 0), (0x08256C3E, 0),
+                     (0x082536EC, 0), (0x08256C04, 0),
+                     (0x08256AC0, 0), (0x08256C58, 0),
+                     (0x08255AB0, 0), (0x081E640C, 0),
+                     (0x081FE100, 0), (0x08258C98, 0),
+                     (0x081F4288, 0), (0x08309E10, 0),
+                     (0x0824DAEC, 0), (0x082E65FC, 0),
+                     (0x081FF2DC, 0), (0x082752D4, 0),
+                     (0x082776EC, 0)):
+            cmm.setdefault(t, [v])
+        if cm:
+            cmm.update(cm)
+        seed += 1
+        return vdw._case(vdw._regs(OBJ, AUX1, AUX2, 0),
+                         seed=seed, call_model=cmm or None,
+                         scratch=bytes(scr))
+
+    HWS = (0x2C15, 0x2C16, 0x2C17, 0x2C18, 0x2C40,
+           0x2C80, 0x2C81, 0x2C82, 0x2C83, 0x2C84, 0x2C85)
+    # dispatch x message-field matrix (seeded sample of
+    # the full cross, plus the boundary cells)
+    rng = _r.Random(4242)
+    cells = set()
+    for hw in HWS:
+        for m6 in (0, 1, 5, 0x13, 0x14, 0x18, 0x19, 0xFF):
+            cells.add((hw, m6))
+    for _ in range(160):
+        cells.add((rng.choice(HWS),
+                   rng.choice((0, 1, 2, 3, 6, 8, 0x10, 0x13,
+                               0x18, 0x40, 0xFF, 0x100))))
+    for hw, m6 in sorted(cells):
+        out.append(mk(0x5A, hw, m6=m6,
+                      m2=rng.choice((0, 4, 6, 8, 0x10)),
+                      m8=rng.choice((0, 1, 2, 0xFF)),
+                      m9=rng.choice((0, 1)),
+                      fndk=rng.randrange(5)))
+    # msg+2 == 6 body (0x0825273a) and its msg+6 == 0xff
+    # arm; msg+8/+9 flag packing
+    for m6 in (0, 1, 0xFF, 0x100):
+        for m8, m9 in ((0, 0), (1, 0), (0, 1), (1, 1),
+                       (0xFF, 2)):
+            out.append(mk(0x5A, 0x2C17, m2=6, m6=m6,
+                          m8=m8, m9=m9, fndk=1))
+    # sb arms: msg+2 in the >3 / >7 bands with the
+    # msg+0xa..0xf halfwords zero and nonzero
+    for m2 in (5, 7, 8, 9, 0xC, 0x20):
+        for mtail in ((0, 0, 0), (1, 0, 0), (0, 1, 0),
+                      (0, 0, 1), (1, 1, 1)):
+            out.append(mk(0x5A, 0x2C15, m2=m2, mtail=mtail,
+                          cm={0x082497F4: [FND2]}))
+            out.append(mk(0x5A, 0x2C15, m2=m2, mtail=mtail,
+                          cm={0x082497F4: [0]}))
+    # r7 (ext_08221b84) mask arms
+    for r7 in (0x40, 0xBF, 0xFF, 0x100, 0xC0):
+        for hw in (0x2C82, 0x2C83, 0x2C15, 0x2C17):
+            out.append(mk(0x5A, hw, m6=3, m8=1,
+                          cm={0x08221B84: [r7]}))
+    # the 0x2c83 second word table: msg+6 sweep with
+    # the found object's own +6 index swept too
+    for m6 in range(0x19):
+        out.append(mk(0x5A, 0x2C83, m6=m6, fnd6=m6 % 25,
+                      cm={0x082497EC: [FND2],
+                          0x0824FA40: [1]}))
+        out.append(mk(0x5A, 0x2C83, m6=m6, fnd6=(m6 + 7) % 25,
+                      cm={0x082497EC: [0],
+                          0x0824FA40: [0]}))
+    # the 0x2c82 TBH: msg+6 over its full range, the
+    # lookup failing and succeeding
+    for m6 in range(0x14):
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=1,
+                      cm={0x082497EC: [FND2]}))
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=0,
+                      ret424a=False,
+                      cm={0x081F424A: [0]}))
+    # callee-return cells for the remaining ledger
+    # gates (ext_081f9548 low byte, ext_08309830)
+    for v in (0, 1, 0x80, 0x100, 0x1FF):
+        out.append(mk(0x5A, 0x2C15, m2=4,
+                      cm={0x081F9548: [v]}))
+        out.append(mk(0x5A, 0x2C17, m2=4,
+                      cm={0x081F9548: [v]}))
+    for v in (0, FND2):
+        out.append(mk(0x5A, 0x2C85, m8=1,
+                      cm={0x08309830: [v],
+                          0x0824079C: [1]}))
+    # byte gate 0x5c subset
+    for hw in (0x2C15, 0x2C17, 0x2C82, 0x2C83):
+        out.append(mk(0x5C, hw, m6=3, m2=6, m8=1, m9=1,
+                      fndk=2))
+    # Round 2 (Task EX): targeted cells for the bodies
+    # the matrix sample did not open.
+    # the 0x2c81 body: msg+2 == 6 gates, msg+6 == 0xff
+    # arm and the flag-packing arm
+    for m8, m9 in ((0, 0), (1, 1)):
+        out.append(mk(0x5A, 0x2C81, m2=6, m6=0xFF,
+                      m8=m8, m9=m9, fndk=1))
+    out.append(mk(0x5A, 0x2C81, m2=6, m6=0xFF, m8=1, m9=1,
+                  cm={0x081F424A: [FND, 0]}))
+    for m8, m9 in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        out.append(mk(0x5A, 0x2C81, m2=6, m6=1,
+                      m8=m8, m9=m9, fndk=1))
+    # the 0x2c82 TBH bodies: full index sweep x the r7
+    # mask values x rotating callee-return cells
+    for m6 in range(0x14):
+        for r7 in (0x40, 0x00, 0xBF):
+            cm = {0x08221B84: [r7],
+                  0x081F9548: [1 if m6 % 2 else 0],
+                  0x082497F4: [FND2 if m6 % 3 else 0],
+                  0x08309830: [FND2],
+                  0x0824079C: [1],
+                  0x081E640C: [1],
+                  0x081FE100: [1]}
+            out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=1,
+                          cm=cm))
+            out.append(mk(0x5A, 0x2C82, m6=m6, m2=0x20,
+                          m8=1, mtail=(0, 1, 1), cm=cm))
+    # the 0x2c83 second table: index sweep x rotating
+    # callee-return cells (lookup failure, 0x8255b30 ==
+    # 0xff, 0x81ff2dc pointer, 0x81fdb00 == 0x40,
+    # 0x8309830 pointer)
+    for m6 in range(0x19):
+        v = m6 % 5
+        cm = {}
+        if v == 0:
+            cm = {0x081F424A: [0]}
+        elif v == 1:
+            cm = {0x08255B30: [0xFF]}
+        elif v == 2:
+            cm = {0x081FF2DC: [FND2]}
+        elif v == 3:
+            cm = {0x081FDB00: [0x40], 0x081F9548: [1]}
+        elif v == 4:
+            cm = {0x08309830: [FND2], 0x0824079C: [1]}
+        out.append(mk(0x5A, 0x2C83, m6=m6, m2=8, m8=1,
+                      cm=cm, ret424a=(v != 0)))
+    # the 0x2c15 singleton's 0x81fdb00 == 0x40 arm
+    for v in (0, 1):
+        out.append(mk(0x5A, 0x2C15, m2=4,
+                      cm={0x081FDB00: [0x40],
+                          0x081F9548: [v]}))
+    # Round 3 (Task EX): the rotating variants above
+    # paired each callee cell with only the indices
+    # congruent to its rotation class; the bodies sit
+    # at fixed table indices, so the cells are re-sent
+    # as full sweeps. Plus the 0x2c81 lookup-failure
+    # arm and the 0x0825298e stack-copy cell (msg+8
+    # halfword 0, msg+0xc halfword nonzero, sb > 7).
+    out.append(mk(0x5A, 0x2C81, m2=6, m6=0xFF,
+                  cm={0x081F424A: [0]}, ret424a=False))
+    for m6 in range(0x14):
+        for r7 in (0x40, 0x00):
+            out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=1,
+                          cm={0x08221B84: [r7],
+                              0x081F9548: [1 - (m6 % 2)],
+                              0x082497F4: [0 if m6 % 3 else FND2],
+                              0x08309830: [0]}))
+    for mtail in ((1, 1, 0), (0, 1, 1), (1, 0, 1)):
+        for r7 in (0x00, 0x40):
+            out.append(mk(0x5A, 0x2C82, m6=3, m2=0x20,
+                          m8=0, m9=0, mtail=mtail,
+                          cm={0x08221B84: [r7],
+                              0x082497F4: [0]}))
+    for m6 in range(0x19):
+        out.append(mk(0x5A, 0x2C83, m6=m6, m2=8, m8=1,
+                      cm={0x081F424A: [0],
+                          0x08255B30: [0xFF],
+                          0x081FF2DC: [FND2]},
+                      ret424a=False))
+        out.append(mk(0x5A, 0x2C83, m6=m6, m2=8, m8=1,
+                      cm={0x081FDB00: [0x40],
+                          0x081F9548: [1],
+                          0x08255B30: [0xFF]}))
+        out.append(mk(0x5A, 0x2C83, m6=m6, m2=8, m8=1,
+                      cm={0x08309830: [FND2],
+                          0x0824079C: [1],
+                          0x08255B30: [0xFF]}))
+    # Round 4 (Task EX): the 0x08252e40 / 0x08252ec8
+    # bodies are 0x2c82 TBH targets, not 0x2c83 table
+    # entries -- their callee cells are re-sent on the
+    # TBH sweep; the 0x0825298e / 0x082529a2 cells are
+    # re-sent over all TBH indices (the reaching index
+    # is not the one round 3 fixed).
+    for m6 in range(0x14):
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=1,
+                      cm={0x081FF2DC: [FND2]}))
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=1,
+                      cm={0x081FDB00: [0x40],
+                          0x081F9548: [1]}))
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=8, m8=1,
+                      cm={0x08309830: [FND2],
+                          0x0824079C: [1]}))
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=0x20,
+                      m8=0, m9=0, mtail=(1, 1, 0),
+                      cm={0x082497F4: [0]}))
+        out.append(mk(0x5A, 0x2C82, m6=m6, m2=0x20,
+                      m8=0, m9=0, mtail=(1, 0, 0),
+                      cm={0x082497F4: [0]}))
+    # Round 5 (Task EX): table 2 index 24 is the
+    # 0x08252e40 body -- its 0x81ff2dc arms need
+    # msg+8 in {0, 3}, not 1; the 0x08252ec8 body is
+    # the hw == 0x2c17 singleton target (0x082526dc),
+    # not a table entry at all.
+    for m8 in (0, 3):
+        out.append(mk(0x5A, 0x2C83, m6=24, m2=8, m8=m8,
+                      cm={0x081FF2DC: [FND2]}))
+    out.append(mk(0x5A, 0x2C17, m2=4,
+                  cm={0x081FDB00: [0x40], 0x081F9548: [1]}))
+    out.append(mk(0x5A, 0x2C17, m2=4,
+                  cm={0x081FDB00: [0x40], 0x081F9548: [0]}))
+    out.append(mk(0x5A, 0x2C17, m2=4,
+                  cm={0x08309830: [FND2], 0x0824079C: [1]}))
+    out.append(mk(0x5A, 0x2C17, m2=4,
+                  cm={0x081FDB00: [0], 0x08309830: [FND2],
+                      0x0824079C: [1]}))
+    return out
+
+
+HAND["0x08252600"] = _cases_08252600
+
+
+def _cases_0829c030():
+    """0x0829c030 (Task EX): per-slot record builder.
+    The five residual blocks sit behind a chain of
+    byte gates on the fixed-address slot objects
+    (r5 = 0x14242404 + 0x54*slot, r7 = 0x142422A4)
+    that the two CQ specs leave at their seeded
+    values: [r5+0x100]/[r5+0x104] nonzero (body
+    entry), [r7+0x7d] != 0, [r5+0xd2] == 1 and
+    [r5+0xd8] >> 6 == 1 (blocks 0x0829c144 /
+    0x0829c150, the ext_082b2c50 arm instead of the
+    ext_082b2cc0 join at 0x0829c328), then inside
+    that arm [r5+0xd1] == 2 with ext_082b2c50's
+    return (r3) <= 7 and != 0xff and the table byte
+    at [0x19*r3 + r5base + 0x72a] even (blocks
+    0x0829c214 / 0x0829c21a / 0x0829c236). Formed on
+    a clone of CQ spec 0 (which already models
+    ext_0829b5b2 -> 0x3000c040 and zeroes the slot
+    base), with entry r0 = 1 so only slot 0's body
+    runs, [r5+0xcc] = 0x20 for the bit-5 arm at
+    0x0829c162, and ext_082b2c50 modelled to 3.
+    Note the body copies [r7+0xa0] -> [r5+0xd1] and
+    [r7+0xa1] -> [r5+0xd2] (0x0829c0fe / 0x0829c108)
+    before the gates read them, so the gates are
+    formed at the r7 source fields, not at r5."""
+    import copy as _copy
+    import struct as _struct
+    base = None
+    for c in _cq_cases("0x0829c030"):
+        cm = c.get("call_model") or {}
+        if cm.get(0x0829B5B2):
+            base = c
+            break
+    if base is None:
+        return []
+    c = _copy.deepcopy(base)
+    c["regs"] = list(c["regs"])
+    c["regs"][0] = 1
+    cm = dict(c.get("call_model") or {})
+    cm[0x082B2C50] = [3]
+    c["call_model"] = cm
+    B = 0x14242404
+    pokes = dict(c.get("pokes") or {})
+    pokes[B + 0x100] = _struct.pack("<I", 1)
+    pokes[B + 0x104] = _struct.pack("<I", 1)
+    pokes[B + 0xCC] = b"\x20"
+    pokes[B + 0xD8] = b"\x40"
+    pokes[B + 0x775] = b"\x00"
+    pokes[0x142422A4 + 0x7D] = b"\x01"
+    pokes[0x142422A4 + 0xA0] = b"\x02"
+    pokes[0x142422A4 + 0xA1] = b"\x01"
+    c["pokes"] = pokes
+    c["case"] = 46000
+    return [c]
+
+
+HAND["0x0829c030"] = _cases_0829c030
 
 # Task EV note: 0x082016fc's 3 residual blocks were
 # attempted with an all-nonzero ext_0820c214 return
