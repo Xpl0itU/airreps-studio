@@ -52,9 +52,59 @@ SRC = {"0x0827928c": "cwork/band3/band-sim/func_0827928c__0827928c.c",
        "0x08293718": "cwork/band3/band-sim/func_08293718__08293718.c"}
 
 
+def _indirect_check(uc, target):
+    """Task FB mechanism check for one intercepted
+    indirect-call arrival: the instruction at LR-2 must
+    decode as blx rN (16-bit Thumb register form, 0x4780
+    mask) and rN must hold target|1. The Thumb bit is
+    part of the mechanism, not a courtesy: an even
+    pointer switches the core to ARM state at the call
+    and faults both sides before any hook can abstract
+    it (Task FB diagnosis, RESULTS-FB)."""
+    from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1,
+                                   UC_ARM_REG_R2, UC_ARM_REG_R3,
+                                   UC_ARM_REG_R4, UC_ARM_REG_R5,
+                                   UC_ARM_REG_R6, UC_ARM_REG_R7,
+                                   UC_ARM_REG_R8, UC_ARM_REG_R9,
+                                   UC_ARM_REG_R10, UC_ARM_REG_R11,
+                                   UC_ARM_REG_R12, UC_ARM_REG_SP,
+                                   UC_ARM_REG_LR, UC_ARM_REG_PC)
+    all_ids = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
+               UC_ARM_REG_R3, UC_ARM_REG_R4, UC_ARM_REG_R5,
+               UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8,
+               UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
+               UC_ARM_REG_R12, UC_ARM_REG_SP, UC_ARM_REG_LR,
+               UC_ARM_REG_PC]
+    lr = uc.reg_read(UC_ARM_REG_LR)
+    site = (lr & ~1) - 2
+    try:
+        hw = int.from_bytes(uc.mem_read(site, 2), "little")
+    except Exception:
+        return False
+    if hw & 0xFF80 != 0x4780:
+        return False
+    val = uc.reg_read(all_ids[(hw >> 3) & 0xF])
+    return val & ~1 == target and val & 1 == 1
+
+
+def _indirect_apply(uc, spec, reg_ids):
+    """Apply one indirect-call model spec (same dict/int
+    semantics as the address-keyed call_model specs)."""
+    from unicorn.arm_const import UC_ARM_REG_R0
+    if isinstance(spec, dict):
+        for regidx, off, data in spec.get("writes", []):
+            b = uc.reg_read(reg_ids[regidx])
+            uc.mem_write(b + off, data)
+        for aaddr, data in spec.get("abs_writes", []):
+            uc.mem_write(aaddr, data)
+        uc.reg_write(UC_ARM_REG_R0, spec.get("ret", 0))
+    else:
+        uc.reg_write(UC_ARM_REG_R0, spec)
+
+
 def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
               pokes=None, call_model=None, cap=40000, lo=None,
-              callees=None):
+              callees=None, indirect_target=None):
     """dn_run twin + PC visit counter inside the span."""
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
@@ -119,6 +169,8 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     calls = {}
     visits = Counter()
     total = [0]
+    icalls = [0]
+    iviol = []
     # Task EB: known external call targets are abstracted
     # even inside the run window (see ae2_probe._run_vma).
     _callees = callees or ()
@@ -138,6 +190,27 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
             _arrival.note(address)
             return
         if ae2.VMA_SENTINEL <= address < ae2.VMA_SENTINEL + ae2.PAGE:
+            return
+        if indirect_target is not None and \
+                address == indirect_target and \
+                call_model and "indirect_call" in call_model:
+            # Task FB indirect-call model: mechanism-check
+            # the arrival, then apply the case's declared
+            # spec on its own occurrence counter (never
+            # shared with an address-keyed model).
+            if not _indirect_check(uc, indirect_target):
+                iviol.append(
+                    "indirect-call violation: arrival at "
+                    f"0x{address:08x} not via a checked "
+                    "blx rN holding target|1")
+                uc.emu_stop()
+                return
+            vals = call_model["indirect_call"]
+            n = icalls[0]
+            icalls[0] = n + 1
+            _indirect_apply(uc, vals[min(n, len(vals) - 1)],
+                            reg_ids)
+            uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
             return
         if call_model:
             key = address if address in call_model else \
@@ -182,6 +255,8 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
         uc.emu_start(addr | 1, ae2.VMA_SENTINEL, count=cap)
     except UcError as e:
         err = str(e)
+    if iviol:
+        return False, total[0], visits, iviol[0]
     returned = uc.reg_read(UC_ARM_REG_PC) == ae2.VMA_SENTINEL
     return returned, total[0], visits, err
 
@@ -189,7 +264,7 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
 def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
                pokes=None, call_model=None, hit=None, cap=40000,
                lo=None, env_advance=None, callees=None, sp_shift=0,
-               frame_pokes=None):
+               frame_pokes=None, indirect_target=None):
     """vdn.dn_run twin with a configurable instruction cap.
     Task DP item 1 root cause: DO's 'candidate did not return'
     cases are cap artefacts — the originals return at
@@ -263,6 +338,8 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     span_lo, span_hi = (addr if lo is None else lo), \
         addr + len(code)
     calls = {}
+    icalls = [0]
+    iviol = []
     # Task EB: known external call targets are abstracted
     # even inside the run window (see ae2_probe._run_vma).
     _callees = callees or ()
@@ -282,6 +359,24 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
             _arrival.note(address)
             return
         if ae2.VMA_SENTINEL <= address < ae2.VMA_SENTINEL + ae2.PAGE:
+            return
+        if indirect_target is not None and \
+                address == indirect_target and \
+                call_model and "indirect_call" in call_model:
+            # Task FB indirect-call model (see trace_run).
+            if not _indirect_check(uc, indirect_target):
+                iviol.append(
+                    "indirect-call violation: arrival at "
+                    f"0x{address:08x} not via a checked "
+                    "blx rN holding target|1")
+                uc.emu_stop()
+                return
+            vals = call_model["indirect_call"]
+            n = icalls[0]
+            icalls[0] = n + 1
+            _indirect_apply(uc, vals[min(n, len(vals) - 1)],
+                            reg_ids)
+            uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
             return
         if call_model:
             key = address if address in call_model else \
@@ -344,6 +439,8 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     except UcError as e:
         if uc.reg_read(UC_ARM_REG_PC) != ae2.VMA_SENTINEL:
             return None, f"fault: {e}", None
+    if iviol:
+        return None, iviol[0], None
     if uc.reg_read(UC_ARM_REG_PC) != ae2.VMA_SENTINEL:
         return None, "did not return", None
     regs_out = [uc.reg_read(r) for r in reg_ids]
@@ -410,9 +507,19 @@ def _slot_explains(o, c, entry, push):
 def directed_run_cap(orig, cand, addr, cases, cap=300000,
                      returns_value=True, lo=None,
                      relativize_frame=False, callees=None,
-                     cand_sp_shift=0, saved_push=None):
+                     cand_sp_shift=0, saved_push=None,
+                     indirect_target=None):
     hit = set()
     compared = 0
+    # Task FB: a case may declare the indirect-call model
+    # only for a record with a registered target; a
+    # declaration without one is a case failure, never a
+    # silent plain abstraction.
+    if indirect_target is None and any(
+            "indirect_call" in (cs.get("call_model") or {})
+            for cs in cases):
+        return 0, "indirect_call declared but the record " \
+                  "has no INDIRECT_CALL target", hit
     for idx, cs in enumerate(cases):
         kw = dict(cs)
         kw.pop("regs")
@@ -427,12 +534,19 @@ def directed_run_cap(orig, cand, addr, cases, cap=300000,
             merged.update(_fp.absolute_pokes(fp))
             okw["pokes"] = merged
         o, oe, _ = dn_run_cap(orig, addr, cs["regs"], cap=cap, hit=hit,
-                              lo=lo, callees=callees, **okw)
+                              lo=lo, callees=callees,
+                              indirect_target=indirect_target, **okw)
         if o is None:
+            # Task FB: a model violation on the original
+            # side fails the case; it is not a skippable
+            # non-completion.
+            if oe and oe.startswith("indirect-call violation"):
+                return compared, f"case {idx}: {oe}", hit
             continue
         c, ce, _ = dn_run_cap(cand, addr, cs["regs"], cap=cap, lo=lo,
                               callees=callees, sp_shift=cand_sp_shift,
-                              frame_pokes=fp, **kw)
+                              frame_pokes=fp,
+                              indirect_target=indirect_target, **kw)
         if c is None:
             return compared, f"case {idx}: candidate {ce} " \
                              f"where original completed", hit

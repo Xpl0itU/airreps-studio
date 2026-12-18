@@ -106,6 +106,24 @@ RELATIVIZE = set()
 # push list to be derivable from the decoded entry insn.
 SAVED_SLOT = set()
 
+# Task FB: records adjudicated under the indirect-call
+# model (verify_dp.dn_run_cap / trace_run): the record's
+# code calls through a register-held function pointer
+# (blx rN) whose target is not a direct callee, so the
+# address-keyed call_model cannot name it. The registry
+# maps the record to the ONE callback target address its
+# bespoke cases may declare (via the case call_model key
+# "indirect_call"); the runner intercepts an arrival at
+# that address only from a case declaring the key, and
+# only after mechanism-checking the arrival (the call
+# site at LR-2 decodes to blx rN and rN holds target|1 —
+# an even pointer faults both sides at the ARM-state
+# switch, Task FB diagnosis). Arrivals from cases that
+# do not declare the key keep the legacy plain
+# abstraction, so the model is inert everywhere else.
+# Explicit per-record, like RELATIVIZE / SAVED_SLOT.
+INDIRECT_CALL = {}
+
 # Task EG: records adjudicated under frame-base alignment
 # (directed corpora only): the candidate's compiled frame
 # is larger than the render model's, so caller-placed
@@ -265,6 +283,9 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
                                 else int(tok[1:]))
         out["saved_slot_model"] = push is not None
     hit = set()
+    itgt = INDIRECT_CALL.get(addr_s)
+    if itgt is not None:
+        out["indirect_call"] = f"0x{itgt:08x}"
     scap = std_cap if std_cap is not None else STD_CAPS.get(addr_s, 40000)
     env = ENV_MODEL.get(addr_s)
     verdict, detail = ae2.semantic_check_vma(
@@ -295,7 +316,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, cases, cap=cap, lo=lo,
             relativize_frame=rel, callees=callees,
-            cand_sp_shift=sps, saved_push=push)
+            cand_sp_shift=sps, saved_push=push,
+            indirect_target=itgt)
         out[name] = {"compared": comp, "fail": fail}
         if rel and vdn.frame_deltas_used:
             out[name]["frame_deltas"] = sorted(
@@ -324,7 +346,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         comp, fail, h = vdp.directed_run_cap(
             orig, cand, addr, BUILDERS[addr_s](), cap=cap, lo=lo,
             relativize_frame=rel, callees=callees,
-            cand_sp_shift=sps, saved_push=push)
+            cand_sp_shift=sps, saved_push=push,
+            indirect_target=itgt)
         out["bespoke"] = {"compared": comp, "fail": fail}
         if push and vdp.saved_slot_explained:
             out["bespoke"]["saved_slot_cases"] = list(

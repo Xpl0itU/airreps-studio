@@ -2217,15 +2217,63 @@ def _cases_0820a9b4():
     # has no stub for indirect calls, so the formed
     # callback faults there. The pair stays as the
     # named ceiling in adjudication-ez2.json.
+    #
+    # Task FB resolution: the EZ2 formation used the
+    # EVEN address of a direct callee. An even blx
+    # target switches the core to ARM state and the
+    # first fetch at the target faults (UC_ERR_
+    # INSN_INVALID) on BOTH sides before the code
+    # hook can abstract it -- and directed_run_cap
+    # silently skips a case whose original does not
+    # complete, so the pair "never compared". The
+    # odd (Thumb) formation over the same address
+    # compares clean (FB debug, RESULTS-FB). The two
+    # cases below instead form the callback under
+    # the FB indirect-call model (verify_dz.
+    # INDIRECT_CALL + the "indirect_call" case key):
+    # the declared target 0x0F000000 is unmapped
+    # space claimed by no callee or image code, the
+    # runner mechanism-checks the arrival (blx rN at
+    # LR-2, rN == target|1), and the callback's
+    # occurrences count separately from this record's
+    # direct calls to the same-shaped addresses.
+    #   FB-A: callback returns 0 -> r8 bit0 clear ->
+    #     block 0x0820ab48.
+    #   FB-B: callback returns 1 and writes byte 4
+    #     at [r1+9] (the sp+0x21 byte of the buffer
+    #     it is handed) -> the 0x0820ab76 cmp sets
+    #     fp = 1 -> block 0x0820ab96.
+    fb_a = copy.deepcopy(base)
+    regs = list(fb_a["regs"])
+    regs[3] = 0x0F000001
+    fb_a["regs"] = tuple(regs)
+    cm = dict(fb_a.get("call_model") or {})
+    cm["indirect_call"] = [0]
+    fb_a["call_model"] = cm
+    fb_b = copy.deepcopy(base)
+    fb_b["regs"] = fb_a["regs"]
+    cm = dict(fb_b.get("call_model") or {})
+    cm["indirect_call"] = [{"ret": 1,
+                            "writes": [(1, 9, b"\x04")]}]
+    fb_b["call_model"] = cm
     return [mk(2, 0, 0, 1),
             mk(1, 1, 1, 0),
             mk(1, 1, 2, 0, {0x08274C68: [0]}),
             mk(1, 1, 2, 0, {0x08274C68: [1]}),
             mk(2, 1, 1, 1),
-            mk(2, 1, 4, 1)]
+            mk(2, 1, 4, 1),
+            fb_a,
+            fb_b]
 
 
 HAND["0x0820a9b4"] = _cases_0820a9b4
+
+# Task FB: 0x0820a9b4's indirect-call target (the
+# blx r7 callback at 0x0820ab32, formed by the FB
+# cases in _cases_0820a9b4 under the "indirect_call"
+# key). Must equal the address those cases form in
+# entry r3, minus the Thumb bit.
+vdz.INDIRECT_CALL["0x0820a9b4"] = 0x0F000000
 
 # Task EV note: 0x082016fc's 3 residual blocks were
 # attempted with an all-nonzero ext_0820c214 return
@@ -2236,6 +2284,221 @@ HAND["0x0820a9b4"] = _cases_0820a9b4
 # ext_08309260 values feed the branches and the loop
 # bound), not the c214 chain alone. Case removed;
 # ceiling named in adjudication-ev.json.
+
+# ------------------------------------------------- Task FA
+# 0x082f1c7c (span 1532, EX/EZ2 fresh 30/49): field-
+# expansion sibling of 0x082f5fc4. All 19 residuals sit
+# in the two phase loops; the seeded corpora never form
+# the caller-frame stack arguments (arg5..arg8 at
+# [SP0+0/4/8/12]) nor the entry objects, so the phase-1
+# inner loop (needs [OBJ2+0x1c] == 2 and the first table
+# word [OBJ2+0x50] below the bound [OBJ3+0x50]) and the
+# phase-2 residue/skip arms are dark. Cases:
+#   A (idx variants): phase 1 with [OBJ2+0x40] == 0 so
+#     the run exits after the third outer iteration.
+#     Table words 0, bounds 2; field words 3 (!= 7, and
+#     != [BUF8] == 99 so the dc6 arm falls through to
+#     the <= 7 multiply loop). The [P5+0x18] table index
+#     varies across variants: it selects the flash byte
+#     that becomes the multiply-loop count, whose
+#     (count-1)&3 residue dispatches 0x082f21d4 to the
+#     e68 / 2244 / 2216 / 21e8 arms.
+#   B: phase 2 direct ([OBJ2+0x1c] != 2), one iteration,
+#     first data word == 7 with [P5+4] == 0 -> the
+#     0x082f2102 skip arm.
+#   C: phase 2 direct, [P5+4] != 0, data word 5 != the
+#     [BUF8] word 9 (multiply loop entered). The loop
+#     count is sxtb of the flash byte at fp+0x2e with
+#     fp = table + 0x6e*[P5+0x18]; the 0x082f2044 exit
+#     arm needs that byte == 1, so C scans [P5+0x18]
+#     over 0..5. (First FA round: A variants with
+#     T == 0 gave counts all == 2 mod 4; the A scan also
+#     varies the per-iteration table words T, which
+#     shift the phase-1 count byte by 2*T.)
+# The record joins FP_RECORDS: its stack-argument pokes
+# are absolute SP0 addresses (the 0x082ec3b8 class).
+FP_RECORDS.add("0x082f1c7c")
+
+
+def _cases_082f1c7c():
+    S = ae2.VMA_SCRATCH
+    SP0 = 0x20008000
+    BUF1, OBJ2, OBJ3 = S + 0x0000, S + 0x2000, S + 0x4000
+    P5, BUF0 = S + 0x6000, S + 0x8000
+    BUF8, BUF6, BUF7 = S + 0xA000, S + 0xC000, S + 0xE000
+    W = lambda off, v: (off, struct.pack("<I", v))
+
+    def stack(p5f4):
+        return {SP0: struct.pack("<I", P5),
+                SP0 + 4: struct.pack("<I", BUF6),
+                SP0 + 8: struct.pack("<I", BUF7),
+                SP0 + 12: struct.pack("<I", BUF8)}
+
+    def mk_a(seed, idx, ts=(0, 0, 0), bound=2):
+        scr = [W(0x2000 + 0x1C, 2), W(0x2000 + 0x38, 0),
+               W(0x2000 + 0x40, 0),
+               W(0x2000 + 0x50, ts[0]), W(0x2000 + 0x54, ts[1]),
+               W(0x2000 + 0x58, ts[2]),
+               W(0x4000 + 0x38, 0),
+               W(0x4000 + 0x50, bound), W(0x4000 + 0x54, bound),
+               W(0x4000 + 0x58, bound),
+               W(0x6000 + 0x04, 1), W(0x6000 + 0x18, idx),
+               W(0x6000 + 0x60, 1),
+               W(0xA000, 99), W(0xA000 + 4, 99),
+               W(0xA000 + 8, 99), W(0xA000 + 12, 99)]
+        # field words 3 across the whole r5 walk range
+        for k in range(-1, 8):
+            scr.append(W(0x8000 + 0x0C * k, 3))
+        return vdw._case(vdw._regs(BUF0, BUF1, OBJ2, OBJ3),
+                         seed=seed,
+                         scratch=vdw.scr_with(*scr),
+                         pokes=stack(1))
+
+    def mk_p2(seed, p5f4, word0, buf8w, idx=0):
+        scr = [W(0x2000 + 0x1C, 0), W(0x2000 + 0x38, 0),
+               W(0x4000 + 0x38, 1),
+               W(0x6000 + 0x04, p5f4), W(0x6000 + 0x18, idx),
+               W(0x6000 + 0x60, 1),
+               W(0x8000, word0),
+               W(0xA000, buf8w)]
+        return vdw._case(vdw._regs(BUF0, BUF1, OBJ2, OBJ3),
+                         seed=seed,
+                         scratch=vdw.scr_with(*scr),
+                         pokes=stack(p5f4))
+
+    # Table-byte values read off the image (table base
+    # 0x08336c00, entry stride 0x6e): the phase-1 count
+    # byte sits at +0x60 (the T terms cancel in
+    # fp - r0), the phase-2 count byte at +0x2e.
+    # idx 14 -> count 1 (0x082f1e46 exit); idx 58 ->
+    # count 29 == 1 mod 4 (dispatch sl == 0, 0x082f1e68
+    # unrolled loop); idx 8 -> count 4 == 0 mod 4
+    # (dispatch sl == 3, the 0x082f21e8/2216/2244 arm
+    # cascade); phase-2 idx 11 -> count byte 1
+    # (0x082f2044 exit).
+    return [mk_a(79101, 0), mk_a(79102, 14),
+            mk_a(79103, 58), mk_a(79104, 8),
+            mk_p2(79105, 0, 7, 0),
+            mk_p2(79106, 1, 5, 9, idx=11)]
+
+
+HAND["0x082f1c7c"] = _cases_082f1c7c
+
+
+# Task FA: 0x082f6574 (span 1242, EX/EZ2 fresh 58/77):
+# sibling encoder; entry arms split on r2 == 0 and on
+# ranges of the signed field [r1+0x5c], the tail walk
+# reads count bytes from the flash table at 0x08336b74
+# (word index = ubfx(enc,12,3) + 6*[sp+0x24], the walk
+# covers the word's 4 bytes), and the final zero-fill
+# dispatch keys on r7 = 2*[sp+0x24]. The seeded corpora
+# never form the [r1] object fields nor the [SP0]
+# output-pointer stack argument. Cases:
+#   A: r2 != 0, v = 400 -> the [180,244) arm 0x082f65b0.
+#   B: r2 == 0, v = 450 -> the [400,500) arm 0x082f662a
+#     and its join 0x082f6656.
+#   C: r2 == 0, v = -1 -> the v < 400 arm with negative
+#     division remainders: the two ands sign-fix blocks
+#     0x082f668c / 0x082f66be (mask bit 31 set only when
+#     the remainder is negative).
+#   D: [r1+0x1c] == 2 with [r1+0x40] != 0 -> the final
+#     count [sp+0x24] == 2, r7 == 4: dispatch compares
+#     0x082f6916/691a and arms 0x082f694a/6956.
+# The record joins FP_RECORDS for the [SP0] poke.
+FP_RECORDS.add("0x082f6574")
+
+
+def _cases_082f6574():
+    S = ae2.VMA_SCRATCH
+    SP0 = 0x20008000
+    OUT1, OUT2, OBJ, AUX = S, S + 0x2000, S + 0x4000, S + 0x8000
+    W = lambda off, v: (off, struct.pack("<I", v & 0xFFFFFFFF))
+
+    def mk(seed, mode, v, f1c=0, f40=0):
+        scr = [W(0x4000 + 0x5C, v), W(0x4000 + 0x1C, f1c),
+               W(0x4000 + 0x40, f40)]
+        return vdw._case(
+            vdw._regs(OUT1, OBJ, mode, AUX),
+            seed=seed, scratch=vdw.scr_with(*scr),
+            pokes={SP0: struct.pack("<I", OUT2)})
+
+    return [mk(79201, 1, 400), mk(79202, 0, 450),
+            mk(79203, 0, -1), mk(79204, 0, 450, f1c=2, f40=1)]
+
+
+HAND["0x082f6574"] = _cases_082f6574
+
+
+# Task FA: 0x0827b32c (span 816, EX fresh 39/61): TBH
+# dispatch on the message byte [r1] (1..11; table at
+# 0x0827b342, read off the image: byte 1 -> 0x0827b3be,
+# 2 -> 0x0827b3a8, 3/5/7 -> 0x0827b358, 4 -> 0x0827b508,
+# 6 -> 0x0827b536, 8 -> 0x0827b55e, 9 -> 0x0827b658,
+# 10 -> 0x0827b5a6, 11 -> 0x0827b5f8). The residuals
+# sit in five cases the seeded corpora never form:
+# byte 2 behind the blx r4 at 0x0827b414, byte 6 (the
+# ext_0827c5ae == 0 arm), byte 8 (the ext_082822e4 /
+# ext_0827b290 arms), byte 10 (the [r1+4] halfword
+# == 2 / == 3 arms) and byte 11 (the [r1+6] == 0 with
+# [r1+4] == 2 arm).
+# idx 1: ext_0827a4ec's return IS the called pointer.
+# The cases form it as the FB indirect-call target
+# (0x0F000000 | 1) and declare the callback returns
+# under "indirect_call": the four constants the
+# post-call compare chain at 0x0827b46e..4d0 selects
+# on (0x140000a0 -> the 474/478/486 arm; 0x14000006
+# -> the 490 build arm; 0x14000042 -> the 4d8 arm via
+# 4ca; 0x03fffff1 -> the 4d8 arm via 4d0).
+# Block 0x0827b45a is NOT formed: at 0x0827b456 the
+# tested register is r7 = [sp+0x18], and on every path
+# reaching 456 that slot holds ext_08279e9e's return
+# in its zero branch (stored by the strd at 0x0827b402;
+# the only other store, 0x0827b3ea, is on the build
+# path that exits at 0x0827b3fa) -- the invariant is
+# recorded in adjudication-fa.json.
+# The record's one registered indirect target serves
+# both blx sites (r4 at 0x0827b414; r3 at 0x0827b454
+# is memory-formed and already covered).
+vdz.INDIRECT_CALL["0x0827b32c"] = 0x0F000000
+
+
+def _cases_0827b32c():
+    S = ae2.VMA_SCRATCH
+    HND, MSG = S + 0x2000, S + 0x4000
+    PTR = 0x0F000001
+
+    def mk(seed, byte, cm, h4=None, h6=None):
+        scr = [(MSG - S, bytes([byte]))]
+        if h4 is not None:
+            scr.append((MSG - S + 4, struct.pack("<H", h4)))
+        if h6 is not None:
+            scr.append((MSG - S + 6, struct.pack("<H", h6)))
+        return vdw._case(vdw._regs(HND, MSG, 0, 0),
+                         seed=seed,
+                         scratch=vdw.scr_with(*scr),
+                         call_model=cm)
+
+    def idx1(ret):
+        return mk(79300 + ret % 97, 2,
+                  {0x0827A4EC: [PTR], 0x08279E9E: [0],
+                   "indirect_call": [ret]})
+
+    return [
+        idx1(0x140000A0), idx1(0x14000006),
+        idx1(0x14000042), idx1(0x03FFFFF1),
+        mk(79311, 6, {0x0827C5AE: [S + 0x6000]}),
+        mk(79312, 6, {0x0827C5AE: [0]}),
+        mk(79313, 8, {0x082822E4: [S + 0x6000],
+                      0x0827B290: [0x03FFFFF2]}),
+        mk(79314, 8, {0x082822E4: [S + 0x6000],
+                      0x0827B290: [0]}),
+        mk(79315, 10, {}, h4=2),
+        mk(79316, 10, {}, h4=3),
+        mk(79317, 11, {0x08282B50: [0]}, h4=2, h6=0),
+    ]
+
+
+HAND["0x0827b32c"] = _cases_0827b32c
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
