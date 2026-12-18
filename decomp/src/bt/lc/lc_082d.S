@@ -20,13 +20,13 @@
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d5124, "ax", %progbits
+    .section .text.ret_const_0__082d5124, "ax", %progbits
     .global ret_const_0__082d5124
     .type ret_const_0__082d5124, %function
 ret_const_0__082d5124:
-    .global func_082d5124
-    .type func_082d5124, %function
-func_082d5124:
+    .global ret_const_0__082d5124
+    .type ret_const_0__082d5124, %function
+ret_const_0__082d5124:
     movs r0, #0
     bx lr
     .size ret_const_0__082d5124, .-ret_const_0__082d5124
@@ -38,13 +38,13 @@ func_082d5124:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d55d0, "ax", %progbits
+    .section .text.pair_compute__082d55d0, "ax", %progbits
     .global leaf_eors_and_movs_cbnz__082d55d0
     .type leaf_eors_and_movs_cbnz__082d55d0, %function
 leaf_eors_and_movs_cbnz__082d55d0:
-    .global func_082d55d0
-    .type func_082d55d0, %function
-func_082d55d0:
+    .global pair_compute__082d55d0
+    .type pair_compute__082d55d0, %function
+pair_compute__082d55d0:
     eors r1, r0
     and.w r1, r1, #0x1f
     movs r0, #0
@@ -66,13 +66,13 @@ func_082d55d0:
  * Registers: in: r0 = struct pointer; side effect: one field write.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d57ec, "ax", %progbits
+    .section .text.field32_store_off2__082d57ec, "ax", %progbits
     .global field32_store_off2__082d57ec
     .type field32_store_off2__082d57ec, %function
 field32_store_off2__082d57ec:
-    .global func_082d57ec
-    .type func_082d57ec, %function
-func_082d57ec:
+    .global field32_store_off2__082d57ec
+    .type field32_store_off2__082d57ec, %function
+field32_store_off2__082d57ec:
     str.w r1, [r0, r2, lsl #2]
     bx lr
     .size field32_store_off2__082d57ec, .-field32_store_off2__082d57ec
@@ -84,13 +84,13 @@ func_082d57ec:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d7c08, "ax", %progbits
+    .section .text.leaf_subs_uxth_lsls_itt__082d7c08, "ax", %progbits
     .global leaf_subs_uxth_lsls_itt__082d7c08
     .type leaf_subs_uxth_lsls_itt__082d7c08, %function
 leaf_subs_uxth_lsls_itt__082d7c08:
-    .global func_082d7c08
-    .type func_082d7c08, %function
-func_082d7c08:
+    .global leaf_subs_uxth_lsls_itt__082d7c08
+    .type leaf_subs_uxth_lsls_itt__082d7c08, %function
+leaf_subs_uxth_lsls_itt__082d7c08:
     subs r2, r0, r1
     uxth r3, r2
     lsls r2, r2, #0x10
@@ -113,13 +113,13 @@ func_082d7c08:
  * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082d5528, "ax", %progbits
+    .section .text.default_bt_a2dp_sink_vendor_frame_size_parser, "ax", %progbits
     .global default_bt_a2dp_sink_vendor_frame_size_parser
     .type default_bt_a2dp_sink_vendor_frame_size_parser, %function
 default_bt_a2dp_sink_vendor_frame_size_parser:
-    .global func_082d5528
-    .type func_082d5528, %function
-func_082d5528:
+    .global default_bt_a2dp_sink_vendor_frame_size_parser
+    .type default_bt_a2dp_sink_vendor_frame_size_parser, %function
+default_bt_a2dp_sink_vendor_frame_size_parser:
     push {r3, lr}
     ldr r1, [pc, #0x18]
     movs r2, #0
@@ -148,13 +148,13 @@ func_082d5528:
  * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082d5550, "ax", %progbits
+    .section .text.default_bt_a2dp_sink_vendor_audio_payload_parser, "ax", %progbits
     .global default_bt_a2dp_sink_vendor_audio_payload_parser
     .type default_bt_a2dp_sink_vendor_audio_payload_parser, %function
 default_bt_a2dp_sink_vendor_audio_payload_parser:
-    .global func_082d5550
-    .type func_082d5550, %function
-func_082d5550:
+    .global default_bt_a2dp_sink_vendor_audio_payload_parser
+    .type default_bt_a2dp_sink_vendor_audio_payload_parser, %function
+default_bt_a2dp_sink_vendor_audio_payload_parser:
     push {r3, lr}
     ldr r1, [pc, #0x18]
     movs r2, #0
@@ -522,13 +522,13 @@ func_082dad6c:
  * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082db0b4, "ax", %progbits
+    .section .text.lc_rho_state_proc__082db0b4, "ax", %progbits
     .global lc_rho_state_proc__082db0b4
     .type lc_rho_state_proc__082db0b4, %function
 lc_rho_state_proc__082db0b4:
-    .global func_082db0b4
-    .type func_082db0b4, %function
-func_082db0b4:
+    .global lc_rho_state_proc__082db0b4
+    .type lc_rho_state_proc__082db0b4, %function
+lc_rho_state_proc__082db0b4:
     push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, lr}
     ldr r4, [pc, #0x29c]
     ldr r5, [pc, #0x2a0]
@@ -974,13 +974,13 @@ func_082db0b4:
  * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082db53c, "ax", %progbits
+    .section .text.lc_rho_event_proc__082db53c, "ax", %progbits
     .global lc_rho_event_proc__082db53c
     .type lc_rho_event_proc__082db53c, %function
 lc_rho_event_proc__082db53c:
-    .global func_082db53c
-    .type func_082db53c, %function
-func_082db53c:
+    .global lc_rho_event_proc__082db53c
+    .type lc_rho_event_proc__082db53c, %function
+lc_rho_event_proc__082db53c:
     push.w {r3, r4, r5, r6, r7, r8, sb, lr}
     ldr r5, [pc, #0x2f0]
     ldr r6, [pc, #0x2f4]
@@ -1926,13 +1926,13 @@ func_082dbc14:
  * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082dc204, "ax", %progbits
+    .section .text.lc_rho_util__082dc204, "ax", %progbits
     .global lc_rho_util__082dc204
     .type lc_rho_util__082dc204, %function
 lc_rho_util__082dc204:
-    .global func_082dc204
-    .type func_082dc204, %function
-func_082dc204:
+    .global lc_rho_util__082dc204
+    .type lc_rho_util__082dc204, %function
+lc_rho_util__082dc204:
     push {r4, r5, r6, lr}
     ldr r4, [pc, #0x60]
     ldr r6, [pc, #0x60]
@@ -1988,13 +1988,13 @@ func_082dc204:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082dabdc, "ax", %progbits
+    .section .text.lc_fn_082dabdc, "ax", %progbits
     .global fn_082dabdc
     .type fn_082dabdc, %function
 fn_082dabdc:
-    .global func_082dabdc
-    .type func_082dabdc, %function
-func_082dabdc:
+    .global lc_fn_082dabdc
+    .type lc_fn_082dabdc, %function
+lc_fn_082dabdc:
     push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
     mov fp, r2
     ldr r2, [pc, #0x17c]
@@ -2175,13 +2175,13 @@ func_082dabdc:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082d5d0c, "ax", %progbits
+    .section .text.lc_fn_082d5d0c, "ax", %progbits
     .global fn_082d5d0c
     .type fn_082d5d0c, %function
 fn_082d5d0c:
-    .global func_082d5d0c
-    .type func_082d5d0c, %function
-func_082d5d0c:
+    .global lc_fn_082d5d0c
+    .type lc_fn_082d5d0c, %function
+lc_fn_082d5d0c:
     ldr r3, [pc, #0x18]
     movw.w r2, #0x1094
     ldrb r1, [r3, r2]
@@ -2210,13 +2210,13 @@ func_082d5d0c:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082da360, "ax", %progbits
+    .section .text.lc_fn_082da360, "ax", %progbits
     .global fn_082da360
     .type fn_082da360, %function
 fn_082da360:
-    .global func_082da360
-    .type func_082da360, %function
-func_082da360:
+    .global lc_fn_082da360
+    .type lc_fn_082da360, %function
+lc_fn_082da360:
     ldr r3, [pc, #0x68]
     ldr r0, [pc, #0x6c]
     push {r4, r5, r6, r7, lr}
@@ -2284,13 +2284,13 @@ func_082da360:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082d9840, "ax", %progbits
+    .section .text.lc_fn_082d9840, "ax", %progbits
     .global fn_082d9840
     .type fn_082d9840, %function
 fn_082d9840:
-    .global func_082d9840
-    .type func_082d9840, %function
-func_082d9840:
+    .global lc_fn_082d9840
+    .type lc_fn_082d9840, %function
+lc_fn_082d9840:
     push.w {r0, r1, r4, r5, r6, r7, r8, lr}
     ldr r3, [pc, #0x254]
     ldr.w r4, [r3, #0x2ac]
@@ -2780,13 +2780,13 @@ func_082ddc10:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082df6c8, "ax", %progbits
+    .section .text.lc_fn_082df6c8, "ax", %progbits
     .global fn_082df6c8
     .type fn_082df6c8, %function
 fn_082df6c8:
-    .global func_082df6c8
-    .type func_082df6c8, %function
-func_082df6c8:
+    .global lc_fn_082df6c8
+    .type lc_fn_082df6c8, %function
+lc_fn_082df6c8:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     ldr r6, [pc, #0x290]
     ldrh r5, [r0]

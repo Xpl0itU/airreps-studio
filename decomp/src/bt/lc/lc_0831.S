@@ -217,13 +217,13 @@ func_0831a2be:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0831b23e, "ax", %progbits
+    .section .text.leaf_push_add_add_pop__0831b23e, "ax", %progbits
     .global leaf_push_add_add_pop__0831b23e
     .type leaf_push_add_add_pop__0831b23e, %function
 leaf_push_add_add_pop__0831b23e:
-    .global func_0831b23e
-    .type func_0831b23e, %function
-func_0831b23e:
+    .global leaf_push_add_add_pop__0831b23e
+    .type leaf_push_add_add_pop__0831b23e, %function
+leaf_push_add_add_pop__0831b23e:
     push {r0, r1, r2, r3, r4, r5, r6, r7, lr}
     add r7, sp, #0x3f8
     add r6, sp, #0x3fc
@@ -237,13 +237,13 @@ func_0831b23e:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0831bbaa, "ax", %progbits
+    .section .text.leaf_push_lsls_cmp_ldrh__0831bbaa, "ax", %progbits
     .global leaf_push_lsls_cmp_ldrh__0831bbaa
     .type leaf_push_lsls_cmp_ldrh__0831bbaa, %function
 leaf_push_lsls_cmp_ldrh__0831bbaa:
-    .global func_0831bbaa
-    .type func_0831bbaa, %function
-func_0831bbaa:
+    .global leaf_push_lsls_cmp_ldrh__0831bbaa
+    .type leaf_push_lsls_cmp_ldrh__0831bbaa, %function
+leaf_push_lsls_cmp_ldrh__0831bbaa:
     push {r0, r1, r2, r3, r4, r5, r6, r7, lr}
     lsls r2, r0, #0x14
     cmp r3, #0xfd
@@ -260,13 +260,13 @@ func_0831bbaa:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0831bc3e, "ax", %progbits
+    .section .text.leaf_push_lsrs__0831bc3e, "ax", %progbits
     .global leaf_push_lsrs__0831bc3e
     .type leaf_push_lsrs__0831bc3e, %function
 leaf_push_lsrs__0831bc3e:
-    .global func_0831bc3e
-    .type func_0831bc3e, %function
-func_0831bc3e:
+    .global leaf_push_lsrs__0831bc3e
+    .type leaf_push_lsrs__0831bc3e, %function
+leaf_push_lsrs__0831bc3e:
     push {r0, r1, lr}
     lsrs r5, r0, #0x20
     .size leaf_push_lsrs__0831bc3e, .-leaf_push_lsrs__0831bc3e

@@ -20,13 +20,13 @@
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082aeac8, "ax", %progbits
+    .section .text.scan_loop__082aeac8, "ax", %progbits
     .global scan_loop__082aeac8
     .type scan_loop__082aeac8, %function
 scan_loop__082aeac8:
-    .global func_082aeac8
-    .type func_082aeac8, %function
-func_082aeac8:
+    .global scan_loop__082aeac8
+    .type scan_loop__082aeac8, %function
+scan_loop__082aeac8:
     ldrsb.w r2, [r0]
     ldrsb.w r3, [r1]
     cmp r2, r3

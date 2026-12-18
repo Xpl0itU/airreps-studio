@@ -20,13 +20,13 @@
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082f7846, "ax", %progbits
+    .section .text.ret_const_neg1__082f7846, "ax", %progbits
     .global ret_const_neg1__082f7846
     .type ret_const_neg1__082f7846, %function
 ret_const_neg1__082f7846:
-    .global func_082f7846
-    .type func_082f7846, %function
-func_082f7846:
+    .global ret_const_neg1__082f7846
+    .type ret_const_neg1__082f7846, %function
+ret_const_neg1__082f7846:
     mov.w r0, #-1
     bx lr
     .size ret_const_neg1__082f7846, .-ret_const_neg1__082f7846
@@ -1602,13 +1602,13 @@ func_082f0978:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f1c7c, "ax", %progbits
+    .section .text.lc_fn_082f1c7c, "ax", %progbits
     .global fn_082f1c7c
     .type fn_082f1c7c, %function
 fn_082f1c7c:
-    .global func_082f1c7c
-    .type func_082f1c7c, %function
-func_082f1c7c:
+    .global lc_fn_082f1c7c
+    .type lc_fn_082f1c7c, %function
+lc_fn_082f1c7c:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp}
     sub sp, #0x48
     str r0, [sp, #0x34]
@@ -3917,13 +3917,13 @@ func_082f359c:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f3af0, "ax", %progbits
+    .section .text.lc_fn_082f3af0, "ax", %progbits
     .global fn_082f3af0
     .type fn_082f3af0, %function
 fn_082f3af0:
-    .global func_082f3af0
-    .type func_082f3af0, %function
-func_082f3af0:
+    .global lc_fn_082f3af0
+    .type lc_fn_082f3af0, %function
+lc_fn_082f3af0:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     sub sp, #0x3c
     str r1, [sp, #0x2c]
@@ -5258,13 +5258,13 @@ func_082f3af0:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f4b30, "ax", %progbits
+    .section .text.lc_fn_082f4b30, "ax", %progbits
     .global fn_082f4b30
     .type fn_082f4b30, %function
 fn_082f4b30:
-    .global func_082f4b30
-    .type func_082f4b30, %function
-func_082f4b30:
+    .global lc_fn_082f4b30
+    .type lc_fn_082f4b30, %function
+lc_fn_082f4b30:
     push {r4, r5, r6, lr}
     sub sp, #8
     mov r5, r0
@@ -5579,13 +5579,13 @@ func_082f4b30:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f50a0, "ax", %progbits
+    .section .text.lc_fn_082f50a0, "ax", %progbits
     .global fn_082f50a0
     .type fn_082f50a0, %function
 fn_082f50a0:
-    .global func_082f50a0
-    .type func_082f50a0, %function
-func_082f50a0:
+    .global lc_fn_082f50a0
+    .type lc_fn_082f50a0, %function
+lc_fn_082f50a0:
     push.w {r4, r5, r6, r7, r8, sb}
     ldr r6, [r1]
     ldr r4, [r3, #4]
@@ -6474,13 +6474,13 @@ func_082f539c:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f59d4, "ax", %progbits
+    .section .text.lc_fn_082f59d4, "ax", %progbits
     .global fn_082f59d4
     .type fn_082f59d4, %function
 fn_082f59d4:
-    .global func_082f59d4
-    .type func_082f59d4, %function
-func_082f59d4:
+    .global lc_fn_082f59d4
+    .type lc_fn_082f59d4, %function
+lc_fn_082f59d4:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     sub sp, #0x2c
     str r1, [sp, #0x1c]
@@ -7056,13 +7056,13 @@ func_082f59d4:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f5fc4, "ax", %progbits
+    .section .text.lc_fn_082f5fc4, "ax", %progbits
     .global fn_082f5fc4
     .type fn_082f5fc4, %function
 fn_082f5fc4:
-    .global func_082f5fc4
-    .type func_082f5fc4, %function
-func_082f5fc4:
+    .global lc_fn_082f5fc4
+    .type lc_fn_082f5fc4, %function
+lc_fn_082f5fc4:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     sub sp, #0x14
     mov fp, r0
@@ -7542,13 +7542,13 @@ func_082f5fc4:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082f6574, "ax", %progbits
+    .section .text.lc_fn_082f6574, "ax", %progbits
     .global fn_082f6574
     .type fn_082f6574, %function
 fn_082f6574:
-    .global func_082f6574
-    .type func_082f6574, %function
-func_082f6574:
+    .global lc_fn_082f6574
+    .type lc_fn_082f6574, %function
+lc_fn_082f6574:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     sub sp, #0x2c
     str r0, [sp, #0xc]
@@ -8274,13 +8274,13 @@ func_082f94c0:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082fdc7c, "ax", %progbits
+    .section .text.lc_fn_082fdc7c, "ax", %progbits
     .global fn_082fdc7c
     .type fn_082fdc7c, %function
 fn_082fdc7c:
-    .global func_082fdc7c
-    .type func_082fdc7c, %function
-func_082fdc7c:
+    .global lc_fn_082fdc7c
+    .type lc_fn_082fdc7c, %function
+lc_fn_082fdc7c:
     push.w {r4, r5, r6, r7, r8, sb, lr}
     sub sp, #0xbc
     mov r6, r2

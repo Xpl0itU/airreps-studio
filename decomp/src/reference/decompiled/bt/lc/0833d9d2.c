@@ -1,4 +1,4 @@
-/* fn_0833d9d2 — flash 0x0833D9D2, S865 CM4 app segment (Ghidra readable-C tier, NOT byte-verified).
+/* field32_store_off0x10__0833d9d2 — flash 0x0833D9D2, S865 CM4 app segment (Ghidra readable-C tier, NOT byte-verified).
  *
  * Zeroes the word at obj+0x10. Identity not yet established; the signature is all that is claimed.
  * Naming: [confidence: unresolved] — see decomp/STYLE.md.
@@ -14,7 +14,7 @@
 
 #include <stdint.h>
 
-void fn_0833d9d2(uint32_t *obj)
+void field32_store_off0x10__0833d9d2(uint32_t *obj)
 {
     obj[4] = 0; /* +0x10 */
 }

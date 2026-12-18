@@ -20,13 +20,13 @@
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082b02d4, "ax", %progbits
+    .section .text.scan_loop__082b02d4, "ax", %progbits
     .global scan_loop__082b02d4
     .type scan_loop__082b02d4, %function
 scan_loop__082b02d4:
-    .global func_082b02d4
-    .type func_082b02d4, %function
-func_082b02d4:
+    .global scan_loop__082b02d4
+    .type scan_loop__082b02d4, %function
+scan_loop__082b02d4:
     movs r3, #0
     movs r2, #0x54
 .L82b02d8_082b02d4:
@@ -51,13 +51,13 @@ func_082b02d4:
  * Registers: in: source/destination/end pointers per AAPCS order; side effect: memory copy.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082b4748, "ax", %progbits
+    .section .text.word_copy_loop__082b4748, "ax", %progbits
     .global word_copy_loop__082b4748
     .type word_copy_loop__082b4748, %function
 word_copy_loop__082b4748:
-    .global func_082b4748
-    .type func_082b4748, %function
-func_082b4748:
+    .global word_copy_loop__082b4748
+    .type word_copy_loop__082b4748, %function
+word_copy_loop__082b4748:
     add r2, r1
     subs r0, #1
 .L82b474c_082b4748:
@@ -77,13 +77,13 @@ func_082b4748:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082b5480, "ax", %progbits
+    .section .text.leaf_ldrh_add_ldrh_strh__082b5480, "ax", %progbits
     .global leaf_ldrh_add_ldrh_strh__082b5480
     .type leaf_ldrh_add_ldrh_strh__082b5480, %function
 leaf_ldrh_add_ldrh_strh__082b5480:
-    .global func_082b5480
-    .type func_082b5480, %function
-func_082b5480:
+    .global leaf_ldrh_add_ldrh_strh__082b5480
+    .type leaf_ldrh_add_ldrh_strh__082b5480, %function
+leaf_ldrh_add_ldrh_strh__082b5480:
     ldrh r3, [r0]
     add r0, r3
     ldrh.w r3, [r0, #5]
@@ -104,13 +104,13 @@ func_082b5480:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082b5f34, "ax", %progbits
+    .section .text.scan_loop__082b5f34, "ax", %progbits
     .global scan_loop__082b5f34
     .type scan_loop__082b5f34, %function
 scan_loop__082b5f34:
-    .global func_082b5f34
-    .type func_082b5f34, %function
-func_082b5f34:
+    .global scan_loop__082b5f34
+    .type scan_loop__082b5f34, %function
+scan_loop__082b5f34:
     push {r4, lr}
     ldrb.w r4, [sp, #8]
     muls r2, r4, r2
@@ -133,13 +133,13 @@ func_082b5f34:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082b7c30, "ax", %progbits
+    .section .text.leaf_push_ldrd_ldrb_subs__082b7c30, "ax", %progbits
     .global leaf_push_ldrd_ldrb_subs__082b7c30
     .type leaf_push_ldrd_ldrb_subs__082b7c30, %function
 leaf_push_ldrd_ldrb_subs__082b7c30:
-    .global func_082b7c30
-    .type func_082b7c30, %function
-func_082b7c30:
+    .global leaf_push_ldrd_ldrb_subs__082b7c30
+    .type leaf_push_ldrd_ldrb_subs__082b7c30, %function
+leaf_push_ldrd_ldrb_subs__082b7c30:
     push {r4, lr}
     ldrd.w r2, r4, [r0, #0x1c]
     ldrb r3, [r0, #9]
@@ -160,13 +160,13 @@ func_082b7c30:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082b9878, "ax", %progbits
+    .section .text.leaf_cmn_b_cmp_b__082b9878, "ax", %progbits
     .global leaf_cmn_b_cmp_b__082b9878
     .type leaf_cmn_b_cmp_b__082b9878, %function
 leaf_cmn_b_cmp_b__082b9878:
-    .global func_082b9878
-    .type func_082b9878, %function
-func_082b9878:
+    .global leaf_cmn_b_cmp_b__082b9878
+    .type leaf_cmn_b_cmp_b__082b9878, %function
+leaf_cmn_b_cmp_b__082b9878:
     cmn.w r0, #0x1f
     blt .L82b9888_082b9878
     cmp r0, #0x1f
@@ -194,13 +194,13 @@ func_082b9878:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082b3600, "ax", %progbits
+    .section .text.ll_fn_082b3600, "ax", %progbits
     .global fn_082b3600
     .type fn_082b3600, %function
 fn_082b3600:
-    .global func_082b3600
-    .type func_082b3600, %function
-func_082b3600:
+    .global ll_fn_082b3600
+    .type ll_fn_082b3600, %function
+ll_fn_082b3600:
     push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, lr}
     ldr r6, [pc, #0x25c]
     ldr r4, [r6]
@@ -457,13 +457,13 @@ func_082b3600:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082b506c, "ax", %progbits
+    .section .text.ll_fn_082b506c, "ax", %progbits
     .global fn_082b506c
     .type fn_082b506c, %function
 fn_082b506c:
-    .global func_082b506c
-    .type func_082b506c, %function
-func_082b506c:
+    .global ll_fn_082b506c
+    .type ll_fn_082b506c, %function
+ll_fn_082b506c:
     push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, lr}
     ldr r6, [pc, #0x280]
     ldr r5, [r6]
@@ -742,13 +742,13 @@ func_082b506c:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082b613c, "ax", %progbits
+    .section .text.ll_fn_082b613c, "ax", %progbits
     .global fn_082b613c
     .type fn_082b613c, %function
 fn_082b613c:
-    .global func_082b613c
-    .type func_082b613c, %function
-func_082b613c:
+    .global ll_fn_082b613c
+    .type ll_fn_082b613c, %function
+ll_fn_082b613c:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     ldrb r2, [r0]
     ldr r7, [r0, #0x48]
@@ -1157,13 +1157,13 @@ func_082b613c:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082b7028, "ax", %progbits
+    .section .text.ll_fn_082b7028, "ax", %progbits
     .global fn_082b7028
     .type fn_082b7028, %function
 fn_082b7028:
-    .global func_082b7028
-    .type func_082b7028, %function
-func_082b7028:
+    .global ll_fn_082b7028
+    .type ll_fn_082b7028, %function
+ll_fn_082b7028:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     vpush.w {d8}
     ldr r3, [pc, #0x2a8]
@@ -1455,13 +1455,13 @@ func_082b7028:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082b7cf0, "ax", %progbits
+    .section .text.ll_fn_082b7cf0, "ax", %progbits
     .global fn_082b7cf0
     .type fn_082b7cf0, %function
 fn_082b7cf0:
-    .global func_082b7cf0
-    .type func_082b7cf0, %function
-func_082b7cf0:
+    .global ll_fn_082b7cf0
+    .type ll_fn_082b7cf0, %function
+ll_fn_082b7cf0:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     mov.w r8, #0
     ldr.w sb, [pc, #0x384]

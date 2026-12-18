@@ -20,13 +20,13 @@
  * Registers: in: r2 = dst, r3 = end.
  * Naming: [known] census known
  */
-    .section .text.func_081ca190, "ax", %progbits
+    .section .text.scatter_zero, "ax", %progbits
     .global scatter_zero
     .type scatter_zero, %function
 scatter_zero:
-    .global func_081ca190
-    .type func_081ca190, %function
-func_081ca190:
+    .global scatter_zero
+    .type scatter_zero, %function
+scatter_zero:
 .L81ca190_081ca190:
     cmp r2, r3
     ittt lo
@@ -42,13 +42,13 @@ func_081ca190:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_081ca424, "ax", %progbits
+    .section .text.leaf_teq_itt_mov_bx__081ca424, "ax", %progbits
     .global leaf_teq_itt_mov_bx__081ca424
     .type leaf_teq_itt_mov_bx__081ca424, %function
 leaf_teq_itt_mov_bx__081ca424:
-    .global func_081ca424
-    .type func_081ca424, %function
-func_081ca424:
+    .global leaf_teq_itt_mov_bx__081ca424
+    .type leaf_teq_itt_mov_bx__081ca424, %function
+leaf_teq_itt_mov_bx__081ca424:
     teq.w r0, #0
     itt eq
     moveq r1, #0
@@ -62,13 +62,13 @@ func_081ca424:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_081ca444, "ax", %progbits
+    .section .text.leaf_teq_itt_mov_bx__081ca444, "ax", %progbits
     .global leaf_teq_itt_mov_bx__081ca444
     .type leaf_teq_itt_mov_bx__081ca444, %function
 leaf_teq_itt_mov_bx__081ca444:
-    .global func_081ca444
-    .type func_081ca444, %function
-func_081ca444:
+    .global leaf_teq_itt_mov_bx__081ca444
+    .type leaf_teq_itt_mov_bx__081ca444, %function
+leaf_teq_itt_mov_bx__081ca444:
     teq.w r0, #0
     itt eq
     moveq r1, #0
@@ -82,13 +82,13 @@ func_081ca444:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_081ca468, "ax", %progbits
+    .section .text.leaf_lsls_asr_rrx_lsl__081ca468, "ax", %progbits
     .global leaf_lsls_asr_rrx_lsl__081ca468
     .type leaf_lsls_asr_rrx_lsl__081ca468, %function
 leaf_lsls_asr_rrx_lsl__081ca468:
-    .global func_081ca468
-    .type func_081ca468, %function
-func_081ca468:
+    .global leaf_lsls_asr_rrx_lsl__081ca468
+    .type leaf_lsls_asr_rrx_lsl__081ca468, %function
+leaf_lsls_asr_rrx_lsl__081ca468:
     lsls r2, r0, #1
     asr.w r1, r2, #3
     rrx.w r1, r1
@@ -112,13 +112,13 @@ func_081ca468:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_081ca1ac, "ax", %progbits
+    .section .text.startup_fn_081ca1ac, "ax", %progbits
     .global fn_081ca1ac
     .type fn_081ca1ac, %function
 fn_081ca1ac:
-    .global func_081ca1ac
-    .type func_081ca1ac, %function
-func_081ca1ac:
+    .global startup_fn_081ca1ac
+    .type startup_fn_081ca1ac, %function
+startup_fn_081ca1ac:
     push {r4, r5, lr}
     lsl.w r4, r1, #1
     lsl.w r5, r3, #1

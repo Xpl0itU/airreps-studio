@@ -20,13 +20,13 @@
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0835b028, "ax", %progbits
+    .section .text.leaf_cmp_it_mov_bic__0835b028, "ax", %progbits
     .global leaf_cmp_it_mov_bic__0835b028
     .type leaf_cmp_it_mov_bic__0835b028, %function
 leaf_cmp_it_mov_bic__0835b028:
-    .global func_0835b028
-    .type func_0835b028, %function
-func_0835b028:
+    .global leaf_cmp_it_mov_bic__0835b028
+    .type leaf_cmp_it_mov_bic__0835b028, %function
+leaf_cmp_it_mov_bic__0835b028:
     cmp r0, r1
     it ge
     movge r0, r1
@@ -42,13 +42,13 @@ func_0835b028:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0835bec2, "ax", %progbits
+    .section .text.scan_loop__0835bec2, "ax", %progbits
     .global scan_loop__0835bec2
     .type scan_loop__0835bec2, %function
 scan_loop__0835bec2:
-    .global func_0835bec2
-    .type func_0835bec2, %function
-func_0835bec2:
+    .global scan_loop__0835bec2
+    .type scan_loop__0835bec2, %function
+scan_loop__0835bec2:
     push {r4, lr}
     adds r2, r1, r0
     movs r3, #0
@@ -71,13 +71,13 @@ func_0835bec2:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0835eab4, "ax", %progbits
+    .section .text.leaf_subs_bic_bx__0835eab4, "ax", %progbits
     .global leaf_subs_bic_bx__0835eab4
     .type leaf_subs_bic_bx__0835eab4, %function
 leaf_subs_bic_bx__0835eab4:
-    .global func_0835eab4
-    .type func_0835eab4, %function
-func_0835eab4:
+    .global leaf_subs_bic_bx__0835eab4
+    .type leaf_subs_bic_bx__0835eab4, %function
+leaf_subs_bic_bx__0835eab4:
     subs r0, r0, r1
     bic.w r0, r0, #0xf0000000
     bx lr

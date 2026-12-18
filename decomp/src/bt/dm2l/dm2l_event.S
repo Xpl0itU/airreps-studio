@@ -20,13 +20,13 @@
  * Registers: in: source/destination/end pointers per AAPCS order; side effect: memory copy.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082a35e4, "ax", %progbits
+    .section .text.word_copy_loop__082a35e4, "ax", %progbits
     .global word_copy_loop__082a35e4
     .type word_copy_loop__082a35e4, %function
 word_copy_loop__082a35e4:
-    .global func_082a35e4
-    .type func_082a35e4, %function
-func_082a35e4:
+    .global word_copy_loop__082a35e4
+    .type word_copy_loop__082a35e4, %function
+word_copy_loop__082a35e4:
     movs r3, #1
     adds r0, #3
 .L82a35e8_082a35e4:
@@ -49,13 +49,13 @@ func_082a35e4:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082a3794, "ax", %progbits
+    .section .text.ret_const_0__082a3794, "ax", %progbits
     .global ret_const_0__082a3794
     .type ret_const_0__082a3794, %function
 ret_const_0__082a3794:
-    .global func_082a3794
-    .type func_082a3794, %function
-func_082a3794:
+    .global ret_const_0__082a3794
+    .type ret_const_0__082a3794, %function
+ret_const_0__082a3794:
     movs r0, #0
     bx lr
     .size ret_const_0__082a3794, .-ret_const_0__082a3794
@@ -1042,13 +1042,13 @@ func_0829efb8:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_0829f684, "ax", %progbits
+    .section .text.dm2l_evt_fn_0829f684, "ax", %progbits
     .global fn_0829f684
     .type fn_0829f684, %function
 fn_0829f684:
-    .global func_0829f684
-    .type func_0829f684, %function
-func_0829f684:
+    .global dm2l_evt_fn_0829f684
+    .type dm2l_evt_fn_0829f684, %function
+dm2l_evt_fn_0829f684:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     ldrh r3, [r0]
     add r3, r0

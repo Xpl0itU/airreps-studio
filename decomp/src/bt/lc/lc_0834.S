@@ -304,13 +304,13 @@ func_08342928:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08343128, "ax", %progbits
+    .section .text.leaf_ldr_ldr_ldr_subs__08343128, "ax", %progbits
     .global leaf_ldr_ldr_ldr_subs__08343128
     .type leaf_ldr_ldr_ldr_subs__08343128, %function
 leaf_ldr_ldr_ldr_subs__08343128:
-    .global func_08343128
-    .type func_08343128, %function
-func_08343128:
+    .global leaf_ldr_ldr_ldr_subs__08343128
+    .type leaf_ldr_ldr_ldr_subs__08343128, %function
+leaf_ldr_ldr_ldr_subs__08343128:
     ldr.w r2, [r3, r0, lsl #2]
     ldr r3, [r2, #0x20]
     ldr r2, [r2, #0x1c]
@@ -327,13 +327,13 @@ func_08343128:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834312a, "ax", %progbits
+    .section .text.leaf_movs_ldr_ldr_subs__0834312a, "ax", %progbits
     .global leaf_movs_ldr_ldr_subs__0834312a
     .type leaf_movs_ldr_ldr_subs__0834312a, %function
 leaf_movs_ldr_ldr_subs__0834312a:
-    .global func_0834312a
-    .type func_0834312a, %function
-func_0834312a:
+    .global leaf_movs_ldr_ldr_subs__0834312a
+    .type leaf_movs_ldr_ldr_subs__0834312a, %function
+leaf_movs_ldr_ldr_subs__0834312a:
     movs r0, #0x20
     ldr r3, [r2, #0x20]
     ldr r2, [r2, #0x1c]
@@ -350,13 +350,13 @@ func_0834312a:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083431a0, "ax", %progbits
+    .section .text.leaf_cbz_subs_str_movs__083431a0, "ax", %progbits
     .global leaf_cbz_subs_str_movs__083431a0
     .type leaf_cbz_subs_str_movs__083431a0, %function
 leaf_cbz_subs_str_movs__083431a0:
-    .global func_083431a0
-    .type func_083431a0, %function
-func_083431a0:
+    .global leaf_cbz_subs_str_movs__083431a0
+    .type leaf_cbz_subs_str_movs__083431a0, %function
+leaf_cbz_subs_str_movs__083431a0:
     cbz r2, .L83431aa_083431a0
     subs r0, r1, r0
     str r0, [r2]
@@ -374,13 +374,13 @@ func_083431a0:
  * Registers: in: r0 = struct pointer; out: loaded field value.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08343214, "ax", %progbits
+    .section .text.field32_load_r0_off0x18__08343214, "ax", %progbits
     .global field32_load_r0_off0x18__08343214
     .type field32_load_r0_off0x18__08343214, %function
 field32_load_r0_off0x18__08343214:
-    .global func_08343214
-    .type func_08343214, %function
-func_08343214:
+    .global field32_load_r0_off0x18__08343214
+    .type field32_load_r0_off0x18__08343214, %function
+field32_load_r0_off0x18__08343214:
     ldr r0, [r0, #0x18]
     bx lr
     .size field32_load_r0_off0x18__08343214, .-field32_load_r0_off0x18__08343214
@@ -392,13 +392,13 @@ func_08343214:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834328e, "ax", %progbits
+    .section .text.scan_loop__0834328e, "ax", %progbits
     .global scan_loop__0834328e
     .type scan_loop__0834328e, %function
 scan_loop__0834328e:
-    .global func_0834328e
-    .type func_0834328e, %function
-func_0834328e:
+    .global scan_loop__0834328e
+    .type scan_loop__0834328e, %function
+scan_loop__0834328e:
     ldr r2, [r0, #0x18]
     movs r3, #0
 .L8343292_0834328e:
@@ -418,13 +418,13 @@ func_0834328e:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834580c, "ax", %progbits
+    .section .text.ret_const_0__0834580c, "ax", %progbits
     .global ret_const_0__0834580c
     .type ret_const_0__0834580c, %function
 ret_const_0__0834580c:
-    .global func_0834580c
-    .type func_0834580c, %function
-func_0834580c:
+    .global ret_const_0__0834580c
+    .type ret_const_0__0834580c, %function
+ret_const_0__0834580c:
     movs r0, #0
     bx lr
     .size ret_const_0__0834580c, .-ret_const_0__0834580c
@@ -436,13 +436,13 @@ func_0834580c:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08345ca0, "ax", %progbits
+    .section .text.leaf_movs_movs_cmp_b__08345ca0, "ax", %progbits
     .global leaf_movs_movs_cmp_b__08345ca0
     .type leaf_movs_movs_cmp_b__08345ca0, %function
 leaf_movs_movs_cmp_b__08345ca0:
-    .global func_08345ca0
-    .type func_08345ca0, %function
-func_08345ca0:
+    .global leaf_movs_movs_cmp_b__08345ca0
+    .type leaf_movs_movs_cmp_b__08345ca0, %function
+leaf_movs_movs_cmp_b__08345ca0:
     movs r3, #0
     movs r2, #0xa
 .L8345ca4_08345ca0:
@@ -466,13 +466,13 @@ func_08345ca0:
  * Registers: in: r0 = base pointer; out: r0 = loaded value.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08346df4, "ax", %progbits
+    .section .text.field32_load_off0__08346df4, "ax", %progbits
     .global field32_load_off0__08346df4
     .type field32_load_off0__08346df4, %function
 field32_load_off0__08346df4:
-    .global func_08346df4
-    .type func_08346df4, %function
-func_08346df4:
+    .global field32_load_off0__08346df4
+    .type field32_load_off0__08346df4, %function
+field32_load_off0__08346df4:
     cbz r0, .L8346dfa_08346df4
     ldr.w r0, [r0, #-0xc]
 .L8346dfa_08346df4:
@@ -486,13 +486,13 @@ func_08346df4:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08346dfc, "ax", %progbits
+    .section .text.leaf_cbz_ldrh_bx_movw__08346dfc, "ax", %progbits
     .global leaf_cbz_ldrh_bx_movw__08346dfc
     .type leaf_cbz_ldrh_bx_movw__08346dfc, %function
 leaf_cbz_ldrh_bx_movw__08346dfc:
-    .global func_08346dfc
-    .type func_08346dfc, %function
-func_08346dfc:
+    .global leaf_cbz_ldrh_bx_movw__08346dfc
+    .type leaf_cbz_ldrh_bx_movw__08346dfc, %function
+leaf_cbz_ldrh_bx_movw__08346dfc:
     cbz r0, .L8346e04_08346dfc
     ldrh.w r0, [r0, #-0x4]
     bx lr
@@ -508,13 +508,13 @@ func_08346dfc:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083475ec, "ax", %progbits
+    .section .text.leaf_mov_ldr_cmp_itttt__083475ec, "ax", %progbits
     .global leaf_mov_ldr_cmp_itttt__083475ec
     .type leaf_mov_ldr_cmp_itttt__083475ec, %function
 leaf_mov_ldr_cmp_itttt__083475ec:
-    .global func_083475ec
-    .type func_083475ec, %function
-func_083475ec:
+    .global leaf_mov_ldr_cmp_itttt__083475ec
+    .type leaf_mov_ldr_cmp_itttt__083475ec, %function
+leaf_mov_ldr_cmp_itttt__083475ec:
     mov r3, r0
     ldr r0, [r0, #4]
     cmp r3, r0
@@ -555,13 +555,13 @@ func_08347d26:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834aa1a, "ax", %progbits
+    .section .text.leaf_subs_eor_ubfx_bx__0834aa1a, "ax", %progbits
     .global leaf_subs_eor_ubfx_bx__0834aa1a
     .type leaf_subs_eor_ubfx_bx__0834aa1a, %function
 leaf_subs_eor_ubfx_bx__0834aa1a:
-    .global func_0834aa1a
-    .type func_0834aa1a, %function
-func_0834aa1a:
+    .global leaf_subs_eor_ubfx_bx__0834aa1a
+    .type leaf_subs_eor_ubfx_bx__0834aa1a, %function
+leaf_subs_eor_ubfx_bx__0834aa1a:
     subs r0, r1, r0
     eor.w r0, r0, #0x8000000
     ubfx.w r0, r0, #0x1b, #1
@@ -575,13 +575,13 @@ func_0834aa1a:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834aa88, "ax", %progbits
+    .section .text.leaf_lsls_subs_tst_b__0834aa88, "ax", %progbits
     .global leaf_lsls_subs_tst_b__0834aa88
     .type leaf_lsls_subs_tst_b__0834aa88, %function
 leaf_lsls_subs_tst_b__0834aa88:
-    .global func_0834aa88
-    .type func_0834aa88, %function
-func_0834aa88:
+    .global leaf_lsls_subs_tst_b__0834aa88
+    .type leaf_lsls_subs_tst_b__0834aa88, %function
+leaf_lsls_subs_tst_b__0834aa88:
     lsls r3, r1, #1
     subs r2, r2, r0
 .L834aa8c_0834aa88:
@@ -603,13 +603,13 @@ func_0834aa88:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834b5c0, "ax", %progbits
+    .section .text.leaf_movw_udiv_lsls_uxth__0834b5c0, "ax", %progbits
     .global leaf_movw_udiv_lsls_uxth__0834b5c0
     .type leaf_movw_udiv_lsls_uxth__0834b5c0, %function
 leaf_movw_udiv_lsls_uxth__0834b5c0:
-    .global func_0834b5c0
-    .type func_0834b5c0, %function
-func_0834b5c0:
+    .global leaf_movw_udiv_lsls_uxth__0834b5c0
+    .type leaf_movw_udiv_lsls_uxth__0834b5c0, %function
+leaf_movw_udiv_lsls_uxth__0834b5c0:
     movw.w r3, #0x9c4
     udiv.w r3, r0, r3
     lsls r3, r3, #1
@@ -632,13 +632,13 @@ func_0834b5c0:
  * Registers: in: r0 = base pointer; out: r0 = loaded value.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834fa94, "ax", %progbits
+    .section .text.field32_load_off8__0834fa94, "ax", %progbits
     .global field32_load_off8__0834fa94
     .type field32_load_off8__0834fa94, %function
 field32_load_off8__0834fa94:
-    .global func_0834fa94
-    .type func_0834fa94, %function
-func_0834fa94:
+    .global field32_load_off8__0834fa94
+    .type field32_load_off8__0834fa94, %function
+field32_load_off8__0834fa94:
     ldr r0, [r0, #8]
     rev r0, r0
     bx lr
@@ -651,13 +651,13 @@ func_0834fa94:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0834faee, "ax", %progbits
+    .section .text.leaf_ldrb_ldrb_lsrs_and__0834faee, "ax", %progbits
     .global leaf_ldrb_ldrb_lsrs_and__0834faee
     .type leaf_ldrb_ldrb_lsrs_and__0834faee, %function
 leaf_ldrb_ldrb_lsrs_and__0834faee:
-    .global func_0834faee
-    .type func_0834faee, %function
-func_0834faee:
+    .global leaf_ldrb_ldrb_lsrs_and__0834faee
+    .type leaf_ldrb_ldrb_lsrs_and__0834faee, %function
+leaf_ldrb_ldrb_lsrs_and__0834faee:
     ldrb r3, [r0, #2]
     ldrb r2, [r0, #1]
     lsrs r3, r3, #2
@@ -1004,13 +1004,13 @@ func_08344e98:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_083453c0, "ax", %progbits
+    .section .text.lc_fn_083453c0, "ax", %progbits
     .global fn_083453c0
     .type fn_083453c0, %function
 fn_083453c0:
-    .global func_083453c0
-    .type func_083453c0, %function
-func_083453c0:
+    .global lc_fn_083453c0
+    .type lc_fn_083453c0, %function
+lc_fn_083453c0:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     movs r6, #0
     mov sl, r3
@@ -1331,13 +1331,13 @@ func_083453c0:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_08348098, "ax", %progbits
+    .section .text.lc_fn_08348098, "ax", %progbits
     .global fn_08348098
     .type fn_08348098, %function
 fn_08348098:
-    .global func_08348098
-    .type func_08348098, %function
-func_08348098:
+    .global lc_fn_08348098
+    .type lc_fn_08348098, %function
+lc_fn_08348098:
     push.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, lr}
     ldr r3, [pc, #0x220]
     ldr r4, [r3]

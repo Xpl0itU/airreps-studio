@@ -20,13 +20,13 @@
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d259e, "ax", %progbits
+    .section .text.leaf_ldrh_add_ldrb_cbnz__082d259e, "ax", %progbits
     .global leaf_ldrh_add_ldrb_cbnz__082d259e
     .type leaf_ldrh_add_ldrb_cbnz__082d259e, %function
 leaf_ldrh_add_ldrb_cbnz__082d259e:
-    .global func_082d259e
-    .type func_082d259e, %function
-func_082d259e:
+    .global leaf_ldrh_add_ldrb_cbnz__082d259e
+    .type leaf_ldrh_add_ldrb_cbnz__082d259e, %function
+leaf_ldrh_add_ldrb_cbnz__082d259e:
     ldrh r3, [r0]
     add r0, r3
     ldrb.w r3, [r0, #-0x8]
@@ -48,13 +48,13 @@ func_082d259e:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d2604, "ax", %progbits
+    .section .text.scan_loop__082d2604, "ax", %progbits
     .global scan_loop__082d2604
     .type scan_loop__082d2604, %function
 scan_loop__082d2604:
-    .global func_082d2604
-    .type func_082d2604, %function
-func_082d2604:
+    .global scan_loop__082d2604
+    .type scan_loop__082d2604, %function
+scan_loop__082d2604:
     ldrh r3, [r0]
     adds r2, r0, r3
     ldrb.w r2, [r2, #-0x8]
@@ -77,13 +77,13 @@ func_082d2604:
  * Registers: in: r0 = struct pointer, r1/r2 = field values; side effect: field writes.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d2e0c, "ax", %progbits
+    .section .text.struct_init_fields__082d2e0c, "ax", %progbits
     .global struct_init_fields__082d2e0c
     .type struct_init_fields__082d2e0c, %function
 struct_init_fields__082d2e0c:
-    .global func_082d2e0c
-    .type func_082d2e0c, %function
-func_082d2e0c:
+    .global struct_init_fields__082d2e0c
+    .type struct_init_fields__082d2e0c, %function
+struct_init_fields__082d2e0c:
     movs r3, #1
     strb r3, [r0]
     strb r1, [r0, #0x10]
@@ -98,13 +98,13 @@ func_082d2e0c:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d2f80, "ax", %progbits
+    .section .text.scan_loop__082d2f80, "ax", %progbits
     .global scan_loop__082d2f80
     .type scan_loop__082d2f80, %function
 scan_loop__082d2f80:
-    .global func_082d2f80
-    .type func_082d2f80, %function
-func_082d2f80:
+    .global scan_loop__082d2f80
+    .type scan_loop__082d2f80, %function
+scan_loop__082d2f80:
     ldr r3, [r1, #4]
 .L82d2f82_082d2f80:
     cmp r1, r3
@@ -129,13 +129,13 @@ func_082d2f80:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d3114, "ax", %progbits
+    .section .text.leaf_push_strb_ldrb_strb__082d3114, "ax", %progbits
     .global leaf_push_strb_ldrb_strb__082d3114
     .type leaf_push_strb_ldrb_strb__082d3114, %function
 leaf_push_strb_ldrb_strb__082d3114:
-    .global func_082d3114
-    .type func_082d3114, %function
-func_082d3114:
+    .global leaf_push_strb_ldrb_strb__082d3114
+    .type leaf_push_strb_ldrb_strb__082d3114, %function
+leaf_push_strb_ldrb_strb__082d3114:
     push {r4, lr}
     strb r3, [r0, #0xf]
     ldrb.w r3, [sp, #8]
@@ -157,13 +157,13 @@ func_082d3114:
  * Registers: in: r0 = struct pointer, r1/r2 = field values; side effect: field writes.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d3134, "ax", %progbits
+    .section .text.struct_init_fields__082d3134, "ax", %progbits
     .global struct_init_fields__082d3134
     .type struct_init_fields__082d3134, %function
 struct_init_fields__082d3134:
-    .global func_082d3134
-    .type func_082d3134, %function
-func_082d3134:
+    .global struct_init_fields__082d3134
+    .type struct_init_fields__082d3134, %function
+struct_init_fields__082d3134:
     push {r4, lr}
     movs r4, #1
     strb r4, [r0, #0xc]
@@ -180,13 +180,13 @@ func_082d3134:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d32a0, "ax", %progbits
+    .section .text.scan_loop__082d32a0, "ax", %progbits
     .global scan_loop__082d32a0
     .type scan_loop__082d32a0, %function
 scan_loop__082d32a0:
-    .global func_082d32a0
-    .type func_082d32a0, %function
-func_082d32a0:
+    .global scan_loop__082d32a0
+    .type scan_loop__082d32a0, %function
+scan_loop__082d32a0:
     ldr r3, [r1, #4]
 .L82d32a2_082d32a0:
     cmp r1, r3
@@ -211,13 +211,13 @@ func_082d32a0:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d3a9c, "ax", %progbits
+    .section .text.ret_const_0__082d3a9c, "ax", %progbits
     .global ret_const_0__082d3a9c
     .type ret_const_0__082d3a9c, %function
 ret_const_0__082d3a9c:
-    .global func_082d3a9c
-    .type func_082d3a9c, %function
-func_082d3a9c:
+    .global ret_const_0__082d3a9c
+    .type ret_const_0__082d3a9c, %function
+ret_const_0__082d3a9c:
     movs r0, #0
     bx lr
     .size ret_const_0__082d3a9c, .-ret_const_0__082d3a9c
@@ -229,13 +229,13 @@ func_082d3a9c:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d3aa0, "ax", %progbits
+    .section .text.ret_const_0__082d3aa0, "ax", %progbits
     .global ret_const_0__082d3aa0
     .type ret_const_0__082d3aa0, %function
 ret_const_0__082d3aa0:
-    .global func_082d3aa0
-    .type func_082d3aa0, %function
-func_082d3aa0:
+    .global ret_const_0__082d3aa0
+    .type ret_const_0__082d3aa0, %function
+ret_const_0__082d3aa0:
     movs r0, #0
     bx lr
     .size ret_const_0__082d3aa0, .-ret_const_0__082d3aa0
@@ -247,13 +247,13 @@ func_082d3aa0:
  * Registers: in: r0 = struct pointer; side effect: one field write.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d3aa4, "ax", %progbits
+    .section .text.field8_store_off4__082d3aa4, "ax", %progbits
     .global field8_store_off4__082d3aa4
     .type field8_store_off4__082d3aa4, %function
 field8_store_off4__082d3aa4:
-    .global func_082d3aa4
-    .type func_082d3aa4, %function
-func_082d3aa4:
+    .global field8_store_off4__082d3aa4
+    .type field8_store_off4__082d3aa4, %function
+field8_store_off4__082d3aa4:
     ldrb r3, [r0, #4]
     bfc.w r3, #0, #1
     strb r3, [r0, #4]
@@ -267,13 +267,13 @@ func_082d3aa4:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d3df0, "ax", %progbits
+    .section .text.scan_loop__082d3df0, "ax", %progbits
     .global scan_loop__082d3df0
     .type scan_loop__082d3df0, %function
 scan_loop__082d3df0:
-    .global func_082d3df0
-    .type func_082d3df0, %function
-func_082d3df0:
+    .global scan_loop__082d3df0
+    .type scan_loop__082d3df0, %function
+scan_loop__082d3df0:
     ldr.w r0, [r0, #0x2ac]
     cbz r0, .L82d3e0c_082d3df0
     ldrb.w r3, [r0, #0x31]
@@ -298,13 +298,13 @@ func_082d3df0:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d4834, "ax", %progbits
+    .section .text.leaf_push_lsls_push_lsls__082d4834, "ax", %progbits
     .global leaf_push_lsls_push_lsls__082d4834
     .type leaf_push_lsls_push_lsls__082d4834, %function
 leaf_push_lsls_push_lsls__082d4834:
-    .global func_082d4834
-    .type func_082d4834, %function
-func_082d4834:
+    .global leaf_push_lsls_push_lsls__082d4834
+    .type leaf_push_lsls_push_lsls__082d4834, %function
+leaf_push_lsls_push_lsls__082d4834:
     push {r0, r1, r3, r5, lr}
     lsls r4, r1, #0x18
     push {r1, r2, r7, lr}
@@ -320,13 +320,13 @@ func_082d4834:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d4838, "ax", %progbits
+    .section .text.leaf_push_lsls_push_lsls__082d4838, "ax", %progbits
     .global leaf_push_lsls_push_lsls__082d4838
     .type leaf_push_lsls_push_lsls__082d4838, %function
 leaf_push_lsls_push_lsls__082d4838:
-    .global func_082d4838
-    .type func_082d4838, %function
-func_082d4838:
+    .global leaf_push_lsls_push_lsls__082d4838
+    .type leaf_push_lsls_push_lsls__082d4838, %function
+leaf_push_lsls_push_lsls__082d4838:
     push {r1, r2, r7, lr}
     lsls r4, r1, #0x18
     push {r1, r2, r5, r6, r7, lr}
@@ -340,13 +340,13 @@ func_082d4838:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082d483c, "ax", %progbits
+    .section .text.leaf_push_lsls__082d483c, "ax", %progbits
     .global leaf_push_lsls__082d483c
     .type leaf_push_lsls__082d483c, %function
 leaf_push_lsls__082d483c:
-    .global func_082d483c
-    .type func_082d483c, %function
-func_082d483c:
+    .global leaf_push_lsls__082d483c
+    .type leaf_push_lsls__082d483c, %function
+leaf_push_lsls__082d483c:
     push {r1, r2, r5, r6, r7, lr}
     lsls r4, r1, #0x18
     .size leaf_push_lsls__082d483c, .-leaf_push_lsls__082d483c
@@ -363,13 +363,13 @@ func_082d483c:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082d2d38, "ax", %progbits
+    .section .text.dm2l_fn_082d2d38, "ax", %progbits
     .global fn_082d2d38
     .type fn_082d2d38, %function
 fn_082d2d38:
-    .global func_082d2d38
-    .type func_082d2d38, %function
-func_082d2d38:
+    .global dm2l_fn_082d2d38
+    .type dm2l_fn_082d2d38, %function
+dm2l_fn_082d2d38:
     push {r3, r4, r5, lr}
     ldrh r3, [r1, #8]
     mov r5, r0
@@ -775,13 +775,13 @@ func_082cfd14:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082d1b4c, "ax", %progbits
+    .section .text.dm2l_fn_082d1b4c, "ax", %progbits
     .global fn_082d1b4c
     .type fn_082d1b4c, %function
 fn_082d1b4c:
-    .global func_082d1b4c
-    .type func_082d1b4c, %function
-func_082d1b4c:
+    .global dm2l_fn_082d1b4c
+    .type dm2l_fn_082d1b4c, %function
+dm2l_fn_082d1b4c:
     push.w {r0, r1, r4, r5, r6, r7, r8, lr}
     ldrh.w r8, [r0]
     add.w r6, r8, r0

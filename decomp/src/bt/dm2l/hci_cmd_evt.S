@@ -20,13 +20,13 @@
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082a8124, "ax", %progbits
+    .section .text.leaf_ldr_ldr_orrs_ldr__082a8124, "ax", %progbits
     .global leaf_ldr_ldr_orrs_ldr__082a8124
     .type leaf_ldr_ldr_orrs_ldr__082a8124, %function
 leaf_ldr_ldr_orrs_ldr__082a8124:
-    .global func_082a8124
-    .type func_082a8124, %function
-func_082a8124:
+    .global leaf_ldr_ldr_orrs_ldr__082a8124
+    .type leaf_ldr_ldr_orrs_ldr__082a8124, %function
+leaf_ldr_ldr_orrs_ldr__082a8124:
     ldr r2, [r0, #4]
     ldr r3, [r0]
     orrs r3, r2
@@ -47,13 +47,13 @@ func_082a8124:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082abd52, "ax", %progbits
+    .section .text.leaf_push_mov_movs_strh__082abd52, "ax", %progbits
     .global leaf_push_mov_movs_strh__082abd52
     .type leaf_push_mov_movs_strh__082abd52, %function
 leaf_push_mov_movs_strh__082abd52:
-    .global func_082abd52
-    .type func_082abd52, %function
-func_082abd52:
+    .global leaf_push_mov_movs_strh__082abd52
+    .type leaf_push_mov_movs_strh__082abd52, %function
+leaf_push_mov_movs_strh__082abd52:
     push {r4, lr}
     mov r3, r2
     movs r4, #0xc
@@ -70,13 +70,13 @@ func_082abd52:
  * Registers: in: operand registers; out: r0 = result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082abd62, "ax", %progbits
+    .section .text.arith_adds_r0_imm0xe__082abd62, "ax", %progbits
     .global arith_adds_r0_imm0xe__082abd62
     .type arith_adds_r0_imm0xe__082abd62, %function
 arith_adds_r0_imm0xe__082abd62:
-    .global func_082abd62
-    .type func_082abd62, %function
-func_082abd62:
+    .global arith_adds_r0_imm0xe__082abd62
+    .type arith_adds_r0_imm0xe__082abd62, %function
+arith_adds_r0_imm0xe__082abd62:
     adds r0, #0xe
     bx lr
     .size arith_adds_r0_imm0xe__082abd62, .-arith_adds_r0_imm0xe__082abd62
@@ -88,13 +88,13 @@ func_082abd62:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_082ac82c, "ax", %progbits
+    .section .text.ret_const_1__082ac82c, "ax", %progbits
     .global ret_const_1__082ac82c
     .type ret_const_1__082ac82c, %function
 ret_const_1__082ac82c:
-    .global func_082ac82c
-    .type func_082ac82c, %function
-func_082ac82c:
+    .global ret_const_1__082ac82c
+    .type ret_const_1__082ac82c, %function
+ret_const_1__082ac82c:
     movs r0, #1
     bx lr
     .size ret_const_1__082ac82c, .-ret_const_1__082ac82c
@@ -1009,13 +1009,13 @@ func_082aa388:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_082aaf50, "ax", %progbits
+    .section .text.hci_fn_082aaf50, "ax", %progbits
     .global fn_082aaf50
     .type fn_082aaf50, %function
 fn_082aaf50:
-    .global func_082aaf50
-    .type func_082aaf50, %function
-func_082aaf50:
+    .global hci_fn_082aaf50
+    .type hci_fn_082aaf50, %function
+hci_fn_082aaf50:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     sub sp, #0x14
     ldrh.w sb, [r0]

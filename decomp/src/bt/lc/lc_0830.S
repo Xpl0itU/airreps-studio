@@ -20,13 +20,13 @@
  * Registers: side effect: repeated memory stores.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08302b78, "ax", %progbits
+    .section .text.fill_loop__08302b78, "ax", %progbits
     .global fill_loop__08302b78
     .type fill_loop__08302b78, %function
 fill_loop__08302b78:
-    .global func_08302b78
-    .type func_08302b78, %function
-func_08302b78:
+    .global fill_loop__08302b78
+    .type fill_loop__08302b78, %function
+fill_loop__08302b78:
     movs r3, #0
     strd.w r3, r3, [r0, #8]
     strd.w r1, r2, [r0]
@@ -48,13 +48,13 @@ func_08302b78:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08302bc0, "ax", %progbits
+    .section .text.leaf_ldr_subs_subs_itt__08302bc0, "ax", %progbits
     .global leaf_ldr_subs_subs_itt__08302bc0
     .type leaf_ldr_subs_subs_itt__08302bc0, %function
 leaf_ldr_subs_subs_itt__08302bc0:
-    .global func_08302bc0
-    .type func_08302bc0, %function
-func_08302bc0:
+    .global leaf_ldr_subs_subs_itt__08302bc0
+    .type leaf_ldr_subs_subs_itt__08302bc0, %function
+leaf_ldr_subs_subs_itt__08302bc0:
     ldr r3, [r0, #8]
     subs r1, r3, r1
     subs r1, #1
@@ -73,13 +73,13 @@ func_08302bc0:
  * Registers: in: r0 = struct pointer; out: loaded field value.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08302be8, "ax", %progbits
+    .section .text.field32_load_r0_off0xc__08302be8, "ax", %progbits
     .global field32_load_r0_off0xc__08302be8
     .type field32_load_r0_off0xc__08302be8, %function
 field32_load_r0_off0xc__08302be8:
-    .global func_08302be8
-    .type func_08302be8, %function
-func_08302be8:
+    .global field32_load_r0_off0xc__08302be8
+    .type field32_load_r0_off0xc__08302be8, %function
+field32_load_r0_off0xc__08302be8:
     ldr r0, [r0, #0xc]
     bx lr
     .size field32_load_r0_off0xc__08302be8, .-field32_load_r0_off0xc__08302be8
@@ -91,13 +91,13 @@ func_08302be8:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08303ab0, "ax", %progbits
+    .section .text.leaf_vmov_bic_vmov_bx__08303ab0, "ax", %progbits
     .global leaf_vmov_bic_vmov_bx__08303ab0
     .type leaf_vmov_bic_vmov_bx__08303ab0, %function
 leaf_vmov_bic_vmov_bx__08303ab0:
-    .global func_08303ab0
-    .type func_08303ab0, %function
-func_08303ab0:
+    .global leaf_vmov_bic_vmov_bx__08303ab0
+    .type leaf_vmov_bic_vmov_bx__08303ab0, %function
+leaf_vmov_bic_vmov_bx__08303ab0:
     vmov.w r3, s0
     bic.w r3, r3, #0x80000000
     vmov.w s0, r3
@@ -111,13 +111,13 @@ func_08303ab0:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083046e8, "ax", %progbits
+    .section .text.leaf_vsqrt.f32_bx__083046e8, "ax", %progbits
     .global leaf_vsqrt.f32_bx__083046e8
     .type leaf_vsqrt.f32_bx__083046e8, %function
 leaf_vsqrt.f32_bx__083046e8:
-    .global func_083046e8
-    .type func_083046e8, %function
-func_083046e8:
+    .global leaf_vsqrt.f32_bx__083046e8
+    .type leaf_vsqrt.f32_bx__083046e8, %function
+leaf_vsqrt.f32_bx__083046e8:
 leaf_vsqrt.f32_bx__083046e8:
     vsqrt.f32 s0, s0
     bx lr
@@ -151,13 +151,13 @@ func_08305330:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08305344, "ax", %progbits
+    .section .text.ret_const_0__08305344, "ax", %progbits
     .global ret_const_0__08305344
     .type ret_const_0__08305344, %function
 ret_const_0__08305344:
-    .global func_08305344
-    .type func_08305344, %function
-func_08305344:
+    .global ret_const_0__08305344
+    .type ret_const_0__08305344, %function
+ret_const_0__08305344:
     movs r0, #0
     bx lr
     .size ret_const_0__08305344, .-ret_const_0__08305344
@@ -169,13 +169,13 @@ func_08305344:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0830547c, "ax", %progbits
+    .section .text.leaf_cmp_it_rsb_bx__0830547c, "ax", %progbits
     .global leaf_cmp_it_rsb_bx__0830547c
     .type leaf_cmp_it_rsb_bx__0830547c, %function
 leaf_cmp_it_rsb_bx__0830547c:
-    .global func_0830547c
-    .type func_0830547c, %function
-func_0830547c:
+    .global leaf_cmp_it_rsb_bx__0830547c
+    .type leaf_cmp_it_rsb_bx__0830547c, %function
+leaf_cmp_it_rsb_bx__0830547c:
     cmp r0, #0
     it lt
     rsblt r0, r0, #0
@@ -189,13 +189,13 @@ func_0830547c:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083056a8, "ax", %progbits
+    .section .text.scan_loop__083056a8, "ax", %progbits
     .global scan_loop__083056a8
     .type scan_loop__083056a8, %function
 scan_loop__083056a8:
-    .global func_083056a8
-    .type func_083056a8, %function
-func_083056a8:
+    .global scan_loop__083056a8
+    .type scan_loop__083056a8, %function
+scan_loop__083056a8:
     push {r4, r5, lr}
     subs r1, #1
     movs r4, #0
@@ -222,13 +222,13 @@ func_083056a8:
  * Registers: out: r0 = constant.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083063e0, "ax", %progbits
+    .section .text.ret_const_0__083063e0, "ax", %progbits
     .global ret_const_0__083063e0
     .type ret_const_0__083063e0, %function
 ret_const_0__083063e0:
-    .global func_083063e0
-    .type func_083063e0, %function
-func_083063e0:
+    .global ret_const_0__083063e0
+    .type ret_const_0__083063e0, %function
+ret_const_0__083063e0:
     movs r0, #0
     bx lr
     .size ret_const_0__083063e0, .-ret_const_0__083063e0
@@ -240,13 +240,13 @@ func_083063e0:
  * Registers: out: r0 = loop result.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083063e4, "ax", %progbits
+    .section .text.scan_loop__083063e4, "ax", %progbits
     .global scan_loop__083063e4
     .type scan_loop__083063e4, %function
 scan_loop__083063e4:
-    .global func_083063e4
-    .type func_083063e4, %function
-func_083063e4:
+    .global scan_loop__083063e4
+    .type scan_loop__083063e4, %function
+scan_loop__083063e4:
     uxtb r1, r1
 .L83063e6_083063e4:
     mov r3, r0
@@ -271,13 +271,13 @@ func_083063e4:
  * Registers: in: source/destination/end pointers per AAPCS order; side effect: memory copy.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_083063fe, "ax", %progbits
+    .section .text.word_copy_loop__083063fe, "ax", %progbits
     .global word_copy_loop__083063fe
     .type word_copy_loop__083063fe, %function
 word_copy_loop__083063fe:
-    .global func_083063fe
-    .type func_083063fe, %function
-func_083063fe:
+    .global word_copy_loop__083063fe
+    .type word_copy_loop__083063fe, %function
+word_copy_loop__083063fe:
     mov r3, r0
 .L8306400_083063fe:
     ldrb.w r2, [r1], #1
@@ -294,13 +294,13 @@ func_083063fe:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_08308b80, "ax", %progbits
+    .section .text.leaf_cbz_cmp_ittet_mov__08308b80, "ax", %progbits
     .global leaf_cbz_cmp_ittet_mov__08308b80
     .type leaf_cbz_cmp_ittet_mov__08308b80, %function
 leaf_cbz_cmp_ittet_mov__08308b80:
-    .global func_08308b80
-    .type func_08308b80, %function
-func_08308b80:
+    .global leaf_cbz_cmp_ittet_mov__08308b80
+    .type leaf_cbz_cmp_ittet_mov__08308b80, %function
+leaf_cbz_cmp_ittet_mov__08308b80:
     cbz r1, .L8308b96_08308b80
     cmp r2, #0xff
     ittet hi
@@ -574,13 +574,13 @@ func_0830f7a4:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_083062e0, "ax", %progbits
+    .section .text.lc_fn_083062e0, "ax", %progbits
     .global fn_083062e0
     .type fn_083062e0, %function
 fn_083062e0:
-    .global func_083062e0
-    .type func_083062e0, %function
-func_083062e0:
+    .global lc_fn_083062e0
+    .type lc_fn_083062e0, %function
+lc_fn_083062e0:
     push {r2, r3}
     push {r4, r5, lr}
     ldr r3, [pc, #0x5c]
@@ -639,13 +639,13 @@ func_083062e0:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_08306388, "ax", %progbits
+    .section .text.lc_fn_08306388, "ax", %progbits
     .global fn_08306388
     .type fn_08306388, %function
 fn_08306388:
-    .global func_08306388
-    .type func_08306388, %function
-func_08306388:
+    .global lc_fn_08306388
+    .type lc_fn_08306388, %function
+lc_fn_08306388:
     push {r1, r2, r3}
     push {r4, lr}
     sub sp, #0x7c
@@ -693,13 +693,13 @@ func_08306388:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_08306458, "ax", %progbits
+    .section .text.lc_fn_08306458, "ax", %progbits
     .global fn_08306458
     .type fn_08306458, %function
 fn_08306458:
-    .global func_08306458
-    .type func_08306458, %function
-func_08306458:
+    .global lc_fn_08306458
+    .type lc_fn_08306458, %function
+lc_fn_08306458:
     push {r4, lr}
     subs r1, #1
     mov r3, r0
@@ -4148,13 +4148,13 @@ func_08302f88:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_08305498, "ax", %progbits
+    .section .text.lc_fn_08305498, "ax", %progbits
     .global fn_08305498
     .type fn_08305498, %function
 fn_08305498:
-    .global func_08305498
-    .type func_08305498, %function
-func_08305498:
+    .global lc_fn_08305498
+    .type lc_fn_08305498, %function
+lc_fn_08305498:
     push {r3, r4, r5, lr}
     ldr r3, [pc, #0x1c]
     ldr r5, [r3]
@@ -5283,13 +5283,13 @@ func_0830603e:
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_08306904, "ax", %progbits
+    .section .text.lc_fn_08306904, "ax", %progbits
     .global fn_08306904
     .type fn_08306904, %function
 fn_08306904:
-    .global func_08306904
-    .type func_08306904, %function
-func_08306904:
+    .global lc_fn_08306904
+    .type lc_fn_08306904, %function
+lc_fn_08306904:
     ldr r3, [pc, #4]
     ldr r0, [r3]
     b.w .L8306910_08306904

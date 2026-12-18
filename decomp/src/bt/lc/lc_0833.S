@@ -76,13 +76,13 @@ func_08334fea:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0833a2ea, "ax", %progbits
+    .section .text.leaf_bic_rev_bx__0833a2ea, "ax", %progbits
     .global leaf_bic_rev_bx__0833a2ea
     .type leaf_bic_rev_bx__0833a2ea, %function
 leaf_bic_rev_bx__0833a2ea:
-    .global func_0833a2ea
-    .type func_0833a2ea, %function
-func_0833a2ea:
+    .global leaf_bic_rev_bx__0833a2ea
+    .type leaf_bic_rev_bx__0833a2ea, %function
+leaf_bic_rev_bx__0833a2ea:
     bic.w r0, r0, #0x8000000
     rev r0, r0
     bx lr
@@ -95,13 +95,13 @@ func_0833a2ea:
  * Registers: in: r0 = base pointer; out: r0 = loaded value.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0833a4be, "ax", %progbits
+    .section .text.field16_load_off0xbc__0833a4be, "ax", %progbits
     .global field16_load_off0xbc__0833a4be
     .type field16_load_off0xbc__0833a4be, %function
 field16_load_off0xbc__0833a4be:
-    .global func_0833a4be
-    .type func_0833a4be, %function
-func_0833a4be:
+    .global field16_load_off0xbc__0833a4be
+    .type field16_load_off0xbc__0833a4be, %function
+field16_load_off0xbc__0833a4be:
     ldrh.w r3, [r0, #0xbc]
     str r3, [r1]
     movs r0, #0
@@ -115,13 +115,13 @@ func_0833a4be:
  * Registers: in: r0 = struct pointer, r1/r2 = field values; side effect: field writes.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0833d9bc, "ax", %progbits
+    .section .text.struct_init_fields__0833d9bc, "ax", %progbits
     .global struct_init_fields__0833d9bc
     .type struct_init_fields__0833d9bc, %function
 struct_init_fields__0833d9bc:
-    .global func_0833d9bc
-    .type func_0833d9bc, %function
-func_0833d9bc:
+    .global struct_init_fields__0833d9bc
+    .type struct_init_fields__0833d9bc, %function
+struct_init_fields__0833d9bc:
     add.w r3, r0, #8
     mov.w r2, #-1
     strd.w r2, r3, [r0, #8]
@@ -139,13 +139,13 @@ func_0833d9bc:
  * Registers: in: r0 = struct pointer; side effect: one field write.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0833d9d2, "ax", %progbits
+    .section .text.field32_store_off0x10__0833d9d2, "ax", %progbits
     .global field32_store_off0x10__0833d9d2
     .type field32_store_off0x10__0833d9d2, %function
 field32_store_off0x10__0833d9d2:
-    .global func_0833d9d2
-    .type func_0833d9d2, %function
-func_0833d9d2:
+    .global field32_store_off0x10__0833d9d2
+    .type field32_store_off0x10__0833d9d2, %function
+field32_store_off0x10__0833d9d2:
     movs r3, #0
     str r3, [r0, #0x10]
     bx lr
@@ -158,13 +158,13 @@ func_0833d9d2:
  * Registers: in/out: per the instruction sequence in the body.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0833d9d8, "ax", %progbits
+    .section .text.leaf_ldr_str_ldr_str__0833d9d8, "ax", %progbits
     .global leaf_ldr_str_ldr_str__0833d9d8
     .type leaf_ldr_str_ldr_str__0833d9d8, %function
 leaf_ldr_str_ldr_str__0833d9d8:
-    .global func_0833d9d8
-    .type func_0833d9d8, %function
-func_0833d9d8:
+    .global leaf_ldr_str_ldr_str__0833d9d8
+    .type leaf_ldr_str_ldr_str__0833d9d8, %function
+leaf_ldr_str_ldr_str__0833d9d8:
     ldr r3, [r0, #4]
     str r3, [r1, #4]
     ldr r2, [r3, #8]
@@ -185,13 +185,13 @@ func_0833d9d8:
  * Registers: in: r0 = struct pointer; side effect: one field write.
  * Naming: [pattern] instruction pattern
  */
-    .section .text.func_0833edd2, "ax", %progbits
+    .section .text.field32_store_off0__0833edd2, "ax", %progbits
     .global field32_store_off0__0833edd2
     .type field32_store_off0__0833edd2, %function
 field32_store_off0__0833edd2:
-    .global func_0833edd2
-    .type func_0833edd2, %function
-func_0833edd2:
+    .global field32_store_off0__0833edd2
+    .type field32_store_off0__0833edd2, %function
+field32_store_off0__0833edd2:
     str.w r1, [r0, #-0x8]
     bx lr
     .size field32_store_off0__0833edd2, .-field32_store_off0__0833edd2

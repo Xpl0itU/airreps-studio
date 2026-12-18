@@ -20,13 +20,13 @@
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
  */
-    .section .text.func_0829c030, "ax", %progbits
+    .section .text.dm2l_cmd_fn_0829c030, "ax", %progbits
     .global fn_0829c030
     .type fn_0829c030, %function
 fn_0829c030:
-    .global func_0829c030
-    .type func_0829c030, %function
-func_0829c030:
+    .global dm2l_cmd_fn_0829c030
+    .type dm2l_cmd_fn_0829c030, %function
+dm2l_cmd_fn_0829c030:
     push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
     sub sp, #0x1c
     mov r6, r0
