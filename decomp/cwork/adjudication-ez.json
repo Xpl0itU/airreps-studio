@@ -1,0 +1,58 @@
+{
+ "0x082b613c": {
+  "address": "0x082b613c",
+  "span": 914,
+  "std": "PASS",
+  "std_detail": "79 seeded input cases (49 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 79 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 93,
+  "gen": {
+   "compared": 116,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 49,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "81/87",
+  "uncovered": [
+   "0x082b61f6",
+   "0x082b6200",
+   "0x082b6312",
+   "0x082b632a",
+   "0x082b63da",
+   "0x082b6402"
+  ],
+  "task": "EZ",
+  "verdict": "STAY C-semantic-partial 81/87: std PASS, generic corpora 116+49 compared zero failures, bespoke 1 compared zero failures (hand case A compares; hand case B is coverage-only by design -- its original is a periodic rescan that never returns, the EX looping-paths treatment). Fresh figure up from EY 78/87: 0x082b61b8 and 0x082b634c closed by hand case A (entry object with A == 0, B == 1250), 0x082b6428 closed by hand case B. Key mechanism found by hand: [r4+0x34] is a phase-1 OUTPUT, not an input -- the 0x082b633c store writes the byte at [r9+0x3fc+counter] into it on the way out of phase 1, and it scales phase 2's divisor (r0 = 1250 * halfword [0x34]); both hand cases poke bytes 0x14242800..08 to 1 to fix the divisor. Ceiling: the remaining 6 blocks (0x082b61f6, 0x082b6200, 0x082b6312, 0x082b632a, 0x082b63da, 0x082b6402) are unreachable under the function's own state transitions -- invariant argument in RESULTS-EZ.md (at every 0x082b61e4 arrival with both phase slots zero the two counters are equal and <= 7; slot clears preserve counter <= 7 and a counter at 8 freezes its slot at 1). No further steering can form them; promotion needs them reproduced as unreachable C (maintainer decision, same class as 0x082eea78) or the record stays at 81/87."
+ },
+ "0x08306904": {
+  "address": "0x08306904",
+  "span": 724,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 48 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 5,
+   "fail": null
+  },
+  "blocks": "39/39",
+  "uncovered": [],
+  "task": "EZ",
+  "verdict": "PROMOTE C-semantic: full coverage 39/39, std PASS, generic corpora 148+96 compared zero failures, bespoke 5 compared zero failures (2 prior synth cases + 3 hand cases). EY sat at 30/39 with the residuals behind sscanf (ext_08306388) out-parameter formation. Closed by hand formation in verify_ej.py (HAND 0x08306904): frame-poke model forms the consumed-length word and validation halfwords in the function's own frame slots; the %n out of the fifth sscanf call is formed through the call-model writes mechanism (r6 holds the [sp+0x28] slot pointer at that call on both sides), opening the '/' arm 0x08306afc; block 0x08306bae is reached on the 0x08306a6a arm with the ext_08306788 out slot [sp+0x2c] frame-poked equal to the scan pointer. The faulting synth case shape removed by EY was not re-added.",
+  "source": "decomp/src/unassigned/func_08306904__08306904.c"
+ }
+}

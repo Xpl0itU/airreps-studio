@@ -1774,6 +1774,157 @@ def _cases_081ffbf0():
 
 HAND["0x081ffbf0"] = _cases_081ffbf0
 
+# ------------------------------------------------- Task EZ
+# 0x082b613c (span 914, EY 78/87): the entry OR-reduction
+# over b = [r0]&2, A = [r0+0x48], B = [r0+0x4c] via the
+# clz/lsrs chains fixes two constant flags for the whole
+# run: r7 = flagA ([sp+0x18]'s initial value) and
+# flagB = [sp+0x14] (sl's initial value), where flagX = 0
+# when X == 0 or b == 2, else 1. steering_synth cannot
+# channel the flag derivation (flags set outside its
+# analysed span); the arms are formed by hand here.
+#   Case A (A = 0, B = 1250): flagA = 0, flagB = 1 --
+#   reaches the 0x082b61b8 B%1250 block on the way in and,
+#   after scan B exits on a nonzero ext_082ba8c4 return
+#   (sl cleared, r7 == 0 shortcut at 0x082b629a), the
+#   flags-zero fall-through at 0x082b61e4 lands on the
+#   0x082b634c block. Phase 2 forms [0x2f] != 0 and
+#   [0x30] != 0 ([0x3c] = 1) so the run exits through
+#   phase 3 instead of the 0x082b6264 increment (which
+#   would poison [sp+0x18] with r7 == 0 and spin).
+#   Both cases poke the bytes at [r9 + 0x3fc + k]
+#   (r9 = 0x14242404, so 0x14242800..08) to 1: the
+#   0x082b633c store writes the byte indexed by the
+#   phase counter (r6/r5, 0..8) into [r4+0x34] on the
+#   way out of phase 1, and [0x34] is phase 2's
+#   divisor scale (r0 = 1250 * halfword [0x34]) --
+#   with the seeded bytes the divisor is uncontrolled
+#   and both division bytes collapse to 0 (the
+#   0x082b6264 arm, which then traps the rescan loop).
+#   Case B (A = 1250, B = 0, [0x38] = 2501, [0x3c] =
+#   1251, [0x40] = 3000): flagA = 1; each phase-3 pass
+#   increments r6 at 0x082b63e6 (phase 2 forms
+#   [0x2f] = 3, [0x30] = 1; scan A clears [sp+0x18] on a
+#   nonzero return each cycle), and on the pass where
+#   r6 reaches 8 the 0x082b6418 compare routes to
+#   0x082b6420 with [0x2e] == 0 -- block 0x082b6428.
+#   The original does not return on this formation (the
+#   rescan loop is periodic), so the case contributes
+#   coverage only, the EX looping-paths treatment.
+# The other six residual blocks are NOT formed: they
+# are unreachable under the function's own state
+# transitions (RESULTS-EZ invariant argument):
+# 0x082b61f6 + children 0x082b6200/0x082b6312,
+# 0x082b632a, 0x082b63da, 0x082b6402.
+
+def _cases_082b613c():
+    S = ae2.VMA_SCRATCH
+    OBJ = S + 0x2000
+
+    def mk(seed, fields):
+        scr = [(OBJ - S, bytes([fields.get("b0", 0)]))]
+        for off, val in fields.items():
+            if off == "b0":
+                continue
+            scr.append((OBJ - S + off, struct.pack("<I", val)))
+        return vdw._case(
+            vdw._regs(OBJ, 0, 0, 0), seed=seed,
+            scratch=vdw.scr_with(*scr),
+            pokes={0x14242800 + k: b"\x01" for k in range(9)},
+            call_model={0x082BA8C4: [1]})
+
+    case_a = mk(77101, {"b0": 0, 0x48: 0, 0x4C: 1250,
+                        0x34: 1, 0x3C: 1})
+    # [0x34] is a halfword field; the word write above
+    # also zeroes [0x36..0x38), which is inert here.
+    case_b = mk(77102, {"b0": 0, 0x48: 1250, 0x4C: 0,
+                        0x34: 1, 0x38: 2501, 0x3C: 1251,
+                        0x40: 3000})
+    return [case_a, case_b]
+
+
+HAND["0x082b613c"] = _cases_082b613c
+
+
+# Task EZ: 0x08306904 (span 724, EY fresh 30/39) --
+# datetime parser. Residuals are sscanf
+# (ext_08306388, stubbed: modelled returns, never
+# writes its out-parameters) formation: the outs are
+# formed through the frame-poke model (the slots are
+# this function's own frame; entry push 9 + sub 52
+# put body SP at SP0-88, so [sp+0x28] is frame
+# offset 976, [sp+0x22]/[sp+0x24]/[sp+0x26] are
+# 970/972/974, [sp+0x2c] is 980) and, for the %n
+# out of sscanf call #5, through the call-model
+# writes mechanism (at that call r6 holds the
+# [sp+0x28] slot pointer on both sides). String
+# layout with consumed length L = 4 (frame poke):
+# '-' at +4 and +13, scan position +3L+2 = +14.
+#   A: byte +14 = 'M', sscanf returns [1,1,1,0,3,1]
+#      with #5 writing %n = 8 through r6, so after
+#      the zeroing at 0x08306a50 the post-cascade
+#      scan reads byte +22 = '/' (blocks 0x08306a3c,
+#      0x08306a6a, the cascade 0x08306ab0/abc/ac8,
+#      0x08306ad2, 0x08306afc). Frame halfwords
+#      6 / 3 / 2 pass the cascade ranges.
+#   B: byte +14 = 'X': the 0x08306a6a arm zeroes
+#      r9, the char scan takes the 0x08306b80 arm,
+#      and the frame-poked [sp+0x2c] word (the
+#      ext_08306788 out slot) equals the scan
+#      pointer, so the compare at 0x08306ba2 falls
+#      through with r9 == 0 -- block 0x08306bae
+#      (NOT the removed synth case shape: that one
+#      faulted the candidate; this formation is
+#      frame state only).
+#   C: sscanf returns [1,1,0] -- block 0x083069fe
+#      (third call's <= 0 store arm).
+def _cases_08306904():
+    import struct as _st
+    S = ae2.VMA_SCRATCH
+    STR = S + 0x2000
+    H = S + 0x4000
+
+    def build_str(scan_byte):
+        b = bytearray(b"0" * 48)
+        b[0:4] = b"2024"
+        b[4] = 0x2D
+        b[13] = 0x2D
+        b[14] = scan_byte
+        b[22] = 0x2F
+        return bytes(b)
+
+    base_cm = {0x083079D8: [H], 0x083079C8: [STR],
+               0x08309090: [0], 0x081CB184: [0],
+               0x08309010: [0], 0x081CB170: [1],
+               0x08306788: [0]}
+    fp = {976: _st.pack("<I", 4), 970: _st.pack("<H", 6),
+          972: _st.pack("<H", 3), 974: _st.pack("<H", 2)}
+
+    def mk(seed, scan_byte, sscanf_seq, extra_fp=None):
+        cm = dict(base_cm)
+        cm[0x08306388] = sscanf_seq
+        c = vdw._case(
+            vdw._regs(0, 0, 0, 0), seed=seed,
+            scratch=vdw.scr_with((STR - S, build_str(scan_byte))),
+            call_model=cm)
+        f = dict(fp)
+        if extra_fp:
+            f.update(extra_fp)
+        c["frame_pokes"] = f
+        return c
+
+    case_a = mk(77201, 0x4D,
+                [1, 1, 1, 0,
+                 {"ret": 3, "writes": [(6, 0, _st.pack("<I", 8))]},
+                 1])
+    case_b = mk(77202, 0x58, [1, 1, 1, 0],
+                extra_fp={980: _st.pack("<I", STR + 14)})
+    case_c = mk(77203, 0x4D, [1, 1, 0])
+    return [case_a, case_b, case_c]
+
+
+HAND["0x08306904"] = _cases_08306904
+
 # Task EV note: 0x082016fc's 3 residual blocks were
 # attempted with an all-nonzero ext_0820c214 return
 # sequence (the band-era gating names that callee at
