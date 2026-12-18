@@ -775,6 +775,163 @@ FP_RECORDS.update({"0x0829034c", "0x0825d5ec",
                    "0x082065c0", "0x08272e54",
                    "0x08276204"})
 
+# ------------------------------------------------- Task EV
+# Marginal CQ dumps wired (cp_recovery --dump-cases at
+# the recorded CQ caps, run in the work tree where the
+# band-era inputs live; dumps in cwork/cq-cases/). Per
+# the Task ES section 1.3 class, a record whose dumped
+# specs carry stack-window pokes joins FP_RECORDS
+# (checked per record at dump time):
+# - 0x082aaf50: 'stk' seed object; poke at SP0-0x38.
+# - 0x082446ee (SP0-0xb4), 0x08263ec4 (SP0-0x68),
+#   0x0829f684 (SP0-0x60), 0x08273e94 (SP0-0x40),
+#   0x08215a38 (SP0-0xb8), 0x0824e6bc (SP0-0x70):
+#   stack-window pokes in their dumped specs.
+FP_RECORDS.add("0x082aaf50")
+FP_RECORDS.update({"0x082446ee", "0x08263ec4",
+                   "0x0829f684", "0x08273e94",
+                   "0x08215a38", "0x0824e6bc"})
+
+
+def _cases_082e10a4():
+    """0x082e10a4 (span 1100, ES 12/15): the 3 residual
+    blocks all hang off the two ext_08309720 calls and
+    the struct sign arm (gates read off the listing;
+    r6 = 0x04026c30, sb = 0 so r4 = r6):
+      - 0x082e14c2: the FIRST ext_08309720 call (at
+        0x082e1328) returns 0 -> the beq at 0x082e1330;
+        the arm rejoins at 0x082e1348 with
+        [r4+0x3ea] = udiv+1 >= 1.
+      - 0x082e14da: the SECOND call (at 0x082e136c)
+        returns 0 -> the beq at 0x082e137a.
+      - 0x082e13b4: the sign arm at 0x082e13b2 (bpl):
+        r7 = halfword [[r6+0x2d8]+0xa] vs r3 = halfword
+        [r6+0x394]. On the second-call-nonzero path r7
+        was just stored as [0x394]-[0x3ea]; with the
+        first call returning 0, [0x3ea] = 1, and the
+        poke [0x04026fc4] = 0x40 gives r7 = 0x3f < r3
+        = 0x40 -> the arm fires. So case A (returns
+        [0, 1] + the poke) covers 0x082e14c2 AND
+        0x082e13b4; case B (returns [1, 0]) covers
+        0x082e14da.
+    Prefix formation: ext_082d5058 -> H and
+    ext_083098c0 -> H2 (both returns are stored to
+    [r4+0x2d8] / [r4+0x2d4] and dereferenced). The
+    entry gate byte [r4+0x2c8] (0x04026ef8 at sb = 0)
+    is poked 0 -- nonzero exits at 0x082e14b6 before
+    any residual block (probe-verified). Entry
+    r0 = OBJ with [OBJ] = 0 (r5 = OBJ), [OBJ+1] = 0
+    (sb = 0), [OBJ+2] = 5 ([sp+0x20] counter = 0),
+    halfword [OBJ+7] = 4 (the sdiv divisor at
+    0x082e115e and [r4+0x308] at 0x082e1278).
+    """
+    S = ae2.VMA_SCRATCH
+    OBJ, H, H2 = S + 0x2000, S + 0x4000, S + 0x5000
+    scr = [(OBJ - S, struct.pack("<H", 0)),
+           (OBJ - S + 2, b"\x05"),
+           (OBJ - S + 7, struct.pack("<H", 4))]
+
+    def mk(seed, seq, extra=None):
+        pokes = {0x04026EF8: b"\x00"}
+        if extra:
+            pokes.update(extra)
+        return vdw._case(
+            vdw._regs(OBJ, 0, 0, 0), seed=seed,
+            scratch=vdw.scr_with(*scr), pokes=pokes,
+            call_model={0x082D5058: [H],
+                        0x083098C0: [H2],
+                        0x08309720: seq})
+
+    return [mk(76101, [0, 1],
+               extra={0x04026FC4: struct.pack("<H", 0x40)}),
+            mk(76102, [1, 0])]
+
+
+HAND["0x082e10a4"] = _cases_082e10a4
+
+# Task EV queue 2: the next slice of the downgraded
+# class by TRUE (best-known) uncovered count. Builders
+# registered so the CQ dumps wired into cwork/cq-cases/
+# (and any synth/HAND cases) join each record's chain.
+EV_RECORDS = ["0x0821da10", "0x082016fc", "0x081e1200",
+              "0x082e14f8", "0x082ec3b8", "0x082eea78",
+              "0x0829c030", "0x08230d84", "0x082327bc",
+              "0x082b613c", "0x082f59d4", "0x082f5fc4",
+              "0x08364ea8", "0x082c648c", "0x082f6574",
+              "0x0827b32c", "0x082f1c7c", "0x0829109c",
+              "0x0826d180", "0x08200390", "0x081dffe0",
+              "0x081dfb1c", "0x08231a50", "0x08270ac8",
+              "0x0826c95c", "0x0824ff04"]
+
+for _a in EV_RECORDS:
+    vdz.BUILDERS[_a] = _builder(_a, vdz.BUILDERS.get(_a))
+
+# Task EV queue 2: every wired CQ dump below carries
+# stack-window pokes (checked per record at dump time),
+# so all 20 join FP_RECORDS (Task ES section 1.3 class).
+# 0x082ec3b8 has no dump: its band-era candidate build
+# trips the DZ orphan-section tripwire in the work
+# tree (helper clone in .text.sh_asr), so its marginal
+# CQ block stays unrecovered this tranche.
+FP_RECORDS.update({"0x0821da10", "0x082016fc",
+                   "0x081e1200", "0x0829c030",
+                   "0x08230d84", "0x082327bc",
+                   "0x082f59d4", "0x082c648c",
+                   "0x082f6574", "0x0827b32c",
+                   "0x082f1c7c", "0x0829109c",
+                   "0x0826d180", "0x08200390",
+                   "0x08231a50", "0x081dffe0",
+                   "0x081dfb1c", "0x08270ac8",
+                   "0x0826c95c", "0x0824ff04"})
+
+# Task EV: 0x08270ac8's CQ case 3 returns an
+# sp-derived pointer in r0 (orig 0x20007fc0 vs cand
+# 0x20007b98 -- the constant frame delta 0x428 of the
+# Task DY relativization class, cf. 0x0821d7c8 above).
+vdz.RELATIVIZE.add("0x08270ac8")
+
+
+def _cases_082e14f8():
+    # Task EV hand case for the 3 residual blocks. Entry
+    # object: [r0]=0x40 header offset, so r4 = r0+0x40.
+    # Gates (from the listing): [r4+1]==0 passes the
+    # 0x082e1600 bne; [r4+5]!=0 takes the packing path;
+    # [r4+0xa]=3 passes cmp #3 at 0x082e15a0 and the
+    # subs #2 / cmp #1 window at 0x082e1694-9c (opens
+    # 0x082e169e); [r4+8]=1 makes the bfi result's low
+    # 3 bits == 1 at 0x082e16ac (opens 0x082e16b0, and
+    # 0x082e16be follows). ext_083099b0 must return a
+    # live object: [ret+0xc]=r7 struct, [ret+0x10]=r5.
+    S = ae2.VMA_SCRATCH
+    OBJ, R5, R8, R7 = (S + 0x2000, S + 0x3000,
+                       S + 0x4000, S + 0x5000)
+    scr = [(OBJ - S, struct.pack("<H", 0x40)),
+           (OBJ - S + 0x41, b"\x00"),
+           (OBJ - S + 0x45, b"\x01"),
+           (OBJ - S + 0x48, b"\x01"),
+           (OBJ - S + 0x4A, b"\x03"),
+           (OBJ - S + 0x4D, b"\x03"),
+           (OBJ - S + 0x4E, struct.pack("<I", 0x11223344)),
+           (R8 - S + 0xC, struct.pack("<I", R7)),
+           (R8 - S + 0x10, struct.pack("<I", R5))]
+    return [vdw._case(vdw._regs(OBJ, 0, 0, 0), seed=77101,
+                      scratch=vdw.scr_with(*scr),
+                      call_model={0x083099B0: [R8]})]
+
+
+HAND["0x082e14f8"] = _cases_082e14f8
+
+
+# Task EV note: 0x082016fc's 3 residual blocks were
+# attempted with an all-nonzero ext_0820c214 return
+# sequence (the band-era gating names that callee at
+# six sites); the case compared clean but reached none
+# of the three -- the gates are a multi-callee return
+# choreography (ext_08221b84 / ext_0821e998 /
+# ext_08309260 values feed the branches and the loop
+# bound), not the c214 chain alone. Case removed;
+# ceiling named in adjudication-ev.json.
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         sc = None
