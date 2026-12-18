@@ -1,0 +1,475 @@
+{
+ "0x082f1c7c": {
+  "address": "0x082f1c7c",
+  "span": 1532,
+  "std": "PASS",
+  "std_detail": "73 seeded input cases (55 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 73 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 74,
+  "gen": {
+   "compared": 144,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 93,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 8,
+   "fail": null
+  },
+  "blocks": "49/49",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "PROMOTE C-semantic: full coverage 49/49, std PASS, generic corpora 144+93 compared zero failures, bespoke 8 compared zero failures (CQ corpus + 6 hand cases). EX/EZ2 sat at 30/49: both phase loops were dark because the seeded corpora never form the caller-frame stack arguments (arg5..arg8 at [SP0+0/4/8/12]) nor the entry objects. Closed by hand cases in verify_ej.py (HAND 0x082f1c7c; record FP-declared, the 0x082ec3b8 frame-poke class): phase 1 with [OBJ2+0x1c]==2, table words 0 against bounds 2, field words 3, and the [P5+0x18] index scanned over the flash table at 0x08336c00 (stride 0x6e) whose +0x60 byte is the multiply-loop count (idx 14 -> count 1, the 0x082f1e46 exit; idx 58 -> count 29 == 1 mod 4, dispatch sl==0 into the 0x082f1e68 unrolled loop; idx 8 -> count 4 == 0 mod 4, sl==3 arm cascade 0x082f21e8/2216/2244); phase 2 direct ([OBJ2+0x1c]!=2): word==7 with [P5+4]==0 -> the 0x082f2102 skip arm; [P5+4]!=0 with unequal words -> multiply loop, idx 11 makes the +0x2e count byte 1 (the 0x082f2044 exit arm). One earlier FA run of this record was killed by a runtime restart (SIGTERM) mid-chain; no verdict rests on it.",
+  "source": "decomp/src/unassigned/func_082f1c7c__082f1c7c.c"
+ },
+ "0x082f6574": {
+  "address": "0x082f6574",
+  "span": 1242,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 5,
+   "fail": null
+  },
+  "blocks": "67/77",
+  "uncovered": [
+   "0x082f664a",
+   "0x082f6774",
+   "0x082f6812",
+   "0x082f68c0",
+   "0x082f691e",
+   "0x082f6922",
+   "0x082f6926",
+   "0x082f6932",
+   "0x082f693e",
+   "0x082f69d0"
+  ],
+  "task": "FA",
+  "verdict": "stays asm: coverage incomplete (fresh FA full chain 67/77, zero failures). FA hand cases (HAND 0x082f6574, FP-declared for the [SP0] output-pointer poke) covered all 9 formable residuals: the r2!=0 [180,244) arm 0x082f65b0 (v=400), the r2==0 [400,500) arm 0x082f662a + join 0x082f6656 (v=450), the two ands sign-fix blocks 0x082f668c/0x082f66be (v=-1: the masks 0x8000000f/0x80000003 set bit 31 only for negative division remainders), and the final-dispatch compares 0x082f6916/691a + arms 0x082f694a/6956 ([r1+0x1c]==2 with [r1+0x40]!=0, so the count [sp+0x24]==2 and r7==4). The remaining 10 blocks are proven unreachable by entry-state invariants of the 0x082b613c class: (i) the final zero-fill dispatch keys on r7 = 2*[sp+0x24] with [sp+0x24] in {0,1,2} by construction at 0x082f66ec/66fa, so r7 in {0,2,4} only -- the cmp arms for 5 (0x082f691e/693e), 6 (0x082f6922/6932) and the >=7 fallthrough body (0x082f6926) can never execute, and the bulk loop 0x082f68c0 needs sb == -1 mod 8 after the cascade, i.e. r7 >= 15; (ii) the byte-walk arms 0x082f6774/6812 need a walked table byte == 1, but the walk index is ubfx(enc,12,3) + 6*[sp+0x24] <= 19 and table words 0..19 at 0x08336b74 contain no byte 1 (first is word 28); (iii) 0x082f664a is the sign-fix arm of an ands whose operand is v-400 in [0,100) in that branch (v in [400,500) by the two bmi splits), so the mask's bit 31 can never be set; (iv) 0x082f69d0 needs the byte-loop counter r7 == 0 at 0x082f69c6, but r7 there is b-2-((b-1)&3) for walked byte b, which is -1 or == 3 mod 4, never 0. Closed stay of the proven-dead class (13 blocks across the earlier records plus these 10): promotion is the maintainer's dead-arm decision, not steering."
+ },
+ "0x0827b32c": {
+  "address": "0x0827b32c",
+  "span": 816,
+  "indirect_call": "0x0f000000",
+  "std": "PASS",
+  "std_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 95,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "60/61",
+  "uncovered": [
+   "0x0827b45a"
+  ],
+  "task": "FA",
+  "verdict": "stays asm: coverage incomplete (fresh FA full chain 60/61, zero failures). FA hand cases (HAND 0x0827b32c; TBH table at 0x0827b342 read off the image -- the dispatch is permuted: byte 2 -> 0x0827b3a8, 4 -> 0x0827b508, 6 -> 0x0827b536, 8 -> 0x0827b55e, 10 -> 0x0827b5a6, 11 -> 0x0827b5f8, bytes 3/5/7 share 0x0827b358) closed 21 of the 22 residuals: byte 8 with ext_082822e4 formed nonzero and ext_0827b290 modelled to the compare constant 0x03fffff2 and to 0 (0x0827b572/586/596); byte 10 with [r1+4] halfword 2 and 3 (0x0827b5ce/5e4); byte 11 with [r1+6]==0 and [r1+4]==2 (0x0827b60e/612); byte 6 with ext_0827c5ae modelled 0 and nonzero (0x0827b53e/54c); and the whole byte-2 chain behind the blx r4 at 0x0827b414 (11 blocks, 0x0827b46e..4d8) under the FB indirect-call model -- the record is registered in verify_dz.INDIRECT_CALL (target 0x0F000000), ext_0827a4ec is modelled to return target|1, and the callback returns are declared per case under the indirect_call key as the four constants the post-call compare chain selects on (0x140000a0, 0x14000006, 0x14000042, 0x03fffff1). The one remaining block, 0x0827b45a, is proven unreachable: it is entered only from 0x0827b456 with r7 != 0, and r7 there is [sp+0x18] loaded at 0x0827b486/0x0827b42e; on every path reaching those loads the slot holds 0 -- the strd at 0x0827b402 stores r0 = ext_08279e9e's return in the branch where that return is 0 (its nonzero branch exits via 0x0827b3b8), and the only other store to the slot (0x0827b3ea, the r4==0 build path) exits at 0x0827b3fa without reaching 0x0827b456. Closed stay of the proven-dead class: promotion is the maintainer's dead-arm decision, not steering."
+ },
+ "0x0826d180": {
+  "address": "0x0826d180",
+  "span": 1290,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 19,
+   "fail": null
+  },
+  "blocks": "93/95",
+  "uncovered": [
+   "0x0826d5e6",
+   "0x0826d60a"
+  ],
+  "task": "FA",
+  "verdict": "stays asm: coverage incomplete (fresh FA full chain 93/95, zero failures). FA hand cases (HAND 0x0826d180) closed 22 of the 24 residuals: the 0x0826d252 bit test (r6 == 0xe, id 0xfdba so (id + 0x246) & 0xffff <= 0x1a, behind an ext_0826de98 nonzero return); the 0x0826d364 device-id chain (SYSRAM globals read off the image: state word G = 0x1424142c poked 2, struct GS = 0x14241518 with [GS+0xe] poked 1) -- the 0x0826d37e block, the id 0xfcc0 sub-chain under three ext_082972d2 / ext_082972dc / ext_08282b50 return choreographies (the 0x0826d416, 0x0826d410 and 0x0826d3e0 arms), the id 0xfcc1 arm 0x0826d42a with [GS+0xe] == 0, and 0x0826d446 (r6 == 0xf, [GS+0xe] == 1); 0x0826d592 (r6 == 0xf5); and the handler-table walk at 0x0826d5b0 (G poked 1 so r8 == 0, ext_08282bac modelled to its compare constant 0x04000002): id 0x0013 matches table entry 0 (table 0x0832bdd0, 71 entries of 8 bytes, end 0x0832c008, read off the image; the entry callback is real code executed identically on both sides) and id 0x7777 matches nothing, exhausting the 0x48 walk count exactly on the end pointer (0x0826d632). Two blocks remain, both accounted: 0x0826d5e6 is proven unreachable -- it executes only when the matched entry's callback word is zero, and the 71-entry table census (read off the image) contains no zero callback word; 0x0826d60a is a named ceiling, not steering: it needs a table callback to return the magic value 0x060417ab under the walk's formed call (r0 = 0, r1 = 0x0c010000 | id, r2 = 0, r3 = msg) -- all 71 ids were probed against the original (12 distinct callbacks), none returns it; the value depends on deeper message state the walk does not form, through real callback code, not a stub."
+ },
+ "0x0829034c": {
+  "address": "0x0829034c",
+  "span": 802,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 15,
+   "fail": null
+  },
+  "blocks": "45/45",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x0829034c in verify_ej.py; TBH table at 0x0829037a read off the image). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 15 compared (CQ 3 + HAND 12), zero failures, 45/45 blocks. The dispatch byte [arg2+4] cases the seeded corpora never formed: byte 17 ([obj+0x84] zero and nonzero arms), byte 49 ([obj+0x2b] with signed [obj+0x40] negative for the 0x0829045c arm; ext_0828d860 -> 0 and ext_0828e9dc -> 1 for the 0x082904a4/4a6 arm), byte 7 (the [msg+8] low-nibble vs [obj+0x2c] high-nibble mismatch arm; ext_0828e73a 0 and nonzero with [obj+0x89] == 2 / != 2 and [obj+0x2b] != 8 for the 0x082904ec/4ee/4f6/4fe arms), byte 37 ([obj+0x2b] == 5 with [msg] zero and nonzero), byte 8, byte 40 ([obj+0x2b] & 0xf7 == 0).",
+  "source": "decomp/src/unassigned/func_0829034c__0829034c.c"
+ },
+ "0x0829109c": {
+  "address": "0x0829109c",
+  "span": 864,
+  "window_callees": [
+   "0x08291408",
+   "0x0829143c"
+  ],
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 126,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 16,
+   "fail": null
+  },
+  "blocks": "49/49",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x0829109c in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 16 compared (CQ 4 + HAND 12), zero failures, 49/49 blocks. The mode byte is [sp+0x14], read from the stack copy made by the ext_08309de0 call at entry -- a stubbed callee, so in the harness the copy never happens and the mode plus the initial [sp+0x17..0x1a] gate bytes are free stack state: the cases steer them with frame pokes at SP0 - 0x50 (the same frame the record's CQ corpora poke) and drive the rest with descriptor bytes [3..8] of both inputs. Mode 0xff: the [arg0+3] word arms (0x94 -> ext_08291408, 0x12d -> ext_0829143c, 0x55 -> ext_082155d0; each modelled to return 0 so the shared tail reaches 0x082913d0). Modes 0 and 2: byte specs from a directed search over descriptor and initial stack bytes against the original (probe seeds recorded in the builder), closing the 0x08291246 bmi arm, the 0x0829124c..1276 verdict chain and the 0x0829139a..13be mode-2 verdict blocks.",
+  "source": "decomp/src/unassigned/func_0829109c__0829109c.c"
+ },
+ "0x0825d5ec": {
+  "address": "0x0825d5ec",
+  "span": 842,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 16,
+   "fail": null
+  },
+  "blocks": "46/46",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x0825d5ec in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 16 compared (CQ 3 + HAND 13), zero failures, 46/46 blocks. The residuals were the [buf+3] halfword > 0xe parse arm (ext_083096b0 modelled to a scratch buffer): a cascade of ext_083056a8 compares against stack-built constants, steered by per-occurrence return sequences (occurrence 1 is the entry compare, modelled 0), with the computed length r4 set by the signed [buf+6] byte and the [buf+7] == 0x10 selector (r4 = 0xd / 0xb / 0x20 cases), [buf+10] arming the 0x0825d7a4 and 0x0825d7f6 sub-arms (values 0x05 / 0x20 / 0x0e), and the flag byte at 0x1423b2f8 (read off the image) poked 0 for the 0x0825d778 arm.",
+  "source": "decomp/src/unassigned/func_0825d5ec__0825d5ec.c"
+ },
+ "0x08200390": {
+  "address": "0x08200390",
+  "span": 772,
+  "indirect_call": "0x0f000000",
+  "std": "PASS",
+  "std_detail": "33 seeded input cases (95 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 33 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 20,
+  "gen": {
+   "compared": 0,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 27,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 12,
+   "fail": null
+  },
+  "blocks": "74/74",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x08200390 in verify_ej.py). Fresh full chain: std PASS, gen2 27, bespoke 12 compared (CQ 1 + HAND 11), zero failures, 74/74 blocks (the std phase completes 20 of 128 seeded cases and the gen phase none on either side -- the function waits on state the seeded inputs rarely form). The global pointer at 0x14231f50 and the counter pointer at 0x14231f4c (read off the image) are poked to scratch so the context (CTX) and object fields are case-controlled: [CTX+0xc]/[CTX+8] object selection for arg0 == 0 (0x082003ca), the [CTX+4] bit-2 arm (0x08200414/41a, flag byte at 0x14207045 poked nonzero, ext_08221b84 -> 0), the priority arm ([CTX+2] with ext_08221b84 -> 0x40), the 32-entry callback scan (table entries formed as the FB indirect-call target 0x0F000000 -- the record is registered in verify_dz.INDIRECT_CALL -- with returns declared under indirect_call: 0 -> the 0x08200514/52a and 0x08200550 update arms), the post-loop arms (0x08200468, 0x08200488/496 with the counter byte poked 0 and 5, ext_0820c214 1/0 for 0x082004b0/4a8), the CTX+0xac list walk (node mask bytes 0 then 1 -- a bit inside the 0xfd test mask -- for 0x08200594/58e), the 0x0820059a chain ([CTX+0xc] list, ext_0822002c returning 2 twice) and the 0x08200666 verdict arms.",
+  "source": "decomp/src/unassigned/func_08200390__08200390.c"
+ },
+ "0x082aaf50": {
+  "address": "0x082aaf50",
+  "span": 778,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 12,
+   "fail": null
+  },
+  "blocks": "53/53",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x082aaf50 in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 12 compared (CQ 2 + HAND 10), zero failures, 53/53 blocks. The gate byte [G+3] bit 6 (G = 0x142423c4, read off the image) is poked on; the record body at arg0+3+[arg0]h is formed to pass the bounds cascade (fields +2 in 1..0x1e, +5 <= 0xf, +6h <= 0xc80, +8 <= 0x1f divisible by +0x10, +9h < 0x1000, +0xbh <= 0xfb, +0xe/+0xf/+0x13 <= 1, +0x10 <= 7, +0x11/+0x12 <= 0xf, +0x12 <= 3); the apply table at TB = 0x14242404 is poked ([TB+0xcc] & 0xe == 0xe, [TB+0x270] bit 2 clear). Callees modelled per arm: ext_082abde0 to a scratch source, ext_082aa2c8 -> 0, ext_082b79d8 occurrences [0, 1] (and [1] for the 0x082ab252 arm), ext_082d05bc -> 1 (0 for the 0x082ab052 arm), ext_082afe48 -> 1, ext_082afb80 -> 0 (0xff for the 0x082ab256 arm), ext_082abf16 / ext_0829b5b2 / ext_082b78f0 to scratch (0 returns for the 0x082ab22c / 0x082ab21c cleanup arms), ext_08309bb0 -> 0 for the 0x082ab20a arm, and the [G+1] bit arms at 0x082ab08a/94 via [r8+0xd] bits 1/2 with [G+1] poked 0x01/0x08.",
+  "source": "decomp/src/unassigned/func_082aaf50__082aaf50.c"
+ },
+ "0x08249fe4": {
+  "address": "0x08249fe4",
+  "span": 942,
+  "indirect_call": "0x0f000000",
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 114 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 11,
+   "fail": null
+  },
+  "blocks": "52/52",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x08249fe4 in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 11 compared (HAND 11), zero failures, 52/52 blocks. Per-index profile apply over a 0x4c-byte entry table at TB = 0x1423ae28 (seeded SYSRAM, poked; index 0): gates [TB+1] nonzero, the [TB+2] halfword scan for 0xffff (the 0x0824a1e8 arm), [TB+0x13] == 3, the flag byte at 0x1423af0c == 0, ext_0820bb34 modelled 5 / 0 / 1, the [TB+0x16] / [TB+0x44] (<= 1 / > 1) / [TB+0x10] gates and ext_08221b84 & 0xbf == 0. ext_08249f2c returns the handler pointer sb (0 -> the 0x0824a24a arm); nonzero it is invoked via blx sb under the FB indirect-call model (registered in verify_ej.py), the declared writes landing on the result struct at [sp+0x44] to arm its bit-4 and +5..+7 gates (the 0x0824a290 arm needs the assembled value large: 0xffffff, so the 0x0824a0ec compare yields r8 == 0). The ext_083056a8 compare (0 / nonzero), the [TB+0x18]h / [TB+0x20]h equality arm (the != arm sets r8 = 1 at 0x0824a19a), [TB+0x14] and ext_0820ad40 select the tail arms.",
+  "source": "decomp/src/unassigned/func_08249fe4__08249fe4.c"
+ },
+ "0x0823f31c": {
+  "address": "0x0823f31c",
+  "span": 814,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 126,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 19,
+   "fail": null
+  },
+  "blocks": "54/54",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x0823f31c in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 19 compared (HAND 19), zero failures, 54/54 blocks. Item parser: sb = the byte at 0x0428fd28 (poked 0 / 4 / 5; the unpoked default lies outside {0,4,5,6} and takes the 0x0823f360 arm); r7 = the stack arg, poked at SP0 to scratch; ext_0823f268 is modelled per occurrence with declared writes landing on the stack fields it fills ([sp+0xa] = 5 arms the parse chain, [sp+0xb] = 0x5a / other, [sp+0xc]h, [sp+0xe]h = 0xf92 / 0x2100 / other) and its zero returns select the early-out arms; ext_081e2b94 is out-of-span and skipped by the runner with r0 unchanged, so its result at every call site is the key byte at 0x14239fcd, poked 0 for the success arms (0x0823f454, 0x0823f49e with the [0x1423a00c+0x10] blo / non-blo split, 0x0823f4f8 with sb 0 / 5, the 0x0823f58e chain) and 0x54 for the failure arms (0x0823f468, 0x0823f4da, 0x0823f5ce); the struct at 0x1423a00c is poked at +0x10 for the compare arms.",
+  "source": "decomp/src/unassigned/func_0823f31c__0823f31c.c"
+ },
+ "0x082341a4": {
+  "address": "0x082341a4",
+  "span": 1142,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 22,
+   "fail": null
+  },
+  "blocks": "64/64",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x082341a4 in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 22 compared (HAND 22), zero failures, 64/64 blocks. Command dispatcher on a type-2 object ([arg0+0x10] == 2, [arg0] = the text base in scratch): ext_08306434 is modelled per occurrence down the name try-chain (lengths 15, 14, 11, 12, 9, 3, 13, 10, 12, 13, 21); matched-command callees are modelled per arm: ext_08271504 / ext_082717c8 returning the pool constant 0x03fffff1 (read off the image at 0x0823442c), 1, or 0; ext_08277240 0 / the constant; the ext_082339f8 six-step loop (all >= 0, and a -1 failure) and its four big-endian field parses (declared writes land the assembled halfwords at 0x20, inside the <= 0x3f range checks); ext_08306788 hex fields all zero and one at 8 (the > 7 arm at 0x08234406); ext_08271ee0 0 / 1; ext_08309830 0 / a scratch object with ext_081e63e0 0 / 1. The state pointer at 0x142073ec is redirected to scratch so its [P+1] byte is case state (0 for the ext_08271504 arms, 1 for the fallthrough).",
+  "source": "decomp/src/unassigned/func_082341a4__082341a4.c"
+ },
+ "0x0824e6bc": {
+  "address": "0x0824e6bc",
+  "span": 940,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "58/58",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x0824e6bc in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 21 compared (HAND 21; one CQ case also registered for this record), zero failures, 58/58 blocks. Selector dispatcher on arg1: selector 8 queries state via ext_08252500, modelled with declared writes landing on the two out-bytes it fills (3/0, 4/0, 7/0 arms; the byte at 0x1423af82 poked 0 / 1 for the ext_0824df5c sub-arm); selector 0x10 applies an 'S' record: ext_08255704 modelled with writes forming its [sp+0x2c] == 0x2c / [sp+0x30] fields, ext_081fdb00 -> 0x20 / 0x10, ext_08309de0 modelled with writes forming the [sp+0x3c] buffer bytes (the 0x0824e7f6-adjacent record arms at 0x0824ea00 / 0x0824ea3c included); selector 7 is gated on arg2 == 0xf8210002 (pool constant read off the image) with the data record in scratch (fields +6 / +7 / +8 / +0xc), ext_081fdb00 modelled 0 (its unmodelled passthrough value has 0xbf bits set and would take the 0x0824e894 arm) / 1, ext_083056a8 modelled 0 / 1 for the sb arms.",
+  "source": "decomp/src/unassigned/func_0824e6bc__0824e6bc.c"
+ },
+ "0x081dffe0": {
+  "address": "0x081dffe0",
+  "span": 1140,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "90/91",
+  "uncovered": [
+   "0x081e043a"
+  ],
+  "task": "FA",
+  "verdict": "stay: fresh full chain std PASS, gen 148, gen2 96, bespoke 21 compared (CQ 6 + HAND 15 in verify_ej.py), zero failures, 90/91 blocks. The single uncovered block 0x081e043a is proven unreachable: it is entered only from the bne at 0x081e0434 (cmp r4, #1), and 0x081e0432 is reached only via the cbnz at 0x081e0416 inside the entry-path loop at 0x081e03cc, whose counter r4 starts at 0, increments by 1 at 0x081e042e, and exits by tail call at r4 == 2 (cmp at 0x081e03dc) -- so r4 is 0 or 1 whenever 0x081e0432 executes, r4 == 1 there (the cbnz), and the bne never fires. Named ceiling: none -- the block is dead by the loop bound, not by unsteered state. Proven-dead population +1 block (this record is a new member). All other arms are steered in the HAND cases: context fields in scratch (+0x104..+0x1b8) form the size-class checks and the slot array, slot values 1 / 2 / 4 / 8 select r6 = 0 / 1 / 2 / 3 in the TBB loop, the record-table bytes at 0x1420a864 + r6*0x24 are poked, ext_081d8924 and ext_081df5e0 are modelled per arm / occurrence."
+ },
+ "0x08231a50": {
+  "address": "0x08231a50",
+  "span": 1256,
+  "std": "PASS",
+  "std_detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 16,
+  "gen": {
+   "compared": 74,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 32,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 17,
+   "fail": null
+  },
+  "blocks": "88/88",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x08231a50 in verify_ej.py). Fresh full chain: std PASS, gen 74, gen2 32, bespoke 17 compared (CQ 5 + HAND 12), zero failures, 88/88 blocks. Config loader over a scratch object ([arg0] = name string, [arg0+0x10] = type byte): ext_0822adc0's buffer is modelled to scratch and ext_081cb184 (the name length) is modelled 0 in every case -- unmodelled it returns the name pointer itself and the case-fold loop at 0x08231b06 never completes, which silently skipped the first eight hand cases in the first FA run of this record. Type 0 runs the ext_081e2c0c / ext_081e2c78 section loop (declared writes form the section length at [sp+0x18], two entries walked). Type 2: ext_08306434 == 0 selects the ext_081e2dd8 / ext_081e2e30 loop (entry at 0x08231c66 walked once); ext_08306434 != 0 with ext_083064a6 != 0 selects the comma-split parse (ext_083063e4 modelled to the offsets of 'a,b,5', ext_081e5dd4 returning 3 with [sp+0x1c] = 2 written); ext_083064a6 == 0 selects the getter chain -- ext_08306434 at 0x08231dc4 == 0 gives the ext_083064d4 / ext_08305484 arms (0x08231dcc, 0x08231de0, 0x08231df0 / 0x08231df8, 0x08231e10 / 0x08231e16), != 0 gives the 0x08231e28 chain where the first ext_083064d4 call is the one at 0x08231e5e (occurrence lists are path-relative; the 0 / 3,3,0 returns walk the 0x08231ea6 loop into the 0x08231eb8 compare chain and the four ext_08306434 name arms at 0x08231ed8..0x08231f10).",
+  "source": "decomp/src/unassigned/func_08231a50__08231a50.c"
+ },
+ "0x081dfb1c": {
+  "address": "0x081dfb1c",
+  "span": 1146,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 21,
+   "fail": null
+  },
+  "blocks": "90/91",
+  "uncovered": [
+   "0x081dff7c"
+  ],
+  "task": "FA",
+  "verdict": "stay: fresh full chain std PASS, gen 148, gen2 96, bespoke 21 compared (CQ 6 + HAND 15 in verify_ej.py), zero failures, 90/91 blocks. The single uncovered block 0x081dff7c is proven unreachable: it is entered only from the bne at 0x081dff58 (cmp r4, #1), and 0x081dff56 is reached only via the cbnz at 0x081dff2a inside the entry-path loop at 0x081dfede, whose counter r4 starts at 0, increments by 1 at 0x081dff52, and exits by tail call at r4 == 2 (cmp at 0x081dfef0) -- so r4 is 0 or 1 whenever 0x081dff56 executes, r4 == 1 there (the cbnz), and the bne never fires. Named ceiling: none -- the block is dead by the loop bound, not by unsteered state. Proven-dead population +1 block (this record is a new member). All other arms are steered in the HAND cases: context fields in scratch (+0x10..+0xc4) form the seven size-class checks and the slot array, slot values 1 / 2 / 4 / 8 select r6 = 0 / 1 / 2 / 3 in the TBB loop, the record-table bytes at 0x1420a864 + r6*0x24 are poked, ext_081d8924 and ext_081df5e0 are modelled per arm / occurrence (post-loop chains keyed on the [sp+0x14] / [sp+0x18] masks the flag arm leaves)."
+ },
+ "0x082e0348": {
+  "address": "0x082e0348",
+  "span": 1796,
+  "std": "PASS",
+  "std_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 12,
+   "fail": null
+  },
+  "blocks": "56/56",
+  "uncovered": [],
+  "task": "FA",
+  "verdict": "promoted: coverage-partial closed by FA hand cases (HAND 0x082e0348 in verify_ej.py). Fresh full chain: std PASS, gen 148, gen2 96, bespoke 12 compared (HAND 13), zero failures, 56/56 blocks. Record handler: the record sits at arg0 + [arg0]h (0x40) in scratch; type byte at record+1 selects the 0x40 / 0x41 / 0x87 paths, counts at record+2/+3. The global struct at 0x04025b98 is demand-paged in the harness; its +0x2f0 / +0x30e fields are poked per case (its +0x2ec field is written by the A loop itself). Object-returning callees are modelled to scratch buffers (ext_08309180, ext_08309a90, ext_08309ba0, ext_083099b0) with formed pointer fields ([obj+4], [obj+0xc], [obj+0x10]). Lessons banked: the B loop is only reached through a completed A loop (count 0 returns at 0x082e03d0 regardless of the second count); the 0x082e06cc accumulator-wrap arm is seeded by the [sp+0x28]h halfword ext_08309a80 leaves -- its output pointer is r1, not r0, and the first A iteration's 0x082e0646 arm resets the accumulator from it; the beq at 0x082e0910 tests the tst at 0x082e0904 on (r8 - [obj+0x38]) rather than the byte sum beside it, so ext_0830a0e0 is modelled to a bit-27 value (0x08000000 after its bic masks) for the commit arm at 0x082e0912 -- with a small return the 0x41 iteration loops on 0x082e0974 forever and the case is silently skipped.",
+  "source": "decomp/src/unassigned/func_082e0348__082e0348.c"
+ },
+ "0x0829f684": {
+  "address": "0x0829f684",
+  "span": 992,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 13,
+   "fail": null
+  },
+  "blocks": "58/61",
+  "uncovered": [
+   "0x0829f892",
+   "0x0829f934",
+   "0x0829fa10"
+  ]
+ }
+}
