@@ -1,0 +1,132 @@
+{
+ "0x082f59d4": {
+  "address": "0x082f59d4",
+  "bespoke": {
+   "compared": 5,
+   "fail": null
+  },
+  "blocks": "70/70",
+  "gen": {
+   "compared": 61,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 19,
+   "fail": null
+  },
+  "source": "decomp/src/unassigned/func_082f59d4__082f59d4.c",
+  "span": 1518,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 28,
+  "std_detail": "41 seeded input cases (87 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 41 case(s) (not gated, see model note)",
+  "task": "EZ2",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 70/70, std PASS, generic corpora 61+19 compared zero failures, bespoke 5 compared zero failures (CQ corpus + 4 hand clones). EY/EZ sat at 60/70 with the residuals behind narrow entry-state formation on the CQ base case (41/70 alone). Closed by hand clones of that base case in verify_ej.py (HAND 0x082f59d4; EY corpus-clone pattern, base seed kept): C1 (N=1, F=1, first ext_082f58d8 return 2) covers the r8==1 arm 0x082f5a5a, the join 0x082f5a70, the len-2 copy blocks 0x082f5cbc/0x082f5d5c and the endgame pair 0x082f5ee6/0x082f5eea; C2 (sl=8, field-0xd return 0x1000, >>11 field == 2) covers 0x082f5b70/0x082f5b76; C3 (field-7 return 0xa8, size computation 0x17 > 0x16) covers the reject exit 0x082f5bcc; C4 (first return 6) covers the Duff-switch exit 0x082f5fc0. Run history this tranche: two std-phase INCONCLUSIVE outcomes and one Unicorn segfault under sibling-tranche memory pressure (candidate-fault UC_ERR_MAP class, cf. RESULTS-EK lesson 3), then this clean full-chain PASS on re-run; no verdict rests on the flaked runs."
+ },
+ "0x082c648c": {
+  "address": "0x082c648c",
+  "span": 1074,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 2 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 16,
+   "fail": null
+  },
+  "blocks": "66/66",
+  "uncovered": [],
+  "task": "EZ2",
+  "verdict": "PROMOTE C-semantic: full coverage 66/66, std PASS, generic corpora 148+96 compared zero failures, bespoke 16 compared zero failures (CQ corpus + 8 hand clones). EX/EY sat at 55/66: the 11 residuals are arms of this TBH opcode dispatcher (table at 0x082c64b4) the CQ corpus (opcodes 1/2/3/4) never dispatched. Closed by hand clones of CQ base case 0 in verify_ej.py (HAND 0x082c648c; EY corpus-clone pattern, base seed kept): opcode 5 -> 0x082c663e; opcode 18 [r4+0xcc]==0 -> 0x082c6680; opcode 7 [r4+0xcc]==0 -> 0x082c66e4/0x082c66ec; opcode 13 [r4+0xcc]==1 -> 0x082c66b6; opcode 13 [r4+0xcc]==2 [r4+0x228]==1 -> 0x082c6742/0x082c6756; opcode 13 [r4+0xcc]==2 [r4+0x228]==0 -> 0x082c6742/0x082c67b2; opcode 16 [r4+0xce]==0 -> 0x082c67ec/0x082c67fc; opcode 17 with ext_082c8fdc modelled 0 -> 0x082c68ae.",
+  "source": "decomp/src/unassigned/func_082c648c__082c648c.c"
+ },
+ "0x082f5fc4": {
+  "address": "0x082f5fc4",
+  "span": 1454,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 126,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 2,
+   "fail": null
+  },
+  "blocks": "29/31",
+  "uncovered": [
+   "0x082f60b2",
+   "0x082f64ee"
+  ],
+  "task": "EZ2",
+  "verdict": "STAY C-semantic-partial 29/31: std PASS, generic corpora 148+96 compared zero failures, bespoke 2 compared zero failures (hand cases in verify_ej.py, HAND 0x082f5fc4). Fresh EZ2 baseline was 17/31 (EV figure reproduced); the whole [r1+0x1c]==2 region was dark because the generic corpora never form that entry arm. Hand case A ([r1+0x40]==0, count 6) and case B ([r1+0x40]==1, count 3) cover 12 of the 14 residuals, incl. the residue-1 and residue-2 dispatch chains and the tail 0x082f6154. Ceiling: the last 2 blocks are unreachable under the function's own entry-state space (the 0x082b613c invariant class): the loop count [sp+0xc] is stored only as 3 or 6 (0x082f606a/0x082f6070, selected by [r1+0x40]); block 0x082f60b2 is the first-body exit fallthrough, reached only when the count is 1 after the subs at 0x082f60aa; block 0x082f64ee is the dispatch arm for [sp+8]==3, but [sp+8]=(count-1)&3 is 1 or 2 at the dispatch's only entry (0x082f60ae). No steering can form either; promotion needs them reproduced as unreachable C (maintainer decision, same class as 0x082b613c) or the record stays at 29/31."
+ },
+ "0x08364ea8": {
+  "address": "0x08364ea8",
+  "span": 848,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 3,
+   "fail": null
+  },
+  "blocks": "32/32",
+  "uncovered": [],
+  "task": "EZ2",
+  "verdict": "PROMOTE C-semantic: full coverage 32/32, std PASS, generic corpora 148+96 compared zero failures, bespoke 3 compared zero failures (hand cases in verify_ej.py, HAND 0x08364ea8). EV/EZ2 fresh baseline was 18/32: a global-state config builder over the SYSRAM struct base 0x04025b98 whose gating state the seeded corpora never form. Closed with the 0x082d9840 SYSRAM-poke pattern: the state struct ([base+0x22c]) and second struct ([base+0x101c]) formed in scratch; case A [ST+3]=0x81 (the bmi at 0x08364eee tests bit 0 via lsls #0x1f; a first formation with 0x80 was diverted by the seeded [ST+0xe5] byte and never reached the target arm), ext_0834aa1a modelled 0 and byte [base+0x304]=0 for 0x08364f1c, [P+0x16]=0xff/[P+0x18]=0xaa for the 0x0836504e cluster; case B1 byte [ST+0xe5]=0 for 0x083650c0 plus the [base+0x230] pointer table (flag bit set, then clear) for the 0x0836513e loop arms; case B2 byte [base+0x100d]=4 for the 0x08365118 fallthrough.",
+  "source": "decomp/src/unassigned/func_08364ea8__08364ea8.c"
+ },
+ "0x0820a9b4": {
+  "address": "0x0820a9b4",
+  "span": 896,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 14,
+   "fail": null
+  },
+  "blocks": "51/54",
+  "uncovered": [
+   "0x0820ab48",
+   "0x0820ab96",
+   "0x0820ac84"
+  ],
+  "task": "EZ2",
+  "verdict": "STAY C-semantic-partial 51/54: std PASS, generic corpora 148+96 compared zero failures, bespoke 14 compared zero failures (CQ corpus 8 + 6 hand clones of CQ base case 7 in verify_ej.py, HAND 0x0820a9b4). Fresh EZ2 baseline was 35/54 (EX figure reproduced). The clones steer the table byte [r4] and the [r4+1]/[r4+3] fields of the 0x3000c000 object plus entry r7: they cover the whole 0x0820aaa6 dispatch (16 blocks) and the 0x0820ac5c arm incl. the 0x0820ace0/0x0820acf4/0x0820ad00/0x0820ad12 sub-arms (ext_08274c68 modelled 0 and 1). Ceiling, 3 blocks: (1) 0x0820ac84 is unreachable by an entry-state invariant (the 0x082b613c class): it needs r7 != 0 at 0x0820ac82, but 0x0820ac82 requires [r4+3] == 2 while the only r7 != 0 entry to 0x0820ac5c (via 0x0820aac0) requires [r4+3] != 2 on the same unmodified byte, and the other entry (0x0820aab8) requires r7 == 0, which takes the 0x0820ace0 arm instead. (2) 0x0820ab48/0x0820ab96 sit behind the indirect blx r7 callback at 0x0820ab32 (entry r3 is a function pointer): the runner stubs direct calls only, so a formed callback cannot be modelled on the candidate side -- two EZ2 cases forming r3 as a stub-intercepted callee address never compared (candidate-side fault). Closing them needs an indirect-call model in the runner (a harness class decision) or the callback's real target function converted first."
+ }
+}

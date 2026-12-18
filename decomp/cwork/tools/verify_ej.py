@@ -1925,6 +1925,308 @@ def _cases_08306904():
 
 HAND["0x08306904"] = _cases_08306904
 
+# Task EZ2: 0x082f59d4 (span 1518, EY/EZ 60/70) --
+# hand clones of CQ base case 0 (the EY corpus-clone
+# pattern: fetch the reaching base case through the
+# registered builder path, modify modelled elements
+# only, keep the base case's seed). Entry graph (from
+# the base case's merged memory): ctx = regs[0],
+# obj2 = [ctx+0x28] carries [obj2+0] = item count N
+# (r8), [obj2+4] = flag F, [obj2+0x18] = sl,
+# [obj2+0x44/0x4c/0x50/0x58] endgame fields (all 0 in
+# the base). The only callee is ext_082f58d8, called
+# with a field index in r1; the call model keys its
+# returns by occurrence. fp is a flash table at
+# 0x08334478: F == 0 -> [sb] = [lit+3] = 2 outer
+# passes, F != 0 -> fp = lit+5, [sb] = [lit+8] = 1.
+#   C1 (N=1, F=1, call#0 returns 2): the r8 == 1 arm
+#     0x082f5a5a + the F != 0 join 0x082f5a70; the
+#     copy section then runs with len = *out2 = 2
+#     (call#0's return is stored to *out2), covering
+#     0x082f5cbc + 0x082f5d5c; the endgame compares
+#     *out2 = 2 > [obj2+0x58] = 0 with [obj2+0x44] ==
+#     [obj2+0x50] == 0, covering 0x082f5ee6 +
+#     0x082f5eea.
+#   C2 (N=1, F=1, sl=8, idx1 -> 1, idx0xd -> 0x1000):
+#     the field-0xd word's >>11 field is 2, covering
+#     0x082f5b70 + 0x082f5b76 (the sl == 8 arm).
+#   C3 (N=3, F=0, idx7 -> 0xa8): the idx1 == 0 arm's
+#     size computation (v>>3)+1 + (v&7)+1 = 0x17 >
+#     0x16, covering the reject exit 0x082f5bcc.
+#   C4 (N=1, F=1, call#0 returns 6): the copy section
+#     runs with len = 6; the Duff switch (r3 = 2)
+#     consumes exactly the remaining pairs and exits
+#     through 0x082f5fc0 + 0x082f5d5c.
+def _cases_082f59d4():
+    import copy
+    base = _cq_cases("0x082f59d4")[0]
+    S = ae2.VMA_SCRATCH
+    mem = bytearray(0x10000)
+    scr = base["scratch_in"]
+    mem[0:len(scr)] = scr
+    for a, b in (base["pokes"] or {}).items():
+        if S <= a < S + 0x10000:
+            mem[a - S:a - S + len(b)] = b
+
+    def u32(a):
+        return struct.unpack("<I", mem[a - S:a - S + 4])[0]
+
+    obj2 = u32(base["regs"][0] + 0x28)
+    TGT = 0x082F58D8
+
+    def clone(fields, cm_seq):
+        c = copy.deepcopy(base)
+        p = dict(c["pokes"] or {})
+        for off, val in fields.items():
+            p[obj2 + off] = struct.pack("<I", val)
+        c["pokes"] = p
+        c["call_model"] = {TGT: cm_seq}
+        return c
+
+    return [
+        clone({0x00: 1, 0x04: 1},
+              [2] + [0] * 11),
+        clone({0x00: 1, 0x04: 1, 0x18: 8},
+              [0, 0, 0, 0, 0, 1, 0x1000, 0, 0]),
+        clone({0x00: 3},
+              [0] * 8 + [0xA8]),
+        clone({0x00: 1, 0x04: 1},
+              [6] + [0] * 11),
+    ]
+
+
+HAND["0x082f59d4"] = _cases_082f59d4
+
+
+# Task EZ2: 0x082c648c (span 1074, EY 55/66) -- TBH
+# dispatcher on the message byte [r0] (19 arms, table
+# at 0x082c64b4). Hand clones of CQ base case 0 (seed
+# 2; the EY corpus-clone pattern, base seed kept).
+# Graph: msg = regs[0] = 0x3000c2d0, state struct
+# r4 = 0x3000c000 (via the poked global word at
+# 0x14242dcc); in the base, [r4+5] = [r4+0xcc] =
+# [r4+0xce] = [r4+0x228] = 0. ext_082abd14 already
+# returns the buffer 0x3000c350 in the base call
+# model, and the halfword at that buffer is 0, so
+# the arms' [P + halfword] dereferences land at P.
+#   K1 opcode 5            -> arm entry 0x082c663e.
+#   K2 opcode 18, cc == 0  -> 0x082c6680.
+#   K3 opcode 7,  cc == 0  -> 0x082c66e4 + 0x082c66ec.
+#   K4 opcode 13, cc == 1  -> 0x082c66b6.
+#   K5 opcode 13, cc == 2, [r4+0x228] = 1
+#                          -> 0x082c6742 + 0x082c6756.
+#   K6 opcode 13, cc == 2, [r4+0x228] = 0
+#                          -> 0x082c6742 + 0x082c67b2.
+#   K7 opcode 16, ce == 0  -> 0x082c67ec + 0x082c67fc.
+#   K8 opcode 17, ext_082c8fdc returns 0
+#                          -> 0x082c68ae.
+def _cases_082c648c():
+    import copy
+    base = _cq_cases("0x082c648c")[0]
+    msg = base["regs"][0]
+    R4 = 0x3000C000
+
+    def clone(op, fields=None, cm_extra=None):
+        c = copy.deepcopy(base)
+        p = dict(c["pokes"] or {})
+        p[msg] = bytes([op])
+        for off, val in (fields or {}).items():
+            p[R4 + off] = bytes([val])
+        c["pokes"] = p
+        if cm_extra:
+            cm = dict(c["call_model"] or {})
+            cm.update(cm_extra)
+            c["call_model"] = cm
+        return c
+
+    return [
+        clone(5),
+        clone(18),
+        clone(7),
+        clone(13, {0xCC: 1}),
+        clone(13, {0xCC: 2, 0x228: 1}),
+        clone(13, {0xCC: 2}),
+        clone(16),
+        clone(17, cm_extra={0x082C8FDC: [0]}),
+    ]
+
+
+HAND["0x082c648c"] = _cases_082c648c
+
+
+# Task EZ2: 0x082f5fc4 (span 1454, EV/EZ2 fresh
+# 17/31) -- sibling field-expansion function; no CQ
+# corpus exists. The generic corpora never form the
+# [r1+0x1c] == 2 entry arm (they take the 0x082f6240
+# path), so the whole == 2 region is dark. Entry:
+# r4/r5 are table bytes from the flash table at
+# 0x08336be0 indexed by [r1+0x5c] (index 0 gives
+# r4 = 0, r5 = 0, the minimal formation); the loop
+# count [sp+0xc] is 6 when [r1+0x40] == 0, else 3
+# after two pre-fetches; the loop-exit dispatch at
+# 0x082f64de keys on [sp+8] = (count-1)&3.
+#   A ([r1+0x40] == 0, count 6): covers 0x082f5fe0,
+#     0x082f606e, 0x082f6072, the residue-1 dispatch
+#     arm 0x082f6542, the second loop head 0x082f60b4
+#     and the tail 0x082f6154.
+#   B ([r1+0x40] == 1, count 3): covers 0x082f5ffe
+#     and the residue-2 dispatch chain 0x082f6518 ->
+#     0x082f6542 -> 0x082f6570 -> tail.
+# Block 0x082f64ee (the residue-3 dispatch arm) is
+# NOT formed: [sp+0xc] is stored only as 3 or 6
+# (0x082f606a/0x082f6070), so (count-1)&3 is 1 or 2
+# at the dispatch's only entry (0x082f60ae) and the
+# residue-3 arm is unreachable -- the 0x082b613c
+# invariant class.
+def _cases_082f5fc4():
+    S = ae2.VMA_SCRATCH
+    OUT, OBJ, SRC = S + 0x4000, S + 0x2000, S + 0x6000
+
+    def mk(seed, f40):
+        scr = [(OBJ - S + 0x1C, struct.pack("<I", 2)),
+               (OBJ - S + 0x40, struct.pack("<I", f40)),
+               (OBJ - S + 0x5C, struct.pack("<I", 0))]
+        return vdw._case(vdw._regs(OUT, OBJ, SRC, 0),
+                         seed=seed,
+                         scratch=vdw.scr_with(*scr))
+
+    return [mk(77301, 0), mk(77302, 1)]
+
+
+HAND["0x082f5fc4"] = _cases_082f5fc4
+
+
+# Task EZ2: 0x08364ea8 (span 848, EV/EZ2 fresh
+# 18/32) -- global-state config builder over the
+# SYSRAM struct base B = 0x04025b98 (r5 literal).
+# ST = [B+0x22c] is the state struct, P = [B+0x101c]
+# a second struct; both are formed in scratch and
+# poked into the SYSRAM slots (the 0x082d9840
+# pattern). Entry r1 == 0 takes the main path.
+#   A: [ST+3] = 0x81 (the bmi at 0x08364eee tests
+#     bit 0 via lsls #0x1f -- bit 0 set skips the
+#     e5 check; bit 2 clear skips the 0x08364f86
+#     arm). An earlier formation used 0x80 and was
+#     diverted by the seeded [ST+0xe5] byte into
+#     the 0x083650c0 arm, never reaching 0x08364f1c.
+#     ext_0834aa1a modelled 0 and byte [B+0x304] = 0
+#     -> the 0x08364f1c arm; byte [B+0x1030] = 2
+#     walks the config table to the check at
+#     0x08365048: [P+0x16] == 0xff and [P+0x18] ==
+#     0xaa -> the 0x0836504e/0x08365056 cluster,
+#     returning at 0x083650ba ([ST+0xc] = Q != 0).
+#   B1: [ST+3] = 0, byte [ST+0xe5] = 0 -> the
+#     0x083650c0 arm; byte [B+0x100d] = 0 (<= 3) and
+#     byte [B+0x2bc] = 0 -> 0x0836513e -> the
+#     pointer-table loop at 0x08365146 over
+#     [B+0x230]: entry SL0 with [SL0+3]&1 == 1 ->
+#     the 0x0836516a/0x08365182 arm, entry SL1 with
+#     [SL1+3]&1 == 0 -> the 0x0836519c arm, count 2
+#     exits to 0x08365118; byte [B+0x1030] = 0 then
+#     exits at 0x083651e8.
+#   B2: as B1 but byte [B+0x100d] = 4 -> the
+#     0x08365118 fallthrough directly.
+def _cases_08364ea8():
+    S = ae2.VMA_SCRATCH
+    B = 0x04025B98
+    OUT, ST, P, Q = S + 0x3000, S + 0x2000, S + 0x4000, S + 0x5000
+    SL0, SL1 = S + 0x6000, S + 0x7000
+
+    def mk(seed, extra, cm=None):
+        pokes = {B + 0x22C: struct.pack("<I", ST),
+                 B + 0x101C: struct.pack("<I", P),
+                 P + 0x16: struct.pack("<H", 0xFF),
+                 P + 0x18: struct.pack("<H", 0xAA),
+                 B + 0x304: b"\x00",
+                 ST + 0xC: struct.pack("<I", Q)}
+        pokes.update(extra)
+        return vdw._case(vdw._regs(OUT, 0, 0, 0), seed=seed,
+                         pokes=pokes, call_model=cm or {})
+
+    return [
+        mk(77401, {ST + 3: b"\x81", B + 0x1030: b"\x02"},
+           cm={0x0834AA1A: [0]}),
+        mk(77402, {ST + 3: b"\x00", ST + 0xE5: b"\x00",
+                   B + 0x100D: b"\x00", B + 0x2BC: b"\x00",
+                   B + 0x230: struct.pack("<I", SL0),
+                   B + 0x234: struct.pack("<I", SL1),
+                   SL0 + 3: b"\x01", SL1 + 3: b"\x00",
+                   B + 0x1030: b"\x00"}),
+        mk(77403, {ST + 3: b"\x00", ST + 0xE5: b"\x00",
+                   B + 0x100D: b"\x04", B + 0x1030: b"\x00"}),
+    ]
+
+
+HAND["0x08364ea8"] = _cases_08364ea8
+
+
+# Task EZ2: 0x0820a9b4 (span 896, EX/EZ2 fresh
+# 35/54) -- CQ corpus record (8 cases). Graph of the
+# base cases: r5 = r0 = 1, r4 = the table object at
+# 0x3000c000 ([sp+0xc] via the poked global), sl = 0,
+# r6 = r2 = 0x3000c020, r7 = entry r3. The base cases
+# keep the table byte [r4] = 0, so the whole
+# 0x0820aaa6 dispatch and the 0x0820ac5c arm stay
+# dark. Clones of CQ base case 7 (the fullest call
+# model; override pokes appended last) steer:
+#   M1 byte0 = 2 (!= r5), [r4+1] = 0 -> 0x0820aaa6,
+#     0x0820aaae, 0x0820ad24, 0x0820ac6e.
+#   M2 byte0 = 1 (== r5), [r4+3] = 1, [r4+1] = 1,
+#     r7 = 0 -> 0x0820aaaa, 0x0820aab6, 0x0820ac5c,
+#     0x0820ac60, 0x0820ac66 (!= 2, != 4), 0x0820ac6e.
+#   M3 as M2 but [r4+3] = 2 and ext_08274c68 -> 0
+#     -> 0x0820ac82, 0x0820ace0, 0x0820ace8,
+#     0x0820acf4, 0x0820ad12.
+#   M4 as M3 but ext_08274c68 -> 1 -> 0x0820ad00.
+#   M5 byte0 = 2, [r4+1] = 1, [r4+3] = 1, r7 = 1
+#     -> 0x0820aabc, then 0x0820ac5c via the
+#     [r4+3] != 2 branch.
+#   M6 as M5 but [r4+3] = 4 -> the ite-eq arm at
+#     0x0820ac66.
+# Named ceiling candidates if they survive: block
+# 0x0820ac84 (needs r7 != 0 at 0x0820ac82, but that
+# block is reachable only via the r7 == 0 entry --
+# the r7 != 0 entry requires [r4+3] != 2 while
+# 0x0820ac82 requires [r4+3] == 2 on the same
+# unmodified byte) and the 0x0820ab48/0x0820ab96
+# pair behind the indirect blx r7 callback.
+def _cases_0820a9b4():
+    import copy
+    base = _cq_cases("0x0820a9b4")[7]
+    T = 0x3000C000
+
+    def mk(b0, b1, b3, r7, cm_extra=None):
+        c = copy.deepcopy(base)
+        c["pokes"][T] = bytes([b0])
+        c["pokes"][T + 1] = bytes([b1])
+        c["pokes"][T + 3] = bytes([b3])
+        regs = list(c["regs"])
+        regs[3] = r7
+        c["regs"] = tuple(regs)
+        if cm_extra:
+            cm = dict(c.get("call_model") or {})
+            cm.update(cm_extra)
+            c["call_model"] = cm
+        return c
+
+    # The 0x0820ab48/0x0820ab96 pair sits behind
+    # the indirect blx r7 callback at 0x0820ab32
+    # (entry r3). Forming r3 as a stub-intercepted
+    # callee address was tried (Task EZ2): the two
+    # cases never compared -- the candidate side
+    # has no stub for indirect calls, so the formed
+    # callback faults there. The pair stays as the
+    # named ceiling in adjudication-ez2.json.
+    return [mk(2, 0, 0, 1),
+            mk(1, 1, 1, 0),
+            mk(1, 1, 2, 0, {0x08274C68: [0]}),
+            mk(1, 1, 2, 0, {0x08274C68: [1]}),
+            mk(2, 1, 1, 1),
+            mk(2, 1, 4, 1)]
+
+
+HAND["0x0820a9b4"] = _cases_0820a9b4
+
 # Task EV note: 0x082016fc's 3 residual blocks were
 # attempted with an all-nonzero ext_0820c214 return
 # sequence (the band-era gating names that callee at

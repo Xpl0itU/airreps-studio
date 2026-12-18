@@ -38390,8 +38390,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EX (2026-12-18): stays asm: coverage incomplete (fresh EX full chain 35/54, zero failures). CQ-translation sweep record (RESULTS-EX section 1): figure unchanged from the previous fresh chain figure; the two translation fixes do not change this record's outcomes (its specs are outside the plan-tail-affected set, and its paths do not read seed-dependent demand pages). Residual ceiling as adjudicated in Tasks EQ/ES/EV/EW.",
-   "by": "Task EX",
+   "reason": "Task EZ2 (2026-12-18): STAY C-semantic-partial 51/54: std PASS, generic corpora 148+96 compared zero failures, bespoke 14 compared zero failures (CQ corpus 8 + 6 hand clones of CQ base case 7 in verify_ej.py, HAND 0x0820a9b4). Fresh EZ2 baseline was 35/54 (EX figure reproduced). The clones steer the table byte [r4] and the [r4+1]/[r4+3] fields of the 0x3000c000 object plus entry r7: they cover the whole 0x0820aaa6 dispatch (16 blocks) and the 0x0820ac5c arm incl. the 0x0820ace0/0x0820acf4/0x0820ad00/0x0820ad12 sub-arms (ext_08274c68 modelled 0 and 1). Ceiling, 3 blocks: (1) 0x0820ac84 is unreachable by an entry-state invariant (the 0x082b613c class): it needs r7 != 0 at 0x0820ac82, but 0x0820ac82 requires [r4+3] == 2 while the only r7 != 0 entry to 0x0820ac5c (via 0x0820aac0) requires [r4+3] != 2 on the same unmodified byte, and the other entry (0x0820aab8) requires r7 == 0, which takes the 0x0820ace0 arm instead. (2) 0x0820ab48/0x0820ab96 sit behind the indirect blx r7 callback at 0x0820ab32 (entry r3 is a function pointer): the runner stubs direct calls only, so a formed callback cannot be modelled on the candidate side -- two EZ2 cases forming r3 as a stub-intercepted callee address never compared (candidate-side fault). Closing them needs an indirect-call model in the runner (a harness class decision) or the callback's real target function converted first.",
+   "by": "Task EZ2",
    "date": "2026-12-18"
   }
  },
@@ -138823,9 +138823,10 @@
   "source": "src/bt/dm2l/lm.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EY (2026-12-18): stays asm: coverage incomplete (fresh EY full chain 55/66, zero failures; bespoke 8 compared -- its CQ corpus). Figure and uncovered set identical to EX. No new steering attempted this tranche beyond the fresh verification. Ceiling: per-block hand steering on the CQ base cases (the 0x082327bc clone recipe) for the 11 residual blocks (0x082c663e, 0x082c6680, 0x082c66b6, 0x082c66e4, 0x082c66ec, 0x082c6742, 0x082c6756, 0x082c67b2, 0x082c67ec, 0x082c67fc, 0x082c68ae).",
-   "by": "Task EY",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082c648c__082c648c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EZ2",
    "date": "2026-12-18"
   }
  },
@@ -154067,9 +154068,10 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EY (2026-12-18): stays asm: coverage incomplete (fresh EY full chain 60/70, zero failures; the record faults on most seeded inputs -- std 41 completed of 128, generic corpora 61+19 compared, bespoke 1). Figure and uncovered set identical to EX. No new steering attempted this tranche beyond the fresh verification; the residual blocks (0x082f5a5a, 0x082f5a70, 0x082f5b70, 0x082f5b76, 0x082f5bcc, 0x082f5cbc, 0x082f5d5c, 0x082f5ee6, 0x082f5eea, 0x082f5fc0) stand behind the same narrow entry-state formation that makes the seeded corpora fault. Ceiling: identify the faulting entry dereference and form the entry object, then re-baseline.",
-   "by": "Task EY",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082f59d4__082f59d4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EZ2",
    "date": "2026-12-18"
   }
  },
@@ -154093,8 +154095,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; fresh full-chain baseline 17/31 (std PASS, zero failures; no CQ figure ever existed for this record)",
-   "by": "Task EV",
+   "reason": "Task EZ2 (2026-12-18): STAY C-semantic-partial 29/31: std PASS, generic corpora 148+96 compared zero failures, bespoke 2 compared zero failures (hand cases in verify_ej.py, HAND 0x082f5fc4). Fresh EZ2 baseline was 17/31 (EV figure reproduced); the whole [r1+0x1c]==2 region was dark because the generic corpora never form that entry arm. Hand case A ([r1+0x40]==0, count 6) and case B ([r1+0x40]==1, count 3) cover 12 of the 14 residuals, incl. the residue-1 and residue-2 dispatch chains and the tail 0x082f6154. Ceiling: the last 2 blocks are unreachable under the function's own entry-state space (the 0x082b613c invariant class): the loop count [sp+0xc] is stored only as 3 or 6 (0x082f606a/0x082f6070, selected by [r1+0x40]); block 0x082f60b2 is the first-body exit fallthrough, reached only when the count is 1 after the subs at 0x082f60aa; block 0x082f64ee is the dispatch arm for [sp+8]==3, but [sp+8]=(count-1)&3 is 1 or 2 at the dispatch's only entry (0x082f60ae). No steering can form either; promotion needs them reproduced as unreachable C (maintainer decision, same class as 0x082b613c) or the record stays at 29/31.",
+   "by": "Task EZ2",
    "date": "2026-12-18"
   }
  },
@@ -202905,9 +202907,10 @@
   "source": "src/bt/lc/lc_0836.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task EV (2026-12-18): stays asm: coverage-partial; fresh full-chain baseline 18/32 (std PASS, zero failures)",
-   "by": "Task EV",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08364ea8__08364ea8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task EZ2",
    "date": "2026-12-18"
   }
  },
