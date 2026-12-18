@@ -64,6 +64,8 @@ import {
   type FlyccOtaCheckResult,
 } from "../lib/otaClient";
 import { rememberIdentity } from "../lib/identityGuard";
+import { capturePreFlashSettings, savePreFlashSettings } from "../lib/postFlashSettings";
+import { PostFlashRestore } from "../components/PostFlashRestore";
 import { identityCheckRunning } from "../identityCheckStore";
 import {
   H23_OFFICIAL_50,
@@ -128,7 +130,7 @@ type FlashState =
       phase: "done";
       progress: FotaProgress;
       /** Captured at the moment of success: the session is gone once the device reboots. */
-      after: { headset: boolean; chimePackOnly: boolean };
+      after: { headset: boolean; chimePackOnly: boolean; settingsSaved: boolean };
     }
   | { phase: "error"; message: string; progress: FotaProgress | null };
 
@@ -562,6 +564,7 @@ export function FirmwareTab() {
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const settingsSavedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
   const onChimeError = useCallback(
@@ -1415,6 +1418,12 @@ export function FirmwareTab() {
     // 865.10 installs reset the Bluetooth name (and some builds the serial);
     // remember them so the Identity tab can offer a one-click restore.
     rememberIdentity(yfy.info.bluetoothName ?? null, yfy.info.serial ?? null);
+    // Snapshot the current session without adding any preflight reads. Publish
+    // the offer only after a successful firmware commit, never for a chime pack.
+    settingsSavedRef.current = false;
+    const snapshot = yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)
+      ? capturePreFlashSettings(yfy.info, yfy.settings)
+      : null;
     try {
       const flashOpts = {
         signal: ctrl.signal,
@@ -1515,11 +1524,18 @@ export function FirmwareTab() {
         },
       });
       await commit();
+      if (snapshot) {
+        settingsSavedRef.current = savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id);
+      }
       const rofsOnly = isRofsOnlyFotaPackage(pkg);
       const rofsSuffix = rofsOnly ? ` ${t("firmware.statusRofsNote")}` : "";
       setFlash({
         phase: "done",
-        after: { headset: isMaxHeadset, chimePackOnly: rofsOnly },
+        after: {
+          headset: isMaxHeadset,
+          chimePackOnly: rofsOnly,
+          settingsSaved: settingsSavedRef.current,
+        },
         progress: {
           stage: "complete",
           percent: 100,
@@ -1570,7 +1586,11 @@ export function FirmwareTab() {
       const rofsOnly = isRofsOnlyFotaPackage(pkg);
       setFlash({
         phase: "done",
-        after: { headset: isMaxHeadset, chimePackOnly: rofsOnly },
+        after: {
+          headset: isMaxHeadset,
+          chimePackOnly: rofsOnly,
+          settingsSaved: settingsSavedRef.current,
+        },
         progress: {
           stage: "complete",
           percent: 100,
@@ -1670,6 +1690,7 @@ export function FirmwareTab() {
 
   return (
     <div className="grid grid-cols-1 gap-6">
+      <PostFlashRestore />
       {info?.isUnpatched86510 && (
         <div className="notice notice-warn">
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
@@ -3279,6 +3300,7 @@ export function FirmwareTab() {
                     family="yfy"
                     headset={flash.after.headset}
                     chimePackOnly={flash.after.chimePackOnly}
+                    settingsSaved={flash.after.settingsSaved}
                   />
                 </div>
               )}

@@ -1559,13 +1559,14 @@ export class DemoTransport implements ByteTransport {
       // extra 0x00 byte between the address field and the page data
       // (docs/boot-region-dossier.md §2.5). out[7] is that byte (0x00,
       // not the 0xFF erased-flash fill used for the page body).
+      // 0x0403 reply: status, storage, two metadata bytes, address LE32, page.
       const out = new Uint8Array(8 + 256).fill(0xff);
       const odv = new DataView(out.buffer);
       out[0] = 0; // status OK
       out[1] = storage;
-      out[2] = 1;
-      odv.setUint32(3, addr, true);
-      out[7] = 0;
+      out[2] = 0;
+      out[3] = 0xea;
+      odv.setUint32(4, addr, true);
       if (addr === 0x0046f000) {
         out.set(enc.encode("ROFS"), 8);
       }

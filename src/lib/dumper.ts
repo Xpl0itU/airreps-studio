@@ -246,10 +246,12 @@ export async function dumpFlashRegion(
         // A previous page can arrive after its timeout, even across a diagnostic
         // and a later dump. Only copy a page that echoes this exact request.
         // Some errors return just a status byte. Surface those without copying data.
-        if (payload.length < 7) return payload.length > 0 && payload[0] !== 0;
-        return payload[1] === reqPayload[0] &&
-          (payload[0] !== 0 || payload[2] === 1) &&
-          new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(3, true) === addr;
+        if (payload.length < 8) return payload.length > 0 && payload[0] !== 0;
+        // The request and response differ. AB1561M replies carry two metadata
+        // bytes after storage (byte 2 can be zero), then a little-endian address.
+        if (payload[1] !== reqPayload[0]) return false;
+        if (payload[0] === 0 && payload.length !== 8 + 256) return false;
+        return new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(4, true) === addr;
       },
       3000,
     );
@@ -261,7 +263,9 @@ export async function dumpFlashRegion(
     // dumped page by one byte and drops its true last byte. Proven by the
     // S865 boot-region capture — see docs/boot-region-dossier.md §2.5.
     // (Upstream v1.10.3's 3af9d66 independently landed the identical parse.)
-    if (resp.payload.length < 8 + 256 || resp.payload[0] !== 0) {
+    // Upstream #51 (v1.13.0 range) tightened this to an exact-length check:
+    // one complete page, no more, no less.
+    if (resp.payload.length !== 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
       const statusStr =
         status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";
