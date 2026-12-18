@@ -364,7 +364,7 @@ def run_harness(model, seg_dir):
          "--elf", str(seg_dir / "mp-module" / "module.elf"),
          "--expect-deletekeys", "fixed",
          "--expect-f5", "fixed",
-         "--anydevice", "--case-sounds", "--linkkey-counter"],
+         "--anydevice", "--case-sounds", "--swipe-volume-memory"],
         capture_output=True, text=True, env=env)
     require(proc.returncode == 0
             and "RESULT: all checks passed" in proc.stdout,

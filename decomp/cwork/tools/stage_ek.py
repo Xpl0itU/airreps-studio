@@ -7,7 +7,8 @@ Reads results-<model>-full.json (probe), adjudication-<model>.json
 (task overrides: VFP-artefact refusals + any per-record form/reason
 that must win over the ladder), then:
 
-  * stages every proven conversion into src/unassigned/
+  * stages every proven conversion into its FG2 placement dir
+    (modules.json attribution, else src/app/<band>)
     <symbol>__<addr>.c with a task proof header (stage_cv
     conventions). If that filename already exists with different
     content (an S865/S705 staging of a same-address function), the
@@ -62,6 +63,17 @@ def main():
             return nm
         return f"fn_{addr_s[2:]}"
 
+    # FG2 placement rule (structure-plan.md §2): stage into the
+    # modules.json attribution dir for the address (S865 census),
+    # else the app/<band> group. src/unassigned/ was dissolved.
+    _mods = json.loads((DECOMP / "src/modules.json").read_text())["functions"]
+
+    def dest_dir_for(addr_s):
+        mod = (_mods.get(addr_s) or {}).get("module", "unassigned")
+        if mod == "unassigned":
+            return f"src/app/{int(addr_s, 16) >> 16:04x}", "unassigned"
+        return f"src/{mod}", mod
+
     for addr_s, rec in sorted(funcs.items()):
         tier = rec["tier"]
         d = disp.get(addr_s, {})
@@ -74,7 +86,8 @@ def main():
                 form = "asm"
         if form in ("C-byte", "C-semantic"):
             sym = symbol_for(addr_s)
-            out_rel = f"src/unassigned/{sym}__{addr_s[2:]}.c"
+            ddir, dmod = dest_dir_for(addr_s)
+            out_rel = f"{ddir}/{sym}__{addr_s[2:]}.c"
             out_path = DECOMP / out_rel
             src_path = DECOMP / rec["source"]
             text = src_path.read_text()
@@ -119,7 +132,7 @@ def main():
             hdr.append(f" * {sym} — " + _ML + " CM4 image, flash "
                        f"{addr_s.upper().replace('X', 'x')}, "
                        f"{rec['size']} bytes.")
-            hdr.append(" * Module: unassigned [unassigned]."
+            hdr.append(f" * Module: {dmod} [{dmod}]."
                        f" Names registry: census-{MODEL}.json.")
             hdr.append(" * Candidate generated externally (Freebuff "
                        f"{_ML} batch) from the original disassembly "
@@ -135,7 +148,7 @@ def main():
                               f"{sym}(", body)
             new_text = "\n".join(hdr) + body
             if out_path.exists() and out_path.read_text() != new_text:
-                out_rel = f"src/unassigned/{sym}__{addr_s[2:]}_{MODEL}.c"
+                out_rel = f"{ddir}/{sym}__{addr_s[2:]}_{MODEL}.c"
                 out_path = DECOMP / out_rel
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(new_text)
