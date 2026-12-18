@@ -2602,6 +2602,164 @@ HAND["0x0826d180"] = _cases_0826d180
 vdz.INDIRECT_CALL["0x0826d180"] = 0x0826BAD4
 
 
+# Task FD: 0x0826d85c (span 912, FC fresh 26/76): a
+# state-machine walk over a circular cell list rooted at
+# the global object [[0x142416fc] + 0x24]. Each cell's
+# first word links the next cell, [cell+4] is the node
+# (0 = empty cell); the walk ends when the cursor wraps
+# to the start cell with no node seen in the last pass.
+# Node fields: +0x13 type (1/2/other), +0x14/+0x15 the
+# id bytes, +0x16 a halfword count, +8 a callback
+# pointer, +0x11 a flag byte, +0x18 payload. Globals
+# steered by pokes: the root pointer 0x142416fc, the
+# flag bytes 0x14241400 / 0x14241405, the halfwords at
+# 0x14241520 / 0x14241524 (the sl source), the table
+# halfword [0x14241518 + 4], and the cursor-compare
+# pointer 0x14241898. ext_08297288 must return 0 or the
+# function returns at once. ext_0826b9e4 returns sb, a
+# pointer to a halfword counter the walk decrements;
+# ext_08281eba is modelled with a word write at [r0]
+# clearing the cell's node slot (the unlink its call
+# site at 0x0826dba0 implies: without it the walk
+# reprocesses the node forever). The callback at
+# [node+8] is formed at the declared indirect-call
+# target 0x0f000001 (see the INDIRECT_CALL registration
+# below). Block 0x0826d8be is the log for node+0x13
+# wrapping to 0, formed with node pointer 0xffffffed.
+def _cases_0826d85c():
+    S = ae2.VMA_SCRATCH
+    W = lambda v: (v & 0xFFFFFFFF).to_bytes(4, "little")
+    O, C0, C1 = S + 0xC000, S + 0xC100, S + 0xC200
+    NODE, SB = S + 0xC300, S + 0xC400
+    G3P, LP = S + 0xC500, S + 0xC600
+    GATE, BBB4, B9E4 = 0x08297288, 0x0826BBB4, 0x0826B9E4
+    D8, D2, EC = 0x082972D8, 0x082972D2, 0x082972EC
+    LOOKUP, UNLINK = 0x08275274, 0x08281EBA
+    DETACH = {"ret": 0, "writes": [(0, 0, W(0))]}
+    GAUNT = {D8: [0, 0], D2: [0, 0]}
+
+    def node(t=2, idlo=0x34, idhi=0x02, cnt=0, cb=0, b11=0):
+        return {0x13: bytes([t]), 0x14: bytes([idlo]),
+                0x15: bytes([idhi]),
+                0x16: struct.pack("<H", cnt), 0x08: W(cb),
+                0x11: bytes([b11])}
+
+    def mk(seed, fields, cm=None, g1=0, g1b=0, b1=0, b2=0,
+           fp4=0, g3=C1, sb_hw=None, g3p4=None, lp20=None,
+           node_ptr=None):
+        scr = {0xC024: W(C0), 0xC100: W(C1), 0xC104: W(NODE),
+               0xC200: W(C0), 0xC204: W(0)}
+        for off, data in fields.items():
+            scr[0xC300 + off] = data
+        if sb_hw is not None:
+            scr[0xC400] = struct.pack("<H", sb_hw)
+        if g3p4 is not None:
+            scr[0xC504] = W(g3p4)
+        if lp20 is not None:
+            scr[0xC620] = bytes([lp20])
+        if node_ptr is not None:
+            scr[0xC104] = W(node_ptr)
+        pk = {0x142416FC: W(O), 0x14241898: W(g3),
+              0x14241405: bytes([b1]), 0x14241400: bytes([b2]),
+              0x14241520: struct.pack("<H", g1),
+              0x14241524: struct.pack("<H", g1b),
+              0x1424151C: struct.pack("<H", fp4)}
+        cm2 = {GATE: [0]}
+        cm2.update(cm or {})
+        return vdw._case(
+            vdw._regs(S + 0x100, S + 0x104, S + 0x108, S + 0x10C),
+            seed=seed, call_model=cm2, pokes=pk,
+            scratch=vdw.scr_with(*list(scr.items())))
+
+    return [
+        # class 2, [sb] = 3, lookup miss, count 0; the
+        # 0x0826da52 callee first returns 1 (log arm).
+        mk(79901, node(cnt=0),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [0], EC: [1, 0],
+               UNLINK: [DETACH], **GAUNT}, sb_hw=3),
+        # class 1, flag byte 0x14241400 == 0 (0x0826d956
+        # sl source), flag 0x14241405 == 1 (exit arm).
+        mk(79902, node(), cm={BBB4: [1], B9E4: [SB]}, b1=1,
+           sb_hw=0),
+        # class 0 (log arm), both flag bytes 1.
+        mk(79903, node(), cm={BBB4: [0], B9E4: [SB]}, b1=1,
+           b2=1, sb_hw=0),
+        # [sb] == 0: the 0x0826daee head-pop arm (table
+        # halfword 1, [[0x14241898] + 4] = 1).
+        mk(79904, node(), cm={BBB4: [2], B9E4: [SB], **GAUNT},
+           sb_hw=0, fp4=1, g3=G3P, g3p4=1),
+        # lookup hit ([hit+0x20] = 3), table halfword 2,
+        # send returns 0: the 0x0826d9e0 formation arm.
+        mk(79905, node(cnt=0),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [LP],
+               EC: [0, 0], UNLINK: [DETACH], **GAUNT},
+           sb_hw=3, fp4=2, lp20=3),
+        # same, send returns 1 (0x0826da0a log arm).
+        mk(79906, node(cnt=0),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [LP],
+               EC: [1, 0], UNLINK: [DETACH], **GAUNT},
+           sb_hw=3, fp4=2, lp20=3),
+        # lookup hit, table halfword 0 at 0x0826d9d8:
+        # the 0x0826da9c advance-direct arm.
+        mk(79907, node(cnt=0),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [LP], **GAUNT},
+           sb_hw=3, fp4=0, lp20=3),
+        # [0x14241898] == cursor: the 0x0826d9ae log arm,
+        # then the send formation arm.
+        mk(79908, node(cnt=0),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [LP],
+               EC: [0, 0], UNLINK: [DETACH], **GAUNT},
+           sb_hw=3, fp4=2, g3=C0, lp20=3),
+        # type 1, table halfword 2: the 0x0826dac4 /
+        # 0x0826dace / 0x0826dadc arms, unlink, 0x0826dbe2.
+        mk(79909, node(t=1, cnt=0x10),
+           cm={UNLINK: [DETACH], **GAUNT}, fp4=2),
+        # type 1, table halfword 0: 0x0826db3c / 0x0826db44.
+        mk(79910, node(t=1), cm=dict(GAUNT), fp4=0),
+        # [sb] == 0 with [[0x14241898] + 4] = 1 but table
+        # halfword 0: 0x0826daf6 -> 0x0826db28 / 0x0826db30.
+        mk(79911, node(), cm={BBB4: [2], B9E4: [SB], **GAUNT},
+           sb_hw=0, fp4=0, g3=G3P, g3p4=1),
+        # callback formed at the indirect target,
+        # [node+0x11] = 1: the 0x0826dbb2 arm.
+        mk(79912, node(cnt=0, cb=0x0F000001, b11=1),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [0], EC: [0],
+               UNLINK: [DETACH], "indirect_call": [0], **GAUNT},
+           sb_hw=1),
+        # callback formed, [node+0x11] = 0: 0x0826dbcc.
+        mk(79913, node(cnt=0, cb=0x0F000001, b11=0),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [0], EC: [0],
+               UNLINK: [DETACH], "indirect_call": [0], **GAUNT},
+           sb_hw=1),
+        # node pointer 0xffffffed: node+0x13 == 0, the
+        # 0x0826d8be log; type byte reads 0 at [0], flag
+        # 0x14241405 == 1 exits via 0x0826d95a.
+        mk(79914, node(), cm={BBB4: [2], B9E4: [SB]}, b1=1,
+           node_ptr=0xFFFFFFED),
+        # sl = 2 (halfword at 0x14241520), count 3: the
+        # 0x0826da20 / 0x0826da74 arms; the second pass
+        # drains the node (count rewritten to 1 <= sl).
+        mk(79915, node(cnt=3),
+           cm={BBB4: [2], B9E4: [SB], LOOKUP: [0], EC: [0, 0],
+               UNLINK: [DETACH], D8: [0, 0, 0, 0],
+               D2: [0, 0, 0, 0]},
+           sb_hw=5, g1=2),
+    ]
+
+
+HAND["0x0826d85c"] = _cases_0826d85c
+
+# Task FD: 0x0826d85c's indirect-call target (the
+# blx r3 callback at 0x0826dbc2, formed by the FD cases
+# above under the "indirect_call" key). The declared
+# target 0x0f000000 is unmapped space claimed by no
+# callee or image code, per the FB model; the runner
+# mechanism-checks the arrival. Only this record's
+# cases declare the key, so no other record is
+# affected.
+vdz.INDIRECT_CALL["0x0826d85c"] = 0x0F000000
+
+
 # Task FA: 0x0829034c (span 802, EX fresh 20/45):
 # TBH dispatch on [arg2+4] (1..0x33; table at
 # 0x0829037a, read off the image -- most bytes share
@@ -7772,6 +7930,502 @@ def _cases_0824ff04():
 HAND["0x0824ff04"] = _cases_0824ff04
 
 
+# Task FD: 0x08289610 (span 1096, FC fresh 18/90): an
+# AT-response parser. Entry r0 = string, r1 = length,
+# r2 = out struct. A leading-char skip loop (mask
+# 0x400009 over char-0x0a: \n, \r, space) advances to
+# the command; a 17-entry flash table at 0x0832d580
+# (keyword pointer + type byte at 0x0832d57c, stride 8)
+# is scanned with ext_081cb184 (length) and
+# ext_08283808 (compare): OK / ERROR / RING / +VGS /
+# +VGM / +CCWA / +CHLD / +CIND / +CLIP / +CIEV / +BVRA
+# / +BRSF / +BSIR / +CLCC / +BCS / +BIND (+BRSF again,
+# unreachable: the scan stops at index 16 with the
+# type-0x14 "unknown" arm). On a match the input is
+# uppercased, separator chars (space, ':', '=' -- mask
+# 0x24000001 over char-0x20) are skipped, and
+# ext_08289596 parses the parameter list into frame
+# pairs at [sp+0xc] (offset, present/length byte per
+# field); its return value is the field count the
+# +CHLD / +CIND arms bound their walks on. The type
+# byte then dispatches (TBH) to per-command arms over
+# the frame pairs and the string bytes they index.
+def _cases_08289610():
+    S = ae2.VMA_SCRATCH
+    STR, OUT = S + 0x1000, S + 0x2000
+    STRLEN, STRNCMP, PARSE = 0x081CB184, 0x08283808, 0x08289596
+    KW = ["OK", "ERROR", "RING", "+VGS", "+VGM", "+CCWA",
+          "+CHLD", "+CIND", "+CLIP", "+CIEV", "+BVRA",
+          "+BRSF", "+BSIR", "+CLCC", "+BCS", "+BIND",
+          "+BRSF"]
+
+    def frame(pairs):
+        b = bytearray(24)
+        for i, (off, pres) in enumerate(pairs):
+            b[2 * i] = off
+            b[2 * i + 1] = pres
+        return bytes(b)
+
+    def at(seed, idx, tail, pairs, parse_ret=0, first=b"",
+           nomatch=False):
+        s = first + KW[idx].encode() + tail
+        scr = bytearray(0x10000)
+        scr[0x1000:0x1000 + len(s)] = s
+        if nomatch:
+            cm = {}
+        else:
+            lens = [len(KW[i]) for i in range(idx + 1)]
+            lens.append(len(KW[idx]))
+            cm = {STRLEN: lens, STRNCMP: [1] * idx + [0],
+                  PARSE: [{"writes": [(2, 0, frame(pairs))],
+                           "ret": parse_ret}]}
+        return vdw._case(vdw._regs(STR, len(s), OUT, 0),
+                         seed=seed, call_model=cm,
+                         scratch=bytes(scr))
+
+    cases = [
+        at(80001, 0, b"", []),
+        at(80002, 2, b"", []),
+        at(80003, 3, b": 7", [(0, 1)]),
+        at(80004, 14, b": 3", [(0, 1)]),
+        at(80005, 5, b": 1,2,3", [(0, 1), (2, 1), (4, 1)]),
+        at(80006, 5, b": 1,2,3", [(0, 0), (2, 0), (4, 1)]),
+        # +CHLD: pairs are (offset, length); the field
+        # classifier sets the X flag per field, so "X1"
+        # and "X2" take the r6-set TBB arms and the bare
+        # digits the r6-clear arms; "9" is the TBB
+        # default.
+        at(80007, 6, b": X1,1,X2,2,3,4,0,9",
+           [(0, 2), (3, 1), (5, 2), (8, 1), (10, 1),
+            (12, 1), (14, 1), (16, 1)], parse_ret=8),
+        # +CIND '(' arm: field cycle 0 -> 1 -> 2 needs
+        # '(' at the first two fields' offsets and ')'
+        # closing the third.
+        at(80008, 7, b": (1,(2)", [(0, 2), (3, 1), (5, 1)],
+           parse_ret=3),
+        at(80009, 7, b": 1,2", [(0, 1)], parse_ret=3),
+        at(80010, 8, b": 5,6", [(0, 1), (2, 1)]),
+        at(80011, 9, b": 5,6", [(0, 1), (2, 1)]),
+        at(80012, 10, b": 1", [(0, 1), (0, 0)]),
+        at(80013, 10, b": 0,1", [(0, 1), (2, 1)]),
+        at(80014, 10, b": 5,1", [(0, 1), (2, 1)]),
+        at(80015, 11, b": 9", [(0, 1)]),
+        at(80016, 13, b": 1", [(0, 1), (0, 0)]),
+        at(80017, 12, b": 1,2,3,4,5,6,7",
+           [(0, 1), (2, 1), (4, 1), (6, 1), (8, 1),
+            (10, 1), (12, 1)]),
+        at(80018, 12, b": 1", [(0, 0), (0, 0)]),
+        at(80019, 12, b": 1,2", [(0, 1), (2, 1), (0, 0)]),
+        # +BIND '(' arm: the bit loop is bounded by the
+        # ext_08289596 return (r8), hence parse_ret 5.
+        at(80020, 15, b": (3)", [(0, 1)], parse_ret=5),
+        at(80021, 15, b": 3,0", [(0, 1), (2, 1)]),
+        at(80022, 15, b": 3,5", [(0, 1), (2, 1)]),
+        at(80023, 0, b"", [], first=b"\r\n"),
+        at(80024, 0, b"", [], nomatch=True),
+        # +CLCC (type 0x0f): the full digit chain over
+        # seven present fields.
+        at(80025, 13, b": 1,2,3,4,5,6,7",
+           [(0, 1), (2, 1), (4, 1), (6, 1), (8, 1),
+            (10, 1), (12, 1)]),
+    ]
+    # the no-match case carries a non-table keyword
+    c = cases[23]
+    scr = bytearray(c["scratch_in"])
+    scr[0x1000:0x1005] = b"+XXXX"
+    c["scratch_in"] = bytes(scr)
+    c["regs"] = (STR, 5, OUT, 0) + tuple(c["regs"][4:])
+    return cases
+
+
+HAND["0x08289610"] = _cases_08289610
+
+
+# Task FD: 0x0823e4c0 (span 1352, FC fresh 7/84): a
+# record-apply routine. It builds a descriptor at
+# [sp+0x54] over a 0x20-byte record buffer at [sp+0xa8]
+# and calls ext_08225ed0 to fill it, then
+# ext_081e2a78 (which writes a count word through its
+# r2 out-pointer at [sp+0x2c] and returns a value r5).
+# The record gates the whole body: [rec+0] == 5,
+# [rec+1] == 0x5a, the halfword at [rec+2] + 4 must
+# equal the ext_081e2a78 count (and the count must
+# exceed 7), [rec+7] must equal ext_08225ed0's return,
+# and the type byte [rec+6] dispatches the apply arms
+# (2/4/5 direct, others via the 0x0823e698 join; 0x0c
+# additionally passes the second gate at 0x0823e5da and
+# builds the string buffers, where [sp+0x7b] -- written
+# through ext_081e63e0's output buffer at [sp+0x78] --
+# selects a TBB suffix arm). Past the common tail
+# (0x0823e77a), ext_0823dff0 returning 0 opens the
+# second-phase dispatch on [rec+6] (0x0c / 0x13 / 0x16
+# arms, with a 14-byte checksum over [rec+7..] seeded
+# 0xa4 in the 0x13 arm and the ext_08221a7c /
+# ext_08221ab4 / count-classification loops), and
+# ext_0830a200's return decides the commit block at
+# 0x0823e928. The record is formed with a
+# register-relative write on ext_08225ed0 (its r0 is
+# [sp+0xac], so offset -4 lands at the record base).
+def _cases_0823e4c0():
+    S = ae2.VMA_SCRATCH
+    W = lambda v: (v & 0xFFFFFFFF).to_bytes(4, "little")
+    H = lambda v: (v & 0xFFFF).to_bytes(2, "little")
+    G2B = 0x1423A036          # [0x1423a026 + 0x10] flag
+    FLAG78E = 0x1423A002
+    RD, FETCH = 0x08225ED0, 0x081E2A78
+    DFF0, A7C, AB4 = 0x0823DFF0, 0x08221A7C, 0x08221AB4
+    COMMIT, E63 = 0x0830A200, 0x081E63E0
+
+    def rec1(b0=5, b1=0x5A, hw=8, b4=0, b5=0x21, b6=2,
+             b7=0x30, b8=0x40, tail=None):
+        r = bytearray(0x20)
+        r[0] = b0
+        r[1] = b1
+        r[2:4] = H(hw)
+        r[4] = b4
+        r[5] = b5
+        r[6] = b6
+        r[7] = b7
+        r[8] = b8
+        for off, v in (tail or {}).items():
+            r[off] = v
+        return bytes(r)
+
+    def mk(seed, rec=None, n=12, r5=0xAA000000, g2=1,
+           extra=None, pokes=None):
+        rec = rec if rec is not None else rec1()
+        cm = {RD: [{"writes": [(0, -4, rec)], "ret": rec[7]}],
+              FETCH: [{"writes": [(2, 0, W(n))], "ret": r5}]}
+        cm.update(extra or {})
+        pk = {G2B: bytes([g2])}
+        pk.update(pokes or {})
+        return vdw._case(vdw._regs(S + 0x100, 0, S + 0x2000, 0),
+                         seed=seed, call_model=cm, pokes=pk)
+
+    cases = [
+        mk(80101),
+        mk(80102, rec=rec1(b6=4)),
+        mk(80103, rec=rec1(b6=5)),
+        mk(80104, rec=rec1(b6=1)),
+        mk(80105, rec=rec1(b6=3)),
+        mk(80106, n=5),
+        mk(80107, rec=rec1(hw=3), n=12),
+        mk(80108, g2=0),
+        mk(80109, rec=rec1(b0=4)),
+        mk(80110, rec=rec1(b1=0x5B)),
+        mk(80111, rec=rec1(b6=0)),
+        mk(80112, r5=0xAB000000),
+        mk(80113, r5=0xAC000000),
+        mk(80114, r5=0xAD000000),
+        mk(80115, r5=0x00000000),
+        # type 0x0c: the [sp+0x7b] TBB suffix arms, the
+        # byte formed through ext_081e63e0's buffer.
+        mk(80201, rec=rec1(b6=0x0C), r5=0xAA000000),
+        mk(80202, rec=rec1(b6=0x0C), r5=0xAB000000),
+        mk(80203, rec=rec1(b6=0x0C), r5=0xAC000000),
+        mk(80204, rec=rec1(b6=0x0C), r5=0xAD000000),
+        mk(80205, rec=rec1(b6=0x0C), r5=0x00000000),
+        mk(80206, rec=rec1(b6=0x0C), extra={DFF0: [0]}),
+        mk(80207, rec=rec1(b6=0x11)),
+        mk(80208, rec=rec1(b6=0x10, b8=0)),
+        mk(80209, rec=rec1(b6=0x10, b8=1)),
+        mk(80210, rec=rec1(b6=0x10, b8=2)),
+        mk(80211, rec=rec1(b6=0x0F),
+           pokes={FLAG78E: b"\x00"}),
+        mk(80212, rec=rec1(b6=0x0F),
+           pokes={FLAG78E: b"\x01"}),
+        # type 0x13 second phase: [rec+2] == 0x11 gives
+        # the 0xa4-seeded checksum arm (byte at [rec+0x14]
+        # is the sum: 0x14 matches, 0x71 does not).
+        mk(80213, rec=rec1(b6=0x13, hw=0x11,
+                           tail={0x14: 0x70}),
+           n=21, extra={DFF0: [0]}),
+        mk(80214, rec=rec1(b6=0x13, hw=0x11,
+                           tail={0x14: 0x71}),
+           n=21, extra={DFF0: [0]}),
+        # [rec+2] == 5: the ext_08221a7c / ext_08221ab4
+        # gates and the r5 classification loops (6/3/0).
+        mk(80215, rec=rec1(b6=0x13, hw=5), n=9,
+           extra={DFF0: [0], A7C: [0]}),
+        mk(80216, rec=rec1(b6=0x13, hw=5), n=9,
+           extra={DFF0: [0], A7C: [1], AB4: [0]}),
+        mk(80217, rec=rec1(b6=0x13, hw=5), n=9, r5=6,
+           extra={DFF0: [0], A7C: [1], AB4: [1],
+                  COMMIT: [1]}),
+        mk(80218, rec=rec1(b6=0x13, hw=5), n=9, r5=3,
+           extra={DFF0: [0], A7C: [1], AB4: [1]}),
+        mk(80219, rec=rec1(b6=0x13, hw=5), n=9, r5=0,
+           extra={DFF0: [0], A7C: [1], AB4: [1]}),
+        # type 0x16 second phase: [rec+8] selects the
+        # ext_08244350 / ext_082443c4 / ext_08244388 arm.
+        mk(80220, rec=rec1(b6=0x16, b8=0),
+           extra={DFF0: [0]}),
+        mk(80221, rec=rec1(b6=0x16, b8=1),
+           extra={DFF0: [0]}),
+        mk(80222, rec=rec1(b6=0x16, b8=2),
+           extra={DFF0: [0]}),
+        mk(80223, rec=rec1(b6=0x16, b8=3),
+           extra={DFF0: [0]}),
+    ]
+    for k in range(4):
+        cases.append(mk(
+            80301 + k, rec=rec1(b6=0x0C),
+            extra={E63: [{"writes": [(1, 3, bytes([0xAA + k]))],
+                          "ret": 0}]}))
+    cases.append(mk(80305, rec=rec1(b6=0x13, hw=0x11,
+                                    tail={0x14: 0x14}),
+                    n=21, extra={DFF0: [0]}))
+    return cases
+
+
+HAND["0x0823e4c0"] = _cases_0823e4c0
+
+
+# Task FD: 0x081e8c34 (span 1292, FC fresh 14/99): a
+# global-state table builder over the struct at
+# 0x14230368 (r5). Entry [r5] == 1 exits -1 at once;
+# otherwise it fetches a context (ext_081e62b0),
+# allocates the item array ([r5+8] = ext_081e6234(
+# count * 0x1c)) and walks the items: each item's
+# [item+0xc] must be <= 0x800, a v*5 buffer is
+# allocated per item, a 0xff fill loop runs
+# [item+0x18] times, [item+8] (the field count, > 1)
+# opens a per-item table allocation and a geometry
+# computation, and a per-field loop classifies each
+# field through a record ext_081e8568 writes at
+# [sp+0x24] (value word at [sp+0x28], class byte at
+# [sp+0x2c]: 0xf8/0xf0/0xc0 via ext_081e8474, 0xe0,
+# 0xfc, 0xfe, others plain), with post-loop index
+# walks and the r7/r8 sign chains closing the item.
+# ext_081e8568 is called twice per field on the
+# fc2-joined arms (once at the loop head, once at the
+# join), so the class specs are issued in pairs.
+# The finish arm (count exhausted) sets [r5] = 1 and
+# returns 0.
+def _cases_081e8c34():
+    S = ae2.VMA_SCRATCH
+    W = lambda v: (v & 0xFFFFFFFF).to_bytes(4, "little")
+    G = 0x14230368
+    CTX, A = S + 0x3000, S + 0x4000
+    BUF2, BUF3, ARR = S + 0x7000, S + 0x7100, S + 0x8000
+    GET, ALLOC = 0x081E62B0, 0x081E6234
+    PARSE, CHK = 0x081E8568, 0x081E8474
+
+    def cls_spec(cls, val=0):
+        return {"writes": [(2, 4, W(val)), (2, 8, bytes([cls]))],
+                "ret": 0}
+
+    def mk(seed, n=1, ctx_c=0x100, ctx_v=2, n3=2,
+           classes=None, chk=None, allocs=None, g=0,
+           pairs=False, extra=None):
+        scr = {0x3000 + 0x0C: W(ctx_c),
+               0x3000 + 0x18: W(ctx_v),
+               0x3000 + 0x08: W(n3),
+               0x3000 + 0x04: W(0x30),
+               0x3000 + 0x10: W(8),
+               0x3000 + 0x14: W(4)}
+        specs = []
+        for c in (classes or []):
+            specs.append(cls_spec(c))
+            if pairs:
+                specs.append(cls_spec(c))
+        cm = {GET: [CTX],
+              ALLOC: allocs if allocs is not None
+              else [A, BUF2, BUF3, ARR],
+              PARSE: specs}
+        if chk is not None:
+            cm[CHK] = chk
+        cm.update(extra or {})
+        return vdw._case(vdw._regs(S + 0x100, 0, 0, 0),
+                         seed=seed, call_model=cm,
+                         pokes={G: W(g), G + 4: W(n)},
+                         scratch=vdw.scr_with(*list(scr.items())))
+
+    return [
+        mk(80401, classes=[0x00, 0x00]),
+        mk(80402, n=0),
+        mk(80403, ctx_c=0x801),
+        mk(80404, allocs=[A, 0]),
+        mk(80405, n3=0),
+        mk(80406, classes=[0xF8, 0xE0], chk=[0, 0]),
+        mk(80407, classes=[0xFC, 0xFE], chk=[0]),
+        mk(80408, classes=[0xF8], chk=[1]),
+        mk(80409, classes=[0xF0], chk=[1]),
+        mk(80410, classes=[0xFE], chk=[1]),
+        mk(80411, classes=[0xC0, 0xF0], chk=[0, 0]),
+        mk(80501, allocs=[A, BUF2, 0]),
+        mk(80502, allocs=[A, BUF2, BUF3, 0]),
+        mk(80503, classes=[0xE0], chk=[1], n3=1),
+        mk(80504, classes=[0xC0], chk=[1], n3=1),
+        mk(80505, classes=[0xF8, 0xC0], chk=[1, 1], n3=2),
+        mk(80506, classes=[0xF0, 0xC0, 0x00], chk=[1, 1],
+           n3=3),
+        mk(80507, classes=[0xF8, 0xF0, 0xC0], chk=[1, 1, 1],
+           n3=3),
+        mk(80508, classes=[0x00, 0x00],
+           extra={0x081E83BC: [-1]}),
+        mk(80601, classes=[0xE0, 0x00], chk=[1], n3=2,
+           pairs=True),
+        mk(80602, classes=[0xF0, 0xC0, 0x00], chk=[1, 1],
+           n3=3, pairs=True),
+        mk(80603, classes=[0xF8, 0xF0, 0xC0], chk=[1, 1, 1],
+           n3=3, pairs=True),
+    ]
+
+
+HAND["0x081e8c34"] = _cases_081e8c34
+
+
+# Task FD: 0x0824ff04 per-arm choreography for the 69
+# blocks FC left (55/124 -> full). Method is FA2's on
+# 0x082fdc7c: read each arm's gates off the disassembly,
+# form entry state + per-occurrence callee returns.
+# Arm map (TBH on entry r1): 0 -> 0x0824ff38, 1 ->
+# 0x08250310, 2 -> 0x0824ff64 (code dispatch on the
+# halfword at entry r3), 4 -> 0x082502e4, 6 -> 0x082500d4
+# (key dispatch on entry r2 against pool words 0xf8122003
+# / +2 / 0xf8112000), 7 -> 0x08250234 (entry r2 must equal
+# the pool word 0xf8210002), 16 -> 0x0825035c (byte at
+# entry r3 == 0x53, then ext_08255704 out-params on the
+# stack steer the sub-dispatch), others -> return 0.
+def _cases_0824ff04_fd():
+    S = ae2.VMA_SCRATCH
+    W = lambda v: (v & 0xFFFFFFFF).to_bytes(4, "little")
+    OBJ = S + 0x8000
+    F = S + 0x6000
+    K1, K3, K7 = 0xF8122003, 0xF8112000, 0xF8210002
+
+    def mk(seed, op, r2, r3, cm=None, base=None):
+        scr = bytearray(0x10000)
+        for off, data in (base or {}).items():
+            scr[off:off + len(data)] = data
+        return vdw._case(vdw._regs(S + 0x2000, op, r2, r3),
+                         seed=seed, call_model=cm or {},
+                         scratch=bytes(scr))
+
+    def w(off, v):
+        return (off, struct.pack("<I", v))
+
+    BO = dict([w(0x2000, OBJ)])
+    C16 = {**BO, 0x6000: b"\x53"}
+
+    def cm5704(a18, a1c, a20=None):
+        writes = [(1, 0, W(a18)), (2, 0, W(a1c))]
+        if a20 is not None:
+            writes.append((3, 0, W(a20)))
+        return {"writes": writes, "ret": 0}
+
+    cases = [
+        # code 0x212: ext_08253238 -> P, [P] = 0x18 makes
+        # the clamp compare equal -> 0x08250018.
+        mk(79801, 2, S + 0x4000, F, cm={0x08253238: [S + 0x5000]},
+           base={**BO, 0x6000: struct.pack("<I", 0x212),
+                 0x5000: struct.pack("<I", 0x18)}),
+        # code 0x34: ext_082505b8 -> 0 -> 0x08250090.
+        mk(79802, 2, S + 0x4000, F, cm={0x082505B8: [0]},
+           base={**BO, 0x6000: struct.pack("<I", 0x34)}),
+        # code 0x0a: ext_0821abdc -> 0, [obj+9] = 1.
+        mk(79803, 2, S + 0x4000, F, cm={0x0821ABDC: [0]},
+           base={**BO, 0x6000: struct.pack("<I", 0x0A),
+                 0x8009: b"\x01"}),
+        # op16: out-params 2 / 0x38, mode word 0x40.
+        mk(79804, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x40],
+               0x08255704: [cm5704(2, 0x38)]}, base=C16),
+        # op16: 0x20, lookup -> 0 (exit via 0x082503c8).
+        mk(79805, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x40],
+               0x08255704: [cm5704(2, 0x20)],
+               0x08221600: [0]}, base=C16),
+        # op16: lookup -> formed, ext_08250a40 -> 0 (log exit).
+        mk(79806, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x40],
+               0x08255704: [cm5704(2, 0x20)],
+               0x08221600: [S + 0x5000],
+               0x08250A40: [0]},
+           base={**C16, 0x5000: b"\x01"}),
+        # op16: ext_08250a40 -> 1, sub-code 0x20 (store arm).
+        mk(79807, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x40],
+               0x08255704: [cm5704(2, 0x20)],
+               0x08221600: [S + 0x5000],
+               0x08250A40: [1]},
+           base={**C16, 0x5000: b"\x01"}),
+        # op16: sub-code 0x23 (clear arm, 0x082503f6).
+        mk(79808, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x40],
+               0x08255704: [cm5704(2, 0x23)],
+               0x08221600: [S + 0x5000],
+               0x08250A40: [1]},
+           base={**C16, 0x5000: b"\x01"}),
+        # op16: [sp+0x18] = 1, sub 0x44, byte ptr formed.
+        mk(79809, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x40],
+               0x08255704: [cm5704(1, 0x44, S + 0x5000)]},
+           base={**C16, 0x5000: b"\x41"}),
+        # op16: sub 0x4d, mode 0x20, byte 0x37 != [obj+8].
+        mk(79810, 16, S + 0x4000, F,
+           cm={0x08221B84: [0x20],
+               0x08255704: [cm5704(1, 0x4D, S + 0x5000)]},
+           base={**C16, 0x5000: b"\x37"}),
+        # op16: sub 0x3d.
+        mk(79811, 16, S + 0x4000, F,
+           cm={0x08255704: [cm5704(1, 0x3D, S + 0x5000)]},
+           base={**C16, 0x5000: b"\x22"}),
+        # op6 key K1: [r3+6] = 7 != [obj+8] = 3, nonzero.
+        mk(79812, 6, K1, F,
+           base={**BO, 0x6006: b"\x07", 0x8008: b"\x03"}),
+        # op6 key K1: [r3+6] = 0 (clear arm).
+        mk(79813, 6, K1, F,
+           base={**BO, 0x6006: b"\x00", 0x8008: b"\x03"}),
+        # op6 key K1+2: [r3+6] = 5.
+        mk(79814, 6, K1 + 2, F, base={**BO, 0x6006: b"\x05"}),
+        # op6 key K3 with r3 = 0 (early exit block).
+        mk(79815, 6, K3, 0, base=BO),
+        # op6 key K3: full body; the two ext_08250698
+        # halfword classes return 0x21 then 0x20,
+        # ext_08250874 -> 1, ext_0824ec68 -> 0.
+        mk(79816, 6, K3, F,
+           cm={0x08250698: [0x21, 0x20], 0x08250874: [1],
+               0x0824EC68: [0]},
+           base={**BO, 0x6000: struct.pack("<H", 0x1111),
+                 0x6002: struct.pack("<H", 0x2222),
+                 0x8000: struct.pack("<H", 0x3333),
+                 0x800C: b"\x00"}),
+        # op6 key K3: [r3+2]h = 0 arm, [obj+9]sb = 5.
+        mk(79817, 6, K3, F,
+           cm={0x08250698: [0x21, 0x20], 0x08250874: [1],
+               0x0824EC68: [0]},
+           base={**BO, 0x6000: struct.pack("<H", 0x1111),
+                 0x6002: struct.pack("<H", 0),
+                 0x8000: struct.pack("<H", 0x3333),
+                 0x8009: b"\x05", 0x800C: b"\x00"}),
+        # op7 (r2 = K7): mode 0, [F+8] = 0x100, [F+0xc] = 0.
+        mk(79818, 7, K7, F, cm={0x08221B84: [0]},
+           base={**BO, 0x6008: struct.pack("<I", 0x100)}),
+        # op7: [F+8] = 2, [F+0xc] = 0 (flag-clear arm).
+        mk(79819, 7, K7, F, cm={0x08221B84: [0]},
+           base={**BO, 0x6008: struct.pack("<I", 2)}),
+        # op7: [F+8] = 0, [F+0xc] = 2 (alloc arm).
+        mk(79820, 7, K7, F, cm={0x08221B84: [0]},
+           base={**BO, 0x600C: struct.pack("<I", 2)}),
+        # op7: mode 0x20, [F+8] = 0x100 (bit-8 set arm).
+        mk(79821, 7, K7, F, cm={0x08221B84: [0x20]},
+           base={**BO, 0x6008: struct.pack("<I", 0x100)}),
+        # op7: mode 0x10, [F+0xc] = 0x100 (second-field arm).
+        mk(79822, 7, K7, F, cm={0x08221B84: [0x10]},
+           base={**BO, 0x600C: struct.pack("<I", 0x100)}),
+        # op7: mode 0, [F+0xc] = 0x100 (0x082502a8 arm).
+        mk(79823, 7, K7, F, cm={0x08221B84: [0]},
+           base={**BO, 0x600C: struct.pack("<I", 0x100)}),
+    ]
+    return cases
+
+
+_fc_ff04 = HAND["0x0824ff04"]
+HAND["0x0824ff04"] = lambda: _fc_ff04() + _cases_0824ff04_fd()
+
+
 # Task FC: 0x082cd9a0 (span 1058, FC fresh baseline 9/62,
 # 14/62 after steering_synth): selector on entry r0
 # (0x40 / 0x41 / 0x87 / other) over a formed message
@@ -7807,12 +8461,77 @@ def _cases_082cd9a0():
             vdw._regs(0x87, S + 0x1000, S + 0x2000, 0),
             seed=seed, scratch=vdw.scr_with(*scr), pokes=pokes)
 
+    # Task FD: per-block hand formation for the 21 blocks
+    # FC left. 0x40 arm: [record+9] > 2 takes the head log
+    # (0x082cda18); ext_082d05f8 returning 0 takes the
+    # per-entry log (0x082cdb2c) AND skips the loop-1 store
+    # that clobbers [fp+0x64] with sl, which is what lets a
+    # poked [fp+0x64] == 0 survive into the phase-2 select:
+    # with [fp+0x68] formed and the strcmp model returning
+    # 0, phase 2 selects sb = 1 (0x082cdb84 -> 0x082cdb88);
+    # without the 05f8 model, [fp+0x64] reads back sl
+    # (nonzero) and the formed-pointer + strcmp-0 case
+    # selects sb = 0 (0x082cdb70 -> 0x082cdb88). The
+    # 0x082cda96 log needs ext_082d17e0's first return 0
+    # (the value just stored at [sl+0x2a8] is the gate).
+    # ext_082d068c returning 0 makes r6 NULL for the
+    # 0x082cdbb8 log; the following [r6+8] store lands on a
+    # seeded demand page on both sides, and
+    # ext_082d16cc returning nonzero takes the 0x082cdbe0
+    # log on the same case.
+    def mk40m(seed, b8, b9, cm=None, pokes=None):
+        scr = [vdw.H(0x1000, 0x10), vdw.H(0x2000, 0x20),
+               vdw.B(0x1010 + 8, b8), vdw.B(0x1010 + 9, b9)]
+        return vdw._case(
+            vdw._regs(0x40, S + 0x1000, S + 0x2000, 0),
+            seed=seed, scratch=vdw.scr_with(*scr),
+            pokes=pokes, call_model=cm)
+
+    # 0x41 arm: record = r1 + [r1]h, gate byte [record+8]
+    # must be 1 (it is also the entry count, so exactly
+    # one iteration); entry halfwords sit at
+    # [record + 0xbd + 2*i]. Variants: zero halfword
+    # (0x082cdd6a log + loop tail), ext_082d0314 -> formed
+    # object with ext_082d17e0 -> formed object and
+    # ext_082d16cc -> 0 (full body incl. 0x082cdd06),
+    # ext_082d17e0 -> 0 (0x082cdcf0 log), ext_082d0314
+    # -> 0 (cbz straight to 0x082cdd24).
+    def mk41(seed, hw, cm=None):
+        scr = [vdw.H(0x1000, 0x10), vdw.H(0x2000, 0x20),
+               vdw.B(0x1010 + 8, 1), vdw.H(0x1010 + 0xBD, hw)]
+        return vdw._case(
+            vdw._regs(0x41, S + 0x1000, S + 0x2000, 0),
+            seed=seed, scratch=vdw.scr_with(*scr),
+            call_model=cm)
+
     return [mk40(79601, 1, 0), mk40(79602, 2, 1),
             mk40(79603, 1, 2), mk40(79604, 2, 0),
             mk87(79605, S + 0x5000, S + 0x6000, 2, 2),
             mk87(79606, S + 0x5000, 0, 1, 0),
             mk87(79607, 0, S + 0x6000, 0, 3),
-            mk87(79608, 0, 0, 0, 0)]
+            mk87(79608, 0, 0, 0, 0),
+            mk40m(79701, 1, 3),
+            mk40m(79702, 2, 1, cm={0x082D05F8: [0]}),
+            mk40m(79703, 1, 1,
+                  cm={0x082D17E0: [0, S + 0x7000]}),
+            mk40m(79704, 1, 1, cm={0x083056A8: [0]},
+                  pokes={FP + 0x64: struct.pack("<I", S + 0x3000)}),
+            mk40m(79705, 1, 1,
+                  cm={0x082D05F8: [0], 0x083056A8: [0]},
+                  pokes={FP + 0x64: struct.pack("<I", 0),
+                         FP + 0x68: struct.pack("<I", S + 0x3000)}),
+            mk40m(79706, 1, 1,
+                  cm={0x082D068C: [0], 0x082D16CC: [1]}),
+            mk41(79707, 0),
+            mk41(79708, 0x1234,
+                 cm={0x082D0314: [S + 0x4000],
+                     0x082D17E0: [S + 0x5000],
+                     0x082D16CC: [0]}),
+            mk41(79709, 0x1234,
+                 cm={0x082D0314: [S + 0x4000],
+                     0x082D17E0: [0],
+                     0x082D16CC: [1]}),
+            mk41(79710, 0x1234, cm={0x082D0314: [0]})]
 
 
 HAND["0x082cd9a0"] = _cases_082cd9a0

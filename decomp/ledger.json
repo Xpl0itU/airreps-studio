@@ -18602,9 +18602,10 @@
   "source": "src/unassigned/cluster_081e8000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 14/99, zero failures; std PASS, gen 148 + gen2 96, bespoke 0). The fresh figure reproduces the FA best-known exactly. steering_synth produced no corpus for this record (its run died on a Unicorn segfault before writing output -- the intermittent segfault class also seen on 0x08289610; no verdict rests on it). Named ceiling unchanged from Task ES: synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none; the record needs per-block hand formation of the FA kind. No divergence, no candidate defect.",
-   "by": "Task FC",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_081e8c34__081e8c34.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FD",
    "date": "2026-12-18"
   }
  },
@@ -63360,9 +63361,10 @@
   "source": "src/unassigned/cluster_08238000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 7/84, zero failures; std PASS, gen 148 + gen2 96, bespoke 0). The fresh figure reproduces the FA best-known exactly. steering_synth found 0 cases. Named ceiling unchanged from Task ES: synthesis produced no replayable case (unknown-provenance ceiling class) and mining added none; the record needs per-block hand formation of the FA kind. No divergence, no candidate defect.",
-   "by": "Task FC",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0823e4c0__0823e4c0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FD",
    "date": "2026-12-18"
   }
  },
@@ -72312,9 +72314,10 @@
   "source": "src/unassigned/cluster_08248000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 55/124, zero failures; std PASS, gen 148 + gen2 96, bespoke 46). Movement this tranche: fresh baseline 26/124, steering_synth +11 (37/124), FC HAND sweep +18 (55/124) -- the 17-opcode TBH entry sweep with formed entry pointers plus opcode 2 swept over the second-level halfword codes. Named ceiling: the residual 69 blocks sit inside arms whose progress gates on per-arm callee-return choreography and formed callee-written state beyond the entry formation (the class FA closed record-by-record on the sibling dispatchers); no divergence, no candidate defect.",
-   "by": "Task FC",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0824ff04__0824ff04.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FD",
    "date": "2026-12-18"
   }
  },
@@ -88890,9 +88893,10 @@
   "source": "src/unassigned/cluster_08268000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 26/76, zero failures; std PASS, gen 148 + gen2 96, bespoke 10). Movement: fresh baseline 16/76 reproduced the FA best-known figure's complement; steering_synth contributed 10 cases / 25 hit blocks, +10 net covered (26/76). Named ceiling: the residual 50 blocks sit behind gates steering_synth reports as unknown-provenance (deep formed-state / callee-write provenance), the EI-named residual class; no divergence, no candidate defect.",
-   "by": "Task FC",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_0826d85c__0826d85c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FD",
    "date": "2026-12-18"
   }
  },
@@ -105397,9 +105401,10 @@
   "source": "src/unassigned/cluster_08288000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 18/90, zero failures; std PASS, gen 79 + gen2 66 compared -- reduced generic counts are this record's recorded behaviour since Task ES, bespoke 0). The fresh figure reproduces the ES/FA figure exactly. steering_synth found 0 cases. Two of FC's four chain attempts on this record died on intermittent Unicorn segfaults (the Task ES incident class); the completed runs agree at 18/90 with zero failures and no verdict rests on a killed run. Named ceiling unchanged: unknown-provenance gates, per-block hand formation needed. No divergence, no candidate defect.",
-   "by": "Task FC",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_08289610__08289610.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FD",
    "date": "2026-12-18"
   }
  },
@@ -140735,9 +140740,10 @@
   "source": "src/bt/dm2l/lm.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FC (2026-12-18): stays asm: coverage incomplete (fresh FC full chain 41/62, zero failures; std PASS, gen 148 + gen2 96, bespoke 10). Movement: fresh baseline 9/62, steering_synth +5 (14/62), FC selector cases +27 (41/62) -- the 0x40 arm formed (record = r1 + [r1]h, out = r2 + [r2]h, [record+8] in {1,2} x [record+9] counts) and the 0x87 arm formed (context fields [0x14242dcc+0x38/0x64/0x68] poked to formed scratch objects, +0x50 byte variants). Named ceiling: the residual 21 blocks are the 0x40 arm's inner per-entry loop arms and the 0x41 arm's table walk (0x082cda6c onward), which read records formed through the walk's own callee calls (ext_082d05f8 / ext_082d17e0 return choreography) -- per-occurrence callee modelling of the FA kind; no divergence, no candidate defect.",
-   "by": "Task FC",
+   "form": "C-semantic",
+   "source": "src/unassigned/func_082cd9a0__082cd9a0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FD",
    "date": "2026-12-18"
   }
  },

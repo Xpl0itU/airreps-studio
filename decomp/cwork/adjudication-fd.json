@@ -1,0 +1,122 @@
+{
+ "0x082cd9a0": {
+  "address": "0x082cd9a0",
+  "task": "FD",
+  "verdict": "PROMOTE C-semantic: full coverage 62/62, std PASS, generic corpora 148+96 compared zero failures, bespoke 20 compared zero failures on the full verify_ej chain. FC's named ceiling (the 0x41 table walk's callee-formed records) closed by per-block hand formation: 10 FD HAND cases in _cases_082cd9a0 -- 0x40 arm: [record+9]=3 head log; ext_082d05f8->[0] per-entry log; ext_082d17e0->[0,...] for the [sl+0x2a8] gate log; phase-2 select sb=0 (poked [ctx+0x64] formed pointer, ext_083056a8->[0]) and sb=1 (ext_082d05f8->[0] suppresses the loop-1 store clobbering [ctx+0x64], poked [ctx+0x64]=0 / [ctx+0x68] formed, strcmp 0); ext_082d068c->[0] + ext_082d16cc->[1] NULL-object logs (the [r6+8] store lands on a seeded demand page both sides). 0x41 arm formed whole: entry halfword 0 (log arm), ext_082d0314->formed object / ext_082d17e0->formed object / ext_082d16cc->[0] full body, ext_082d17e0->[0] log arm, ext_082d0314->[0] cbz arm.",
+  "source": "decomp/src/unassigned/func_082cd9a0__082cd9a0.c",
+  "blocks": "62/62",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 20,
+   "fail": null
+  }
+ },
+ "0x0824ff04": {
+  "address": "0x0824ff04",
+  "task": "FD",
+  "verdict": "PROMOTE C-semantic: full coverage 124/124, std PASS, generic corpora 148+96 compared zero failures, bespoke 69 compared zero failures on the full verify_ej chain. FC's named ceiling (per-arm callee-return choreography) closed by 23 FD HAND cases (_cases_0824ff04_fd): arm 2 clamp/log/zero-return sub-arms, arm 6 key dispatch (pool keys read off the image), arm 7 flag-field cross product under the three ext_08221b84 mode words, arm 16 stack out-param sub-dispatch via ext_08255704 register-relative writes crossed with ext_08221600/ext_08250a40 per-occurrence returns.",
+  "source": "decomp/src/unassigned/func_0824ff04__0824ff04.c",
+  "blocks": "124/124",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 69,
+   "fail": null
+  }
+ },
+ "0x0826d85c": {
+  "address": "0x0826d85c",
+  "task": "FD",
+  "verdict": "PROMOTE C-semantic: full coverage 76/76, std PASS, generic corpora 148+96 compared zero failures, bespoke 25 compared zero failures on the full verify_ej chain. FC left it unknown-provenance at 26/76 (synth formed only the empty walk). FD formed the circular cell list and every gate per block: global root/flags/table/cursor-compare via pokes, ext_0826b9e4's sb counter pointer, ext_08275274 lookup hit/miss, the ext_082972ec send arms, the type-1 table arms, the head-pop arm, the [node+8] callback under a per-record INDIRECT_CALL registration (0x0f000000, FB model, mechanism-checked), ext_08281eba modelled as the unlink write its call site implies, and the node+0x13 wrap log via node pointer 0xffffffed.",
+  "source": "decomp/src/unassigned/func_0826d85c__0826d85c.c",
+  "blocks": "76/76",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 25,
+   "fail": null
+  }
+ },
+ "0x08289610": {
+  "address": "0x08289610",
+  "task": "FD",
+  "verdict": "PROMOTE C-semantic: full coverage 90/90, std PASS, generic corpora 79+66 compared zero failures (reduced counts are the record's recorded behaviour), bespoke 25 compared zero failures on the full verify_ej chain. One FD full-chain attempt died in the record's known intermittent Unicorn segfault; the verdict rests on the completed re-run. FC left it unknown-provenance at 18/90. FD formed the AT-parser state per arm: keyword-table scan via per-occurrence ext_08283808 returns, ext_08289596 modelled as a frame write plus field-count return, per-type TBH arms formed with scratch strings and frame pairs (+CHLD (offset,length) classifier fields incl. the X-flag TBB arms, +CIND '(' field cycle 0-1-2, +CLCC full digit chain, +BIND '(' bit loop, the scan-exhaust type-0x14 arm).",
+  "source": "decomp/src/unassigned/func_08289610__08289610.c",
+  "blocks": "90/90",
+  "std": "PASS",
+  "gen": {
+   "compared": 79,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 66,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 25,
+   "fail": null
+  }
+ },
+ "0x0823e4c0": {
+  "address": "0x0823e4c0",
+  "task": "FD",
+  "verdict": "PROMOTE C-semantic: full coverage 84/84, std PASS, generic corpora 148+96 compared zero failures, bespoke 43 compared zero failures on the full verify_ej chain. FC left it unknown-provenance at 7/84. FD formed the stack record through a register-relative write on the descriptor callee ext_08225ed0 and the count through ext_081e2a78's out-pointer, then closed the type dispatch per byte, the [sp+0x7b] TBB suffix arms (byte formed through ext_081e63e0's output buffer after r5 is zeroed at 0x0823e5b0), and the ext_0823dff0-opened second phase (0x0c commit, 0x13 0xa4-seeded checksum + classification loops, 0x16 callee select, ext_0830a200 commit block).",
+  "source": "decomp/src/unassigned/func_0823e4c0__0823e4c0.c",
+  "blocks": "84/84",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 43,
+   "fail": null
+  }
+ },
+ "0x081e8c34": {
+  "address": "0x081e8c34",
+  "task": "FD",
+  "verdict": "PROMOTE C-semantic: full coverage 99/99, std PASS, generic corpora 148+96 compared zero failures, bespoke 22 compared zero failures on the full verify_ej chain. FC left it unknown-provenance at 14/99. FD formed the global struct at 0x14230368, the ext_081e62b0 context and the ext_081e6234 allocation chain, put the item fields on the context object, and closed the per-field classification loop (ext_081e8568 record at [sp+0x24], class specs issued in pairs for its twice-per-field call pattern), the post-loop index walks and the r7/r8 sign chains.",
+  "source": "decomp/src/unassigned/func_081e8c34__081e8c34.c",
+  "blocks": "99/99",
+  "std": "PASS",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 22,
+   "fail": null
+  }
+ }
+}
