@@ -2,8 +2,8 @@ import type { ByteTransport } from "./race";
 
 export const LOCAL_BRIDGE_URL = "ws://127.0.0.1:47321";
 // Studio releases can ship without a Bridge. Update the asset and digest together.
-const BRIDGE_DOWNLOAD = "https://github.com/airpodsreplicas/airreps-studio/releases/download/v1.12.3/airreps-macos-bridge";
-const BRIDGE_SHA256 = "f90675be407fa29122bd21a2d54e5145fd433e4bc54c0103f38e5aececabc11c";
+const BRIDGE_DOWNLOAD = "https://github.com/airpodsreplicas/airreps-studio/releases/download/v1.14.1/airreps-macos-bridge";
+const BRIDGE_SHA256 = "8f8a04483526fa8aa892102e4a8a9694028a857f5e1fbf5885e0fc8b576d6e8d";
 export const LOCAL_BRIDGE_INSTALL_CMD =
   `(bridge=$(mktemp -t airreps-macos-bridge.XXXXXXXX) && trap 'rm -f "$bridge"' EXIT && ` +
   `curl -fsSL ${BRIDGE_DOWNLOAD} -o "$bridge" && ` +
