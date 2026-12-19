@@ -118,6 +118,12 @@ vdz.RELATIVIZE.add("0x082e2d50")
 # at 14/14 coverage (Task FE figures). Declared
 # per-record std cap, the Task DW mechanism.
 vdz.STD_CAPS["0x0827cd28"] = 300000
+# Task FI2: same cap-artefact class — at the default
+# 40000 cap the candidate does not return on std case 0
+# where the original completes; at cap 300000 the full
+# std corpus passes (128 cases). Declared so the figure
+# reproduces.
+vdz.STD_CAPS["0x082e1c4c"] = 300000
 
 # Task FI: mining for the records whose remaining
 # blocks sit behind loop-carried input relations the
@@ -8748,6 +8754,249 @@ HAND["0x08248a44"] = _cases_08248a44
 vdz.INDIRECT_CALL["0x08248a44"] = 0x0F000000
 vdz.BUILDERS["0x08248a44"] = _builder(
     "0x08248a44", vdz.BUILDERS.get("0x08248a44"))
+
+
+# Task FI2: 0x08248a44 second campaign — FH's remaining 18
+# blocks. Arm map read off the disassembly (RESULTS-FI
+# section 4): the first loop counts records whose flag
+# byte (record byte 7, read at [r5+8]) == 1 into r7; FH's
+# formed records carried 0x77 there, so every r7 arm was
+# starved. Cases below form flag-1 records.
+#   N1: count 3 flag-1, a1 = 0 -> r7 == 3 takes the
+#       0x08248ab2 rebuild arm; the getter's SECOND call
+#       is modelled to a second formed table T2 (count 2,
+#       first record flag 0) -> ac6/aca/ace/ad8 with
+#       r4 == 0 -> b08 -> b26 (ext_08309830 modelled
+#       nonzero).
+#   N2: same entry; T2's first record flag 1, second 0
+#       -> baa (r4 becomes 1) -> ad8 -> exit.
+#   N3: count 4 flag-1, a1 = 1 -> r7 == 4: bb2, then
+#       ext_0821a760 modelled nonzero (be4 path) -> c12
+#       -> c16.
+#   N4: count 2 flag-1, a1 = 1, ext_0821a760 -> 0: bde;
+#       second loop with the validator modelled 1 and
+#       the indirect callback modelled to return 0 ->
+#       cbc; tail scan then takes dd6 and, a1 != 0, de2.
+#   N5: count 2 flag-1, a1 = 0, ext_0821a760 -> 0: bde;
+#       tail scan takes dd6 and, a1 == 0, de8.
+# The remaining uncovered blocks are PROVEN DEAD
+# (dead-arm gate, invariants in the staged source
+# header). 0x08248bde (the count == 2 arm at
+# 0x08248bda) needs r4 == 2 there, but the entry
+# sequence routes every count <= 2 to the 0x08248b52
+# log exit (cmp r4, #2 / bls at 0x08248a7e) whenever
+# the getter's return is nonzero — and the getter
+# returns the constant table address 0x142347f1
+# (RESULTS-FE section 1 caller evidence), so the
+# only in-model alternative (getter == 0) contradicts
+# the recorded evidence; on every formed path
+# r4 in {3, 4} at 0x08248bda.
+# 0x08248d0c/0x08248d10 need r3 == -1 at
+# 0x08248d08, but r3's only writers on every path there
+# are 0x08248d02 (0) and 0x08248d9e/0x08248d96 (r2, the
+# scan index in [1, count), count a byte) — never -1.
+# 0x08248d92 needs the tail scan to arrive with
+# r1 == 3 (r1 = byte [sp+0x5e]) and some record byte
+# [sp+0x69+0xb*i] == 3 with none smaller seen first;
+# byte [sp+0x69] is written only by the first loop's
+# fp store (2), 0x08248bde (count = 2), 0x08248c16 (1),
+# 0x08248c3c (2) and 0x08248c54 (2) — always <= 2 < 3,
+# so the first scan step always drops r1 below 3 (or
+# r1 < 3 from the start) and the r1 == 3 guard at
+# 0x08248d8e can never hold together with r5 == 3.
+def _cases_08248a44_fi2():
+    S = ae2.VMA_SCRATCH
+    T = 0x142347F1
+    T2 = 0x14234900
+    CB = 0x1423ADD8
+    cbpoke = struct.pack("<I", 0x0F000001) + b"\x00" * 24
+    R1 = bytes([0x21, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66,
+                0x01])
+    RA = bytes([0x31, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66,
+                0x00])
+    RB = bytes([0x32, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66,
+                0x01])
+
+    def mk(seed, a1, tbl, cm, t2=None):
+        pokes = {T: tbl, CB: cbpoke}
+        if t2 is not None:
+            pokes[T2] = t2
+        return vdw._case(vdw._regs(0, a1, 0, 0), seed=seed,
+                         pokes=pokes, call_model=cm)
+
+    base = {0x081FDB00: [0], 0x083056A8: [1]}
+    return [
+        mk(74860, 0, bytes([3]) + R1 * 3,
+           {**base, 0x08221600: [T, T2],
+            0x08309830: [S + 0x9000]},
+           t2=bytes([2]) + RA + RB),
+        mk(74861, 0, bytes([3]) + R1 * 3,
+           {**base, 0x08221600: [T, T2],
+            0x08309830: [S + 0x9000]},
+           t2=bytes([2]) + RB + RA),
+        mk(74862, 1, bytes([4]) + R1 * 4,
+           {**base, 0x08221600: [T],
+            0x0821A760: [S + 0x5000],
+            "indirect_call": [0]}),
+        mk(74863, 1, bytes([2]) + R1 * 2,
+           {**base, 0x08221600: [T], 0x0821A760: [0],
+            "indirect_call": [0]}),
+        mk(74864, 0, bytes([2]) + R1 * 2,
+           {**base, 0x08221600: [T], 0x0821A760: [0],
+            "indirect_call": [0]}),
+        # N6 (second round): count 2 exits at 0x08248b52
+        # (cmp r4, #2 / bls at entry), so the tail arms
+        # need count >= 3; flags [1, 1, 0] keep r7 = 2
+        # (a1 = 0 with r7 == 3 would divert into the
+        # rebuild arm), ext_0821a760 -> 0, and the tail
+        # scan's argmin lands on record 1 (flag 1) ->
+        # dd6, then a1 == 0 -> de8.
+        mk(74865, 0, bytes([3]) + R1 + R1 + RA,
+           {**base, 0x08221600: [T], 0x0821A760: [0],
+            "indirect_call": [0]}),
+    ]
+
+
+_fh_8a44 = HAND["0x08248a44"]
+HAND["0x08248a44"] = lambda: _fh_8a44() + _cases_08248a44_fi2()
+
+
+# Task FI2: 0x082e2d50's last 3 blocks (0x082e2eca,
+# 0x082e2ef8, 0x082e2f00 — RESULTS-FI section 3) sit in
+# the second loop behind two callee-shaped gates: the
+# bls at 0x082e2ec0 compares ldrh[r4+2] + r6 against
+# [sp+0x40], a word only ext_0830a240 writes (through
+# its r2 out-pointer); under the plain abstraction it
+# stays 0 and the branch is never taken. Formed case:
+# ext_0830a240 modelled with a writes spec storing
+# 0x1000 through r2 (any value >= r6 lands the bls;
+# the entry sequence with ldrh[B+0x14] = 1 stores
+# 0x4e2 over the table word [E+0x1658], giving r6 = 5
+# before the pool-halfword clamp), ldrh[B+2] = 0, and
+# ext_0830a310 modelled to return 247 — the value a
+# trace probe of the original under this exact formed
+# case (seed 75001, so the demand-seeded table words
+# are the case's own) shows satisfying the
+# (r0 - r4) <= fp gate at 0x082e2efe and reaching
+# 0x082e2f00. B is the entry struct (r5 = r0 +
+# ldrh[r0]); byte[B-2] = 5 pins the table index
+# r8 = 0.
+def _cases_082e2d50_fi2():
+    S = ae2.VMA_SCRATCH
+
+    def W(v):
+        return struct.pack("<I", v)
+
+    scr = vdw.scr_with(
+        vdw.H(0x2000, 0x100), vdw.B(0x20FE, 5),
+        vdw.B(0x2101, 2), vdw.H(0x2102, 0),
+        vdw.H(0x2110, 0x40), vdw.H(0x210E, 0x20),
+        vdw.H(0x2114, 1))
+    return [vdw._case(
+        vdw._regs(S + 0x2000, 0, 0, 0), seed=75001,
+        scratch=scr,
+        call_model={0x0830A240: [{"writes": [(2, 0, W(0x1000))],
+                                  "ret": 0}],
+                    0x0830A310: [247]})]
+
+
+HAND["0x082e2d50"] = _cases_082e2d50_fi2
+vdz.BUILDERS["0x082e2d50"] = _builder(
+    "0x082e2d50", vdz.BUILDERS.get("0x082e2d50"))
+
+
+# Task FI2: 0x082e6b84's last block (0x082e6c56) is the
+# |s17| >= 0.5 arm of a correlation/regression tail:
+# s17 is the ratio formed at 0x082e6bfe from sums over
+# the two entry arrays (r1, r2; count = r0). The seeded
+# corpora never drew a ratio that large. Formed cases:
+# perfectly correlated pairs (ratio exactly 1 and 2 in
+# exact arithmetic), which land in the arm on either
+# entry (bge at 0x082e6c46 or the bhi fall-through at
+# 0x082e6c54).
+def _cases_082e6b84_fi2():
+    S = ae2.VMA_SCRATCH
+
+    def mk(seed, y1):
+        scr = vdw.scr_with(
+            vdw.W(0x3000, 0), vdw.W(0x3004, 1),
+            vdw.W(0x3800, 0), vdw.W(0x3804, y1))
+        return vdw._case(vdw._regs(2, S + 0x3000,
+                                   S + 0x3800, 0),
+                         seed=seed, scratch=scr)
+
+    return [mk(75011, 1), mk(75012, 2)]
+
+
+HAND["0x082e6b84"] = _cases_082e6b84_fi2
+vdz.BUILDERS["0x082e6b84"] = _builder(
+    "0x082e6b84", vdz.BUILDERS.get("0x082e6b84"))
+
+
+# Task FI2: 0x08344e98's last 4 blocks. The record runs
+# under the ENV_MODEL declaration for ext_08366a38 (see
+# verify_dz.py); the bespoke cases carry the same model
+# themselves. Case A takes the [cell6] == 0 arm at
+# 0x08344f00 (block 0x08344f38) by poking the cell (the
+# literal at 0x0834519c) to 0. Case B takes the two
+# callee-zero arms (ext_08366008 -> 0 at 0x08344f62,
+# ext_083663e8 -> 0 at 0x08344f6c) and the [cell4] <=
+# 0x64 arm at 0x08345076 (block 0x0834517a) with the
+# accumulator cells (literals at 0x083451a4 / 0x083451a8
+# / 0x083451e4) poked to 0. Both cases verified against
+# the original's trace before registration (Task FI2
+# probe: A hits f38; B hits f62, f6c, 517a).
+def _cases_08344e98_fi2():
+    def lw(a):
+        return struct.unpack(
+            "<I", vdz.IMG[a - vdz.cprobe.FLASH_OF_RAW0:
+                          a - vdz.cprobe.FLASH_OF_RAW0 + 4])[0]
+
+    cell6 = lw(0x0834519C)
+    cell4 = lw(0x083451A4)
+    poolb = lw(0x083451A8)
+    sb = lw(0x083451E4)
+    Z = struct.pack("<I", 0)
+    a = vdw._case(
+        vdw._regs(0x100, 0, 0, 0), seed=75021,
+        pokes={cell6: Z},
+        call_model={0x08366A38: [0, 0], 0x083666A8: [0]})
+    b = vdw._case(
+        vdw._regs(0x100, 0, 0, 0), seed=75022,
+        pokes={cell6: struct.pack("<I", 1), cell4: Z,
+               poolb: Z, sb: Z * 2},
+        call_model={0x08366A38: [0, 0], 0x083666A8: [1],
+                    0x08366008: [0], 0x083663E8: [0]})
+    return [a, b]
+
+
+HAND["0x08344e98"] = _cases_08344e98_fi2
+vdz.BUILDERS["0x08344e98"] = _builder(
+    "0x08344e98", vdz.BUILDERS.get("0x08344e98"))
+
+
+# Task FI2: 0x082f3308 / 0x082f359c (twins) — the last
+# 2 blocks of each sit behind cmp r5, #0 / bne at
+# +0x18, where r5 is the fifth (stack-passed) argument
+# loaded from [sp, #0x80]; the runner's entry stack is
+# zero-seeded, so every seeded case takes the r5 == 0
+# arm. One bespoke case pokes the entry-stack word
+# (VMA_STACK + 0x8000) to 3. Verified against the
+# original's trace before registration (Task FI2 probe:
+# both missing blocks hit on both records).
+def _cases_stack_arg_fi2():
+    return [vdw._case(
+        vdw._regs(0x100000, 0x101000, 0x102000, 3),
+        seed=75031,
+        pokes={ae2.VMA_STACK + 0x8000: struct.pack("<I", 3)})]
+
+
+HAND["0x082f3308"] = _cases_stack_arg_fi2
+vdz.BUILDERS["0x082f3308"] = _builder(
+    "0x082f3308", vdz.BUILDERS.get("0x082f3308"))
+HAND["0x082f359c"] = _cases_stack_arg_fi2
+vdz.BUILDERS["0x082f359c"] = _builder(
+    "0x082f359c", vdz.BUILDERS.get("0x082f359c"))
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":

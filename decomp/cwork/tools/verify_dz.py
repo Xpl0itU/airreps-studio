@@ -81,6 +81,34 @@ ENV_MODEL = {
                       "abs_writes": [(G_081D9428 + 0x108,
                                       b"\x00" * 8)]}],
     },
+    # Task FI2: 0x08279c4c's only loop (0x08279c5e) exits
+    # iff ext_08282d38 returns 0; under the pure callee
+    # abstraction the return register keeps its entry
+    # value (the ldrh at [r5+4] ORred with 0x14000000 —
+    # never 0), so the original completes on no seeded
+    # std input (FH: 0/128 comparable, generic corpora
+    # 74+32 zero-failure at 4/4 blocks). The model is
+    # the DZ environment shape: the callee answers
+    # nonzero once (the loop body executes) then 0
+    # (the loop exits), identically for both sides.
+    "0x08279c4c": {
+        0x08282D38: [{"ret": 1}, {"ret": 0}],
+    },
+    # Task FI2: 0x08344e98 gates on ext_08366a38 twice
+    # (r0 = 0x17, then 0x1a on the zero branch). Under
+    # the pure abstraction both calls keep r0 nonzero,
+    # so every std input takes the 0x08344ea8 arm, which
+    # executes wfi — the core waits for an interrupt the
+    # runner never raises and the run hits the cap
+    # (probe, Task FI2: no model -> did not return;
+    # model [0, 0] -> completes; [1, 0] -> still the
+    # wfi arm). The zero answer is the environment's
+    # idle case (no event pending), and it routes the
+    # function down its non-waiting arm, identically
+    # for both sides.
+    "0x08344e98": {
+        0x08366A38: [{"ret": 0}, {"ret": 0}],
+    },
 }
 
 # Task DZ: the second completion-class shape — a delay loop
