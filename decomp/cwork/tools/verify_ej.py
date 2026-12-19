@@ -9162,6 +9162,243 @@ HAND["0x08213c24"] = _cases_08213c24_fj
 vdz.BUILDERS["0x08213c24"] = _builder(
     "0x08213c24", vdz.BUILDERS.get("0x08213c24"))
 
+
+# Task FL: 0x0829faa4's last 8 blocks (FJ: chains PASS
+# clean at 47/55; the blocks are callee-result arms and
+# the r8 release cluster). Entry formation (all cases):
+# r0 = scratch struct with ldrh[r0] = L = 0x40 (r7
+# becomes r0 + L), type byte [r0 + L - 3] = 1, byte
+# [r0 + L + 1] = 1 (passes the 0x0829fb26 gate), and
+# ext_082d0ab0 modelled to 0x11111111 with the compared
+# global word [0x14242dcc + 0x38] (r4 = 0x14242dcc, pool
+# literal at 0x0829fcb8) poked to the same value, so the
+# 0x0829fad6 consistency check passes. Cases:
+# A: ext_082abe38 -> 0 covers the release arm
+#    0x0829fb1c + the shared exit block 0x0829fb20.
+# B: ext_082acbf2 -> 0 covers the assert arm 0x0829fb3a.
+# C: byte [r0 + L + 4] = 5 enters the 0x0829fb54 loop;
+#    ext_082acc18 -> 0 covers the assert arm 0x0829fb62.
+# D/E: the r8 cluster. Pokes set the flag byte at
+#    0x142423d1 (pool literal at 0x0829fcd0 -> byte +1)
+#    to 0x02, taking the 0x0829fc44 arm where
+#    ext_0829b5b2 (r2 = 3) returns 0x44444444 into r8,
+#    and form the 0x0829fc6c gate chain: [0x14242dcc] =
+#    P1, [P1 + 0x64] = P2, byte [P2 + 0x260] = 1.
+#    D: ext_0829b5b2 (r2 = 2) -> 0 covers 0x0829fcac.
+#    E: ext_0829b5b2 (r2 = 2) -> 0x55555555 and
+#    ext_08309bb0 -> 0 covers 0x0829fc94 + 0x0829fc9a +
+#    0x0829fca0 (+ 0x0829fb20 again).
+def _cases_0829faa4_fl():
+    S = ae2.VMA_SCRATCH
+
+    def W(v):
+        return struct.pack("<I", v)
+
+    base_cm = {0x082D0AB0: [0x11111111],
+               0x082ABDB2: [0x22222222],
+               0x082ABE38: [0x33333333],
+               0x082ACBF2: [S + 0x2000]}
+    cluster_pokes = {0x142423D1: b"\x02",
+                     0x14242DCC: W(S + 0x3000),
+                     S + 0x3064: W(S + 0x3100),
+                     S + 0x3360: b"\x01"}
+
+    def mk(seed, cm_extra, pokes_extra=None, b144=0):
+        scr = vdw.scr_with(
+            vdw.H(0x100, 0x40), vdw.B(0x13D, 1),
+            vdw.B(0x141, 1), vdw.B(0x144, b144),
+            vdw.H(0x2000, 0x10))
+        cm = dict(base_cm)
+        cm.update(cm_extra)
+        pokes = {0x14242E04: W(0x11111111)}
+        if pokes_extra:
+            pokes.update(pokes_extra)
+        return vdw._case(vdw._regs(S + 0x100, 0, 0, 0),
+                         seed=seed, scratch=scr,
+                         pokes=pokes, call_model=cm)
+
+    return [
+        mk(75201, {0x082ABE38: [0]}),
+        mk(75202, {0x082ACBF2: [0]}),
+        mk(75203, {0x082ACC18: [0]}, b144=5),
+        mk(75204, {0x0829B5B2: [0x44444444, 0]},
+           pokes_extra=cluster_pokes),
+        mk(75205, {0x0829B5B2: [0x44444444, 0x55555555],
+                   0x08309BB0: [0]},
+           pokes_extra=cluster_pokes),
+    ]
+
+
+HAND["0x0829faa4"] = _cases_0829faa4_fl
+vdz.BUILDERS["0x0829faa4"] = _builder(
+    "0x0829faa4", vdz.BUILDERS.get("0x0829faa4"))
+
+
+# Task FL: 0x0826e178's last 3 blocks (FI2: completion
+# class, 9/12; the record runs under the ENV_MODEL
+# declaration in verify_dz.py). Bespoke cases carry
+# their own models (bespoke does not inherit ENV_MODEL):
+# A: the enumeration returns 0 entries and the closing
+#    status query ext_0826dfa0 answers 1 -> the
+#    0x0826e1ec early-return arm.
+# B: the enumeration writes one entry 0xFFFFFFDD (the
+#    -0x23 sentinel) and returns 1 -> the 0x0826e1d0
+#    arm (ext_0826e0f8 is called there with r0 = 0, the
+#    restored [sp+4], so r6 stays 0 on this path).
+# C: one entry 0x0000FF00 and count 1 -> ext_0826e0f8
+#    is called with r0 = word + 0x23 = 0xFF23 and its
+#    unmodelled return accumulates r6 = 0xFF23 > 0xff,
+#    so the closing query's 0 answer takes the
+#    0x0826e1ae overflow arm.
+def _cases_0826e178_fl():
+    def W(v):
+        return struct.pack("<I", v)
+
+    return [
+        vdw._case(vdw._regs(0, 0, 0, 0), seed=75211,
+                  call_model={0x082757A0: [0],
+                              0x0826DFA0: [1]}),
+        vdw._case(vdw._regs(0, 0, 0, 0), seed=75212,
+                  call_model={
+                      0x082757A0: [{"writes": [(0, 0,
+                                                W(0xFFFFFFDD))],
+                                    "ret": 1}],
+                      0x0826DFA0: [0]}),
+        vdw._case(vdw._regs(0, 0, 0, 0), seed=75213,
+                  call_model={
+                      0x082757A0: [{"writes": [(0, 0,
+                                                W(0x0000FF00))],
+                                    "ret": 1}],
+                      0x0826DFA0: [0]}),
+    ]
+
+
+HAND["0x0826e178"] = _cases_0826e178_fl
+vdz.BUILDERS["0x0826e178"] = _builder(
+    "0x0826e178", vdz.BUILDERS.get("0x0826e178"))
+
+
+# Task FL: steering-synthesis cases for the coverage
+# grind live in synth-fl/ and join every record's chain
+# through _synth_cases, like synth-ei / synth-eg /
+# synth-ep before them.
+SYNTH_DIRS.append(DECOMP / "cwork" / "synth-fl")
+
+# Task FL: 0x082dbc14 had no bespoke builder registered
+# (only its SAVED_SLOT declaration), so its synth-fl
+# cases could not join the chain; register the builder.
+vdz.BUILDERS["0x082dbc14"] = _builder(
+    "0x082dbc14", vdz.BUILDERS.get("0x082dbc14"))
+
+
+def _builder_fl(addr_s, prev, extra):
+    """Task FL: append extra formed cases to a record's
+    existing builder (which already joins the synth and
+    HAND corpora) without duplicating them."""
+    def build():
+        cases = prev() if prev is not None else []
+        return cases + extra()
+    return build
+
+
+# Task FL: 0x08213c24's remaining 28 blocks (FJ + synth
+# stand at 46/74): the 0x08213da2 alternate flow and the
+# type-0x40 tail. Entry struct at S+0x100: [r0] = key
+# pointer, byte [r0+4] = type, [r0+8] = A, [r0+0xc] = B
+# (r7), byte [r0+0x11] = 0. r5 is ext_08213258's return.
+# Type 0x20 cases:
+#  a1: [A+4] != 0, ext_08211584 != 0, r5 = 0 ->
+#      0x08213da2 + 0x08213dbe (ext_0820eac0 modelled).
+#  b1: [A+4] = 0, [A+0x10] != 0, ext_0821480c != 0,
+#      r5 != 0 with [r5+0x10] != 0, byte [B+8] = 1,
+#      byte [B+0xa] = 0x80 -> 0x08213dde, df6, e00, e10,
+#      e1e, e24, e52, e58.
+#  b2: same entry, r5 = 0 -> e78 + e92 (ext_0820eac0
+#      modelled nonzero).
+#  b3: same, ext_0820eac0 -> 0 -> e84 + e92.
+#  b4: [A+4] = 0, [A+0x10] = 0, B != 0 -> ea8 + eae.
+# Type 0x40 cases (r4 = ext_082114b8's return, r6 =
+# ext_08214e18's return, r8 = ext_081fdaf8's return):
+#  g1: ext_081fcb20 -> [0, nonzero] -> f34 + f4a.
+#  g2: r5 != 0, r4 != 0, [r4+0xa4] != 0 -> f52, f56,
+#      f5c, f60, f72, f7a.
+#  g3: r5 != 0, r4 = 0 -> f52 + fe4.
+#  g4: r5 != 0, r4 = 0, r6 != 0 with [r6+0xc] = 0,
+#      ext_0820eac0 -> 0 -> fec + ff8.
+#  g5: same as g4 with ext_0820eac0 != 0 -> fec + f006.
+def _cases_08213c24_fl():
+    S = ae2.VMA_SCRATCH
+
+    def t20(seed, a4, a10, cm):
+        scr = vdw.scr_with(
+            vdw.W(0x100, S + 0x3000), vdw.B(0x104, 0x20),
+            vdw.W(0x108, S + 0x2000), vdw.W(0x10C, S + 0x2200),
+            vdw.B(0x111, 0),
+            vdw.W(0x2004, a4), vdw.W(0x2010, a10),
+            vdw.W(0x2500 + 0x10, S + 0x2600),
+            vdw.B(0x2208, 1), vdw.B(0x220A, 0x81))
+        return vdw._case(vdw._regs(S + 0x100, 0, 0, 0),
+                         seed=seed, scratch=scr, call_model=cm)
+
+    def t40(seed, cm):
+        scr = vdw.scr_with(
+            vdw.W(0x100, S + 0x3000), vdw.B(0x104, 0x40),
+            vdw.W(0x108, S + 0x2000), vdw.W(0x10C, S + 0x2200),
+            vdw.B(0x111, 0),
+            vdw.W(0x27A4, S + 0x2900))
+        return vdw._case(vdw._regs(S + 0x100, 0, 0, 0),
+                         seed=seed, scratch=scr, call_model=cm)
+
+    return [
+        t20(75401, S + 0x2100, 0,
+            {0x08213258: [0], 0x08211584: [S + 0x2900],
+             0x0820EAC0: [S + 0x2300]}),
+        t20(75402, 0, S + 0x2100,
+            {0x08213258: [S + 0x2500], 0x0821480C: [S + 0x2400]}),
+        t20(75403, 0, S + 0x2100,
+            {0x08213258: [0], 0x0821480C: [S + 0x2400],
+             0x0820EAC0: [S + 0x2300]}),
+        t20(75404, 0, S + 0x2100,
+            {0x08213258: [0], 0x0821480C: [S + 0x2400],
+             0x0820EAC0: [0]}),
+        t20(75405, 0, 0, {0x08213258: [0]}),
+        t20(75411, 0, S + 0x2100,
+            {0x08213258: [0], 0x0821480C: [0]}),
+        t40(75406, {0x081FCB20: [0, 1]}),
+        t40(75407, {0x08213258: [S + 0x2500],
+                    0x082114B8: [S + 0x2700]}),
+        t40(75408, {0x08213258: [S + 0x2500],
+                    0x082114B8: [0]}),
+        t40(75409, {0x08213258: [S + 0x2500],
+                    0x082114B8: [0],
+                    0x08214E18: [S + 0x2800],
+                    0x0820EAC0: [0]}),
+        t40(75410, {0x08213258: [S + 0x2500],
+                    0x082114B8: [0],
+                    0x08214E18: [S + 0x2800],
+                    0x0820EAC0: [S + 0x2300]}),
+    ]
+
+
+vdz.BUILDERS["0x08213c24"] = _builder_fl(
+    "0x08213c24", vdz.BUILDERS.get("0x08213c24"),
+    _cases_08213c24_fl)
+
+
+# Task FL: the bulk coverage-partial records below have
+# no bespoke builder registered either, so their synth
+# corpora (synth-ei/eg/ep/fl) never joined their chains;
+# register plain builders so the directed corpora apply.
+for _fl_addr in ("0x08300e80", "0x081ddda8", "0x0826e2f8",
+                 "0x081dd0dc", "0x082e31bc", "0x082ee690",
+                 "0x082dfdf4", "0x082686a4", "0x08243740",
+                 "0x08246a90", "0x082e6e60", "0x08302c6c",
+                 "0x08350bb4", "0x082c61cc", "0x082c5dec",
+                 "0x08228fa4", "0x082eedec", "0x082429cc",
+                 "0x082f2278"):
+    if _fl_addr not in vdz.BUILDERS:
+        vdz.BUILDERS[_fl_addr] = _builder(_fl_addr, None)
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         sc = None

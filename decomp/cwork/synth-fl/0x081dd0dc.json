@@ -1,0 +1,68 @@
+{
+ "address": "0x081dd0dc",
+ "span": 638,
+ "lo": null,
+ "targets": {
+  "0x081dd196": {
+   "status": "unsolved",
+   "notes": [
+    "combination space exhausted; last divergence at 0x081dd192",
+    "combination space exhausted; last divergence at 0x081dd192",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); argument r1; callee return (target 0x81db7f0, site 0x81dd18a)"
+   ],
+   "cases": []
+  },
+  "0x081dd1b6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); argument r1; callee return (target 0x81db7f0, site 0x81dd18a)"
+   ],
+   "cases": []
+  },
+  "0x081dd1be": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "edge 0x081dd196: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); argument r1; callee return (target 0x81db7f0, site 0x81dd18a)"
+   ],
+   "cases": []
+  },
+  "0x081dd322": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); argument r1; callee return (target 0x81db7f0, site 0x81dd18a)"
+   ],
+   "cases": []
+  },
+  "0x081dd350": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x081dd322: provenance unk not steerable",
+    "edge 0x081dd322: provenance unk not steerable",
+    "edge 0x081dd322: provenance unk not steerable",
+    "edge 0x081dd322: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); argument r1; callee return (target 0x81db7f0, site 0x81dd18a)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 199
+}

@@ -109,6 +109,25 @@ ENV_MODEL = {
     "0x08344e98": {
         0x08366A38: [{"ret": 0}, {"ret": 0}],
     },
+    # Task FL: 0x0826e178 (completion class, FI2: the
+    # original completes on 0/128 seeded std inputs).
+    # ext_082757a0(buf, 4) fills the caller's 4-word id
+    # array and returns the count; under the pure
+    # abstraction the count is the entry r0 (an arbitrary
+    # seeded value), so the processing loop at
+    # 0x0826e1a0 runs far past the 4 formed entries over
+    # unformed stack and never reaches its exit. The
+    # model is the environment's ordinary answer: the
+    # enumeration returns 2 entries (the array stays
+    # zero-filled from the entry memset, so both take
+    # the [r4] == 0 arm), and the closing status query
+    # ext_0826dfa0 returns 0 (nothing pending), taking
+    # the normal exit at 0x0826e1aa. Identical for both
+    # sides.
+    "0x0826e178": {
+        0x082757A0: [{"ret": 2}],
+        0x0826DFA0: [{"ret": 0}],
+    },
 }
 
 # Task DZ: the second completion-class shape — a delay loop

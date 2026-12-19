@@ -1,0 +1,138 @@
+{
+ "address": "0x08246a90",
+ "span": 530,
+ "lo": null,
+ "targets": {
+  "0x08246b66": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable; edge 0x08246b44: no satisfying assignment",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable; edge 0x08246b44: no satisfying assignment",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content at 0x1423a6c8 (pokeable); memory content at 0x1423a6a1 (pokeable); constant-folded condition; memory content at 0x1423a5f6 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246bb2": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08246bd0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0)"
+   ],
+   "cases": []
+  },
+  "0x08246bd6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0)"
+   ],
+   "cases": []
+  },
+  "0x08246bda": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0)"
+   ],
+   "cases": []
+  },
+  "0x08246be0": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0)"
+   ],
+   "cases": []
+  },
+  "0x08246be4": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0)"
+   ],
+   "cases": []
+  },
+  "0x08246c46": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x08246c4c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0); constant-folded condition; memory content at 0x1423a58e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246c62": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246c4c: reg-reg comparison solved by fixing one side",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246c4c: reg-reg comparison solved by fixing one side",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0); constant-folded condition; memory content at 0x1423a58e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246c6c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246c4c: reg-reg comparison solved by fixing one side; edge 0x08246c62: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246c4c: reg-reg comparison solved by fixing one side; edge 0x08246c62: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0); constant-folded condition; memory content at 0x1423a58e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246c76": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246c4c: reg-reg comparison solved by fixing one side; edge 0x08246c62: provenance unk not steerable; edge 0x08246c6c: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246bda: no satisfying assignment; edge 0x08246be0: provenance unk not steerable; edge 0x08246be4: provenance unk not steerable; edge 0x08246be4: comparison against a non-constant register (reg-reg) \u2014 not directly solvable; edge 0x08246c4c: reg-reg comparison solved by fixing one side; edge 0x08246c62: provenance unk not steerable; edge 0x08246c6c: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content (seeded, address not constant); callee return (target 0x824709c, site 0x8246ac0); callee return (target 0x824709c, site 0x8246ab0); constant-folded condition; memory content at 0x1423a58e (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x08246c92": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b0e: provenance unk not steerable; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246b0e: provenance unk not steerable; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246b1a: provenance unk not steerable",
+    "edge 0x08246a90: no satisfying assignment; edge 0x08246b7e: provenance unk not steerable; edge 0x08246b7e: reg-reg comparison solved by fixing one side; edge 0x08246bb2: provenance unk not steerable; edge 0x08246bd0: no satisfying assignment; edge 0x08246b1a: provenance unk not steerable",
+    "fallback (CA tag provenance): unknown provenance; memory content at 0x1423a6c8 (pokeable); memory content at 0x1423a6a1 (pokeable); constant-folded condition; memory content at 0x1423a6ba (pokeable); memory content at 0x1423a6bb (pokeable); memory content at 0x1423a5ce (pokeable)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 117
+}

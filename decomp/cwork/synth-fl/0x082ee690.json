@@ -1,0 +1,294 @@
+{
+ "address": "0x082ee690",
+ "span": 766,
+ "lo": null,
+ "targets": {
+  "0x082ee6b8": {
+   "status": "solved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "solved by valid-object seed (cl2/seq)"
+   ],
+   "cases": [
+    91050
+   ]
+  },
+  "0x082ee7a2": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment",
+    "solved by valid-object seed (cl2/seq)"
+   ],
+   "cases": [
+    91052
+   ]
+  },
+  "0x082ee84c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082ee852": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082ee864": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082ee866": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082ee86e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee83c: provenance unk not steerable; edge 0x082ee84c: provenance unk not steerable",
+    "fallback (CA tag provenance): memory content (seeded, address not constant); constant-folded condition"
+   ],
+   "cases": []
+  },
+  "0x082ee98a": {
+   "status": "solved",
+   "notes": [
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable",
+    "edge 0x082ee6be: no satisfying assignment; edge 0x082ee7d0: provenance unk not steerable",
+    "solved by valid-object seed (cl2/seq)"
+   ],
+   "cases": [
+    91099
+   ]
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805306624,
+    805355520,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91050,
+   "zero_ram": false,
+   "pokes": {
+    "0x142466ac": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+    "0x20007f50": "9bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e20c00030f71c41668bb0d5fa60c00030b3d8fd22a0c00030c0c000306f94b9de03284d7297bce1062b50759abfe4092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a40c0003033587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d9280c000304b7095badf04294e7398bde2072c5176",
+    "0x3000c000": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186"
+   },
+   "call_model": null,
+   "target_block": "0x082ee6b8",
+   "condition_chain": [
+    {
+     "method": "valid-object-seed",
+     "chain_len": 2,
+     "fill": "seq"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 1)",
+     "value": 805355520
+    }
+   ],
+   "hit_blocks": [
+    "0x082ee690",
+    "0x082ee6b8",
+    "0x082ee6be",
+    "0x082ee76e",
+    "0x082ee774",
+    "0x082ee78a",
+    "0x082ee7a2",
+    "0x082ee7a4",
+    "0x082ee802",
+    "0x082ee816",
+    "0x082ee81a",
+    "0x082ee876",
+    "0x082ee8e6",
+    "0x082ee98a"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805355520,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91052,
+   "zero_ram": false,
+   "pokes": {
+    "0x142466ac": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+    "0x20007f50": "9bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e20c00030f71c41668bb0d5fa60c00030b3d8fd22a0c00030c0c000306f94b9de03284d7297bce1062b50759abfe4092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a40c0003033587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d9280c000304b7095badf04294e7398bde2072c5176",
+    "0x3000c000": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186"
+   },
+   "call_model": null,
+   "target_block": "0x082ee7a2",
+   "condition_chain": [
+    {
+     "method": "valid-object-seed",
+     "chain_len": 2,
+     "fill": "seq"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 1)",
+     "value": 805355520
+    }
+   ],
+   "hit_blocks": [
+    "0x082ee690",
+    "0x082ee6b8",
+    "0x082ee6be",
+    "0x082ee76e",
+    "0x082ee774",
+    "0x082ee78a",
+    "0x082ee7a2",
+    "0x082ee7a4",
+    "0x082ee802",
+    "0x082ee816",
+    "0x082ee81a",
+    "0x082ee876",
+    "0x082ee8e6",
+    "0x082ee98a"
+   ]
+  },
+  {
+   "regs": [
+    805306624,
+    805355520,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91099,
+   "zero_ram": false,
+   "pokes": {
+    "0x142466ac": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+    "0x20007f50": "9bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e20c00030f71c41668bb0d5fa60c00030b3d8fd22a0c00030c0c000306f94b9de03284d7297bce1062b50759abfe4092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a40c0003033587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d9280c000304b7095badf04294e7398bde2072c5176",
+    "0x3000c000": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c61860b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186"
+   },
+   "call_model": null,
+   "target_block": "0x082ee98a",
+   "condition_chain": [
+    {
+     "method": "valid-object-seed",
+     "chain_len": 2,
+     "fill": "seq"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('arg', 1)",
+     "value": 805355520
+    }
+   ],
+   "hit_blocks": [
+    "0x082ee690",
+    "0x082ee6b8",
+    "0x082ee6be",
+    "0x082ee76e",
+    "0x082ee774",
+    "0x082ee78a",
+    "0x082ee7a2",
+    "0x082ee7a4",
+    "0x082ee802",
+    "0x082ee816",
+    "0x082ee81a",
+    "0x082ee876",
+    "0x082ee8e6",
+    "0x082ee98a"
+   ]
+  }
+ ],
+ "confirming_runs": 99
+}

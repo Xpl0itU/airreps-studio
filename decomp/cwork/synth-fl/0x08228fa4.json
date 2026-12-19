@@ -1,0 +1,201 @@
+{
+ "address": "0x08228fa4",
+ "span": 1300,
+ "lo": null,
+ "targets": {
+  "0x08229138": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x0822913e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08229186": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable); memory content (seeded, address not constant); callee return (target 0x822ad20, site 0x822916a); memory content at 0x14235220 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082291ee": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082291fa": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082291fe": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0822924c": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0822927e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0822930c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x0822931c": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08229328": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable); memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x082293d8": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08229408": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08229446": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "edge 0x08229022: provenance unk not steerable; edge 0x08229038: provenance unk not steerable; edge 0x0822907a: provenance unk not steerable",
+    "fallback (CA tag provenance): callee return (target 0x8309830, site 0x8228fb0); argument r0; flags set outside analysed span; memory content at 0x1420a10b (pokeable); memory content at 0x142352ce (pokeable); memory content (seeded, address not constant); callee return (target 0x822ad20, site 0x822916a); callee return (target 0x8228c1c, site 0x82291ae)"
+   ],
+   "cases": []
+  },
+  "0x0822944c": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08229452": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08229458": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0822945e": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08229486": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x082294a8": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [],
+ "confirming_runs": 63
+}

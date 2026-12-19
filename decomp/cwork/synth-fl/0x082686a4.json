@@ -1,0 +1,203 @@
+{
+ "address": "0x082686a4",
+ "span": 3242,
+ "lo": null,
+ "targets": {
+  "0x08268ef6": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268754: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268754: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268754: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268754: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "fallback (CA tag provenance): flags set outside analysed span; memory content at 0x142412ac (pokeable); memory content (seeded, address not constant); callee return (target 0x826b74c, site 0x8268ed2); callee return (target 0x826b74c, site 0x8268eec)"
+   ],
+   "cases": []
+  },
+  "0x0826918c": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0826918e": {
+   "status": "unsolved",
+   "notes": [
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e6e: no satisfying assignment; edge 0x08268e80: provenance unk not steerable; edge 0x08268e8e: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e6e: no satisfying assignment; edge 0x08268e80: provenance unk not steerable; edge 0x08268e8e: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "fallback (CA tag provenance): flags set outside analysed span; memory content at 0x142412ac (pokeable); memory content at 0x14209798 (pokeable)"
+   ],
+   "cases": []
+  },
+  "0x082691b0": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08269202": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x08269214": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  },
+  "0x0826925a": {
+   "status": "solved",
+   "notes": [
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e58: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e6e: no satisfying assignment; edge 0x08268e80: provenance unk not steerable; edge 0x08268e8e: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "edge 0x08268722: provenance ptr not steerable; field of fixed address 0xe000ed00 (read-only range); edge 0x08268736: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268a68: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e52: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e6e: no satisfying assignment; edge 0x08268e80: provenance unk not steerable; edge 0x08268e8e: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable; edge 0x08268e9c: field of fixed address 0x4024404 (read-only range); provenance ptr not steerable",
+    "fallback (CA tag provenance): flags set outside analysed span; memory content at 0x142412c0 (pokeable)"
+   ],
+   "cases": [
+    91025
+   ]
+  },
+  "0x08269288": {
+   "status": "unsolved",
+   "notes": [
+    "no CFG path from entry"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805306624,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91025,
+   "zero_ram": false,
+   "pokes": {
+    "0x142412c0": "aaaaadde"
+   },
+   "call_model": null,
+   "target_block": "0x0826925a",
+   "condition_chain": [
+    {
+     "method": "ca-tag-provenance",
+     "label": "directed->0x826925a[0]",
+     "gating": "flags set outside analysed span; memory content at 0x142412c0 (pokeable)"
+    }
+   ],
+   "assignments": [
+    {
+     "channel": "('poke', 0x142412c0)",
+     "value": "aaaaadde"
+    }
+   ],
+   "hit_blocks": [
+    "0x082686a4",
+    "0x082686c0",
+    "0x08268722",
+    "0x08268736",
+    "0x0826875c",
+    "0x082687f6",
+    "0x08268930",
+    "0x08268a68",
+    "0x08268a70",
+    "0x08268a7e",
+    "0x08268a88",
+    "0x08268a98",
+    "0x08268ac6",
+    "0x08268acc",
+    "0x08268ad2",
+    "0x08268ad8",
+    "0x08268bc2",
+    "0x08268bcc",
+    "0x08268bd2",
+    "0x08268bdc",
+    "0x08268be2",
+    "0x08268c1a",
+    "0x08268df8",
+    "0x08268e28",
+    "0x08268e38",
+    "0x08268e52",
+    "0x08268e5e",
+    "0x08268e6e",
+    "0x08268e76",
+    "0x08268e80",
+    "0x08268e88",
+    "0x08268e8e",
+    "0x08268e96",
+    "0x08268e9c",
+    "0x08268ea4",
+    "0x08268eba",
+    "0x08268ec4",
+    "0x08268ede",
+    "0x08268ef8",
+    "0x08268f20",
+    "0x08268f48",
+    "0x08268f70",
+    "0x08268f98",
+    "0x08268f9c",
+    "0x08268fa8",
+    "0x08268fb8",
+    "0x08268fbc",
+    "0x08268fc2",
+    "0x08268fd2",
+    "0x08268fe4",
+    "0x0826907c",
+    "0x08269096",
+    "0x082690a4",
+    "0x082690bc",
+    "0x082690c6",
+    "0x082690cc",
+    "0x082690d8",
+    "0x082690e6",
+    "0x082690ee",
+    "0x0826910a",
+    "0x08269138",
+    "0x0826913a",
+    "0x08269144",
+    "0x0826914e",
+    "0x08269154",
+    "0x0826915a",
+    "0x08269164",
+    "0x08269182",
+    "0x08269248",
+    "0x0826925a",
+    "0x08269264"
+   ]
+  }
+ ],
+ "confirming_runs": 25
+}

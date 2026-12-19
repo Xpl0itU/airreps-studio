@@ -1,0 +1,1999 @@
+{
+ "address": "0x08213c24",
+ "span": 1072,
+ "lo": null,
+ "targets": {
+  "0x08213c78": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91001
+   ]
+  },
+  "0x08213c9a": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91002
+   ]
+  },
+  "0x08213cd4": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91004
+   ]
+  },
+  "0x08213cf4": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91005
+   ]
+  },
+  "0x08213d64": {
+   "status": "solved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path"
+   ],
+   "cases": [
+    91011
+   ]
+  },
+  "0x08213da2": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91012
+   ]
+  },
+  "0x08213db0": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91013
+   ]
+  },
+  "0x08213dbe": {
+   "status": "solved",
+   "notes": [],
+   "cases": [
+    91014
+   ]
+  },
+  "0x08213dd8": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08213dde": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08213de8": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0)"
+   ],
+   "cases": []
+  },
+  "0x08213df6": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0)"
+   ],
+   "cases": []
+  },
+  "0x08213dfa": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a)"
+   ],
+   "cases": []
+  },
+  "0x08213e00": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a)"
+   ],
+   "cases": []
+  },
+  "0x08213e10": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213e1e": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213e24": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213e52": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213e58": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213e78": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a)"
+   ],
+   "cases": []
+  },
+  "0x08213e84": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213e92": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x821480c, site 0x8213de0); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x820eac0, site 0x8213e7c)"
+   ],
+   "cases": []
+  },
+  "0x08213ea8": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08213eae": {
+   "status": "unsolved",
+   "notes": [
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "combination search hit the 24-iteration cap",
+    "combination search hit the 24-iteration cap",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "combination space exhausted; last divergence at 0x08213c6a",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant)"
+   ],
+   "cases": []
+  },
+  "0x08213f34": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e)"
+   ],
+   "cases": []
+  },
+  "0x08213f52": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a)"
+   ],
+   "cases": []
+  },
+  "0x08213f56": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a)"
+   ],
+   "cases": []
+  },
+  "0x08213f5c": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a)"
+   ],
+   "cases": []
+  },
+  "0x08213f60": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a)"
+   ],
+   "cases": []
+  },
+  "0x08213f6a": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a); callee return (target 0x8214e18, site 0x8213f3c)"
+   ],
+   "cases": []
+  },
+  "0x08213f76": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a)"
+   ],
+   "cases": []
+  },
+  "0x08213f7a": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a); callee return (target 0x8214e18, site 0x8213f3c)"
+   ],
+   "cases": []
+  },
+  "0x08213fe4": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a)"
+   ],
+   "cases": []
+  },
+  "0x08213fec": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a); callee return (target 0x8214e18, site 0x8213f3c)"
+   ],
+   "cases": []
+  },
+  "0x08213ff8": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a); callee return (target 0x8214e18, site 0x8213f3c); callee return (target 0x820eac0, site 0x8213ff0)"
+   ],
+   "cases": []
+  },
+  "0x08214006": {
+   "status": "unsolved",
+   "notes": [
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "edge 0x08213f6a: provenance ptr not steerable; provenance unk not steerable",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "channel-sharing propagation emptied an edge: no jointly consistent option set on this path",
+    "fallback (CA tag provenance): argument r0; memory content (seeded, address not constant); callee return (target 0x81fcb20, site 0x8213f2e); callee return (target 0x81fcb20, site 0x8213f44); callee return (target 0x8213258, site 0x8213c4a); callee return (target 0x82114b8, site 0x8213f1a); callee return (target 0x8214e18, site 0x8213f3c); callee return (target 0x820eac0, site 0x8213ff0)"
+   ],
+   "cases": []
+  }
+ },
+ "cases": [
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91001,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     805355968
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ]
+   },
+   "target_block": "0x08213c78",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c78",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213caa",
+    "0x08213ce4",
+    "0x08213cf4",
+    "0x08213cfc",
+    "0x08213d02",
+    "0x08213d14",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d96",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213db0",
+    "0x08213dbe"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91002,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     0
+    ],
+    "0x08213258": [
+     805355968
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ]
+   },
+   "target_block": "0x08213c9a",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c90",
+     "channel": "('plan', 136385924)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213c9a",
+    "0x08213ca6",
+    "0x08213caa",
+    "0x08213ce4",
+    "0x08213cf4",
+    "0x08213cfc",
+    "0x08213d14",
+    "0x08213d64",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d96",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213db0",
+    "0x08213dbe"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91004,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     805355968
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ],
+    "0x0820ed80": [
+     0
+    ]
+   },
+   "target_block": "0x08213cd4",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ca6",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('call', 136393304, 136395850)",
+      "('ptr', ('call', 136393304, 136395850), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213caa",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('call', 136393304, 136395850), (), 16)",
+      "('ptr', ('call', 136393304, 136395850), (16,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213cb0",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 30,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 6)",
+      "('ptr', ('arg', 0), (8, 6), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=30"
+    },
+    {
+     "block": "0x08213cca",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213caa",
+     "channel": "('seed', ('call', 136393304, 136395850), (), 16, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213cb0",
+     "channel": "('seed', ('arg', 0), (8,), 6, 2)",
+     "value": 3
+    },
+    {
+     "edge_block": "0x08213cca",
+     "channel": "('plan', 136375680)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213caa",
+    "0x08213cb0",
+    "0x08213cca",
+    "0x08213cd4",
+    "0x08213ce4",
+    "0x08213cf4",
+    "0x08213cfc",
+    "0x08213d02",
+    "0x08213d14",
+    "0x08213d64",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d96",
+    "0x08213d9a"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91005,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     0
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ],
+    "0x0820eac0": [
+     1
+    ]
+   },
+   "target_block": "0x08213cf4",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ca6",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('call', 136393304, 136395850)",
+      "('ptr', ('call', 136393304, 136395850), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213da2",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ce4",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 30,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 10)",
+      "('ptr', ('arg', 0), (8, 10), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=30"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213ca6",
+     "channel": "('plan', 136393304)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213da2",
+     "channel": "('plan', 136374976)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213ce4",
+     "channel": "('seed', ('arg', 0), (8,), 10, 1)",
+     "value": 2
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213ce4",
+    "0x08213cf4",
+    "0x08213cfc",
+    "0x08213d14",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213dbe"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91011,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100060000007f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     0
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ],
+    "0x0820eac0": [
+     3
+    ]
+   },
+   "target_block": "0x08213d64",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ca6",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('call', 136393304, 136395850)",
+      "('ptr', ('call', 136393304, 136395850), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213da2",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ce4",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 30,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 10)",
+      "('ptr', ('arg', 0), (8, 10), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=30"
+    },
+    {
+     "block": "0x08213cfc",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 31,
+     "tested": [
+      "('drv', ('fld', ('arg', 0), (8,), 6), 'bic', 2)",
+      "('fld', ('arg', 0), (8,), 6)",
+      "('ptr', ('arg', 0), (8, 6), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=31"
+    },
+    {
+     "block": "0x08213d14",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "arith",
+     "cc": 6,
+     "cc_name": "pl",
+     "imm": 28,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 10)",
+      "('ptr', ('arg', 0), (8, 10), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith pl imm=28"
+    },
+    {
+     "block": "0x08213d14",
+     "kind": "pred",
+     "taken": true,
+     "flag_kind": "arith",
+     "cc": 5,
+     "cc_name": "mi",
+     "imm": 31,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 10)",
+      "('ptr', ('arg', 0), (8, 10), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "arith_op": "lsl",
+     "condition": "arith mi imm=31"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213ca6",
+     "channel": "('plan', 136393304)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213da2",
+     "channel": "('plan', 136374976)",
+     "value": 3
+    },
+    {
+     "edge_block": "0x08213ce4",
+     "channel": "('seed', ('arg', 0), (8,), 10, 1)",
+     "value": 127
+    },
+    {
+     "edge_block": "0x08213cfc",
+     "channel": "('seed', ('arg', 0), (8,), 6, 2)",
+     "value": 6
+    },
+    {
+     "edge_block": "0x08213d14",
+     "channel": "('seed', ('arg', 0), (8,), 10, 1)",
+     "value": 127
+    },
+    {
+     "edge_block": "0x08213d14",
+     "channel": "('seed', ('arg', 0), (8,), 10, 1)",
+     "value": 127
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213ce4",
+    "0x08213cf4",
+    "0x08213cfc",
+    "0x08213d02",
+    "0x08213d14",
+    "0x08213d64",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213dbe"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91012,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     0
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ]
+   },
+   "target_block": "0x08213da2",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ca6",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('call', 136393304, 136395850)",
+      "('ptr', ('call', 136393304, 136395850), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213ca6",
+     "channel": "('plan', 136393304)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213ce4",
+    "0x08213cfc",
+    "0x08213d14",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213db0",
+    "0x08213dbe"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91013,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     0
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ],
+    "0x0820eac0": [
+     0
+    ]
+   },
+   "target_block": "0x08213db0",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ca6",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('call', 136393304, 136395850)",
+      "('ptr', ('call', 136393304, 136395850), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213da2",
+     "kind": "cbnz",
+     "taken": false,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213ca6",
+     "channel": "('plan', 136393304)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213da2",
+     "channel": "('plan', 136374976)",
+     "value": 0
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213ce4",
+    "0x08213cf4",
+    "0x08213cfc",
+    "0x08213d02",
+    "0x08213d14",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213db0",
+    "0x08213dbe"
+   ]
+  },
+  {
+   "regs": [
+    805355552,
+    805306628,
+    805306632,
+    805306636,
+    805306640,
+    805306644,
+    805306648,
+    805306652,
+    805306656,
+    805306660,
+    805306664,
+    805306668,
+    805306672
+   ],
+   "scratch_in": "zeros",
+   "case": 91014,
+   "zero_ram": false,
+   "pokes": {
+    "0x14232d08": "00c0003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x14233014": "0000000000000000000000000000000000000000000000000000000000000000",
+    "0x20007fc8": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0x3000c000": "00000000000000000000000000000000000000000000000000000000000000000000000020000000010000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "call_model": {
+    "0x082114b8": [
+     805355616
+    ],
+    "0x08211584": [
+     805355792
+    ],
+    "0x08213258": [
+     0
+    ],
+    "0x0821480c": [
+     805356000
+    ],
+    "0x08214e18": [
+     805356032
+    ],
+    "0x0820eac0": [
+     1
+    ]
+   },
+   "target_block": "0x08213dbe",
+   "condition_chain": [
+    {
+     "block": "0x08213c24",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c3a",
+     "kind": "cbz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbz on the tested value"
+    },
+    {
+     "block": "0x08213c62",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 2,
+     "cc_name": "ne",
+     "imm": 32,
+     "tested": [
+      "('fld', ('arg', 0), (), 4)",
+      "('ptr', ('arg', 0), (4,), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp ne imm=32"
+    },
+    {
+     "block": "0x08213c6a",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213c84",
+     "kind": "bcond",
+     "taken": false,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('fld', ('arg', 0), (8,), 4)",
+      "('ptr', ('arg', 0), (8, 4), 0)",
+      "('unk',)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213c90",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    },
+    {
+     "block": "0x08213ca6",
+     "kind": "bcond",
+     "taken": true,
+     "flag_kind": "cmp",
+     "cc": 1,
+     "cc_name": "eq",
+     "imm": 0,
+     "tested": [
+      "('call', 136393304, 136395850)",
+      "('ptr', ('call', 136393304, 136395850), (), 0)"
+     ],
+     "tested_second": [],
+     "condition": "cmp eq imm=0"
+    },
+    {
+     "block": "0x08213da2",
+     "kind": "cbnz",
+     "taken": true,
+     "tested": [],
+     "condition": "cbnz on the tested value"
+    }
+   ],
+   "assignments": [
+    {
+     "edge_block": "0x08213c3a",
+     "channel": "('seed', ('arg', 0), (), 17, 1)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213c62",
+     "channel": "('seed', ('arg', 0), (), 4, 1)",
+     "value": 32
+    },
+    {
+     "edge_block": "0x08213c6a",
+     "channel": "('seed', ('arg', 0), (), 8, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213c84",
+     "channel": "('seed', ('arg', 0), (8,), 4, 4)",
+     "value": 1
+    },
+    {
+     "edge_block": "0x08213ca6",
+     "channel": "('plan', 136393304)",
+     "value": 0
+    },
+    {
+     "edge_block": "0x08213da2",
+     "channel": "('plan', 136374976)",
+     "value": 1
+    }
+   ],
+   "hit_blocks": [
+    "0x08213c24",
+    "0x08213c3a",
+    "0x08213c62",
+    "0x08213c6a",
+    "0x08213c84",
+    "0x08213c90",
+    "0x08213ca6",
+    "0x08213ce4",
+    "0x08213cfc",
+    "0x08213d02",
+    "0x08213d14",
+    "0x08213d6c",
+    "0x08213d94",
+    "0x08213d9a",
+    "0x08213da2",
+    "0x08213dbe"
+   ]
+  }
+ ],
+ "confirming_runs": 2766
+}
