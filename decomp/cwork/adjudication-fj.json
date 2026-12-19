@@ -1,0 +1,335 @@
+{
+ "0x082f3308": {
+  "address": "0x082f3308",
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "7/7",
+  "fe_class": "iv-d",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/app/082f/app_fn_082f3308.c",
+  "span": 650,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 126,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FJ",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 7/7, std PASS (128 cases), generic corpora 148 + 96 compared, bespoke formed corpus 1 compared, zero failures on the full verify_ej chain (Task FJ, 2026-12-19). The bespoke case forms the stack-passed fifth argument (r5 = [sp, #0x80] at entry, poked to 3). Task FI2's frame-as-data conviction for its failure is REFUTED by Task FJ's trace evidence: the candidate never took the r5 != 0 arm \u2014 the case's absolute entry-stack poke lands in dead window memory for the candidate, whose render reads the argument from _frame + FRAME_PAD (gen_band's caller-memory half, never seeded), so its r5 stayed 0 (decisive trace signature: the candidate's [sp+4] store carries fp, the r5 == 0 arm's value; the original's carries fp + 0x44). Fix: the bespoke case now goes through the Task EI frame-poke conversion (verify_ej._convert applied in the bespoke builder) \u2014 the original keeps the absolute poke, the candidate receives the same word in _frame. With the argument visible both sides take the same arm and the abstracted callee ext_082f2d80's out-buffer read-backs agree (zeroed under the plain abstraction, identically). No callee writes-model was built: the convicted ceiling does not exist. Staged at decomp/src/app/082f/app_fn_082f3308.c with the FG2-form proof header."
+ },
+ "0x082f359c": {
+  "address": "0x082f359c",
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "7/7",
+  "fe_class": "iv-d",
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "source": "decomp/src/app/082f/app_fn_082f359c.c",
+  "span": 650,
+  "std": "PASS",
+  "std_cap": 40000,
+  "std_completed": 127,
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "task": "FJ",
+  "uncovered": [],
+  "verdict": "PROMOTE C-semantic: full coverage 7/7, std PASS (128 cases), generic corpora 148 + 96 compared, bespoke formed corpus 1 compared, zero failures on the full verify_ej chain (Task FJ, 2026-12-19). Twin of 0x082f3308 (negative-shift phase pair): same bespoke shape, same Task FJ correction \u2014 Task FI2's frame-as-data conviction is refuted (the candidate never took the r5 != 0 arm; the absolute entry-stack poke never reached its _frame), the bespoke case now goes through the Task EI frame-poke conversion (verify_ej._convert), and both sides then agree end-to-end. No callee writes-model was built: the convicted ceiling does not exist. Staged at decomp/src/app/082f/app_fn_082f359c.c with the FG2-form proof header."
+ },
+ "0x08342928": {
+  "address": "0x08342928",
+  "span": 12,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): both sides fault at 0xfffffff1 (write) with identical compared memory at the fault; neither side completes (Task FJ fault-equivalence model)",
+  "std_cap": 40000,
+  "std_completed": 0,
+  "gen": {
+   "compared": 0,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 0,
+   "fail": null
+  },
+  "blocks": "2/2",
+  "uncovered": [],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "PROMOTE C-semantic under the FAULT-EQUIVALENCE GATE (stated verbatim in the staged header): full coverage 2/2; standard seeded corpus under the Task FJ fault-equivalence check PASS (128 cases, 0 skipped \u2014 both sides fault at the declared write to 0xFFFFFFF1 with identical compared memory at the fault, neither side completes); generic directed corpora inapplicable (0 + 0 compared, zero failures \u2014 no case completes on either side, by design). The model: verify_dz.FAULT_EQ declaration + ae2_probe.fault_check_vma, with the declared fault page refused in _run_vma so the fault is deterministic (under the plain hook the page is demand-mapped, the store lands, and the trailing spin burns the cap \u2014 Task FI2's 'faults at the same store' was never probed and is not what the plain harness does). The candidate is generated under the entry-register model (gen_band.ENTRY_REGS): the opening strd stores the entry r4/r5 as data; Task FJ's negative control (candidate regenerated without the declaration) FAILS the fault check at case 0 (low RAM window), so the declaration is load-bearing. Machine registers/SP are not compared at the fault (a compiled candidate's mid-function registers are compiler temporaries) \u2014 the gate pins the fault event and every pre-fault store. Staged at decomp/src/app/0834/app_fn_08342928.c with the FG2-form proof header stating the gate verbatim.",
+  "source": "decomp/src/app/0834/app_fn_08342928.c"
+ },
+ "0x08267dd4": {
+  "address": "0x08267dd4",
+  "span": 64,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): 0 completing cases identical under the standard compare, 128 cases fault at 0xfffffff1 (write) with identical compared memory at the fault; the two sides never disagree on which class a case is in (Task FJ fault-equivalence model, mixed declaration)",
+  "std_cap": 40000,
+  "std_completed": 1,
+  "gen": {
+   "compared": 75,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 34,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "4/4",
+  "uncovered": [],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "PROMOTE C-semantic under the MIXED FAULT-EQUIVALENCE GATE (stated verbatim in the staged header): standard seeded corpus PASS under the Task FJ mixed fault-equivalence check (128 cases: 128 faulted at the declared write to 0xFFFFFFF1 with identical compared memory at the fault, 0 completing in this corpus); generic directed corpora 75 + 34 compared, zero failures (their callee-model variants exercise the completing path); bespoke corpus 2 cases (1 compared \u2014 the completing path; 1 spin-coverage witness, skipped as a comparison by design); block coverage 4/4. The model: verify_dz.FAULT_EQ mixed declaration + ae2_probe.fault_check_vma. The record was one of the two by-design non-returning fatal-path stays of the FE closing enumeration; this gate is the adjudication those stays were waiting for, so the design-stay population drops from 4 to 2 (0x08305330 FP-protocol signature and 0x0827a380 throughput stay remain). Staged at decomp/src/app/0826/app_fn_08267dd4.c with the FG2-form proof header stating the gate verbatim.",
+  "source": "decomp/src/app/0826/app_fn_08267dd4.c"
+ },
+ "0x08267e20": {
+  "address": "0x08267e20",
+  "span": 70,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): 0 completing cases identical under the standard compare, 128 cases fault at 0xfffffff1 (write) with identical compared memory at the fault; the two sides never disagree on which class a case is in (Task FJ fault-equivalence model, mixed declaration)",
+  "std_cap": 40000,
+  "std_completed": 1,
+  "gen": {
+   "compared": 75,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 34,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "4/4",
+  "uncovered": [],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "PROMOTE C-semantic under the MIXED FAULT-EQUIVALENCE GATE (stated verbatim in the staged header): standard seeded corpus PASS under the Task FJ mixed fault-equivalence check (128 cases: 128 faulted at the declared write to 0xFFFFFFF1 with identical compared memory at the fault, 0 completing in this corpus); generic directed corpora 75 + 34 compared, zero failures (their callee-model variants exercise the completing path); bespoke corpus 2 cases (1 compared \u2014 the completing path; 1 spin-coverage witness, skipped as a comparison by design); block coverage 4/4. The model: verify_dz.FAULT_EQ mixed declaration + ae2_probe.fault_check_vma. The record was one of the two by-design non-returning fatal-path stays of the FE closing enumeration; this gate is the adjudication those stays were waiting for, so the design-stay population drops from 4 to 2 (0x08305330 FP-protocol signature and 0x0827a380 throughput stay remain). Staged at decomp/src/app/0826/app_fn_08267e20.c with the FG2-form proof header stating the gate verbatim.",
+  "source": "decomp/src/app/0826/app_fn_08267e20.c"
+ },
+ "0x082eddb8": {
+  "address": "0x082eddb8",
+  "span": 1126,
+  "std": "INCONCLUSIVE",
+  "std_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 0,
+   "fail": "case 0: candidate did not return where original completed"
+  },
+  "blocks": "51/60",
+  "uncovered": [
+   "0x082edf2a",
+   "0x082edf8c",
+   "0x082ee032",
+   "0x082ee054",
+   "0x082ee06a",
+   "0x082ee0b8",
+   "0x082ee0c2",
+   "0x082ee0c8",
+   "0x082ee0d6"
+  ],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "Stays asm (self-recursive; stack-argument ceiling, CONVICTED in the generator): the function calls its own entry at four sites (0x082edfe2, 0x082ee018, 0x082ee10a, 0x082ee148). Task FJ trace: the original completes generic case 0 in 9,912 instructions with 3 entries total; the pre-fix candidate looped past a 20,000,000 cap because gen_band rendered the self-calls as ext_082eddb8, handing them to the harness callee abstraction, which returns without executing them \u2014 the recursion's side effects never happened and the outer loop re-took the recursive branch forever (321 entry re-entries in 3M instructions, all re-running the prologue). FIXED in gen_band (sim bl/blx-imm and tail_exit, nat call()): a call or tail branch to the function's own entry now renders a real recursive call to the candidate itself. Post-fix the candidate recurses for real but still does not terminate: entry traces show level-2 entry registers identical on both sides (r2 0x18000400, r3 0x1800011d), then the original tail-recurses from structure data (r3 = 0x300001e8) while the candidate re-takes the arithmetic path with r2 halved per level (0x18000400 -> 0x0c000200 -> 0x06000100 ...), 321 entries vs the original's 3. The recursion carries three stack-passed arguments (the call sites store [sp], [sp+4], [sp+8]; the entry block reads four stack words at _frame+1024..+1036) that the generated candidate's four-register signature cannot pass: the callee reads them from its caller-memory frame half, which a real recursive C call does not populate from the caller's modelled outgoing-arg stores. Fresh figures under the fixed generator: std INCONCLUSIVE (case 0), generic corpus case 0 the same, blocks 51/60. Ceiling: a recursion trampoline in the sim backend (shared _frame plus an explicit return stack for self-calls), or an execute-the-original call model for self-calls whose stack-arg reads are served from the caller's modelled stores. Sweep: 33 ledger records contain a self-call; the only promoted one (0x081ca180, hand-written AE2 conversion) is not a gen_band candidate and is unaffected; the twins' post-fix chain re-run is identical (PASS, 7/7)."
+ },
+ "0x082ecf3c": {
+  "address": "0x082ecf3c",
+  "span": 1850,
+  "std": "PASS",
+  "std_detail": "101 seeded input cases (27 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 101 case(s) (not gated, see model note)",
+  "std_cap": 3000000,
+  "std_completed": 75,
+  "gen": {
+   "compared": 128,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 82,
+   "fail": null
+  },
+  "blocks": "78/89",
+  "uncovered": [
+   "0x082ecf76",
+   "0x082ecf8a",
+   "0x082ed0d8",
+   "0x082ed3ca",
+   "0x082ed3e8",
+   "0x082ed408",
+   "0x082ed410",
+   "0x082ed50e",
+   "0x082ed514",
+   "0x082ed51c",
+   "0x082ed588"
+  ],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "Stays asm (coverage-partial; the non-return signature is CONVICTED as a cap artefact and the caps are now declared): Task FJ measurement \u2014 generic case 2 needs ~291,913 instructions on the original and ~490,339 on the candidate (1.68x), so the candidate crossed the 300,000 directed cap while the original barely fit it; the std corpus failed at case 7 under the 40,000 default and at case 58 under 300,000; generic case 31 is the long tail (the original completes within 3,000,000, the candidate needs ~3,881,503, comparison identical when both complete). Declared per-record caps in verify_ej.py (the Task DW mechanisms): STD_CAPS 3,000,000 + CAPS 6,000,000. Fresh full chain under the declarations: std PASS (101 compared), generic corpora 128 + 82 compared, zero failures \u2014 every case that completes compares identical; the candidate is slower, not wrong. Block coverage 78/89: the 11 uncovered blocks are deep data-dependent paths (a byte-table lookup indexed by a computed difference at 0x082ecf76/0x082ecf8a, list walks through the [sp+0x70]/[sp+0x74] pointer slots at 0x082ed0d8/0x082ed410/0x082ed514/0x082ed51c, a callee-result == 2 arm at 0x082ed50e). Ceiling: formed steering of the record's own input structures for those 11 blocks (the mining class); no harness limit stands accused \u2014 the failure class that kept this record in the signature queue is closed."
+ },
+ "0x0829faa4": {
+  "address": "0x0829faa4",
+  "span": 872,
+  "std": "PASS",
+  "std_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+  "std_cap": 300000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 147,
+   "fail": null,
+   "dropped_cases": [
+    97
+   ]
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "blocks": "47/55",
+  "uncovered": [
+   "0x0829fb1c",
+   "0x0829fb20",
+   "0x0829fb3a",
+   "0x0829fb62",
+   "0x0829fc94",
+   "0x0829fc9a",
+   "0x0829fca0",
+   "0x0829fcac"
+  ],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "Stays asm (coverage-partial; BOTH signatures CONVICTED and closed): (1) std case 60 candidate non-return is a cap artefact \u2014 measured: the original completes within 40,000, the candidate needs the 300,000 tier, completed comparison identical; STD_CAPS 300,000 declared in verify_ej.py (Task DW mechanism) and the std corpus now PASSes (127 compared). (2) Generic case 97's scratch divergence is a never-comparable corpus artefact, proven by traces: the two sides' write streams over compared memory are identical for all 699 writes except #65, a halfword store to 0x30002941 (original 0x2500, candidate 0x90f5) whose value is loaded through a pointer chain ending at a word read from a seeded demand page (0xc5e1c887) equal to 0x0829fbc6 \u2014 inside the function's own span; both sides load the halfword at 0x0829fbc6, the original reading its own instruction bytes, the candidate its own compiled bytes. GEN_DROP {\"gen\": (97,)} declared with the evidence (the Task ES never-comparable class); the gen corpus then compares 147 + gen2 96, zero failures. Block coverage 47/55: the 8 uncovered blocks are a buffer-release cluster gated on r8 reaching 0x0829fc94 (0x0829fb1c, 0x0829fb20, 0x0829fc94, 0x0829fc9a, 0x0829fca0, 0x0829fcac) and two assertion arms (0x0829fb3a, 0x0829fb62) that load file/line literals and call the fatal handler 0x08267dd4 (promoted by this same task) with line numbers 0x747/0x753. Ceiling: formed steering for the r8 cluster, and for the assert arms either steering that violates the guarded invariants or a dead-arm proof that the invariants hold on every reachable input."
+ },
+ "0x08213c24": {
+  "address": "0x08213c24",
+  "span": 1072,
+  "saved_slot_model": true,
+  "std": "PASS",
+  "std_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note); saved-register slot model explained 1 case(s) [5] (Task FJ: the original's own in-frame writes overwrote its saved callee-saved slots; the candidate's exit values are the ABI-restored entry values the Task ES model names)",
+  "std_cap": 40000,
+  "std_completed": 128,
+  "gen": {
+   "compared": 148,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 96,
+   "fail": null
+  },
+  "bespoke": {
+   "compared": 1,
+   "fail": null
+  },
+  "blocks": "38/74",
+  "uncovered": [
+   "0x08213c78",
+   "0x08213c9a",
+   "0x08213cd4",
+   "0x08213cf4",
+   "0x08213d64",
+   "0x08213da2",
+   "0x08213db0",
+   "0x08213dbe",
+   "0x08213dd8",
+   "0x08213dde",
+   "0x08213de8",
+   "0x08213df6",
+   "0x08213dfa",
+   "0x08213e00",
+   "0x08213e10",
+   "0x08213e1e",
+   "0x08213e24",
+   "0x08213e52",
+   "0x08213e58",
+   "0x08213e78",
+   "0x08213e84",
+   "0x08213e92",
+   "0x08213ea8",
+   "0x08213eae",
+   "0x08213f34",
+   "0x08213f52",
+   "0x08213f56",
+   "0x08213f5c",
+   "0x08213f60",
+   "0x08213f6a",
+   "0x08213f76",
+   "0x08213f7a",
+   "0x08213fe4",
+   "0x08213fec",
+   "0x08213ff8",
+   "0x08214006"
+  ],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "Stays asm (coverage-partial; the register signature is CONVICTED and the model is extended): std case 5's r5/r6 diff is the saved-register slot clobber, proven by stack-write traces \u2014 the function takes r5 = its own [sp+0x18] buffer address (the abstracted entry callees return it unchanged) and its field writes [r5+0xc] (byte 0xd6, 0x08213f5c), [r5+0xe] (byte 0x02, 0x08213f94) and [r5+0x10] (word 0x3f746e02, 0x08213f7e) land exactly on its saved r5/r6 slots, so its exit registers are the clobbered pops (0x300200d6 / 0x3f746e02) while the compiled candidate's are ABI-restored entry values; the candidate's _frame model reproduces the overwrites at the matching model offsets (_frame+992+0xc = its saved-r5 image at +1004) \u2014 only the compiled ABI epilogue discards them. Task ES's saved-slot model existed for the directed corpora only; Task FJ extends it to the std corpus (ae2_probe.semantic_check_vma saved_push + _slot_explains_std, the identical predicate; verify_dz.SAVED_SLOT declaration added). Fresh full chain: std PASS (128 compared, case 5 explained by the model), generic corpora 148 + 96 compared zero failures, bespoke 1 compared (the a0 = 0 entry-assert case). Block coverage 38/74: the 36 uncovered blocks are the function's second-half paths (the 0x08213da2 alternate flow, the 0x08213e00-0x08213e92 region, and the 0x08213f34 loop's alternate arms) that no corpus case steers into. Ceiling: formed steering of those paths; the signature that kept this record in the queue is closed."
+ },
+ "0x082dbc14": {
+  "address": "0x082dbc14",
+  "span": 1470,
+  "saved_slot_model": true,
+  "std": "PASS",
+  "std_detail": "80 seeded input cases (48 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 80 case(s) (not gated, see model note); saved-register slot model explained 3 case(s) [12, 33, 112] (Task FJ: the original's own in-frame writes overwrote its saved callee-saved slots; the candidate's exit values are the ABI-restored entry values the Task ES model names)",
+  "std_cap": 40000,
+  "std_completed": 70,
+  "gen": {
+   "compared": 116,
+   "fail": null
+  },
+  "gen2": {
+   "compared": 57,
+   "fail": null,
+   "saved_slot_cases": [
+    49
+   ]
+  },
+  "blocks": "51/77",
+  "uncovered": [
+   "0x082dbc70",
+   "0x082dbc78",
+   "0x082dbc7e",
+   "0x082dbcd6",
+   "0x082dbce8",
+   "0x082dbe52",
+   "0x082dbe66",
+   "0x082dbe7c",
+   "0x082dbe86",
+   "0x082dbec6",
+   "0x082dbedc",
+   "0x082dbee2",
+   "0x082dbee6",
+   "0x082dbef0",
+   "0x082dbf00",
+   "0x082dbf12",
+   "0x082dbf16",
+   "0x082dbf1c",
+   "0x082dbf20",
+   "0x082dbf26",
+   "0x082dbf2a",
+   "0x082dbf32",
+   "0x082dc078",
+   "0x082dc08a",
+   "0x082dc1a8"
+  ],
+  "task": "FJ",
+  "fe_class": "iv-d",
+  "verdict": "Stays asm (coverage-partial; BOTH register signatures CONVICTED as the saved-register slot clobber): generic corpus 2 case 49 reproduced \u2014 the only gated diff is r9 (sb): original 0x31bb36c2 vs candidate 0x30000124 (the entry value, ABI-restored); the original's exit r9 equals the word at its saved-sb slot (0x20007ff0, the ninth slot of the entry push {r4-r8, sb, sl, fp, lr}) in its final stack image. The std signature (case 12, r4) is the same class on r4. Declared under verify_dz.SAVED_SLOT (Task ES model on the directed side, Task FJ's std extension on the std side). Fresh full chain: std PASS (80 compared; the model explains cases 12, 33, 112), generic corpora 116 + 57 compared zero failures (gen2 case 49 explained by the directed slot model). Block coverage 51/77: the 26 uncovered blocks (the 0x082dbe52-0x082dbf32 region and 0x082dc078/0x082dc08a/0x082dc1a8) need formed steering no corpus case provides. Ceiling: steering for those blocks; the signatures that kept this record in the queue are closed."
+ }
+}

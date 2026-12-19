@@ -156,7 +156,8 @@ def _seeded_window(wbase: int, wsize: int, case: int) -> bytes:
 
 def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
              zero_ram: bool = False, cap: int = 40000, lo: int = None,
-             call_model=None, env_advance=None, callees=None):
+             call_model=None, env_advance=None, callees=None,
+             fault_page=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -192,9 +193,21 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
             (v & 0xFFFFFFFF).to_bytes(4, "little")
             for v in list(regs_in[4:13]) + [VMA_SENTINEL | 1]))
     demand = {}
+    fault = {}
 
     def hook(uc, access, address, size, value, _):
         page = address & ~(PAGE - 1)
+        if fault_page is not None and page == fault_page and \
+                access in (UC_MEM_READ_UNMAPPED,
+                           UC_MEM_WRITE_UNMAPPED):
+            # Task FJ fault-equivalence model: the declared
+            # fault page is never demand-mapped; the access
+            # faults deterministically and is recorded, so
+            # the caller can compare the state at the fault.
+            fault["access"] = "read" if \
+                access == UC_MEM_READ_UNMAPPED else "write"
+            fault["addr"] = address
+            return False
         if access == UC_MEM_FETCH_UNMAPPED:
             try:
                 uc.mem_map(page, PAGE)
@@ -305,35 +318,44 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     sp0 = VMA_STACK + 0x8000
     uc.reg_write(UC_ARM_REG_SP, sp0)
     uc.reg_write(UC_ARM_REG_LR, VMA_SENTINEL | 1)
+    def _snap():
+        regs_out = [uc.reg_read(r) for r in reg_ids]
+        sp = uc.reg_read(UC_ARM_REG_SP)
+        mem = {}
+        mem["scratch"] = bytes(uc.mem_read(VMA_SCRATCH, 0x10000))
+        mem["stack"] = bytes(uc.mem_read(VMA_STACK + 0x4000, 0x4000))
+        for wbase, wsize in RAM_WINDOWS:
+            mem[f"win_{wbase:08x}"] = bytes(uc.mem_read(wbase, wsize))
+        for page, kind in demand.items():
+            if kind == "data":
+                content = bytes(uc.mem_read(page, PAGE))
+                # Task CO: a demand page whose content is still the
+                # seeded bytes was only read, never written — its
+                # presence in the dict is not observable state. The
+                # compiler may legitimately sink/elide a dead load the
+                # original performs (0x081ff3cc's count byte), so
+                # page-presence alone must not fail the differential.
+                # A written page differs from seed and still compares.
+                if content != _seeded_page(page, case):
+                    mem[f"page_{page:08x}"] = content
+        return regs_out, sp, mem
+
     try:
         uc.emu_start(addr | 1, VMA_SENTINEL, count=cap)
     except UcError as e:
         # Reaching the sentinel PC is the return condition even if
         # Unicorn reports it as an exception on some paths.
         if uc.reg_read(UC_ARM_REG_PC) != VMA_SENTINEL:
+            if fault_page is not None and fault:
+                # Task FJ: the run faulted at the declared
+                # fault page; the state at the fault is the
+                # result, and the fault descriptor rides the
+                # third return element.
+                return _snap(), None, fault
             return None, f"fault: {e}", None
     if uc.reg_read(UC_ARM_REG_PC) != VMA_SENTINEL:
         return None, "did not return (instruction cap or wild branch)", None
-    regs_out = [uc.reg_read(r) for r in reg_ids]
-    sp = uc.reg_read(UC_ARM_REG_SP)
-    mem = {}
-    mem["scratch"] = bytes(uc.mem_read(VMA_SCRATCH, 0x10000))
-    mem["stack"] = bytes(uc.mem_read(VMA_STACK + 0x4000, 0x4000))
-    for wbase, wsize in RAM_WINDOWS:
-        mem[f"win_{wbase:08x}"] = bytes(uc.mem_read(wbase, wsize))
-    for page, kind in demand.items():
-        if kind == "data":
-            content = bytes(uc.mem_read(page, PAGE))
-            # Task CO: a demand page whose content is still the
-            # seeded bytes was only read, never written — its
-            # presence in the dict is not observable state. The
-            # compiler may legitimately sink/elide a dead load the
-            # original performs (0x081ff3cc's count byte), so
-            # page-presence alone must not fail the differential.
-            # A written page differs from seed and still compares.
-            if content != _seeded_page(page, case):
-                mem[f"page_{page:08x}"] = content
-    return (regs_out, sp, mem), None, None
+    return _snap(), None, None
 
 
 def frame_delta_explains(o, c, cmp_regs):
@@ -421,10 +443,52 @@ def frame_delta_explains(o, c, cmp_regs):
     return delta
 
 
+def _slot_explains_std(o, c, entry, push, cmp_regs):
+    """Task FJ: the std-corpus twin of verify_dp._slot_explains
+    (the Task ES saved-register slot model, previously
+    directed-corpora only). The original's exit callee-saved
+    registers are its popped stack slots, which its own
+    in-frame writes may have overwritten; the compiled
+    candidate's exit registers are ABI-restored entry
+    values, so the two can differ exactly where the
+    original's saved slot no longer holds the entry value.
+    A diff is explained iff SP and non-stack memory agree,
+    every differing compared register is in the entry push
+    list, the candidate's exit value equals the entry
+    value, and the original's exit value equals the word
+    at that register's saved slot in the original's final
+    stack image."""
+    if o[1] != c[1]:
+        return False
+    o_mem = {k: v for k, v in o[2].items() if k != "stack"}
+    c_mem = {k: v for k, v in c[2].items() if k != "stack"}
+    if o_mem != c_mem:
+        return False
+    diffs = [i for i in cmp_regs if o[0][i] != c[0][i]]
+    if not diffs:
+        return False
+    stk = o[2].get("stack")
+    if stk is None:
+        return False
+    base = VMA_STACK + 0x4000
+    sp0 = VMA_STACK + 0x8000
+    n = len(push)
+    for i in diffs:
+        if i not in push or c[0][i] != entry[i]:
+            return False
+        off = sp0 - 4 * (n - push.index(i)) - base
+        if off < 0 or off + 4 > len(stk):
+            return False
+        if int.from_bytes(stk[off:off + 4], "little") != o[0][i]:
+            return False
+    return True
+
+
 def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                        returns_value: bool = True, cap: int = 40000,
                        lo: int = None, relativize_frame: bool = False,
-                       call_model=None, env_advance=None, callees=None):
+                       call_model=None, env_advance=None, callees=None,
+                       saved_push=None):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
     Compares AAPCS-observable state only (see model note above).
     cap: per-case instruction cap (Task DW: the default 40000 is
@@ -436,6 +500,7 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
     compared = skipped = 0
     stack_diff_cases = 0
     frame_deltas = set()
+    slot_explained = []
     for case in range(cases):
         rng = random.Random(rng_master.randrange(1 << 30) + case)
         zero_ram = (case % 4 == 3)
@@ -490,6 +555,15 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                 if d is not None:
                     frame_deltas.add(d)
                     continue
+            if saved_push and diffs and \
+                    _slot_explains_std(o, c, regs, saved_push,
+                                       cmp_regs):
+                # Task FJ: the case's only diffs are
+                # saved-register slots the original's own
+                # in-frame writes overwrote (the Task ES
+                # model, declared per record).
+                slot_explained.append(case)
+                continue
             if diffs:
                 why = f"r{diffs[0]} differs"
             elif o[1] != c[1]:
@@ -525,9 +599,196 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                      f"0x{env_advance[1]:x}] += "
                      f"0x{env_advance[2]:x} per read, identical "
                      "for both sides)")
+    if slot_explained:
+        rel_note += ("; saved-register slot model explained "
+                     f"{len(slot_explained)} case(s) "
+                     f"{slot_explained} (Task FJ: the original's "
+                     "own in-frame writes overwrote its saved "
+                     "callee-saved slots; the candidate's exit "
+                     "values are the ABI-restored entry values "
+                     "the Task ES model names)")
     return "PASS", f"{compared} seeded input cases ({skipped} skipped): " \
                    "registers + non-stack memory writes identical " \
                    f"(callee-stub model); {stack_note}{rel_note}"
+
+
+def fault_check_vma(orig: bytes, cand: bytes, addr: int, decl,
+                    cases: int = 128, cap: int = 40000, lo: int = None,
+                    callees=None):
+    """Task FJ fault-equivalence check (std-corpus verdict
+    for records declared in verify_dz.FAULT_EQ).
+
+    The declared shape: the function never returns — on
+    every input that reaches it, it performs a faulting
+    access (decl = {"addr", "access"}) and the core
+    faults there. The case generation is
+    semantic_check_vma's, verbatim; each run goes through
+    _run_vma with the declared fault page refused, so the
+    fault is deterministic. A case COMPARES when the
+    original faults exactly at the declared (addr,
+    access): the candidate must fault at the same
+    (addr, access), neither side may complete, and the
+    compared memory at the fault (scratch, the RAM
+    windows and written demand pages — the
+    semantic_check memory set, stack excluded) must be
+    identical. Machine registers and SP are NOT compared
+    at the fault: a compiled candidate's registers
+    mid-function hold compiler temporaries (its zeroing
+    loop's counter, its frame pointer), not the
+    function's logical registers, and its SP is its own
+    prologue's — neither is observable state of the
+    function the way the exit state of a completing
+    function is. What the gate does pin exactly is the
+    fault event itself and every store the function
+    made before it. A candidate that completes,
+    does not fault, or faults at a different address or
+    with a different access class FAILS the case, as
+    does an original that completes (the declaration is
+    then false). Cases whose original faults earlier at
+    a different address, or does not fault at all, do
+    not test the declaration and are skipped. PASS needs
+    the semantic_check threshold of comparable cases.
+
+    Mixed variant (decl["mixed"]): the function also has
+    a completing path. Completing cases compare under
+    the standard state compare (r0, r4-r11, SP,
+    non-stack memory); faulting cases compare as above;
+    a case where the two sides disagree on the class
+    FAILS. PASS additionally requires at least one case
+    to have compared at the declared fault, so the
+    declaration is always exercised."""
+    want_addr = decl["addr"]
+    want_access = decl["access"]
+    page = want_addr & ~(PAGE - 1)
+    mixed = decl.get("mixed", False)
+    cmp_regs = [0] + list(range(4, 12))
+    rng_master = random.Random(addr)
+    compared = skipped = 0
+    fault_compared = 0
+    for case in range(cases):
+        rng = random.Random(rng_master.randrange(1 << 30) + case)
+        zero_ram = (case % 4 == 3)
+        scratch = b"\x00" * 0x10000 if zero_ram else \
+            bytes(rng.randrange(256) for _ in range(4096)) + \
+            b"\x00" * (0x10000 - 4096)
+        family = case % 3
+        if family == 0:
+            regs = [rng.randrange(0, 256) for _ in range(13)]
+        elif family == 1:
+            base = VMA_SCRATCH + 0x100
+            offs = sorted(rng.randrange(0, 0x40) * 4 for _ in range(4))
+            regs = [base + o for o in offs] + \
+                [rng.randrange(0, 256) for _ in range(9)]
+        else:
+            regs = []
+            for _ in range(13):
+                kind = rng.randrange(4)
+                if kind == 0:
+                    regs.append(rng.randrange(0, 64))
+                elif kind == 1:
+                    regs.append(VMA_SCRATCH + rng.randrange(0, 0x800) * 4)
+                elif kind == 2:
+                    regs.append(rng.randrange(0, 2 ** 32))
+                else:
+                    regs.append(VMA_SCRATCH + rng.randrange(0, 0x1000))
+        o, oerr, ofault = _run_vma(orig, addr, regs, scratch, case,
+                                   zero_ram=zero_ram, cap=cap, lo=lo,
+                                   callees=callees, fault_page=page)
+        if ofault is None:
+            if o is not None:
+                if not mixed:
+                    return "FAIL", (f"case {case}: original completed "
+                                    f"under the fault-equivalence "
+                                    f"declaration")
+                # Mixed declaration: the completing path
+                # compares under the standard state compare;
+                # the candidate must complete too (a fault
+                # here is a class disagreement — FAIL).
+                c, cerr, cfault = _run_vma(
+                    cand, addr, regs, scratch, case,
+                    zero_ram=zero_ram, cap=cap, lo=lo,
+                    callees=callees, fault_page=page)
+                if cfault is not None:
+                    return "FAIL", (f"case {case}: candidate "
+                                    f"faulted at "
+                                    f"0x{cfault['addr']:08x} "
+                                    f"({cfault['access']}) where "
+                                    f"original completed")
+                if c is None:
+                    return "FAIL", (f"case {case}: candidate "
+                                    f"{cerr} where original "
+                                    f"completed")
+                diffs = [i for i in cmp_regs if o[0][i] != c[0][i]]
+                o_mem = {k: v for k, v in o[2].items()
+                         if k != "stack"}
+                c_mem = {k: v for k, v in c[2].items()
+                         if k != "stack"}
+                if diffs or o[1] != c[1] or o_mem != c_mem:
+                    if diffs:
+                        why = f"r{diffs[0]} differs"
+                    elif o[1] != c[1]:
+                        why = "sp differs"
+                    else:
+                        keys = [k for k in o_mem
+                                if o_mem.get(k) != c_mem.get(k)]
+                        why = f"memory writes differ ({keys[:2]})"
+                    return "FAIL", f"case {case}: {why}"
+                compared += 1
+                continue
+            skipped += 1
+            continue
+        if ofault["addr"] != want_addr or \
+                ofault["access"] != want_access:
+            skipped += 1
+            continue
+        c, cerr, cfault = _run_vma(cand, addr, regs, scratch, case,
+                                   zero_ram=zero_ram, cap=cap, lo=lo,
+                                   callees=callees, fault_page=page)
+        if cfault is None:
+            if c is not None:
+                return "FAIL", (f"case {case}: candidate completed "
+                                f"where original faulted at "
+                                f"0x{want_addr:08x} ({want_access})")
+            return "FAIL", (f"case {case}: candidate {cerr} where "
+                            f"original faulted at 0x{want_addr:08x} "
+                            f"({want_access})")
+        if cfault["addr"] != want_addr or \
+                cfault["access"] != want_access:
+            return "FAIL", (f"case {case}: candidate faulted at "
+                            f"0x{cfault['addr']:08x} "
+                            f"({cfault['access']}) where original "
+                            f"faulted at 0x{want_addr:08x} "
+                            f"({want_access})")
+        o_mem = {k: v for k, v in o[2].items() if k != "stack"}
+        c_mem = {k: v for k, v in c[2].items() if k != "stack"}
+        if o_mem != c_mem:
+            keys = [k for k in o_mem if o_mem.get(k) != c_mem.get(k)]
+            return "FAIL", (f"case {case}: memory writes differ "
+                            f"at the fault ({keys[:2]})")
+        compared += 1
+        fault_compared += 1
+    if compared < 6 or (mixed and fault_compared < 1):
+        return "INCONCLUSIVE", (f"only {compared} comparable cases "
+                                f"({fault_compared} at the declared "
+                                f"fault, {skipped} skipped)")
+    if mixed:
+        return "PASS", (f"{compared} seeded input cases "
+                        f"({skipped} skipped): "
+                        f"{compared - fault_compared} completing "
+                        f"cases identical under the standard "
+                        f"compare, {fault_compared} cases fault "
+                        f"at 0x{want_addr:08x} ({want_access}) "
+                        f"with identical compared memory at the "
+                        f"fault; the two sides never disagree on "
+                        f"which class a case is in (Task FJ "
+                        f"fault-equivalence model, mixed "
+                        f"declaration)")
+    return "PASS", (f"{compared} seeded input cases ({skipped} "
+                    f"skipped): both sides fault at "
+                    f"0x{want_addr:08x} ({want_access}) with "
+                    f"identical compared memory at the fault; "
+                    f"neither side completes (Task FJ "
+                    f"fault-equivalence model)")
 
 
 # ---------------------------------------------------------------- probe

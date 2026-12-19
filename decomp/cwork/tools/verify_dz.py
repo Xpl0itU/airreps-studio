@@ -119,6 +119,51 @@ ENV_MODEL = {
 # each case's own r0.
 ENV_ADVANCE = {"0x0834328e": (0, 0x18, 1 << 22)}
 
+# Task FJ: records adjudicated under the fault-equivalence
+# model (ae2_probe.fault_check_vma; std corpus only). The
+# declared shape: the function never returns — it performs
+# a faulting access at the declared (addr, access) and the
+# core faults there. The std runner refuses the declared
+# fault page (it is never demand-mapped, so the fault is
+# deterministic — under the plain hook the page IS mapped,
+# the store lands, and the trailing spin burns the cap,
+# which is why the plain chain can only report
+# INCONCLUSIVE for this shape). A case compares when the
+# original faults exactly at the declaration: the
+# candidate must fault at the same (addr, access),
+# neither side may complete, and the compared memory at
+# the fault (non-stack — scratch, RAM windows, written
+# demand pages) must be identical; any other outcome
+# FAILS the case. Machine registers/SP are not compared
+# at the fault (a compiled candidate's registers
+# mid-function are compiler temporaries, not the
+# function's logical registers — see fault_check_vma).
+# Explicit per-record, like ENV_MODEL / RELATIVIZE.
+FAULT_EQ = {
+    # 0x08342928: strd r5, r4, [r3, #8]; mvn r3, #0xe;
+    # str r2, [r3] (0xFFFFFFF1); b . — a deliberate fault
+    # stub. Its strd stores the ENTRY r4/r5 as data, so
+    # the record is also declared for the entry-register
+    # model (gen_band.ENTRY_REGS, in verify_ej.py).
+    "0x08342928": {"addr": 0xFFFFFFF1, "access": "write"},
+    # Task FJ census: the two fatal-error handlers —
+    # the same fault store (str to 0xFFFFFFF1, then
+    # b .) at the end of their fatal path, but each also
+    # has a completing path (the ext_081e4f7a gate
+    # returns 0 -> pop + tail-branch out). Mixed
+    # declaration: completing cases compare under the
+    # standard state compare, faulting cases under the
+    # fault compare, and the sides may never disagree
+    # on which class a case is in. Their fatal-record
+    # strd stores are of the argument registers (moved
+    # into r4-r6 at entry), not entry callee-saved
+    # values, so no ENTRY_REGS declaration applies.
+    "0x08267dd4": {"addr": 0xFFFFFFF1, "access": "write",
+                   "mixed": True},
+    "0x08267e20": {"addr": 0xFFFFFFF1, "access": "write",
+                   "mixed": True},
+}
+
 # Records adjudicated under the frame-pointer relativization
 # rule (item 2). Membership is explicit and per-record: the
 # rule stays off everywhere else.
@@ -132,6 +177,10 @@ RELATIVIZE = set()
 # ABI-restored entry values. Explicit per-record, like
 # RELATIVIZE; the model additionally requires the entry
 # push list to be derivable from the decoded entry insn.
+# Task FJ: the same model now also serves the std corpus
+# (ae2_probe.semantic_check_vma's saved_push parameter,
+# predicate _slot_explains_std — the same conditions);
+# run_unit passes the derived push list to both runners.
 SAVED_SLOT = set()
 
 # Task FB: records adjudicated under the indirect-call
@@ -328,10 +377,19 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
         out["indirect_call"] = f"0x{itgt:08x}"
     scap = std_cap if std_cap is not None else STD_CAPS.get(addr_s, 40000)
     env = ENV_MODEL.get(addr_s)
-    verdict, detail = ae2.semantic_check_vma(
-        orig, cand, addr, cases=128, returns_value=True, cap=scap,
-        lo=lo, relativize_frame=rel, call_model=env,
-        env_advance=ENV_ADVANCE.get(addr_s), callees=callees)
+    if addr_s in FAULT_EQ:
+        # Task FJ: the std verdict for a fault-equivalence
+        # record is the fault check, not the completion
+        # check (the function never completes by design).
+        verdict, detail = ae2.fault_check_vma(
+            orig, cand, addr, FAULT_EQ[addr_s], cases=128,
+            cap=scap, lo=lo, callees=callees)
+    else:
+        verdict, detail = ae2.semantic_check_vma(
+            orig, cand, addr, cases=128, returns_value=True, cap=scap,
+            lo=lo, relativize_frame=rel, call_model=env,
+            env_advance=ENV_ADVANCE.get(addr_s), callees=callees,
+            saved_push=push)
     out["std"] = verdict
     out["std_detail"] = detail
     out["std_cap"] = scap

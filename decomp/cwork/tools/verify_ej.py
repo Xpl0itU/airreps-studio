@@ -98,6 +98,16 @@ _gb_fi.FP_HARD.update({0x082429CC, 0x08243740, 0x08246A90,
 # regs_in page.
 _gb_fi.ENTRY_REGS.update({0x0829AA14})
 
+# Task FJ: 0x08342928 (the fault stub, verify_dz.FAULT_EQ)
+# opens with strd r5, r4, [r3, #8] — it stores the ENTRY
+# callee-saved registers to memory as data before its
+# deliberate faulting store. Same entry-register class
+# as 0x0829aa14: without the declaration the candidate
+# stores its zero-initialised r4/r5 locals, and the
+# state at the fault differs in memory wherever the
+# strd lands in a compared window.
+_gb_fi.ENTRY_REGS.update({0x08342928})
+
 # Task FI: 0x082e2d50 is the Task DY frame-pointer
 # relativization class (RESULTS-FI §2). Traced on std
 # case 0: the only gated difference is one word at
@@ -124,6 +134,22 @@ vdz.STD_CAPS["0x0827cd28"] = 300000
 # std corpus passes (128 cases). Declared so the figure
 # reproduces.
 vdz.STD_CAPS["0x082e1c4c"] = 300000
+# Task FJ: 0x082ecf3c is the same cap-artefact class at
+# both caps, measured: generic case 2 needs ~291,913
+# instructions on the original and ~490,339 on the
+# candidate (1.68x), so the candidate crosses the
+# 300,000 directed cap while the original barely fits
+# it; the std corpus fails at case 7 under the 40,000
+# default and at case 58 under 300,000, and passes in
+# full at 3,000,000 (101 compared, zero failures).
+# Generic case 31 is the long tail: the original
+# completes within 3,000,000, the candidate needs
+# ~3,881,503, and the completed comparison is
+# identical. The candidate is slower, not wrong —
+# every case that completes compares identical.
+# Declared per-record caps, the Task DW mechanisms.
+vdz.STD_CAPS["0x082ecf3c"] = 3000000
+vdz.CAPS["0x082ecf3c"] = 6000000
 
 # Task FI: mining for the records whose remaining
 # blocks sit behind loop-carried input relations the
@@ -855,6 +881,37 @@ vdz.SPAN["0x082fdc7c"] = 6320
 #   mechanism-checked saved-slot model (verify_dz
 #   SAVED_SLOT, verify_dp._slot_explains).
 vdz.SAVED_SLOT.add("0x08248a44")
+# - 0x08213c24 (Task FJ): the same clobber, convicted
+#   on std case 5 by stack-write traces — the function
+#   takes r5 = its own [sp+0x18] buffer address (the
+#   abstracted entry callees return it unchanged) and
+#   its field writes at [r5+0xc] / [r5+0xe] / [r5+0x10]
+#   land exactly on its saved r5/r6 slots (0x20007fec /
+#   0x20007ff0 in the harness stack): byte 0xd6 at
+#   0x08213f5c, byte 0x02 at 0x08213f94, word
+#   0x3f746e02 at 0x08213f7e, so its exit r5/r6 are the
+#   clobbered pops 0x300200d6 / 0x3f746e02 while the
+#   candidate's are the ABI-restored entry values. The
+#   candidate's _frame model reproduces the overwrites
+#   at the matching model offsets (_frame+992+0xc =
+#   +1004, its saved-r5 image) — only the compiled ABI
+#   epilogue discards them. Task FJ extends the model
+#   to the std corpus (ae2_probe._slot_explains_std);
+#   the directed corpora already pass without needing
+#   it (their cases never form the overlap).
+vdz.SAVED_SLOT.add("0x08213c24")
+# - 0x082dbc14 (Task FJ): the same clobber on r9 (sb).
+#   Generic corpus 2 case 49 reproduced: the only
+#   gated diff is r9 — original 0x31bb36c2, candidate
+#   the entry value 0x30000124 (ABI-restored); the
+#   original's exit r9 equals the word at its saved-sb
+#   slot (0x20007ff0, the ninth push slot of
+#   {r4-r8, sb, sl, fp, lr}) in its final stack image.
+#   The std signature (case 12, r4) is the same class
+#   on r4, also in the push list. Declared under the
+#   same model (directed side: Task ES; std side:
+#   Task FJ's extension).
+vdz.SAVED_SLOT.add("0x082dbc14")
 # - 0x0820a9b4 (Part 2): its recovered CQ corpus forms
 #   stack state at entry-SP absolute addresses (a 'stk'
 #   object poke at SP0-0x70 covering the [sp,#0x70] read
@@ -921,6 +978,34 @@ vdz.GEN_DROP["0x08248a44"] = {
             134, 137, 140, 141, 142, 143, 144, 146),
     "gen2": (18, 19, 20, 24, 25, 26, 27, 28, 30, 31,
              65, 68, 70, 72, 73, 77, 78, 79)}
+
+# Task FJ: 0x0829faa4, two signatures closed.
+# - std case 60 is a cap artefact (measured: the
+#   original completes within 40,000, the candidate
+#   needs the 300,000 tier, and the completed
+#   comparison is identical). Declared std cap, the
+#   Task DW mechanism.
+vdz.STD_CAPS["0x0829faa4"] = 300000
+# - generic case 97 can never compare, proven by
+#   traces (Task FJ): the two sides' write streams
+#   over compared memory are identical for all 699
+#   writes except #65, a halfword store to
+#   0x30002941 (original 0x2500, candidate 0x90f5).
+#   The stored halfword is loaded through a pointer
+#   chain whose final pointer is read from a seeded
+#   demand page (word at 0xc5e1c887) and equals
+#   0x0829fbc6 — inside the function's OWN span. Both
+#   sides load the halfword at 0x0829fbc6; the
+#   original reads its own instruction bytes there,
+#   the candidate reads its own compiled bytes. The
+#   case's pointer chain walks seeded garbage into
+#   the function's own text and reads the text as
+#   data; no compiled candidate can reproduce the
+#   original's text bytes as data, so the case is
+#   dropped from the gen corpus (the Task ES
+#   never-comparable class). Every other case is
+#   untouched.
+vdz.GEN_DROP["0x0829faa4"] = {"gen": (97,)}
 
 # ------------------------------------------------- Task EV
 # Marginal CQ dumps wired (cp_recovery --dump-cases at
@@ -8984,11 +9069,31 @@ vdz.BUILDERS["0x08344e98"] = _builder(
 # (VMA_STACK + 0x8000) to 3. Verified against the
 # original's trace before registration (Task FI2 probe:
 # both missing blocks hit on both records).
+# Task FJ correction: FI2's "frame-as-data" conviction
+# for the bespoke failure (exit r0 orig 0x0 vs cand
+# 0x00101048) was a misdiagnosis. FJ's frame trace shows
+# the candidate never took the r5 != 0 arm at all: the
+# absolute entry-stack poke lands in dead window memory
+# for the candidate, whose render reads the argument
+# from _frame + FRAME_PAD (gen_band's caller-memory
+# half, never seeded), so its r5 stayed 0 and it ran
+# the wrong arm end-to-end (its [sp+4] store carries
+# fp, the r5 == 0 arm's value, not fp + 0x44). The
+# buffer read-backs themselves agree offset-for-offset
+# (all zero under the plain abstraction, both sides).
+# The case therefore goes through _convert (Task EI
+# frame-poke model): the original keeps the absolute
+# entry-stack poke, the candidate receives the same
+# word in _frame at offset FRAME_PAD. FJ probe with
+# FramePoker applied: both twins PASS the bespoke case
+# (full compare). No callee writes-model is needed —
+# under the plain abstraction both sides read the same
+# zeroed buffer, identically.
 def _cases_stack_arg_fi2():
-    return [vdw._case(
+    return [_convert(vdw._case(
         vdw._regs(0x100000, 0x101000, 0x102000, 3),
         seed=75031,
-        pokes={ae2.VMA_STACK + 0x8000: struct.pack("<I", 3)})]
+        pokes={ae2.VMA_STACK + 0x8000: struct.pack("<I", 3)}))]
 
 
 HAND["0x082f3308"] = _cases_stack_arg_fi2
@@ -8997,6 +9102,65 @@ vdz.BUILDERS["0x082f3308"] = _builder(
 HAND["0x082f359c"] = _cases_stack_arg_fi2
 vdz.BUILDERS["0x082f359c"] = _builder(
     "0x082f359c", vdz.BUILDERS.get("0x082f359c"))
+
+
+# Task FJ: 0x08267dd4 / 0x08267e20 (the fatal-error
+# handlers, verify_dz.FAULT_EQ mixed declarations).
+# Two bespoke cases:
+#  A: the gate callee ext_081e4f7a modelled to return 0
+#     — the completing path (pop + tail-branch out)
+#     compares in the directed runner (the generic
+#     corpora's own {t: [0]} variants already compare
+#     it; this is the directed witness with formed
+#     argument registers).
+#  B: the gate callee modelled nonzero (the fatal
+#     path) with the fault page pre-mapped by a poke —
+#     the fault store then lands on both sides and both
+#     spin at the trailing b . block, so the case is
+#     skipped as a comparison but witnesses the spin
+#     block in the hit set. Without the pre-map, the
+#     directed runner's demand hook faults at the store
+#     itself (the seeded page write wraps past 2^32 and
+#     raises inside the hook), so the spin block's
+#     coverage depended on which Unicorn run happened
+#     to get past the store — 0x08267e20's spin was hit
+#     that way in the Task FJ chain run, 0x08267dd4's
+#     was not. The fault itself is verdicted by the
+#     std fault-equivalence check, not by this case.
+def _cases_fatal_handler_fj():
+    a = vdw._case(
+        vdw._regs(0x100000, 0x101000, 0x102000, 3),
+        seed=75041, call_model={0x081E4F7A: [0]})
+    b = vdw._case(
+        vdw._regs(0x100000, 0x101000, 0x102000, 3),
+        seed=75042, pokes={0xFFFFFFF1: b"\x00" * 4},
+        call_model={0x081E4F7A: [1]})
+    return [a, b]
+
+
+HAND["0x08267dd4"] = _cases_fatal_handler_fj
+vdz.BUILDERS["0x08267dd4"] = _builder(
+    "0x08267dd4", vdz.BUILDERS.get("0x08267dd4"))
+HAND["0x08267e20"] = _cases_fatal_handler_fj
+vdz.BUILDERS["0x08267e20"] = _builder(
+    "0x08267e20", vdz.BUILDERS.get("0x08267e20"))
+
+
+# Task FJ: 0x08213c24 entry assertion arms. The entry
+# block calls the fatal handler ext_08267e20 when the
+# entry pointer is NULL (block 0x08213c2e) — a path no
+# seeded corpus case forms (their a0 is never 0 on the
+# family that also survives the later gates). One
+# formed case with a0 = 0 and pointer-shaped a1..a3.
+def _cases_08213c24_fj():
+    return [vdw._case(
+        vdw._regs(0, 0x100000, 0x101000, 0x102000),
+        seed=75101)]
+
+
+HAND["0x08213c24"] = _cases_08213c24_fj
+vdz.BUILDERS["0x08213c24"] = _builder(
+    "0x08213c24", vdz.BUILDERS.get("0x08213c24"))
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":

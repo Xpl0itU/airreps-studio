@@ -1049,12 +1049,30 @@ class Sim:
             return wrap(self.render_vmem(i, delta))
         if m == "bl":
             t = ops[-1].imm & ~1
-            L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
+            # Task FJ: a call to the function's OWN entry is
+            # recursion, not an external call — rendering it
+            # ext_ handed it to the harness's callee
+            # abstraction, which returns without executing
+            # it, so the candidate never performed the
+            # recursion's side effects and looped forever
+            # re-taking the recursive branch (0x082eddb8:
+            # four self-calls; candidate non-return at every
+            # cap while the original completes). Render a
+            # real recursive call to the candidate itself;
+            # the harness executes it in-span exactly like
+            # the original's.
+            if t == self.fn.addr:
+                L.append(f"r0 = func_{t:08x}(r0, r1, r2, r3);")
+            else:
+                L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
             return wrap(L)
         if m == "blx":
             if ops[-1].type == ARM_OP_IMM:
                 t = ops[-1].imm & ~1
-                L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
+                if t == self.fn.addr:
+                    L.append(f"r0 = func_{t:08x}(r0, r1, r2, r3);")
+                else:
+                    L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
             else:
                 r = reg_idx(i, ops[-1])
                 L.append("r0 = ((uint32_t (*)(uint32_t, uint32_t, "
@@ -1179,6 +1197,10 @@ class Sim:
         # steered log-call value, candidate returned 0).
         # Branches to non-callee targets keep the shared-
         # continuation abstraction.
+        if (t & ~1) == self.fn.addr:
+            # Task FJ: a tail branch to the function's own
+            # entry is tail recursion (see the bl rendering).
+            return f"return func_{t & ~1:08x}(r0, r1, r2, r3);"
         if (t & ~1) in self.fn.ext_calls:
             return f"return ext_{t & ~1:08x}(r0, r1, r2, r3);"
         return "return r0;"
@@ -2132,8 +2154,13 @@ class Nat:
         args = ", ".join(self.expr(r) for r in range(4))
         if i.operands[-1].type == ARM_OP_IMM:
             t = i.operands[-1].imm & ~1
-            self.exts.add(t)
-            call = f"ext_{t:08x}({args})"
+            if t == self.fn.addr:
+                # Task FJ: self-call = recursion (see the
+                # sim backend's bl rendering).
+                call = f"func_{t:08x}({args})"
+            else:
+                self.exts.add(t)
+                call = f"ext_{t:08x}({args})"
         else:
             r = reg_idx(i, i.operands[-1])
             call = ("((uint32_t (*)(uint32_t, uint32_t, uint32_t, "

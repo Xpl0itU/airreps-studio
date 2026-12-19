@@ -43563,8 +43563,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (single-case signature, UNCONVICTED): fresh full-chain run under the Task FI fixed generator (Task FI2, 2026-12-19) reproduces Task FH's signature exactly \u2014 std FAIL case 5 (r5 differs); generic corpora 148 + 96 compared, zero failures; block coverage 38/74. Ceiling: a minimised trace of std case 5 (the Task FI method) \u2014 not done in this tranche; the signature is recorded fresh.",
-   "by": "Task FI2",
+   "reason": "Task FJ (2026-12-19): Stays asm (coverage-partial; the register signature is CONVICTED and the model is extended): std case 5's r5/r6 diff is the saved-register slot clobber, proven by stack-write traces \u2014 the function takes r5 = its own [sp+0x18] buffer address (the abstracted entry callees return it unchanged) and its field writes [r5+0xc] (byte 0xd6, 0x08213f5c), [r5+0xe] (byte 0x02, 0x08213f94) and [r5+0x10] (word 0x3f746e02, 0x08213f7e) land exactly on its saved r5/r6 slots, so its exit registers are the clobbered pops (0x300200d6 / 0x3f746e02) while the compiled candidate's are ABI-restored entry values; the candidate's _frame model reproduces the overwrites at the matching model offsets (_frame+992+0xc = its saved-r5 image at +1004) \u2014 only the compiled ABI epilogue discards them. Task ES's saved-slot model existed for the directed corpora only; Task FJ extends it to the std corpus (ae2_probe.semantic_check_vma saved_push + _slot_explains_std, the identical predicate; verify_dz.SAVED_SLOT declaration added). Fresh full chain: std PASS (128 compared, case 5 explained by the model), generic corpora 148 + 96 compared zero failures, bespoke 1 compared (the a0 = 0 entry-assert case). Block coverage 38/74: the 36 uncovered blocks are the function's second-half paths (the 0x08213da2 alternate flow, the 0x08213e00-0x08213e92 region, and the 0x08213f34 loop's alternate arms) that no corpus case steers into. Ceiling: formed steering of those paths; the signature that kept this record in the queue is closed.",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -86861,12 +86861,11 @@
   "source": "src/app/cluster_08260000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Differential INCONCLUSIVE by construction: the function's error path posts a record to 0xFFFFFFF1 and spins forever (b . at 0x08267E12) \u2014 a deliberate non-returning fatal hang, the same shape as 0x08267E20. The seeded differential requires a return, and the callee abstraction's deterministic return values route every seeded case to the hang, so no comparable case exists. Stays asm. [Task DM: re-adjudicated under the relaxed standard on the standing AR/CP/CQ record; no new comparable case class exists.] [Task DM: re-adjudicated under the relaxed standard on the standing AR/CP/CQ record; no new comparable case class exists.]",
-   "justification": "Strictly necessary under the current model: error path posts to 0xFFFFFFF1 and spins forever; no comparable (returning) case exists for any candidate.",
-   "by": "Task DM",
-   "date": "2026-12-15",
-   "results": "decomp/cwork/results-band2.json"
+   "form": "C-semantic",
+   "source": "src/app/0826/app_fn_08267dd4.c",
+   "proof": "emulator differential (verify_ej.py), fault-equivalence gate (FAULT_EQ): see source header",
+   "by": "Task FJ",
+   "date": "2026-12-19"
   }
  },
  "0x08267e20": {
@@ -86893,12 +86892,11 @@
   "source": "src/app/cluster_08260000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Differential INCONCLUSIVE by construction: on the path every seeded case reaches, the function posts a fatal record (str to 0xFFFFFFF1) and spins forever (b . at 0x08267E64) \u2014 a deliberate non-returning fatal hang. The differential requires a return; no comparable case exists under the callee-stub model. Stays asm. [Task DM: re-adjudicated under the relaxed standard on the standing AR/CP/CQ record; no new comparable case class exists.] [Task DM: re-adjudicated under the relaxed standard on the standing AR/CP/CQ record; no new comparable case class exists.]",
-   "justification": "Strictly necessary under the current model: deliberate fatal hang (record to 0xFFFFFFF1, b .); no comparable (returning) case exists for any candidate.",
-   "by": "Task DM",
-   "date": "2026-12-15",
-   "results": "decomp/cwork/results-band2.json"
+   "form": "C-semantic",
+   "source": "src/app/0826/app_fn_08267e20.c",
+   "proof": "emulator differential (verify_ej.py), fault-equivalence gate (FAULT_EQ): see source header",
+   "by": "Task FJ",
+   "date": "2026-12-19"
   }
  },
  "0x08267e78": {
@@ -119324,8 +119322,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (candidate non-return + one scratch divergence, UNCONVICTED): fresh full-chain run (Task FI2, 2026-12-19) reproduces Task FH's shape \u2014 std INCONCLUSIVE (candidate did not return where the original completed, case 60), generic corpus 1 case 97 memory writes differ (scratch), corpus 2 not run after the corpus-1 failure; block coverage 47/55 (uncovered 0x0829fb1c, 0x0829fb20, 0x0829fb3a, 0x0829fb62, 0x0829fc94, 0x0829fc9a, 0x0829fca0, 0x0829fcac). Ceiling: minimised traces of std case 60 and generic case 97 (the Task FI method) \u2014 not done in this tranche; signatures recorded fresh.",
-   "by": "Task FI2",
+   "reason": "Task FJ (2026-12-19): Stays asm (coverage-partial; BOTH signatures CONVICTED and closed): (1) std case 60 candidate non-return is a cap artefact \u2014 measured: the original completes within 40,000, the candidate needs the 300,000 tier, completed comparison identical; STD_CAPS 300,000 declared in verify_ej.py (Task DW mechanism) and the std corpus now PASSes (127 compared). (2) Generic case 97's scratch divergence is a never-comparable corpus artefact, proven by traces: the two sides' write streams over compared memory are identical for all 699 writes except #65, a halfword store to 0x30002941 (original 0x2500, candidate 0x90f5) whose value is loaded through a pointer chain ending at a word read from a seeded demand page (0xc5e1c887) equal to 0x0829fbc6 \u2014 inside the function's own span; both sides load the halfword at 0x0829fbc6, the original reading its own instruction bytes, the candidate its own compiled bytes. GEN_DROP {\"gen\": (97,)} declared with the evidence (the Task ES never-comparable class); the gen corpus then compares 147 + gen2 96, zero failures. Block coverage 47/55: the 8 uncovered blocks are a buffer-release cluster gated on r8 reaching 0x0829fc94 (0x0829fb1c, 0x0829fb20, 0x0829fc94, 0x0829fc9a, 0x0829fca0, 0x0829fcac) and two assertion arms (0x0829fb3a, 0x0829fb62) that load file/line literals and call the fatal handler 0x08267dd4 (promoted by this same task) with line numbers 0x747/0x753. Ceiling: formed steering for the r8 cluster, and for the assert arms either steering that violates the guarded invariants or a dead-arm proof that the invariants hold on every reachable input.",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -147591,8 +147589,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (single-case signatures, UNCONVICTED): fresh full-chain run under the Task FI fixed generator (Task FI2, 2026-12-19) reproduces Task FH's signatures exactly \u2014 std FAIL case 12 (r4 differs), generic corpus 2 FAIL case 49 (r9 differs, orig 0x31bb36c2 vs cand 0x30000124); generic corpus 1 116 compared zero failures; block coverage 51/77. The ror/ldm convictions do not touch this record's shapes. Ceiling: a minimised trace of std case 12 (the Task FI method) \u2014 not done in this tranche; the signature is recorded fresh so the next tranche starts from evidence, not from FH's figures.",
-   "by": "Task FI2",
+   "reason": "Task FJ (2026-12-19): Stays asm (coverage-partial; BOTH register signatures CONVICTED as the saved-register slot clobber): generic corpus 2 case 49 reproduced \u2014 the only gated diff is r9 (sb): original 0x31bb36c2 vs candidate 0x30000124 (the entry value, ABI-restored); the original's exit r9 equals the word at its saved-sb slot (0x20007ff0, the ninth slot of the entry push {r4-r8, sb, sl, fp, lr}) in its final stack image. The std signature (case 12, r4) is the same class on r4. Declared under verify_dz.SAVED_SLOT (Task ES model on the directed side, Task FJ's std extension on the std side). Fresh full chain: std PASS (80 compared; the model explains cases 12, 33, 112), generic corpora 116 + 57 compared zero failures (gen2 case 49 explained by the directed slot model). Block coverage 51/77: the 26 uncovered blocks (the 0x082dbe52-0x082dbf32 region and 0x082dc078/0x082dc08a/0x082dc1a8) need formed steering no corpus case provides. Ceiling: steering for those blocks; the signatures that kept this record in the queue are closed.",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -152677,8 +152675,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (candidate non-return, UNCONVICTED): fresh full-chain run (Task FI2, 2026-12-19) \u2014 std INCONCLUSIVE (candidate did not return where the original completed, case 7), generic corpus 1 case 2 the same, chain stops; block coverage 78/89 (11 uncovered, listed in the raw chain entry). Task FH recorded the same class. Ceiling: a minimised trace of the non-returning case plus a raised-cap check (cap artefact vs candidate loop) \u2014 not done in this tranche; signature recorded fresh.",
-   "by": "Task FI2",
+   "reason": "Task FJ (2026-12-19): Stays asm (coverage-partial; the non-return signature is CONVICTED as a cap artefact and the caps are now declared): Task FJ measurement \u2014 generic case 2 needs ~291,913 instructions on the original and ~490,339 on the candidate (1.68x), so the candidate crossed the 300,000 directed cap while the original barely fit it; the std corpus failed at case 7 under the 40,000 default and at case 58 under 300,000; generic case 31 is the long tail (the original completes within 3,000,000, the candidate needs ~3,881,503, comparison identical when both complete). Declared per-record caps in verify_ej.py (the Task DW mechanisms): STD_CAPS 3,000,000 + CAPS 6,000,000. Fresh full chain under the declarations: std PASS (101 compared), generic corpora 128 + 82 compared, zero failures \u2014 every case that completes compares identical; the candidate is slower, not wrong. Block coverage 78/89: the 11 uncovered blocks are deep data-dependent paths (a byte-table lookup indexed by a computed difference at 0x082ecf76/0x082ecf8a, list walks through the [sp+0x70]/[sp+0x74] pointer slots at 0x082ed0d8/0x082ed410/0x082ed514/0x082ed51c, a callee-result == 2 arm at 0x082ed50e). Ceiling: formed steering of the record's own input structures for those 11 blocks (the mining class); no harness limit stands accused \u2014 the failure class that kept this record in the signature queue is closed.",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -152858,8 +152856,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (candidate non-return, UNCONVICTED): fresh full-chain run (Task FI2, 2026-12-19) \u2014 std INCONCLUSIVE (candidate did not return where the original completed, case 0), generic corpus 1 case 0 the same, chain stops; block coverage 51/60 (9 uncovered, listed in the raw chain entry). Task FH recorded the same class. Ceiling: a minimised trace of the non-returning case plus a raised-cap check \u2014 not done in this tranche; signature recorded fresh.",
-   "by": "Task FI2",
+   "reason": "Task FJ (2026-12-19): Stays asm (self-recursive; stack-argument ceiling, CONVICTED in the generator): the function calls its own entry at four sites (0x082edfe2, 0x082ee018, 0x082ee10a, 0x082ee148). Task FJ trace: the original completes generic case 0 in 9,912 instructions with 3 entries total; the pre-fix candidate looped past a 20,000,000 cap because gen_band rendered the self-calls as ext_082eddb8, handing them to the harness callee abstraction, which returns without executing them \u2014 the recursion's side effects never happened and the outer loop re-took the recursive branch forever (321 entry re-entries in 3M instructions, all re-running the prologue). FIXED in gen_band (sim bl/blx-imm and tail_exit, nat call()): a call or tail branch to the function's own entry now renders a real recursive call to the candidate itself. Post-fix the candidate recurses for real but still does not terminate: entry traces show level-2 entry registers identical on both sides (r2 0x18000400, r3 0x1800011d), then the original tail-recurses from structure data (r3 = 0x300001e8) while the candidate re-takes the arithmetic path with r2 halved per level (0x18000400 -> 0x0c000200 -> 0x06000100 ...), 321 entries vs the original's 3. The recursion carries three stack-passed arguments (the call sites store [sp], [sp+4], [sp+8]; the entry block reads four stack words at _frame+1024..+1036) that the generated candidate's four-register signature cannot pass: the callee reads them from its caller-memory frame half, which a real recursive C call does not populate from the caller's modelled outgoing-arg stores. Fresh figures under the fixed generator: std INCONCLUSIVE (case 0), generic corpus case 0 the same, blocks 51/60. Ceiling: a recursion trampoline in the sim backend (shared _frame plus an explicit return stack for self-calls), or an execute-the-original call model for self-calls whose stack-arg reads are served from the caller's modelled stores. Sweep: 33 ledger records contain a self-call; the only promoted one (0x081ca180, hand-written AE2 conversion) is not a gen_band candidate and is unaffected; the twins' post-fix chain re-run is identical (PASS, 7/7).",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -153328,9 +153326,10 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (frame-as-data ceiling, CONVICTED): fresh full-chain runs (Task FI2, 2026-12-19) \u2014 std PASS (128 cases), generic corpora 148 + 96 compared, zero failures, block coverage 7/7 WITH the bespoke case, but the bespoke case itself FAILS, so the zero-failure gate is not met. The last 2 blocks sit behind cmp r5, #0 / bne at +0x18, r5 being the stack-passed fifth argument ([sp, #0x80]); the runner's entry stack is zero-seeded, so only a bespoke case poking the entry-stack word (VMA_STACK + 0x8000) to 3 reaches the arm at 0x082f3460 \u2014 and there the function reads the frame buffer the abstracted callee ext_082f2d80 was called to fill ([sp+0x10] out-buffer, read back from [sp+0x30] up) AS DATA. Under abstraction the callee writes nothing: the original reads zeroed stack, the compiled candidate reads its own frame-resident values at those offsets (exit r0: orig 0x00000000 vs cand 0x00101048, its frame-resident pointer \u2014 identical signature on both twin records). Not a candidate arithmetic defect: the observable depends on raw frame bytes the callee abstraction leaves unspecified, and the two frames lay those bytes out differently. Ceiling: a callee writes-model for ext_082f2d80 that fills the out-buffer identically on both sides without corrupting the candidate's live locals \u2014 scoped, not built; the seeded corpora (r5 == 0 arm) agree everywhere.",
-   "by": "Task FI2",
+   "form": "C-semantic",
+   "source": "src/app/082f/app_fn_082f3308.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -153353,9 +153352,10 @@
   "source": "src/bt/lc/lc_082f.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (frame-as-data ceiling, CONVICTED): fresh full-chain runs (Task FI2, 2026-12-19) \u2014 std PASS (128 cases), generic corpora 148 + 96 compared, zero failures, block coverage 7/7 WITH the bespoke case, but the bespoke case itself FAILS, so the zero-failure gate is not met. The last 2 blocks sit behind cmp r5, #0 / bne at +0x18, r5 being the stack-passed fifth argument ([sp, #0x80]); the runner's entry stack is zero-seeded, so only a bespoke case poking the entry-stack word (VMA_STACK + 0x8000) to 3 reaches the arm at 0x082f36f4 \u2014 and there the function reads the frame buffer the abstracted callee ext_082f2d80 was called to fill ([sp+0x10] out-buffer, read back from [sp+0x30] up) AS DATA. Under abstraction the callee writes nothing: the original reads zeroed stack, the compiled candidate reads its own frame-resident values at those offsets (exit r0: orig 0x00000000 vs cand 0x00101048, its frame-resident pointer \u2014 identical signature on both twin records). Not a candidate arithmetic defect: the observable depends on raw frame bytes the callee abstraction leaves unspecified, and the two frames lay those bytes out differently. Ceiling: a callee writes-model for ext_082f2d80 that fills the out-buffer identically on both sides without corrupting the candidate's live locals \u2014 scoped, not built; the seeded corpora (r5 == 0 arm) agree everywhere.",
-   "by": "Task FI2",
+   "form": "C-semantic",
+   "source": "src/app/082f/app_fn_082f359c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
@@ -187052,9 +187052,10 @@
   "source": "src/bt/lc/lc_0834.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FI2 (2026-12-19): Stays asm (std-inapplicable, non-returning fault stub): fresh full-chain run (Task FI2, 2026-12-19) \u2014 std INCONCLUSIVE (0 comparable cases, 128 skipped), generic corpora 0 + 0 compared, block coverage 2/2. The 12-byte body stores a word through a computed invalid address (mvn r3, #0xe; str r2, [r3] -> 0xfffffff1) and spins (b .): it faults on both sides at the same store on every input, so no corpus case can ever complete and a differential verdict would be vacuous. Ceiling: a fault-equivalence compare model (both sides fault at the same PC with identical state) \u2014 scoped, not built; the record is a deliberate crash stub, kin to the two non-returning fatal-path design stays.",
-   "by": "Task FI2",
+   "form": "C-semantic",
+   "source": "src/app/0834/app_fn_08342928.c",
+   "proof": "emulator differential (verify_ej.py), fault-equivalence gate (FAULT_EQ): see source header",
+   "by": "Task FJ",
    "date": "2026-12-19"
   }
  },
