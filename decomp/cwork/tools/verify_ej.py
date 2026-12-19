@@ -8585,6 +8585,108 @@ def _cases_082cd9a0():
 
 HAND["0x082cd9a0"] = _cases_082cd9a0
 
+# ------------------------------------------------- Task FH
+# Frame-delta records: the fresh FH chain run shows the
+# Task DY relativization signature (returned r0 is an
+# sp-derived pointer; orig/cand differ by the constant
+# frame delta 0x428/0x418) on records never declared:
+# 0x0821ac20 (std case 3 + gen2 case 0, delta 0x428),
+# 0x082411a4 (std case 3, delta 0x418), 0x08266c34 (std
+# case 0 + gen case 33, delta 0x428), 0x081f1460 (gen
+# case 1, delta 0x428). Declared per-record, default-off
+# class, mechanism-checked by the compare layer.
+for _fh_rel in ("0x0821ac20", "0x082411a4", "0x08266c34",
+                "0x081f1460"):
+    vdz.RELATIVIZE.add(_fh_rel)
+
+# 0x08248a44: the FH formed-table campaign's case 4 (flag-2
+# records, modelled ext_0824e060 returns) returns an
+# sp-derived pointer in r0: orig 0x20007FB9 vs cand
+# 0x20007B91 — a constant frame delta of 0x428, the Task DY
+# signature. The std/generic paths return constants, so
+# the class only surfaces on the formed path.
+vdz.RELATIVIZE.add("0x08248a44")
+
+# 0x083011c0: std case 30 returns an sp-derived pointer in
+# r0: orig 0x20007F78 vs cand 0x20007B50 — the same 0x428
+# frame delta (Task FH sweep).
+vdz.RELATIVIZE.add("0x083011c0")
+
+# 0x082022bc: the ledger span (914) truncates the record
+# one block short — a tbb case target sits at 0x0820264e,
+# exactly the span end, and the next census record starts
+# at 0x0820265c. Declared size correction 914 -> 928
+# (the ES/EQ extent class), same treatment as
+# 0x082fdc7c above.
+vdz.SPAN["0x082022bc"] = 928
+
+
+def _cases_08248a44():
+    """0x08248a44 (span 956, 69 blocks): the FE-formed
+    table campaign. Caller facts (RESULTS-FE S1): every
+    call site passes a0 = 0, a1 in {0, 1}; the table
+    getter ext_08221600 returns the constant 0x142347f1;
+    the table is a count byte plus N records of 8 bytes
+    (the 0x21-byte message bound gives N <= 4 by
+    construction). Formed cases: gate callee -> 0 (the
+    (x & 0xbf) == 0 entry gate passes), getter -> the
+    true table address, validator ext_083056a8 -> 1 (the
+    walk proceeds), count N in {2, 3, 4} with flag-1
+    records, and the callback table at 0x1423add8 formed
+    with slot 0 = the INDIRECT_CALL stub target | 1 and
+    the remaining slots zero (skipped by the walk).
+    """
+    T = 0x142347F1
+    CB = 0x1423ADD8
+    out = []
+    rec = bytes([1, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66,
+                 0x77])
+    cbpoke = struct.pack("<I", 0x0F000001) + b"\x00" * 24
+    for k, n in enumerate((2, 3, 4)):
+        tbl = bytes([n]) + rec * n + b"\x01"
+        out.append(vdw._case(
+            vdw._regs(0, k % 2, 0, 0), seed=74844 + k,
+            pokes={T: tbl, CB: cbpoke},
+            call_model={0x081FDB00: [0],
+                        0x08221600: [T],
+                        0x083056A8: [1]}))
+    # Second wave (same campaign): the validator's second
+    # probe failing takes the 0x08248c94 arm; varied
+    # ext_0824e060 returns and flag bytes {0, 2} walk the
+    # first loop's field arms; extra seeds vary the
+    # indirect stub's seeded return for the
+    # callback-returned-0 arm at 0x08248cbc.
+    tbl3 = bytes([3]) + rec * 3 + b"\x01"
+    out.append(vdw._case(
+        vdw._regs(0, 0, 0, 0), seed=74847,
+        pokes={T: tbl3, CB: cbpoke},
+        call_model={0x081FDB00: [0], 0x08221600: [T],
+                    0x083056A8: [1, 0]}))
+    rec2 = bytes([2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                  0x00])
+    tbl3b = bytes([3]) + rec2 * 3 + b"\x00"
+    out.append(vdw._case(
+        vdw._regs(0, 1, 0, 0), seed=74848,
+        pokes={T: tbl3b, CB: cbpoke},
+        call_model={0x081FDB00: [0], 0x08221600: [T],
+                    0x083056A8: [1],
+                    0x0824E060: [0, 1, 0x100]}))
+    for s in (74849, 74850):
+        tbl2 = bytes([2]) + rec * 2 + b"\x01"
+        out.append(vdw._case(
+            vdw._regs(0, 0, 0, 0), seed=s,
+            pokes={T: tbl2, CB: cbpoke},
+            call_model={0x081FDB00: [0],
+                        0x08221600: [T],
+                        0x083056A8: [1]}))
+    return out
+
+
+HAND["0x08248a44"] = _cases_08248a44
+vdz.INDIRECT_CALL["0x08248a44"] = 0x0F000000
+vdz.BUILDERS["0x08248a44"] = _builder(
+    "0x08248a44", vdz.BUILDERS.get("0x08248a44"))
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         sc = None

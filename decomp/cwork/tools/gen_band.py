@@ -617,6 +617,8 @@ class Sim:
         self.fn = fn
         self.lines = []
         self.delta_in = {}
+        self.prov_in = {}
+        self._prov = {}
         self._compute_deltas()
 
     # -- register naming
@@ -627,6 +629,70 @@ class Sim:
     def _sp_effect(self, i, delta):
         m = base_mnemonic(i)
         from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+        # Task FH: sp-provenance tracking for the mov-sp
+        # frame-restore forms. prov[r] = k means r is known
+        # to hold (entry sp) + k. Only the enumerated forms
+        # set or adjust it; every other register write
+        # clears it. `mov sp, rX` with prov[X] known
+        # resolves the delta statically; with prov unknown
+        # it raises exactly as before this tracking existed,
+        # so no previously-generating record changes.
+        prov = self._prov
+        ops = i.operands
+
+        def _ri(o):
+            return reg_idx(i, o) if o.type == ARM_OP_REG \
+                else None
+
+        if m == "mov" and len(ops) == 2:
+            rd, rs = _ri(ops[0]), _ri(ops[1])
+            if rd == 13:
+                if rs is not None and rs in prov:
+                    return prov[rs]
+                raise Unsupported("mov into sp")
+            if rd is not None:
+                if rs == 13:
+                    prov[rd] = delta
+                elif rs is not None and rs in prov:
+                    prov[rd] = prov[rs]
+                else:
+                    prov.pop(rd, None)
+            return delta
+        if m in ("add", "sub") and len(ops) == 3 and \
+                ops[2].type == ARM_OP_IMM:
+            rd, rs = _ri(ops[0]), _ri(ops[1])
+            if rd is not None and rd != 13:
+                base = delta if rs == 13 else prov.get(rs)
+                if base is not None:
+                    prov[rd] = base + ops[2].imm \
+                        if m == "add" else base - ops[2].imm
+                else:
+                    prov.pop(rd, None)
+        elif m in ("bl", "blx"):
+            for r in (0, 1, 2, 3, 12, 14):
+                prov.pop(r, None)
+        elif m == "pop":
+            for o in ops:
+                r = _ri(o)
+                if r is not None:
+                    prov.pop(r, None)
+        elif m in ("ldm", "ldmdb"):
+            for o in ops[1:]:
+                r = _ri(o)
+                if r is not None:
+                    prov.pop(r, None)
+            rb = _ri(ops[0])
+            if i.writeback and rb is not None and rb in prov:
+                prov[rb] += (4 * (len(ops) - 1) if m == "ldm"
+                             else -4 * (len(ops) - 1))
+        elif ops and ops[0].type == ARM_OP_REG and \
+                m not in ("cmp", "cmn", "tst", "teq", "str",
+                          "strb", "strh", "stm", "stmdb",
+                          "push", "vpush", "vstr", "vstmia") \
+                and not is_branch(i):
+            r = _ri(ops[0])
+            if r is not None and r != 13:
+                prov.pop(r, None)
         if m == "push":
             return delta - 4 * len(i.operands)
         if m == "pop":
@@ -659,25 +725,39 @@ class Sim:
                         if i.operands[-1].type == _IMM else mo.mem.disp
                     return delta + off
                 return delta + mo.mem.disp
-        if m in ("ldm", "stm") and i.writeback and \
+        if m in ("ldm", "stm", "ldmdb", "stmdb") and \
+                i.writeback and \
                 reg_idx(i, i.operands[0]) == 13:
             n = 4 * (len(i.operands) - 1)
-            return delta - n if m == "stm" else delta + n
+            return delta + n if m == "ldm" else delta - n
         return delta
 
     def _compute_deltas(self):
         fn = self.fn
         self.delta_in = {fn.addr: 0}
+        self.prov_in = {fn.addr: {}}
         work = [fn.addr]
         delta_out = {}
         while work:
             b = work.pop()
             d = self.delta_in[b]
+            self._prov = dict(self.prov_in[b])
             for i in fn.blocks[b]:
                 if self.fn.cc_of(i) not in (0, 15):
                     # predicated sp effect would be data-dependent
                     before = d
+                    snap = dict(self._prov)
                     d2 = self._sp_effect(i, d)
+                    # Task FH: a predicated register write is
+                    # conditional — restore the provenance
+                    # snapshot and clear the written register.
+                    self._prov = snap
+                    if i.operands:
+                        from capstone.arm import ARM_OP_REG
+                        if i.operands[0].type == ARM_OP_REG:
+                            r = reg_idx(i, i.operands[0])
+                            if r is not None and r != 13:
+                                self._prov.pop(r, None)
                     if d2 != before:
                         # Exception: a predicated pop {..., pc} is
                         # a conditional return — the taken arm
@@ -690,13 +770,20 @@ class Sim:
                     continue
                 d = self._sp_effect(i, d)
             delta_out[b] = d
+            out_prov = dict(self._prov)
             for s in fn.successors(fn.blocks[b]):
                 if s in self.delta_in:
                     if self.delta_in[s] != d:
                         raise Unsupported(
                             f"sp delta mismatch at 0x{s:08x}")
+                    merged = {r: v for r, v in out_prov.items()
+                              if self.prov_in[s].get(r) == v}
+                    if merged != self.prov_in[s]:
+                        self.prov_in[s] = merged
+                        work.append(s)
                 else:
                     self.delta_in[s] = d
+                    self.prov_in[s] = out_prov
                     work.append(s)
         self.delta_out = delta_out
 
@@ -758,7 +845,13 @@ class Sim:
             return ("literal", pool)
         if base_name == "sp":
             if mem.index:
-                raise Unsupported("sp-relative with register index")
+                # Task FH: [sp, rm, lsl #n] — the frame base
+                # is static, only the index is dynamic.
+                ir = reg_name_idx(i.reg_name(mem.index))
+                iexpr = scaled_index(self.rv(ir), o)
+                idx = (f"(_frame + {FRAME_PAD + delta + mem.disp}"
+                       f" + {iexpr})")
+                return ("ea", (idx, 13, None))
             # writeback on sp is owned by the delta tracker; the
             # access itself uses the pre- or post-adjust offset
             idx = f"(_frame + {FRAME_PAD + delta + mem.disp})"
@@ -884,6 +977,12 @@ class Sim:
                 (reg_idx(i, ops[1]) == 13 or
                  (len(ops) == 2 and ops[1].type == ARM_OP_IMM)):
             return []  # pure sp adjustment: tracked, no code
+        if m == "mov" and len(ops) == 2 and \
+                reg_idx(i, ops[0]) == 13:
+            # Task FH: mov sp, rX with statically known
+            # provenance (checked in _sp_effect): tracked,
+            # no code — the delta already carries it.
+            return []
         if i.address in self.fn.wtab_targets:
             idx = self.fn.wtab_index[i.address]
             L.append(f"switch ({self.rv(idx)}) {{")
@@ -896,8 +995,10 @@ class Sim:
             return wrap(L)
         if m in LOADS or m in STORES or m in ("ldrd", "strd"):
             return wrap(self.render_mem(i, delta))
-        if m in ("ldm", "stm"):
+        if m in ("ldm", "stm", "ldmdb", "stmdb"):
             return wrap(self.render_ldm_stm(i, delta))
+        if m in ("vldr", "vstr", "vldmia", "vstmia"):
+            return wrap(self.render_vmem(i, delta))
         if m == "bl":
             t = ops[-1].imm & ~1
             L.append(f"r0 = ext_{t:08x}(r0, r1, r2, r3);")
@@ -951,8 +1052,35 @@ class Sim:
                     L.append(f"s{2 * dn + 1} = "
                              f"*(uint32_t *)(_frame + {idx + 4});")
             return wrap(L)
-        if m == "vmov":
-            a, b = i.reg_name(ops[0].reg), i.reg_name(ops[1].reg)
+        if m in ("vmov", "vmov.f32"):
+            # Task FH: extended forms on the bit-pattern
+            # s-reg model — d-reg <-> core-reg pair moves
+            # and the f32 immediate form (IEEE bits emitted
+            # as a constant).
+            from capstone.arm import ARM_OP_FP as _FP
+            if len(ops) == 2 and ops[1].type == _FP:
+                import struct as _st
+                bits = _st.unpack("<I", _st.pack(
+                    "<f", ops[1].fp))[0]
+                L.append(f"s{int(i.reg_name(ops[0].reg)[1:])}"
+                         f" = 0x{bits:08X}u;")
+                return wrap(L)
+            names = [i.reg_name(o.reg) for o in ops]
+            if any(nm.startswith("d") for nm in names):
+                if names[0].startswith("d"):
+                    dn = int(names[0][1:])
+                    L.append(f"s{2 * dn} = "
+                             f"{self.rv(reg_name_idx(names[1]))};")
+                    L.append(f"s{2 * dn + 1} = "
+                             f"{self.rv(reg_name_idx(names[2]))};")
+                else:
+                    dn = int(names[2][1:])
+                    L.append(f"{self.rv(reg_name_idx(names[0]))}"
+                             f" = s{2 * dn};")
+                    L.append(f"{self.rv(reg_name_idx(names[1]))}"
+                             f" = s{2 * dn + 1};")
+                return wrap(L)
+            a, b = names[0], names[1]
             def vr(nm):
                 if nm.startswith("s") and nm[1:].isdigit():
                     return nm
@@ -1075,12 +1203,97 @@ class Sim:
                     L.append(f"{self.rv(rb)} += {wb[1]};")
         return L
 
+    def render_vmem(self, i, delta):
+        # Task FH: VFP load/store on the bit-pattern s-reg
+        # model (s-regs are uint32_t locals; vldr/vstr move
+        # raw patterns, exactly like ldr/str on a core reg;
+        # d-reg operands expand to their two s halves).
+        from capstone.arm import ARM_OP_MEM
+        m = base_mnemonic(i)
+        ops = i.operands
+        L = []
+
+        def sidx(o):
+            nm = i.reg_name(o.reg)
+            if nm.startswith("d"):
+                return [2 * int(nm[1:]), 2 * int(nm[1:]) + 1]
+            return [int(nm[1:])]
+
+        if m in ("vldmia", "vstmia"):
+            rb = reg_idx(i, ops[0])
+            sns = [s for o in ops[1:] for s in sidx(o)]
+            for k, sn in enumerate(sns):
+                ptr = (f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+                       f" + {4 * k})")
+                if m == "vldmia":
+                    L.append(f"s{sn} = *(volatile uint32_t *)"
+                             f"({ptr});")
+                else:
+                    L.append(f"*(volatile uint32_t *)({ptr})"
+                             f" = s{sn};")
+            if i.writeback:
+                L.append(f"{self.rv(rb)} += {4 * len(sns)};")
+            return L
+        sns = sidx(ops[0])
+        mo = next(o for o in ops if o.type == ARM_OP_MEM)
+        kind, payload = self.mem_addr(i, mo, delta)
+        if kind == "literal":
+            if m != "vldr":
+                raise Unsupported("vstr to pc-relative")
+            v = pool_word(payload)
+            for k, sn in enumerate(sns):
+                vv = v if k == 0 else pool_word(payload + 4)
+                L.append(f"s{sn} = 0x{vv:08X}u;")
+            return L
+        aexpr, rb, wb = payload
+        if wb is not None and wb[0] == "pre":
+            L.append(f"_ea = (uintptr_t)({aexpr});")
+            aexpr = "((uint8_t *)_ea)"
+        for k, sn in enumerate(sns):
+            ptr = aexpr if k == 0 else \
+                f"((uint8_t *)({aexpr}) + 4)"
+            if m == "vldr":
+                L.append(f"s{sn} = *(volatile uint32_t *)"
+                         f"({ptr});")
+            else:
+                L.append(f"*(volatile uint32_t *)({ptr})"
+                         f" = s{sn};")
+        if wb is not None:
+            if wb[0] == "pre":
+                if rb != 13:
+                    L.append(f"{self.rv(rb)} = (uint32_t)_ea;")
+            else:
+                if rb != 13:
+                    L.append(f"{self.rv(rb)} += {wb[1]};")
+        return L
+
     def render_ldm_stm(self, i, delta):
         m = base_mnemonic(i)
         ops = i.operands
         rb = reg_idx(i, ops[0])
         regs = sorted(reg_idx(i, o) for o in ops[1:])
         L = []
+        if m in ("ldmdb", "stmdb"):
+            # Task FH: decrement-before forms — the lowest
+            # register sits at base - 4*n.
+            n = len(regs)
+            ret = False
+            for k, r in enumerate(regs):
+                ptr = (f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+                       f" - {4 * (n - k)})")
+                if m == "stmdb":
+                    L.append(f"*(volatile uint32_t *)({ptr})"
+                             f" = {self.rv(r)};")
+                elif r == 15:
+                    ret = True
+                else:
+                    L.append(f"{self.rv(r)} = "
+                             f"*(volatile uint32_t *)({ptr});")
+            if i.writeback:
+                L.append(f"{self.rv(rb)} -= {4 * n};")
+            if ret:
+                L.append("return r0;")
+            return L
         if m == "stm":
             for k, r in enumerate(regs):
                 L.append(f"*(volatile uint32_t *)((uint8_t *)(uintptr_t){self.rv(rb)}"
@@ -1110,6 +1323,57 @@ class Sim:
         def val(o):
             return self.op_val(i, o, delta)
 
+        if m == "udf":
+            # Task FH: permanently-undefined encoding —
+            # execution faults on hardware and the run never
+            # completes; a non-returning loop is the faithful
+            # candidate behaviour (the case is uncomparable
+            # on both sides, never a false pass).
+            return ["for (;;) { } /* udf: faults, never "
+                    "returns */"]
+        if m in ("vcmp.f32", "vcmpe.f32"):
+            # Task FH: FPSCR NZCV from an f32 compare,
+            # computed exactly on the bit-pattern s-locals
+            # (sign-magnitude ordering, explicit NaN case;
+            # vcmpe differs only in the signalling-NaN trap,
+            # unobservable in this model). The paired vmrs
+            # copies FPSCR to APSR — rendered as a no-op
+            # below since the renderer's flags are the APSR
+            # image; no APSR-writing insn may intervene
+            # between the vcmp and its vmrs (true at every
+            # site in the census).
+            def _sn(o):
+                if o.type == ARM_OP_REG:
+                    nm = i.reg_name(o.reg)
+                    if nm.startswith("s"):
+                        return f"s{int(nm[1:])}"
+                return "0u"  # the #0.0 immediate form
+            L.append(
+                "{ uint32_t _a = " + _sn(ops[0]) + ", _b = "
+                + _sn(ops[1]) + "; "
+                "int _nan = ((_a & 0x7F800000u) == 0x7F800000u"
+                " && (_a & 0x7FFFFFu)) || ((_b & 0x7F800000u)"
+                " == 0x7F800000u && (_b & 0x7FFFFFu)); "
+                "uint32_t _ka = (_a & 0x80000000u) ? ~_a : "
+                "(_a | 0x80000000u); "
+                "uint32_t _kb = (_b & 0x80000000u) ? ~_b : "
+                "(_b | 0x80000000u); "
+                "int _eq = (_a == _b) || ((_a & 0x7FFFFFFFu)"
+                " == 0 && (_b & 0x7FFFFFFFu) == 0); "
+                "fN = _nan ? 0 : (_ka < _kb); "
+                "fZ = _nan ? 0 : _eq; "
+                "fC = _nan ? 1 : (_ka >= _kb); fV = _nan; }")
+            return L
+        if m == "vmrs":
+            if "apsr" in i.op_str:
+                return ["/* vmrs apsr_nzcv, fpscr: flags "
+                        "already in APSR image (Task FH) */"]
+            raise Unsupported("vmrs form")
+        if m == "vneg.f32":
+            sn = int(i.reg_name(ops[0].reg)[1:])
+            sm = int(i.reg_name(ops[1].reg)[1:])
+            L.append(f"s{sn} = s{sm} ^ 0x80000000u;")
+            return L
         if m in ("cmp", "cmn"):
             a, b = val(ops[0]), val(ops[1])
             self.lines = L
@@ -1238,6 +1502,55 @@ class Sim:
                          f"({a} * {b} + (int32_t){acc});")
             else:
                 L.append(f"{self.rv(rd)} = (uint32_t)({a} * {b});")
+            return L
+        if m in ("qadd", "qsub", "qdadd", "qdsub"):
+            # Task FH: saturating add/sub (clamp to int32);
+            # the qd forms double the first operand with
+            # saturation before the add/sub.
+            rd = reg_idx(i, ops[0])
+            a, b = val(ops[1]), val(ops[2])
+            op = "+" if m in ("qadd", "qdadd") else "-"
+            dbl = ""
+            if m in ("qdadd", "qdsub"):
+                dbl = ("int64_t _d = 2 * (int64_t)(int32_t)"
+                       f"{a}; a = _d > 2147483647 ? "
+                       "0x7FFFFFFFu : _d < -2147483647 - 1 ? "
+                       "0x80000000u : (uint32_t)_d; ")
+                a = "a"
+            L.append(f"{{ int32_t a = (int32_t){a}; {dbl}"
+                     f"int64_t _q = (int64_t)a {op} "
+                     f"(int64_t)(int32_t){b}; "
+                     f"{self.rv(rd)} = _q > 2147483647 ? "
+                     f"0x7FFFFFFFu : _q < -2147483647 - 1 ? "
+                     f"0x80000000u : (uint32_t)_q; }}")
+            return L
+        if m in ("smlawb", "smlawt"):
+            # Task FH: 32x16 -> high word, accumulated
+            # (the smulwb form plus the addend operand).
+            rd = reg_idx(i, ops[0])
+            a = val(ops[1])
+            bv = val(ops[2])
+            acc = val(ops[3])
+            b = (f"(int32_t)(int16_t)({bv} >> 16)"
+                 if m == "smlawt" else
+                 f"(int32_t)(int16_t)({bv} & 0xFFFFu)")
+            L.append(f"{self.rv(rd)} = (uint32_t)((int32_t)"
+                     f"{acc} + (int32_t)(((int64_t)(int32_t)"
+                     f"{a} * {b}) >> 16));")
+            return L
+        if m == "uxtab":
+            # Task FH: rd = rn + zero-extended byte of rm
+            # after its encoded rotation (capstone carries
+            # the rotation in the operand shift; take the
+            # raw register and rotate here).
+            rd = reg_idx(i, ops[0])
+            a = val(ops[1])
+            b = self.rv(reg_idx(i, ops[2]))
+            rot = ops[2].shift.value if ops[2].shift.type \
+                else 0
+            byte = f"(({b} >> {rot}) & 0xFFu)" if rot \
+                else f"({b} & 0xFFu)"
+            L.append(f"{self.rv(rd)} = {a} + {byte};")
             return L
         if m in ("smulwb", "smulwt"):
             # 32x16 -> high word (Task CQ).
@@ -1396,6 +1709,7 @@ class Sim:
     _need_helpers = False
 
     def render(self, name):
+        from capstone.arm import ARM_OP_REG
         fn = self.fn
         body = []
         used_helpers = False
@@ -1403,6 +1717,7 @@ class Sim:
         for baddr in sorted(fn.blocks):
             blk = fn.blocks[baddr]
             delta = self.delta_in[baddr]
+            self._prov = dict(self.prov_in.get(baddr, {}))
             lines = [f"L{baddr:08x}:"]
             for i in blk:
                 lines.extend("    " + s
@@ -1422,7 +1737,19 @@ class Sim:
                         for blk in fn.blocks.values() for i in blk
                         if base_mnemonic(i) == "vmov"
                         for o in i.operands
-                        if i.reg_name(o.reg).startswith("s")})
+                        if i.reg_name(o.reg).startswith("s")
+                        and i.reg_name(o.reg)[1:].isdigit()} |
+                       # Task FH: every s/d operand of any VFP
+                       # insn gets a declared local.
+                       {h for blk in fn.blocks.values()
+                        for i in blk for o in i.operands
+                        if o.type == ARM_OP_REG
+                        for nm in [i.reg_name(o.reg)]
+                        if nm and nm[0] in "sd" and nm[1:].isdigit()
+                        for h in ((2 * int(nm[1:]),
+                                   2 * int(nm[1:]) + 1)
+                                  if nm[0] == "d"
+                                  else (int(nm[1:]),))})
         decls += [f"uint32_t s{r} = 0;" for r in sregs]
         src = []
         src.append("uint32_t %s(uint32_t a0, uint32_t a1, uint32_t a2, "
