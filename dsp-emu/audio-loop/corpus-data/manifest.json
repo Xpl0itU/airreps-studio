@@ -1,0 +1,66 @@
+[
+  {
+    "name": "silence",
+    "role": "idle noise floor / artefacts",
+    "samples": 4800,
+    "sha256": "17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4",
+    "peak": 0,
+    "rms": 0
+  },
+  {
+    "name": "white-noise",
+    "role": "noise field, broadband ANC",
+    "samples": 48000,
+    "sha256": "96f18a704b63d27c9e70dd1f087a6a300dbdfa7a5983f6a927823d21d87ecb6d",
+    "peak": 0.3301587700843811,
+    "rms": 0.09999999998146147
+  },
+  {
+    "name": "pink-noise",
+    "role": "noise field, ambient-scene stand-in",
+    "samples": 48000,
+    "sha256": "e9006884b339dda8d5b5cb4f633f7ccd56bcaef0d886a8d955ea33909e1313f4",
+    "peak": 0.47643792629241943,
+    "rms": 0.0999999999928025
+  },
+  {
+    "name": "tone-1k",
+    "role": "per-band transfer measurement",
+    "samples": 4800,
+    "sha256": "c5d405710c96e004bd86d5e82a040ac16384bea3125ee4b3403d64224975ceaa",
+    "peak": 0.25118863582611084,
+    "rms": 0.17761719368307932
+  },
+  {
+    "name": "sweep",
+    "role": "per-band transfer measurement",
+    "samples": 48000,
+    "sha256": "c3f0649bf92647ea196dcb7b8344df87c8c00d7c81a4c607d0701f6b4e67b434",
+    "peak": 0.25118863582611084,
+    "rms": 0.17760793044408255
+  },
+  {
+    "name": "level-step",
+    "role": "Adaptive response / transient stability",
+    "samples": 48000,
+    "sha256": "bbe54e7fb56f77ad72afed961bc1e348cbb56f59607649dbf88f12cfaab2954e",
+    "peak": 0.9898999929428101,
+    "rms": 0.2163836637698672
+  },
+  {
+    "name": "onset",
+    "role": "detection-latency reference (burst at sample 4800)",
+    "samples": 9600,
+    "sha256": "c35a6cc353d6237daaa50f6b9b0a5828166f3bbf23fc0ab6d174584130efa66c",
+    "peak": 0.25118863582611084,
+    "rms": 0.12559432170969229
+  },
+  {
+    "name": "speech-synth",
+    "role": "SYNTHETIC speech-like probe (not recorded speech): conversation-awareness / ENC",
+    "samples": 48000,
+    "sha256": "447d456a5e03f14cd5960cb7e34d66495f9c537fec8dfafa13a8e5a83da082e4",
+    "peak": 0.12006010115146637,
+    "rms": 0.07079457850436773
+  }
+]

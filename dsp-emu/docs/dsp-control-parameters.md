@@ -705,3 +705,90 @@ The ctx is the static struct at DSP RAM `0x04557E90`.
   `0x082F83E0`, `0x082F8B70`, `0x082F981C`, `0x082FBF0C`,
   `0x082FBECC`, `0x082FD8AE`) is the promotion candidate list for
   the next decomp tranche.
+
+---
+
+## 10. Stream-layer buffer formats — pinned for the audio loop (Task FN)
+
+This section discharges prerequisite 2 of
+`docs/audio-optimisation-loop.md` §5: the stream-layer facts the
+audio harness (`dsp-emu/audio-loop/`) may rely on, each cited to
+its evidence in the tree. Anything the evidence does not pin is
+marked **UNPINNED** — the harness treats UNPINNED items as
+labelled harness parameters, never as firmware facts. Grades
+follow this document's discipline (PROVEN / PLAUSIBLE / UNPINNED).
+
+### 10.1 The AFE register block (harness contract)
+
+| Fact | Value | Grade | Source |
+|---|---|---|---|
+| Block window | `0xC9010000`–`0xC9012000` | PROVEN | `dsp-emu/docs/peripheral-model.md` §1 (Task CB census: 239 L32R refs, offsets `0x0000`–`0x1638`) |
+| Contract | store-and-return, zero-initialised, access-logged; **no completion contract** — no firmware code polls any register for completion | PROVEN | `peripheral-model.md` §1; `anc-audio-interface.md` §1.2 (Task CB entry) |
+| Config getter reads | `*(0xC9010000) & 0x3F`; `*(0xC9010400)` (FP use); `(*(0xC9010014) & 0x000F0F0F) + ((*(0xC9010900) & 0xA) << 23)` | PROVEN | `anc-audio-interface.md` §1.2 (Task CB entry), fn `0x0805D92C` |
+
+### 10.2 Stream buffers (the feeder/capture surface)
+
+| Fact | Value | Grade | Source |
+|---|---|---|---|
+| Stream | hw_vivid_passthru, registration id `0x89` | PROVEN | `anc-audio-interface.md` §1.2 |
+| Process entry (fnB) | XIP `0x08067608` (file `0x53608`) | PROVEN | ibid. |
+| Stream init (fnA) | XIP `0x08067368` (file `0x53368`) | PROVEN | ibid. |
+| Port buffer bases | three pointers in the stream ctx at `ctx+76`, `ctx+80`, `ctx+84`, each plus a shared u16 offset/index at `ctx+126` (getters at RAM `0x0468B854`/`0x0468B864`/`0x0468B874`) | PROVEN | ibid. |
+| Port buffer **addresses** | assigned by the stream framework at stream-open; no static address exists | UNPINNED | `anc-audio-interface.md` §2 (locations UNKNOWN, framework-assigned) |
+| Sample carriage on the process path | **32-bit words** (`s32i` stores; word-pair copies with `<<1`); MAC16 `mul.ad.ll` accumulates over **16-bit multiply operands** | PROVEN | `anc-audio-interface.md` §1.2, §2 |
+| Sample signedness / Q-format of the stored words | — | UNPINNED | `anc-audio-interface.md` §2 ("still UNKNOWN") |
+| Inner kernel iteration count | 64 (zero-overhead LOOP over `mul.ad.ll` in the process entry) | PROVEN | `anc-audio-interface.md` §1.2, §6.2 |
+| **Period size** (samples per audio period) | 64 is an *inner-kernel* count, **not** a proven period size | UNPINNED | `anc-audio-interface.md` §6.2 (frame/block size UNKNOWN) |
+| **Sample rate** | no constant exists in the DSP0 image; rates are CM4/codec-side runtime values | UNPINNED | `anc-audio-interface.md` §6.1 |
+| **Channel layout / interleaving** of sample buffers | — (control side is pinned: six device channels, hw indices `{0,1,2,3,6,7}`; which two are the ANC FF/FB mics is not) | UNPINNED | `anc-audio-interface.md` §2 |
+| Full-adapt work buffer | DSP RAM `0x04563020`, 38,556 B (`0x969C`), zeroed at init, guard at `0x0456C6C0 + 0x31C`; required-size compare `0x969D` | PROVEN | `anc-audio-interface.md` §2, §7 |
+| ANC control structs | A `0x04561E7C`/796 B, B `0x04562E20`, C `0x04562B30`/376 B | PROVEN | `anc-audio-interface.md` §7 |
+
+Harness consequences, stated once: the harness feeder writes
+into **constructed** ctx port buffers (the Task AA/DJ labelled
+construction: bases at `ctx+76/+80/+84`, offset 0 at `ctx+126`)
+because the real addresses are framework-assigned at a
+stream-open the harness cannot yet drive (see §10.4). The
+harness's sample encoding (float → s32 word) and its working
+sample rate (48,000 Hz for corpus/plant arithmetic) are
+**harness parameters, labelled as such in every harness
+artefact** — they are not pinned firmware facts.
+
+### 10.3 Mode-drive messages (CCNI channel 0)
+
+Pinned in §9 of this document and restated here as the loop's
+drive surface: ANC gain = msgid `0x0D33`, param `0x063F`, word1 →
+12-byte block of six s16 gains (getter indices `{0,1,2,3,6,7}`,
+firmware fixed-point — the 0.01 dB host value is converted on the
+CM4, §9.3); PEQ = msgid `0x0052`, word1 → 16-byte descriptor
+staged in the shared window at `0x04258500` (§9.2). DSP-side
+registered handlers: `0x0D33` → runtime `0x0805D18C` (file
+`0x4918C`), class 2; `0x0052` → file `0x30068` thunk (runtime
+`0x08044068`), class 2 (§9.5). Host-side sweep caps stand: ANC
+trim −6…+3 dB, PassThru trim −6…+6 dB in 0.01 dB steps (§1.1) —
+the harness parameterises nothing outside them.
+
+### 10.4 Where the stream path stops (the harness's wall)
+
+Measured on the labelled-assumption track (Task DJ/DK;
+`dsp-emu/docs/assumption-track.md`, "Distances"):
+
+- `stream_init` **returns** (value 1) after 278,932 instructions
+  from the completed PISPLIT load state — under assumptions A2,
+  A3, A5 (A3's result is dead at its site; A5 fires once at the
+  vivid site, result not observably consumed).
+- The **process entry stops at the A5 wall**: with A4 live the
+  MAC word executes, the FE word `0xFE860F` executes under A5
+  (identity), and the kernel body's first store (`s32i.n` at XIP
+  `0x08067656`) faults on address **1** — the store's base
+  register holds the constant 1 the pre-loop `movi` put there,
+  and Task AV's store-addressing puzzle stands: no evidence
+  supports any address computation A5 could assume. 232
+  instructions from the constructed ctx.
+- Consequence for the loop: **no firmware audio period completes
+  on either track today.** Per-mode signal metrics (§3 of the
+  loop spec) that need a captured DAC block are therefore
+  BLOCKED at this wall in the harness's run record — named, not
+  skipped — until a settling observation (hardware differential
+  or vendor TIE reference, per `assumption-track.md`) resolves
+  the kernel's store addressing.

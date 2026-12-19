@@ -1,0 +1,168 @@
+{
+  "candidateId": "stock-baseline",
+  "segmentSha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
+  "track": "ASSUMPTION",
+  "label": "ASSUMPTION TRACK — relative benchmarking only; not audit evidence; no D-claims (dsp-emu/docs/assumption-track.md)",
+  "assumptions": {
+    "densR8": "sext16",
+    "densR9": "zext16",
+    "maddnS": "plus",
+    "divnS": true,
+    "macTieLdinc": true,
+    "feVendor": true,
+    "traceHook": true
+  },
+  "assumptionExecCounts": {
+    "densR8": 4,
+    "densR9": 3,
+    "maddnS": 1,
+    "divnS": 0,
+    "macTieLdinc": 1,
+    "feVendor": 2,
+    "traceHook": 10
+  },
+  "corpusId": "5105b411a8b8647c49aff268105dabf7751a69ab2e569f6485a64f1b65af235f",
+  "plantFamily": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "drives": {
+    "boot": {
+      "status": "fault",
+      "returnValue": 72714308,
+      "instructions": 541424,
+      "cycles": 744653,
+      "faultPc": 73995658,
+      "faultAddr": 4294967281,
+      "faultMnemonic": null
+    },
+    "ancInit": {
+      "status": "fault",
+      "returnValue": 0,
+      "instructions": 4020,
+      "cycles": 5818,
+      "faultPc": 72709884,
+      "faultAddr": null,
+      "faultMnemonic": "ill"
+    },
+    "streamInit": {
+      "status": "returned",
+      "returnValue": 1,
+      "instructions": 278932,
+      "cycles": 396168,
+      "faultPc": null,
+      "faultAddr": null,
+      "faultMnemonic": null,
+      "workBufferGuard": 72757280
+    },
+    "peqHandler": {
+      "status": "returned",
+      "returnValue": 72753152,
+      "instructions": 577,
+      "cycles": 834,
+      "faultPc": null,
+      "faultAddr": null,
+      "faultMnemonic": null
+    },
+    "ancGainHandler": {
+      "status": "returned",
+      "returnValue": 221447743,
+      "instructions": 784,
+      "cycles": 1129,
+      "faultPc": null,
+      "faultAddr": null,
+      "faultMnemonic": null
+    },
+    "processEntry": {
+      "status": "fault",
+      "returnValue": 72795840,
+      "instructions": 232,
+      "cycles": 391,
+      "faultPc": 134641240,
+      "faultAddr": 1,
+      "faultMnemonic": null
+    }
+  },
+  "modes": {
+    "anc": {
+      "status": "BLOCKED",
+      "wall": "A5 (FE82/FE86 vendor unary-op family; dsp-emu/docs/assumption-track.md): the ANC process kernel stops at its first loop store (s32i.n at XIP 0x08067656, fault address 1) — the store's base register holds the constant 1 the pre-loop movi put there, and no evidence supports an address computation an assumption could supply (Task AV). No firmware audio period completes, so no DAC block exists to measure. Settling observation: hardware differential or vendor TIE reference at a site where the op's result is consumed.",
+      "metrics": {
+        "perBandAttenuationDb": null,
+        "overallDb": null,
+        "artefactCheck": null
+      }
+    },
+    "transparency": {
+      "status": "BLOCKED",
+      "wall": "A5 (FE82/FE86 vendor unary-op family; dsp-emu/docs/assumption-track.md): the ANC process kernel stops at its first loop store (s32i.n at XIP 0x08067656, fault address 1) — the store's base register holds the constant 1 the pre-loop movi put there, and no evidence supports an address computation an assumption could supply (Task AV). No firmware audio period completes, so no DAC block exists to measure. Settling observation: hardware differential or vendor TIE reference at a site where the op's result is consumed.",
+      "metrics": {
+        "perBandGainErrorDb": null,
+        "delaySamples": null
+      }
+    },
+    "adaptive": {
+      "status": "BLOCKED",
+      "wall": "A5 (FE82/FE86 vendor unary-op family; dsp-emu/docs/assumption-track.md): the ANC process kernel stops at its first loop store (s32i.n at XIP 0x08067656, fault address 1) — the store's base register holds the constant 1 the pre-loop movi put there, and no evidence supports an address computation an assumption could supply (Task AV). No firmware audio period completes, so no DAC block exists to measure. Settling observation: hardware differential or vendor TIE reference at a site where the op's result is consumed.",
+      "metrics": {
+        "settlingSamples": null,
+        "trackingDb": null,
+        "oscillation": null
+      }
+    },
+    "conversationAwareness": {
+      "status": "BLOCKED",
+      "wall": "A5 (FE82/FE86 vendor unary-op family; dsp-emu/docs/assumption-track.md): the ANC process kernel stops at its first loop store (s32i.n at XIP 0x08067656, fault address 1) — the store's base register holds the constant 1 the pre-loop movi put there, and no evidence supports an address computation an assumption could supply (Task AV). No firmware audio period completes, so no DAC block exists to measure. Settling observation: hardware differential or vendor TIE reference at a site where the op's result is consumed.",
+      "metrics": {
+        "detectionLatencySamples": null,
+        "dipDepthDb": null,
+        "dipDurationSamples": null,
+        "falseTriggerCount": null
+      }
+    },
+    "encCallVoice": {
+      "status": "BLOCKED",
+      "wall": "A5 (FE82/FE86 vendor unary-op family; dsp-emu/docs/assumption-track.md): the ANC process kernel stops at its first loop store (s32i.n at XIP 0x08067656, fault address 1) — the store's base register holds the constant 1 the pre-loop movi put there, and no evidence supports an address computation an assumption could supply (Task AV). No firmware audio period completes, so no DAC block exists to measure. Settling observation: hardware differential or vendor TIE reference at a site where the op's result is consumed. Additionally, the uplink/call stream is a separate stream this harness does not drive; only the hw_vivid_passthru stream (id 0x89) is characterised.",
+      "metrics": {
+        "suppressionDb": null,
+        "speechPreservationDb": null
+      }
+    }
+  },
+  "cost": {
+    "status": "MEASURED",
+    "boot": {
+      "instructions": 541424,
+      "cycles": 744653
+    },
+    "streamInit": {
+      "instructions": 278932,
+      "cycles": 396168,
+      "status": "returned"
+    },
+    "peqHandler": {
+      "instructions": 577,
+      "cycles": 834,
+      "status": "returned"
+    },
+    "ancGainHandler": {
+      "instructions": 784,
+      "cycles": 1129,
+      "status": "returned"
+    },
+    "processEntryToWall": {
+      "instructions": 232,
+      "cycles": 391,
+      "status": "fault",
+      "note": "PARTIAL — cost up to the A5 wall, not a completed audio period"
+    }
+  },
+  "stability": {
+    "verdict": "NOT_EVALUABLE",
+    "reason": "The feedback loop cannot be closed through the firmware kernel while the process entry stops at the A5 wall; a stability PASS would be fabricated. The plant family and the closed-loop evaluator are built and verified (plant.ts) and plug in unchanged once a period can run."
+  }
+}
