@@ -1608,22 +1608,27 @@ class Sim:
                 L.append(f"{self.rv(rd)} = (uint32_t)({a} * {b});")
             return L
         if m in ("qadd", "qsub", "qdadd", "qdsub"):
-            # Task FH: saturating add/sub (clamp to int32);
-            # the qd forms double the first operand with
-            # saturation before the add/sub.
+            # Task FH: saturating add/sub (clamp to int32).
+            # Task FM correction: the qd forms double the
+            # SECOND source operand (Rn) with saturation --
+            # Rd = sat(Rm +/- sat(2*Rn)) -- proven against
+            # Unicorn on distinguishing inputs (qdadd with
+            # Rm=0x8000, Rn=0x10000 yields 0x28000, not the
+            # 0x20000 the doubled-Rm render gave; qdsub is
+            # Rm - sat(2*Rn)). FH's render doubled Rm.
             rd = reg_idx(i, ops[0])
             a, b = val(ops[1]), val(ops[2])
             op = "+" if m in ("qadd", "qdadd") else "-"
             dbl = ""
             if m in ("qdadd", "qdsub"):
                 dbl = ("int64_t _d = 2 * (int64_t)(int32_t)"
-                       f"{a}; a = _d > 2147483647 ? "
+                       f"{b}; b = _d > 2147483647 ? "
                        "0x7FFFFFFFu : _d < -2147483647 - 1 ? "
                        "0x80000000u : (uint32_t)_d; ")
-                a = "a"
-            L.append(f"{{ int32_t a = (int32_t){a}; {dbl}"
+            L.append(f"{{ int32_t a = (int32_t){a}; "
+                     f"int32_t b = (int32_t){b}; {dbl}"
                      f"int64_t _q = (int64_t)a {op} "
-                     f"(int64_t)(int32_t){b}; "
+                     f"(int64_t)b; "
                      f"{self.rv(rd)} = _q > 2147483647 ? "
                      f"0x7FFFFFFFu : _q < -2147483647 - 1 ? "
                      f"0x80000000u : (uint32_t)_q; }}")

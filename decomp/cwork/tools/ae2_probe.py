@@ -157,7 +157,7 @@ def _seeded_window(wbase: int, wsize: int, case: int) -> bytes:
 def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
              zero_ram: bool = False, cap: int = 40000, lo: int = None,
              call_model=None, env_advance=None, callees=None,
-             fault_page=None):
+             fault_page=None, pokes=None, sp_shift: int = 0):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -183,6 +183,22 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     uc.mem_write(VMA_SCRATCH, scratch_in)
     uc.mem_map(VMA_SENTINEL, PAGE)
     uc.mem_write(VMA_SENTINEL, b"\x70\x47" * (PAGE // 2))  # bx lr
+    if pokes:
+        # Task FM: per-record declared environment
+        # preconditions for the std corpus (verify_dz
+        # STD_POKES): absolute writes applied after the
+        # seeded windows, identically for both sides --
+        # the modelled environment state (e.g. an
+        # initialisation magic the firmware maintains)
+        # that the seeded corpora cannot draw.
+        for paddr, data in pokes.items():
+            try:
+                uc.mem_write(paddr, data)
+            except UcError:
+                page = paddr & ~(PAGE - 1)
+                uc.mem_map(page, PAGE)
+                uc.mem_write(page, _seeded_page(page, case))
+                uc.mem_write(paddr, data)
     if addr in gen_band.ENTRY_REGS:
         # Task FI: seed the entry-register page from
         # regs_in[4:13] (see gen_band.ENTRY_REGS). Mapped
@@ -316,7 +332,7 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     for rid, val in zip(reg_ids, regs_in):
         uc.reg_write(rid, val)
     sp0 = VMA_STACK + 0x8000
-    uc.reg_write(UC_ARM_REG_SP, sp0)
+    uc.reg_write(UC_ARM_REG_SP, sp0 + sp_shift)
     uc.reg_write(UC_ARM_REG_LR, VMA_SENTINEL | 1)
     def _snap():
         regs_out = [uc.reg_read(r) for r in reg_ids]
@@ -488,7 +504,8 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                        returns_value: bool = True, cap: int = 40000,
                        lo: int = None, relativize_frame: bool = False,
                        call_model=None, env_advance=None, callees=None,
-                       saved_push=None):
+                       saved_push=None, std_pokes=None,
+                       cand_sp_shift: int = 0):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
     Compares AAPCS-observable state only (see model note above).
     cap: per-case instruction cap (Task DW: the default 40000 is
@@ -531,7 +548,7 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                               zero_ram=zero_ram, cap=cap, lo=lo,
                               call_model=call_model,
                               env_advance=env_advance,
-                              callees=callees)
+                              callees=callees, pokes=std_pokes)
         if o is None:
             skipped += 1
             continue
@@ -539,10 +556,19 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                               zero_ram=zero_ram, cap=cap, lo=lo,
                               call_model=call_model,
                               env_advance=env_advance,
-                              callees=callees)
+                              callees=callees, pokes=std_pokes,
+                              sp_shift=cand_sp_shift)
         if c is None:
             return "INCONCLUSIVE", \
                 f"candidate {cerr} where original completed (case {case})"
+        if cand_sp_shift:
+            # Task FM: frame-base alignment in the std
+            # corpus (the Task EG SP_SHIFT model, extended
+            # from the directed corpora): the candidate ran
+            # with its stack base shifted by the declared
+            # delta; normalise its final SP back before
+            # comparing.
+            c = (c[0], c[1] - cand_sp_shift, c[2])
         compared += 1
         if o[2].get("stack") != c[2].get("stack"):
             stack_diff_cases += 1
@@ -599,6 +625,16 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                      f"0x{env_advance[1]:x}] += "
                      f"0x{env_advance[2]:x} per read, identical "
                      "for both sides)")
+    if std_pokes:
+        rel_note += ("; environment precondition pokes "
+                     "active (Task FM STD_POKES: declared "
+                     "absolute writes applied after seeding, "
+                     "identical for both sides)")
+    if cand_sp_shift:
+        rel_note += ("; candidate frame-base alignment "
+                     f"active (SP_SHIFT {cand_sp_shift:+d}: "
+                     "the Task EG model, extended to the std "
+                     "corpus by Task FM)")
     if slot_explained:
         rel_note += ("; saved-register slot model explained "
                      f"{len(slot_explained)} case(s) "

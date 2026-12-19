@@ -286,8 +286,25 @@ def _builder(addr_s, prev):
         cases += _cq_cases(addr_s)
         if addr_s in HAND:
             cases += HAND[addr_s]()
-        if addr_s in FP_RECORDS:
-            cases = [_convert(c) for c in cases]
+        # Task FM: the EI frame-poke conversion now applies
+        # to EVERY builder case, not only FP_RECORDS. FM
+        # convicted the gap on 0x082ee690: its steering_synth
+        # cases form entry-stack state with absolute pokes,
+        # which the candidate (whose stack accesses render
+        # to _frame) never sees -- the candidate looped on
+        # unformed state at caps up to 20M while the original
+        # completed; with the conversion all 3 cases compare
+        # clean. FJ's sweep had audited HAND builders only;
+        # synth corpora carry the same pokes. The conversion
+        # is original-invariant (directed_run_cap merges the
+        # frame pokes back to the same absolute pokes for
+        # the original) and split_pokes only converts pokes
+        # fully inside the modelled frame, so records whose
+        # cases carry no stack pokes are untouched. The
+        # FP_RECORDS registry above is retained as the
+        # historical record of the per-record declarations
+        # this generalises.
+        cases = [_convert(c) for c in cases]
         return cases
     return build
 
@@ -9385,6 +9402,34 @@ vdz.BUILDERS["0x08213c24"] = _builder_fl(
     _cases_08213c24_fl)
 
 
+# Task FM: 0x082f2278's std case 14 'candidate
+# non-return' is a cap artefact of the FI2 class: the
+# original completes at the 40k std cap, the candidate
+# completes at 300k and compares PASS (fj_probe_nonreturn,
+# FM run). Declare the raised std cap.
+vdz.STD_CAPS["0x082f2278"] = 300000
+
+# Task FM: 0x082686a4's std corpus is vacuous without
+# the environment it runs in: the function's exit gate
+# (0x08269252) requires [0x142412c0] == 0xDEADAAAA --
+# the initialisation magic its own bespoke case pokes --
+# else it traps in the designed spin at 0x0826934c, so
+# the original completed 0/128 seeded cases. Declare
+# the precondition (verify_dz.STD_POKES).
+vdz.STD_POKES["0x082686a4"] = {
+    0x142412C0: (0xDEADAAAA).to_bytes(4, "little")}
+
+# Task FM: 0x082686a4's candidate frame displacement,
+# measured on its bespoke case 0: the function forms
+# store addresses from the absolute SP (add r3, sp,
+# #0xc8 at 0x08268af6, stored through a pool base), so
+# every demand-page byte write lands translated by the
+# frame-depth delta. Orig writes at 0x2833270b/0x28333568,
+# cand at 0x283322e3/0x28333140 -- a constant -0x428.
+# With cand_sp_shift +0x428 the case compares clean
+# (RESULTS-FM section 2).
+vdz.SP_SHIFT["0x082686a4"] = 0x428
+
 # Task FL: the bulk coverage-partial records below have
 # no bespoke builder registered either, so their synth
 # corpora (synth-ei/eg/ep/fl) never joined their chains;
@@ -9398,6 +9443,29 @@ for _fl_addr in ("0x08300e80", "0x081ddda8", "0x0826e2f8",
                  "0x082f2278"):
     if _fl_addr not in vdz.BUILDERS:
         vdz.BUILDERS[_fl_addr] = _builder(_fl_addr, None)
+
+# Task FM: chain this tranche's own steering_synth
+# output (cwork/synth-fm/) into the named records'
+# bespoke corpora, converted like every builder case.
+# Item 4 note: FL's steering_synth segfault on
+# 0x08350bb4 did NOT reproduce on a solo box -- the
+# tool ran to completion and solved 2 of the 15 targets
+# (RESULTS-FM section 5).
+def _fm_chain(addr_s, base_builder):
+    def build():
+        cases = list(base_builder())
+        p = DECOMP / "cwork" / "synth-fm" / f"{addr_s}.json"
+        if p.exists():
+            cases += [_convert(c)
+                      for c in ss.load_cases(str(p), addr_s)]
+        return cases
+    return build
+
+
+for _fm_addr in ("0x08350bb4",):
+    if _fm_addr in vdz.BUILDERS:
+        vdz.BUILDERS[_fm_addr] = _fm_chain(
+            _fm_addr, vdz.BUILDERS[_fm_addr])
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":

@@ -242,6 +242,20 @@ GEN_DROP = {}
 # 0x082eca14 audit). Explicit per-record, like RELATIVIZE.
 SP_SHIFT = {}
 
+# Task FM: per-record environment preconditions for the
+# std corpus: {addr_s: {absolute_addr: bytes}}. Some
+# functions run only inside an initialised system and
+# check that state at a designed trap (0x082686a4's exit
+# gate: [0x142412c0] == 0xDEADAAAA else spin at
+# 0x0826934c); the seeded std corpora cannot draw that
+# state, so every case traps and the std verdict is
+# vacuous (0 comparable). A declaration names the exact
+# environment writes (applied after seeding, identically
+# for original and candidate -- the state models the
+# ENVIRONMENT, never the unit under test). Declared per
+# record, default-off, like ENV_MODEL.
+STD_POKES = {}
+
 # Records whose bespoke corpus is seed-mined (item 4): a
 # deterministic random search over the standard corpus's
 # register families, keeping the cases that cover new blocks
@@ -408,7 +422,8 @@ def run_unit(addr_s, bespoke=True, std_cap=None):
             orig, cand, addr, cases=128, returns_value=True, cap=scap,
             lo=lo, relativize_frame=rel, call_model=env,
             env_advance=ENV_ADVANCE.get(addr_s), callees=callees,
-            saved_push=push)
+            saved_push=push, std_pokes=STD_POKES.get(addr_s),
+            cand_sp_shift=sps)
     out["std"] = verdict
     out["std_detail"] = detail
     out["std_cap"] = scap

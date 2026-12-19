@@ -65700,8 +65700,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 7/34 -> 14/34 and std PASS (128 cases) + generic corpora 148 + 96 compared clean, BUT bespoke case 0 (steering_synth) fails: memory writes differ in the win_14000000 RAM window. Unresolved divergence, NOT convicted as a candidate defect (FP-class record; the formed case's RAM-window state is the suspect); blocked on it. 20 blocks remain uncovered.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): FL's bespoke RAM-window divergence was the same harness case-formation defect convicted on 0x082ee690 (unconverted absolute stack pokes in the steering corpus). Under the fixed verify_ej._builder the fresh chain compares clean on every corpus: std PASS 128, gen 148, gen2 96, bespoke 2. Coverage holds at 14/34. All 20 remaining blocks sit behind one gate: at 0x08242a18 the code tests a 9-bit field of the halfword at [sp+4] -- a struct the entry callee 0x08243544 wrote through its r1 out-pointer -- and steering_synth reports that edge 'provenance unk not steerable' for every target. Named ceiling: state written by a callee through an out-pointer is outside the harness callee model (return-value only) and outside ObjAI's provenance channels.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -87165,8 +87165,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 103/111 -> 104/111; std INCONCLUSIVE (the original completes on 0 of 128 seeded cases -- the status-poll loop over the seeded global word, as FI2 found), generic corpora 0 + 0 compared, and the one steering_synth case fails: memory writes differ in demand-paged pages 0x28332000/0x28333000 (the candidate writes through a computed pointer the original's run does not). Unresolved divergence, NOT convicted. The completion ceiling (a status-cell ENV_MODEL/abs_writes formation for the poll loop) plus this divergence both stand. Uncovered remainder: 0x08268ef6, 0x0826918c, 0x0826918e, 0x082691b0, 0x08269202, 0x08269214, 0x08269288.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): both of FL's blockers convicted and cleared, coverage unchanged 104/111. (1) The bespoke demand-page divergence is the Task EG frame-displacement class: the function forms store addresses from the absolute SP (add r3, sp, #0xc8 at 0x08268af6 through a pool base), so every demand-page write landed translated by the frame-depth delta (orig 0x2833270b vs cand 0x283322e3, constant -0x428 on both pages); SP_SHIFT +0x428 declared in verify_ej and the bespoke case compares clean. (2) The 'status-poll loop' FL named is a designed trap: the exit gate at 0x08269252 requires [0x142412c0] == 0xDEADAAAA (the initialisation magic the bespoke case pokes) else the function spins forever at 0x0826934c (b .); the seeded std corpora cannot draw that state, so the original completed 0/128 and std was vacuous. STD_POKES mechanism built (verify_dz registry; ae2_probe _run_vma pokes applied after seeding, both sides) and declared for this record; SP_SHIFT extended to the std corpus (ae2 semantic_check_vma cand_sp_shift). Fresh chain: std PASS 128/128 with both models noted in the detail, bespoke 1 clean, gen/gen2 0 compared (their originals still trap -- directed cases carry no precondition poke). Remaining: 7 uncovered blocks in the main loop (0x08268ef6, 0x0826918c, 0x0826918e, 0x082691b0, 0x08269202, 0x08269214, 0x08269288) -- formed steering is the ceiling.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -88921,8 +88921,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 36/41 -> 38/41 (steering_synth closed 0x0826e374/37a/380's neighbours; bespoke 2 compared clean) BUT the std corpus went INCONCLUSIVE: candidate fault (UC_ERR_MAP) where the original completed, at std case 9, where FH/FI2 both recorded std PASS on the same corpus. Not promoted and NOT convicted as a candidate defect: the candidate is regenerated from gen_band on every run, and the FL run executed under heavy parallel load (a second chain on the box); a solo quiet-box std re-run is owed to distinguish a render regression from an environment artefact. Remaining uncovered: 0x0826e374, 0x0826e37a, 0x0826e380.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): the owed solo quiet-box std re-run REPRODUCED FL's INCONCLUSIVE bit-for-bit (candidate UC_ERR_MAP at std case 9; std_completed 31; gen 4 / gen2 6 / bespoke 2 all clean; blocks 38/41) -- so it is not FL's parallel load. It is also NOT a render regression: isolated case-9 runs with md5-identical inputs fault the ORIGINAL (stock bytes) exactly as readily as the candidate (8/8 pairs in one process shape, 3/4 originals in another), while single-run processes complete both sides 17/17; the fault strikes either side at an abstraction return point depending on the host process, i.e. a Unicorn backend artefact (UC_ERR_MAP raised by emu_start with no failing mem_map) under this box's memory conditions. Neither named generator suspect can be the cause: the record has no self-call (FJ's recursion render is inert for it by construction) and the ldm/stm snapshot predates FI2's PASS. The record's own gate is coverage, not std: 3 blocks (0x0826e374, 0x0826e37a, 0x0826e380) remain uncovered; gen/gen2/bespoke compared clean in both chain runs.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -138844,8 +138844,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 24/43 -> 34/43; fresh chain std PASS (128 cases), generic corpora 148 + 96 compared, bespoke 10 compared, zero failures. Nine deep blocks remain (0x082c5f32..0x082c5fe6); formed steering is the ceiling.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): fresh chain clean on every corpus (std PASS 128, gen 148, gen2 96, bespoke 10) at 34/43 -- FL's figure stands. steering_synth cannot form the remaining 9 blocks (0x082c5f32, 0x082c5f36, 0x082c5f56, 0x082c5f66, 0x082c5f68, 0x082c5f94, 0x082c5fc2, 0x082c5fd0, 0x082c5fe6): every target ends in 'combination space exhausted' (last divergences at 0x082c5e02/0x082c5f2e/0x082c5f56/0x082c5f60/0x082c5f94) or the 24-iteration combination cap. Named ceiling: steering combination space on this record's coupled guard conditions.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -138886,8 +138886,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 25/42 -> 28/42; fresh chain std PASS (128 cases), generic corpora 148 + 96 compared, bespoke 5 compared, zero failures. The 14 remaining blocks (0x082c62b6..0x082c6432) are the deep tail of a 686-byte function; formed steering remains the ceiling.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): fresh chain clean on every corpus (std PASS 128, gen 148, gen2 96, bespoke 5) at 28/42 -- FL's figure stands. steering_synth cannot form the remaining 14 blocks: every target ends in 'combination space exhausted' (last divergences at 0x082c62ae for the whole first cluster) or the 24-iteration combination cap. Named ceiling: steering combination space on this record's coupled guard conditions (same class as 0x082c5dec).",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -151640,9 +151640,10 @@
   "source": "src/bt/lc/lc_082e.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved sharply 2/17 -> 16/17 (steering_synth cases joined via the newly registered builder) and std PASS (128 cases) + generic corpora 148 + 96 compared clean, BUT bespoke case 3 fails: memory writes differ in the scratch window. Unresolved divergence, NOT convicted as a candidate defect; the record is blocked on it. Sole uncovered block 0x082e74de. Raw chain JSON was lost to a runtime restart; figures recovered from the run log.",
-   "by": "Task FL",
+   "form": "C-semantic",
+   "source": "src/app/082e/app_fn_082e6e60.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -152679,8 +152680,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): fresh full chain reproduces FJ's figures exactly -- std PASS (101 cases at the declared STD_CAPS 3,000,000), generic corpora 128 + 82 compared, zero failures; coverage unchanged 78/89. The 11 remaining blocks sit behind the entry stack-argument gate ([sp+0x8c] == 2; the function takes many stack-passed arguments) composed with a byte-table condition, and the per-element loop cluster at 0x082ed50e..0x082ed51c behind a double dereference -- formed entry-stack steering is the named ceiling. (Two earlier FL runs of this record were lost: a --mine run killed at ~20 min -- mining inherits the 6,000,000 directed cap -- and a plain run interrupted by a runtime restart; the completed run took ~64 min.)",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): figures carried from FL's complete chain (std PASS at the declared 3M cap, gen 128, gen2 82, no bespoke corpus -- the record has no registered builder; 78/89). FM's full re-run was started and stood down after 29 minutes still inside the std corpus (the record's 3M std cap against a ~1.7x-slower candidate is the time sink FL also hit); no FM tool change touches this record's chain inputs -- it has no bespoke builder (the _builder conversion is inert for it), its span contains no qdadd/qdsub (the gen_band fix's census found exactly one exposed record, 0x082e6e60), and no STD_POKES/SP_SHIFT declaration names it -- so FL's clean-corpus result stands unaltered. Remaining 11 blocks are FL's named ceiling: formed entry-stack steering behind the [sp+0x8c]==2 gate plus the byte-table condition and the double-deref loop cluster.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -152974,8 +152975,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 34/42 -> 37/42 and std PASS (32 cases) + generic corpora 132 + 45 compared clean, BUT all three steering_synth cases (synth-fl/0x082ee690.json, seeds 91050/91052/91099) fail identically: candidate does not return where the original completes, reproduced at caps 300k / 3M / 20M -- not a cap artefact. Unresolved divergence, NOT convicted as a candidate defect: the standing hypothesis class is call-sequence sensitivity of the formed cases (a modelled callee's return sequence consumed in a different order/count by the compiled candidate's loop). The record is blocked on this divergence, not on coverage alone. Uncovered remainder: 0x082ee84c, 0x082ee852, 0x082ee864, 0x082ee866, 0x082ee86e.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): FL's bespoke divergence CONVICTED as a harness case-formation defect and fixed; the record now compares clean on every corpus (std PASS 32, gen 132, gen2 45, bespoke 3) but coverage holds at 37/42. Conviction: minimised to bespoke case 0 -- both sides write identical streams for 22 writes, then the candidate reads formed entry-stack state from its _frame defaults instead of the case's formed values (first divergent write #1: value 0x7a55300c orig vs 0x7a552718 cand, an address formed from the unconverted stack poke at 0x20007f50). The case's stack pokes were ABSOLUTE; FJ's hand-builder sweep converted HAND builders' pokes to frame_pokes but steering_synth corpora carry the same pokes and were never converted outside FP_RECORDS. Fix in verify_ej._builder: _convert now applies to ALL builder cases unconditionally (the conversion is original-invariant -- directed_run_cap merges frame pokes back to identical absolute pokes for the original). Affected population enumerated in RESULTS-FM section 2 (20 builders carry convertible stack pokes; 9 are promoted records whose chains were re-verified under the fixed builder). Remaining: 5 tail blocks (0x082ee84c, 0x082ee852, 0x082ee864, 0x082ee866, 0x082ee86e) -- steering_synth cannot form them (guard edge 0x082ee6be: no satisfying assignment in the solver; edge 0x082ee83c provenance unsteerable). Named ceiling: formed steering for the tail cluster.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -153116,8 +153117,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 24/44 -> 25/44; fresh chain std PASS (85 cases), generic corpora 109 + 63 compared, bespoke 1 compared, zero failures. 19 blocks remain; formed steering is the ceiling.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): fresh chain clean on every corpus (std PASS 85, gen 109, gen2 63, bespoke 1) at 25/44 -- FL's figure stands. steering_synth cannot form any of the 19 remaining blocks: the function's own entry edge (0x082eedec) is already 'provenance unk not steerable', and every target path stacks further unsteerable edges (0x082eee48, 0x082eeeec, 0x082eef0e, 0x082eef88, 0x082eef92 ...); one block (0x082ef0b2) has no CFG path from the entry in the synth's path model. Named ceiling: unsteerable entry provenance -- the guarding values derive from sources outside ObjAI's channels.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -153256,8 +153257,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage 112/118 -> 113/118; std INCONCLUSIVE (candidate did not return at std case 14, cap 40000 -- the same non-return class FI2 recorded for this record) and the steering_synth case fails the same way (candidate non-return where the original completes). Generic corpora 49 + 34 compared clean. The candidate non-return is this record's blocker, unresolved and not convicted. Uncovered remainder: 0x082f22de, 0x082f236c, 0x082f2384, 0x082f2428, 0x082f2740.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): FL's two blockers both dissolved. (1) The std case-14 'candidate non-return' is a cap artefact (the FI2 class): the original completes at the 40k std cap, the candidate completes at 300k and compares PASS (fj_probe_nonreturn, FM run); STD_CAPS 300000 declared in verify_ej and the fresh chain's std PASSes (67 cases compared, 61 skipped). (2) The steering case's 'candidate non-return' does NOT reproduce in the real chain -- the bespoke corpus compares 2/2 clean; the non-return is an artefact of hand-rolled probe runners whose frame-poke application differs from verify_dp.directed_run_cap (an FM probe re-implementation reproduced the loop; the chain runner does not). Coverage 114/118. Remaining 4 blocks (0x082f22de, 0x082f236c, 0x082f2428, 0x082f2740) are steering-resistant: steering_synth reports the guarding edges' provenance 'unk not steerable' (values derived from the processing loop's accumulators, outside ObjAI's channels) -- that is the named ceiling.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -155946,8 +155947,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): coverage improved 23/38 -> 28/38 and std PASS (128 cases) + generic corpora 148 + 96 compared clean, BUT bespoke case 0 (steering_synth) fails: exit r0 differs (orig 0x14247960, a RAM-window pointer, vs cand 0x30000104, a scratch pointer). Unresolved divergence, NOT convicted as a candidate defect -- the original returns a stored pointer the formed case's model does not reproduce identically on the candidate side; blocked on it. Uncovered remainder: 10 blocks, 0x08302d94..0x08302eea.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): FL's bespoke exit-r0 divergence was the same harness case-formation defect convicted on 0x082ee690 (unconverted absolute stack pokes in the steering_synth corpus; the candidate read its _frame defaults for formed entry-stack state, returning a wrong pointer). Under the fixed verify_ej._builder (conversion applied to all builder cases) the fresh chain compares clean on every corpus: std PASS 128, gen 148, gen2 96, bespoke 5. Coverage holds at 28/38. Remaining 10 blocks (0x08302d94, 0x08302dee, 0x08302e84, 0x08302e90, 0x08302e9a, 0x08302ea2, 0x08302eb8, 0x08302ec8, 0x08302eda, 0x08302eea) are steering-resistant: steering_synth reports the entry guard edge 0x08302c9a 'provenance ptr not steerable' and edges 0x08302d38/0x08302cd8/0x08302d00/0x08302e7c 'no satisfying assignment'. Named ceiling: formed steering past the entry guard cluster.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
@@ -193162,8 +193163,8 @@
   "tier": "byte-identical-recompiled",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): fresh chain std PASS (128 cases), generic corpora 148 + 96 compared, zero failures; coverage unchanged 51/66. steering_synth SEGFAULTED on this record (tool crash, no cases emitted) -- a synth-tool defect to note, not a record property. The 15 remaining blocks keep the formed-steering ceiling.",
-   "by": "Task FL",
+   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): item 4 -- FL's steering_synth segfault on this record did NOT reproduce on a solo box: the tool ran to completion over FL's 15-block uncovered list and solved 2 targets (0x08350d62, 0x08350d88), emitting 2 cases (cwork/synth-fm/0x08350bb4.json). No tool defect convicted; FL's crash is consistent with its heavy parallel load (native-code crash under memory pressure), not with the record's shape or the tool's logic on these inputs. The 2 cases were chained into the bespoke corpus (verify_ej _fm_chain) and compare clean; the fresh chain is clean on every corpus (std PASS 128, gen 148, gen2 96, bespoke 2) at 51/66 -- the solved targets were already covered by the standard corpora in this run, and the fresh uncovered set (0x08350c60, 0x08350ca4, 0x08350cdc, 0x08350ce2, 0x08350cf0, 0x08350d12, 0x08350d20, 0x08350dba, 0x08350dc4, 0x08350dce, 0x08350dfa, 0x08350e58, 0x08350e62, 0x08350e6e, 0x08350e88) sits in regions steering_synth's path model cannot reach from the entry ('no CFG path from entry' on 13 of FL's 15). Named ceiling: synth path-model reachability.",
+   "by": "Task FM",
    "date": "2026-12-19"
   }
  },
