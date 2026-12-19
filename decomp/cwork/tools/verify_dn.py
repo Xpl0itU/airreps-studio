@@ -25,7 +25,9 @@ Run with the decomp-tools venv python from decomp/.
 """
 import importlib.util
 import json
+import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -71,10 +73,54 @@ ENTRIES = {
 }
 
 
+def _check_fp_hard(cfg, obj, data, addr):
+    """Task FI mechanism check for the FP_HARD build: the
+    option is void unless the compiled candidate (a) pulls
+    in no __aeabi FP libcall and (b) actually contains VFP
+    arithmetic instructions. A void option raises — it is
+    a tooling error, never a verdict."""
+    r = subprocess.run([cfg["nm"], "-u", str(obj)],
+                       capture_output=True, text=True)
+    bad = [ln.split()[-1] for ln in r.stdout.splitlines()
+           if re.search(r"__aeabi_(f|d|i2f|ui2f|f2|d2)", ln)]
+    if bad:
+        raise RuntimeError(
+            f"FP-hard option void for 0x{addr:08x}: candidate "
+            f"pulls FP libcalls {bad}")
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, \
+        CS_MODE_MCLASS
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.skipdata = True  # literal pools must not desync the sweep
+    found = sorted({i.mnemonic for i in md.disasm(data, addr)
+                    if i.mnemonic.split(".")[0] in
+                    ("vadd", "vsub", "vmul", "vdiv", "vfma",
+                     "vfms", "vfnma", "vfnms", "vnmul", "vcvt")})
+    if not found:
+        raise RuntimeError(
+            f"FP-hard option void for 0x{addr:08x}: candidate "
+            "contains no VFP arithmetic instruction")
+    return found
+
+
 def build_cand(symbol, src, addr, size, leaf):
     cfg = dict(cprobe.COMPILERS["gcc13"])
     cfg["extra"] = list(cfg.get("extra", [])) + \
         ["-include", str(HERE / "ghidra_types.h")]
+    if addr in gen_band.FP_HARD:
+        # Task FI: hard-float candidate build for the
+        # FP-arithmetic tier (gen_band.FP_HARD). Only the
+        # float-abi flag changes; the mechanism check
+        # proves the option took effect.
+        flags = ["-mfloat-abi=hard" if f == "-mfloat-abi=soft"
+                 else f for f in cprobe.CPU_FLAGS]
+        tag = f"dn_{symbol}_gcc13_fp"
+        obj = cprobe.compile_obj(cfg, DECOMP / src, "-Os", tag,
+                                 flags=flags)
+        data = cprobe.section_bytes(cfg, obj, symbol, tag + "_x") \
+            if leaf else cprobe.vma_bytes(cfg, obj, symbol, addr,
+                                          size, tag + "_x")
+        _check_fp_hard(cfg, obj, data, addr)
+        return data
     obj = cprobe.compile_obj(cfg, DECOMP / src, "-Os", f"dn_{symbol}_gcc13")
     if leaf:
         return cprobe.section_bytes(cfg, obj, symbol, f"dn_{symbol}_gcc13_x")
@@ -112,6 +158,13 @@ def dn_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     uc.mem_write(ae2.VMA_SCRATCH, scratch_in)
     uc.mem_map(ae2.VMA_SENTINEL, ae2.PAGE)
     uc.mem_write(ae2.VMA_SENTINEL, b"\x70\x47" * (ae2.PAGE // 2))
+    if addr in gen_band.ENTRY_REGS:
+        # Task FI: entry-register page (gen_band.ENTRY_REGS).
+        uc.mem_map(gen_band.ENTRY_REGS_ADDR, ae2.PAGE)
+        uc.mem_write(gen_band.ENTRY_REGS_ADDR, b"".join(
+            (v & 0xFFFFFFFF).to_bytes(4, "little")
+            for v in list(regs_in[4:13]) +
+            [ae2.VMA_SENTINEL | 1]))
     if pokes:
         for paddr, data in pokes.items():
             uc.mem_write(paddr, data)

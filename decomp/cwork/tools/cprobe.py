@@ -96,10 +96,12 @@ def run(cmd, **kw):
     return r
 
 
-def compile_obj(cfg, src: Path, opt: str, tag: str) -> Path:
+def compile_obj(cfg, src: Path, opt: str, tag: str,
+                flags=None) -> Path:
     BUILD.mkdir(parents=True, exist_ok=True)
     obj = BUILD / f"{tag}_{opt[1:]}.o"
-    cmd = [cfg["cc"], *cfg.get("extra", []), *CPU_FLAGS, opt, "-c",
+    cmd = [cfg["cc"], *cfg.get("extra", []),
+           *(CPU_FLAGS if flags is None else flags), opt, "-c",
            str(src), "-o", str(obj)]
     run(cmd)
     return obj

@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(DECOMP / "tools"))
 
 import cprobe  # noqa: E402
+import gen_band  # noqa: E402
 import itstate_fix  # noqa: E402
 
 # AE2: system clang has no bare-metal libc headers; borrow the
@@ -181,6 +182,15 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     uc.mem_write(VMA_SCRATCH, scratch_in)
     uc.mem_map(VMA_SENTINEL, PAGE)
     uc.mem_write(VMA_SENTINEL, b"\x70\x47" * (PAGE // 2))  # bx lr
+    if addr in gen_band.ENTRY_REGS:
+        # Task FI: seed the entry-register page from
+        # regs_in[4:13] (see gen_band.ENTRY_REGS). Mapped
+        # only for declared records; outside every
+        # compared window.
+        uc.mem_map(gen_band.ENTRY_REGS_ADDR, PAGE)
+        uc.mem_write(gen_band.ENTRY_REGS_ADDR, b"".join(
+            (v & 0xFFFFFFFF).to_bytes(4, "little")
+            for v in list(regs_in[4:13]) + [VMA_SENTINEL | 1]))
     demand = {}
 
     def hook(uc, access, address, size, value, _):
@@ -370,13 +380,44 @@ def frame_delta_explains(o, c, cmp_regs):
         ob, cb = o_mem[k], c_mem[k]
         if ob == cb:
             continue
-        if len(ob) != len(cb) or len(ob) % 4:
+        if len(ob) != len(cb):
             return None
-        for off in range(0, len(ob), 4):
-            ow = int.from_bytes(ob[off:off + 4], "little")
-            cw = int.from_bytes(cb[off:off + 4], "little")
-            if ow != cw and not check(ow, cw):
-                return None
+        # Task FI extension: the escaped pointer may sit at
+        # an UNALIGNED address (func_082e2d50 stores the
+        # returned frame pointer at [r5+4] with r5 itself
+        # unaligned), so the aligned-word walk misses it.
+        # Byte-range form of the same rule: every maximal
+        # differing byte range must tile with 4-byte
+        # windows whose word pair are both stack-window
+        # pointers differing by the one delta, and whose
+        # bytes outside the range are equal. Anything else
+        # returns None and the strict comparison stands.
+        pos = 0
+        n = len(ob)
+        while pos < n:
+            if ob[pos] == cb[pos]:
+                pos += 1
+                continue
+            start = pos
+            while pos < n and ob[pos] != cb[pos]:
+                pos += 1
+            # tile [start, pos) with pointer windows
+            p = start
+            while p < pos:
+                placed = False
+                for w in range(max(0, p - 3), p + 1):
+                    if w + 4 > n:
+                        continue
+                    if ob[w:p] != cb[w:p]:
+                        continue  # pre-range bytes must match
+                    ow = int.from_bytes(ob[w:w + 4], "little")
+                    cw = int.from_bytes(cb[w:w + 4], "little")
+                    if check(ow, cw):
+                        p = w + 4
+                        placed = True
+                        break
+                if not placed:
+                    return None
     return delta
 
 

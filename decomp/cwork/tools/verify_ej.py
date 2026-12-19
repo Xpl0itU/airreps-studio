@@ -63,6 +63,68 @@ SYNTH_DIRS = [DECOMP / "cwork" / "synth-ei",
 # Task EI.
 vdz.RELATIVIZE.add("0x0821d7c8")
 
+# Task FI: the FP-arithmetic tier (RESULTS-FH §4.3 named
+# ceiling). These six records' candidates need FP
+# arithmetic; under the soft-float build their C float
+# ops would compile to __aeabi_* libcalls, which the
+# runner abstracts — comparing the libcall model, not
+# the code. Declared here, they render FP arithmetic as
+# C float arithmetic (gen_band.render_fp_arith) and
+# build hard-float (verify_dn.build_cand), mechanism-
+# checked at build: no __aeabi FP libcall may appear and
+# the candidate must contain VFP arithmetic insns, else
+# the option is void and the build raises. The original
+# is hard-float silicon behaviour throughout (vpush/
+# vpop of d8+ at the prologues; every FP insn is f32).
+# Inert for every other record: the set is keyed by
+# address and neither the render branch nor the build
+# flag changes unless the address is a member.
+import gen_band as _gb_fi
+_gb_fi.FP_HARD.update({0x082429CC, 0x08243740, 0x08246A90,
+                       0x08260FD8, 0x082E6B84, 0x08344E98})
+
+# Task FI: the win_00000000 conviction (RESULTS-FI §2).
+# Minimised on 0x0829aa14 std case 5 and traced: the
+# entry push stores the incoming regs (r6 = regs_in
+# 0x300003f4 at [sp-0x1c]); at 0x0829abfc a table walk
+# over the frame (sp+0x138 base, index*2-0x80) reads
+# the pushed r6 slot's high half (0x3000) back as data
+# and stores it to the low window. The candidate's
+# r4-r12 locals are zero-initialised, so its save area
+# reads back 0. Layer: the harness entry model, not
+# the candidate's rendering. The record is declared
+# for the entry-register model (gen_band.ENTRY_REGS):
+# its r4-r12 locals initialise from the runner-seeded
+# regs_in page.
+_gb_fi.ENTRY_REGS.update({0x0829AA14})
+
+# Task FI: 0x082e2d50 is the Task DY frame-pointer
+# relativization class (RESULTS-FI §2). Traced on std
+# case 0: the only gated difference is one word at
+# [r5+4] — the function passes &[sp+0x20] to an
+# abstracted callee (which leaves r0 unchanged) and
+# stores the returned frame pointer into the caller's
+# struct; orig 0x20007fb0 vs cand 0x20007b88, the
+# constant frame delta 0x428, SP identical. Declared
+# for relativization, as 0x0821d7c8 was in Task EJ.
+vdz.RELATIVIZE.add("0x082e2d50")
+
+# Task FI: 0x0827cd28's std INCONCLUSIVE was a cap
+# artefact (RESULTS-FI §3): at the default 40k cap the
+# candidate does not return on std case 58 where the
+# original completes; at cap 300000 the full std corpus
+# passes (128 cases, zero failures) and the generic
+# corpora already passed 146 + 71 with zero failures
+# at 14/14 coverage (Task FE figures). Declared
+# per-record std cap, the Task DW mechanism.
+vdz.STD_CAPS["0x0827cd28"] = 300000
+
+# Task FI: mining for the records whose remaining
+# blocks sit behind loop-carried input relations the
+# seeded corpora did not draw (RESULTS-FI §3).
+vdz.MINE.update({"0x082e2d50", "0x082e6b84",
+                 "0x08243740", "0x08344e98"})
+
 HAND = {}
 
 

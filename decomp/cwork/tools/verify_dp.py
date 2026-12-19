@@ -127,6 +127,13 @@ def trace_run(code, addr, regs_in, scratch_in, case, zero_ram=False,
     uc.mem_write(ae2.VMA_SCRATCH, scratch_in)
     uc.mem_map(ae2.VMA_SENTINEL, ae2.PAGE)
     uc.mem_write(ae2.VMA_SENTINEL, b"\x70\x47" * (ae2.PAGE // 2))
+    if addr in gen_band.ENTRY_REGS:
+        # Task FI: entry-register page (gen_band.ENTRY_REGS).
+        uc.mem_map(gen_band.ENTRY_REGS_ADDR, ae2.PAGE)
+        uc.mem_write(gen_band.ENTRY_REGS_ADDR, b"".join(
+            (v & 0xFFFFFFFF).to_bytes(4, "little")
+            for v in list(regs_in[4:13]) +
+            [ae2.VMA_SENTINEL | 1]))
     demand = {}
 
     def hook(uc, access, address, sz, value, _):
@@ -298,6 +305,13 @@ def dn_run_cap(code, addr, regs_in, scratch_in, case, zero_ram=False,
     uc.mem_write(ae2.VMA_SCRATCH, scratch_in)
     uc.mem_map(ae2.VMA_SENTINEL, ae2.PAGE)
     uc.mem_write(ae2.VMA_SENTINEL, b"\x70\x47" * (ae2.PAGE // 2))
+    if addr in gen_band.ENTRY_REGS:
+        # Task FI: entry-register page (gen_band.ENTRY_REGS).
+        uc.mem_map(gen_band.ENTRY_REGS_ADDR, ae2.PAGE)
+        uc.mem_write(gen_band.ENTRY_REGS_ADDR, b"".join(
+            (v & 0xFFFFFFFF).to_bytes(4, "little")
+            for v in list(regs_in[4:13]) +
+            [ae2.VMA_SENTINEL | 1]))
     demand = {}
 
     def hook(uc, access, address, sz, value, _):

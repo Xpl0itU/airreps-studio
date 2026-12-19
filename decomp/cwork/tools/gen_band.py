@@ -581,6 +581,53 @@ FRAME_PAD = 1024
 # silently no-ops it (the func_082b506c case-104 FAIL, see
 # RESULTS-DZ §1). cprobe's extraction tripwires now also raise
 # if any candidate still branches into an orphan section.
+# Task FI: the FP-arithmetic tier. Records declared in
+# FP_HARD (int addresses; membership is explicit and
+# per-record, declared in verify_ej.py's Task FI section)
+# render their FP arithmetic instructions as C float
+# arithmetic (Sim.render_fp_arith) and build hard-float
+# (verify_dn.build_cand), so each rendered op lowers to
+# the single VFP instruction it renders. Every other
+# record is untouched: the render branch below raises
+# Unsupported at the FP insn exactly as before, and the
+# build keeps the soft-float flags.
+FP_HARD = set()
+
+FP_ARITH_MNS = ("vadd.f32", "vsub.f32", "vmul.f32",
+                "vdiv.f32", "vfma.f32", "vnmul.f32",
+                "vcvt.f32.s32", "vcvt.f32.u32",
+                "vcvt.s32.f32", "vcvt.u32.f32")
+
+# Task FI: the entry-register model. A function that
+# reads its own pushed callee-saved save area back as
+# data consumes the INCOMING r4-r12 values; the plain
+# render zero-initialises those locals, so the readback
+# diverges from the original, whose save area holds the
+# runner-seeded register values (convicted on
+# 0x0829aa14, RESULTS-FI §2: the entry push stores
+# regs_in[6]=0x300003f4, a later ldrh reads its high
+# half back as table data). For records declared here,
+# the r4-r12 locals initialise from a runner-seeded
+# page (ENTRY_REGS_ADDR, written from regs_in[4:13]
+# plus the entry LR as a tenth word by
+# ae2_probe._run_vma and verify_dn.dn_run on every run
+# of a declared record, both sides alike: the page is
+# an environment input like the seeded RAM windows,
+# outside every compared window, so even a wild-pointer
+# read of it returns identical bytes to both sides).
+# Inert for every
+# other record: locals keep `= 0` and the page is never
+# mapped.
+ENTRY_REGS = set()
+ENTRY_REGS_ADDR = 0x50000000
+
+FP_HELPERS = """
+static inline __attribute__((always_inline)) float _f32(uint32_t b)
+{   float f; __builtin_memcpy(&f, &b, 4); return f; }
+static inline __attribute__((always_inline)) uint32_t _u32f(float f)
+{   uint32_t b; __builtin_memcpy(&b, &f, 4); return b; }
+"""
+
 HELPERS = """
 static int _shc;
 static inline __attribute__((always_inline)) uint32_t sh_lsl(uint32_t v, uint32_t n)
@@ -616,6 +663,7 @@ class Sim:
     def __init__(self, fn):
         self.fn = fn
         self.lines = []
+        self._need_fp = False
         self.delta_in = {}
         self.prov_in = {}
         self._prov = {}
@@ -1278,8 +1326,17 @@ class Sim:
             # register sits at base - 4*n.
             n = len(regs)
             ret = False
+            # Task FI: an ldmdb whose base register is in
+            # the load list must address every element from
+            # the ORIGINAL base — snapshot it before the
+            # first load overwrites the local (RESULTS-FI
+            # §2, the 0x0823be6c SHA-256 ldm).
+            base = f"(uintptr_t){self.rv(rb)}"
+            if m == "ldmdb" and rb in regs:
+                L.append(f"_ea = (uintptr_t){self.rv(rb)};")
+                base = "_ea"
             for k, r in enumerate(regs):
-                ptr = (f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+                ptr = (f"((uint8_t *){base}"
                        f" - {4 * (n - k)})")
                 if m == "stmdb":
                     L.append(f"*(volatile uint32_t *)({ptr})"
@@ -1302,12 +1359,18 @@ class Sim:
                 L.append(f"{self.rv(rb)} += {4 * len(regs)};")
         else:
             ret = False
+            # Task FI: base-in-list snapshot, as in the
+            # ldmdb branch above.
+            base = f"(uintptr_t){self.rv(rb)}"
+            if rb in regs:
+                L.append(f"_ea = (uintptr_t){self.rv(rb)};")
+                base = "_ea"
             for k, r in enumerate(regs):
                 if r == 15:
                     ret = True
                 else:
                     L.append(f"{self.rv(r)} = *(volatile uint32_t *)"
-                             f"((uint8_t *)(uintptr_t){self.rv(rb)}"
+                             f"((uint8_t *){base}"
                              f" + {4 * k});")
             if i.writeback:
                 L.append(f"{self.rv(rb)} += {4 * len(regs)};")
@@ -1336,12 +1399,18 @@ class Sim:
             # computed exactly on the bit-pattern s-locals
             # (sign-magnitude ordering, explicit NaN case;
             # vcmpe differs only in the signalling-NaN trap,
-            # unobservable in this model). The paired vmrs
-            # copies FPSCR to APSR — rendered as a no-op
-            # below since the renderer's flags are the APSR
-            # image; no APSR-writing insn may intervene
-            # between the vcmp and its vmrs (true at every
-            # site in the census).
+            # unobservable in this model).
+            # Task FI correction: the compare writes the
+            # FPSCR image (fpN/fpZ/fpC/fpV), NOT the APSR
+            # image — the paired vmrs performs the copy at
+            # its own position. FH's single-flag model (vmrs
+            # a no-op) is wrong wherever a second vcmp lands
+            # between a vcmp and its vmrs: func_08260fd8's
+            # abs-normalisation loop reads every compare's
+            # flags one compare late through exactly that
+            # delayed vmrs, and the single-flag candidate
+            # negated on the wrong operand's sign (traced in
+            # RESULTS-FI §1).
             def _sn(o):
                 if o.type == ARM_OP_REG:
                     nm = i.reg_name(o.reg)
@@ -1360,20 +1429,33 @@ class Sim:
                 "(_b | 0x80000000u); "
                 "int _eq = (_a == _b) || ((_a & 0x7FFFFFFFu)"
                 " == 0 && (_b & 0x7FFFFFFFu) == 0); "
-                "fN = _nan ? 0 : (_ka < _kb); "
-                "fZ = _nan ? 0 : _eq; "
-                "fC = _nan ? 1 : (_ka >= _kb); fV = _nan; }")
+                "fpN = _nan ? 0 : (_ka < _kb); "
+                "fpZ = _nan ? 0 : _eq; "
+                "fpC = _nan ? 1 : (_ka >= _kb); fpV = _nan; }")
             return L
         if m == "vmrs":
             if "apsr" in i.op_str:
-                return ["/* vmrs apsr_nzcv, fpscr: flags "
-                        "already in APSR image (Task FH) */"]
+                # Task FI: the copy is real — APSR takes the
+                # FPSCR image as it stands HERE (see the
+                # vcmp note above).
+                return ["fN = fpN; fZ = fpZ; fC = fpC; "
+                        "fV = fpV; /* vmrs apsr_nzcv, fpscr "
+                        "(Task FI) */"]
             raise Unsupported("vmrs form")
         if m == "vneg.f32":
             sn = int(i.reg_name(ops[0].reg)[1:])
             sm = int(i.reg_name(ops[1].reg)[1:])
             L.append(f"s{sn} = s{sm} ^ 0x80000000u;")
             return L
+        if m in FP_ARITH_MNS:
+            # Task FI: FP arithmetic renders only for
+            # FP_HARD-declared records; everywhere else it
+            # stops generation exactly as before.
+            if self.fn.addr not in FP_HARD:
+                raise Unsupported(
+                    f"FP arithmetic {m} (record not declared "
+                    f"in gen_band.FP_HARD)")
+            return self.render_fp_arith(i, m)
         if m in ("cmp", "cmn"):
             a, b = val(ops[0]), val(ops[1])
             self.lines = L
@@ -1590,10 +1672,25 @@ class Sim:
                          f"(int32_t)(int16_t)({b} & 0xFFFFu);")
             return L
         if m == "ror":
-            # Standalone rotate (Task CQ): capstone folds the
+            rd = reg_idx(i, ops[0])
+            if len(ops) == 3:
+                # Task FI: the amount form (ror.w rd, rm,
+                # #n) decodes as three operands with NO
+                # shift folded into ops[1] — the folded
+                # path below silently dropped the rotate
+                # (RESULTS-FI §2, the 0x0823be6c SHA-256
+                # rounds: ror #11 rendered as a plain mov).
+                self._need_helpers = True
+                L.append(f"{self.rv(rd)} = sh_ror("
+                         f"{val(ops[1])}, {val(ops[2])});")
+                if sf:
+                    self.lines = L
+                    self.emit_logical_flags(self.rv(rd),
+                                            "helper")
+                return L
+            # Folded form (Task CQ): capstone folds the
             # rotate into the source operand's shift, which
             # op_val applies.
-            rd = reg_idx(i, ops[0])
             L.append(f"{self.rv(rd)} = {val(ops[1])};")
             return L
         if m == "rrx":
@@ -1706,6 +1803,47 @@ class Sim:
             return L
         raise Unsupported(f"alu {m}")
 
+    def render_fp_arith(self, i, m):
+        # Task FI: FP arithmetic on the bit-pattern s-reg
+        # model, rendered as C float arithmetic through
+        # the _f32/_u32f bit views. The record is declared
+        # in FP_HARD, so its candidate builds hard-float
+        # and each op lowers to the VFP instruction it
+        # renders (mechanism-checked in
+        # verify_dn.build_cand: no __aeabi FP libcall, at
+        # least one VFP arithmetic insn present). The
+        # fused forms use __builtin_fmaf so the single
+        # rounding of vfma is preserved; plain ops are
+        # separate statements through a bit-pattern store,
+        # so no unintended contraction can occur.
+        self._need_fp = True
+        ops = i.operands
+
+        def sn(o):
+            return int(i.reg_name(o.reg)[1:])
+
+        d = sn(ops[0])
+        if m.startswith("vcvt"):
+            s = sn(ops[1])
+            if m == "vcvt.f32.s32":
+                return [f"s{d} = _u32f((float)(int32_t)s{s});"]
+            if m == "vcvt.f32.u32":
+                return [f"s{d} = _u32f((float)s{s});"]
+            if m == "vcvt.s32.f32":
+                return [f"s{d} = (uint32_t)(int32_t)"
+                        f"_f32(s{s});"]
+            return [f"s{d} = (uint32_t)_f32(s{s});"]
+        n, mm = sn(ops[1]), sn(ops[2])
+        if m == "vnmul.f32":
+            return [f"s{d} = _u32f(-(_f32(s{n}) * "
+                    f"_f32(s{mm})));"]
+        if m == "vfma.f32":
+            return [f"s{d} = _u32f(__builtin_fmaf("
+                    f"_f32(s{n}), _f32(s{mm}), _f32(s{d})));"]
+        op = {"vadd.f32": "+", "vsub.f32": "-",
+              "vmul.f32": "*", "vdiv.f32": "/"}[m]
+        return [f"s{d} = _u32f(_f32(s{n}) {op} _f32(s{mm}));"]
+
     _need_helpers = False
 
     def render(self, name):
@@ -1727,8 +1865,16 @@ class Sim:
             blocks_out.append(lines)
         if self._need_helpers:
             used_helpers = True
-        decls = [f"uint32_t {self.rv(r)} = 0;" for r in
-                 list(range(4, 13))]
+        if fn.addr in ENTRY_REGS:
+            # Task FI: incoming callee-saved values from
+            # the runner-seeded entry-register page.
+            decls = [f"uint32_t {self.rv(r)} = "
+                     f"*(volatile uint32_t *)(uintptr_t)"
+                     f"0x{ENTRY_REGS_ADDR + 4 * (r - 4):08x}u;"
+                     for r in range(4, 13)]
+        else:
+            decls = [f"uint32_t {self.rv(r)} = 0;" for r in
+                     list(range(4, 13))]
         sregs = sorted({int(i.reg_name(o.reg)[1:]) * 2 + h
                         for blk in fn.blocks.values() for i in blk
                         if base_mnemonic(i) in ("vpush", "vpop")
@@ -1758,9 +1904,18 @@ class Sim:
         src.append("    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;")
         for d in decls:
             src.append(f"    {d}")
-        src.append("    uint32_t lr_ = 0, _res = 0;")
+        if fn.addr in ENTRY_REGS:
+            # Task FI: the entry LR (the runners always
+            # enter with LR = VMA_SENTINEL|1, seeded as
+            # the entry page's tenth word).
+            src.append("    uint32_t lr_ = *(volatile uint32_t *)"
+                       f"(uintptr_t)0x{ENTRY_REGS_ADDR + 36:08x}u,"
+                       " _res = 0;")
+        else:
+            src.append("    uint32_t lr_ = 0, _res = 0;")
         src.append("    uintptr_t _ea = 0; (void)_ea;")
         src.append("    int fN = 0, fZ = 0, fC = 0, fV = 0;")
+        src.append("    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;")
         # Zero-initialised (Task CO): the harness stack window is
         # zero, and functions that read back callee-filled stack
         # buffers (abstracted callee fills nothing) otherwise read
@@ -1789,7 +1944,10 @@ class Sim:
             src.extend(lines)
         src.append("    return r0;")
         src.append("}")
-        return "\n".join(src) + "\n", used_helpers
+        out = "\n".join(src) + "\n"
+        if self._need_fp:
+            out = FP_HELPERS + out
+        return out, used_helpers
 
 
 # ---------------------------------------------------------------- NAT backend

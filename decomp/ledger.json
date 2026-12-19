@@ -61837,9 +61837,10 @@
   "source": "src/app/cluster_08238000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FH (2026-12-19): Stays asm: fresh full-chain run (Task FH, 2026-12-19) \u2014 std FAIL (127 completed cases), generic corpora 0 + None compared, coverage 20/20. The band-era FAIL reduces to one signature: memory writes differ in win_00000000 (the low RAM window at base 0) while registers and SP agree in the chain compare. Probe evidence (generic case, dn_run_cap): the original writes formed halfwords where the candidate writes 0 (or both write differing values from a small offset). The layer \u2014 candidate rendering vs the harness's callee-window model \u2014 is UNCONVICTED; time-boxed in this tranche and named here as the record's ceiling. Not a proven candidate defect and not argued away.",
-   "by": "Task FH",
+   "form": "C-semantic",
+   "source": "src/app/0823/app_fn_0823be6c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FI",
    "date": "2026-12-19"
   }
  },
@@ -82561,9 +82562,10 @@
   "source": "src/app/cluster_08260000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FH (2026-12-19): Stays asm (generator-support, FP-arithmetic tier): the CQ-era 'no candidate' verdict is refreshed (Task FH, 2026-12-19). Task FH taught gen_band.py the VFP bit-pattern tier (vldr/vstr/vldmia/vstmia, vmov forms incl. FP immediates and d-pairs, vcmp/vcmpe on the integer ordering, vmrs no-op, vneg sign-flip) and generation now reaches this record's FP arithmetic insn (vadd.f32) and stops there. The candidate build is -mfloat-abi=soft (cprobe.py CPU_FLAGS), under which C float arithmetic becomes __aeabi_* libcalls the runner abstracts \u2014 rendering FP arithmetic as C float ops would compare the libcall model, not the code. Correctly-rounded integer soft-FP (incl. FMA single-rounding) was judged beyond a proportionate in-tranche generator extension. Ceiling: the scoped hard-float follow-on (hard-float candidate build + float s-locals) named in RESULTS-FH.",
-   "by": "Task FH",
+   "form": "C-semantic",
+   "source": "src/app/0826/app_fn_08260fd8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FI",
    "date": "2026-12-19"
   }
  },
@@ -116639,9 +116641,10 @@
   "source": "src/app/cluster_08298000.S",
   "tier": "byte-identical-recompiled",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FH (2026-12-19): Stays asm: fresh full-chain run (Task FH, 2026-12-19) \u2014 std FAIL (126 completed cases), generic corpora 4 + None compared, coverage 34/34. The band-era FAIL reduces to one signature: memory writes differ in win_00000000 (the low RAM window at base 0) while registers and SP agree in the chain compare. Probe evidence (generic case, dn_run_cap): the original writes formed halfwords where the candidate writes 0 (or both write differing values from a small offset). The layer \u2014 candidate rendering vs the harness's callee-window model \u2014 is UNCONVICTED; time-boxed in this tranche and named here as the record's ceiling. Not a proven candidate defect and not argued away.",
-   "by": "Task FH",
+   "form": "C-semantic",
+   "source": "src/app/0829/app_fn_0829aa14.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FI",
    "date": "2026-12-19"
   }
  },
