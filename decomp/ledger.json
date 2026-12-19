@@ -238,7 +238,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r4 differs (orig r0=0x00000034 cand r0=0x00000034)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ca4b4": {
   "address": 136094900,
@@ -1105,7 +1111,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc06c": {
   "address": 136101996,
@@ -1133,7 +1145,13 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: DOWNGRADED to asm: semantic PASS but 1/12 basic blocks unexercised by the coverage case set",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc0c6": {
   "address": 136102086,
@@ -1308,7 +1326,14 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cc21c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc228": {
   "address": 136102440,
@@ -1373,7 +1398,14 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cc23c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc254": {
   "address": 136102484,
@@ -1725,7 +1757,14 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cc95c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc984": {
   "address": 136104324,
@@ -1738,7 +1777,14 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cc984.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc9ac": {
   "address": 136104364,
@@ -1751,7 +1797,14 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cc9ac.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cc9d4": {
   "address": 136104404,
@@ -1863,7 +1916,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: DOWNGRADED to asm: extended differential FAIL",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ccc9c": {
   "address": 136105116,
@@ -1892,7 +1951,13 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cccfc": {
   "address": 136105212,
@@ -1905,7 +1970,13 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ccd18": {
   "address": 136105240,
@@ -2570,7 +2641,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x00061698)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce3d8": {
   "address": 136111064,
@@ -2634,7 +2711,14 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce4a0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce4c4": {
   "address": 136111300,
@@ -2647,7 +2731,14 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce4c4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce4d0": {
   "address": 136111312,
@@ -2673,7 +2764,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce4e4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce4f4": {
   "address": 136111348,
@@ -2687,7 +2785,14 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce4f4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce50c": {
   "address": 136111372,
@@ -2733,7 +2838,14 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce5cc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce5e4": {
   "address": 136111588,
@@ -2746,7 +2858,14 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce5e4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ce5f4": {
   "address": 136111604,
@@ -3129,7 +3248,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000952 cand r0=0x0830D012)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cee50": {
   "address": 136113744,
@@ -3458,7 +3583,14 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cf58c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cf5a8": {
   "address": 136115624,
@@ -3663,7 +3795,14 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cfa70.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cfa84": {
   "address": 136116868,
@@ -3883,7 +4022,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cfdb0": {
   "address": 136117680,
@@ -3913,7 +4058,14 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cfde8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cfe04": {
   "address": 136117764,
@@ -3940,7 +4092,14 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cfe3c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cfe90": {
   "address": 136117904,
@@ -3953,7 +4112,14 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cfe90.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cfea4": {
   "address": 136117924,
@@ -3967,7 +4133,14 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cfea4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081cfebc": {
   "address": 136117948,
@@ -4272,7 +4445,14 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d03fc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d0418": {
   "address": 136119320,
@@ -4325,7 +4505,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0xFFFFFFFF cand r0=0xFFFFFFFF)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d053c": {
   "address": 136119612,
@@ -4480,7 +4666,14 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d089c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d08dc": {
   "address": 136120540,
@@ -4597,7 +4790,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d0bd8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d0be4": {
   "address": 136121316,
@@ -4610,7 +4810,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x00061A80)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d0bfc": {
   "address": 136121340,
@@ -6235,7 +6441,14 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d3aa0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d3aac": {
   "address": 136133292,
@@ -6249,7 +6462,14 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d3aac.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d3ab8": {
   "address": 136133304,
@@ -7585,7 +7805,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d6c00.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d6c10": {
   "address": 136145936,
@@ -7598,7 +7825,14 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d6c10.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d6c24": {
   "address": 136145956,
@@ -7678,7 +7912,14 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d6e64.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d6e80": {
   "address": 136146560,
@@ -7978,7 +8219,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d7430": {
   "address": 136148016,
@@ -8180,7 +8427,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00001F40 cand r0=0x00001F40)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d76b0": {
   "address": 136148656,
@@ -8831,7 +9084,14 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d92e0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d92f8": {
   "address": 136155896,
@@ -8920,7 +9180,14 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d97dc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d97e8": {
   "address": 136157160,
@@ -8933,7 +9200,14 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d97e8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d97f4": {
   "address": 136157172,
@@ -9101,7 +9375,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0424B06C)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9af4": {
   "address": 136157940,
@@ -9129,7 +9409,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0424B06C)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9b0c": {
   "address": 136157964,
@@ -9143,7 +9429,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0424B11C)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9b14": {
   "address": 136157972,
@@ -9156,7 +9448,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x04258F68)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9b2c": {
   "address": 136157996,
@@ -9169,7 +9467,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0424B174)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9b3a": {
   "address": 136158010,
@@ -9273,7 +9577,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d9c58.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9c68": {
   "address": 136158312,
@@ -9286,7 +9597,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d9c68.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9c78": {
   "address": 136158328,
@@ -9299,7 +9617,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0425B008)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9c80": {
   "address": 136158336,
@@ -9312,7 +9636,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0425B2D8)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9ca4": {
   "address": 136158372,
@@ -9325,7 +9655,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d9ca4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9cb4": {
   "address": 136158388,
@@ -9338,7 +9675,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d9cb4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9cc4": {
   "address": 136158404,
@@ -9351,7 +9695,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d9cc4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9cd4": {
   "address": 136158420,
@@ -9364,7 +9715,14 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d9cd4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081d9ce4": {
   "address": 136158436,
@@ -9611,7 +9969,14 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081da674.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081da688": {
   "address": 136160904,
@@ -10032,7 +10397,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r2 differs (orig r0=0xFFFFFFFF cand r0=0xFFFFFFFF)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dad28": {
   "address": 136162600,
@@ -10231,7 +10602,14 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081db7bc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db7d0": {
   "address": 136165328,
@@ -10304,7 +10682,14 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081db874.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db890": {
   "address": 136165520,
@@ -10317,7 +10702,14 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081db890.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db8ac": {
   "address": 136165548,
@@ -10331,7 +10723,14 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081db8ac.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db8cc": {
   "address": 136165580,
@@ -10344,7 +10743,14 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081db8cc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db8ec": {
   "address": 136165612,
@@ -10357,7 +10763,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db90c": {
   "address": 136165644,
@@ -10370,7 +10782,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db92c": {
   "address": 136165676,
@@ -10383,7 +10801,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db944": {
   "address": 136165700,
@@ -10423,7 +10847,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db9d8": {
   "address": 136165848,
@@ -10437,7 +10867,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081db9f0": {
   "address": 136165872,
@@ -10451,7 +10887,13 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dba0c": {
   "address": 136165900,
@@ -10495,7 +10937,13 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dba64": {
   "address": 136165988,
@@ -10508,7 +10956,13 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dba80": {
   "address": 136166016,
@@ -10521,7 +10975,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dbaa0": {
   "address": 136166048,
@@ -10534,7 +10994,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dbac0": {
   "address": 136166080,
@@ -10547,7 +11013,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dbae0": {
   "address": 136166112,
@@ -10561,7 +11033,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dbaf8": {
   "address": 136166136,
@@ -10820,7 +11298,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dbff0": {
   "address": 136167408,
@@ -11061,7 +11545,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dc5ec": {
   "address": 136168940,
@@ -11194,7 +11684,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dca48": {
   "address": 136170056,
@@ -11207,7 +11703,13 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dca64": {
   "address": 136170084,
@@ -11233,7 +11735,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dcaa0": {
   "address": 136170144,
@@ -11272,7 +11780,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081dcb14": {
   "address": 136170260,
@@ -12111,7 +12625,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081de260": {
   "address": 136176224,
@@ -12139,7 +12659,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081de284": {
   "address": 136176260,
@@ -12169,7 +12695,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081de2a0": {
   "address": 136176288,
@@ -12301,7 +12833,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081de464": {
   "address": 136176740,
@@ -12314,7 +12852,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081de474": {
   "address": 136176756,
@@ -12505,7 +13049,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081de91c": {
   "address": 136177948,
@@ -13050,7 +13600,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081df604": {
   "address": 136181252,
@@ -13301,7 +13857,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e0b78": {
   "address": 136186744,
@@ -13314,7 +13876,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e0b9c": {
   "address": 136186780,
@@ -13394,7 +13962,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e0cd4": {
   "address": 136187092,
@@ -13491,7 +14065,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e0f5c": {
   "address": 136187740,
@@ -13695,7 +14275,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1200": {
   "address": 136188416,
@@ -13861,7 +14447,13 @@
   "leaf": true,
   "name": null,
   "size": 22,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1d04": {
   "address": 136191236,
@@ -13874,7 +14466,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1d18": {
   "address": 136191256,
@@ -13887,7 +14485,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1d30": {
   "address": 136191280,
@@ -13900,7 +14504,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1d44": {
   "address": 136191300,
@@ -13913,7 +14523,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1d58": {
   "address": 136191320,
@@ -13926,7 +14542,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1d68": {
   "address": 136191336,
@@ -13939,7 +14561,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e1dd0": {
   "address": 136191440,
@@ -14261,7 +14889,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e2b04": {
   "address": 136194820,
@@ -14438,7 +15072,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e2f3c": {
   "address": 136195900,
@@ -14965,7 +15605,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e3b28": {
   "address": 136198952,
@@ -15412,7 +16058,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e4588": {
   "address": 136201608,
@@ -15508,7 +16160,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e46cc": {
   "address": 136201932,
@@ -15594,7 +16252,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e47e8": {
   "address": 136202216,
@@ -15607,7 +16271,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e47f4": {
   "address": 136202228,
@@ -15818,7 +16488,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e4930": {
   "address": 136202544,
@@ -16271,7 +16947,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e4fc8": {
   "address": 136204232,
@@ -17296,7 +17978,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e6258": {
   "address": 136208984,
@@ -18528,7 +19216,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e8ba4": {
   "address": 136219556,
@@ -18558,7 +19252,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e8bf4": {
   "address": 136219636,
@@ -18572,7 +19272,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e8c14": {
   "address": 136219668,
@@ -18585,7 +19291,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e8c34": {
   "address": 136219700,
@@ -19123,7 +19835,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081e98ec": {
   "address": 136222956,
@@ -20405,7 +21123,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ebed0": {
   "address": 136232656,
@@ -21629,7 +22353,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x03FFFFF9)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081ed3b8": {
   "address": 136238008,
@@ -22709,7 +23439,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081efecc": {
   "address": 136249036,
@@ -22737,7 +23473,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081eff00": {
   "address": 136249088,
@@ -22767,7 +23509,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081eff34": {
   "address": 136249140,
@@ -22795,7 +23543,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081eff68": {
   "address": 136249192,
@@ -22823,7 +23577,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081eff9c": {
   "address": 136249244,
@@ -22836,7 +23596,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081effac": {
   "address": 136249260,
@@ -22850,7 +23616,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081effc0": {
   "address": 136249280,
@@ -22863,7 +23635,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081effd4": {
   "address": 136249300,
@@ -22914,7 +23692,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f00a0": {
   "address": 136249504,
@@ -22942,7 +23726,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f00e0": {
   "address": 136249568,
@@ -23326,7 +24116,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 memory-write divergence (win class, unconvicted): case 0: memory writes differ (['win_00000000']) (orig r0=0x0000001C cand r0=0x0000001C)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f0830": {
   "address": 136251440,
@@ -23555,7 +24351,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f0eb8": {
   "address": 136253112,
@@ -23799,7 +24601,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f1870": {
   "address": 136255600,
@@ -24874,7 +25682,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f4784": {
   "address": 136267652,
@@ -24889,7 +25703,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f4798": {
   "address": 136267672,
@@ -24902,7 +25722,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f47a8": {
   "address": 136267688,
@@ -24915,7 +25741,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f4838": {
   "address": 136267832,
@@ -25093,7 +25925,13 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f4d60": {
   "address": 136269152,
@@ -26375,7 +27213,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f6d24": {
   "address": 136277284,
@@ -26388,7 +27232,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f6d34": {
   "address": 136277300,
@@ -26586,7 +27436,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f70f8": {
   "address": 136278264,
@@ -26728,7 +27584,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f7434": {
   "address": 136279092,
@@ -26828,7 +27690,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f75dc": {
   "address": 136279516,
@@ -26841,7 +27709,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f75e8": {
   "address": 136279528,
@@ -26854,7 +27728,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f75f4": {
   "address": 136279540,
@@ -26900,7 +27780,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f7678": {
   "address": 136279672,
@@ -26914,7 +27800,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081f7690": {
   "address": 136279696,
@@ -28670,7 +29562,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fa5d4": {
   "address": 136291796,
@@ -29631,7 +30529,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fbfb8": {
   "address": 136298424,
@@ -29645,7 +30549,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0830F644)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fbfc0": {
   "address": 136298432,
@@ -29659,7 +30569,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x0830F6F8)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fc114": {
   "address": 136298772,
@@ -30029,7 +30945,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fc6c0": {
   "address": 136300224,
@@ -31103,7 +32025,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fd32c": {
   "address": 136303404,
@@ -31116,7 +32044,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fd33c": {
   "address": 136303420,
@@ -31605,7 +32539,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fd96c": {
   "address": 136305004,
@@ -31636,7 +32576,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fd9e4": {
   "address": 136305124,
@@ -31649,7 +32595,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fd9f8": {
   "address": 136305144,
@@ -32157,7 +33109,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x081fe100": {
   "address": 136306944,
@@ -34074,7 +35032,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08202058": {
   "address": 136323160,
@@ -34872,7 +35836,13 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082030dc": {
   "address": 136327388,
@@ -35420,7 +36390,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08203e88": {
   "address": 136330888,
@@ -36524,7 +37500,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x03FFFFF1)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08206b24": {
   "address": 136342308,
@@ -43076,7 +44058,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08212ed0": {
   "address": 136392400,
@@ -43335,7 +44323,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 1 comparable cases completed (31 skipped)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082133b8": {
   "address": 136393656,
@@ -46277,7 +47271,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082193c0": {
   "address": 136418240,
@@ -46528,7 +47528,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08219a7c": {
   "address": 136419964,
@@ -46863,7 +47869,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x142338BC)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0821a1f8": {
   "address": 136421880,
@@ -47413,7 +48425,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0821b310": {
   "address": 136426256,
@@ -47560,7 +48578,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x03FFFFF1)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0821ba70": {
   "address": 136428144,
@@ -49158,7 +50182,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0821edd2": {
   "address": 136441298,
@@ -49171,7 +50201,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0821edf4": {
   "address": 136441332,
@@ -50610,7 +51646,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x142347F1)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08221608": {
   "address": 136451592,
@@ -50834,7 +51876,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08221a58": {
   "address": 136452696,
@@ -50987,7 +52035,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08221b9c": {
   "address": 136453020,
@@ -51615,7 +52669,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x14234FDC)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08222cfc": {
   "address": 136457468,
@@ -52387,7 +53447,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08225e6c": {
   "address": 136470124,
@@ -52402,7 +53468,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08225e78": {
   "address": 136470136,
@@ -52415,7 +53487,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08225e84": {
   "address": 136470148,
@@ -52428,7 +53506,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08225e90": {
   "address": 136470160,
@@ -52441,7 +53525,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08225eb0": {
   "address": 136470192,
@@ -52454,7 +53544,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08225ed0": {
   "address": 136470224,
@@ -53378,7 +54474,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08228d30": {
   "address": 136482096,
@@ -53447,7 +54549,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08228f34": {
   "address": 136482612,
@@ -53460,7 +54568,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08228f4c": {
   "address": 136482636,
@@ -53891,7 +55005,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0822a584": {
   "address": 136488324,
@@ -53959,7 +55079,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0822ad38": {
   "address": 136490296,
@@ -53972,7 +55098,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0822ad44": {
   "address": 136490308,
@@ -54333,7 +55465,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0822b738": {
   "address": 136492856,
@@ -58038,7 +59176,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 1: r1 differs (orig r0=0x0000BB80 cand r0=0x0000BB80)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08235d54": {
   "address": 136535380,
@@ -58532,7 +59676,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823643c": {
   "address": 136537148,
@@ -59731,7 +60881,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082384b8": {
   "address": 136545464,
@@ -60819,7 +61975,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823a480": {
   "address": 136553600,
@@ -61220,7 +62382,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823abf4": {
   "address": 136555508,
@@ -61592,7 +62760,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823bac8": {
   "address": 136559304,
@@ -61962,7 +63136,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823c794": {
   "address": 136562580,
@@ -62448,7 +63628,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823d398": {
   "address": 136565656,
@@ -62688,7 +63874,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823d960": {
   "address": 136567136,
@@ -62701,7 +63893,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x000000FF cand r0=0x000000FF)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823d970": {
   "address": 136567152,
@@ -62863,7 +64061,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823dcf4": {
   "address": 136568052,
@@ -62876,7 +64080,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823dd00": {
   "address": 136568064,
@@ -63264,7 +64474,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823ecc4": {
   "address": 136572100,
@@ -63625,7 +64841,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0823fae0": {
   "address": 136575712,
@@ -65245,7 +66467,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242288": {
   "address": 136585864,
@@ -65258,7 +66486,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242298": {
   "address": 136585880,
@@ -65271,7 +66505,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082422a4": {
   "address": 136585892,
@@ -65284,7 +66524,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082422b0": {
   "address": 136585904,
@@ -65345,7 +66591,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242408": {
   "address": 136586248,
@@ -65452,7 +66704,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242618": {
   "address": 136586776,
@@ -65466,7 +66724,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242624": {
   "address": 136586788,
@@ -65479,7 +66743,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082426fc": {
   "address": 136587004,
@@ -65863,7 +67133,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: no candidate passed generation/probe: no candidate generated (both backends unsupported)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242f8c": {
   "address": 136589196,
@@ -65876,7 +67152,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: no candidate passed generation/probe: no candidate generated (both backends unsupported)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242fa4": {
   "address": 136589220,
@@ -65889,7 +67171,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: no candidate passed generation/probe: no candidate generated (both backends unsupported)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242fbc": {
   "address": 136589244,
@@ -65902,7 +67190,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: no candidate passed generation/probe: no candidate generated (both backends unsupported)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08242fd4": {
   "address": 136589268,
@@ -66501,7 +67795,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423A530)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08243cb8": {
   "address": 136592568,
@@ -66604,7 +67904,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08244020": {
   "address": 136593440,
@@ -66617,7 +67923,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824402c": {
   "address": 136593452,
@@ -66751,7 +68063,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08244350": {
   "address": 136594256,
@@ -66859,7 +68177,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 1: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082444bc": {
   "address": 136594620,
@@ -67863,7 +69187,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08246728": {
   "address": 136603432,
@@ -67920,7 +69250,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08246a14": {
   "address": 136604180,
@@ -67933,7 +69269,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08246a90": {
   "address": 136604304,
@@ -67988,7 +69330,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08246d08": {
   "address": 136604936,
@@ -69476,7 +70824,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423ADF8)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082497f4": {
   "address": 136615924,
@@ -69589,7 +70943,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08249c04": {
   "address": 136616964,
@@ -70138,7 +71498,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824b568": {
   "address": 136623464,
@@ -70352,7 +71718,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824bbde": {
   "address": 136625118,
@@ -70573,7 +71945,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824c8c0": {
   "address": 136628416,
@@ -70586,7 +71964,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423AF10)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824c8c8": {
   "address": 136628424,
@@ -70809,7 +72193,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824d370": {
   "address": 136631152,
@@ -71020,7 +72410,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824daf8": {
   "address": 136633080,
@@ -71468,7 +72864,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824ec74": {
   "address": 136637556,
@@ -71802,7 +73204,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423AFB9)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824f6b0": {
   "address": 136640176,
@@ -72056,7 +73464,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423AFD0)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0824ff04": {
   "address": 136642308,
@@ -73576,7 +74990,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423B00C)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08253240": {
   "address": 136655424,
@@ -73589,7 +75009,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08253258": {
   "address": 136655448,
@@ -73765,7 +75191,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082536f8": {
   "address": 136656632,
@@ -73946,7 +75378,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08253b4c": {
   "address": 136657740,
@@ -73959,7 +75397,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08253b68": {
   "address": 136657768,
@@ -74228,7 +75672,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082547e8": {
   "address": 136660968,
@@ -74461,7 +75911,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08255028": {
   "address": 136663080,
@@ -74643,7 +76099,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08255394": {
   "address": 136663956,
@@ -74656,7 +76118,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082553a4": {
   "address": 136663972,
@@ -75638,7 +77106,13 @@
   "leaf": true,
   "name": null,
   "size": 30,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08256e98": {
   "address": 136670872,
@@ -75651,7 +77125,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08256ea4": {
   "address": 136670884,
@@ -75840,7 +77320,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08257214": {
   "address": 136671764,
@@ -75853,7 +77339,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08257230": {
   "address": 136671792,
@@ -75905,7 +77397,13 @@
   "leaf": true,
   "name": null,
   "size": 24,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08257444": {
   "address": 136672324,
@@ -76180,7 +77678,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082578e0": {
   "address": 136673504,
@@ -76600,7 +78104,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082588ec": {
   "address": 136677612,
@@ -77110,7 +78620,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423B243)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825982c": {
   "address": 136681516,
@@ -78302,7 +79818,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825b2c4": {
   "address": 136688324,
@@ -78357,7 +79879,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825b408": {
   "address": 136688648,
@@ -78894,7 +80422,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825bdc8": {
   "address": 136691144,
@@ -78957,7 +80491,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x1423B29E)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825bec0": {
   "address": 136691392,
@@ -79095,7 +80635,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825c3bc": {
   "address": 136692668,
@@ -79178,7 +80724,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825c494": {
   "address": 136692884,
@@ -79192,7 +80744,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825c4a4": {
   "address": 136692900,
@@ -79312,7 +80870,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825c570": {
   "address": 136693104,
@@ -79494,7 +81058,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825c954": {
   "address": 136694100,
@@ -79749,7 +81319,13 @@
   "leaf": true,
   "name": null,
   "size": 28,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825d050": {
   "address": 136695888,
@@ -80033,7 +81609,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825d514": {
   "address": 136697108,
@@ -80628,7 +82210,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825e958": {
   "address": 136702296,
@@ -80726,7 +82314,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825ea54": {
   "address": 136702548,
@@ -80740,7 +82334,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825ea64": {
   "address": 136702564,
@@ -80769,7 +82369,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825ea90": {
   "address": 136702608,
@@ -80927,7 +82533,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825ed28": {
   "address": 136703272,
@@ -80940,7 +82552,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825ed3c": {
   "address": 136703292,
@@ -81056,7 +82674,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825ef40": {
   "address": 136703808,
@@ -81117,7 +82741,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825efa4": {
   "address": 136703908,
@@ -81177,7 +82807,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825f050": {
   "address": 136704080,
@@ -81237,7 +82873,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0825f0b0": {
   "address": 136704176,
@@ -81941,7 +83583,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826044c": {
   "address": 136709196,
@@ -82582,7 +84230,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082612cc": {
   "address": 136712908,
@@ -82816,7 +84470,13 @@
   "leaf": true,
   "name": null,
   "size": 18,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082617f8": {
   "address": 136714232,
@@ -82830,7 +84490,13 @@
   "leaf": true,
   "name": null,
   "size": 26,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08261890": {
   "address": 136714384,
@@ -82863,7 +84529,13 @@
   "leaf": true,
   "name": null,
   "size": 16,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 non-return register divergence (candidate-wrong class, EK pattern): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08261920": {
   "address": 136714528,
@@ -83451,7 +85123,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082627ac": {
   "address": 136718252,
@@ -83465,7 +85143,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082627b8": {
   "address": 136718264,
@@ -83514,7 +85198,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x14208218)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08262924": {
   "address": 136718628,
@@ -83527,7 +85217,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08262938": {
   "address": 136718648,
@@ -83540,7 +85236,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08262954": {
   "address": 136718676,
@@ -83630,7 +85332,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08262ba4": {
   "address": 136719268,
@@ -83659,7 +85367,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08262c1c": {
   "address": 136719388,
@@ -83672,7 +85386,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x142404BC)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08262c24": {
   "address": 136719396,
@@ -84805,7 +86525,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x14208508)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082651f4": {
   "address": 136729076,
@@ -84914,7 +86640,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x142404F8)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08265348": {
   "address": 136729416,
@@ -84940,7 +86672,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826537c": {
   "address": 136729468,
@@ -84953,7 +86691,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08265388": {
   "address": 136729480,
@@ -86119,7 +87863,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826685c": {
   "address": 136734812,
@@ -86188,7 +87938,13 @@
   "leaf": true,
   "name": null,
   "size": 20,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08266a08": {
   "address": 136735240,
@@ -86263,7 +88019,13 @@
   "leaf": true,
   "name": null,
   "size": 12,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08266bc4": {
   "address": 136735684,
@@ -86321,7 +88083,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08266c20": {
   "address": 136735776,
@@ -86335,7 +88103,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08266c34": {
   "address": 136735796,
@@ -86419,7 +88193,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08266ff0": {
   "address": 136736752,
@@ -86548,7 +88328,13 @@
   "leaf": true,
   "name": null,
   "size": 14,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826720c": {
   "address": 136737292,
@@ -86583,7 +88369,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826756c": {
   "address": 136738156,
@@ -86617,7 +88409,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826774c": {
   "address": 136738636,
@@ -87046,7 +88844,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08268114": {
   "address": 136741140,
@@ -88755,7 +90559,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0826dfcc": {
   "address": 136765388,
@@ -90040,7 +91850,13 @@
   "leaf": true,
   "name": null,
   "size": 4,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm: probe semantic FAIL \u2014 candidate returns an address-like r0 the original does not (returns-value/register-model class): case 0: r0 differs (orig r0=0x00000000 cand r0=0x03FFFFF1)",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08270440": {
   "address": 136774720,
@@ -90054,7 +91870,13 @@
   "leaf": true,
   "name": null,
   "size": 10,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x08270450": {
   "address": 136774736,
@@ -90342,7 +92164,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0827099c": {
   "address": 136776092,
@@ -90355,7 +92183,13 @@
   "leaf": true,
   "name": null,
   "size": 6,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x082709a8": {
   "address": 136776104,
@@ -90593,7 +92427,13 @@
   "leaf": true,
   "name": null,
   "size": 8,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task FP (2026-12-19): STAY asm (coverage adjudication pending): probe C-semantic PASS (32 seeded cases) but the verify_band 128-case + coverage adjudication did not reach this record in the FP window; checkpoint files adjudication-fp-raw-{a,b}.json persist and the run resumes from them",
+   "by": "Task FP",
+   "date": "2026-12-19"
+  }
  },
  "0x0827110c": {
   "address": 136777996,
