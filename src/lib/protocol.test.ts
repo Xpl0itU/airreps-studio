@@ -1928,6 +1928,22 @@ describe("WebBluetoothRaceTransport (Airoha BLE GATT RACE)", () => {
     const presets = getDumpPresetsForDevice(undefined, "152.6.23.41");
     expect(presets.find((p) => p.id === "full-4mb")?.length).toBe(0x00400000);
   });
+
+  it("resolves S82 (AB1563E) and S400 (AB1562U) FlyCC FOTA URLs without falling back to AB1571AM", () => {
+    const s82Urls = getFlyccFotaUrls("31.6.82.8");
+    expect(s82Urls?.project).toBe("S82");
+    expect(s82Urls?.chip).toBe("AB1563E");
+    expect(s82Urls?.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/tws_fota_bin/S82/AB1563E/fota",
+    );
+
+    const s400Urls = getFlyccFotaUrls("130.32.400.117");
+    expect(s400Urls?.project).toBe("S400");
+    expect(s400Urls?.chip).toBe("AB1562U");
+    expect(s400Urls?.manifestUrl).toBe(
+      "http://twsfota.198509.xyz/tws_fota_bin/S400/AB1562U/fota",
+    );
+  });
 });
 
 void RACE_TYPE_RESPONSE;

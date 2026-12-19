@@ -360,6 +360,9 @@ describe("evaluateMaxLayout", () => {
     expect(failed(reading({}, { version: [152, 6, 23, 50] }), "152.6.23.50")).toEqual(["header-identity"]);
     const v = evaluateMaxLayout(reading({}, { version: [152, 6, 23, 50] }), "152.6.23.50", H23_IOS27_CANDIDATE);
     expect(v.ok).toBe(true);
+    const v43 = evaluateMaxLayout(reading({}, { version: [152, 6, 23, 43] }), "152.6.23.43", H23_IOS27_CANDIDATE);
+    expect(v43.ok).toBe(true);
+    expect(evaluateMaxLayout(reading({}, { version: [152, 6, 23, 43] }), "152.6.23.43").ok).toBe(true);
     expect(evaluateMaxLayout(reading(), "152.6.23.41", H23_IOS27_CANDIDATE).ok).toBe(true);
     // The candidate is only for these two versions.
     expect(failed(reading({}, { version: [152, 6, 23, 49] }), "152.6.23.49")).toContain("header-identity");
@@ -466,10 +469,11 @@ describe("who sees the tester path", () => {
     expect(maxTesterTargetFromUrl("?tester=h23-50-ios27")?.id).toBe(H23_IOS27_CANDIDATE.id);
   });
 
-  it("offers the candidate on .41 and .50 units, and the official file on .41 only", () => {
-    for (const v of ["152.6.23.41", "152.6.23.50", "V152.6.23.50"]) {
+  it("offers the candidate on .41, .43 and .50 units, and the official file on .41 and .43 only", () => {
+    for (const v of ["152.6.23.41", "152.6.23.43", "V152.6.23.43", "152.6.23.50", "V152.6.23.50"]) {
       expect(isOfficialMaxOverrideCandidate({ ...base, firmwareVersion: v }, H23_IOS27_CANDIDATE)).toBe(true);
     }
+    expect(isOfficialMaxOverrideCandidate({ ...base, firmwareVersion: "152.6.23.43" })).toBe(true);
     for (const v of ["152.6.23.45", "152.6.23.47", "152.6.23.49", "152.6.23.5", null]) {
       expect(isOfficialMaxOverrideCandidate({ ...base, firmwareVersion: v }, H23_IOS27_CANDIDATE)).toBe(false);
     }

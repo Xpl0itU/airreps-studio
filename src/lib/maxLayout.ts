@@ -387,7 +387,7 @@ export const H23_OFFICIAL_50: OfficialMaxTarget = {
   project: "H23",
   chip: "AB1561M",
   company: "H23_cc pro max",
-  fromVersions: ["152.6.23.41"],
+  fromVersions: ["152.6.23.41", "152.6.23.43"],
   listedSources: ["152.6.23.45", "152.6.23.47", "152.6.23.49"],
   toVersion: "152.6.23.50",
   fileName: H23_50_FILE,
@@ -502,7 +502,7 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
   variant: "ios27-byte",
   testerValue: "h23-50-ios27",
   // A unit already on .50 is the lowest-risk first test: the layout is by definition the one .50 installs.
-  fromVersions: ["152.6.23.41", "152.6.23.50"],
+  fromVersions: ["152.6.23.41", "152.6.23.43", "152.6.23.50"],
   // The vendor does not publish this file, so no version is "listed": the guard always applies.
   listedSources: [],
   fileName: "H23_V152.6.23.50_ios27_tester_fota.bin",
