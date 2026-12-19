@@ -9,6 +9,8 @@ import {
   RACE_TYPE_RESPONSE,
   RaceClient,
   buildRaceFrame,
+  type PeerDestination,
+  type RaceFrame,
 } from "./race";
 import { createZip } from "./zipStore";
 
@@ -210,8 +212,116 @@ export function getDumpPresetsForDevice(
   return DUMP_PRESETS;
 }
 
+export type DumpSide = "left" | "right";
+
+export interface DualCupDumpStep {
+  side: DumpSide;
+  isPartner: boolean;
+  peer?: PeerDestination;
+}
+
+export type DualCupDumpPlan =
+  | { ok: true; steps: DualCupDumpStep[] }
+  | { ok: false; reason: "unknown-side" | "no-selection" }
+  | { ok: false; reason: "missing-partner"; missingSide: DumpSide };
+
+/**
+ * Plan which cup(s) to dump on a dual-chip headset (e.g. H25).
+ * Never guesses Left/Right when the live audio channel probe hasn't confirmed
+ * the connected agent side, and only requires a linked partner when the
+ * opposite cup is selected.
+ */
+export function planDualCupDump(input: {
+  agentSide: DumpSide | null;
+  partnerPeer: PeerDestination | null;
+  dumpLeft: boolean;
+  dumpRight: boolean;
+}): DualCupDumpPlan {
+  if (!input.agentSide) {
+    return { ok: false, reason: "unknown-side" };
+  }
+  const sides: DumpSide[] = [
+    ...(input.dumpLeft ? (["left"] as const) : []),
+    ...(input.dumpRight ? (["right"] as const) : []),
+  ];
+  if (sides.length === 0) {
+    return { ok: false, reason: "no-selection" };
+  }
+  const steps: DualCupDumpStep[] = [];
+  for (const side of sides) {
+    const isPartner = side !== input.agentSide;
+    if (isPartner && !input.partnerPeer) {
+      return { ok: false, reason: "missing-partner", missingSide: side };
+    }
+    steps.push(
+      isPartner && input.partnerPeer
+        ? { side, isPartner: true, peer: input.partnerPeer }
+        : { side, isPartner: false },
+    );
+  }
+  return { ok: true, steps };
+}
+
+/**
+ * Build a side-aware filename for dual-chip H25 dumps using the same
+ * project/chip/version/side tokens as official FOTA packages, while keeping
+ * the `_dump` suffix so a raw flash dump is never mistaken for a FOTA package.
+ */
+export function buildDualCupDumpFilename(input: {
+  fotaCompany?: string | null;
+  fotaModule?: string | null;
+  firmwareVersion?: string | null;
+  side: DumpSide;
+  presetId: string;
+}): string {
+  const company =
+    (input.fotaCompany ?? "H25").replace(/[\\/:*?"<>|]+/g, "").trim() || "H25";
+  const chip =
+    /AB15\d{2}[A-Z0-9]*/i.exec(input.fotaModule ?? "")?.[0]?.toUpperCase() ??
+    "AB1562AE";
+  const version = (input.firmwareVersion ?? "unknown").replace(
+    /[^A-Za-z0-9._-]+/g,
+    "_",
+  );
+  return `${company}_${chip}_${version}_${input.side}_${input.presetId}_dump.bin`;
+}
+
+/**
+ * Validate a `STORAGE_READ_PAGE` (0x0403) reply against the requested storage
+ * type and flash address. Shared by direct and relayed reads so a late reply
+ * for another address or storage type can never be copied into the output.
+ */
+export function matchesStorageReadPageReply(
+  { cmd, type, payload }: Pick<RaceFrame, "cmd" | "type" | "payload">,
+  storageType: number,
+  addr: number,
+): boolean {
+  if (cmd !== RACE_STORAGE_READ_PAGE || type !== RACE_TYPE_RESPONSE) return false;
+  // A previous page can arrive after its timeout, even across a diagnostic
+  // and a later dump. Only copy a page that echoes this exact request.
+  // Some errors return just a status byte. Surface those without copying data.
+  if (payload.length < 8) return payload.length > 0 && payload[0] !== 0;
+  // The request and response differ, and the two chip families lay the
+  // header out differently — both are 8-byte headers with data at 8:
+  // AB157x (capture-proven, docs/boot-region-dossier.md §2.5): pageCount
+  // at byte 2, address LE32 at offset 3, reserved 0x00 at byte 7.
+  // AB1561M (upstream #51): two metadata bytes after storage (byte 2
+  // can be zero), address LE32 at offset 4. Accept either echo; the
+  // exact-length check in dumpFlashRegion still rejects short/long
+  // pages loudly.
+  if (payload[1] !== (storageType & 0xff)) return false;
+  // Over-long replies (multi-page bundles, late replies to an earlier
+  // multi-page request) are not this request's page: ignore them. A
+  // short reply with a matching echo falls through so the exact-length
+  // check rejects it loudly instead of timing out.
+  if (payload[0] === 0 && payload.length > 8 + 256) return false;
+  const respDv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+  return respDv.getUint32(3, true) === addr || respDv.getUint32(4, true) === addr;
+}
+
 /**
  * Read a contiguous flash region using Airoha's read-only `STORAGE_READ_PAGE` (0x0403).
+ * Pass `options.peer` to read the partner chip over the `0x0D01` relay.
  */
 export async function dumpFlashRegion(
   race: RaceClient,
@@ -220,10 +330,15 @@ export async function dumpFlashRegion(
   options: {
     storageType?: number;
     signal?: AbortSignal;
+    /** When set, read the other cup's flash through the 0x0D01 relay. */
+    peer?: PeerDestination;
+    /** Optional side label for error messages (e.g. "left chip", "right chip"). */
+    targetLabel?: string;
     onProgress: (p: DumpProgress) => void;
   },
 ): Promise<Uint8Array> {
   const storageType = options.storageType ?? 0;
+  const pageTimeoutMs = options.peer ? 5000 : 3000;
   const pageCount = Math.ceil(length / 256);
   const out = new Uint8Array(pageCount * 256).fill(0xff);
   const startedAt = Date.now();
@@ -239,32 +354,23 @@ export async function dumpFlashRegion(
     reqPayload[1] = 1; // 1 page
     dv.setUint32(2, addr, true);
 
-    const resp = await race.request(
-      buildRaceFrame(RACE_STORAGE_READ_PAGE, reqPayload),
-      ({ cmd, type, payload }) => {
-        if (cmd !== RACE_STORAGE_READ_PAGE || type !== RACE_TYPE_RESPONSE) return false;
-        // A previous page can arrive after its timeout, even across a diagnostic
-        // and a later dump. Only copy a page that echoes this exact request.
-        // Some errors return just a status byte. Surface those without copying data.
-        if (payload.length < 8) return payload.length > 0 && payload[0] !== 0;
-        // The request and response differ, and the two chip families lay the
-        // header out differently — both are 8-byte headers with data at 8:
-        // AB157x (capture-proven, docs/boot-region-dossier.md §2.5): pageCount
-        // at byte 2, address LE32 at offset 3, reserved 0x00 at byte 7.
-        // AB1561M (upstream #51): two metadata bytes after storage (byte 2
-        // can be zero), address LE32 at offset 4. Accept either echo; the
-        // exact-length check below still rejects short/long pages loudly.
-        if (payload[1] !== reqPayload[0]) return false;
-        // Over-long replies (multi-page bundles, late replies to an earlier
-        // multi-page request) are not this request's page: ignore them. A
-        // short reply with a matching echo falls through so the exact-length
-        // check below rejects it loudly instead of timing out.
-        if (payload[0] === 0 && payload.length > 8 + 256) return false;
-        const respDv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-        return respDv.getUint32(3, true) === addr || respDv.getUint32(4, true) === addr;
-      },
-      3000,
-    );
+    const frame = buildRaceFrame(RACE_STORAGE_READ_PAGE, reqPayload);
+    const matchReply = (f: RaceFrame) =>
+      matchesStorageReadPageReply(f, storageType, addr);
+    const resp = options.peer
+      ? await race.relayRaceFrame(
+          frame,
+          options.peer,
+          RACE_STORAGE_READ_PAGE,
+          RACE_TYPE_RESPONSE,
+          pageTimeoutMs,
+          matchReply,
+        )
+      : await race.request(frame, matchReply, pageTimeoutMs);
+
+    if (options.signal?.aborted) {
+      throw new Error("Firmware dump cancelled.");
+    }
 
     // Response payload: [status(1), storageType(1), pageCount(1), addr(4),
     // reserved(1), data(256)] — an 8-byte header. Real hardware sends one
@@ -283,8 +389,13 @@ export async function dumpFlashRegion(
         status === 0xfd && addr === 0x00400000
           ? " — reached end of 4 MB flash"
           : "";
+      const targetHint = options.targetLabel
+        ? ` on ${options.targetLabel}`
+        : options.peer
+          ? " on other cup"
+          : "";
       throw new Error(
-        `Flash read failed at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
+        `Flash read failed${targetHint} at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
       );
     }
     out.set(resp.payload.subarray(8, 8 + 256), i * 256);
