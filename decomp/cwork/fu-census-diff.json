@@ -1,0 +1,275 @@
+{
+ "band4_total": 5018,
+ "band4": {
+  "confirm_entry": 3048,
+  "inside_larger": 1253,
+  "not_seen": 717,
+  "inside_larger_examples": [
+   {
+    "band4": "0x081cd3e4",
+    "ghidra_entry": "0x81cd36a",
+    "ghidra_size": 176
+   },
+   {
+    "band4": "0x081cfbdc",
+    "ghidra_entry": "0x81cfb5e",
+    "ghidra_size": 28
+   },
+   {
+    "band4": "0x081cfc1c",
+    "ghidra_entry": "0x81cfb5e",
+    "ghidra_size": 28
+   },
+   {
+    "band4": "0x081cfc74",
+    "ghidra_entry": "0x81cfb5e",
+    "ghidra_size": 28
+   },
+   {
+    "band4": "0x081d0ef6",
+    "ghidra_entry": "0x81d0ecc",
+    "ghidra_size": 178
+   },
+   {
+    "band4": "0x081d1c48",
+    "ghidra_entry": "0x81d1040",
+    "ghidra_size": 24
+   },
+   {
+    "band4": "0x081d1d04",
+    "ghidra_entry": "0x81d1040",
+    "ghidra_size": 24
+   },
+   {
+    "band4": "0x081d2030",
+    "ghidra_entry": "0x81d1040",
+    "ghidra_size": 24
+   },
+   {
+    "band4": "0x081d2e68",
+    "ghidra_entry": "0x81d1040",
+    "ghidra_size": 24
+   },
+   {
+    "band4": "0x081d3334",
+    "ghidra_entry": "0x81d1040",
+    "ghidra_size": 24
+   }
+  ],
+  "not_seen_examples": [
+   "0x081cb26c",
+   "0x081cb2d4",
+   "0x081cb500",
+   "0x081cb512",
+   "0x081cb5ca",
+   "0x081cba16",
+   "0x081cbca4",
+   "0x081cbec0",
+   "0x081cbee4",
+   "0x081cbf6c"
+  ]
+ },
+ "data_region": {
+  "ghidra_functions_with_entry_inside": 1,
+  "examples": [
+   {
+    "entry": "0x832ee54",
+    "size": 564,
+    "name": "FUN_0832ee54"
+   }
+  ],
+  "census_rows_dissolved": 372
+ },
+ "ghidra_only_in_app_segment": {
+  "count": 367,
+  "examples": [
+   {
+    "entry": "0x81cb3e8",
+    "size": 230,
+    "name": "FUN_081cb3e8"
+   },
+   {
+    "entry": "0x81d1404",
+    "size": 124,
+    "name": "FUN_081d1404"
+   },
+   {
+    "entry": "0x81d18f4",
+    "size": 252,
+    "name": "FUN_081d18f4"
+   },
+   {
+    "entry": "0x81d1c24",
+    "size": 34,
+    "name": "FUN_081d1c24"
+   },
+   {
+    "entry": "0x81d1d68",
+    "size": 12,
+    "name": "FUN_081d1d68"
+   },
+   {
+    "entry": "0x81d2a0c",
+    "size": 148,
+    "name": "FUN_081d2a0c"
+   },
+   {
+    "entry": "0x81d490e",
+    "size": 2,
+    "name": "FUN_081d490e"
+   },
+   {
+    "entry": "0x81d73da",
+    "size": 4,
+    "name": "FUN_081d73da"
+   },
+   {
+    "entry": "0x81d7560",
+    "size": 10,
+    "name": "FUN_081d7560"
+   },
+   {
+    "entry": "0x81d758c",
+    "size": 16,
+    "name": "FUN_081d758c"
+   },
+   {
+    "entry": "0x81d75a0",
+    "size": 32,
+    "name": "FUN_081d75a0"
+   },
+   {
+    "entry": "0x81d7638",
+    "size": 16,
+    "name": "FUN_081d7638"
+   },
+   {
+    "entry": "0x81d764c",
+    "size": 20,
+    "name": "FUN_081d764c"
+   },
+   {
+    "entry": "0x81d7680",
+    "size": 8,
+    "name": "FUN_081d7680"
+   },
+   {
+    "entry": "0x81d7688",
+    "size": 8,
+    "name": "FUN_081d7688"
+   },
+   {
+    "entry": "0x81d76ac",
+    "size": 108,
+    "name": "FUN_081d76ac"
+   },
+   {
+    "entry": "0x81d8908",
+    "size": 22,
+    "name": "FUN_081d8908"
+   },
+   {
+    "entry": "0x81d92ec",
+    "size": 6,
+    "name": "FUN_081d92ec"
+   },
+   {
+    "entry": "0x81d9b1c",
+    "size": 4,
+    "name": "FUN_081d9b1c"
+   },
+   {
+    "entry": "0x81d9b24",
+    "size": 4,
+    "name": "FUN_081d9b24"
+   }
+  ]
+ },
+ "converted_calibration": {
+  "converted_total": 1803,
+  "ghidra_entry_present": 1283,
+  "extent_exact_agree": 1208,
+  "extent_disagree": 75,
+  "entry_absent_in_ghidra": 520,
+  "disagree_examples": [
+   {
+    "addr": "0x81ca190",
+    "census_size": 12,
+    "ghidra_size": 14
+   },
+   {
+    "addr": "0x81ca424",
+    "census_size": 10,
+    "ghidra_size": 30
+   },
+   {
+    "addr": "0x81ca444",
+    "census_size": 10,
+    "ghidra_size": 34
+   },
+   {
+    "addr": "0x81ca468",
+    "census_size": 30,
+    "ghidra_size": 66
+   },
+   {
+    "addr": "0x81cc090",
+    "census_size": 54,
+    "ghidra_size": 48
+   },
+   {
+    "addr": "0x81cc254",
+    "census_size": 86,
+    "ghidra_size": 78
+   },
+   {
+    "addr": "0x81cd8ec",
+    "census_size": 2030,
+    "ghidra_size": 2000
+   },
+   {
+    "addr": "0x81cfb58",
+    "census_size": 6,
+    "ghidra_size": 22
+   },
+   {
+    "addr": "0x81d4efc",
+    "census_size": 1462,
+    "ghidra_size": 1396
+   },
+   {
+    "addr": "0x81d735c",
+    "census_size": 126,
+    "ghidra_size": 92
+   },
+   {
+    "addr": "0x81da06c",
+    "census_size": 1478,
+    "ghidra_size": 1440
+   },
+   {
+    "addr": "0x81dfb1c",
+    "census_size": 1146,
+    "ghidra_size": 1254
+   },
+   {
+    "addr": "0x81dffe0",
+    "census_size": 1140,
+    "ghidra_size": 1132
+   },
+   {
+    "addr": "0x81e1200",
+    "census_size": 1248,
+    "ghidra_size": 1162
+   },
+   {
+    "addr": "0x81e47e8",
+    "census_size": 12,
+    "ghidra_size": 20
+   }
+  ]
+ },
+ "ghidra_total_functions_all_blocks": 6488,
+ "ghidra_functions_in_app_segment": 6488,
+ "census_rows_total": 11650
+}
