@@ -70945,9 +70945,10 @@
   "size": 172,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count2: r0 differs: unconvicted",
-   "by": "Task FT",
+   "form": "C-semantic",
+   "source": "src/app/0824/app_fn_08246d08.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -107772,8 +107773,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x03fffff1) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -141691,8 +141692,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-one: r0 differs. FW trace note: on all-one the original cycles the arg0-head state byte through its tbb loop (its stores write 2, then 3) and is abstracted out of a nested call with r0 = the arg0 buffer pointer (0x30000100); the candidate's rendered state machine stores 4 at the buffer head \u2014 a value no store in the original writes \u2014 and returns 1 through its epilogue. Render-level divergence localised to the tbb state loop's buffer-head byte and exit path; the other 25 formed cases compare.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -152104,8 +152105,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r0 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-one: r0 differs. FW trace note: on all-one the original touches demand page 0xb0010000, which the candidate never touches; 7 bytes differ in window 0x00000000 (first at +0x0: original 0x9f00003f, candidate 0x9f9752d2) and one byte at 0x04024478 (original 0x06, candidate 0x00). A path divergence on the all-one input only; the remaining formed cases compare.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -152242,8 +152243,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: steering steer-gscalar0x402447c=8: candidate did not return at cap 300000: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input coverage-partial \u2014 formed differential PASS (292 comparable cases, zero failures) but 72/98 blocks unexercised after steering (189 tries): 0x082d74de, 0x082d74f0, 0x082d74f4, 0x082d74fc, 0x082d7502, 0x082d7518, 0x082d7520, 0x082d7524",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -152371,8 +152372,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (34 case(s); first: case all-one: did not return (instruction cap or wild branch)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-one: r0 differs. FW trace note: recursive candidate (self-call bound by the Task FW link fix). On all-one the candidate writes demand pages 0x3b74d000 and 0xb0010000 that the original never touches, and misses the original's writes in the 0x04024470 state block (original stores pointer-valued words there; the candidate leaves the seeded zeros); exit r0 is the original's scratch pointer 0x30003800 vs the candidate's 0x040271f4. Path divergence inside the recursive dispatch, localised to those stores; only the all-one case diverges.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -153111,8 +153112,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count2: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case count2: r4 differs. FW trace note: extent tail: on count2 the original's cbnz at 0x082da8e4 targets 0x082da926, exactly the census span end; the true function continues past the cut, and the state byte at 0x0402447C is written by that exit path (original 0x02; the candidate keeps the seeded 0x03). Under the Task FW link build the in-span candidate is faithful on the base profiles (all-zero and all-one pass); the divergence belongs to the parent function's extent, not to this span's render.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -158335,8 +158336,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input coverage-partial \u2014 formed differential PASS (23 comparable cases, zero failures) but 1/3 blocks unexercised after steering (1 tries): 0x082eb2ec",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -169579,8 +169580,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xdd48e212; r5: entry 0x00000000 -> exit 0xffff8f0b; r6: entry 0x00000000 -> exit 0x0000078e; r7: entry 0x00000000 -> exit 0x78e85851) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -169852,8 +169853,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x03800000) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170042,8 +170043,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x00000030; r6: entry 0x00000000 -> exit 0x00000076; r7: entry 0x00000000 -> exit 0x8c4eda1f) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170253,8 +170254,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x6372536b) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170515,8 +170516,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (9 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x00540000; r5: entry 0x00000000 -> exit 0x00000020; r6: entry 0x00000000 -> exit 0x0428f004) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170643,8 +170644,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x958339cf) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170720,8 +170721,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x00003400; r5: entry 0x00000000 -> exit 0x00004400; r7: entry 0x00000000 -> exit 0x20696e63) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170826,8 +170827,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x00300001; r6: entry 0x00000000 -> exit 0x4b004352) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -170902,8 +170903,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (7 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x000033e9; r6: entry 0x00000000 -> exit 0x204e4920; r7: entry 0x00000000 -> exit 0x2054554f) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171062,8 +171063,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x30004000; r7: entry 0x00000000 -> exit 0x00000004) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171172,8 +171173,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x004c414d) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171264,8 +171265,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x0fdff8e4; r6: entry 0x00000000 -> exit 0x07effc72) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171315,8 +171316,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x1010dfb1; r5: entry 0x00000000 -> exit 0x000033e9) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171405,8 +171406,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x71a76375; r5: entry 0x00000000 -> exit 0xc61e4e32; r6: entry 0x00000000 -> exit 0x30005400) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171557,8 +171558,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (13 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x87b1cdf2) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171633,8 +171634,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-zero: r4 differs. FW trace note: fragment exit-state shape with a frame-value memory component: exit diffs are confined to candidate-restored r4/r5/r7 and SP is equal; the only differing memory words are stack addresses stored into window 0x00000000 at two frame depths (+0x34: original 0x200080b4, candidate 0x20007ca4; +0x48 likewise). Those values are fixed by the parent frame's layout, which a compiled candidate's own frame does not reproduce byte-for-byte.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171913,8 +171914,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r7: entry 0x00000000 -> exit 0x63a440f2) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -171977,8 +171978,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0xed310d78; r7: entry 0x00000000 -> exit 0x60007800) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -172197,8 +172198,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (56 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x60008800) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -172389,8 +172390,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x60007800) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -172484,8 +172485,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xcac3877c; r5: entry 0x00000000 -> exit 0x322e253a; r6: entry 0x00000000 -> exit 0x73726464; r7: entry 0x00000000 -> exit 0x676e6f72) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -172700,8 +172701,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x6961705f) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -172913,8 +172914,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x008c4eda) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -173775,8 +173776,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x82f9fcc0; r5: entry 0x00000000 -> exit 0x00000079; r6: entry 0x00000000 -> exit 0x69735f74) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -173807,8 +173808,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count4: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x4f2d5053; r5: entry 0x00000000 -> exit 0x000820f6; r6: entry 0x00000000 -> exit 0x00000500; r7: entry 0x00000000 -> exit 0x107fb680) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -173877,8 +173878,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xffffd69f; r6: entry 0x00000000 -> exit 0xb52c1f39; r7: entry 0x00000000 -> exit 0x000033e9) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -173928,8 +173929,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0xa542397a; r7: entry 0x00000000 -> exit 0x5093b449) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174184,8 +174185,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r0 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x00005926; r5: entry 0x00000000 -> exit 0x1c33b6e8; r6: entry 0x00000000 -> exit 0x0000614d; r7: entry 0x00000000 -> exit 0x35f38f9c) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174260,9 +174261,10 @@
   "size": 12,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "form": "C-semantic",
+   "source": "src/app/0831/app_fn_08310e84.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174389,8 +174391,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x4c000a43) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174421,8 +174423,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x4e000a65; r7: entry 0x00000000 -> exit 0x8c4eda1f) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174567,8 +174569,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x4556452b) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174700,8 +174702,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (55 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0xcfffc800; r7: entry 0x00000000 -> exit 0xc000e000) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174764,8 +174766,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x60008000) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174832,8 +174834,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x0822f0e1; r5: entry 0x00000000 -> exit 0x60007000; r6: entry 0x00000000 -> exit 0x08230b69) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174851,8 +174853,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x082341a5; r6: entry 0x00000000 -> exit 0x00a133a0) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -174953,8 +174955,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (14 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x07effc72; r5: entry 0x00000000 -> exit 0x00600088) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -175029,8 +175031,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x30005000) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -175297,8 +175299,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r7: entry 0x00000000 -> exit 0x432b5441) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -175685,8 +175687,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (12 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x00000de2; r7: entry 0x00000000 -> exit 0x2508edf9) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -176400,8 +176402,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x0006df1a; r5: entry 0x00000000 -> exit 0x20657414; r6: entry 0x00000000 -> exit 0x0dbe34fb; r7: entry 0x00000000 -> exit 0x877cf840) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -176951,8 +176953,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x32393120) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -178559,8 +178561,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (10 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xa954c15b; r5: entry 0x00000000 -> exit 0x000001fd; r6: entry 0x00000000 -> exit 0x20656874; r7: entry 0x00000000 -> exit 0x2e646e65) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -179475,8 +179477,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x00005290) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -179908,8 +179910,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xd8e2d2d3; r5: entry 0x00000000 -> exit 0x00646f6d) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -179953,8 +179955,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r6: entry 0x00000000 -> exit 0x70757320) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180306,8 +180308,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape with a stack component \u2014 the adjudicated span is a mid-function slice: register diffs are confined to candidate-restored callee-saved registers (r5), memory compares equal, and the original exits with SP 24 bytes below the candidate's \u2014 the slice pushes 6 word(s) it never pops, because its continuation outside the census span owns the frame. A standalone compiled AAPCS candidate cannot express either component. Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180344,8 +180346,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape with a stack component \u2014 the adjudicated span is a mid-function slice: register diffs are confined to candidate-restored callee-saved registers, memory compares equal, and the original exits with SP 16 bytes below the candidate's \u2014 the slice pushes 4 word(s) it never pops, because its continuation outside the census span owns the frame. A standalone compiled AAPCS candidate cannot express either component. Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180386,8 +180388,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x5f726165) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180472,8 +180474,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x60007800; r7: entry 0x00000000 -> exit 0x03020200) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180656,8 +180658,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x00000080) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180861,8 +180863,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x00746365; r6: entry 0x00000000 -> exit 0x656c6261; r7: entry 0x00000000 -> exit 0xe8c6cadc) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect. FW trace note: the span bytes are data decoded as code (repeated 0x0000 halfwords; the original's exit registers hold ASCII fragments of the embedded strings), and the span lies inside the data region [0x08313424, 0x083394e0) dissolved from the census on 2026-12-20. Not a function; no conversion is owed for this span.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -180906,8 +180908,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x000a0d2e) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -181402,8 +181404,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x00000010) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -181771,8 +181773,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r0 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape with a stack component \u2014 the adjudicated span is a mid-function slice: register diffs are confined to candidate-restored callee-saved registers (r4), memory compares equal, and the original exits with SP 4 bytes below the candidate's \u2014 the slice pushes 1 word(s) it never pops, because its continuation outside the census span owns the frame. A standalone compiled AAPCS candidate cannot express either component. Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -182046,8 +182048,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-zero: r4 differs. FW trace note: fragment exit-state shape with a frame-value memory component: exit diffs are r4-r7 (candidate-restored) plus SP, and the differing memory words embed stack-pointer-derived values (e.g. page 0x30012000 +0x42c: original 0x145a59f0, candidate 0x145a59d8) fixed by the parent frame's layout, which a standalone candidate does not reproduce. The span also lies inside the data region [0x08313424, 0x083394e0) dissolved from the census on 2026-12-20.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -182444,8 +182446,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape with a stack component \u2014 the adjudicated span is a mid-function slice: register diffs are confined to candidate-restored callee-saved registers (r4, r7), memory compares equal, and the original exits with SP 4 bytes below the candidate's \u2014 the slice pushes 1 word(s) it never pops, because its continuation outside the census span owns the frame. A standalone compiled AAPCS candidate cannot express either component. Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -183631,8 +183633,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x30003800; r5: entry 0x00000000 -> exit 0x000033e9) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -185537,8 +185539,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xc8c0628d; r5: entry 0x00000000 -> exit 0x00fb2115; r7: entry 0x00000000 -> exit 0x8c4eda1f) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -185575,8 +185577,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x006c646e) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -186105,8 +186107,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0xffffffe0) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -186137,8 +186139,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0xffffffe0) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -189485,8 +189487,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r7: entry 0x00000000 -> exit 0x454e494c) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -189504,8 +189506,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r7: entry 0x00000000 -> exit 0x454e494c) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -189706,8 +189708,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x000033e9; r6: entry 0x00000000 -> exit 0x00320000; r7: entry 0x00000000 -> exit 0x8c4eda1f) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -191199,8 +191201,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (20 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x000033e9; r5: entry 0x00000000 -> exit 0x000033e5; r6: entry 0x00000000 -> exit 0x000033e9) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -194234,8 +194236,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape with a stack component \u2014 the adjudicated span is a mid-function slice: register diffs are confined to candidate-restored callee-saved registers (r5, r7), memory compares equal, and the original exits with SP 28 bytes below the candidate's \u2014 the slice pushes 7 word(s) it never pops, because its continuation outside the census span owns the frame. A standalone compiled AAPCS candidate cannot express either component. Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -194815,8 +194817,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x00000075; r6: entry 0x00000000 -> exit 0x30005000) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -200183,8 +200185,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r5: entry 0x00000000 -> exit 0x03800000; r6: entry 0x00000000 -> exit 0xffffff80) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -200477,8 +200479,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x0000d7a7) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -200595,8 +200597,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0xb8fba9e2) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -200634,8 +200636,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x3cfc5800; r7: entry 0x00000000 -> exit 0x30003c00) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -200774,8 +200776,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence convicted as the fragment exit-state shape \u2014 the adjudicated span is a mid-function slice: the span contains no restoring return (pop {..pc} / bx lr) \u2014 its exits are out-of-span branches or fall-through; under the runner's callee abstraction its exit state carries callee-saved register writes (r4: entry 0x00000000 -> exit 0x0000003d; r7: entry 0x00000000 -> exit 0x0003c000) that a standalone compiled AAPCS candidate cannot express (it restores callee-saved registers to entry at return; the candidate's render is otherwise faithful \u2014 the FT/FW formed cases differ ONLY in those registers). Not convertible standalone; the record belongs to its parent function's extent. Unpromoted by shape, not by candidate defect.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -210031,8 +210033,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-one: r0 differs. FW trace note: recursive candidate (self-call bound by the Task FW link fix). On all-one the candidate returns 0 where the original returns the scratch buffer pointer 0x30003800, and the two sides store different pointer-valued words into the seeded low window (0x00000020/0x00000028) and the 0x04024470 state block. Path divergence inside the recursive dispatch, localised to those stores; only 2 formed cases were comparable.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -211605,8 +211607,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r4 differs: unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-one: r4 differs. FW trace note: fragment exit-state shape (r4-r6 candidate-restored; the original exits with SP 24 bytes below the candidate's \u2014 the slice's frame remainder) plus one content divergence: the low halfword of the status word stored at 0x0402447C (original 0xc001, candidate 0x0003), a flag-composition word whose rendered flag arithmetic for the dispatch-byte comparison packs different condition bits. All other compared memory agrees.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
@@ -211911,8 +211913,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (33 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted",
-   "by": "Task FT",
+   "reason": "Task FW (2026-12-20): STAY asm: formed-input divergence \u2014 state differs after the Task FW fixes: case all-one: r0 differs. FW trace note: recursive candidate (self-call bound by the Task FW link fix). On all-one the candidate writes demand pages 0x3b8f9000 and 0xb0010000 that the original never touches, and the state block at 0x04024478/0x0402447C diverges (original 0x00/0x01c0, candidate 0x06/0x03c0); exit r0 is the original's scratch pointer 0x30003800 vs a seeded value 0x3b36f85e in the candidate. Path divergence inside the recursive dispatch; only 2 formed cases were comparable.",
+   "by": "Task FW",
    "date": "2026-12-20"
   }
  },
