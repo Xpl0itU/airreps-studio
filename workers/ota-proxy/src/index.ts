@@ -103,6 +103,13 @@ const FLYCC_PROJECTS: Readonly<Record<string, FlyccProjectSpec>> = {
     mode: "dual-lr",
     needsFilesystem: false,
   },
+  S82: {
+    project: "S82",
+    chip: "AB1563E",
+    baseDir: "tws_fota_bin",
+    mode: "dual-lr",
+    needsFilesystem: false,
+  },
   S62: {
     project: "S62",
     chip: "AB1563E",
@@ -120,6 +127,13 @@ const FLYCC_PROJECTS: Readonly<Record<string, FlyccProjectSpec>> = {
   H25: {
     project: "H25",
     chip: "AB1562AE",
+    baseDir: "tws_fota_bin",
+    mode: "dual-lr",
+    needsFilesystem: false,
+  },
+  S400: {
+    project: "S400",
+    chip: "AB1562U",
     baseDir: "tws_fota_bin",
     mode: "dual-lr",
     needsFilesystem: false,
