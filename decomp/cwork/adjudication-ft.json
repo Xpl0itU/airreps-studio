@@ -1,0 +1,3940 @@
+{
+ "0x081e83bc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081e83bc__081e83bc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 4 comparable cases completed (28 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 13,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x081e83bc",
+     "0x081e83e8",
+     "0x081e83ec",
+     "0x081e83f0",
+     "0x081e83f6",
+     "0x081e83fa",
+     "0x081e840c",
+     "0x081e8418",
+     "0x081e841c",
+     "0x081e8420",
+     "0x081e8428",
+     "0x081e842c",
+     "0x081e8430"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 6,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 global-state contract \u2014 formed global pokes produced no completing case (global fields whose values must satisfy relations the profile set does not draw)"
+ },
+ "0x08213398": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08213398__08213398.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 1 comparable cases completed (31 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 11,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0821/app_fn_08213398.c"
+ },
+ "0x082133b8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082133b8__082133b8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 5 comparable cases completed (27 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 9,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0821/app_fn_082133b8.c"
+ },
+ "0x0821ed3a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0821ed3a__0821ed3a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 2,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0821ed3a",
+     "0x0821ed6e"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 no pointer-argument or global input structure derived \u2014 the contract is not buffer-formed (scalar/state-machine shape the seeder cannot prime)"
+ },
+ "0x0821f196": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0821f196__0821f196.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 2,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0821f196",
+     "0x0821f1da"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x082357f0": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082357f0__082357f0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 6)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 112,
+    "fail_detail": null,
+    "blocks_total": 7,
+    "blocks_covered": 6,
+    "blocks_uncovered": [
+     "0x08235806"
+    ],
+    "steering_tries": 9,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 3,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input coverage-partial \u2014 formed differential PASS (112 comparable cases, zero failures) but 1/7 blocks unexercised after steering (9 tries): 0x08235806"
+ },
+ "0x082363f6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082363f6__082363f6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x082363f6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 no pointer-argument or global input structure derived \u2014 the contract is not buffer-formed (scalar/state-machine shape the seeder cannot prime)"
+ },
+ "0x08246d08": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08246d08__08246d08.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case count2: r0 differs",
+    "blocks_total": 11,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08246d08",
+     "0x08246d24",
+     "0x08246d34",
+     "0x08246d3a",
+     "0x08246d3e",
+     "0x08246d7e",
+     "0x08246d86",
+     "0x08246d8a",
+     "0x08246da0",
+     "0x08246daa",
+     "0x08246db0"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 1,
+    "n_globals": 9,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count2: r0 differs: unconvicted"
+ },
+ "0x08284142": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08284142__08284142.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 13)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 29,
+    "fail_detail": null,
+    "blocks_total": 9,
+    "blocks_covered": 9,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0828/app_fn_08284142.c"
+ },
+ "0x08286c2c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08286c2c__08286c2c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000008 cand r0=0x00000008)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08286c2c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x082beafc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082beafc__082beafc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch))",
+    "blocks_total": 9,
+    "blocks_covered": 4,
+    "blocks_uncovered": [
+     "0x082beb18",
+     "0x082beb24",
+     "0x082beb32",
+     "0x082beb44",
+     "0x082beb56"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 1,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted"
+ },
+ "0x082d16cc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082d16cc__082d16cc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": null,
+    "blocks_total": 11,
+    "blocks_covered": 8,
+    "blocks_uncovered": [
+     "0x082d16f4",
+     "0x082d16f8",
+     "0x082d1700"
+    ],
+    "steering_tries": 9,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 3,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input thin \u2014 only 1 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 8/11"
+ },
+ "0x082d2ffc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082d2ffc__082d2ffc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 11,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x082d2ffc",
+     "0x082d300a",
+     "0x082d300e",
+     "0x082d3010",
+     "0x082d3012",
+     "0x082d3016",
+     "0x082d301a",
+     "0x082d3020",
+     "0x082d3024",
+     "0x082d3028",
+     "0x082d302e"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x082d60e8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082d60e8__082d60e8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": "case all-one: r0 differs",
+    "blocks_total": 25,
+    "blocks_covered": 2,
+    "blocks_uncovered": [
+     "0x082d60fc",
+     "0x082d610e",
+     "0x082d6134",
+     "0x082d6146",
+     "0x082d616e",
+     "0x082d6176",
+     "0x082d6182",
+     "0x082d6188",
+     "0x082d61ae",
+     "0x082d61b4",
+     "0x082d61b8",
+     "0x082d61e4",
+     "0x082d6210",
+     "0x082d6218",
+     "0x082d622a",
+     "0x082d6276",
+     "0x082d6288",
+     "0x082d628e",
+     "0x082d62a2",
+     "0x082d62b4",
+     "0x082d62c8",
+     "0x082d62d2",
+     "0x082d62da"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 30,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r0 differs: unconvicted"
+ },
+ "0x082d71fc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082d71fc__082d71fc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 1)",
+  "size_correction": {
+   "census_span": 796,
+   "adjudicated_span": 2494,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 109,
+    "fail_detail": "steering steer-gscalar0x402447c=8: candidate did not return at cap 300000",
+    "blocks_total": 98,
+    "blocks_covered": 20,
+    "blocks_uncovered": [
+     "0x082d74de",
+     "0x082d74f0",
+     "0x082d74f4",
+     "0x082d74fc",
+     "0x082d7502",
+     "0x082d7518",
+     "0x082d7520",
+     "0x082d7524",
+     "0x082d7530",
+     "0x082d7536",
+     "0x082d7544",
+     "0x082d754c",
+     "0x082d755a",
+     "0x082d756a",
+     "0x082d7588",
+     "0x082d7592",
+     "0x082d759a",
+     "0x082d75a0",
+     "0x082d75a2",
+     "0x082d75a6",
+     "0x082d75b4",
+     "0x082d75b8",
+     "0x082d75bc",
+     "0x082d75c4",
+     "0x082d75cc",
+     "0x082d75f6",
+     "0x082d7624",
+     "0x082d763a",
+     "0x082d7648",
+     "0x082d7650",
+     "0x082d765c",
+     "0x082d7680",
+     "0x082d76a4",
+     "0x082d76b2",
+     "0x082d76d0",
+     "0x082d76e4",
+     "0x082d76ea",
+     "0x082d7728",
+     "0x082d7730",
+     "0x082d7744",
+     "0x082d777c",
+     "0x082d7780",
+     "0x082d7788",
+     "0x082d779e",
+     "0x082d77a6",
+     "0x082d77ac",
+     "0x082d77b6",
+     "0x082d77be",
+     "0x082d77cc",
+     "0x082d77d0",
+     "0x082d77d2",
+     "0x082d77e6",
+     "0x082d780e",
+     "0x082d786e",
+     "0x082d7884",
+     "0x082d7894",
+     "0x082d78ea",
+     "0x082d7920",
+     "0x082d7932",
+     "0x082d793c",
+     "0x082d7960",
+     "0x082d7982",
+     "0x082d79ac",
+     "0x082d79de",
+     "0x082d79fc",
+     "0x082d7a10",
+     "0x082d7ae0",
+     "0x082d7af4",
+     "0x082d7af8",
+     "0x082d7b34",
+     "0x082d7b3a",
+     "0x082d7b48",
+     "0x082d7b5c",
+     "0x082d7b88",
+     "0x082d7b8c",
+     "0x082d7b94",
+     "0x082d7bae",
+     "0x082d7bb2"
+    ],
+    "steering_tries": 8,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 102,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: steering steer-gscalar0x402447c=8: candidate did not return at cap 300000: unconvicted"
+ },
+ "0x082d7d80": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082d7d80__082d7d80.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 1)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (34 case(s); first: case all-one: did not return (instruction cap or wild branch))",
+    "blocks_total": 9,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x082d7d80",
+     "0x082d7d90",
+     "0x082d7daa",
+     "0x082d7db0",
+     "0x082d7dbe",
+     "0x082d7dc6",
+     "0x082d7dce",
+     "0x082d7dd2",
+     "0x082d7dd6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 3,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (34 case(s); first: case all-one: did not return (instruction cap or wild branch)): unconvicted"
+ },
+ "0x082da798": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082da798__082da798.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 2,
+    "fail_detail": "case count2: r4 differs",
+    "blocks_total": 21,
+    "blocks_covered": 2,
+    "blocks_uncovered": [
+     "0x082da7b2",
+     "0x082da7be",
+     "0x082da7f8",
+     "0x082da7fe",
+     "0x082da81a",
+     "0x082da828",
+     "0x082da834",
+     "0x082da854",
+     "0x082da870",
+     "0x082da876",
+     "0x082da87c",
+     "0x082da89a",
+     "0x082da8a2",
+     "0x082da8de",
+     "0x082da8e6",
+     "0x082da90e",
+     "0x082da916",
+     "0x082da91a",
+     "0x082da91c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 7,
+    "n_fields": 4,
+    "n_globals": 16,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count2: r4 differs: unconvicted"
+ },
+ "0x082eb0cc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082eb0cc__082eb0cc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 2,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x082eb0cc",
+     "0x082eb1fe"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 1,
+    "n_globals": 5,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x082eb2c4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082eb2c4__082eb2c4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 3,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x082eb2c4",
+     "0x082eb2ce",
+     "0x082eb2ec"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x082eb780": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082eb780__082eb780.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 17,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x082eb780",
+     "0x082eb79c",
+     "0x082eb7ba",
+     "0x082eb7d0",
+     "0x082eb7d4",
+     "0x082eb7da",
+     "0x082eb7ea",
+     "0x082eb7f6",
+     "0x082eb7fc",
+     "0x082eb800",
+     "0x082eb810",
+     "0x082eb816",
+     "0x082eb81e",
+     "0x082eb908",
+     "0x082eb90a",
+     "0x082eb912",
+     "0x082eb926"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 5,
+    "n_fields": 3,
+    "n_globals": 16,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x082f3290": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082f3290__082f3290.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 57,
+    "fail_detail": null,
+    "blocks_total": 10,
+    "blocks_covered": 8,
+    "blocks_uncovered": [
+     "0x082f32b0",
+     "0x082f32b8"
+    ],
+    "steering_tries": 14,
+    "n_accesses": 7,
+    "n_fields": 5,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input coverage-partial \u2014 formed differential PASS (57 comparable cases, zero failures) but 2/10 blocks unexercised after steering (14 tries): 0x082f32b0, 0x082f32b8"
+ },
+ "0x08307e10": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08307e10__08307e10.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 2,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08307e10",
+     "0x08307e38"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x0830a890": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830a890__0830a890.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory read (UC_ERR_READ_UNMAPPED) where original completed (case 2)",
+  "size_correction": {
+   "census_span": 276,
+   "adjudicated_span": 436,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830a890"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 9,
+    "n_fields": 3,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x0830afbc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830afbc__0830afbc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 3536,
+   "adjudicated_span": 58,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830afbc"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830bdee": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830bdee__0830bdee.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 598,
+   "adjudicated_span": 294,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 3,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830bdee",
+     "0x0830be2a",
+     "0x0830be74"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 1,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x0830c47c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830c47c__0830c47c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x0000002D cand r0=0x0000002D)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830c47c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x0830e23a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e23a__0830e23a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 278,
+   "adjudicated_span": 186,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (9 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e23a"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 12,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (9 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830e34c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e34c__0830e34c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x000000E6 cand r0=0x000000E6)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 7,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x0830e412": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e412__0830e412.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory read (UC_ERR_READ_UNMAPPED) where original completed (case 1)",
+  "size_correction": {
+   "census_span": 118,
+   "adjudicated_span": 116,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-one: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e412"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 8,
+    "n_fields": 3,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r4 differs: unconvicted"
+ },
+ "0x0830e53c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e53c__0830e53c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 1)",
+  "size_correction": {
+   "census_span": 364,
+   "adjudicated_span": 158,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e53c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x0830e5da": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e5da__0830e5da.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 206,
+   "adjudicated_span": 114,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e5da"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 8,
+    "n_fields": 1,
+    "n_globals": 4,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830e68e": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e68e__0830e68e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 198,
+   "adjudicated_span": 62,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (7 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e68e"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 8,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (7 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830e78c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e78c__0830e78c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 1)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e78c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x0830e830": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e830__0830e830.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x000000AE cand r0=0x000000AE)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e830"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x0830e876": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e876__0830e876.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e876"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x0830e9e2": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e9e2__0830e9e2.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 118,
+   "adjudicated_span": 42,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830e9e2"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830eac2": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830eac2__0830eac2.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 982,
+   "adjudicated_span": 290,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830eac2"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 18,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830ebe4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830ebe4__0830ebe4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 2)",
+  "size_correction": {
+   "census_span": 692,
+   "adjudicated_span": 116,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830ebe4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x0830ec92": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830ec92__0830ec92.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 518,
+   "adjudicated_span": 72,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (13 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830ec92"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (13 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830ee80": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830ee80__0830ee80.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 352,
+   "adjudicated_span": 56,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830ee80"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 0,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830f5de": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f5de__0830f5de.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 106,
+   "adjudicated_span": 52,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830f5de"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 8,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830f63c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f63c__0830f63c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0xB4C435E0 cand r0=0xB4C435E0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830f63c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x0830f844": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f844__0830f844.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 194,
+   "adjudicated_span": 34,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (56 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830f844"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (56 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830f8ec": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f8ec__0830f8ec.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x000000E8 cand r0=0x000000E8)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x0830fa42": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fa42__0830fa42.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 334,
+   "adjudicated_span": 116,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830fa42"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 6,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0830fb64": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fb64__0830fb64.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 68,
+   "adjudicated_span": 64,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830fb64"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 2,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x0830fba4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fba4__0830fba4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x0000005A cand r0=0x0000005A)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830fba4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x0830fd1c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fd1c__0830fd1c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 328,
+   "adjudicated_span": 50,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0830fd1c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08310770": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310770__08310770.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 76,
+   "adjudicated_span": 34,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08310770"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08310792": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310792__08310792.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 42,
+   "adjudicated_span": 154,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case count4: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08310792"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 13,
+    "n_fields": 3,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count4: r4 differs: unconvicted"
+ },
+ "0x0831087e": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831087e__0831087e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 162,
+   "adjudicated_span": 80,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831087e"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x083108fa": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083108fa__083108fa.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083108fa"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08310cb2": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310cb2__08310cb2.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory read (UC_ERR_READ_UNMAPPED) where original completed (case 2)",
+  "size_correction": {
+   "census_span": 2050,
+   "adjudicated_span": 172,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r0 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08310cb2"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 8,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r0 differs: unconvicted"
+ },
+ "0x08310e84": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310e84__08310e84.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 140,
+   "adjudicated_span": 12,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08310e84"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08310f14": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310f14__08310f14.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x000000BA cand r0=0x00000015)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08310f14"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x08310f20": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310f20__08310f20.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x0000003C cand r0=0x0000003C)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08310f20"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x0831170c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831170c__0831170c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x000000EE cand r0=0x000000EE)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831170c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x08311766": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311766__08311766.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 126,
+   "adjudicated_span": 62,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (55 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08311766"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 11,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (55 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x083117c6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083117c6__083117c6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083117c6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x08311820": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311820__08311820.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08311820"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x0831183a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831183a__0831183a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831183a"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x08311b40": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311b40__08311b40.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 364,
+   "adjudicated_span": 70,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (14 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08311b40"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (14 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08311bd8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311bd8__08311bd8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08311bd8"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 11,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08311d18": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311d18__08311d18.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: memory writes differ (['win_00000000']) (orig r0=0x00000039 cand r0=0x00000039)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 35,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0831/app_fn_08311d18.c"
+ },
+ "0x08311f04": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311f04__08311f04.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r7 differs (orig r0=0x0000009A cand r0=0x0000009A)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r7 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08311f04"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted"
+ },
+ "0x083127e8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083127e8__083127e8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 1)",
+  "size_correction": {
+   "census_span": 288,
+   "adjudicated_span": 262,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (12 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083127e8"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 8,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (12 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08312df6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08312df6__08312df6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "size_correction": {
+   "census_span": 262,
+   "adjudicated_span": 120,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08312df6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 9,
+    "n_fields": 3,
+    "n_globals": 3,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x08312e92": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08312e92__08312e92.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 142,
+   "adjudicated_span": 72,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08312e92"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x08312f06": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08312f06__08312f06.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 338,
+   "adjudicated_span": 106,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08312f06"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 2,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x083132d8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083132d8__083132d8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x000000DC cand r0=0x000000DC)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083132d8"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x08313302": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08313302__08313302.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 110,
+   "adjudicated_span": 68,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08313302"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x08313ca6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08313ca6__08313ca6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "size_correction": {
+   "census_span": 110,
+   "adjudicated_span": 548,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08313ca6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 0,
+    "n_globals": 8,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x083142c6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083142c6__083142c6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 2)",
+  "size_correction": {
+   "census_span": 126,
+   "adjudicated_span": 106,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (10 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083142c6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 5,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (10 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08314ed0": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08314ed0__08314ed0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08314ed0"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x083153f0": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083153f0__083153f0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 68,
+   "adjudicated_span": 52,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083153f0"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08315430": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08315430__08315430.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x000000CD cand r0=0x000000CD)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r6 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08315430"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted"
+ },
+ "0x083159d4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083159d4__083159d4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083159d4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x08315b08": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08315b08__08315b08.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 5,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08315b08",
+     "0x08315b12",
+     "0x08315b14",
+     "0x08315b26",
+     "0x08315b2e"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08315da4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08315da4__08315da4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000027 cand r0=0x00000027)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08315da4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x08315e2c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08315e2c__08315e2c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x4C4F4300 cand r0=0x4C4F4300)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08315e2c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x083167d4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083167d4__083167d4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083167d4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x0831702e": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831702e__0831702e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 58,
+   "adjudicated_span": 56,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831702e"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08317074": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08317074__08317074.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x45525F44 cand r0=0x45525F44)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08317074"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x08317798": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08317798__08317798.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x0000005E cand r0=0x0000005E)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08317798"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x083177a8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083177a8__083177a8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r7 differs (orig r0=0x2C59454B cand r0=0x2C59454B)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 28,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0831/app_fn_083177a8.c"
+ },
+ "0x083179da": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083179da__083179da.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 28,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0831/app_fn_083179da.c"
+ },
+ "0x0831802e": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831802e__0831802e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: memory writes differ (['win_00000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 28,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0831/app_fn_0831802e.c"
+ },
+ "0x0831828a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831828a__0831828a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x08318290 cand r0=0xFEFE0831)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r0 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831828a"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r0 differs: unconvicted"
+ },
+ "0x0831951a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831951a__0831951a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831951a",
+     "0x0831951e",
+     "0x08319520",
+     "0x0831952a"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x08319dc6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08319dc6__08319dc6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 5,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08319dc6",
+     "0x08319de0",
+     "0x08319dec",
+     "0x08319df2",
+     "0x08319df4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0831d23a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831d23a__0831d23a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x000000D1 cand r0=0x000000D1)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 4,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0831d23a",
+     "0x0831d244",
+     "0x0831d246",
+     "0x0831d248"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x083222d6": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083222d6__083222d6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083222d6"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832a2f0": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a2f0__0832a2f0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 72,
+   "adjudicated_span": 108,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832a2f0"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832a35c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a35c__0832a35c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832a35c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832a7b2": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a7b2__0832a7b2.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 122,
+   "adjudicated_span": 34,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832a7b2"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 1,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832a7d4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a7d4__0832a7d4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 88,
+   "adjudicated_span": 56,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832a7d4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 4,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832bc00": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832bc00__0832bc00.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x00000017 cand r0=0x00000017)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r7 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832bc00"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted"
+ },
+ "0x0832bc30": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832bc30__0832bc30.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r6 differs (orig r0=0x00000053 cand r0=0x00000053)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r7 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832bc30"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted"
+ },
+ "0x0832c08c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832c08c__0832c08c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832c08c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832d566": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832d566__0832d566.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (20 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832d566"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (20 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0832e742": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832e742__0832e742.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 74,
+   "adjudicated_span": 54,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832e742"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 3,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 global-state contract \u2014 formed global pokes produced no completing case (global fields whose values must satisfy relations the profile set does not draw)"
+ },
+ "0x0832ffa0": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832ffa0__0832ffa0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x0832ffa0"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 1,
+    "n_globals": 2,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy"
+ },
+ "0x083342f8": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083342f8__083342f8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083342f8"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x083381a0": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083381a0__083381a0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083381a0",
+     "0x083381e6",
+     "0x08338216"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 1,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw"
+ },
+ "0x083386fc": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083386fc__083386fc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "size_correction": {
+   "census_span": 64,
+   "adjudicated_span": 62,
+   "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FR extent adjudication (gen_band recursive descent) and used by this proof"
+  },
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x083386fc"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 2,
+    "n_globals": 4,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x0833a51c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0833a51c__0833a51c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 5 comparable cases completed (27 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 11,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0833/app_fn_0833a51c.c"
+ },
+ "0x0833a540": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0833a540__0833a540.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 5 comparable cases completed (27 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 11,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 1,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0833/app_fn_0833a540.c"
+ },
+ "0x08340248": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08340248__08340248.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x00000100 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r5 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08340248"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted"
+ },
+ "0x08340d12": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08340d12__08340d12.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08340d12"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 5,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted"
+ },
+ "0x08341662": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08341662__08341662.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00270000 cand r0=0x00270000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08341662"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x0834168a": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0834168a__0834168a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x000000E4 cand r0=0x00000000)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 35,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0834/app_fn_0834168a.c"
+ },
+ "0x08341696": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08341696__08341696.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000027 cand r0=0x00000027)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08341696"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x08341c6c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08341c6c__08341c6c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x0000005F cand r0=0x0000005F)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 0,
+    "fail_detail": "case all-zero: r4 differs",
+    "blocks_total": 1,
+    "blocks_covered": 0,
+    "blocks_uncovered": [
+     "0x08341c6c"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted"
+ },
+ "0x08343eb4": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08343eb4__08343eb4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 1 comparable cases completed (31 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input thin \u2014 only 1 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 8/8"
+ },
+ "0x08343f3c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08343f3c__08343f3c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 4 comparable cases completed (28 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 12,
+    "fail_detail": null,
+    "blocks_total": 5,
+    "blocks_covered": 5,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0834/app_fn_08343f3c.c"
+ },
+ "0x08356838": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08356838__08356838.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 1)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 46,
+    "fail_detail": null,
+    "blocks_total": 17,
+    "blocks_covered": 9,
+    "blocks_uncovered": [
+     "0x08356872",
+     "0x08356882",
+     "0x0835688a",
+     "0x083568ca",
+     "0x083568ee",
+     "0x083569ba",
+     "0x083569bc",
+     "0x083569c0"
+    ],
+    "steering_tries": 18,
+    "n_accesses": 3,
+    "n_fields": 1,
+    "n_globals": 25,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input coverage-partial \u2014 formed differential PASS (46 comparable cases, zero failures) but 8/17 blocks unexercised after steering (18 tries): 0x08356872, 0x08356882, 0x0835688a, 0x083568ca, 0x083568ee, 0x083569ba, 0x083569bc, 0x083569c0"
+ },
+ "0x08357338": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08357338__08357338.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch))",
+    "blocks_total": 12,
+    "blocks_covered": 2,
+    "blocks_uncovered": [
+     "0x0835734e",
+     "0x0835735e",
+     "0x0835736c",
+     "0x08357380",
+     "0x08357388",
+     "0x08357422",
+     "0x08357428",
+     "0x0835742c",
+     "0x0835744e",
+     "0x08357462"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 12,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted"
+ },
+ "0x08359f4c": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08359f4c__08359f4c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 14)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 35,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 3,
+    "blocks_uncovered": [
+     "0x08359f98",
+     "0x08359fa6",
+     "0x08359fde"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 9,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input coverage-partial \u2014 formed differential PASS (35 comparable cases, zero failures) but 3/6 blocks unexercised after steering (0 tries): 0x08359f98, 0x08359fa6, 0x08359fde"
+ },
+ "0x0835af40": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0835af40__0835af40.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 1 comparable cases completed (31 skipped)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 6,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 4,
+    "blocks_uncovered": [],
+    "steering_tries": 0,
+    "n_accesses": 2,
+    "n_fields": 0,
+    "n_globals": 0,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    }
+   }
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed-input)",
+  "source": "src/app/0835/app_fn_0835af40.c"
+ },
+ "0x0835bd90": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0835bd90__0835bd90.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 2,
+    "fail_detail": "case all-one: r4 differs",
+    "blocks_total": 8,
+    "blocks_covered": 3,
+    "blocks_uncovered": [
+     "0x0835bda0",
+     "0x0835bda8",
+     "0x0835bdc4",
+     "0x0835bdce",
+     "0x0835bdd4"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 8,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r4 differs: unconvicted"
+ },
+ "0x0835d598": {
+  "task": "FT",
+  "band": "4-formed",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0835d598__0835d598.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 3)",
+  "verify": {
+   "formed": {
+    "comparable_cases": 1,
+    "fail_detail": "candidate did not return at cap 300000 where the original completed (33 case(s); first: case all-zero: did not return (instruction cap or wild branch))",
+    "blocks_total": 24,
+    "blocks_covered": 2,
+    "blocks_uncovered": [
+     "0x0835d5c4",
+     "0x0835d5d6",
+     "0x0835d5f6",
+     "0x0835d5fe",
+     "0x0835d614",
+     "0x0835d618",
+     "0x0835d620",
+     "0x0835d62a",
+     "0x0835d636",
+     "0x0835d656",
+     "0x0835d676",
+     "0x0835d682",
+     "0x0835d696",
+     "0x0835d69a",
+     "0x0835d6a8",
+     "0x0835d6b4",
+     "0x0835d6f4",
+     "0x0835d6fa",
+     "0x0835d708",
+     "0x0835d70c",
+     "0x0835d714",
+     "0x0835d764"
+    ],
+    "steering_tries": 0,
+    "n_accesses": 0,
+    "n_fields": 0,
+    "n_globals": 21,
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    }
+   }
+  },
+  "verdict": "STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (33 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted"
+ }
+}

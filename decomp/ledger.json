@@ -19792,8 +19792,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 global-state contract \u2014 formed global pokes produced no completing case (global fields whose values must satisfy relations the profile set does not draw)",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -45455,9 +45455,10 @@
   "size": 28,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0821/app_fn_08213398.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -45474,9 +45475,10 @@
   "size": 32,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "form": "C-semantic",
+   "source": "src/app/0821/app_fn_082133b8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -51344,8 +51346,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 no pointer-argument or global input structure derived \u2014 the contract is not buffer-formed (scalar/state-machine shape the seeder cannot prime)",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -51599,8 +51601,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -59834,8 +59836,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input coverage-partial \u2014 formed differential PASS (112 comparable cases, zero failures) but 1/7 blocks unexercised after steering (9 tries): 0x08235806",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -61060,8 +61062,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 no pointer-argument or global input structure derived \u2014 the contract is not buffer-formed (scalar/state-machine shape the seeder cannot prime)",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -70944,8 +70946,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count2: r0 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -106512,9 +106514,10 @@
   "size": 40,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "form": "C-semantic",
+   "source": "src/app/0828/app_fn_08284142.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -107769,8 +107772,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -141688,8 +141691,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -148434,8 +148437,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input thin \u2014 only 1 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 8/11",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -149704,8 +149707,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -152101,8 +152104,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r0 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -152239,8 +152242,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: steering steer-gscalar0x402447c=8: candidate did not return at cap 300000: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -152368,8 +152371,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (34 case(s); first: case all-one: did not return (instruction cap or wild branch)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -153108,8 +153111,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count2: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -158200,8 +158203,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -158332,8 +158335,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -158591,8 +158594,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -159601,8 +159604,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input coverage-partial \u2014 formed differential PASS (57 comparable cases, zero failures) but 2/10 blocks unexercised after steering (14 tries): 0x082f32b0, 0x082f32b8",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -164241,8 +164244,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -169576,8 +169579,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -169849,8 +169852,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170039,8 +170042,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170250,8 +170253,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170512,8 +170515,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (9 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170640,8 +170643,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170717,8 +170720,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170785,8 +170788,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170823,8 +170826,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -170899,8 +170902,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (7 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171059,8 +171062,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171169,8 +171172,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171261,8 +171264,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171312,8 +171315,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171402,8 +171405,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171440,8 +171443,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171554,8 +171557,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (13 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171630,8 +171633,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171910,8 +171913,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -171974,8 +171977,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -172194,8 +172197,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (56 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -172386,8 +172389,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -172481,8 +172484,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -172665,8 +172668,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -172697,8 +172700,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -172910,8 +172913,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -173772,8 +173775,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (15 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -173804,8 +173807,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case count4: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -173874,8 +173877,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -173925,8 +173928,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174181,8 +174184,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r0 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174258,8 +174261,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174386,8 +174389,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174418,8 +174421,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174564,8 +174567,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174697,8 +174700,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (55 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174761,8 +174764,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174829,8 +174832,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174848,8 +174851,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -174950,8 +174953,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (14 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -175026,8 +175029,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -175076,9 +175079,10 @@
   "size": 4,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0831/app_fn_08311d18.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -175293,8 +175297,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -175681,8 +175685,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (12 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -176206,8 +176210,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -176282,8 +176286,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -176396,8 +176400,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -176947,8 +176951,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -176985,8 +176989,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -178208,8 +178212,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -178555,8 +178559,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (10 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -179471,8 +179475,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -179904,8 +179908,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -179949,8 +179953,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r6 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180302,8 +180306,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180340,8 +180344,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180382,8 +180386,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180468,8 +180472,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180652,8 +180656,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180857,8 +180861,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -180902,8 +180906,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -181398,8 +181402,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -181416,9 +181420,10 @@
   "size": 4,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0831/app_fn_083177a8.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -181590,9 +181595,10 @@
   "size": 10,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0831/app_fn_083179da.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -181712,9 +181718,10 @@
   "size": 12,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0831/app_fn_0831802e.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -181764,8 +181771,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r0 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -181962,8 +181969,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -182039,8 +182046,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -182437,8 +182444,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -183624,8 +183631,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (27 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -185530,8 +185537,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -185568,8 +185575,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -186098,8 +186105,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -186130,8 +186137,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -189478,8 +189485,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -189497,8 +189504,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r7 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -189699,8 +189706,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -191192,8 +191199,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (20 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -192546,8 +192553,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 global-state contract \u2014 formed global pokes produced no completing case (global fields whose values must satisfy relations the profile set does not draw)",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -193521,8 +193528,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 dynamic-offset array walk \u2014 register-indexed accesses whose formed extents the seeder's profiles do not satisfy",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -194227,8 +194234,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (22 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -194731,8 +194738,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input no-comparable \u2014 formed variants produced no completing case \u2014 sentinel/length relation the profile set does not draw",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -194808,8 +194815,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -195556,9 +195563,10 @@
   "size": 26,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0833/app_fn_0833a51c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -195575,9 +195583,10 @@
   "size": 26,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0833/app_fn_0833a540.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -200174,8 +200183,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r5 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -200468,8 +200477,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (21 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -200586,8 +200595,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -200604,9 +200613,10 @@
   "size": 10,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "form": "C-semantic",
+   "source": "src/app/0834/app_fn_0834168a.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -200624,8 +200634,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -200764,8 +200774,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FQ (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases): the contract needs formed inputs the band-1 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FQ",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-zero: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -202369,8 +202379,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input thin \u2014 only 1 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 8/8",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -202387,9 +202397,10 @@
   "size": 36,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "form": "C-semantic",
+   "source": "src/app/0834/app_fn_08343f3c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -209946,8 +209957,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input coverage-partial \u2014 formed differential PASS (46 comparable cases, zero failures) but 8/17 blocks unexercised after steering (18 tries): 0x08356872, 0x08356882, 0x0835688a, 0x083568ca, 0x083568ee, 0x083569ba, 0x083569bc, 0x083569c0",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -210020,8 +210031,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (26 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -211060,8 +211071,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input coverage-partial \u2014 formed differential PASS (35 comparable cases, zero failures) but 3/6 blocks unexercised after steering (0 tries): 0x08359f98, 0x08359fa6, 0x08359fde",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -211199,9 +211210,10 @@
   "size": 56,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 only a token number of seeded cases complete on the original; the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "form": "C-semantic",
+   "source": "src/app/0835/app_fn_0835af40.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -211593,8 +211605,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-2 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FR",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: case all-one: r4 differs: unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
@@ -211899,8 +211911,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: no-comparable-cases \u2014 the original faults / does not return on every synthetic input the seeded generator produces (0 comparable cases on both runner models): the contract needs formed inputs the band-3 case generator does not synthesize; formed-input steering is band-4 work",
-   "by": "Task FS",
+   "reason": "Task FT (2026-12-20): STAY asm: formed-input divergence \u2014 a formed case completes on the original and the candidate diverges: candidate did not return at cap 300000 where the original completed (33 case(s); first: case all-zero: did not return (instruction cap or wild branch)): unconvicted",
+   "by": "Task FT",
    "date": "2026-12-20"
   }
  },
