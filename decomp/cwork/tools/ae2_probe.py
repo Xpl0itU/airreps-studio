@@ -991,6 +991,32 @@ def probe_fn(fn, cases):
                        f"{v2}: {d2}")
             if v2 == "PASS":
                 verdict = "PASS"
+        if verdict == "FAIL":
+            # Task FR conviction: the pipeline model compares
+            # all 13 registers, but r1/r2/r3/r12 are
+            # call-clobbered under AAPCS — a compiled candidate
+            # owes no particular value in them at exit, and the
+            # programme's acceptance compare (verify_band) never
+            # gated on them. When the pipeline FAIL's first
+            # differing register is in the clobbered set, the
+            # faithful VMA runner (r0 + r4-r11 + SP + non-stack
+            # memory) decides. Sample evidence (FR): 16 records
+            # with a clobbered first-diff — 13 VMA PASS, 2 VMA
+            # FAIL on r0 under the VMA case families, 1
+            # INCONCLUSIVE; the VMA verdict is decisive either
+            # way, and verify_band re-gates every winner at 128
+            # cases.
+            import re as _re
+            _m = _re.search(r"case \d+: r(\d+) differs", detail)
+            if _m and int(_m.group(1)) in (1, 2, 3, 12):
+                v2, d2 = semantic_check_vma(
+                    orig, cand, addr, cases=cases, returns_value=rv)
+                detail += (f" | clobbered-register first-diff "
+                           f"(r{_m.group(1)}): pipeline model "
+                           f"all-register compare limit — "
+                           f"VMA-runner verdict: {v2}: {d2}")
+                if v2 == "PASS":
+                    verdict = "PASS"
         if verdict == "INCONCLUSIVE":
             # The pipeline model faults on inputs whose pointer
             # chains leave its fixed regions; the VMA runner's
