@@ -71,11 +71,11 @@ import {
   H23_OFFICIAL_50,
   evaluateMaxLayout,
   isOfficialMaxOverrideCandidate,
-  maxTesterTargetFromUrl,
   officialMaxProxyPath,
   pinnedMaxTargetFor,
   readMaxLayout,
   requiresMaxLayoutGuard,
+  resolveActiveMaxTarget,
   summarizeMaxLayout,
   verifyPinnedOfficialMaxPackage,
   type MaxLayoutCheckId,
@@ -531,10 +531,8 @@ export function FirmwareTab() {
   } | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [ack, setAck] = useState(false);
-  // Tester-only paths for H23 152.6.23.50: the vendor's official file on a .41 unit
-  // (`?tester=h23-50`), or the one-byte iOS 27 candidate on a .41 or .50 unit (`?tester=h23-50-ios27`).
-  const [maxTesterTarget] = useState<OfficialMaxTarget | null>(() =>
-    typeof window !== "undefined" ? maxTesterTargetFromUrl(window.location.search) : null,
+  const [urlSearch] = useState<string>(() =>
+    typeof window !== "undefined" ? window.location.search : "",
   );
   const [layoutChecking, setLayoutChecking] = useState(false);
   const [layoutResult, setLayoutResult] = useState<MaxLayoutVerdict | null>(null);
@@ -575,6 +573,22 @@ export function FirmwareTab() {
     ? getFlyccFotaUrls(info.firmwareVersion, info.fotaCompany)
     : null;
   const connectedProject = urls?.project ?? null;
+  const isMaxHeadset = Boolean(
+    yfy?.settings.isAirPodsMax || view?.model?.category === "max",
+  );
+  // Layout-guarded H23 152.6.23.50 path: verified one-byte iOS 27 fix is offered directly
+  // on eligible H23 AB1561M units, while `?tester=h23-50` keeps the official-file tester route.
+  const activeMaxTarget = resolveActiveMaxTarget(
+    urlSearch,
+    info
+      ? {
+          isMaxHeadset,
+          project: connectedProject,
+          module: info.fotaModule,
+          firmwareVersion: info.firmwareVersion,
+        }
+      : null,
+  );
   const connectedHrDeviceType = hr
     ? (getBullSuperOtaLookup(hr.info.otaVersion)?.deviceType ?? null)
     : null;
@@ -652,8 +666,15 @@ export function FirmwareTab() {
     setMaxOptIn(false);
   }, [sessionId]);
 
+  const activeMaxTargetId = activeMaxTarget?.id ?? null;
+  useEffect(() => {
+    setLayoutResult(null);
+    setLayoutError(null);
+    setMaxOptIn(false);
+  }, [activeMaxTargetId]);
+
   const runMaxLayoutCheck = async () => {
-    if (!yfy || !maxTesterTarget || locked || layoutChecking) return;
+    if (!yfy || !activeMaxTarget || locked || layoutChecking) return;
     if (identityCheckRunning()) {
       toast({ tone: "info", title: t("firmware.maxOverrideCheckRunning") });
       return;
@@ -663,8 +684,8 @@ export function FirmwareTab() {
     setMaxOptIn(false);
     try {
       const reading = await readMaxLayout(yfy.race);
-      const verdict = evaluateMaxLayout(reading, yfy.info.firmwareVersion, maxTesterTarget);
-      rememberMaxLayout(yfy.id, summarizeMaxLayout(reading, verdict, maxTesterTarget));
+      const verdict = evaluateMaxLayout(reading, yfy.info.firmwareVersion, activeMaxTarget);
+      rememberMaxLayout(yfy.id, summarizeMaxLayout(reading, verdict, activeMaxTarget));
       setLayoutResult(verdict);
     } catch (e) {
       setLayoutResult(null);
@@ -675,9 +696,9 @@ export function FirmwareTab() {
   };
 
   const downloadMaxOverride = async () => {
-    if (!layoutResult?.ok || !maxOptIn || !maxTesterTarget) return;
+    if (!layoutResult?.ok || !maxOptIn || !activeMaxTarget) return;
     if (busy || fetching || otaDownloading) return;
-    const target = maxTesterTarget;
+    const target = activeMaxTarget;
     try {
       setOtaDownloading({ label: target.fileName, loaded: 0, total: 0 });
       const onProgress = (loaded: number, total: number) =>
@@ -1145,9 +1166,6 @@ export function FirmwareTab() {
   };
 
   // Pre-flight checks (in-app flashing is TigerBuilder / Airoha AB1571 TWS only)
-  const isMaxHeadset = Boolean(
-    yfy?.settings.isAirPodsMax || view?.model?.category === "max",
-  );
   const linked = Boolean(info?.peer);
   // Both buds need a real reading at the threshold: a missing partner is unknown, never a pass.
   const batteryRead =
@@ -1308,11 +1326,12 @@ export function FirmwareTab() {
         : flashPlan.refusal === "dual-cup-needs-partner"
           ? t("firmware.gateDualCupNeedsPartner")
           : t("firmware.gatePairNeedsPartner");
-  // H23 .50 outside the vendor's manifest (the official file on a .41 unit, or the one-byte
-  // iOS 27 candidate): tester session, layout check passed, explicit opt-in. Versions the
-  // manifest lists never need this. The package loaded must be the one the tester flag is for.
+  // H23 .50 outside the vendor's manifest (the verified one-byte iOS 27 fix, or the
+  // official file on a .41 unit behind `?tester=h23-50`): layout check passed + explicit opt-in.
+  // Versions the manifest lists never need the official override. The package loaded must match
+  // the active target.
   const maxOverrideCandidate =
-    maxTesterTarget !== null &&
+    activeMaxTarget !== null &&
     isOfficialMaxOverrideCandidate(
       {
         testerEnabled: true,
@@ -1321,14 +1340,14 @@ export function FirmwareTab() {
         module: info?.fotaModule,
         firmwareVersion: info?.firmwareVersion,
       },
-      maxTesterTarget,
+      activeMaxTarget,
     );
   const guardTarget = pinnedMaxTargetFor(pkg);
   const layoutGuardRequired = requiresMaxLayoutGuard(pkg, info?.firmwareVersion, guardTarget);
   const layoutGuardOk =
     !layoutGuardRequired ||
     (maxOverrideCandidate &&
-      guardTarget?.id === maxTesterTarget?.id &&
+      guardTarget?.id === activeMaxTarget?.id &&
       maxOptIn &&
       Boolean(layoutResult?.ok));
   const shaOk = Boolean(pkg?.sha256Valid);
@@ -1356,7 +1375,7 @@ export function FirmwareTab() {
    * - `libfota1568` (AB1568 / AB157x): `0x15`-headed `0x1C03 [7, 1 = Single / 3 = TWS, reason]`
    */
   const sendCancel = async (reason: 0 | 1) => {
-    if (!yfy) return;
+    if (!yfy || !yfy.race.transport.connected) return;
     try {
       const stopFrame = isDeviceAb1562
         ? buildRaceFrame(
@@ -1910,7 +1929,7 @@ export function FirmwareTab() {
 
                   {maxOverrideCandidate && (
                     <MaxOverrideCard
-                      target={maxTesterTarget ?? undefined}
+                      target={activeMaxTarget ?? undefined}
                       current={info.firmwareVersion}
                       locked={locked}
                       checking={layoutChecking}
@@ -2856,7 +2875,7 @@ export function FirmwareTab() {
                       version: (guardTarget ?? H23_OFFICIAL_50).toVersion,
                     })}
                     detail={
-                      !maxOverrideCandidate || guardTarget?.id !== maxTesterTarget?.id
+                      !maxOverrideCandidate || guardTarget?.id !== activeMaxTarget?.id
                         ? t("firmware.maxLayoutNeedsTester")
                         : !layoutResult?.ok
                           ? t("firmware.maxLayoutNeedsCheck")

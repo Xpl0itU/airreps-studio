@@ -1,8 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildDualCupDumpFilename,
+  DUMP_PRESETS_AB1562F,
   dumpFlashRegion,
+  FlashDumpError,
   getDumpPresetsForDevice,
+  MAX_CUSTOM_DUMP_END,
+  parseCustomDumpRange,
   planDualCupDump,
   RACE_STORAGE_READ_PAGE,
 } from "./dumper";
@@ -329,5 +333,110 @@ describe("dual-cup H25 dump planning and filenames", () => {
         presetId: "nvdm-config",
       }),
     ).toBe("H25_AB1562AE_unknown_right_nvdm-config_dump.bin");
+  });
+});
+
+describe("2 MiB AB1562F presets, custom dump range, and partial dump recovery", () => {
+  it("selects 2 MiB presets for AB1562F / S52 devices instead of 4 MiB", () => {
+    for (const [chip, ver] of [
+      ["AB1562F_R", "130.6.52.128"],
+      ["AB1562F", "130.6.52.29"],
+      [undefined, "S52_cc pro"],
+      [undefined, "V130.6.52.29"],
+    ] as const) {
+      const presets = getDumpPresetsForDevice(chip, ver);
+      expect(presets).toBe(DUMP_PRESETS_AB1562F);
+      expect(presets.find((p) => p.id === "full-2mb")?.length).toBe(0x00200000);
+      expect(presets.find((p) => p.id === "rofs-chimes")).toMatchObject({
+        startAddr: 0x001a6000,
+        length: 0x0005a000,
+      });
+    }
+    expect(getDumpPresetsForDevice("AB1562AE", "31.6.505.190").find((p) => p.id === "full-4mb")?.length).toBe(
+      0x00400000,
+    );
+    expect(getDumpPresetsForDevice("AB1563E", "31.6.82.8").find((p) => p.id === "full-4mb")?.length).toBe(
+      0x00400000,
+    );
+  });
+
+  it("validates custom hex start address and length strictly (256-byte aligned, <= 16 MB)", () => {
+    expect(parseCustomDumpRange("0x1A6000", "0x5A000")).toEqual({
+      ok: true,
+      startAddr: 0x1a6000,
+      length: 0x5a000,
+      pages: 0x5a0,
+      endAddr: 0x200000,
+    });
+    expect(parseCustomDumpRange("1a6000", "100")).toEqual({
+      ok: true,
+      startAddr: 0x1a6000,
+      length: 0x100,
+      pages: 1,
+      endAddr: 0x1a6100,
+    });
+    expect(parseCustomDumpRange("0x1A6001", "0x100").ok).toBe(false);
+    expect(parseCustomDumpRange("0x1A6000", "0x123").ok).toBe(false);
+    expect(parseCustomDumpRange("0x1A6000", "0").ok).toBe(false);
+    expect(parseCustomDumpRange("not-hex", "0x100").ok).toBe(false);
+    expect(parseCustomDumpRange("0x000000", `0x${(MAX_CUSTOM_DUMP_END + 0x100).toString(16)}`).ok).toBe(false);
+  });
+
+  it("retains partialBytes in FlashDumpError when hitting a 2 MB flash boundary (0xFD at 0x200000)", async () => {
+    const transport = new ScriptedTransport();
+    const race = new RaceClient(transport);
+    const dump = dumpFlashRegion(race, 0x001ffe00, 0x300, { onProgress: () => {} });
+
+    await flush();
+    transport.deliver(pageFrame(0x001ffe00, 0xfe));
+    await flush();
+    transport.deliver(pageFrame(0x001fff00, 0xff));
+    await flush();
+    transport.deliver(pageFrame(0x00200000, 0x00, { status: 0xfd }));
+
+    let caught: unknown;
+    try {
+      await dump;
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(FlashDumpError);
+    const err = caught as FlashDumpError;
+    expect(err.message).toContain("reached end of 2 MB flash");
+    expect(err.cancelled).toBe(false);
+    expect(err.pagesRead).toBe(2);
+    expect(err.pagesTotal).toBe(3);
+    expect(err.failedAddr).toBe(0x00200000);
+    expect(err.partialBytes?.length).toBe(512);
+    expect(err.partialBytes?.[0]).toBe(0xfe);
+    expect(err.partialBytes?.[256]).toBe(0xff);
+  });
+
+  it("retains partialBytes when cancelled mid-dump via AbortSignal", async () => {
+    const controller = new AbortController();
+    const transport = new ScriptedTransport();
+    const race = new RaceClient(transport);
+    const dump = dumpFlashRegion(race, 0, 0x400, {
+      signal: controller.signal,
+      onProgress: (p) => {
+        if (p.pagesRead >= 1) controller.abort();
+      },
+    });
+
+    await flush();
+    transport.deliver(pageFrame(0x00000000, 0x5a));
+
+    let caught: unknown;
+    try {
+      await dump;
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(FlashDumpError);
+    const err = caught as FlashDumpError;
+    expect(err.cancelled).toBe(true);
+    expect(err.pagesRead).toBe(1);
+    expect(err.partialBytes?.length).toBe(256);
+    expect(err.partialBytes?.[0]).toBe(0x5a);
   });
 });

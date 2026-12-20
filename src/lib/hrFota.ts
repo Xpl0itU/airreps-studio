@@ -19,6 +19,7 @@
 import {
   type ByteTransport,
   type PeerDestination,
+  PartnerRelayRejectedError,
   RACE_CMD,
   RACE_TYPE_INDICATION,
   RACE_TYPE_RESPONSE,
@@ -41,6 +42,7 @@ import {
   parseFotaPackage,
   requireBatteryLevels,
   requireProjectMatch,
+  waitForPeerDestination,
 } from "./fota";
 import { hrIcForChipCode, type HrClient, type HrDeviceInfo, type HrSettings } from "./hr";
 
@@ -698,7 +700,39 @@ export async function flashHr1562TwsFota(
     throw new Error("FOTA package failed SHA-256 verification.");
   }
 
-  const RETRY_WAITS_MS = [500, 1500, 3500];
+  // Match AB157x FOTA backoff so slow Windows RFCOMM links recover without spurious failure.
+  const RETRY_WAITS_MS = [600, 2000, 5000, 9000];
+  const LINK_DROPPED_MSG =
+    "Bluetooth link dropped mid-update — nothing was committed. Reconnect both earbuds and retry.";
+
+  // Confirm the partner link is live before touching agent flash (prevents wasting 5–7 min
+  // flashing one bud when the partner relay already dropped before start).
+  let activePeer: PeerDestination = peer;
+  const freshPeer = await waitForPeerDestination(race, {
+    signal,
+    attempts: 4,
+    timeoutMs: 1500,
+    delayMs: 500,
+  });
+  if (freshPeer) {
+    activePeer = freshPeer;
+  } else if (!race.transport.connected) {
+    throw new Error(LINK_DROPPED_MSG);
+  }
+
+  const refreshPartnerPeer = async (): Promise<boolean> => {
+    const refreshed = await waitForPeerDestination(race, {
+      signal,
+      attempts: 3,
+      timeoutMs: 1500,
+      delayMs: 500,
+    });
+    if (refreshed) {
+      activePeer = refreshed;
+      return true;
+    }
+    return false;
+  };
 
   const sendBudCmd = async (
     isPartner: boolean,
@@ -710,30 +744,51 @@ export async function flashHr1562TwsFota(
     matchInner?: (f: RaceFrame) => boolean,
   ): Promise<RaceFrame> => {
     checkAbort();
-    const inner = buildRaceFrame(cmd, payload);
-    try {
-      if (isPartner) {
-        return await race.relayRaceFrame(
-          inner,
-          peer,
-          cmd,
-          expectedType,
-          timeoutMs,
-          matchInner,
-        );
-      }
-      return await race.request(
-        inner,
-        (f) =>
-          f.cmd === cmd &&
-          f.type === expectedType &&
-          (matchInner ? matchInner(f) : true),
-        timeoutMs,
-      );
-    } catch (e) {
-      const why = e instanceof Error ? e.message : String(e);
-      throw new Error(`${label}: ${why}`);
+    if (!race.transport.connected) {
+      throw new Error(LINK_DROPPED_MSG);
     }
+    const inner = buildRaceFrame(cmd, payload);
+    const maxAttempts = isPartner ? 3 : 1;
+    let lastErr: unknown;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      checkAbort();
+      if (!race.transport.connected) {
+        throw new Error(LINK_DROPPED_MSG);
+      }
+      try {
+        if (isPartner) {
+          return await race.relayRaceFrame(
+            inner,
+            activePeer,
+            cmd,
+            expectedType,
+            timeoutMs,
+            matchInner,
+          );
+        }
+        return await race.request(
+          inner,
+          (f) =>
+            f.cmd === cmd &&
+            f.type === expectedType &&
+            (matchInner ? matchInner(f) : true),
+          timeoutMs,
+        );
+      } catch (e) {
+        lastErr = e;
+        if (signal?.aborted) throw e;
+        if (!race.transport.connected) {
+          throw new Error(LINK_DROPPED_MSG);
+        }
+        if (isPartner && e instanceof PartnerRelayRejectedError && attempt + 1 < maxAttempts) {
+          await refreshPartnerPeer();
+          continue;
+        }
+        break;
+      }
+    }
+    const why = lastErr instanceof Error ? lastErr.message : String(lastErr);
+    throw new Error(`${label}: ${why}`);
   };
 
   const flashSingleSide = async (
@@ -835,6 +890,14 @@ export async function flashHr1562TwsFota(
       let ok = false;
       for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
         if (attempt > 0) {
+          if (!race.transport.connected) {
+            throw new Error(LINK_DROPPED_MSG);
+          }
+          onProgress({
+            stage: "erase",
+            percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
+            message: `Retrying ${budName} erase (${s + 1}/${sectors}, attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+          });
           await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
         }
         try {
@@ -862,6 +925,9 @@ export async function flashHr1562TwsFota(
           lastErr = `status 0x${resp.payload[0].toString(16)}`;
         } catch (e) {
           if (signal?.aborted) throw e;
+          if (!race.transport.connected) {
+            throw new Error(LINK_DROPPED_MSG);
+          }
           lastErr = e instanceof Error ? e.message : String(e);
         }
       }
@@ -904,17 +970,31 @@ export async function flashHr1562TwsFota(
       let ok = false;
       for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
         if (attempt > 0) {
+          if (!race.transport.connected) {
+            throw new Error(LINK_DROPPED_MSG);
+          }
+          onProgress({
+            stage: "program",
+            percent:
+              writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
+            message: `Retrying ${budName} page ${i + 1}/${pages.length} (attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+            pagesWritten: i,
+            pagesTotal: pages.length,
+          });
           await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
         }
         checkAbort();
+        if (!race.transport.connected) {
+          throw new Error(LINK_DROPPED_MSG);
+        }
         try {
           const resp = isPartner
             ? await race.relayRaceFrame(
                 frame,
-                peer,
+                activePeer,
                 RACE_CMD.STORAGE_PAGE_PROGRAM,
                 RACE_TYPE_RESPONSE,
-                7000,
+                9000,
                 (f) => {
                   if (f.payload.length < 7) return true;
                   const rdv = new DataView(
@@ -942,7 +1022,7 @@ export async function flashHr1562TwsFota(
                   );
                   return rdv.getUint32(3, true) === pg.addr >>> 0;
                 },
-                5000,
+                7000,
               );
           const count = resp.payload.length >= 3 ? resp.payload[2] : 1;
           if (
@@ -958,6 +1038,12 @@ export async function flashHr1562TwsFota(
               : `status 0x${resp.payload[0].toString(16)}`;
         } catch (e) {
           if (signal?.aborted) throw e;
+          if (!race.transport.connected) {
+            throw new Error(LINK_DROPPED_MSG);
+          }
+          if (isPartner && e instanceof PartnerRelayRejectedError) {
+            await refreshPartnerPeer();
+          }
           lastErr = e instanceof Error ? e.message : String(e);
         }
       }
@@ -1016,8 +1102,9 @@ export async function flashHr1562TwsFota(
     return part;
   };
 
-  // Flash Agent (2% -> 49%), then Partner over 0x0D01 relay (50% -> 97%)
+  // Flash Agent (2% -> 49%), refresh 0x0D00 peer ID, then Partner over 0x0D01 relay (50% -> 97%)
   const agentPart = await flashSingleSide(false, agentData, agentLabel, 2, 47);
+  await refreshPartnerPeer();
   const partnerPart = await flashSingleSide(
     true,
     partnerData,
@@ -1142,7 +1229,7 @@ export async function flashHr1562TwsFota(
           RACE_CMD.FOTA_COMMIT,
           new Uint8Array([0x01, partnerPart.recipient]),
         );
-        const partnerCommitOuter = buildRelayFrame(partnerCommitInner, peer);
+        const partnerCommitOuter = buildRelayFrame(partnerCommitInner, activePeer);
         const agentCommitFrame = buildRaceFrame(
           RACE_CMD.FOTA_COMMIT,
           new Uint8Array([0x01, agentPart.recipient]),

@@ -1239,7 +1239,9 @@ export class HuilianClient {
       mode === "head-tracked" ? "02" : mode === "fixed" ? "01" : "00";
     const ack = await this.sendHex(`C06801${code}`);
     const ackData = this.data(ack);
-    const ackFailed = ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00;
+    // Most Huilian builds ACK with 0x00; some 277Pro Max builds (e.g. H2S Turbo) ACK with 0x01.
+    const ackFailed =
+      ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00 && ackData[0] !== 0x01;
     const readBack = await this.tryHex("C058", 1200);
     if (readBack && readBack.length >= 1) {
       const actual = decodeSpatialModeByte(readBack[0]);
@@ -1276,7 +1278,9 @@ export class HuilianClient {
             : "00";
     const ack = await this.sendHex(`C06901${code}`);
     const ackData = this.data(ack);
-    const ackFailed = ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00;
+    // Most Huilian builds ACK with 0x00; some 277Pro Max builds (e.g. H2S Turbo) ACK with 0x01.
+    const ackFailed =
+      ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00 && ackData[0] !== 0x01;
     const readBack = await this.tryHex("C059", 1200);
     if (readBack && readBack.length >= 1) {
       const actual = decodeNoiseModeByte(readBack[0]);

@@ -18,8 +18,11 @@
 
 import {
   PartnerRelayRejectedError,
+  RACE_CMD,
+  buildWriteNvkeyFrame,
   type NvkeyReadOptions,
   type PeerDestination,
+  type RaceFrame,
 } from "./race";
 
 /** FlyCC project the finding is verified for. Other AB157x models are not offered the check. */
@@ -120,6 +123,22 @@ export interface IdentityReader {
     timeoutMs?: number,
     opts?: NvkeyReadOptions,
   ): Promise<Uint8Array | null>;
+}
+
+/** Reader + guarded write interface for enabling Apple Mode (`0xFB00 = 0x01`) on S865 ULTRA. */
+export interface IdentityWriter extends IdentityReader {
+  writeNvkey(
+    nvkey: number,
+    value: Uint8Array,
+    timeoutMs?: number,
+  ): Promise<boolean>;
+  relayFrame(
+    inner: Uint8Array,
+    peer: PeerDestination,
+    expectedInnerCmd?: number,
+    timeoutMs?: number,
+    opts?: NvkeyReadOptions,
+  ): Promise<RaceFrame | null>;
 }
 
 export interface IdentityCheckOptions {
@@ -330,4 +349,155 @@ export function summarizeIdentityResult(result: IphoneIdentityResult): string {
   return `iPhone identity check: connected ${bud(result.connected)}; partner ${
     result.partner ? bud(result.partner) : "not reached"
   }`;
+}
+
+/**
+ * True only for S865 ULTRA builds (where `0x08263b0c` is patched to return 1 so
+ * `0xFB00 = 0x01` activates AACP `0x1D` Accessory Info cleanly). Unpatched stock
+ * `865.10` returns false and is never offered the one-click repair.
+ */
+export function isS865UltraFirmware(
+  firmwareVersion: string | null | undefined,
+  partnerFirmwareVersion?: string | null,
+): boolean {
+  const isUltra = (v: string | null | undefined) =>
+    /^V?310\.1\.865\.10\.ULTRA\b/i.test((v ?? "").trim());
+  if (!isUltra(firmwareVersion)) return false;
+  if (partnerFirmwareVersion && partnerFirmwareVersion.trim() && !isUltra(partnerFirmwareVersion)) {
+    return false;
+  }
+  return true;
+}
+
+export type AppleModeRepairEligibility =
+  | { ok: true }
+  | { ok: false; reason: "not-s865" | "not-ultra" | "no-check" | "partner-unreachable" | "not-mode-off" };
+
+/**
+ * Strict gate for the one-click "Enable Apple Mode (`0xFB00 = 0x01`)" repair:
+ * - Project must be `S865` running S865 ULTRA (`v1.5.0` / `v1.7.0`, not stock `865.10`).
+ * - Both connected and partner buds must have been read (`partnerStatus === "checked"`).
+ * - Verdict must be `"mode-off"` (all 7 identity records `0xFB01..0xFB24` verified present
+ *   on both buds, zero missing, zero unreadable, and `0xFB00 === 0` on at least one bud).
+ */
+export function canEnableAppleMode(input: {
+  project: string | null | undefined;
+  firmwareVersion: string | null | undefined;
+  partnerFirmwareVersion?: string | null;
+  result: IphoneIdentityResult | null;
+}): AppleModeRepairEligibility {
+  if (!iphoneIdentityCheckApplies(input.project)) {
+    return { ok: false, reason: "not-s865" };
+  }
+  if (!isS865UltraFirmware(input.firmwareVersion, input.partnerFirmwareVersion)) {
+    return { ok: false, reason: "not-ultra" };
+  }
+  if (!input.result) {
+    return { ok: false, reason: "no-check" };
+  }
+  if (input.result.partnerStatus !== "checked" || !input.result.partner) {
+    return { ok: false, reason: "partner-unreachable" };
+  }
+  if (input.result.verdict !== "mode-off") {
+    return { ok: false, reason: "not-mode-off" };
+  }
+  return { ok: true };
+}
+
+export interface EnableAppleModeResult {
+  before: IphoneIdentityResult;
+  after: IphoneIdentityResult;
+  wroteConnected: boolean;
+  wrotePartner: boolean;
+  verified: boolean;
+}
+
+/**
+ * Guarded one-click repair for S865 ULTRA units shipped with `0xFB00 = 0x00` (stealth /
+ * non-Apple mode) while all 7 serial/model/build identity records (`0xFB01..0xFB24`) are
+ * intact on both buds.
+ *
+ * Writes ONLY 1 byte `[0x01]` to `0xFB00` on whichever bud(s) read `mode !== 1`, never
+ * touches `0xFB01..0xFB24` or BT names (`0xF202`/`0xF203`), and verifies via read-back.
+ */
+export async function enableAppleMode(
+  io: IdentityWriter,
+  input: {
+    project: string | null | undefined;
+    firmwareVersion: string | null | undefined;
+    partnerFirmwareVersion?: string | null;
+  },
+  options: IdentityCheckOptions = {},
+): Promise<EnableAppleModeResult> {
+  const shouldStop = options.shouldStop ?? (() => false);
+  const stopIfAsked = () => {
+    if (shouldStop()) throw new IdentityCheckStoppedError();
+  };
+  if (!iphoneIdentityCheckApplies(input.project)) {
+    throw new Error("Apple Mode repair is only available for Pro 3 V7 TB (S865).");
+  }
+  if (!isS865UltraFirmware(input.firmwareVersion, input.partnerFirmwareVersion)) {
+    throw new Error("Apple Mode repair requires S865 ULTRA firmware on both earbuds.");
+  }
+
+  // Fresh live pre-check on both buds before writing a single byte.
+  const before = await runIphoneIdentityCheck(io, options);
+  const gate = canEnableAppleMode({ ...input, result: before });
+  if (!gate.ok) {
+    if (gate.reason === "partner-unreachable") {
+      throw new Error(
+        "Both earbuds must be connected and readable before enabling Apple Mode. Take both buds out of the case and try again.",
+      );
+    }
+    throw new Error(
+      before.verdict === "ok"
+        ? "Apple Mode is already enabled on both earbuds."
+        : "Cannot enable Apple Mode automatically because one or more identity records are missing or unreadable.",
+    );
+  }
+
+  stopIfAsked();
+  const timeoutMs = options.timeoutMs ?? 1800;
+  const partnerTimeoutMs = options.partnerTimeoutMs ?? 2500;
+  const ONE = new Uint8Array([0x01]);
+  let wroteConnected = false;
+  let wrotePartner = false;
+
+  if (before.connected.mode !== 1) {
+    const ok = await io.writeNvkey(MODE_KEY, ONE, timeoutMs);
+    if (!ok) {
+      throw new Error("Connected earbud rejected writing 0xFB00.");
+    }
+    wroteConnected = true;
+  }
+
+  if (before.partner && before.partner.mode !== 1) {
+    stopIfAsked();
+    let peer = await io.getPeerDestination();
+    if (!peer) {
+      await new Promise((resolve) => setTimeout(resolve, options.peerRetryDelayMs ?? 250));
+      stopIfAsked();
+      peer = await io.getPeerDestination();
+    }
+    if (!peer) {
+      throw new Error("Partner earbud disconnected before 0xFB00 could be written.");
+    }
+    await io.relayFrame(
+      buildWriteNvkeyFrame(MODE_KEY, ONE),
+      peer,
+      RACE_CMD.NVKEY_WRITE,
+      partnerTimeoutMs,
+    );
+    wrotePartner = true;
+  }
+
+  stopIfAsked();
+  const after = await runIphoneIdentityCheck(io, options);
+  const verified =
+    after.verdict === "ok" &&
+    after.partnerStatus === "checked" &&
+    after.connected.mode === 1 &&
+    after.partner?.mode === 1;
+
+  return { before, after, wroteConnected, wrotePartner, verified };
 }

@@ -97,6 +97,37 @@ export const DUMP_PRESETS_AB1561M: DumpPreset[] = [
   },
 ];
 
+export const DUMP_PRESETS_AB1562F: DumpPreset[] = [
+  {
+    id: "rofs-chimes",
+    label: "Chimes & Voice Prompts (ROFS)",
+    description: "0x1A6000 · 360 KB (~10 sec) — AB1562F 2 MB chimes & voice prompts",
+    startAddr: 0x001a6000,
+    length: 0x0005a000,
+  },
+  {
+    id: "nvdm-config",
+    label: "NVKEY / Settings & ANC Backup",
+    description: "0x19B000 · 44 KB (~2 sec) — AB1562F NVKEY table & identity backup",
+    startAddr: 0x0019b000,
+    length: 0x0000b000,
+  },
+  {
+    id: "bootloader",
+    label: "Bootloader & Partition Table",
+    description: "0x000000 · 80 KB (~3 sec) — partition layout & FOTA bootloader",
+    startAddr: 0x00000000,
+    length: 0x00014000,
+  },
+  {
+    id: "full-2mb",
+    label: "Full 2 MB Flash Image",
+    description: "0x000000 · 2 MB (~35–60 sec) — complete AB1562F 2 MB flash backup for modding",
+    startAddr: 0x00000000,
+    length: 0x00200000,
+  },
+];
+
 export const DUMP_PRESETS_AB1562: DumpPreset[] = [
   {
     id: "rofs-chimes",
@@ -130,7 +161,7 @@ export const DUMP_PRESETS_AB1562: DumpPreset[] = [
 
 /**
  * Return flash dump presets matching the connected Airoha chip's actual SPI flash size
- * and partition layout (4 MB on AB1561M / AB1562 / AB1563 vs 8 MB on AB1571AM).
+ * and partition layout (2 MB on AB1562F/S52, 4 MB on AB1561M/AB1562/AB1563, 8 MB on AB1571AM).
  */
 export function getDumpPresetsForDevice(
   chipHint?: string | null,
@@ -140,14 +171,96 @@ export function getDumpPresetsForDevice(
   if (/AB1561|\bV?152\.|\bH20\b|\bH21\b|\bH22\b|\bH23\b|\bH230\b/.test(hint)) {
     return DUMP_PRESETS_AB1561M;
   }
+  if (/AB1562F|(?:^|[^A-Z0-9])S52(?:$|[^A-Z0-9])|\bV?130\.6\.52\./.test(hint)) {
+    return DUMP_PRESETS_AB1562F;
+  }
   if (
-    /AB156[23]|\bS505\b|\bH25\b|\bS62\b|\bS65\b|\bS45\b|\bS235\b|\bS305\b|\bV?310\.6\.|\bV?31\.6\./.test(
+    /AB156[23]|\bS505\b|\bH25\b|\bS62\b|\bS65\b|\bS45\b|\bS235\b|\bS305\b|\bS82\b|\bS400\b|\bV?310\.6\.|\bV?31\.6\./.test(
       hint,
     )
   ) {
     return DUMP_PRESETS_AB1562;
   }
   return DUMP_PRESETS;
+}
+
+/** Maximum custom flash dump ceiling (16 MiB) to prevent accidental OOM or uint32 overflow. */
+export const MAX_CUSTOM_DUMP_END = 0x01000000;
+
+export type CustomDumpRangeResult =
+  | { ok: true; startAddr: number; length: number; pages: number; endAddr: number }
+  | { ok: false; error: string };
+
+/**
+ * Parse and validate user-entered hex start address and length for custom read-only flash dumps.
+ * Enforces 256-byte page alignment (matching RACE 0x0403) and a 16 MiB upper bound.
+ */
+export function parseCustomDumpRange(
+  startText: string,
+  lengthText: string,
+): CustomDumpRangeResult {
+  const parseHex = (raw: string): number | null => {
+    const cleaned = raw.trim().replace(/^0x/i, "");
+    if (!cleaned || !/^[0-9a-f]+$/i.test(cleaned)) return null;
+    const n = Number.parseInt(cleaned, 16);
+    return Number.isSafeInteger(n) && n >= 0 ? n : null;
+  };
+  const startAddr = parseHex(startText);
+  if (startAddr === null) {
+    return { ok: false, error: "Start address must be a valid hex number (e.g. 0x1A6000)." };
+  }
+  const length = parseHex(lengthText);
+  if (length === null || length <= 0) {
+    return { ok: false, error: "Length must be a positive hex byte count (e.g. 0x5A000)." };
+  }
+  if (startAddr % 256 !== 0) {
+    return { ok: false, error: "Start address must be 256-byte (0x100) page-aligned." };
+  }
+  if (length % 256 !== 0) {
+    return { ok: false, error: "Length must be a multiple of 256 bytes (0x100)." };
+  }
+  const endAddr = startAddr + length;
+  if (endAddr > MAX_CUSTOM_DUMP_END) {
+    return {
+      ok: false,
+      error: `Range exceeds the 16 MB safety limit (0x${MAX_CUSTOM_DUMP_END.toString(16).toUpperCase()}).`,
+    };
+  }
+  return { ok: true, startAddr, length, pages: length / 256, endAddr };
+}
+
+/**
+ * Error thrown by `dumpFlashRegion` when a read fails or is cancelled mid-dump.
+ * Retains any contiguous pages already read so callers can still offer a partial download.
+ */
+export class FlashDumpError extends Error {
+  readonly partialBytes: Uint8Array | null;
+  readonly startAddr: number;
+  readonly pagesRead: number;
+  readonly pagesTotal: number;
+  readonly failedAddr: number | null;
+  readonly cancelled: boolean;
+
+  constructor(
+    message: string,
+    info: {
+      partialBytes: Uint8Array | null;
+      startAddr: number;
+      pagesRead: number;
+      pagesTotal: number;
+      failedAddr: number | null;
+      cancelled: boolean;
+    },
+  ) {
+    super(message);
+    this.name = "FlashDumpError";
+    this.partialBytes = info.partialBytes;
+    this.startAddr = info.startAddr;
+    this.pagesRead = info.pagesRead;
+    this.pagesTotal = info.pagesTotal;
+    this.failedAddr = info.failedAddr;
+    this.cancelled = info.cancelled;
+  }
 }
 
 export type DumpSide = "left" | "right";
@@ -272,10 +385,25 @@ export async function dumpFlashRegion(
   const pageCount = Math.ceil(length / 256);
   const out = new Uint8Array(pageCount * 256).fill(0xff);
   const startedAt = Date.now();
+  let pagesRead = 0;
+
+  const makeError = (
+    message: string,
+    failedAddr: number | null,
+    cancelled: boolean,
+  ): FlashDumpError =>
+    new FlashDumpError(message, {
+      partialBytes: pagesRead > 0 ? out.slice(0, pagesRead * 256) : null,
+      startAddr,
+      pagesRead,
+      pagesTotal: pageCount,
+      failedAddr,
+      cancelled,
+    });
 
   for (let i = 0; i < pageCount; i++) {
     if (options.signal?.aborted) {
-      throw new Error("Firmware dump cancelled.");
+      throw makeError("Firmware dump cancelled.", null, true);
     }
     const addr = startAddr + i * 256;
     const reqPayload = new Uint8Array(6);
@@ -287,19 +415,25 @@ export async function dumpFlashRegion(
     const frame = buildRaceFrame(RACE_STORAGE_READ_PAGE, reqPayload);
     const matchReply = (f: RaceFrame) =>
       matchesStorageReadPageReply(f, storageType, addr);
-    const resp = options.peer
-      ? await race.relayRaceFrame(
-          frame,
-          options.peer,
-          RACE_STORAGE_READ_PAGE,
-          RACE_TYPE_RESPONSE,
-          pageTimeoutMs,
-          matchReply,
-        )
-      : await race.request(frame, matchReply, pageTimeoutMs);
+    let resp: RaceFrame;
+    try {
+      resp = options.peer
+        ? await race.relayRaceFrame(
+            frame,
+            options.peer,
+            RACE_STORAGE_READ_PAGE,
+            RACE_TYPE_RESPONSE,
+            pageTimeoutMs,
+            matchReply,
+          )
+        : await race.request(frame, matchReply, pageTimeoutMs);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      throw makeError(msg, addr, Boolean(options.signal?.aborted));
+    }
 
     if (options.signal?.aborted) {
-      throw new Error("Firmware dump cancelled.");
+      throw makeError("Firmware dump cancelled.", addr, true);
     }
 
     if (resp.payload.length !== 8 + 256 || resp.payload[0] !== 0) {
@@ -307,19 +441,26 @@ export async function dumpFlashRegion(
       const statusStr =
         status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";
       const boundaryHint =
-        status === 0xfd && addr === 0x00400000
-          ? " — reached end of 4 MB flash"
-          : "";
+        status === 0xfd && addr === 0x00200000
+          ? " — reached end of 2 MB flash"
+          : status === 0xfd && addr === 0x00400000
+            ? " — reached end of 4 MB flash"
+            : status === 0xfd && addr === 0x00800000
+              ? " — reached end of 8 MB flash"
+              : "";
       const targetHint = options.targetLabel
         ? ` on ${options.targetLabel}`
         : options.peer
           ? " on other cup"
           : "";
-      throw new Error(
+      throw makeError(
         `Flash read failed${targetHint} at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
+        addr,
+        false,
       );
     }
     out.set(resp.payload.subarray(8, 8 + 256), i * 256);
+    pagesRead = i + 1;
 
     if (i % 8 === 0 || i + 1 === pageCount) {
       const done = i + 1;

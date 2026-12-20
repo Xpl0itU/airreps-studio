@@ -162,6 +162,12 @@ export function resolveHuilianModel(
   }
   const known = HUILIAN_PRODUCT_MODE_MODELS.get(normalizeHuilianProductMode(raw));
   if (known) return byId(known);
+  // Display-only Huilian product modes verified from real hardware reports (no catalog `.up`
+  // build is tied here, so firmware compatibility & safety gates remain strictly closed).
+  const normalizedMode = normalizeHuilianProductMode(raw);
+  if (normalizedMode === "h2sturbo" && (!info.productType || info.productType === "03")) {
+    return byId("pro2-v54-huilian");
+  }
   // Apple names and model numbers, matched whole. Pro 3 is already handled above.
   if (/^airpods\s*4$/.test(p) || /^a305\d$/.test(p)) {
     return byId("airpods4-v2-huilian");

@@ -20,9 +20,11 @@ import { YFY_SETTING_ID, isIdentityNvkey, type CustomNvkeyWriteResult } from "..
 import { fromHex, toHex, RACE_TYPE_INDICATION, RACE_TYPE_REQUEST, RACE_TYPE_RESPONSE } from "../lib/race";
 import {
   DUMP_PRESETS,
+  FlashDumpError,
   buildDualCupDumpFilename,
   dumpFlashRegion,
   getDumpPresetsForDevice,
+  parseCustomDumpRange,
   planDualCupDump,
   type DumpPreset,
   type DumpProgress,
@@ -96,12 +98,82 @@ export function nvkeyWriteOutcome(
   }
 }
 
-const DUMP_PRESET_KEYS: Record<string, { label: MessageKey; desc: MessageKey }> = {
-  "rofs-chimes": { label: "lab.dumpPreset.rofs-chimes", desc: "lab.dumpPreset.rofs-chimesDesc" },
-  "nvdm-config": { label: "lab.dumpPreset.nvdm-config", desc: "lab.dumpPreset.nvdm-configDesc" },
-  bootloader: { label: "lab.dumpPreset.bootloader", desc: "lab.dumpPreset.bootloaderDesc" },
-  "full-8mb": { label: "lab.dumpPreset.full-8mb", desc: "lab.dumpPreset.full-8mbDesc" },
+export const CUSTOM_DUMP_PRESET_ID = "custom";
+
+const DUMP_PRESET_KEYS: Record<
+  string,
+  { label: MessageKey; desc: MessageKey; defaultLayoutOnly?: boolean }
+> = {
+  "rofs-chimes": {
+    label: "lab.dumpPreset.rofs-chimes",
+    desc: "lab.dumpPreset.rofs-chimesDesc",
+    defaultLayoutOnly: true,
+  },
+  "nvdm-config": {
+    label: "lab.dumpPreset.nvdm-config",
+    desc: "lab.dumpPreset.nvdm-configDesc",
+    defaultLayoutOnly: true,
+  },
+  bootloader: {
+    label: "lab.dumpPreset.bootloader",
+    desc: "lab.dumpPreset.bootloaderDesc",
+    defaultLayoutOnly: true,
+  },
+  "full-8mb": {
+    label: "lab.dumpPreset.full-8mb",
+    desc: "lab.dumpPreset.full-8mbDesc",
+  },
+  "full-4mb": {
+    label: "lab.dumpPreset.full-4mb",
+    desc: "lab.dumpPreset.full-4mbDesc",
+  },
+  "full-2mb": {
+    label: "lab.dumpPreset.full-2mb",
+    desc: "lab.dumpPreset.full-2mbDesc",
+  },
+  custom: {
+    label: "lab.dumpPreset.custom",
+    desc: "lab.dumpPreset.customDesc",
+  },
 };
+
+export function resolveDumpPresetCopy(
+  p: DumpPreset,
+  usesDefault8MbPresets: boolean,
+  t: I18nContextValue["t"],
+): { label: string; description: string } {
+  const key = p.id.startsWith("custom-") ? CUSTOM_DUMP_PRESET_ID : p.id;
+  const entry = DUMP_PRESET_KEYS[key];
+  if (entry && (!entry.defaultLayoutOnly || usesDefault8MbPresets)) {
+    return { label: t(entry.label), description: t(entry.desc) };
+  }
+  return { label: p.label, description: p.description };
+}
+
+export function formatCustomHexStart(addr: number): string {
+  return `0x${addr.toString(16).toUpperCase().padStart(6, "0")}`;
+}
+
+export function formatCustomHexLength(length: number): string {
+  return `0x${length.toString(16).toUpperCase()}`;
+}
+
+export function customDumpPresetId(startAddr: number, length: number): string {
+  return `custom-0x${startAddr.toString(16).toUpperCase().padStart(6, "0")}-0x${length.toString(16).toUpperCase()}`;
+}
+
+export function buildPartialDumpFilename(
+  completeFileName: string,
+  byteLength: number,
+): string {
+  if (completeFileName.endsWith("_dump.bin")) {
+    return `${completeFileName.slice(0, -"_dump.bin".length)}_partial_${byteLength}B_dump.bin`;
+  }
+  if (completeFileName.endsWith(".bin")) {
+    return `${completeFileName.slice(0, -".bin".length)}-partial-${byteLength}B.bin`;
+  }
+  return `${completeFileName}-partial-${byteLength}B.bin`;
+}
 
 function HexDump({ bytes }: { bytes: Uint8Array }) {
   const { t } = useI18n();
@@ -545,26 +617,276 @@ function triggerDownload(bytes: Uint8Array, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-type DumpTarget = DumpSide | "single";
+export type DumpTarget = DumpSide | "single";
 
-interface DumpFile {
+export interface DumpFile {
   bytes: Uint8Array;
   fileName: string;
   target: DumpTarget;
   seconds: number;
 }
 
-type DumpState =
+export interface PartialDump {
+  file: DumpFile;
+  pagesRead: number;
+  pagesTotal: number;
+}
+
+export type DumpState =
   | { phase: "idle" }
   | { phase: "running"; preset: DumpPreset; target: DumpTarget; progress: DumpProgress }
   | { phase: "done"; preset: DumpPreset; files: DumpFile[]; totalSeconds: number }
-  | { phase: "error"; preset: DumpPreset; message: string };
+  | { phase: "cancelled"; preset: DumpPreset; files?: DumpFile[]; partial?: PartialDump }
+  | { phase: "error"; preset: DumpPreset; message: string; files?: DumpFile[]; partial?: PartialDump };
+
+export function buildInterruptedDumpState(input: {
+  error: unknown;
+  aborted: boolean;
+  preset: DumpPreset;
+  target: DumpTarget;
+  elapsedSeconds: number;
+  completedFiles: DumpFile[];
+  completeFileName: string;
+  formatError?: (err: unknown) => string;
+}): Extract<DumpState, { phase: "idle" | "cancelled" | "error" }> {
+  const { error, aborted, preset, target, elapsedSeconds, completedFiles, completeFileName } = input;
+  const formatErr = input.formatError ?? errorMessage;
+  const isCancelled = aborted || (error instanceof FlashDumpError && error.cancelled);
+  const partial: PartialDump | undefined =
+    error instanceof FlashDumpError && error.partialBytes && error.partialBytes.length > 0
+      ? {
+          file: {
+            bytes: error.partialBytes,
+            fileName: buildPartialDumpFilename(completeFileName, error.partialBytes.length),
+            target,
+            seconds: elapsedSeconds,
+          },
+          pagesRead: error.pagesRead,
+          pagesTotal: error.pagesTotal,
+        }
+      : undefined;
+  const files = completedFiles.length > 0 ? [...completedFiles] : undefined;
+
+  if (isCancelled) {
+    if (!partial && !files) return { phase: "idle" };
+    return {
+      phase: "cancelled",
+      preset,
+      ...(files ? { files } : {}),
+      ...(partial ? { partial } : {}),
+    };
+  }
+
+  return {
+    phase: "error",
+    preset,
+    message: formatErr(error),
+    ...(files ? { files } : {}),
+    ...(partial ? { partial } : {}),
+  };
+}
+
+export function CustomDumpRangeFields({
+  startText,
+  lengthText,
+  onStartChange,
+  onLengthChange,
+  disabled,
+}: {
+  startText: string;
+  lengthText: string;
+  onStartChange: (value: string) => void;
+  onLengthChange: (value: string) => void;
+  disabled?: boolean;
+}) {
+  const { t } = useI18n();
+  const range = parseCustomDumpRange(startText, lengthText);
+
+  return (
+    <div className="mt-3 rounded-xl border border-line bg-well px-3.5 py-3" data-custom-dump-range>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block">
+          <span className="block text-[12px] font-medium text-ink-2">
+            {t("lab.dumpCustomStart")}
+          </span>
+          <input
+            className="input mt-1.5 font-mono uppercase"
+            value={startText}
+            aria-label={t("lab.dumpCustomStart")}
+            aria-invalid={!range.ok || undefined}
+            spellCheck={false}
+            disabled={disabled}
+            placeholder="0x1A6000"
+            onChange={(e) => onStartChange(e.target.value)}
+          />
+        </label>
+        <label className="block">
+          <span className="block text-[12px] font-medium text-ink-2">
+            {t("lab.dumpCustomLength")}
+          </span>
+          <input
+            className="input mt-1.5 font-mono uppercase"
+            value={lengthText}
+            aria-label={t("lab.dumpCustomLength")}
+            aria-invalid={!range.ok || undefined}
+            spellCheck={false}
+            disabled={disabled}
+            placeholder="0x5A000"
+            onChange={(e) => onLengthChange(e.target.value)}
+          />
+        </label>
+      </div>
+      {range.ok ? (
+        <div className="mt-2.5 font-mono text-[12px] text-ink-3" data-custom-dump-summary>
+          {t("lab.dumpCustomSummary", {
+            start: hex32(range.startAddr),
+            end: hex32(range.endAddr - 1),
+            size: formatBytes(range.length),
+            pages: range.pages,
+          })}
+        </div>
+      ) : (
+        <div className="notice notice-bad mt-3 text-[12.5px]" role="alert" data-custom-dump-error>
+          <TriangleAlert size={15} className="mt-0.5 flex-none" />
+          <span>{range.error}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function DumpOutcomeNotice({
+  state,
+  isDualCup,
+  targetLabel,
+  onDownload,
+}: {
+  state: Extract<DumpState, { phase: "done" | "cancelled" | "error" }>;
+  isDualCup: boolean;
+  targetLabel: (target: DumpTarget) => string;
+  onDownload: (bytes: Uint8Array, fileName: string) => void;
+}) {
+  const { t } = useI18n();
+
+  if (state.phase === "done") {
+    return (
+      <div className="notice notice-ok mt-4">
+        <CircleCheck size={16} className="mt-0.5 flex-none" />
+        <div className="min-w-0 flex-1">
+          <div className="font-medium">
+            {state.files.length > 1
+              ? t("lab.dumpDoneBoth", { sec: state.totalSeconds })
+              : t("lab.savedInSec", {
+                  size: formatBytes(state.files[0].bytes.length),
+                  sec: state.totalSeconds,
+                })}
+          </div>
+          {state.files.map((file) => (
+            <div key={file.fileName} className="mt-3 first:mt-2">
+              {isDualCup && (
+                <div className="text-[12px] text-ink-3">
+                  {targetLabel(file.target)} · {formatBytes(file.bytes.length)} ·{" "}
+                  {file.seconds}s
+                </div>
+              )}
+              <div className="mt-0.5 truncate font-mono text-[12px] opacity-85">
+                {file.fileName}
+              </div>
+              <button
+                type="button"
+                className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium hover:underline"
+                onClick={() => onDownload(file.bytes, file.fileName)}
+              >
+                <Download size={13} /> {t("lab.downloadAgain")}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  const isError = state.phase === "error";
+  const partial = state.partial;
+  const completedFiles = state.files ?? [];
+
+  return (
+    <div
+      className={cx("notice mt-4", isError ? "notice-bad" : "notice-warn")}
+      data-dump-outcome={state.phase}
+    >
+      <TriangleAlert size={16} className="mt-0.5 flex-none" />
+      <div className="min-w-0 flex-1">
+        <div className="font-medium">
+          {isError ? state.message : t("lab.dumpCancelled")}
+        </div>
+        {partial && (
+          <div className="mt-2" data-dump-partial>
+            <div className="text-[12.5px] opacity-90">
+              {t("lab.dumpPartialHint", {
+                read: partial.pagesRead,
+                total: partial.pagesTotal,
+              })}
+            </div>
+            {isDualCup && partial.file.target !== "single" && (
+              <div className="mt-1.5 text-[12px] opacity-80">
+                {targetLabel(partial.file.target)} · {formatBytes(partial.file.bytes.length)}
+              </div>
+            )}
+            <div className="mt-1 truncate font-mono text-[12px] opacity-85">
+              {partial.file.fileName}
+            </div>
+            <Button
+              size="sm"
+              variant="secondary"
+              icon={Download}
+              className="mt-2.5"
+              onClick={() => onDownload(partial.file.bytes, partial.file.fileName)}
+            >
+              {t("lab.dumpSavePartial", {
+                size: formatBytes(partial.file.bytes.length),
+                read: partial.pagesRead,
+                total: partial.pagesTotal,
+              })}
+            </Button>
+          </div>
+        )}
+        {completedFiles.map((file) => (
+          <div key={file.fileName} className="mt-3 border-t border-current/15 pt-2.5">
+            {isDualCup && (
+              <div className="text-[12px] opacity-80">
+                {targetLabel(file.target)} · {formatBytes(file.bytes.length)} ·{" "}
+                {file.seconds}s
+              </div>
+            )}
+            <div className="mt-0.5 truncate font-mono text-[12px] opacity-85">
+              {file.fileName}
+            </div>
+            <button
+              type="button"
+              className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium hover:underline"
+              onClick={() => onDownload(file.bytes, file.fileName)}
+            >
+              <Download size={13} /> {t("lab.downloadAgain")}
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /** Read-only SPI flash dumper over RACE 0x0403 (never writes). */
 function FirmwareDumper() {
   const { session, toast } = useSession();
   const { t } = useI18n();
   const [presetId, setPresetId] = useState(DUMP_PRESETS[0].id);
+  const [customStart, setCustomStart] = useState(() =>
+    formatCustomHexStart(DUMP_PRESETS[0].startAddr),
+  );
+  const [customLength, setCustomLength] = useState(() =>
+    formatCustomHexLength(DUMP_PRESETS[0].length),
+  );
   const [state, setState] = useState<DumpState>({ phase: "idle" });
   const [dumpLeft, setDumpLeft] = useState(true);
   const [dumpRight, setDumpRight] = useState(true);
@@ -593,8 +915,6 @@ function FirmwareDumper() {
     dualPlan && !dualPlan.ok && dualPlan.reason === "missing-partner"
       ? dualPlan.missingSide
       : null;
-  const startDisabled =
-    !yfy || (isDualCup && (checkingSide || !dualPlan?.ok));
   const dumpChipHint = yfy
     ? [
         yfy.info.sdkVersion ?? "",
@@ -607,7 +927,25 @@ function FirmwareDumper() {
     ? getDumpPresetsForDevice(dumpChipHint, yfy.info.firmwareVersion)
     : DUMP_PRESETS;
   const usesDefault8MbPresets = presets === DUMP_PRESETS;
-  const preset = presets.find((p) => p.id === presetId) ?? presets[0];
+  const isCustom = presetId === CUSTOM_DUMP_PRESET_ID;
+  const selectedDevicePreset = presets.find((p) => p.id === presetId) ?? presets[0];
+  const customRange = useMemo(
+    () => parseCustomDumpRange(customStart, customLength),
+    [customStart, customLength],
+  );
+  const activePreset: DumpPreset | null = isCustom
+    ? customRange.ok
+      ? {
+          id: customDumpPresetId(customRange.startAddr, customRange.length),
+          label: t("lab.dumpPreset.custom"),
+          description: t("lab.dumpPreset.customDesc"),
+          startAddr: customRange.startAddr,
+          length: customRange.length,
+        }
+      : null
+    : selectedDevicePreset;
+  const startDisabled =
+    !yfy || !activePreset || (isDualCup && (checkingSide || !dualPlan?.ok));
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -649,16 +987,12 @@ function FirmwareDumper() {
   };
 
   const presetLabel = (p: DumpPreset) =>
-    usesDefault8MbPresets && DUMP_PRESET_KEYS[p.id]
-      ? t(DUMP_PRESET_KEYS[p.id].label)
-      : p.label;
+    resolveDumpPresetCopy(p, usesDefault8MbPresets, t).label;
   const presetDesc = (p: DumpPreset) =>
-    usesDefault8MbPresets && DUMP_PRESET_KEYS[p.id]
-      ? t(DUMP_PRESET_KEYS[p.id].desc)
-      : p.description;
+    resolveDumpPresetCopy(p, usesDefault8MbPresets, t).description;
 
   const start = async () => {
-    if (!yfy || running) return;
+    if (!yfy || running || !activePreset) return;
     if (isDualCup) {
       if (checkingSide || !dualPlan?.ok) {
         if (dualPlan && !dualPlan.ok && dualPlan.reason === "missing-partner") {
@@ -683,7 +1017,7 @@ function FirmwareDumper() {
     }
     const ctrl = new AbortController();
     abortRef.current = ctrl;
-    const p = preset;
+    const p = activePreset;
     const pages = Math.ceil(p.length / 256);
     const startedAt = Date.now();
     const initialProgress: DumpProgress = {
@@ -711,16 +1045,19 @@ function FirmwareDumper() {
         : `airreps-${fw}-${p.id}-${hex32(p.startAddr)}.bin`;
 
     const files: DumpFile[] = [];
+    let currentTarget: DumpTarget = steps[0].target;
+    let currentFileStartedAt = startedAt;
     try {
       for (let idx = 0; idx < steps.length; idx++) {
         const step = steps[idx];
+        currentTarget = step.target;
+        currentFileStartedAt = Date.now();
         setState({
           phase: "running",
           preset: p,
           target: step.target,
           progress: initialProgress,
         });
-        const fileStartedAt = Date.now();
         const bytes = await dumpFlashRegion(yfy.race, p.startAddr, p.length, {
           signal: ctrl.signal,
           peer: step.peer ?? undefined,
@@ -739,13 +1076,20 @@ function FirmwareDumper() {
         });
         const fileName = dumpFileName(step.target);
         if (ctrl.signal.aborted) {
-          throw new Error("Firmware dump cancelled.");
+          throw new FlashDumpError("Firmware dump cancelled.", {
+            partialBytes: bytes.length > 0 ? bytes : null,
+            startAddr: p.startAddr,
+            pagesRead: pages,
+            pagesTotal: pages,
+            failedAddr: null,
+            cancelled: true,
+          });
         }
         files.push({
           bytes,
           fileName,
           target: step.target,
-          seconds: Math.round((Date.now() - fileStartedAt) / 1000),
+          seconds: Math.round((Date.now() - currentFileStartedAt) / 1000),
         });
         triggerDownload(bytes, fileName);
         if (idx + 1 < steps.length) {
@@ -779,11 +1123,18 @@ function FirmwareDumper() {
           .join(" + "),
       });
     } catch (e) {
-      if (ctrl.signal.aborted) {
-        setState({ phase: "idle" });
+      const nextState = buildInterruptedDumpState({
+        error: e,
+        aborted: ctrl.signal.aborted,
+        preset: p,
+        target: currentTarget,
+        elapsedSeconds: Math.round((Date.now() - currentFileStartedAt) / 1000),
+        completedFiles: files,
+        completeFileName: dumpFileName(currentTarget),
+      });
+      setState(nextState);
+      if (ctrl.signal.aborted || (e instanceof FlashDumpError && e.cancelled)) {
         toast({ tone: "info", title: t("lab.dumpCancelled"), body: t("lab.dumpCancelledBody") });
-      } else {
-        setState({ phase: "error", preset: p, message: errorMessage(e) });
       }
     } finally {
       abortRef.current = null;
@@ -895,7 +1246,7 @@ function FirmwareDumper() {
 
       <div role="radiogroup" aria-label={t("lab.dumperTitle")} className="mt-4 grid gap-2 sm:grid-cols-2">
         {presets.map((p) => {
-          const selected = p.id === preset.id;
+          const selected = !isCustom && p.id === selectedDevicePreset.id;
           return (
             <button
               key={p.id}
@@ -924,7 +1275,47 @@ function FirmwareDumper() {
             </button>
           );
         })}
+        <button
+          type="button"
+          role="radio"
+          aria-checked={isCustom}
+          disabled={running}
+          onClick={() => {
+            if (!isCustom) {
+              setCustomStart(formatCustomHexStart(selectedDevicePreset.startAddr));
+              setCustomLength(formatCustomHexLength(selectedDevicePreset.length));
+              setPresetId(CUSTOM_DUMP_PRESET_ID);
+            }
+          }}
+          className={cx(
+            "flex items-start gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors disabled:cursor-not-allowed sm:col-span-2",
+            isCustom ? "border-teal/45 bg-teal/[0.07]" : "border-line bg-well hover:border-line-strong"
+          )}
+        >
+          <span
+            className={cx(
+              "mt-0.5 grid size-4 flex-none place-items-center rounded-full border",
+              isCustom ? "border-teal" : "border-ink-3/60"
+            )}
+          >
+            {isCustom && <span className="size-2 rounded-full bg-teal" />}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[13px] font-medium text-ink">{t("lab.dumpPreset.custom")}</span>
+            <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">{t("lab.dumpPreset.customDesc")}</span>
+          </span>
+        </button>
       </div>
+
+      {isCustom && (
+        <CustomDumpRangeFields
+          startText={customStart}
+          lengthText={customLength}
+          onStartChange={setCustomStart}
+          onLengthChange={setCustomLength}
+          disabled={running}
+        />
+      )}
 
       <div className="mt-5">
         {state.phase === "running" ? (
@@ -955,55 +1346,24 @@ function FirmwareDumper() {
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" icon={Download} disabled={startDisabled} onClick={() => void start()}>
               {t("lab.dumpBtn", {
-                size: formatBytes(preset.length * selectedCount),
+                size: formatBytes((activePreset?.length ?? 0) * selectedCount),
               })}
             </Button>
-            <span className="font-mono text-[11.5px] text-ink-3">
-              {hex32(preset.startAddr)} → {hex32(preset.startAddr + preset.length - 1)}
-            </span>
+            {activePreset && (
+              <span className="font-mono text-[11.5px] text-ink-3">
+                {hex32(activePreset.startAddr)} → {hex32(activePreset.startAddr + activePreset.length - 1)}
+              </span>
+            )}
           </div>
         )}
 
-        {state.phase === "done" && (
-          <div className="notice notice-ok mt-4">
-            <CircleCheck size={16} className="mt-0.5 flex-none" />
-            <div className="min-w-0 flex-1">
-              <div className="font-medium">
-                {state.files.length > 1
-                  ? t("lab.dumpDoneBoth", { sec: state.totalSeconds })
-                  : t("lab.savedInSec", {
-                      size: formatBytes(state.files[0].bytes.length),
-                      sec: state.totalSeconds,
-                    })}
-              </div>
-              {state.files.map((file) => (
-                <div key={file.fileName} className="mt-3 first:mt-2">
-                  {isDualCup && (
-                    <div className="text-[12px] text-ink-3">
-                      {targetLabel(file.target)} · {formatBytes(file.bytes.length)} ·{" "}
-                      {file.seconds}s
-                    </div>
-                  )}
-                  <div className="mt-0.5 truncate font-mono text-[12px] opacity-85">
-                    {file.fileName}
-                  </div>
-                  <button
-                    type="button"
-                    className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium hover:underline"
-                    onClick={() => triggerDownload(file.bytes, file.fileName)}
-                  >
-                    <Download size={13} /> {t("lab.downloadAgain")}
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        {state.phase === "error" && (
-          <div className="notice notice-bad mt-4">
-            <TriangleAlert size={16} className="mt-0.5 flex-none" />
-            <span>{state.message}</span>
-          </div>
+        {(state.phase === "done" || state.phase === "cancelled" || state.phase === "error") && (
+          <DumpOutcomeNotice
+            state={state}
+            isDualCup={isDualCup}
+            targetLabel={targetLabel}
+            onDownload={triggerDownload}
+          />
         )}
       </div>
     </Card>

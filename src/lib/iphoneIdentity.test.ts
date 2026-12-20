@@ -3,12 +3,16 @@ import { resolveModel } from "../util";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
+  canEnableAppleMode,
   classifyBud,
+  enableAppleMode,
   iphoneIdentityCheckApplies,
+  isS865UltraFirmware,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
   type IdentityReader,
   type IdentityRecordResult,
+  type IdentityWriter,
 } from "./iphoneIdentity";
 import {
   NVKEY_LATE_REPLY_MS,
@@ -520,5 +524,153 @@ describe("iPhone identity check availability", () => {
     expect(iphoneIdentityCheckApplies(resolveModel("V310.1.865.8")?.yfyProject)).toBe(true);
     expect(iphoneIdentityCheckApplies(resolveModel("V310.1.705.59")?.yfyProject)).toBe(false);
     expect(iphoneIdentityCheckApplies(resolveModel(null)?.yfyProject)).toBe(false);
+  });
+});
+
+describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
+  it("only allows S865 ULTRA builds and rejects unpatched stock 865.10 or other models", () => {
+    expect(isS865UltraFirmware("V310.1.865.10.ULTRA.v1.7.0", "V310.1.865.10.ULTRA.v1.7.0")).toBe(true);
+    expect(isS865UltraFirmware("V310.1.865.10.ULTRA.v1.5.0")).toBe(true);
+    expect(isS865UltraFirmware("V310.1.865.10")).toBe(false);
+    expect(isS865UltraFirmware("V310.1.865.10.ULTRA.v1.7.0", "V310.1.865.10")).toBe(false);
+    expect(isS865UltraFirmware("V310.1.705.59.ULTRA.v1.7.0")).toBe(false);
+  });
+
+  it("writes ONLY 1-byte [0x01] to 0xFB00 on both buds and verifies via read-back", async () => {
+    const directStore = new Map<number, Uint8Array>([
+      [0xfb00, new Uint8Array([0])],
+      [0xfb01, ascii("SYN1234567")],
+      [0xfb17, ascii("SYNLEFT00000000001")],
+      [0xfb18, ascii("SYNRIGHT0000000002")],
+      [0xfb02, ascii("A3065")],
+      [0xfb07, ascii("Apple Inc.")],
+      [0xfb19, ascii("7B210000")],
+      [0xfb24, new Uint8Array([1, 2])],
+    ]);
+    const partnerStore = new Map<number, Uint8Array>(
+      [...directStore.entries()].map(([k, v]) => [k, v.slice()]),
+    );
+    const directWrites: Array<{ key: number; bytes: number[] }> = [];
+    const partnerWrites: Array<{ key: number; bytes: number[] }> = [];
+
+    const io: IdentityWriter = {
+      async readNvkey(key) {
+        return directStore.get(key)?.slice() ?? new Uint8Array(0);
+      },
+      async getPeerDestination() {
+        return { type: 5, id: 6 };
+      },
+      async readPeerNvkey(key) {
+        return partnerStore.get(key)?.slice() ?? new Uint8Array(0);
+      },
+      async writeNvkey(key, value) {
+        directWrites.push({ key, bytes: [...value] });
+        directStore.set(key, value.slice());
+        return true;
+      },
+      async relayFrame(inner) {
+        // Parse inner RACE 0x0A01 write frame: [05 5A lenLo lenHi 01 0A keyLo keyHi ...val]
+        const key = inner[6] | (inner[7] << 8);
+        const val = inner.slice(8);
+        partnerWrites.push({ key, bytes: [...val] });
+        partnerStore.set(key, val.slice());
+        return null;
+      },
+    };
+
+    const pre = await runIphoneIdentityCheck(io, FAST);
+    expect(
+      canEnableAppleMode({
+        project: "S865",
+        firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0",
+        partnerFirmwareVersion: "V310.1.865.10.ULTRA.v1.7.0",
+        result: pre,
+      }),
+    ).toEqual({ ok: true });
+    expect(
+      canEnableAppleMode({
+        project: "S865",
+        firmwareVersion: "V310.1.865.10",
+        result: pre,
+      }),
+    ).toEqual({ ok: false, reason: "not-ultra" });
+
+    const res = await enableAppleMode(
+      io,
+      {
+        project: "S865",
+        firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0",
+        partnerFirmwareVersion: "V310.1.865.10.ULTRA.v1.7.0",
+      },
+      FAST,
+    );
+    expect(res.wroteConnected).toBe(true);
+    expect(res.wrotePartner).toBe(true);
+    expect(res.verified).toBe(true);
+    expect(res.after.verdict).toBe("ok");
+    expect(directWrites).toEqual([{ key: 0xfb00, bytes: [1] }]);
+    expect(partnerWrites).toEqual([{ key: 0xfb00, bytes: [1] }]);
+  });
+
+  it("refuses to write when partner is unreachable or any identity record is missing", async () => {
+    const writes: number[] = [];
+    const baseIo = (opts: { peer: PeerDestination | null; missingKey?: number }): IdentityWriter => {
+      const store = new Map<number, Uint8Array>([
+        [0xfb00, new Uint8Array([0])],
+        [0xfb01, ascii("SYN1234567")],
+        [0xfb17, ascii("SYNLEFT00000000001")],
+        [0xfb18, ascii("SYNRIGHT0000000002")],
+        [0xfb02, ascii("A3065")],
+        [0xfb07, ascii("Apple Inc.")],
+        [0xfb19, ascii("7B210000")],
+        [0xfb24, new Uint8Array([1, 2])],
+      ]);
+      if (opts.missingKey) store.set(opts.missingKey, new Uint8Array(0));
+      return {
+        async readNvkey(k) {
+          return store.get(k)?.slice() ?? new Uint8Array(0);
+        },
+        async getPeerDestination() {
+          return opts.peer;
+        },
+        async readPeerNvkey(k) {
+          return store.get(k)?.slice() ?? new Uint8Array(0);
+        },
+        async writeNvkey(k) {
+          writes.push(k);
+          return true;
+        },
+        async relayFrame() {
+          writes.push(-1);
+          return null;
+        },
+      };
+    };
+
+    await expect(
+      enableAppleMode(
+        baseIo({ peer: null }),
+        { project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0" },
+        FAST,
+      ),
+    ).rejects.toThrow(/Both earbuds must be connected/i);
+
+    await expect(
+      enableAppleMode(
+        baseIo({ peer: { type: 5, id: 6 }, missingKey: 0xfb19 }),
+        { project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0" },
+        FAST,
+      ),
+    ).rejects.toThrow(/missing or unreadable/i);
+
+    await expect(
+      enableAppleMode(
+        baseIo({ peer: { type: 5, id: 6 } }),
+        { project: "S865", firmwareVersion: "V310.1.865.10" },
+        FAST,
+      ),
+    ).rejects.toThrow(/ULTRA/i);
+
+    expect(writes).toEqual([]);
   });
 });

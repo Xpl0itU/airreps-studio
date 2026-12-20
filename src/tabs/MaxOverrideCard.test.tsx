@@ -15,9 +15,12 @@ const PASSED: MaxLayoutVerdict = {
   ],
 };
 
-function render(props: Partial<Parameters<typeof MaxOverrideCard>[0]> = {}) {
+function render(
+  props: Partial<Parameters<typeof MaxOverrideCard>[0]> = {},
+  locale: "en" | "zh" = "en",
+) {
   const html = renderToStaticMarkup(
-    <I18nProvider>
+    <I18nProvider initialLocale={locale}>
       <MaxOverrideCard
         current="152.6.23.41"
         locked={false}
@@ -78,30 +81,51 @@ describe("MaxOverrideCard", () => {
   });
 });
 
-describe("MaxOverrideCard, iOS 27 candidate", () => {
+describe("MaxOverrideCard, iOS 27 pairing fix", () => {
   const cand = { target: H23_IOS27_CANDIDATE, current: "152.6.23.50" };
 
-  it("says what it is: the official .50 with one byte changed for iOS 27, untested", () => {
-    const { text } = render(cand);
-    expect(text).toContain("official 152.6.23.50 with one byte changed for iOS 27");
-    expect(text).toContain("same one-byte change the vendor made in its newer H230 build");
-    expect(text).toContain("untested on hardware");
-    expect(text).toContain("nobody has confirmed that it fixes pairing on iOS 27");
-    expect(text).toContain("Tester · untested");
-    expect(text).toContain("a Max can't be recovered from a failed flash");
+  it("shows the verified iOS 27 fix copy and Forget & Re-pair guidance in EN", () => {
+    const { text } = render(cand, "en");
+    expect(text).toContain("H23 152.6.23.50 — iOS 27 pairing fix");
+    expect(text).toContain("iOS 27 fix · layout-guarded");
+    expect(text).toContain(
+      "Official 152.6.23.50 with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets)",
+    );
+    expect(text).toContain("Forget This Device on iPhone and Mac and re-pair");
+    expect(text).toContain("requires Forget & Re-pair on iPhone/Mac afterwards");
+    expect(text).toContain("an AirPods Max can't recover from a failed flash");
     expect(text).toContain("Your headset is on 152.6.23.50");
-    // not the wording of the official-file path
+    expect(text).toContain("3. Download the iOS 27 fix");
+    // not the wording of the official-file tester path
     expect(text).not.toContain("didn't list");
+    expect(text).not.toContain("untested");
+  });
+
+  it("shows the verified iOS 27 fix copy and Forget & Re-pair guidance in ZH", () => {
+    const { text, button } = render(cand, "zh");
+    expect(text).toContain("H23 152.6.23.50 —— iOS 27 配对修复版");
+    expect(text).toContain("iOS 27 修复 · 布局校验");
+    expect(text).toContain("忽略此设备并重新配对");
+    expect(text).toContain("忽略并重新配对");
+    expect(text).toContain("3. 下载 iOS 27 修复版");
+    expect(button("下载 152.6.23.50（iOS 27 修复版）")?.disabled).toBe(true);
   });
 
   it("keeps the opt-in and the download behind the layout check", () => {
     const idle = render(cand);
     expect(idle.checkboxDisabled).toBe(true);
-    expect(idle.button("Download tester build 152.6.23.50")?.disabled).toBe(true);
+    expect(idle.button("Download 152.6.23.50 (iOS 27 fix)")?.disabled).toBe(true);
     const passedOnly = render({ ...cand, verdict: PASSED });
     expect(passedOnly.checkboxDisabled).toBe(false);
-    expect(passedOnly.button("Download tester build")?.disabled).toBe(true);
-    expect(render({ ...cand, verdict: PASSED, optIn: true }).button("Download tester build")?.disabled).toBe(false);
-    expect(render({ ...cand, verdict: { ...PASSED, ok: false }, optIn: true }).button("Download tester build")?.disabled).toBe(true);
+    expect(passedOnly.button("Download 152.6.23.50 (iOS 27 fix)")?.disabled).toBe(true);
+    expect(
+      render({ ...cand, verdict: PASSED, optIn: true }).button("Download 152.6.23.50 (iOS 27 fix)")
+        ?.disabled,
+    ).toBe(false);
+    expect(
+      render({ ...cand, verdict: { ...PASSED, ok: false }, optIn: true }).button(
+        "Download 152.6.23.50 (iOS 27 fix)",
+      )?.disabled,
+    ).toBe(true);
   });
 });
