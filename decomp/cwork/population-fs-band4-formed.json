@@ -1,0 +1,355 @@
+{
+ "programme": "Band-4 formed-input sub-population: the no-comparable-cases stays of bands 1-2 (FQ 42 + FR 45), re-taken with formed-input case generation",
+ "rule": "verdict in adjudication-fq.json / adjudication-fr.json contains no-comparable-cases",
+ "count": 87,
+ "functions": [
+  {
+   "address": "0x08213398",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x082363f6",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08286c2c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830c47c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830e34c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830e78c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830e830",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830f63c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830f8ec",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0830fba4",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08310f14",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08310f20",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0831170c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083117c6",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08311820",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0831183a",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08311d18",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08311f04",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083132d8",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08315430",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083159d4",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08315da4",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08315e2c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083167d4",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08317074",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08317798",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083177a8",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083179da",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0831802e",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0831828a",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0831951a",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0831d23a",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0832bc00",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0832bc30",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x083342f8",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0833a51c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0833a540",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08340248",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08341662",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x0834168a",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08341696",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x08341c6c",
+   "from": "adjudication-fq.json"
+  },
+  {
+   "address": "0x081e83bc",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082133b8",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0821ed3a",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0821f196",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082357f0",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08284142",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082beafc",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082d16cc",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082d2ffc",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082d7d80",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082eb2c4",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x082f3290",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08307e10",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0830e412",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0830e876",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0830e9e2",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0830f5de",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0830fb64",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08310770",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08310792",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x083108fa",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08311766",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08313302",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08313ca6",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x083142c6",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08314ed0",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x083153f0",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08315b08",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0831702e",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08319dc6",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x083222d6",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832a2f0",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832a35c",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832a7b2",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832a7d4",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832c08c",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832d566",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832e742",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0832ffa0",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x083381a0",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x083386fc",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08343eb4",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x08343f3c",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0835af40",
+   "from": "adjudication-fr.json"
+  },
+  {
+   "address": "0x0835bd90",
+   "from": "adjudication-fr.json"
+  }
+ ]
+}
