@@ -157,7 +157,8 @@ def _seeded_window(wbase: int, wsize: int, case: int) -> bytes:
 def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
              zero_ram: bool = False, cap: int = 40000, lo: int = None,
              call_model=None, env_advance=None, callees=None,
-             fault_page=None, pokes=None, sp_shift: int = 0):
+             fault_page=None, pokes=None, sp_shift: int = 0,
+             fp_box=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -167,7 +168,7 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
                                    UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8,
                                    UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
                                    UC_ARM_REG_R12, UC_ARM_REG_SP, UC_ARM_REG_LR,
-                                   UC_ARM_REG_PC)
+                                   UC_ARM_REG_PC, UC_ARM_REG_S0)
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     img = IMAGE.read_bytes()
     base, size = IMG_WINDOW
@@ -213,6 +214,15 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
 
     def hook(uc, access, address, size, value, _):
         page = address & ~(PAGE - 1)
+        if page + PAGE >= 0x100000000:
+            # Task FO: the top page's demand-map region end wraps
+            # 2^32; mem_map there corrupts Unicorn's region list
+            # and a later access segfaults in
+            # memory_region_access_valid_arm (S605 0x08343028:
+            # orig layout faults cleanly, cand layout crashes).
+            # Never map it -- the access faults deterministically,
+            # as it does on the target's top-of-space region.
+            return False
         if fault_page is not None and page == fault_page and \
                 access in (UC_MEM_READ_UNMAPPED,
                            UC_MEM_WRITE_UNMAPPED):
@@ -336,6 +346,12 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     uc.reg_write(UC_ARM_REG_LR, VMA_SENTINEL | 1)
     def _snap():
         regs_out = [uc.reg_read(r) for r in reg_ids]
+        if fp_box is not None:
+            # Task FQ: FP-observing runs (FP_HARD-declared
+            # records) capture the AAPCS float return register;
+            # s0 is the one FP register the ABI makes
+            # observable at exit.
+            fp_box.append(uc.reg_read(UC_ARM_REG_S0))
         sp = uc.reg_read(UC_ARM_REG_SP)
         mem = {}
         mem["scratch"] = bytes(uc.mem_read(VMA_SCRATCH, 0x10000))
@@ -505,7 +521,8 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                        lo: int = None, relativize_frame: bool = False,
                        call_model=None, env_advance=None, callees=None,
                        saved_push=None, std_pokes=None,
-                       cand_sp_shift: int = 0):
+                       cand_sp_shift: int = 0,
+                       observe_s0: bool = False):
     """PASS / FAIL / INCONCLUSIVE, mirroring pipeline thresholds.
     Compares AAPCS-observable state only (see model note above).
     cap: per-case instruction cap (Task DW: the default 40000 is
@@ -544,11 +561,14 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                     regs.append(rng.randrange(0, 2 ** 32))
                 else:
                     regs.append(VMA_SCRATCH + rng.randrange(0, 0x1000))
+        obox = [] if observe_s0 else None
+        cbox = [] if observe_s0 else None
         o, oerr, _ = _run_vma(orig, addr, regs, scratch, case,
                               zero_ram=zero_ram, cap=cap, lo=lo,
                               call_model=call_model,
                               env_advance=env_advance,
-                              callees=callees, pokes=std_pokes)
+                              callees=callees, pokes=std_pokes,
+                              fp_box=obox)
         if o is None:
             skipped += 1
             continue
@@ -557,7 +577,8 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                               call_model=call_model,
                               env_advance=env_advance,
                               callees=callees, pokes=std_pokes,
-                              sp_shift=cand_sp_shift)
+                              sp_shift=cand_sp_shift,
+                              fp_box=cbox)
         if c is None:
             return "INCONCLUSIVE", \
                 f"candidate {cerr} where original completed (case {case})"
@@ -599,6 +620,10 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                 why = f"memory writes differ ({keys[:2]})"
             return "FAIL", (f"case {case}: {why} "
                             f"(orig r0=0x{o[0][0]:08X} cand r0=0x{c[0][0]:08X})")
+        if observe_s0 and obox != cbox:
+            return "FAIL", (f"case {case}: s0 differs "
+                            f"(orig s0=0x{obox[-1]:08X} "
+                            f"cand s0=0x{cbox[-1]:08X})")
     if compared < 6:
         return "INCONCLUSIVE", (f"only {compared} comparable cases completed "
                                 f"({skipped} skipped)")
@@ -630,6 +655,11 @@ def semantic_check_vma(orig: bytes, cand: bytes, addr: int, cases: int = 32,
                      "active (Task FM STD_POKES: declared "
                      "absolute writes applied after seeding, "
                      "identical for both sides)")
+    if observe_s0:
+        rel_note += ("; s0 (AAPCS float return register) "
+                     "compared bit-exact (Task FQ FP "
+                     "observation for FP_HARD-declared "
+                     "records)")
     if cand_sp_shift:
         rel_note += ("; candidate frame-base alignment "
                      f"active (SP_SHIFT {cand_sp_shift:+d}: "
@@ -829,6 +859,26 @@ def fault_check_vma(orig: bytes, cand: bytes, addr: int, decl,
 
 # ---------------------------------------------------------------- probe
 
+def _pool_outside_span(orig: bytes, addr: int) -> bool:
+    """True iff the span holds a PC-relative literal load whose
+    pool target lies outside [addr, addr+len(orig)) — the shape
+    the pipeline semantic model cannot execute faithfully (it
+    relocates the code and zero-fills past the span)."""
+    from capstone import (Cs, CS_ARCH_ARM, CS_MODE_THUMB,
+                          CS_MODE_MCLASS, CS_OP_MEM)
+    from capstone.arm import ARM_REG_PC
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
+    md.detail = True
+    for i in md.disasm(orig, addr):
+        if i.mnemonic.startswith("ldr") and len(i.operands) >= 2:
+            op = i.operands[1]
+            if op.type == CS_OP_MEM and op.mem.base == ARM_REG_PC:
+                tgt = ((i.address + 4) & ~3) + op.mem.disp
+                if not (addr <= tgt < addr + len(orig)):
+                    return True
+    return False
+
+
 def probe_fn(fn, cases):
     addr = int(fn["address"], 16)
     size = SPAN_OVERRIDES.get(fn["address"], fn["size"])
@@ -843,6 +893,9 @@ def probe_fn(fn, cases):
            "manifest_size": fn["size"],
            "leaf": fn.get("leaf", True), "group": fn.get("group"),
            "source": fn["source"], "compilers": {}, "cand_bytes": {}}
+    fp_declared = addr in gen_band.FP_HARD or bool(fn.get("fp_hard"))
+    if fp_declared:
+        res["fp_hard"] = True
     cand_store = {}
     for cname, base_cfg in cprobe.COMPILERS.items():
         # Ghidra-view candidates use Ghidra type names; the prelude
@@ -857,7 +910,12 @@ def probe_fn(fn, cases):
         for opt in cprobe.OPT_LEVELS:
             tag = f"{symbol}_{cname}"
             try:
-                obj = cprobe.compile_obj(cfg, src, opt, tag)
+                obj = cprobe.compile_obj(
+                    cfg, src, opt, tag,
+                    flags=(["-mfloat-abi=hard"
+                            if f == "-mfloat-abi=soft" else f
+                            for f in cprobe.CPU_FLAGS]
+                           if fp_declared else None))
                 if fn.get("leaf", True):
                     cand = cprobe.section_bytes(cfg, obj, symbol, tag + f"_{opt[1:]}")
                 else:
@@ -867,6 +925,17 @@ def probe_fn(fn, cases):
                             "cand_len": len(cand),
                             "class": cprobe.classify(orig, cand)}
                 cand_store.setdefault(cname, {})[opt] = cand
+                if fp_declared and cname == "gcc13" and opt == "-Os":
+                    # Task FQ: the Task FI mechanism check —
+                    # the hard-float option is void (a tooling
+                    # error, never a verdict) unless the
+                    # candidate pulls in no __aeabi FP libcall
+                    # and actually contains VFP arithmetic.
+                    _spec_dn = importlib.util.spec_from_file_location(
+                        "verify_dn", HERE / "verify_dn.py")
+                    _dn = importlib.util.module_from_spec(_spec_dn)
+                    _spec_dn.loader.exec_module(_dn)
+                    _dn._check_fp_hard(cfg, obj, cand, addr)
             except RuntimeError as e:
                 per[opt] = {"error": str(e)[:300]}
         res["compilers"][cname] = per
@@ -894,8 +963,34 @@ def probe_fn(fn, cases):
         return res, orig, cand_store
     rv = fn.get("returns_value",
                 RETURNS_VALUE.get(fn["address"], True))
-    if fn.get("leaf", True) and rv:
+    if fp_declared:
+        # Task FQ: FP_HARD-declared records are gated by the
+        # VMA runner with s0 observed — the pipeline model
+        # observes no FP state, so its PASS would be vacuous
+        # for a record whose whole effect is the float
+        # return (the EK artefact-refusal class).
+        verdict, detail = semantic_check_vma(
+            orig, cand, addr, cases=cases, returns_value=rv,
+            observe_s0=True)
+    elif fn.get("leaf", True) and rv:
         verdict, detail = pipeline.semantic_check(orig, cand, addr, cases=cases)
+        if verdict == "FAIL" and _pool_outside_span(orig, addr):
+            # Task FQ conviction: the pipeline model relocates the
+            # code to SEM_CODE and zero-fills past the span, so a
+            # literal-pool word outside the census extent reads as
+            # 0 for the original while the candidate materialises
+            # the true constant — a false FAIL class (31 r0-address
+            # + 19 register records in FP band 1, every one with a
+            # pool target outside the span; VMA re-runs PASS).
+            # The VMA runner executes at the true address with the
+            # full image mapped, so its verdict decides here.
+            v2, d2 = semantic_check_vma(orig, cand, addr, cases=cases,
+                                        returns_value=rv)
+            detail += (f" | pool-outside-span: pipeline model "
+                       f"relocation limit — VMA-runner verdict: "
+                       f"{v2}: {d2}")
+            if v2 == "PASS":
+                verdict = "PASS"
         if verdict == "INCONCLUSIVE":
             # The pipeline model faults on inputs whose pointer
             # chains leave its fixed regions; the VMA runner's

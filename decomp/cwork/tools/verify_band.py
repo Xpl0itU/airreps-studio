@@ -82,6 +82,11 @@ def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
 
     def hook(uc, access, address, size, value, _):
         page = address & ~(PAGE - 1)
+        if page + PAGE >= 0x100000000:
+            # Task FO: never demand-map the wrapping top page
+            # (see ae2_probe._run_vma's hook) -- deterministic
+            # fault instead of a corrupted Unicorn region list.
+            return False
         if access == UC_MEM_FETCH_UNMAPPED:
             try:
                 uc.mem_map(page, PAGE)
@@ -297,16 +302,31 @@ def main():
         cfg["extra"] = list(cfg.get("extra", [])) + \
             ["-include", str(HERE / "ghidra_types.h")]
         symbol = rec["symbol"]
-        obj = cprobe.compile_obj(cfg, src, opt, f"verify_{symbol}_{cname}")
+        fp_rec = bool(rec.get("fp_hard"))
+        obj = cprobe.compile_obj(
+            cfg, src, opt, f"verify_{symbol}_{cname}",
+            flags=(["-mfloat-abi=hard" if f == "-mfloat-abi=soft"
+                    else f for f in cprobe.CPU_FLAGS]
+                   if fp_rec else None))
         if rec["leaf"]:
             cand = cprobe.section_bytes(cfg, obj, symbol,
                                         f"verify_{symbol}_{cname}_x")
         else:
             cand = cprobe.vma_bytes(cfg, obj, symbol, addr, size,
                                     f"verify_{symbol}_{cname}_x")
+        if fp_rec:
+            # Task FQ: same Task FI mechanism check as the
+            # probe — a void hard-float option is a tooling
+            # error, never a verdict.
+            _spec_dn = importlib.util.spec_from_file_location(
+                "verify_dn", HERE / "verify_dn.py")
+            _dn = importlib.util.module_from_spec(_spec_dn)
+            _spec_dn.loader.exec_module(_dn)
+            _dn._check_fp_hard(cfg, obj, cand, addr)
         rv = rec.get("returns_value", True)
         verdict, detail = ae2.semantic_check_vma(
-            orig, cand, addr, cases=128, returns_value=rv)
+            orig, cand, addr, cases=128, returns_value=rv,
+            observe_s0=fp_rec)
         fn = gen_band.Func(addr, size, md)
         covered, uncovered, completed = block_coverage(fn, orig)
         total_blocks = len(fn.blocks)

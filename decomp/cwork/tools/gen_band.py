@@ -2405,12 +2405,27 @@ class Nat:
                 self.set_expr(rd, e)
             else:
                 bv = val(amt)
+                # Task FQ conviction (0x081ccc78): the
+                # register-specified shift amount is the
+                # register's low BYTE in ARM semantics; the
+                # result is 0 (lsl/lsr) or the sign fill
+                # (asr) for amounts >= 32. The old render
+                # masked to 31 bits, which is only correct
+                # for amounts < 32 and silently wrong for
+                # 32..255 — the nat candidate for 0x081ccc78
+                # stored a nonzero word where the original
+                # stored 0 (shift byte 0xC6 in the seeded
+                # case). Guarded forms, as in Sim's helpers.
                 if m == "lsl":
-                    e = f"({a} << ({bv} & 31u))"
+                    e = (f"((({bv} & 0xFFu) >= 32u) ? 0u : "
+                         f"({a} << ({bv} & 0xFFu)))")
                 elif m == "lsr":
-                    e = f"({a} >> ({bv} & 31u))"
+                    e = (f"((({bv} & 0xFFu) >= 32u) ? 0u : "
+                         f"({a} >> ({bv} & 0xFFu)))")
                 else:
-                    e = f"((uint32_t)((int32_t){a} >> ({bv} & 31u)))"
+                    e = (f"((uint32_t)((({bv} & 0xFFu) >= 32u) "
+                         f"? ((int32_t){a} >> 31) "
+                         f": ((int32_t){a} >> ({bv} & 0xFFu))))")
                 self.set_expr(rd, e)
             if sf:
                 self.flag = ("alu0", self.exprs[rd])

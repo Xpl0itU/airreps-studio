@@ -66,7 +66,19 @@ def gen_candidates(fn_row, cand_root, md):
     for backend, cls in (("sim", gen_band.Sim), ("nat", gen_band.Nat)):
         try:
             if backend == "sim":
-                body, helpers = cls(fn).render(name)
+                try:
+                    body, helpers = cls(fn).render(name)
+                except gen_band.Unsupported as e:
+                    if "FP_HARD" not in str(e):
+                        raise
+                    # Task FQ: the generator's own FP refusal
+                    # is the declaration evidence — declare the
+                    # record in FP_HARD (the Task FI tier) and
+                    # render again; the probe/verify path then
+                    # builds hard-float and observes s0.
+                    gen_band.FP_HARD.add(addr)
+                    fn_row = {**fn_row, "fp_hard": True}
+                    body, helpers = cls(fn).render(name)
             else:
                 body, helpers = cls(fn).render(name), False
         except Exception:
@@ -97,6 +109,8 @@ def gen_candidates(fn_row, cand_root, md):
                "size": size, "leaf": True, "returns_value": rv,
                "source": f"cwork/fp-band1/{backend}/{fname}",
                "group": f"fp-band1-{backend}"}
+        if fn_row.get("fp_hard"):
+            ent["fp_hard"] = True
         if fn_row.get("extent_extended"):
             ent["extent_extended"] = True
             ent["ledger_size"] = fn_row["ledger_size"]
