@@ -255,6 +255,8 @@ const EN = {
     "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
   "guide.iosHrComputer":
     "HR (BullSuper) earbuds need a computer with Chrome or Edge.",
+  "guide.iosFirmwareComputer":
+    "Firmware updates are blocked on iPhone and iPad because Bluetooth LE can stall mid-flash. Use Chrome or Edge on a computer to update firmware.",
   "guide.iosNoBtBrowsers":
     "Safari, Chrome and Firefox on iPhone and iPad have no Bluetooth at all. Only Bluefy does.",
   "guide.iosNothingFoundSummary":
@@ -267,7 +269,7 @@ const EN = {
     "That list only showed devices that look like earbuds. If yours weren’t in it, open the full list and pick the row that isn’t a speaker, a phone or genuine AirPods.",
   "connect.iosGetBluefy": "Get Bluefy (free)",
   "connect.iosBluefyBody":
-    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it. TigerBuilder works over BLE; Huilian over BLE hasn’t been tested on hardware yet.",
+    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it for controls and EQ (TigerBuilder works over BLE; Huilian over BLE hasn’t been tested on hardware yet). Firmware updates require Chrome or Edge on a computer.",
   "connect.iosCopyLink": "Copy link",
   "connect.iosTileBudsTitle": "Earbuds out",
   "connect.iosTileBudsBody": "Both out of the case",
@@ -2312,6 +2314,8 @@ const ZH: Record<MessageKey, string> = {
   "guide.iosPickName":
     "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
+  "guide.iosFirmwareComputer":
+    "iPhone 和 iPad 上禁止更新固件（低功耗蓝牙传输可能在中途卡住）。请在电脑上使用 Chrome 或 Edge 更新固件。",
   "guide.iosNoBtBrowsers":
     "iPhone 和 iPad 上的 Safari、Chrome 和 Firefox 都完全无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
@@ -2324,7 +2328,7 @@ const ZH: Record<MessageKey, string> = {
     "刚才的列表只显示看起来像耳机的设备。如果没有你的耳机，请打开完整列表，选择不是音箱、手机或正品 AirPods 的那一行。",
   "connect.iosGetBluefy": "获取 Bluefy（免费）",
   "connect.iosBluefyBody":
-    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接。悦虎耳机可通过 BLE 连接；慧联耳机的 BLE 连接尚未在实机上测试。",
+    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接以使用控制与均衡器（悦虎耳机可通过 BLE 连接；慧联耳机的 BLE 连接尚未在实机上测试）。固件更新需要在电脑上使用 Chrome 或 Edge。",
   "connect.iosCopyLink": "复制链接",
   "connect.iosTileBudsTitle": "取出耳机",
   "connect.iosTileBudsBody": "左右耳都从充电盒取出",

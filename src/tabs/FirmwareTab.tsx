@@ -1292,6 +1292,7 @@ export function FirmwareTab() {
         : null))
     : null;
   // Which flasher runs, or why none may: a single image must never stand in for a pair.
+  const hostOs = detectHostOs();
   const flashPlan = planYfyFlash({
     deviceProject: projectMatch?.deviceProject ?? connectedProject,
     packageProject: projectMatch?.pkgProject ?? null,
@@ -1307,7 +1308,7 @@ export function FirmwareTab() {
   });
   const bleOnIos = isBleFlashOnIos({
     transport: yfy?.kind ?? null,
-    hostOs: detectHostOs(),
+    hostOs,
   });
   const flashPlanMessage = flashPlan.ok
     ? null
@@ -1694,6 +1695,16 @@ export function FirmwareTab() {
   return (
     <div className="grid grid-cols-1 gap-6">
       <PostFlashRestore />
+      {hostOs === "ios" && !(yfy?.kind === "webbluetooth" && bleOnIos) && (
+        <div
+          className="notice notice-warn text-[12.5px]"
+          role="status"
+          data-ios-firmware-notice
+        >
+          <Bluetooth size={15} className="mt-0.5 flex-none" />
+          <span>{t("firmware.gateBleIos")}</span>
+        </div>
+      )}
       {info?.isUnpatched86510 && (
         <div className="notice notice-warn">
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
