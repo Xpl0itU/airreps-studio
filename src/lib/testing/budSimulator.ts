@@ -56,6 +56,11 @@ export interface SimOptions {
   relayReadsWrongBud?: boolean;
   /** Starting a transaction blanks the first staging sector. */
   startClearsStaging?: boolean;
+  /**
+   * The other bud can't be reached. `refused`: still listed, but the connected bud won't pass
+   * anything on (seen on real buds). `gone`: not listed either.
+   */
+  partnerAway?: () => "refused" | "gone" | undefined;
   /** Fail this many integrity checks although the flash is right. */
   failIntegrityChecks?: number;
 }
@@ -101,6 +106,15 @@ export class SimLink implements ByteTransport {
     if (!this.connected) throw new Error("link closed");
     const cmd = frame[4] | (frame[5] << 8);
     const p = frame.slice(6);
+    const away = this.options.partnerAway?.();
+    if (cmd === RACE_CMD.RELAY_GET_AVA_DST && away === "gone") {
+      this.emit(this.frame(0x5b, cmd, new Uint8Array(0)));
+      return;
+    }
+    if (cmd === RACE_CMD.RELAY_PASS_TO_DST && away) {
+      this.emit(this.frame(0x5b, cmd, new Uint8Array([0xff])));
+      return;
+    }
     if (cmd === RACE_CMD.RELAY_GET_AVA_DST) {
       this.emit(this.frame(0x5b, cmd, new Uint8Array([5, 6])));
       return;

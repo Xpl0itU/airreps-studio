@@ -14,13 +14,18 @@ import {
 } from "./testing/budSimulator";
 
 /** Waits in the flashers are seconds long. Replies here are immediate, so shrink the waits. */
+const SPEEDUP = 300;
 const realSetTimeout = globalThis.setTimeout;
+const realNow = Date.now;
 beforeAll(() => {
+  const start = realNow();
   globalThis.setTimeout = ((fn: () => void, ms = 0, ...args: []) =>
-    realSetTimeout(fn, ms / 300, ...args)) as typeof setTimeout;
+    realSetTimeout(fn, ms / SPEEDUP, ...args)) as typeof setTimeout;
+  Date.now = () => start + (realNow() - start) * SPEEDUP;
 });
 afterAll(() => {
   globalThis.setTimeout = realSetTimeout;
+  Date.now = realNow;
 });
 
 type Kind = "pair" | "per-bud" | "max" | "headset";
@@ -297,6 +302,64 @@ describe("interrupted updates on simulated flash", () => {
     // Only its first and last 4 KB.
     expect(third.pages[0]).toBeLessThanOrEqual(32);
     expect(holds(buds, 1, file)).toBe(true);
+  });
+
+  describe("when the second bud drops off during a per-bud update", () => {
+    const file = simPackage(0x20000, 40, chipOf("per-bud"));
+
+    it.each([
+      { when: "before its first command", after: 0 },
+      { when: "in the middle of its write", after: 300 },
+    ])("waits for it $when and carries on by itself", async ({ after }) => {
+      const buds = budsFor("per-bud", file.length);
+      let partnerWrites = 0;
+      let agentChecked = false;
+      let refusals = 0;
+      const result = await attempt("per-bud", buds, [file, file], {
+        fault: (e) => {
+          if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === 1) partnerWrites++;
+          if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.role === 0) agentChecked = true;
+          return undefined;
+        },
+        // Longer than every retry the flasher makes on its own.
+        partnerAway: () =>
+          agentChecked && partnerWrites >= after && refusals < 20
+            ? (refusals++, "refused")
+            : undefined,
+      });
+      expect(result.error).toBeNull();
+      expect(result.messages.some((m) => /Waiting for it to come back/.test(m))).toBe(true);
+      // The first bud is not written again, and the second one continues where it was.
+      expect(result.pages[0]).toBeLessThan(520);
+      expect(result.pages[1]).toBeLessThan(520 + 32);
+      expect(holds(buds, 0, file) && holds(buds, 1, file)).toBe(true);
+    });
+
+    it("stops with a clear message when it stays away, and keeps the first bud's copy", async () => {
+      const buds = budsFor("per-bud", file.length);
+      let agentChecked = false;
+      const result = await attempt("per-bud", buds, [file, file], {
+        fault: (e) => {
+          if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK) agentChecked = true;
+          return undefined;
+        },
+        partnerAway: () => (agentChecked ? "gone" : undefined),
+      });
+      expect(result.error).toMatch(/did not come back\. Nothing was installed/);
+      expect(result.link.committed).toEqual([]);
+      const retry = await attempt("per-bud", buds, [file, file]);
+      expect(retry.error).toBeNull();
+      // Only its first and last 4 KB.
+      expect(retry.pages[0]).toBeLessThanOrEqual(32);
+    });
+
+    it("does not start when it is not answering at all", async () => {
+      const buds = budsFor("per-bud", file.length);
+      const result = await attempt("per-bud", buds, [file, file], { partnerAway: () => "gone" });
+      expect(result.error).toMatch(/Both buds must be connected.*Nothing was written/);
+      expect(result.link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
+      expect(result.pages).toEqual([0, 0]);
+    });
   });
 
   it("gives up on continuing when attempts keep stopping at the same place", async () => {

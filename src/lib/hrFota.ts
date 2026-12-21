@@ -650,6 +650,18 @@ export async function flashYfy1562TwsFota(
   });
 }
 
+/** The other bud stopped answering, as opposed to answering with an error. */
+class PartnerLostError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PartnerLostError";
+  }
+}
+
+/** How long to wait for the other bud to come back, and how often to ask. */
+const PARTNER_WAIT_MS = 120_000;
+const PARTNER_POLL_MS = 4000;
+
 /**
  * Dual-Bud AB1562 (`libfota1562`) TWS FOTA matching BullSuper's `Airoha1562FotaMgr.startUpdateDualFotaPartition()`.
  *
@@ -722,6 +734,7 @@ export async function flashHr1562TwsFota(
   } else if (!race.transport.connected) {
     throw new Error(LINK_DROPPED_MSG);
   }
+  const partnerListed = freshPeer !== null;
 
   const refreshPartnerPeer = async (): Promise<boolean> => {
     const refreshed = await waitForPeerDestination(race, {
@@ -791,8 +804,56 @@ export async function flashHr1562TwsFota(
       }
     }
     const why = lastErr instanceof Error ? lastErr.message : String(lastErr);
+    if (isPartner) throw new PartnerLostError(`${label}: ${why}`);
     throw new Error(`${label}: ${why}`);
   };
+
+  /**
+   * Ask the other bud something read-only. Being listed is not enough: in AR-M9V9CK the
+   * connected bud still listed its partner while refusing to pass anything on to it.
+   */
+  const partnerAnswers = async (): Promise<boolean> => {
+    await refreshPartnerPeer();
+    checkAbort();
+    try {
+      await race.relayRaceFrame(
+        buildRaceFrame(RACE_CMD.FOTA_PARTITION_INFO, new Uint8Array([0x01, 0xff, 0x00])),
+        activePeer,
+        RACE_CMD.FOTA_PARTITION_INFO,
+        RACE_TYPE_INDICATION,
+        3000,
+      );
+      return true;
+    } catch {
+      checkAbort();
+      if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+      return false;
+    }
+  };
+
+  /** The other bud went to sleep or out of range: give the user two minutes to get it back. */
+  const waitForPartner = async (): Promise<void> => {
+    const deadline = Date.now() + PARTNER_WAIT_MS;
+    while (Date.now() < deadline) {
+      if (await partnerAnswers()) return;
+      onProgress({
+        stage: "query-partition",
+        percent: 50,
+        message: `The ${partnerLabel} lost its connection. Take both buds out of the case and keep them close together. Waiting for it to come back…`,
+      });
+      await new Promise((r) => setTimeout(r, PARTNER_POLL_MS));
+    }
+    throw new Error(
+      `The ${partnerLabel} lost its connection and did not come back. Nothing was installed. ` +
+        "Take both buds out of the case and wait until Studio shows both batteries.",
+    );
+  };
+
+  if (!partnerListed && !(await partnerAnswers())) {
+    throw new Error(
+      "Both buds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
+    );
+  }
 
   const flashSingleSide = async (
     isPartner: boolean,
@@ -936,6 +997,7 @@ export async function flashHr1562TwsFota(
 
         let lastErr = "";
         let ok = false;
+        let unanswered = false;
         for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
           if (attempt > 0) {
             if (!race.transport.connected) {
@@ -971,16 +1033,18 @@ export async function flashHr1562TwsFota(
               break;
             }
             lastErr = `status 0x${resp.payload[0].toString(16)}`;
+            unanswered = false;
           } catch (e) {
             if (signal?.aborted) throw e;
             if (!race.transport.connected) {
               throw new Error(LINK_DROPPED_MSG);
             }
+            unanswered = true;
             lastErr = e instanceof Error ? e.message : String(e);
           }
         }
         if (!ok) {
-          throw new Error(
+          throw new (isPartner && unanswered ? PartnerLostError : Error)(
             `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
           );
         }
@@ -1004,6 +1068,7 @@ export async function flashHr1562TwsFota(
         );
         let lastErr = "";
         let ok = false;
+        let unanswered = false;
         for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
           if (attempt > 0) {
             if (!race.transport.connected) {
@@ -1072,11 +1137,13 @@ export async function flashHr1562TwsFota(
               count === 0
                 ? "write queue full"
                 : `status 0x${resp.payload[0].toString(16)}`;
+            unanswered = false;
           } catch (e) {
             if (signal?.aborted) throw e;
             if (!race.transport.connected) {
               throw new Error(LINK_DROPPED_MSG);
             }
+            unanswered = true;
             if (isPartner && e instanceof PartnerRelayRejectedError) {
               await refreshPartnerPeer();
             }
@@ -1084,7 +1151,7 @@ export async function flashHr1562TwsFota(
           }
         }
         if (!ok) {
-          throw new Error(
+          throw new (isPartner && unanswered ? PartnerLostError : Error)(
             `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
           );
         }
@@ -1168,13 +1235,19 @@ export async function flashHr1562TwsFota(
   // Flash Agent (2% -> 49%), refresh 0x0D00 peer ID, then Partner over 0x0D01 relay (50% -> 97%)
   const agentPart = await flashSingleSide(false, agentData, agentLabel, 2, 47);
   await refreshPartnerPeer();
-  const partnerPart = await flashSingleSide(
-    true,
-    partnerData,
-    partnerLabel,
-    50,
-    47,
-  );
+  // The other bud can drop off while the first one is written, which takes minutes. Wait for
+  // it and carry on from what it already has.
+  const flashPartner = async (returnsLeft: number): Promise<Partition1562Info> => {
+    try {
+      return await flashSingleSide(true, partnerData, partnerLabel, 50, 47);
+    } catch (e) {
+      if (!(e instanceof PartnerLostError) || returnsLeft === 0) throw e;
+      if (signal?.aborted || !race.transport.connected) throw e;
+      await waitForPartner();
+      return flashPartner(returnsLeft - 1);
+    }
+  };
+  const partnerPart = await flashPartner(2);
 
   onProgress({
     stage: "ready-to-commit",
