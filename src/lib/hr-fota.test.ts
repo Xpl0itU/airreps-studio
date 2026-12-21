@@ -1090,6 +1090,15 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         } else if (cmd === RACE_CMD.STORAGE_LOCK_UNLOCK) {
           expect(Array.from(payload)).toEqual([0x01, 0xff, 0x00, 0x00]);
           reply(buildRaceFrame(cmd, new Uint8Array([0x00, 0x01, 0xff, 0x00]), RACE_TYPE_INDICATION));
+        } else if (cmd === RACE_CMD.STORAGE_PAGE_READ) {
+          // Reads carry the plain flash offset, not the mapped 0x08… address.
+          const addr = new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(2, true);
+          expect(addr >>> 24).toBe(0);
+          const p = new Uint8Array(8 + 256);
+          p[1] = payload[0];
+          new DataView(p.buffer).setUint32(4, addr, true);
+          p.set(written.get((0x08000000 | addr) >>> 0) ?? new Uint8Array(256).fill(0xff), 8);
+          reply(buildRaceFrame(cmd, p, RACE_TYPE_RESPONSE));
         } else if (cmd === RACE_CMD.STORAGE_PARTITION_ERASE) {
           const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
           const addr = dv.getUint32(3, true);

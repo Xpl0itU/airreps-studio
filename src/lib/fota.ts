@@ -28,6 +28,15 @@ import {
   readMaxLayout,
   verifyPinnedOfficialMaxPackage,
 } from "./maxLayout";
+import {
+  acceptStagedCopy,
+  buildStagedPages,
+  countStagedPages,
+  mayResume,
+  planResume,
+  rejectStagedCopy,
+  stagedPageReader,
+} from "./fotaResume";
 
 export const FLYCC_AB157X_BASE_URL =
   "http://twsfota.198509.xyz/tws_fota_bin/AB157x/";
@@ -823,8 +832,8 @@ export async function waitForPeerDestination(
   return null;
 }
 
-const FOTA_LINK_DROPPED_MSG =
-  "Bluetooth link dropped mid-update — nothing was committed. Reconnect both earbuds and retry.";
+export const FOTA_LINK_DROPPED_MSG =
+  "The Bluetooth link dropped mid-update. Nothing was installed. Reconnect and start the same update again.";
 
 /**
  * Dual-Bud (MCSync) TWS FOTA, mirroring the exact stage queue FlyCC runs for AB157x:
@@ -1155,7 +1164,6 @@ export async function flashTwsFota(
   const sectors = Math.max(agentSectors, partnerSectors);
   const dataFor = (role: 0 | 1) => (role === 0 ? fotaData : partnerData);
   const eraseLenFor = (role: 0 | 1) => (role === 0 ? agentEraseLen : partnerEraseLen);
-  const sectorsFor = (role: 0 | 1) => (role === 0 ? agentSectors : partnerSectors);
 
   // ── Start ─────────────────────────────────────────────────────────────────
   onProgress({
@@ -1205,11 +1213,11 @@ export async function flashTwsFota(
     if (signal?.aborted) throw e;
   }
 
-  // ── Which sectors are already blank? (FotaStage_23_TwsGetPartitionEraseStatusStorage) ──
-  // 0x0433 [storage][role 0 agent / 1 partner][addr LE32][len LE32] →
-  // 0x5D [status][storage][role][addr LE32][len LE32][bitmapLen LE16][bitmap, MSB first, 1 = erased]
-  // Skipping blank sectors makes a retried update resume instead of re-erasing everything.
-  const queryErased = async (role: 0 | 1): Promise<boolean[] | null> => {
+  // FlyCC asks for the erased-sector bitmap here (FotaStage_23_TwsGetPartitionEraseStatusStorage):
+  // 0x0433 [storage][role 0 agent / 1 partner][addr LE32][len LE32]. The question is kept so the
+  // command order stays the one proven on hardware, but the answer is not used: real buds
+  // reported sectors as blank that still held old data. Flash contents are hashed instead.
+  for (const role of [0, 1] as const) {
     const q = new Uint8Array(10);
     const qdv = new DataView(q.buffer);
     q[0] = storage;
@@ -1217,7 +1225,7 @@ export async function flashTwsFota(
     qdv.setUint32(2, startFor(role), true);
     qdv.setUint32(6, eraseLenFor(role), true);
     try {
-      const r = await race.request(
+      await race.request(
         frameOf(RACE_CMD.STORAGE_ERASE_STATUS, q),
         (f) =>
           f.cmd === RACE_CMD.STORAGE_ERASE_STATUS &&
@@ -1226,29 +1234,11 @@ export async function flashTwsFota(
           f.payload[2] === role,
         6000,
       );
-      const p = r.payload;
-      if (p[0] !== 0 || p.length < 13) return null;
-      const bitmapLen = p[11] | (p[12] << 8);
-      const bitmap = p.subarray(13, 13 + bitmapLen);
-      const out: boolean[] = [];
-      const count = sectorsFor(role);
-      for (let i = 0; i < count; i++) {
-        const byte = bitmap[i >> 3] ?? 0;
-        out.push((byte & (0x80 >> (i & 7))) !== 0);
-      }
-      return out;
     } catch (e) {
       if (signal?.aborted) throw e;
-      return null; // older firmware: erase everything
+      // Older firmware does not answer.
     }
-  };
-  onProgress({
-    stage: "start-transaction",
-    percent: 4,
-    message: "Checking which flash sectors are already blank…",
-  });
-  const agentErased = await queryErased(0);
-  const partnerErased = await queryErased(1);
+  }
 
   onProgress({
     stage: "start-transaction",
@@ -1325,10 +1315,8 @@ export async function flashTwsFota(
 
   // 0x0431 partition SHA-256 (FlyCC's compare stage):
   // [storage][role][addr LE32][len LE32] → 0x5D [status][storage][role][addr][len][sha256 ×32]
-  // The 0x0433 "erased" bitmap turned out to be untrustworthy on real buds: it reported
-  // sectors as blank that still held old data, so new pages were programmed on top of it
-  // (NOR flash can only clear bits) and the integrity check failed. Hashing the real flash
-  // contents tells us which sectors are blank, already correct, or dirty.
+  // Hashing the real flash contents tells us which sectors are blank, already correct, or
+  // dirty. Programming over a dirty sector fails (NOR flash can only clear bits).
   const u32 = (b: Uint8Array, o: number) =>
     (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
   let sha0431 = true;
@@ -1381,10 +1369,23 @@ export async function flashTwsFota(
     sha256Hex(dataFor(role).subarray(off, off + len));
   const BLOCK = 16 * SECTOR;
   type SectorState = "file" | "blank" | "dirty";
-  /** Classify every sector of one bud: 64 KB blocks first, sectors only inside mixed blocks. */
+  const sectorState = async (role: 0 | 1, off: number): Promise<SectorState | null> => {
+    const len = Math.min(SECTOR, dataFor(role).length - off);
+    const h = await deviceSha(role, off, len);
+    if (h === null) return null;
+    if (h === (await fileHash(role, off, len))) return "file";
+    return h === (await ffHash(len)) ? "blank" : "dirty";
+  };
+  /**
+   * Classify every sector of one bud: 64 KB blocks first, sectors only inside mixed blocks.
+   * `quick` stops looking inside a block at its first dirty sector and calls the rest dirty.
+   * That is always safe (a dirty sector is erased and written again) and keeps the check
+   * before a transfer short.
+   */
   const classify = async (
     role: 0 | 1,
     onBlock: (done: number) => void,
+    quick = false,
   ): Promise<SectorState[] | null> => {
     const roleData = dataFor(role);
     const out: SectorState[] = [];
@@ -1402,20 +1403,36 @@ export async function flashTwsFota(
         for (let i = 0; i < n; i++) out.push("blank");
         continue;
       }
+      let restDirty = false;
       for (let o = b; o < b + blockLen; o += SECTOR) {
-        const len = Math.min(SECTOR, roleData.length - o);
-        const sh = await deviceSha(role, o, len);
-        if (sh === null) return null;
-        out.push(
-          sh === (await fileHash(role, o, len))
-            ? "file"
-            : sh === (await ffHash(len))
-              ? "blank"
-              : "dirty",
-        );
+        const st = restDirty ? "dirty" : await sectorState(role, o);
+        if (st === null) return null;
+        out.push(st);
+        if (quick && st === "dirty") restDirty = true;
       }
     }
     return out;
+  };
+  /**
+   * What an interrupted attempt with this same file left behind, per bud. The first sector
+   * holds the package's own SHA-256, so it only matches when this exact file was being
+   * written. When neither bud has it, nothing is resumed and both are written in full.
+   */
+  const interruptedStates = async (
+    onBlock: (who: string) => (done: number) => void,
+  ): Promise<[SectorState[] | null, SectorState[] | null]> => {
+    const agentFirst = await sectorState(0, 0);
+    if (agentFirst === null) return [null, null];
+    const partnerFirst = await sectorState(1, 0);
+    // Only the partner's reply was missing: keep the read-back for the connected bud.
+    if (partnerFirst === null) sha0431 = true;
+    if (agentFirst !== "file" && partnerFirst !== "file") return [null, null];
+    const agent = agentFirst === "dirty" ? null : await classify(0, onBlock("agent"), true);
+    const partner =
+      partnerFirst === null || partnerFirst === "dirty"
+        ? null
+        : await classify(1, onBlock("partner"), true);
+    return [agent, partner];
   };
 
   // ── Erase → program → read back, repeated for any sector that didn't take ──
@@ -1435,30 +1452,36 @@ export async function flashTwsFota(
         percent: 5,
         message: `${tag}Checking ${who} flash contents (${Math.round((b / fotaData.length) * 100)}%)…`,
       });
-    // Pass 1 erases and writes everything, so only repair passes need a scan.
-    const agentState =
-      (pass === 1 ? [] : await classify(0, scan("agent"))) ??
-      Array.from({ length: agentSectors }, (_, i): SectorState =>
-        pass === 1 && agentErased?.[i] ? "blank" : "dirty",
-      );
-    const partnerState =
-      (pass === 1 ? [] : await classify(1, scan("partner"))) ??
-      Array.from({ length: partnerSectors }, (_, i): SectorState =>
-        pass === 1 && partnerErased?.[i] ? "blank" : "dirty",
-      );
+    // Pass 1 looks for an interrupted attempt with this file. Without one, every sector on
+    // both buds is erased and written, like FlyCC. Later passes only redo what didn't take.
+    const [agentFound, partnerFound] =
+      pass === 1
+        ? await interruptedStates(scan)
+        : [await classify(0, scan("agent")), await classify(1, scan("partner"))];
+    const allDirty = (n: number) => Array.from({ length: n }, (): SectorState => "dirty");
+    const agentState = agentFound ?? allDirty(agentSectors);
+    const partnerState = partnerFound ?? allDirty(partnerSectors);
+    if (pass === 1) {
+      const kept = [...agentState, ...partnerState].filter((v) => v === "file").length;
+      if (kept > 0) {
+        const share = Math.floor((kept / (agentSectors + partnerSectors)) * 100);
+        onProgress({
+          stage: "erase",
+          percent: 5,
+          message: `${share}% of this update is already on the earbuds. Continuing from there…`,
+        });
+      }
+    }
 
     // ── Erase: one 4 KB sector per side per 0x0432 (FotaStage_21) ────────
     // Each command pairs the next dirty agent sector with the next dirty partner sector;
     // a side with nothing left is sent with length 0.
     const dirty = (st: SectorState[], base: number) =>
       st.flatMap((v, i) => (v === "dirty" ? [base + i * SECTOR] : []));
-    const allAgent = Array.from({ length: agentSectors }, (_, i) => agentStart + i * SECTOR);
-    const allPartner = Array.from({ length: partnerSectors }, (_, i) => partnerStart + i * SECTOR);
-    // Pass 1 dual-erases EVERY sector on both buds, exactly like FlyCC. Page writes
-    // (0x0402) only reach the agent; the partner is programmed afterwards through
-    // 0x0D01 relay frames (FlyCC's doRelayFOTA). Later passes only redo bad sectors.
-    const agentTodo = pass === 1 ? allAgent : dirty(agentState, agentStart);
-    const partnerTodo = pass === 1 ? allPartner : dirty(partnerState, partnerStart);
+    // Page writes (0x0402) only reach the agent; the partner is programmed afterwards
+    // through 0x0D01 relay frames (FlyCC's doRelayFOTA).
+    const agentTodo = dirty(agentState, agentStart);
+    const partnerTodo = dirty(partnerState, partnerStart);
     const eraseCmds = Math.max(agentTodo.length, partnerTodo.length);
     const skipped = sectors - eraseCmds;
     if (pass > 1) repairedSectors += agentTodo.length;
@@ -1492,7 +1515,7 @@ export async function flashTwsFota(
       } catch (e) {
         const why = e instanceof Error ? e.message : String(e);
         throw new Error(
-          `${why} Sectors erased so far are kept — put both buds in the case for 5 s, take them out, reconnect and start again to resume.`,
+          `${why} Put both buds in the case for 5 s, take them out, reconnect and start again.`,
         );
       }
       if (c % 8 === 0 || c + 1 === eraseCmds) {
@@ -1511,10 +1534,9 @@ export async function flashTwsFota(
     await writeState(0x0310);
 
     // ── Program the agent ───────────────────────────────────────────────────
-    // Pass 1 writes everything; repair passes only the sectors they re-erased.
+    // Everything that is not already right: sectors just erased, and sectors that were blank.
     const sectorOf = (addr: number) => Math.floor((addr - agentStart) / SECTOR);
-    const erasedAgent = new Set(agentTodo.map(sectorOf));
-    const todo = pages.filter((p) => erasedAgent.has(sectorOf(p.addr)));
+    const todo = pages.filter((p) => agentState[sectorOf(p.addr)] !== "file");
     let written = 0;
     const progressFor = (w: number) =>
       15 + Math.round((w / Math.max(1, todo.length)) * 40);
@@ -1884,6 +1906,7 @@ async function runSingle1562Fota(
   battery: number | null,
   options: FlashOptions,
   preverifiedPkg?: FotaPackageInfo,
+  allowResume = true,
 ): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
   const { onProgress, signal, minBatteryPercent = 20 } = options;
 
@@ -2004,6 +2027,17 @@ async function runSingle1562Fota(
     }
   }
 
+  // What did an interrupted attempt already leave in the staging flash? (read-only)
+  const sectors = eraseLen / SECTOR;
+  const pages = buildStagedPages(fotaData, partStart);
+  const readPage = stagedPageReader(race, {
+    storageType: storage,
+    signal,
+    linkDroppedMessage: FOTA_LINK_DROPPED_MSG,
+  });
+  let staged =
+    allowResume && mayResume(fotaData) ? await countStagedPages(pages, readPage) : 0;
+
   onProgress({
     stage: "start-transaction",
     percent: 5,
@@ -2048,9 +2082,24 @@ async function runSingle1562Fota(
     );
   }
 
+  // Starting a transaction must not have cleared the staged pages: look again first.
+  if (
+    staged > 0 &&
+    (await countStagedPages([pages[0], pages[staged - 1]], readPage)) !== 2
+  ) {
+    staged = 0;
+  }
+  const plan = planResume(pages, partStart, sectors, staged);
+  if (plan.keptPercent > 0) {
+    onProgress({
+      stage: "start-transaction",
+      percent: 5,
+      message: `${plan.keptPercent}% of this update is already on the headset. Continuing from there…`,
+    });
+  }
+
   const RETRY_WAITS_MS = [500, 1500, 3500, 6000];
-  const sectors = eraseLen / SECTOR;
-  for (let i = 0; i < sectors; i++) {
+  for (let i = plan.firstSector; i < sectors; i++) {
     const addr = (partStart + i * SECTOR) >>> 0;
     const payload = new Uint8Array(11);
     const dv = new DataView(payload.buffer);
@@ -2096,6 +2145,7 @@ async function runSingle1562Fota(
         lastErr = `status 0x${resp.payload[0].toString(16)}`;
       } catch (e) {
         if (signal?.aborted) throw e;
+        if (!race.transport.connected) throw new Error(FOTA_LINK_DROPPED_MSG);
         lastErr = e instanceof Error ? e.message : String(e);
       }
     }
@@ -2113,16 +2163,7 @@ async function runSingle1562Fota(
     }
   }
 
-  const pages: Array<{ addr: number; data: Uint8Array }> = [];
-  for (let off = 0; off < fotaData.length; off += 256) {
-    const page = new Uint8Array(256).fill(0xff);
-    page.set(fotaData.subarray(off, Math.min(off + 256, fotaData.length)));
-    if (!isAllFF(page)) {
-      pages.push({ addr: (partStart + off) >>> 0, data: page });
-    }
-  }
-
-  for (let i = 0; i < pages.length; i++) {
+  for (let i = plan.firstPage; i < pages.length; i++) {
     const pg = pages[i];
     const frame = build1562SinglePageProgramFrame(storage, pg.addr, pg.data);
     let lastErr = "";
@@ -2173,6 +2214,7 @@ async function runSingle1562Fota(
             : `status 0x${resp.payload[0].toString(16)}`;
       } catch (e) {
         if (signal?.aborted) throw e;
+        if (!race.transport.connected) throw new Error(FOTA_LINK_DROPPED_MSG);
         lastErr = e instanceof Error ? e.message : String(e);
       }
     }
@@ -2205,10 +2247,21 @@ async function runSingle1562Fota(
     30000,
   );
   if (check.payload.length === 0 || check.payload[0] !== 0) {
+    if (plan.keptPercent > 0) {
+      rejectStagedCopy(fotaData);
+      onProgress({
+        stage: "start-transaction",
+        percent: 5,
+        message: "The continued copy did not pass its check. Writing it again from the start…",
+      });
+      return runSingle1562Fota(race, fotaData, battery, options, pkg, false);
+    }
     throw new Error(
       `Headset rejected staged firmware integrity check (status 0x${(check.payload[0] ?? 0xff).toString(16)}).`,
     );
   }
+
+  acceptStagedCopy(fotaData);
 
   // Single-unit state 0x0211 (529): staged & verified, ready to commit (`Airoha1562FotaMgr`)
   const stateResp = await step(
@@ -2300,6 +2353,7 @@ export async function flashSingleFota(
   fotaData: Uint8Array,
   battery: number | null,
   options: FlashOptions,
+  allowResume = true,
 ): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
   const { onProgress, signal, minBatteryPercent = 20, singleProtocol = "auto" } = options;
 
@@ -2502,6 +2556,22 @@ export async function flashSingleFota(
     throw new Error("FOTA package exceeds the headset's FOTA partition size.");
   }
 
+  // What did an interrupted attempt already leave in the staging flash? (read-only)
+  const sectors = eraseLen / SECTOR;
+  const pages = buildStagedPages(fotaData, partStart);
+  const staged =
+    allowResume && mayResume(fotaData)
+      ? await countStagedPages(
+          pages,
+          stagedPageReader(race, {
+            storageType: storage,
+            signal,
+            linkDroppedMessage: FOTA_LINK_DROPPED_MSG,
+          }),
+        )
+      : 0;
+  const plan = planResume(pages, partStart, sectors, staged);
+
   onProgress({
     stage: "start-transaction",
     percent: 5,
@@ -2546,8 +2616,14 @@ export async function flashSingleFota(
   }
   await writeState(0x0200);
 
-  const sectors = eraseLen / SECTOR;
-  for (let i = 0; i < sectors; i++) {
+  if (plan.keptPercent > 0) {
+    onProgress({
+      stage: "start-transaction",
+      percent: 5,
+      message: `${plan.keptPercent}% of this update is already on the headset. Continuing from there…`,
+    });
+  }
+  for (let i = plan.firstSector; i < sectors; i++) {
     const addr = partStart + i * SECTOR;
     const payload = new Uint8Array(9);
     const dv = new DataView(payload.buffer);
@@ -2581,17 +2657,8 @@ export async function flashSingleFota(
   await writeState(0x0201);
   await writeState(0x0210);
 
-  const pages: Array<{ addr: number; data: Uint8Array }> = [];
-  for (let off = 0; off < fotaData.length; off += 256) {
-    const page = new Uint8Array(256).fill(0xff);
-    page.set(fotaData.subarray(off, Math.min(off + 256, fotaData.length)));
-    if (!isAllFF(page)) {
-      pages.push({ addr: partStart + off, data: page });
-    }
-  }
-
-  let written = 0;
-  for (let i = 0; i < pages.length; i += PAGES_PER_WRITE) {
+  let written = plan.firstPage;
+  for (let i = plan.firstPage; i < pages.length; i += PAGES_PER_WRITE) {
     const batch = pages.slice(i, i + PAGES_PER_WRITE);
     await retrying(
       `Write 0x${batch[0].addr.toString(16)}`,
@@ -2611,7 +2678,7 @@ export async function flashSingleFota(
         }),
     );
     written += batch.length;
-    if ((i / PAGES_PER_WRITE) % 8 === 0 || written === pages.length) {
+    if (((i - plan.firstPage) / PAGES_PER_WRITE) % 8 === 0 || written === pages.length) {
       onProgress({
         stage: "program",
         percent: 20 + Math.round((written / Math.max(1, pages.length)) * 72),
@@ -2635,10 +2702,20 @@ export async function flashSingleFota(
     30000,
   );
   if (check.payload.length === 0 || check.payload[0] !== 0) {
+    if (plan.keptPercent > 0) {
+      rejectStagedCopy(fotaData);
+      onProgress({
+        stage: "start-transaction",
+        percent: 5,
+        message: "The continued copy did not pass its check. Writing it again from the start…",
+      });
+      return flashSingleFota(race, fotaData, battery, options, false);
+    }
     throw new Error(
       `Headset rejected staged firmware integrity check (status 0x${(check.payload[0] ?? 0xff).toString(16)}).`,
     );
   }
+  acceptStagedCopy(fotaData);
   await writeState(0x0211);
 
   onProgress({

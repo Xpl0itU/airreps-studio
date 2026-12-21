@@ -29,6 +29,7 @@ import {
   type DemoFirmwareProfile,
   type WebSerialSupport,
 } from "./lib/transport";
+import { keepScreenAwake } from "./lib/wakeLock";
 import {
   YfyDevice,
   type DeviceInfo,
@@ -1217,6 +1218,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [fotaLock]);
+  useEffect(() => (fotaLock ? keepScreenAwake() : undefined), [fotaLock]);
 
   // On macOS, detect an already-running local AirReps Bridge once on mount & window focus
   // so clicking the primary Connect button routes straight through Bridge instead of hitting

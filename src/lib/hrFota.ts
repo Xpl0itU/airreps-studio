@@ -37,6 +37,7 @@ import {
   classifyAirohaChipFamily,
   isDualCupProject,
   crc8Airoha,
+  FOTA_LINK_DROPPED_MSG,
   flashTwsFota,
   matchesRecoveryConfirmation,
   parseFotaPackage,
@@ -44,6 +45,15 @@ import {
   requireProjectMatch,
   waitForPeerDestination,
 } from "./fota";
+import {
+  acceptStagedCopy,
+  buildStagedPages,
+  countStagedPages,
+  mayResume,
+  planResume,
+  rejectStagedCopy,
+  stagedPageReader,
+} from "./fotaResume";
 import { hrIcForChipCode, type HrClient, type HrDeviceInfo, type HrSettings } from "./hr";
 
 /** Airoha RACE SPP UUID opened by BullSuper `BtOtaManager.AIROHA_SPP_UUID` for OTA. */
@@ -520,13 +530,6 @@ export async function probeHrRaceChannel(
   };
 }
 
-function isAllFF(page: Uint8Array): boolean {
-  for (let i = 0; i < page.length; i++) {
-    if (page[i] !== 0xff) return false;
-  }
-  return true;
-}
-
 /** `libfota1562` treats status 0, -48 (0xD0), and -47 (0xD1) as success on erase/write/commit. */
 function is1562OkStatus(status: number): boolean {
   return status === 0 || status === 0xd0 || status === 0xd1;
@@ -702,8 +705,7 @@ export async function flashHr1562TwsFota(
 
   // Match AB157x FOTA backoff so slow Windows RFCOMM links recover without spurious failure.
   const RETRY_WAITS_MS = [600, 2000, 5000, 9000];
-  const LINK_DROPPED_MSG =
-    "Bluetooth link dropped mid-update — nothing was committed. Reconnect both earbuds and retry.";
+  const LINK_DROPPED_MSG = FOTA_LINK_DROPPED_MSG;
 
   // Confirm the partner link is live before touching agent flash (prevents wasting 5–7 min
   // flashing one bud when the partner relay already dropped before start).
@@ -797,6 +799,7 @@ export async function flashHr1562TwsFota(
     budName: string,
     basePct: number,
     spanPct: number,
+    allowResume = true,
   ): Promise<Partition1562Info> => {
     onProgress({
       stage: "query-partition",
@@ -821,6 +824,18 @@ export async function flashHr1562TwsFota(
         `FOTA package (${data.length} B) exceeds ${budName} partition (${part.length} B).`,
       );
     }
+
+    // What did an interrupted attempt already leave on this bud? (read-only)
+    const sectors = eraseLen / SECTOR;
+    const pages = buildStagedPages(data, part.startAddr);
+    const readPage = stagedPageReader(race, {
+      storageType: part.storageType,
+      signal,
+      peer: isPartner ? activePeer : undefined,
+      linkDroppedMessage: LINK_DROPPED_MSG,
+    });
+    let staged =
+      allowResume && mayResume(data) ? await countStagedPages(pages, readPage) : 0;
 
     onProgress({
       stage: "start-transaction",
@@ -873,10 +888,25 @@ export async function flashHr1562TwsFota(
       );
     }
 
+    // Starting a transaction must not have cleared the staged pages: look again first.
+    if (
+      staged > 0 &&
+      (await countStagedPages([pages[0], pages[staged - 1]], readPage)) !== 2
+    ) {
+      staged = 0;
+    }
+    const plan = planResume(pages, part.startAddr, sectors, staged);
+    if (plan.keptPercent > 0) {
+      onProgress({
+        stage: "start-transaction",
+        percent: basePct + 1,
+        message: `${plan.keptPercent}% of this update is already on the ${budName}. Continuing from there…`,
+      });
+    }
+
     // Erase 4 KB sectors (0x0404: [count=1, recipient, storageType, addr LE32, len LE32])
-    const sectors = eraseLen / SECTOR;
     const eraseSpan = Math.round(spanPct * 0.2);
-    for (let s = 0; s < sectors; s++) {
+    for (let s = plan.firstSector; s < sectors; s++) {
       const addr = part.startAddr + s * SECTOR;
       const erasePayload = new Uint8Array(11);
       const edv = new DataView(erasePayload.buffer);
@@ -946,20 +976,10 @@ export async function flashHr1562TwsFota(
       }
     }
 
-    // Build non-0xFF 256-byte pages
-    const pages: Array<{ addr: number; data: Uint8Array }> = [];
-    for (let off = 0; off < data.length; off += 256) {
-      const page = new Uint8Array(256).fill(0xff);
-      page.set(data.subarray(off, Math.min(off + 256, data.length)));
-      if (!isAllFF(page)) {
-        pages.push({ addr: part.startAddr + off, data: page });
-      }
-    }
-
     // Write 256-byte pages (`0x0402`), 1 page per packet (matches `libfota1562`)
     const writeStartPct = basePct + 2 + eraseSpan;
     const writeSpan = Math.max(1, spanPct - eraseSpan - 5);
-    for (let i = 0; i < pages.length; i++) {
+    for (let i = plan.firstPage; i < pages.length; i++) {
       const pg = pages[i];
       const frame = build1562PageProgramFrame(
         part.storageType,
@@ -1079,10 +1099,21 @@ export async function flashHr1562TwsFota(
       30000,
     );
     if (checkResp.payload.length === 0 || checkResp.payload[0] !== 0) {
+      if (plan.keptPercent > 0) {
+        rejectStagedCopy(data);
+        onProgress({
+          stage: "start-transaction",
+          percent: basePct,
+          message: `The continued copy on the ${budName} did not pass its check. Writing it again from the start…`,
+        });
+        return flashSingleSide(isPartner, data, budName, basePct, spanPct, false);
+      }
       throw new Error(
         `${budName} rejected its staged firmware integrity check (status 0x${(checkResp.payload[0] ?? 0xff).toString(16)}).`,
       );
     }
+
+    acceptStagedCopy(data);
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
     const stateResp = await sendBudCmd(
@@ -1627,6 +1658,12 @@ export class DemoHrRaceTransport implements ByteTransport {
   readonly agentSide: "left" | "right";
   readonly protocol: HrFotaProtocol | null;
   readonly failPartnerIntegrity: boolean;
+  /** Test hook: answer this many integrity checks with a failure first. */
+  failIntegrityChecks = 0;
+  /** Test hook: drop the link when this many page writes have been accepted. */
+  dropAfterWrites: number | null = null;
+  /** Page writes accepted, per bud (test hook). */
+  readonly pageWrites = { agent: 0, partner: 0 };
 
   constructor(opts?: {
     chipName?: string;
@@ -1821,6 +1858,7 @@ export class DemoHrRaceTransport implements ByteTransport {
       );
       const addr = dv.getUint32(3, true);
       erased.push(addr);
+      for (let a = addr; a < addr + SECTOR; a += 256) flash.delete(a);
       const p = new Uint8Array(12);
       const rdv = new DataView(p.buffer);
       p[0] = 0x00;
@@ -1883,12 +1921,35 @@ export class DemoHrRaceTransport implements ByteTransport {
         const page = payload.slice(o + 5, o + 261);
         flash.set(addr, page);
         rdv.setUint32(3 + i * 4, addr, true);
+        this.pageWrites[isPartner ? "partner" : "agent"]++;
+      }
+      if (this.dropAfterWrites !== null && --this.dropAfterWrites <= 0) {
+        this.dropAfterWrites = null;
+        void this.close();
+        return null;
       }
       return buildRaceFrame(
         RACE_CMD.STORAGE_PAGE_PROGRAM,
         resp,
         RACE_TYPE_RESPONSE,
       );
+    }
+
+    if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {
+      const addr = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength,
+      ).getUint32(2, true);
+      // Reads use the plain flash offset, writes the mapped address (partBase).
+      const page =
+        flash.get(((partBase & 0xff000000) | addr) >>> 0) ??
+        new Uint8Array(256).fill(0xff);
+      const p = new Uint8Array(8 + 256);
+      p[1] = payload[0];
+      new DataView(p.buffer).setUint32(4, addr, true);
+      p.set(page, 8);
+      return buildRaceFrame(RACE_CMD.STORAGE_PAGE_READ, p, RACE_TYPE_RESPONSE);
     }
 
     if (cmd === RACE_CMD.STORAGE_PARTITION_SHA256) {
@@ -1903,8 +1964,10 @@ export class DemoHrRaceTransport implements ByteTransport {
     if (cmd === RACE_CMD.FOTA_INTEGRITY_CHECK) {
       const checkingPartner =
         isPartner || (payload.length >= 2 && payload[1] === 1);
+      const failOnce = this.failIntegrityChecks > 0;
+      if (failOnce) this.failIntegrityChecks--;
       const status =
-        checkingPartner && this.failPartnerIntegrity ? 0x02 : 0x00;
+        failOnce || (checkingPartner && this.failPartnerIntegrity) ? 0x02 : 0x00;
       return buildRaceFrame(
         RACE_CMD.FOTA_INTEGRITY_CHECK,
         new Uint8Array([status, 0x01, payload[1] ?? 0, payload[2] ?? 0]),
@@ -1993,6 +2056,11 @@ export class DemoHrRaceTransport implements ByteTransport {
     if (!this.connected) return;
     this.connected = false;
     for (const cb of this.discCbs) cb();
+  }
+
+  /** Bring the link back up with the flash contents kept, like a reconnect (test hook). */
+  reopen(): void {
+    this.connected = true;
   }
 }
 

@@ -1790,6 +1790,8 @@ const EN = {
     "ROFS chime pack installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
   "firmware.statusRofsNote":
     "Note: ROFS-only chime packs leave the reported OS firmware version (0x1C07) unchanged — check the ROFS hash (0x0431) or listen for the new chimes.",
+  "firmware.continueHint":
+    "What was already written is usually kept. Start the same update again and Studio continues from there if it can.",
   "firmware.statusCancelled":
     "Update cancelled. Nothing was committed; your current firmware still runs.",
   "firmware.statusCommitted":
@@ -3786,6 +3788,7 @@ const ZH: Record<MessageKey, string> = {
     "ROFS 提示音包已安装，正在重启。请等待约 15 秒，待耳机重新连接。",
   "firmware.statusRofsNote":
     "注意：仅含 ROFS 的提示音包不会改变耳机报告的系统固件版本 (0x1C07)，请核对 ROFS 哈希 (0x0431) 或通过听新的提示音来确认。",
+  "firmware.continueHint": "已写入的部分通常会保留。重新开始同一个更新，Studio 会尽可能从中断处继续。",
   "firmware.statusCancelled": "更新已取消。没有写入任何更改，当前固件仍在运行。",
   "firmware.statusCommitted": "固件已生效。请将双耳放回充电仓并合盖 5 秒。",
   "firmware.statusCommittedChime":

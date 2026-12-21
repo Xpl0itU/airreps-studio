@@ -53,6 +53,7 @@ import {
   isPackageChipAccepted,
   planYfyFlash,
 } from "../lib/flashGates";
+import { canContinueLater } from "../lib/fotaResume";
 import { flashYfy1562TwsFota, getBullSuperOtaLookup } from "../lib/hrFota";
 import {
   normalizeHuilianProductMode,
@@ -3118,13 +3119,16 @@ export function FirmwareTab() {
                 <div className="mt-4 grid gap-2">
                   <div className="notice notice-bad">
                     <ShieldAlert size={16} className="mt-0.5 flex-none" />
-                    <span>{flash.message}</span>
+                    <span>
+                      {flash.message}
+                      {canContinueLater(flash.progress) && ` ${t("firmware.continueHint")}`}
+                    </span>
                   </div>
                   <Button
                     variant="secondary"
                     onClick={() => setFlash({ phase: "idle" })}
                   >
-                    {t("common.startOver")}
+                    {t(canContinueLater(flash.progress) ? "guide.tryAgain" : "common.startOver")}
                   </Button>
                   <ReportThisButton
                     source="flash-error"
