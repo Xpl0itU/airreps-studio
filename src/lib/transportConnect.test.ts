@@ -370,4 +370,20 @@ describe("Web Serial port lifecycle", () => {
     expect(transport.connected).toBe(true);
     await transport.close();
   });
+
+  it("closes the port again next time when one close failed outright", async () => {
+    const port = new FakeSerialPort();
+    stubSerial(port);
+    await port.open();
+    port.drop();
+    const working = port.close.bind(port);
+    port.close = () => {
+      throw new Error("port is busy");
+    };
+    await failure(() => WebSerialTransport.connect());
+    port.close = working;
+    const transport = await WebSerialTransport.connect();
+    expect(transport.connected).toBe(true);
+    await transport.close();
+  });
 });

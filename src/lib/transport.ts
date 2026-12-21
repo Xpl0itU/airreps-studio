@@ -215,16 +215,14 @@ const closingPorts = new WeakMap<SerialPortLike, Promise<boolean>>();
 function closeSerialPort(port: SerialPortLike): Promise<boolean> {
   const running = closingPorts.get(port);
   if (running) return running;
-  const task = (async () => {
-    try {
-      await port.close();
-      return true;
-    } catch {
-      return false; // Never opened, or already closed.
-    } finally {
-      closingPorts.delete(port);
-    }
-  })();
+  // Started from a promise callback, so the entry below is always set before it is removed.
+  const task = Promise.resolve()
+    .then(() => port.close())
+    .then(
+      () => true,
+      () => false, // Never opened, or already closed.
+    )
+    .finally(() => closingPorts.delete(port));
   closingPorts.set(port, task);
   return task;
 }
