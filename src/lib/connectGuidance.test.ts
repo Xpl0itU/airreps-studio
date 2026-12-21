@@ -240,6 +240,32 @@ describe("connectGuidance on macOS", () => {
     expect(failed.steps).toContain("guide.bridgeRestartStep");
   });
 
+  it("asks for a newer Bridge when the running one is old, whatever failed", () => {
+    for (const transport of ["bridge", "webserial", "webbluetooth"] as const) {
+      const g = guide({
+        os: "macos",
+        transport,
+        reason: "handshake",
+        bridgeRunning: true,
+        bridgeOutdated: true,
+      });
+      expect(g.bridge, transport).toBe("update");
+      expect(g.actions[0], transport).toBe("bridge");
+      // "Run the command again" would restart the same old version.
+      expect(g.steps, transport).not.toContain("guide.bridgeRestartStep");
+    }
+    // No earbuds connected to the Mac is not the Bridge's fault.
+    expect(
+      guide({
+        os: "macos",
+        transport: "bridge",
+        reason: "bridge-no-devices",
+        bridgeRunning: true,
+        bridgeOutdated: true,
+      }).summary,
+    ).toBe("guide.bridgeNoDevicesSummary");
+  });
+
   it("never offers the Bridge on a desktop-mode iPad", () => {
     const os = detectHostOs(HOSTS.ipadDesktopMode);
     for (const reason of ["picker-dismissed", "ble-connect", "handshake"] as const) {

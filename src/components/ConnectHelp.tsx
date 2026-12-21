@@ -8,7 +8,11 @@ import {
   Terminal,
   TriangleAlert,
 } from "lucide-react";
-import { LOCAL_BRIDGE_INSTALL_CMD } from "../lib/bridge";
+import {
+  BRIDGE_VERSION,
+  LOCAL_BRIDGE_INSTALL_CMD,
+  isBridgeOutdated,
+} from "../lib/bridge";
 import type { BleScanMode } from "../lib/transport";
 import {
   BRAVE_WEB_BLUETOOTH_FLAG,
@@ -79,6 +83,22 @@ export function BridgeSetupSteps() {
       <li>{t("guide.bridgeStep3")}</li>
       <li>{t("guide.bridgeStep4")}</li>
     </ol>
+  );
+}
+
+/** The running Bridge is an old version: how to replace it, with the new command. */
+export function BridgeUpdateSteps({ version }: { version: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="mt-2.5 text-[12.5px] leading-relaxed text-ink-2">
+      <p>{t("guide.bridgeOutdated", { version, latest: BRIDGE_VERSION })}</p>
+      <p className="mt-1.5">{t("guide.bridgeUpdateStep")}</p>
+      <CopyableValue
+        value={LOCAL_BRIDGE_INSTALL_CMD}
+        copyLabel={t("connect.copyCmd")}
+        copiedLabel={t("connect.copiedCmd")}
+      />
+    </div>
   );
 }
 
@@ -243,6 +263,7 @@ export function ConnectFailureView({
     serialSupported: support.supported,
     bleSupported: bleSupport.supported,
     bridgeRunning: bridgeDetected !== null,
+    bridgeOutdated: bridgeDetected !== null && isBridgeOutdated(bridgeDetected.version),
   });
   const isError = guidance.tone === "error";
   const Icon = isError ? TriangleAlert : CircleHelp;
@@ -287,6 +308,9 @@ export function ConnectFailureView({
           </p>
         )}
         {guidance.bridge === "setup" && <BridgeSetupSteps />}
+        {guidance.bridge === "update" && bridgeDetected && (
+          <BridgeUpdateSteps version={bridgeDetected.version} />
+        )}
 
         <GuidanceSteps
           heading={
@@ -380,6 +404,30 @@ export function BraveBluetoothNotice() {
           copyLabel={t("guide.braveCopy")}
           copiedLabel={t("guide.braveCopied")}
         />
+      </div>
+    </div>
+  );
+}
+
+/** Before the first click: the Bridge running on this Mac is too old to rely on. */
+export function BridgeUpdateNotice() {
+  const { bridgeDetected, connectFailure } = useSession();
+  // A failed attempt carries the same steps in its own notice.
+  if (!bridgeDetected || connectFailure || !isBridgeOutdated(bridgeDetected.version)) {
+    return null;
+  }
+  return <BridgeUpdateView version={bridgeDetected.version} />;
+}
+
+/** Split out so tests can render it for any version. */
+export function BridgeUpdateView({ version }: { version: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="notice notice-warn mt-4 text-left" role="status">
+      <TriangleAlert size={17} className="mt-0.5 flex-none" />
+      <div className="min-w-0 flex-1">
+        <div className="font-medium">{t("guide.bridgeUpdateTitle")}</div>
+        <BridgeUpdateSteps version={version} />
       </div>
     </div>
   );

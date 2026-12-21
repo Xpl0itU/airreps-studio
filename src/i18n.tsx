@@ -195,6 +195,11 @@ const EN = {
     "macOS stops browsers from opening the right Bluetooth channel on Huilian and older TigerBuilder (AB1562AE) earbuds. The Bridge is a small helper that runs only on this Mac (127.0.0.1) and passes the Bluetooth data to this page.",
   "guide.bridgeReady":
     "The macOS Bridge (v{version}) is already running on this Mac. Connect through it.",
+  "guide.bridgeUpdateTitle": "Update the macOS Bridge",
+  "guide.bridgeOutdated":
+    "The Bridge running on this Mac is an old version (v{version}). Older versions can open the wrong Bluetooth channel. v{latest} fixes that.",
+  "guide.bridgeUpdateStep":
+    "In the Terminal window where it is running, press Ctrl+C to stop it. Then paste this command:",
   "guide.bridgeStep1":
     "Connect the earbuds in macOS Bluetooth settings and take both buds out of the case.",
   "guide.bridgeStep2":
@@ -2263,6 +2268,11 @@ const ZH: Record<MessageKey, string> = {
     "macOS 会阻止浏览器在慧联及老款悦虎 (AB1562AE) 耳机上打开正确的蓝牙通道。蓝牙桥接是只在本机 (127.0.0.1) 运行的小工具，负责把蓝牙数据转交给本页面。",
   "guide.bridgeReady":
     "macOS 蓝牙桥接 (v{version}) 已在本机运行，直接通过它连接即可。",
+  "guide.bridgeUpdateTitle": "请更新 macOS 蓝牙桥接",
+  "guide.bridgeOutdated":
+    "这台 Mac 上运行的蓝牙桥接是旧版本 (v{version})。旧版本可能会打开错误的蓝牙通道，v{latest} 已修复。",
+  "guide.bridgeUpdateStep":
+    "在运行它的终端窗口按 Ctrl+C 停止，然后粘贴并运行以下命令：",
   "guide.bridgeStep1":
     "在 macOS 蓝牙设置中连接耳机，并将左右耳机都从充电盒中取出。",
   "guide.bridgeStep2":

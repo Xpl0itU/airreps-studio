@@ -21,6 +21,7 @@ import { Button } from "./ui";
 import {
   BraveBluetoothNotice,
   BridgeSetupNotice,
+  BridgeUpdateNotice,
   ConnectFailureNotice,
   CopyableValue,
 } from "./ConnectHelp";
@@ -316,6 +317,8 @@ export function ConnectPanel() {
           <ConnectFailureNotice />
 
           <BridgeSetupNotice />
+
+          <BridgeUpdateNotice />
 
           {bridgeDevices.length > 1 && (
             <div

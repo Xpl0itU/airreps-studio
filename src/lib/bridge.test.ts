@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  BRIDGE_VERSION,
   BridgeUnavailableError,
+  isBridgeOutdated,
   LOCAL_BRIDGE_INSTALL_CMD,
   LocalBridgeTransport,
   probeLocalBridge,
@@ -61,6 +63,19 @@ class FakeWebSocket implements WebSocketLike {
 it("keeps the documented macOS Bridge command in sync with Studio", () => {
   const guide = readFileSync("bridge/macos/README.md", "utf8");
   expect(guide).toContain(LOCAL_BRIDGE_INSTALL_CMD);
+});
+
+it("offers the Bridge version the Swift source is at, and spots an older running one", () => {
+  const swift = readFileSync("bridge/macos/AirRepsBridge.swift", "utf8");
+  expect(swift).toContain(`let BRIDGE_VERSION = "${BRIDGE_VERSION}"`);
+  expect(LOCAL_BRIDGE_INSTALL_CMD).toContain(`/v${BRIDGE_VERSION}/`);
+  // The versions seen in AR-RSH9D8, AR-EHSZ8K (1.10.4) and AR-QGMJ77, AR-SCJP5E (1.12.3).
+  for (const old of ["1.10.4", "1.12.3", "1.14.0", "0.99.99"]) {
+    expect(isBridgeOutdated(old), old).toBe(true);
+  }
+  for (const fine of [BRIDGE_VERSION, "1.14.2", "1.15.0", "2.0.0", "unknown", ""]) {
+    expect(isBridgeOutdated(fine), fine).toBe(false);
+  }
 });
 
 describe("LocalBridgeTransport", () => {

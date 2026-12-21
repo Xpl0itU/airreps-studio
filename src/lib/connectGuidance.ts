@@ -271,6 +271,8 @@ export interface ConnectGuidanceInput {
   bleSupported: boolean;
   /** macOS only: the local Bridge answered a probe. */
   bridgeRunning: boolean;
+  /** macOS only: that Bridge is older than the one Studio offers. */
+  bridgeOutdated?: boolean;
 }
 
 export interface ConnectGuidance {
@@ -283,9 +285,10 @@ export interface ConnectGuidance {
   steps: MessageKey[];
   /**
    * macOS Bridge block: `setup` shows the exact Terminal steps and the command,
-   * `ready` says the Bridge is already running, `hidden` shows nothing.
+   * `ready` says the Bridge is already running, `update` says the running one is too old
+   * and shows the command for the new one, `hidden` shows nothing.
    */
-  bridge: "hidden" | "setup" | "ready";
+  bridge: "hidden" | "setup" | "ready" | "update";
   /** Show the Brave flag address with a copy button. */
   braveFlag: boolean;
   /** Buttons to offer, most useful first. The attempted transport means "try again". */
@@ -341,6 +344,7 @@ function bluetoothDisabledGuidance(i: ConnectGuidanceInput): ConnectGuidance {
 
 /** macOS: every browser-side failure leads to the Bridge. */
 function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  const outdated = i.bridgeRunning && i.bridgeOutdated === true;
   if (i.transport === "bridge") {
     const noDevices = i.reason === "bridge-no-devices";
     return {
@@ -358,9 +362,10 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         : [
             "guide.stepBudsOut",
             "guide.stepCloseApps",
-            "guide.bridgeRestartStep",
+            // Running the same old Bridge again would not help.
+            ...(outdated ? [] : (["guide.bridgeRestartStep"] as MessageKey[])),
           ],
-      bridge: "hidden",
+      bridge: outdated ? "update" : "hidden",
       braveFlag: false,
       actions: ["bridge"],
     };
@@ -389,7 +394,7 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     title: dismissed ? "guide.macPickerTitle" : "connect.couldntConnect",
     summary,
     steps,
-    bridge: i.bridgeRunning ? "ready" : "setup",
+    bridge: outdated ? "update" : i.bridgeRunning ? "ready" : "setup",
     braveFlag: false,
     actions,
   };

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
-import { ConnectFailureView } from "./ConnectHelp";
+import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
 import { ConnectPanel } from "./ConnectPanel";
 
 const BRIDGE_DOWNLOAD = "releases/download/v1.14.1/airreps-macos-bridge";
@@ -112,6 +112,23 @@ describe("connect failure guidance", () => {
     );
     expect(zh).toContain("列表里没有耳机？请使用 macOS 蓝牙桥接");
     expect(zh).toContain(BRIDGE_DOWNLOAD);
+  });
+
+  it("shows how to replace an old Bridge, with the new command", () => {
+    for (const [locale, stop] of [
+      ["en", "press Ctrl+C to stop it"],
+      ["zh", "按 Ctrl+C 停止"],
+    ] as const) {
+      const html = renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <BridgeUpdateView version="1.12.3" />
+        </I18nProvider>,
+      );
+      expect(html).toContain("v1.12.3");
+      expect(html).toContain("v1.14.1");
+      expect(html).toContain(stop);
+      expect(html).toContain(BRIDGE_DOWNLOAD);
+    }
   });
 
   it("gives Windows its own picker guidance for the serial list", () => {
