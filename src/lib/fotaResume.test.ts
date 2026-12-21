@@ -169,10 +169,10 @@ describe("per-bud flasher (AB1562 family)", () => {
       await flash(new RaceClient(t), left, right);
       expect(same(stagedImage(t.agentFlash, left.length), left)).toBe(true);
       expect(same(stagedImage(t.partnerFlash, right.length), right)).toBe(true);
-      // Never more than the missing pages, the sector that was cut in half and the last
-      // sector of a bud that was already done.
+      // Never more than the missing pages, the sector that was cut in half, the last sector
+      // of a bud that was already done, and the first sector of both.
       expect(t.pageWrites.agent + t.pageWrites.partner).toBeLessThanOrEqual(
-        2 * perBud - drop + 32,
+        2 * perBud - drop + 64,
       );
     }
   });

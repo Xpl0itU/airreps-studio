@@ -910,184 +910,210 @@ export async function flashHr1562TwsFota(
       });
     }
 
-    // Erase 4 KB sectors (0x0404: [count=1, recipient, storageType, addr LE32, len LE32])
     const eraseSpan = Math.round(spanPct * 0.2);
-    for (let s = plan.firstSector; s < sectors; s++) {
-      const addr = part.startAddr + s * SECTOR;
-      const erasePayload = new Uint8Array(11);
-      const edv = new DataView(erasePayload.buffer);
-      erasePayload[0] = 0x01;
-      erasePayload[1] = part.recipient;
-      erasePayload[2] = part.storageType;
-      edv.setUint32(3, addr >>> 0, true);
-      edv.setUint32(7, SECTOR, true);
-
-      let lastErr = "";
-      let ok = false;
-      for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
-        if (attempt > 0) {
-          if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
-          }
-          onProgress({
-            stage: "erase",
-            percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
-            message: `Retrying ${budName} erase (${s + 1}/${sectors}, attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
-          });
-          await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
-        }
-        try {
-          const resp = await sendBudCmd(
-            isPartner,
-            `Erase ${budName} 0x${addr.toString(16)}`,
-            RACE_CMD.STORAGE_PARTITION_ERASE,
-            erasePayload,
-            RACE_TYPE_INDICATION,
-            8000,
-            (f) => {
-              if (f.payload.length < 8) return true;
-              const rdv = new DataView(
-                f.payload.buffer,
-                f.payload.byteOffset,
-                f.payload.byteLength,
-              );
-              return rdv.getUint32(4, true) === addr >>> 0;
-            },
-          );
-          if (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) {
-            ok = true;
-            break;
-          }
-          lastErr = `status 0x${resp.payload[0].toString(16)}`;
-        } catch (e) {
-          if (signal?.aborted) throw e;
-          if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
-          }
-          lastErr = e instanceof Error ? e.message : String(e);
-        }
-      }
-      if (!ok) {
-        throw new Error(
-          `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
-        );
-      }
-      if (s % 8 === 0 || s + 1 === sectors) {
-        onProgress({
-          stage: "erase",
-          percent:
-            basePct + 2 + Math.round(((s + 1) / sectors) * eraseSpan),
-          message: `Erasing ${budName} staging flash (${s + 1}/${sectors})…`,
-        });
-      }
-    }
-
-    // Write 256-byte pages (`0x0402`), 1 page per packet (matches `libfota1562`)
     const writeStartPct = basePct + 2 + eraseSpan;
     const writeSpan = Math.max(1, spanPct - eraseSpan - 5);
-    for (let i = plan.firstPage; i < pages.length; i++) {
-      const pg = pages[i];
-      const frame = build1562PageProgramFrame(
-        part.storageType,
-        pg.addr,
-        pg.data,
-      );
-      let lastErr = "";
-      let ok = false;
-      for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
-        if (attempt > 0) {
+    let finishing = false;
+    const report: typeof onProgress = (p) => {
+      if (!finishing) onProgress(p);
+    };
+    const writeRange = async (
+      sectorFrom: number,
+      sectorTo: number,
+      pageFrom: number,
+      pageTo: number,
+    ): Promise<void> => {
+      // Erase 4 KB sectors (0x0404: [count=1, recipient, storageType, addr LE32, len LE32])
+      for (let s = sectorFrom; s < sectorTo; s++) {
+        const addr = part.startAddr + s * SECTOR;
+        const erasePayload = new Uint8Array(11);
+        const edv = new DataView(erasePayload.buffer);
+        erasePayload[0] = 0x01;
+        erasePayload[1] = part.recipient;
+        erasePayload[2] = part.storageType;
+        edv.setUint32(3, addr >>> 0, true);
+        edv.setUint32(7, SECTOR, true);
+
+        let lastErr = "";
+        let ok = false;
+        for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+          if (attempt > 0) {
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            report({
+              stage: "erase",
+              percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
+              message: `Retrying ${budName} erase (${s + 1}/${sectors}, attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+            });
+            await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+          }
+          try {
+            const resp = await sendBudCmd(
+              isPartner,
+              `Erase ${budName} 0x${addr.toString(16)}`,
+              RACE_CMD.STORAGE_PARTITION_ERASE,
+              erasePayload,
+              RACE_TYPE_INDICATION,
+              8000,
+              (f) => {
+                if (f.payload.length < 8) return true;
+                const rdv = new DataView(
+                  f.payload.buffer,
+                  f.payload.byteOffset,
+                  f.payload.byteLength,
+                );
+                return rdv.getUint32(4, true) === addr >>> 0;
+              },
+            );
+            if (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) {
+              ok = true;
+              break;
+            }
+            lastErr = `status 0x${resp.payload[0].toString(16)}`;
+          } catch (e) {
+            if (signal?.aborted) throw e;
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            lastErr = e instanceof Error ? e.message : String(e);
+          }
+        }
+        if (!ok) {
+          throw new Error(
+            `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
+          );
+        }
+        if (s % 8 === 0 || s + 1 === sectors) {
+          report({
+            stage: "erase",
+            percent:
+              basePct + 2 + Math.round(((s + 1) / sectors) * eraseSpan),
+            message: `Erasing ${budName} staging flash (${s + 1}/${sectors})…`,
+          });
+        }
+      }
+
+      // Write 256-byte pages (`0x0402`), 1 page per packet (matches `libfota1562`)
+      for (let i = pageFrom; i < pageTo; i++) {
+        const pg = pages[i];
+        const frame = build1562PageProgramFrame(
+          part.storageType,
+          pg.addr,
+          pg.data,
+        );
+        let lastErr = "";
+        let ok = false;
+        for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+          if (attempt > 0) {
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            report({
+              stage: "program",
+              percent:
+                writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
+              message: `Retrying ${budName} page ${i + 1}/${pages.length} (attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+              pagesWritten: i,
+              pagesTotal: pages.length,
+            });
+            await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+          }
+          checkAbort();
           if (!race.transport.connected) {
             throw new Error(LINK_DROPPED_MSG);
           }
-          onProgress({
+          try {
+            const resp = isPartner
+              ? await race.relayRaceFrame(
+                  frame,
+                  activePeer,
+                  RACE_CMD.STORAGE_PAGE_PROGRAM,
+                  RACE_TYPE_RESPONSE,
+                  9000,
+                  (f) => {
+                    if (f.payload.length < 7) return true;
+                    const rdv = new DataView(
+                      f.payload.buffer,
+                      f.payload.byteOffset,
+                      f.payload.byteLength,
+                    );
+                    return rdv.getUint32(3, true) === pg.addr >>> 0;
+                  },
+                )
+              : await race.request(
+                  frame,
+                  (f) => {
+                    if (
+                      f.cmd !== RACE_CMD.STORAGE_PAGE_PROGRAM ||
+                      f.type !== RACE_TYPE_RESPONSE
+                    ) {
+                      return false;
+                    }
+                    if (f.payload.length < 7) return true;
+                    const rdv = new DataView(
+                      f.payload.buffer,
+                      f.payload.byteOffset,
+                      f.payload.byteLength,
+                    );
+                    return rdv.getUint32(3, true) === pg.addr >>> 0;
+                  },
+                  7000,
+                );
+            const count = resp.payload.length >= 3 ? resp.payload[2] : 1;
+            if (
+              (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) &&
+              count > 0
+            ) {
+              ok = true;
+              break;
+            }
+            lastErr =
+              count === 0
+                ? "write queue full"
+                : `status 0x${resp.payload[0].toString(16)}`;
+          } catch (e) {
+            if (signal?.aborted) throw e;
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            if (isPartner && e instanceof PartnerRelayRejectedError) {
+              await refreshPartnerPeer();
+            }
+            lastErr = e instanceof Error ? e.message : String(e);
+          }
+        }
+        if (!ok) {
+          throw new Error(
+            `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
+          );
+        }
+        if (i % 16 === 0 || i + 1 === pages.length) {
+          report({
             stage: "program",
             percent:
-              writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
-            message: `Retrying ${budName} page ${i + 1}/${pages.length} (attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
-            pagesWritten: i,
+              writeStartPct + Math.round(((i + 1) / Math.max(1, pages.length)) * writeSpan),
+            message: `Writing ${budName} firmware (${i + 1}/${pages.length} pages)…`,
+            pagesWritten: i + 1,
             pagesTotal: pages.length,
           });
-          await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
-        }
-        checkAbort();
-        if (!race.transport.connected) {
-          throw new Error(LINK_DROPPED_MSG);
-        }
-        try {
-          const resp = isPartner
-            ? await race.relayRaceFrame(
-                frame,
-                activePeer,
-                RACE_CMD.STORAGE_PAGE_PROGRAM,
-                RACE_TYPE_RESPONSE,
-                9000,
-                (f) => {
-                  if (f.payload.length < 7) return true;
-                  const rdv = new DataView(
-                    f.payload.buffer,
-                    f.payload.byteOffset,
-                    f.payload.byteLength,
-                  );
-                  return rdv.getUint32(3, true) === pg.addr >>> 0;
-                },
-              )
-            : await race.request(
-                frame,
-                (f) => {
-                  if (
-                    f.cmd !== RACE_CMD.STORAGE_PAGE_PROGRAM ||
-                    f.type !== RACE_TYPE_RESPONSE
-                  ) {
-                    return false;
-                  }
-                  if (f.payload.length < 7) return true;
-                  const rdv = new DataView(
-                    f.payload.buffer,
-                    f.payload.byteOffset,
-                    f.payload.byteLength,
-                  );
-                  return rdv.getUint32(3, true) === pg.addr >>> 0;
-                },
-                7000,
-              );
-          const count = resp.payload.length >= 3 ? resp.payload[2] : 1;
-          if (
-            (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) &&
-            count > 0
-          ) {
-            ok = true;
-            break;
-          }
-          lastErr =
-            count === 0
-              ? "write queue full"
-              : `status 0x${resp.payload[0].toString(16)}`;
-        } catch (e) {
-          if (signal?.aborted) throw e;
-          if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
-          }
-          if (isPartner && e instanceof PartnerRelayRejectedError) {
-            await refreshPartnerPeer();
-          }
-          lastErr = e instanceof Error ? e.message : String(e);
         }
       }
-      if (!ok) {
-        throw new Error(
-          `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
-        );
-      }
-      if (i % 16 === 0 || i + 1 === pages.length) {
-        onProgress({
-          stage: "program",
-          percent:
-            writeStartPct + Math.round(((i + 1) / Math.max(1, pages.length)) * writeSpan),
-          message: `Writing ${budName} firmware (${i + 1}/${pages.length} pages)…`,
-          pagesWritten: i + 1,
-          pagesTotal: pages.length,
-        });
-      }
+    };
+    await writeRange(plan.firstSector, sectors, plan.firstPage, pages.length);
+    if (resumed) {
+      // The first sector holds the SHA-256 of everything after it. Writing it again, last,
+      // makes the bud's own check below prove that this exact file is on this exact bud, no
+      // matter which bud answered the reads above. The last sector alone can't prove that:
+      // the S65 left and right packages end in the same 4 KB.
+      const inFirstSector = pages.filter((p) => p.addr < part.startAddr + SECTOR).length;
+      onProgress({
+        stage: "program",
+        percent: basePct + spanPct - 3,
+        message: `Finishing the ${budName} copy…`,
+      });
+      finishing = true;
+      await writeRange(0, 1, 0, inFirstSector);
     }
 
     // Integrity check (`0x1C01`: [count=1, recipient, storageType])

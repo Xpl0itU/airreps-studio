@@ -31,8 +31,28 @@ describe("keepScreenAwake", () => {
     await flush();
     expect(request).toHaveBeenCalledTimes(2);
     stop();
-    expect(release).toHaveBeenCalledTimes(1);
+    expect(release).toHaveBeenCalledTimes(2);
     expect(doc.listeners.size).toBe(0);
+  });
+
+  it("lets go of both locks when a slow request overlaps the next one", async () => {
+    const doc = fakeDoc();
+    const arrive: (() => void)[] = [];
+    const released: number[] = [];
+    const request = () =>
+      new Promise<WakeLockSentinel>((resolve) => {
+        const id = arrive.length;
+        arrive.push(() =>
+          resolve({ release: async () => void released.push(id) } as unknown as WakeLockSentinel),
+        );
+      });
+    const stop = keepScreenAwake({ wakeLock: { request } }, doc);
+    doc.change("hidden");
+    doc.change("visible");
+    for (const go of arrive) go();
+    await flush();
+    stop();
+    expect(released).toEqual([0, 1]);
   });
 
   it("releases a lock that arrives after the update ended, and tolerates no support", async () => {

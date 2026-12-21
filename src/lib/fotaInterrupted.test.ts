@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { flashSingleFota, flashTwsFota } from "./fota";
 import { flashHr1562TwsFota } from "./hrFota";
@@ -263,11 +264,25 @@ describe("interrupted updates on simulated flash", () => {
     expect(holds(buds, 1, file)).toBe(true);
   });
 
+  it("never keeps another package that ends in the same 4 KB", async () => {
+    // The S65 left and right packages are the same length and share their last sector.
+    const file = simPackage(0x10000, 28, chipOf("per-bud"));
+    const other = Buffer.from(file);
+    other.fill(0x3c, 0x5000, 0x6000);
+    createHash("sha256").update(other.subarray(0x100)).digest().copy(other, 0);
+    const buds = budsFor("per-bud", file.length);
+    buds.flash[1].set(other);
+    const result = await attempt("per-bud", buds, [file, file], { relayReadsWrongBud: true });
+    expect(result.error).toBeNull();
+    expect(holds(buds, 0, file)).toBe(true);
+    expect(holds(buds, 1, file)).toBe(true);
+  });
+
   it("does not rewrite a finished bud because the other one's copy was bad", async () => {
     const file = simPackage(0x40000, 30, chipOf("per-bud"));
     const buds = budsFor("per-bud", file.length);
     await attempt("per-bud", buds, [file, file], { fault: atWrite(700, "drop", 1) });
-    buds.flash[1].fill(0, 0xa00, 0xa10);
+    buds.flash[1].fill(0, 0x1a00, 0x1a10);
     let partnerErases = 0;
     const second = await attempt("per-bud", buds, [file, file], {
       // The bad copy is found and rewritten; the link drops during that rewrite.
@@ -279,7 +294,8 @@ describe("interrupted updates on simulated flash", () => {
     expect(second.error).toMatch(/link dropped/);
     const third = await attempt("per-bud", buds, [file, file]);
     expect(third.error).toBeNull();
-    expect(third.pages[0]).toBeLessThanOrEqual(16);
+    // Only its first and last 4 KB.
+    expect(third.pages[0]).toBeLessThanOrEqual(32);
     expect(holds(buds, 1, file)).toBe(true);
   });
 

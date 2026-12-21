@@ -12,13 +12,15 @@ export function keepScreenAwake(
   > = document,
 ): () => void {
   let stopped = false;
-  let held: WakeLockSentinel | null = null;
+  // A slow request can overlap the next one, so every lock that arrived is kept.
+  const held = new Set<WakeLockSentinel>();
   const acquire = async () => {
     if (stopped || doc.visibilityState !== "visible") return;
     try {
-      const lock = (await nav.wakeLock?.request("screen")) ?? null;
-      if (stopped) await lock?.release();
-      else held = lock;
+      const lock = await nav.wakeLock?.request("screen");
+      if (!lock) return;
+      if (stopped) await lock.release();
+      else held.add(lock);
     } catch {
       // Refused: the update goes on without it.
     }
@@ -29,7 +31,7 @@ export function keepScreenAwake(
   return () => {
     stopped = true;
     doc.removeEventListener("visibilitychange", onVisibility);
-    void held?.release().catch(() => {});
-    held = null;
+    for (const lock of held) void lock.release().catch(() => {});
+    held.clear();
   };
 }
