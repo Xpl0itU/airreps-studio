@@ -994,6 +994,9 @@ export class HuilianClient {
       entry = { cmdByte, resolve, reject, timer };
       this.waiters.push(entry);
     });
+    // A stalled write can outlast the timeout. Observe that rejection right away; the
+    // caller still gets it once the write settles.
+    void p.catch(() => {});
     this.emitLog("TX", bytes);
     try {
       await this.transport.write(bytes);

@@ -798,6 +798,8 @@ export class BluetrumClient {
         entry = { match, resolve, reject, timer };
         this.waiters.push(entry);
       });
+      // See HuilianClient.sendCommand: a stalled write must not leave this unobserved.
+      void pending.catch(() => {});
       try {
         await this.sendRaw(bytes, label);
       } catch (err) {

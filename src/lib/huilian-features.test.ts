@@ -593,4 +593,38 @@ describe("Huilian (StarFun) extended features", () => {
       process.off("unhandledRejection", onUnhandled);
     }
   });
+
+  it("reports a timeout once when the write stalls, never as an unhandled rejection", async () => {
+    const { HrClient } = await import("./hr");
+    const { BluetrumClient } = await import("./bluetrum");
+    const unhandled: unknown[] = [];
+    const onUnhandled = (err: unknown) => unhandled.push(err);
+    process.on("unhandledRejection", onUnhandled);
+    try {
+      // The write only settles long after the reply was due (AR-V9TQBQ: link stalled).
+      const stalled = () => ({
+        kind: "demo" as const,
+        name: "stalled",
+        connected: true,
+        write: () => new Promise<void>((resolve) => setTimeout(resolve, 90)),
+        onData: () => () => {},
+        onDisconnect: () => () => {},
+        close: async () => {},
+      });
+      const huilian = new HuilianClient(stalled());
+      const hr = new HrClient(stalled());
+      const bluetrum = new BluetrumClient(stalled());
+      await Promise.all([
+        expect(huilian.sendHex("C009", 20)).rejects.toThrow("Timeout waiting for Huilian"),
+        expect(hr.sendAt("AT+CB", "CB=", 20)).rejects.toThrow("timed out"),
+        expect(bluetrum.request(new Uint8Array([1]), "test", () => null, 20)).rejects.toThrow(
+          "Timeout waiting for Bluetrum",
+        ),
+      ]);
+      expect(unhandled).toEqual([]);
+      await Promise.all([huilian.close(), hr.close(), bluetrum.close()]);
+    } finally {
+      process.off("unhandledRejection", onUnhandled);
+    }
+  });
 });
