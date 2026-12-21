@@ -146,6 +146,15 @@ export function ConnectPanel() {
         }).steps
       : [];
 
+  // Over Web Serial the list holds only connected earbuds, so pairing comes first on Android
+  // too. Over Bluetooth LE it is the permissions that matter.
+  const [step1Title, step1Body]: [MessageKey, MessageKey] =
+    host.os !== "android"
+      ? ["connect.step1Title", "connect.step1Body"]
+      : support.supported
+        ? ["connect.step1AndroidPairTitle", "connect.step1AndroidPairBody"]
+        : ["connect.step1AndroidTitle", "connect.step1AndroidBody"];
+
   const openFirmware = () => {
     setTab("firmware");
     requestAnimationFrame(() =>
@@ -456,12 +465,8 @@ export function ConnectPanel() {
             <li>
               {host.os === "android" ? <Smartphone /> : <Laptop />}
               <div>
-                <h3>
-                  {t(host.os === "android" ? "connect.step1AndroidTitle" : "connect.step1Title")}
-                </h3>
-                <p>
-                  {t(host.os === "android" ? "connect.step1AndroidBody" : "connect.step1Body")}
-                </p>
+                <h3>{t(step1Title)}</h3>
+                <p>{t(step1Body)}</p>
               </div>
             </li>
             <li>

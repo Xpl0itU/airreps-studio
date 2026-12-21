@@ -400,11 +400,22 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   };
 }
 
-/** Windows, Linux and ChromeOS over Web Serial (Bluetooth Classic). */
+/** Windows, Linux, ChromeOS and Android over Web Serial (Bluetooth Classic). */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";
-  const pair: MessageKey = win ? "guide.winPair" : "guide.linuxPair";
-  const repair: MessageKey = win ? "guide.winRepair" : "guide.linuxRepair";
+  const android = i.os === "android";
+  const pair: MessageKey = win
+    ? "guide.winPair"
+    : android
+      ? "guide.androidPair"
+      : "guide.linuxPair";
+  const repair: MessageKey = win
+    ? "guide.winRepair"
+    : android
+      ? "guide.androidRepair"
+      : "guide.linuxRepair";
+  // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
+  const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
   const bleAlt: MessageKey[] = i.bleSupported ? ["guide.bleAlt"] : [];
   const actions: ConnectAction[] = i.bleSupported
     ? ["serial", "ble"]
@@ -417,14 +428,12 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         ...base,
         tone: "hint",
         title: "guide.pickerTitle",
-        summary: win ? "guide.winPickerSummary" : "guide.linuxPickerSummary",
-        steps: [
-          pair,
-          "guide.pickEntry",
-          repair,
-          "guide.stepCloseApps",
-          ...bleAlt,
-        ],
+        summary: win
+          ? "guide.winPickerSummary"
+          : android
+            ? "guide.androidPickerSummary"
+            : "guide.linuxPickerSummary",
+        steps: [pair, "guide.pickEntry", repair, closeApps, ...bleAlt],
       };
     case "port-open":
       return {
@@ -432,7 +441,12 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         tone: "error",
         title: "connect.couldntConnect",
         summary: "guide.portOpenSummary",
-        steps: ["guide.portBusy", "guide.stepBudsOut", repair, ...bleAlt],
+        steps: [
+          android ? "guide.androidPortBusy" : "guide.portBusy",
+          "guide.stepBudsOut",
+          repair,
+          ...bleAlt,
+        ],
       };
     case "handshake":
       return {
@@ -442,7 +456,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         summary: "guide.handshakeSummary",
         steps: [
           "guide.stepBudsOut",
-          "guide.stepCloseApps",
+          closeApps,
           "guide.handshakeWrongDevice",
           ...bleAlt,
         ],
@@ -462,7 +476,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         tone: "error",
         title: "connect.couldntConnect",
         summary: "guide.genericSummary",
-        steps: ["guide.stepBudsOut", "guide.stepCloseApps", repair, ...bleAlt],
+        steps: ["guide.stepBudsOut", closeApps, repair, ...bleAlt],
       };
   }
 }
@@ -470,10 +484,12 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
 /** Web Bluetooth (BLE GATT) on any platform except macOS. */
 function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const desktop = isDesktop(i.os);
-  const serialAlt: MessageKey[] =
-    desktop && i.serialSupported ? ["guide.serialAlt"] : [];
-  const actions: ConnectAction[] =
-    desktop && i.serialSupported ? ["ble", "serial"] : ["ble"];
+  // Chrome on Android has Web Serial over Bluetooth too; iOS never does.
+  const serialWorks = i.serialSupported && i.os !== "ios";
+  const serialAlt: MessageKey[] = serialWorks
+    ? [desktop ? "guide.serialAlt" : "guide.androidSerialAlt"]
+    : [];
+  const actions: ConnectAction[] = serialWorks ? ["ble", "serial"] : ["ble"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;
   const ios = i.os === "ios";
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
@@ -542,7 +558,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.unsupportedSummary",
         steps: ios ? ["guide.iosBluefy", ...IOS_CONNECT_PREP] : ["guide.useChromeEdge"],
-        actions: desktop && i.serialSupported ? ["serial"] : [],
+        actions: serialWorks ? ["serial"] : [],
       };
     default:
       // ble-connect and anything unclassified after a device was picked.

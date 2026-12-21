@@ -229,6 +229,17 @@ const EN = {
     "Pair the earbuds in your system’s Bluetooth settings and wait until they show as Connected, with both buds out of the case.",
   "guide.linuxRepair":
     "Still empty? Remove the earbuds in your Bluetooth settings, pair them again, then close and reopen the browser.",
+  // Android Chrome over Web Serial: the list holds only what the phone is connected to
+  "guide.androidPickerSummary":
+    "This list only shows earbuds that are connected in this phone’s Bluetooth settings. Nothing was changed on your earbuds.",
+  "guide.androidPair":
+    "Open Android’s Bluetooth settings and pair the earbuds there. Wait until they show as Connected, with both buds out of the case.",
+  "guide.androidRepair":
+    "Still empty? Forget the earbuds in Android’s Bluetooth settings, pair them again, then close and reopen the browser.",
+  "guide.androidPortBusy":
+    "Close anything else that may be using the earbuds: other Studio tabs or browsers, and FlyCC / StarFun / BullSuper on this phone.",
+  "guide.androidSerialAlt":
+    "Connect earbuds (serial) is faster and more reliable. Connect the earbuds in Android’s Bluetooth settings first.",
   "guide.pickEntry":
     "Back here, press Connect earbuds and pick the entry with your earbuds’ Bluetooth name. If the same name is listed twice, the entries are two different channels: TigerBuilder earbuds use the one ending in 0099-aabbccddeeff, Huilian and HR earbuds use the other one.",
   "guide.bleAlt":
@@ -291,6 +302,8 @@ const EN = {
   "connect.iosWhy": "Why these steps?",
   "connect.step1AndroidTitle": "Turn on Bluetooth",
   "connect.step1AndroidBody": "Allow nearby devices and Location when Android asks.",
+  "connect.step1AndroidPairTitle": "Pair with this phone",
+  "connect.step1AndroidPairBody": "Connect your earbuds in Android’s Bluetooth settings first.",
   "connect.step3AndroidBody": "Quit FlyCC, StarFun or BullSuper on this phone.",
   "tabs.mobileNavAria": "Studio sections",
   "guide.bleUnavailableSummary":
@@ -2301,6 +2314,17 @@ const ZH: Record<MessageKey, string> = {
     "在系统蓝牙设置中配对耳机，将左右耳机取出充电盒，等到状态显示为“已连接”。",
   "guide.linuxRepair":
     "仍然是空的？在蓝牙设置中移除耳机，重新配对，然后关闭并重新打开浏览器。",
+  // Android Chrome（Web Serial 串口）：列表只包含手机已连接的耳机
+  "guide.androidPickerSummary":
+    "这个列表只显示已在这部手机的蓝牙设置中连接的耳机。你的耳机未被做任何改动。",
+  "guide.androidPair":
+    "打开 Android 的蓝牙设置，在那里配对耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
+  "guide.androidRepair":
+    "仍然是空的？在 Android 蓝牙设置中取消保存（忘记）耳机，重新配对，然后关闭并重新打开浏览器。",
+  "guide.androidPortBusy":
+    "关闭其他可能占用耳机的程序：其他的 Studio 标签页或浏览器，以及这部手机上的 FlyCC / StarFun / BullSuper。",
+  "guide.androidSerialAlt":
+    "“连接耳机（串口）”更快也更稳定。请先在 Android 的蓝牙设置中连接耳机。",
   "guide.pickEntry":
     "回到这里点击“连接耳机”，选择以你耳机蓝牙名称显示的条目。如果同一名称出现两次，它们是两个不同的通道：悦虎 (TigerBuilder) 耳机请选择以 0099-aabbccddeeff 结尾的那一个，慧联 (Huilian) 和洛达 HR 耳机请选择另一个。",
   "guide.bleAlt":
@@ -2361,6 +2385,8 @@ const ZH: Record<MessageKey, string> = {
   "connect.iosWhy": "为什么要这样做？",
   "connect.step1AndroidTitle": "打开蓝牙",
   "connect.step1AndroidBody": "Android 询问时，允许“附近的设备”和位置权限。",
+  "connect.step1AndroidPairTitle": "先与这部手机配对",
+  "connect.step1AndroidPairBody": "先在 Android 的蓝牙设置中连接好耳机。",
   "connect.step3AndroidBody": "彻底退出这部手机上的 FlyCC、StarFun 或 BullSuper。",
   "tabs.mobileNavAria": "Studio 功能分区",
   "guide.bleUnavailableSummary": "浏览器无法使用蓝牙，因此没有显示设备列表。",

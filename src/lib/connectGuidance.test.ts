@@ -397,6 +397,32 @@ describe("connectGuidance on Android", () => {
     expect(g.actions).toEqual(["ble"]);
   });
 
+  it("gives phone steps over Web Serial, which Chrome on Android has too", () => {
+    const os = detectHostOs(HOSTS.androidChrome);
+    const empty = guide({ os });
+    expect(empty.steps).toEqual([
+      "guide.androidPair",
+      "guide.pickEntry",
+      "guide.androidRepair",
+      "guide.phoneCloseApps",
+      "guide.bleAlt",
+    ]);
+    for (const reason of ["picker-dismissed", "port-open", "handshake", "unknown"] as const) {
+      const text = textOf(guide({ os, reason }));
+      expect(text, reason).not.toMatch(/computer/i);
+      // Switching the phone's Bluetooth off would cut the browser off as well.
+      expect(text, reason).not.toContain("switch the phone’s Bluetooth off");
+    }
+  });
+
+  it("offers the serial list after a failed Bluetooth LE connect when the phone has it", () => {
+    for (const reason of ["picker-dismissed", "ble-connect", "handshake"] as const) {
+      const g = guide({ os: "android", transport: "webbluetooth", reason });
+      expect(g.actions, reason).toEqual(["ble", "serial"]);
+      expect(g.steps, reason).toContain("guide.androidSerialAlt");
+    }
+  });
+
   it("says what a picked device was missing", () => {
     const g = guide({
       os: "android",

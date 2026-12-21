@@ -22,6 +22,14 @@ const NAV = {
     serial: {},
     bluetooth: {},
   },
+  // Chrome on Android: Web Serial over Bluetooth and Web Bluetooth.
+  androidChrome: {
+    platform: "Linux armv81",
+    userAgent: `Mozilla/5.0 (Linux; Android 10; K) ${CHROME}`,
+    maxTouchPoints: 5,
+    serial: {},
+    bluetooth: {},
+  },
   // Brave on Android with its default flags: no Web Serial and no navigator.bluetooth.
   androidBrave: {
     platform: "Linux armv81",
@@ -187,6 +195,16 @@ describe("connect failure guidance", () => {
       renderPanel({ ...NAV.windows, brave: { isBrave: async () => true } }),
     ).not.toContain("Brave has Web Bluetooth switched off");
     expect(renderPanel(NAV.windows)).not.toContain("brave://");
+  });
+
+  it("tells Android to pair in the phone's settings before opening the serial list", () => {
+    const html = renderPanel(NAV.androidChrome);
+    expect(html).toContain("Pair with this phone");
+    expect(html).toContain("Connect your earbuds in Android’s Bluetooth settings first.");
+    // Without Web Serial the list is a Bluetooth LE scan, which needs the permissions.
+    const ble = renderPanel({ ...NAV.androidBrave, bluetooth: {} });
+    expect(ble).toContain("Allow nearby devices and Location");
+    expect(ble).not.toContain("Pair with this phone");
   });
 
   it("offers the report action once per failure, on every platform and in both languages", () => {
