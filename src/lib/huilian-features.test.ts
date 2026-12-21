@@ -627,4 +627,28 @@ describe("Huilian (StarFun) extended features", () => {
       process.off("unhandledRejection", onUnhandled);
     }
   });
+
+  it("sends an on/off switch once more when its answer goes missing", async () => {
+    const transport = new HuilianDemoTransport();
+    const client = new HuilianClient(transport);
+    await client.handshakeAndRead();
+    const sent: string[] = [];
+    const write = transport.write.bind(transport);
+    transport.write = async (data) => {
+      const hex = Buffer.from(data).toString("hex");
+      sent.push(hex);
+      // The first C0 87 is lost on the way, like in AR-RG7G4W.
+      if (hex.startsWith("c087") && sent.filter((h) => h === hex).length === 1) return;
+      return write(data);
+    };
+    await client.setLoudSoundReduction(false);
+    expect(sent).toEqual(["c0870100", "c0870100"]);
+
+    // Still silent after that: say so, and do not keep writing.
+    sent.length = 0;
+    transport.silentCommands.add(0x85);
+    await expect(client.setPersonalizedVolume(true)).rejects.toThrow("Timeout waiting for Huilian");
+    expect(sent).toEqual(["c0850101", "c0850101"]);
+    await client.close();
+  }, 15_000);
 });
