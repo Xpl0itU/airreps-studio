@@ -362,6 +362,7 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         : [
             "guide.stepBudsOut",
             "guide.stepCloseApps",
+            "guide.tryOtherEntry",
             // Running the same old Bridge again would not help.
             ...(outdated ? [] : (["guide.bridgeRestartStep"] as MessageKey[])),
           ],
@@ -444,6 +445,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         steps: [
           android ? "guide.androidPortBusy" : "guide.portBusy",
           "guide.stepBudsOut",
+          "guide.tryOtherEntry",
           repair,
           ...bleAlt,
         ],
@@ -458,6 +460,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           "guide.stepBudsOut",
           closeApps,
           "guide.handshakeWrongDevice",
+          "guide.tryOtherEntry",
           ...bleAlt,
         ],
       };

@@ -172,6 +172,8 @@ const EN = {
     "The connection opened, but the earbuds did not answer as TigerBuilder, Huilian, HR or Bluetrum, so nothing was changed on them.",
   "guide.handshakeWrongDevice":
     "Check that you picked your earbuds and not another Bluetooth device.",
+  "guide.tryOtherEntry":
+    "Are your earbuds listed more than once? Try the other entry. Only one of them is the control channel.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
@@ -2259,6 +2261,8 @@ const ZH: Record<MessageKey, string> = {
   "guide.handshakeSummary":
     "连接已打开，但耳机没有以悦虎、慧联、洛达 HR 或中科蓝讯协议应答，因此未做任何改动。",
   "guide.handshakeWrongDevice": "确认选中的是你的耳机，而不是其他蓝牙设备。",
+  "guide.tryOtherEntry":
+    "列表里有多个同名耳机条目？请改选另一个，只有其中一个是控制通道。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
   // macOS：浏览器侧的任何失败都引导到蓝牙桥接

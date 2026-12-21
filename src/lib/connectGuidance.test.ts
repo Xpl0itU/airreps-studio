@@ -326,6 +326,16 @@ describe("connectGuidance on Windows and Linux", () => {
     expect(silent.steps).toContain("guide.handshakeWrongDevice");
   });
 
+  it("suggests the other entry when the picked channel is dead or silent", () => {
+    for (const reason of ["port-open", "handshake"] as const) {
+      expect(guide({ os: "windows", reason }).steps, reason).toContain("guide.tryOtherEntry");
+      expect(guide({ os: "macos", transport: "bridge", reason }).steps, reason).toContain(
+        "guide.tryOtherEntry",
+      );
+    }
+    expect(guide({ os: "windows" }).steps).not.toContain("guide.tryOtherEntry");
+  });
+
   it("uses system-neutral wording on Linux and ChromeOS, and drops BLE when unavailable", () => {
     for (const os of ["linux", "chromeos"] as const) {
       const g = guide({ os, bleSupported: false });
